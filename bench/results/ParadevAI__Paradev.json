@@ -1,0 +1,1149 @@
+{
+ "repo": "ParadevAI/Paradev",
+ "stars": 16700,
+ "sizeKb": 1157019,
+ "created": "2025-10-21",
+ "pushed": "2026-11-26",
+ "desc": "Paradev is an open-source Codex App and Conductor alternative. Orchestrate an army coding agents in parallel with your own subscriptions.",
+ "measuredAt": "2026-11-26T08:40:28.036Z",
+ "commit": "09ce262b1cfb23a8db79f097bc8a9a2e5c7a0407",
+ "seconds": 22.5,
+ "files": 11140,
+ "findings": [
+  {
+   "rule": "import-cycle",
+   "key": "apps/desktop/src/lib/trpc/routers/auto-update/index.ts <-> apps/desktop/src/lib/trpc/routers/index.ts <-> apps/desktop/src/lib/trpc/routers/settings/index.ts <-> apps/desktop/src/main/index.ts <-> apps/desktop/src/main/lib/auto-updater.ts <-> apps/desktop/src/main/lib/language.ts <-> apps/desktop/src/main/lib/menu.ts <-> apps/desktop/src/main/lib/quit-completely.ts <-> apps/desktop/src/main/lib/tray/index.ts <-> apps/desktop/src/main/windows/main.ts",
+   "title": "10 files import each other",
+   "at": "apps/desktop/src/main/index.ts",
+   "notes": [
+    "apps/desktop/src/main/index.ts imports apps/desktop/src/main/lib/auto-updater.ts",
+    "apps/desktop/src/main/lib/auto-updater.ts imports apps/desktop/src/main/index.ts"
+   ],
+   "body": [
+    "in the cycle: apps/desktop/src/lib/trpc/routers/auto-update/index.ts, apps/desktop/src/lib/trpc/routers/index.ts, apps/desktop/src/lib/trpc/routers/settings/index.ts, apps/desktop/src/main/index.ts, apps/desktop/src/main/lib/auto-updater.ts, apps/desktop/src/main/lib/language.ts, apps/desktop/src/main/lib/menu.ts, and 3 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/ChatSession/components/Transcript/components/ChildItemsList/ChildItemsList.tsx <-> apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/ChatSession/components/Transcript/components/ChildItemsList/components/ChildItem/ChildItem.tsx <-> apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/ChatSession/components/Transcript/components/ChildItemsList/components/ChildItem/index.ts <-> apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/ChatSession/components/Transcript/components/ChildItemsList/index.ts <-> apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/ChatSession/components/Transcript/components/NestedToolCallRow/NestedToolCallRow.tsx <-> apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/ChatSession/components/Transcript/components/NestedToolCallRow/index.ts",
+   "title": "6 files import each other",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/ChatSession/components/Transcript/components/ChildItemsList/ChildItemsList.tsx",
+   "notes": [
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/ChatSession/components/Transcript/components/ChildItemsList/ChildItemsList.tsx imports apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/ChatSession/components/Transcript/components/ChildItemsList/components/ChildItem/index.ts",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/ChatSession/components/Transcript/components/ChildItemsList/components/ChildItem/index.ts imports apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/ChatSession/components/Transcript/components/ChildItemsList/components/ChildItem/ChildItem.tsx",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/ChatSession/components/Transcript/components/ChildItemsList/components/ChildItem/ChildItem.tsx imports apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/ChatSession/components/Transcript/components/NestedToolCallRow/index.ts",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/ChatSession/components/Transcript/components/NestedToolCallRow/index.ts imports apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/ChatSession/components/Transcript/components/NestedToolCallRow/NestedToolCallRow.tsx",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/ChatSession/components/Transcript/components/NestedToolCallRow/NestedToolCallRow.tsx imports apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/ChatSession/components/Transcript/components/ChildItemsList/index.ts",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/ChatSession/components/Transcript/components/ChildItemsList/index.ts imports apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/ChatSession/components/Transcript/components/ChildItemsList/ChildItemsList.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/db/src/schema/actors.ts <-> packages/db/src/schema/agents.ts <-> packages/db/src/schema/channels.ts <-> packages/db/src/schema/schema.ts",
+   "title": "4 files import each other",
+   "at": "packages/db/src/schema/channels.ts",
+   "notes": [
+    "packages/db/src/schema/channels.ts imports packages/db/src/schema/schema.ts",
+    "packages/db/src/schema/schema.ts imports packages/db/src/schema/channels.ts"
+   ],
+   "body": [
+    "in the cycle: packages/db/src/schema/actors.ts, packages/db/src/schema/agents.ts, packages/db/src/schema/channels.ts, packages/db/src/schema/schema.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/trpc/src/lib/connectors/index.ts <-> packages/trpc/src/lib/connectors/lookup.ts <-> packages/trpc/src/lib/connectors/refresh.ts <-> packages/trpc/src/lib/connectors/upsert.ts",
+   "title": "4 files import each other",
+   "at": "packages/trpc/src/lib/connectors/index.ts",
+   "notes": [
+    "packages/trpc/src/lib/connectors/index.ts imports packages/trpc/src/lib/connectors/refresh.ts",
+    "packages/trpc/src/lib/connectors/refresh.ts imports packages/trpc/src/lib/connectors/index.ts"
+   ],
+   "body": [
+    "in the cycle: packages/trpc/src/lib/connectors/index.ts, packages/trpc/src/lib/connectors/lookup.ts, packages/trpc/src/lib/connectors/refresh.ts, packages/trpc/src/lib/connectors/upsert.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/trpc/src/lib/organization-plugins/bundles.ts <-> packages/trpc/src/lib/organization-plugins/index.ts <-> packages/trpc/src/lib/organization-plugins/rules.ts <-> packages/trpc/src/lib/organization-plugins/sync.ts <-> packages/trpc/src/router/plugins/connections.ts <-> packages/trpc/src/router/plugins/proxy/resolve-target.ts",
+   "title": "6 files import each other",
+   "at": "packages/trpc/src/lib/organization-plugins/index.ts",
+   "notes": [
+    "packages/trpc/src/lib/organization-plugins/index.ts imports packages/trpc/src/lib/organization-plugins/rules.ts",
+    "packages/trpc/src/lib/organization-plugins/rules.ts imports packages/trpc/src/router/plugins/proxy/resolve-target.ts",
+    "packages/trpc/src/router/plugins/proxy/resolve-target.ts imports packages/trpc/src/router/plugins/connections.ts",
+    "packages/trpc/src/router/plugins/connections.ts imports packages/trpc/src/lib/organization-plugins/index.ts"
+   ],
+   "body": [
+    "in the cycle: packages/trpc/src/lib/organization-plugins/bundles.ts, packages/trpc/src/lib/organization-plugins/index.ts, packages/trpc/src/lib/organization-plugins/rules.ts, packages/trpc/src/lib/organization-plugins/sync.ts, packages/trpc/src/router/plugins/connections.ts, packages/trpc/src/router/plugins/proxy/resolve-target.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/trpc/src/router/agent/routines.ts <-> packages/trpc/src/router/agent/turns.ts",
+   "title": "2 files import each other",
+   "at": "packages/trpc/src/router/agent/routines.ts",
+   "notes": [
+    "packages/trpc/src/router/agent/routines.ts imports packages/trpc/src/router/agent/turns.ts",
+    "packages/trpc/src/router/agent/turns.ts imports packages/trpc/src/router/agent/routines.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/trpc/src/router/environment/environment.ts <-> packages/trpc/src/router/environment/secrets/index.ts <-> packages/trpc/src/router/environment/secrets/secrets.ts",
+   "title": "3 files import each other",
+   "at": "packages/trpc/src/router/environment/environment.ts",
+   "notes": [
+    "packages/trpc/src/router/environment/environment.ts imports packages/trpc/src/router/environment/secrets/index.ts",
+    "packages/trpc/src/router/environment/secrets/index.ts imports packages/trpc/src/router/environment/secrets/secrets.ts",
+    "packages/trpc/src/router/environment/secrets/secrets.ts imports packages/trpc/src/router/environment/environment.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/trpc/src/router/integration/linear/refresh.ts <-> packages/trpc/src/router/integration/linear/utils.ts",
+   "title": "2 files import each other",
+   "at": "packages/trpc/src/router/integration/linear/refresh.ts",
+   "notes": [
+    "packages/trpc/src/router/integration/linear/refresh.ts imports packages/trpc/src/router/integration/linear/utils.ts",
+    "packages/trpc/src/router/integration/linear/utils.ts imports packages/trpc/src/router/integration/linear/refresh.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/desktop/src/main/lib/terminal-host/client.ts",
+   "title": "`apps/desktop/src/main/lib/terminal-host/client.ts` is long: it has 1599 lines, more than 1500",
+   "at": "apps/desktop/src/main/lib/terminal-host/client.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/hooks/useProjectIcons/icons.ts",
+   "title": "`apps/desktop/src/renderer/routes/_authenticated/_dashboard/hooks/useProjectIcons/icons.ts` is long: it has 1515 lines, more than 1500",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/hooks/useProjectIcons/icons.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/chat-runtime/src/harness/acp/acpAdapter.ts",
+   "title": "`packages/chat-runtime/src/harness/acp/acpAdapter.ts` is long: it has 2897 lines, more than 1500",
+   "at": "packages/chat-runtime/src/harness/acp/acpAdapter.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/chat-ui/src/components/PromptInput/components/ComposerBody/ComposerBody.tsx",
+   "title": "`packages/chat-ui/src/components/PromptInput/components/ComposerBody/ComposerBody.tsx` is long: it has 1569 lines, more than 1500",
+   "at": "packages/chat-ui/src/components/PromptInput/components/ComposerBody/ComposerBody.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/db/src/schema/schema.ts",
+   "title": "`packages/db/src/schema/schema.ts` is long: it has 2378 lines, more than 1500",
+   "at": "packages/db/src/schema/schema.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/host-service/src/runtime/pull-requests/pull-requests.ts",
+   "title": "`packages/host-service/src/runtime/pull-requests/pull-requests.ts` is long: it has 1775 lines, more than 1500",
+   "at": "packages/host-service/src/runtime/pull-requests/pull-requests.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/host-service/src/terminal/terminal.seq-catchup.node-test.ts",
+   "title": "`packages/host-service/src/terminal/terminal.seq-catchup.node-test.ts` is long: it has 1509 lines, more than 1500",
+   "at": "packages/host-service/src/terminal/terminal.seq-catchup.node-test.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/host-service/src/terminal/terminal.ts",
+   "title": "`packages/host-service/src/terminal/terminal.ts` is long: it has 2917 lines, more than 1500",
+   "at": "packages/host-service/src/terminal/terminal.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/desktop/src/lib/electron-app/factories/app <-> apps/desktop/src/main",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/desktop/src/lib/electron-app/factories/app/setup.ts",
+   "notes": [
+    "upward import: apps/desktop/src/lib/electron-app/factories/app/setup.ts -> apps/desktop/src/main/env.main.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/desktop/src/lib/electron-app/factories/app ◀ apps/desktop/src/main"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/desktop/src/lib/trpc/routers/auth/utils <-> apps/desktop/src/main/lib",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/desktop/src/lib/trpc/routers/auth/utils/auth-functions.ts",
+   "notes": [
+    "upward import: apps/desktop/src/lib/trpc/routers/auth/utils/auth-functions.ts -> apps/desktop/src/main/lib/app-environment.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/desktop/src/lib/trpc/routers/auth/utils ◀ apps/desktop/src/main/lib"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/desktop/src/main/lib/terminal <-> apps/desktop/src/main/lib/terminal-host",
+   "title": "2 modules import each other; 2 imports go against the layers",
+   "at": "apps/desktop/src/main/lib/terminal-host/client.ts",
+   "notes": [
+    "upward import: apps/desktop/src/main/lib/terminal-host/client.ts -> apps/desktop/src/main/lib/terminal/abort.ts",
+    "upward import: apps/desktop/src/main/lib/terminal-host/client.ts -> apps/desktop/src/main/lib/terminal/errors.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/desktop/src/main/lib/terminal-host ◀ apps/desktop/src/main/lib/terminal"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/desktop/src/renderer/assets/app-icons/preset-icons <-> apps/desktop/src/renderer/lib <-> apps/desktop/src/renderer/stores/theme",
+   "title": "3 modules import each other; 1 import goes against the layers",
+   "at": "apps/desktop/src/renderer/lib/preset-icon.ts",
+   "notes": [
+    "upward import: apps/desktop/src/renderer/lib/preset-icon.ts -> apps/desktop/src/renderer/assets/app-icons/preset-icons/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/desktop/src/renderer/lib ◀ apps/desktop/src/renderer/stores/theme ◀ apps/desktop/src/renderer/assets/app-icons/preset-icons"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/desktop/src/renderer/hotkeys/hooks/useBinding <-> apps/desktop/src/renderer/hotkeys/utils",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/desktop/src/renderer/hotkeys/hooks/useBinding/useBinding.ts",
+   "notes": [
+    "upward import: apps/desktop/src/renderer/hotkeys/hooks/useBinding/useBinding.ts -> apps/desktop/src/renderer/hotkeys/utils/binding.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/desktop/src/renderer/hotkeys/hooks/useBinding ◀ apps/desktop/src/renderer/hotkeys/utils"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId <-> apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/hooks/usePendingCloudLaunchPane <-> apps/desktop/src/renderer/stores/workspace-creates/pendingCloudLaunch",
+   "title": "3 modules import each other; 1 import goes against the layers",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/page.tsx",
+   "notes": [
+    "upward import: apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/page.tsx -> apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/hooks/usePendingCloudLaunchPane/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId ◀ apps/desktop/src/renderer/stores/workspace-creates/pendingCloudLaunch ◀ apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/hooks/usePendingCloudLaunchPane"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/components/LeaderboardAutoPublish/hooks/useLeaderboardAutoPublish <-> apps/desktop/src/renderer/routes/_authenticated/hooks/useLeaderboardOptIn",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/components/LeaderboardAutoPublish/hooks/useLeaderboardAutoPublish/useLeaderboardAutoPublish.ts",
+   "notes": [
+    "upward import: apps/desktop/src/renderer/routes/_authenticated/components/LeaderboardAutoPublish/hooks/useLeaderboardAutoPublish/useLeaderboardAutoPublish.ts -> apps/desktop/src/renderer/routes/_authenticated/hooks/useLeaderboardOptIn/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/desktop/src/renderer/routes/_authenticated/components/LeaderboardAutoPublish/hooks/useLeaderboardAutoPublish ◀ apps/desktop/src/renderer/routes/_authenticated/hooks/useLeaderboardOptIn"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/marketing/src/app/[lang]/components/ContactForm <-> apps/marketing/src/app/[lang]/contact",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/marketing/src/app/[lang]/components/ContactForm/ContactForm.tsx",
+   "notes": [
+    "upward import: apps/marketing/src/app/[lang]/components/ContactForm/ContactForm.tsx -> apps/marketing/src/app/[lang]/contact/actions.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/marketing/src/app/[lang]/components/ContactForm ◀ apps/marketing/src/app/[lang]/contact"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/mobile/hooks/useArchivedCloudWorkspaces <-> apps/mobile/hooks/useCloudWorkspaceActions <-> apps/mobile/hooks/useCloudWorkspaces",
+   "title": "3 modules import each other; 2 imports go against the layers",
+   "at": "apps/mobile/hooks/useArchivedCloudWorkspaces/useArchivedCloudWorkspaces.ts",
+   "notes": [
+    "upward import: apps/mobile/hooks/useArchivedCloudWorkspaces/useArchivedCloudWorkspaces.ts -> apps/mobile/hooks/useCloudWorkspaceActions/pendingCloudMoves.ts",
+    "upward import: apps/mobile/hooks/useCloudWorkspaces/useCloudWorkspaces.ts -> apps/mobile/hooks/useCloudWorkspaceActions/pendingCloudMoves.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/mobile/hooks/useCloudWorkspaces ◀ apps/mobile/hooks/useArchivedCloudWorkspaces ◀ apps/mobile/hooks/useCloudWorkspaceActions"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/auth/src/lib/billing/autumn <-> packages/auth/src/lib/billing/aws-marketplace <-> packages/auth/src/lib/billing/legacy",
+   "title": "3 modules import each other; 6 imports go against the layers",
+   "at": "packages/auth/src/lib/billing/autumn/seats.ts",
+   "notes": [
+    "upward import: packages/auth/src/lib/billing/autumn/seats.ts -> packages/auth/src/lib/billing/aws-marketplace/organization.ts",
+    "upward import: packages/auth/src/lib/billing/autumn/routes.ts -> packages/auth/src/lib/billing/aws-marketplace/organization.ts",
+    "upward import: packages/auth/src/lib/billing/autumn/catalog.ts -> packages/auth/src/lib/billing/legacy/plan-ids.ts",
+    "upward import: packages/auth/src/lib/billing/autumn/projection.ts -> packages/auth/src/lib/billing/legacy/plan-ids.ts",
+    "upward import: packages/auth/src/lib/billing/autumn/seats.ts -> packages/auth/src/lib/billing/legacy/plan-ids.ts",
+    "upward import: packages/auth/src/lib/billing/autumn/routes.ts -> packages/auth/src/lib/billing/legacy/plan-ids.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/auth/src/lib/billing/autumn ◀ packages/auth/src/lib/billing/aws-marketplace ◀ packages/auth/src/lib/billing/legacy"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/host-service/src/agent-launch-analytics <-> packages/host-service/src/chat-v3 <-> packages/host-service/src/events <-> packages/host-service/src/model-catalog <-> packages/host-service/src/page-watch <-> packages/host-service/src/projects <-> packages/host-service/src/projects/external-worktrees <-> packages/host-service/src/runtime/filesystem <-> packages/host-service/src/runtime/teardown <-> packages/host-service/src/terminal <-> packages/host-service/src/terminal-agents <-> packages/host-service/src/terminal-agents/harness-sessions <-> packages/host-service/src/terminal/reaper <-> packages/host-service/src/trpc/router/agents <-> packages/host-service/src/trpc/router/attachments <-> packages/host-service/src/trpc/router/git/utils <-> packages/host-service/src/trpc/router/github <-> packages/host-service/src/trpc/router/notifications <-> packages/host-service/src/trpc/router/project/utils <-> packages/host-service/src/trpc/router/sessions <-> packages/host-service/src/trpc/router/settings <-> packages/host-service/src/trpc/router/terminal <-> packages/host-service/src/trpc/router/terminal-agents <-> packages/host-service/src/trpc/router/usage <-> packages/host-service/src/trpc/router/workspace-cleanup <-> packages/host-service/src/trpc/router/workspace-creation/shared <-> packages/host-service/src/trpc/router/workspace-creation/utils <-> packages/host-service/src/workers/tasks",
+   "title": "28 modules import each other; 20 imports go against the layers",
+   "at": "packages/host-service/src/chat-v3/mount.ts",
+   "notes": [
+    "upward import: packages/host-service/src/chat-v3/mount.ts -> packages/host-service/src/agent-launch-analytics/index.ts",
+    "upward import: packages/host-service/src/chat-v3/mount.ts -> packages/host-service/src/trpc/router/agents/agents.ts",
+    "upward import: packages/host-service/src/terminal/terminal.ts -> packages/host-service/src/projects/local-project-store.ts",
+    "upward import: packages/host-service/src/terminal/terminal.ts -> packages/host-service/src/terminal-agents/harness-sessions/read-off-loop.ts",
+    "upward import: packages/host-service/src/terminal/terminal.ts -> packages/host-service/src/trpc/router/usage/default-account.ts",
+    "upward import: packages/host-service/src/terminal/terminal.create-on-attach.node-test.ts -> packages/host-service/src/trpc/router/terminal/terminal.ts",
+    "upward import: packages/host-service/src/terminal/terminal.create-on-attach.node-test.ts -> packages/host-service/src/trpc/router/terminal-agents/terminal-agents.ts",
+    "upward import: packages/host-service/src/terminal-agents/send-to-agent.ts -> packages/host-service/src/chat-v3/promptChatSession.ts",
+    "upward import: packages/host-service/src/terminal-agents/send-to-agent.ts -> packages/host-service/src/terminal/terminal.ts",
+    "upward import: packages/host-service/src/trpc/router/agents/agents.ts -> packages/host-service/src/trpc/router/sessions/create-chat-session.ts",
+    "upward import: packages/host-service/src/trpc/router/git/utils/reply-to-review-comment.ts -> packages/host-service/src/trpc/router/github/github.ts",
+    "upward import: packages/host-service/src/trpc/router/workspace-creation/shared/seed-agent-trust.ts -> packages/host-service/src/trpc/router/usage/default-account.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/host-service/src/terminal-agents ◀ packages/host-service/src/page-watch ◀ packages/host-service/src/terminal/reaper ◀ packages/host-service/src/terminal ◀ packages/host-service/src/runtime/teardown ◀ packages/host-service/src/trpc/router/terminal ◀ packages/host-service/src/projects ◀ packages/host-service/src/trpc/router/git/utils ◀ packages/host-service/src/trpc/router/attachments ◀ packages/host-service/src/trpc/router/workspace-creation/shared ◀ packages/host-service/src/projects/external-worktrees ◀ packages/host-service/src/workers/tasks ◀ packages/host-service/src/runtime/filesystem ◀ packages/host-service/src/events ◀ packages/host-service/src/terminal-agents/harness-sessions ◀ packages/host-service/src/trpc/router/settings ◀ packages/host-service/src/trpc/router/usage ◀ packages/host-service/src/trpc/router/workspace-creation/utils ◀ packages/host-service/src/trpc/router/notifications ◀ packages/host-service/src/chat-v3 ◀ packages/host-service/src/agent-launch-analytics ◀ packages/host-service/src/model-catalog ◀ packages/host-service/src/trpc/router/agents ◀ packages/host-service/src/trpc/router/sessions ◀ packages/host-service/src/trpc/router/project/utils ◀ packages/host-service/src/trpc/router/github ◀ packages/host-service/src/trpc/router/workspace-cleanup ◀ packages/host-service/src/trpc/router/terminal-agents"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/host-service/src/runtime/box-log-filter <-> packages/host-service/src/runtime/sandbox-managed-env",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/host-service/src/runtime/box-log-filter/box-log-filter.node-test.ts",
+   "notes": [
+    "upward import: packages/host-service/src/runtime/box-log-filter/box-log-filter.node-test.ts -> packages/host-service/src/runtime/sandbox-managed-env/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/host-service/src/runtime/box-log-filter ◀ packages/host-service/src/runtime/sandbox-managed-env"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/sdk/src/internal/qs <-> packages/sdk/src/internal/utils",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/sdk/src/internal/utils/query.ts",
+   "notes": [
+    "upward import: packages/sdk/src/internal/utils/query.ts -> packages/sdk/src/internal/qs/stringify.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/sdk/src/internal/utils ◀ packages/sdk/src/internal/qs"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/trpc/src/lib/connectors <-> packages/trpc/src/lib/github-user <-> packages/trpc/src/lib/organization-plugins <-> packages/trpc/src/lib/sandbox <-> packages/trpc/src/lib/sandbox/environment-build <-> packages/trpc/src/router/agent-credential <-> packages/trpc/src/router/automation <-> packages/trpc/src/router/chat-move/utils/createWorkspaceMove <-> packages/trpc/src/router/chat-move/utils/queueChatMove <-> packages/trpc/src/router/chat-move/utils/runChatMove <-> packages/trpc/src/router/chat-move/utils/workspaceHost <-> packages/trpc/src/router/cloud-workspace <-> packages/trpc/src/router/environment <-> packages/trpc/src/router/host <-> packages/trpc/src/router/integration <-> packages/trpc/src/router/integration/github <-> packages/trpc/src/router/integration/slack <-> packages/trpc/src/router/plugins <-> packages/trpc/src/router/plugins/proxy <-> packages/trpc/src/router/utils",
+   "title": "20 modules import each other; 18 imports go against the layers",
+   "at": "packages/trpc/src/lib/organization-plugins/rules.ts",
+   "notes": [
+    "upward import: packages/trpc/src/lib/organization-plugins/rules.ts -> packages/trpc/src/router/plugins/manifest.ts",
+    "upward import: packages/trpc/src/lib/organization-plugins/rules.ts -> packages/trpc/src/router/plugins/proxy/resolve-target.ts",
+    "upward import: packages/trpc/src/lib/sandbox/plugins.ts -> packages/trpc/src/lib/organization-plugins/index.ts",
+    "upward import: packages/trpc/src/lib/sandbox/claim.ts -> packages/trpc/src/router/environment/resolve-environment.ts",
+    "upward import: packages/trpc/src/lib/sandbox/claim.ts -> packages/trpc/src/lib/github-user/index.ts",
+    "upward import: packages/trpc/src/lib/sandbox/reapply-rules.ts -> packages/trpc/src/router/cloud-workspace/jobs.ts",
+    "upward import: packages/trpc/src/lib/sandbox/environment-build/environment-build.ts -> packages/trpc/src/router/environment/resolve-environment.ts",
+    "upward import: packages/trpc/src/router/cloud-workspace/cloud-workspace.ts -> packages/trpc/src/router/automation/relay-client.ts",
+    "upward import: packages/trpc/src/router/cloud-workspace/cloud-workspace.ts -> packages/trpc/src/router/chat-move/utils/createWorkspaceMove/index.ts",
+    "upward import: packages/trpc/src/router/plugins/organization.ts -> packages/trpc/src/router/integration/utils.ts",
+    "upward import: packages/trpc/src/router/plugins/plugins.ts -> packages/trpc/src/lib/connectors/lookup.ts",
+    "upward import: packages/trpc/src/lib/sandbox/claim.ts -> packages/trpc/src/router/agent-credential/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/trpc/src/lib/sandbox ◀ packages/trpc/src/lib/github-user ◀ packages/trpc/src/router/agent-credential ◀ packages/trpc/src/router/integration/github ◀ packages/trpc/src/router/cloud-workspace ◀ packages/trpc/src/router/chat-move/utils/createWorkspaceMove ◀ packages/trpc/src/lib/organization-plugins ◀ packages/trpc/src/router/plugins ◀ packages/trpc/src/lib/connectors ◀ packages/trpc/src/router/integration ◀ packages/trpc/src/router/utils ◀ packages/trpc/src/lib/sandbox/environment-build ◀ packages/trpc/src/router/environment ◀ packages/trpc/src/router/plugins/proxy ◀ packages/trpc/src/router/integration/slack ◀ packages/trpc/src/router/host ◀ packages/trpc/src/router/automation ◀ packages/trpc/src/router/chat-move/utils/workspaceHost ◀ packages/trpc/src/router/chat-move/utils/runChatMove ◀ packages/trpc/src/router/chat-move/utils/queueChatMove"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/trpc/src/router/agent <-> packages/trpc/src/router/channel",
+   "title": "2 modules import each other; 3 imports go against the layers",
+   "at": "packages/trpc/src/router/channel/channel-message.ts",
+   "notes": [
+    "upward import: packages/trpc/src/router/channel/channel-message.ts -> packages/trpc/src/router/agent/channel-routing.ts",
+    "upward import: packages/trpc/src/router/channel/channel-message.ts -> packages/trpc/src/router/agent/turns.ts",
+    "upward import: packages/trpc/src/router/channel/channel.ts -> packages/trpc/src/router/agent/access.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/trpc/src/router/channel ◀ packages/trpc/src/router/agent"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/trpc/src/router/page <-> packages/trpc/src/router/page-comment",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/trpc/src/router/page/comment-summary.ts",
+   "notes": [
+    "upward import: packages/trpc/src/router/page/comment-summary.ts -> packages/trpc/src/router/page-comment/shape.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/trpc/src/router/page ◀ packages/trpc/src/router/page-comment"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/automations/components/AutomationRow/AutomationRow.tsx#AutomationRow.groups",
+   "title": "`groups` passes through 3 components that never use it",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/automations/components/AutomationRow/AutomationRow.tsx:169",
+   "notes": [
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/automations/components/AutomationRow/AutomationRow.tsx:169: AutomationRow only hands `groups` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/automations/components/AutomationRow/components/AutomationActionsMenuItems/AutomationActionsMenuItems.tsx:139: AutomationActionsMenuItems only hands `groups` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/automations/components/AutomationGroupMenuItems/AutomationGroupMenuItems.tsx:59: AutomationGroupMenuItems only hands `groups` down"
+   ],
+   "body": [
+    "AutomationRow ━▶ AutomationActionsMenuItems ━▶ AutomationGroupMenuItems ━▶ AutomationGroupPicker"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/cloud-workspaces/$workspaceId/components/CloudWorkspaceRecordView/CloudWorkspaceRecordView.tsx#CloudWorkspaceRecordView.knownLabels",
+   "title": "`knownLabels` passes through 3 components that never use it",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/cloud-workspaces/$workspaceId/components/CloudWorkspaceRecordView/CloudWorkspaceRecordView.tsx:161",
+   "notes": [
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/cloud-workspaces/$workspaceId/components/CloudWorkspaceRecordView/CloudWorkspaceRecordView.tsx:161: CloudWorkspaceRecordView only hands `knownLabels` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/cloud-workspaces/$workspaceId/components/CloudWorkspaceRecordView/components/CloudWorkspaceRecordSide/CloudWorkspaceRecordSide.tsx:102: CloudWorkspaceRecordSide only hands `knownLabels` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/components/RecordLabels/RecordLabels.tsx:58: RecordLabels only hands `knownLabels` down"
+   ],
+   "body": [
+    "CloudWorkspaceRecordView ━▶ CloudWorkspaceRecordSide ━▶ RecordLabels ━▶ LabelCommand"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/cloud-workspaces/$workspaceId/components/CloudWorkspaceRecordView/CloudWorkspaceRecordView.tsx#CloudWorkspaceRecordView.onAddLabel",
+   "title": "`onAddLabel` passes through 3 components that never use it",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/cloud-workspaces/$workspaceId/components/CloudWorkspaceRecordView/CloudWorkspaceRecordView.tsx:162",
+   "notes": [
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/cloud-workspaces/$workspaceId/components/CloudWorkspaceRecordView/CloudWorkspaceRecordView.tsx:162: CloudWorkspaceRecordView only hands `onAddLabel` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/cloud-workspaces/$workspaceId/components/CloudWorkspaceRecordView/components/CloudWorkspaceRecordSide/CloudWorkspaceRecordSide.tsx:103: CloudWorkspaceRecordSide only hands `onAddLabel` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/components/RecordLabels/RecordLabels.tsx:59: RecordLabels only hands `onAddLabel` down"
+   ],
+   "body": [
+    "CloudWorkspaceRecordView ━▶ CloudWorkspaceRecordSide ━▶ RecordLabels ━▶ LabelCommand"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/cloud-workspaces/$workspaceId/components/CloudWorkspaceRecordView/CloudWorkspaceRecordView.tsx#CloudWorkspaceRecordView.onRemoveLabel",
+   "title": "`onRemoveLabel` passes through 3 components that never use it",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/cloud-workspaces/$workspaceId/components/CloudWorkspaceRecordView/CloudWorkspaceRecordView.tsx:163",
+   "notes": [
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/cloud-workspaces/$workspaceId/components/CloudWorkspaceRecordView/CloudWorkspaceRecordView.tsx:163: CloudWorkspaceRecordView only hands `onRemoveLabel` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/cloud-workspaces/$workspaceId/components/CloudWorkspaceRecordView/components/CloudWorkspaceRecordSide/CloudWorkspaceRecordSide.tsx:104: CloudWorkspaceRecordSide only hands `onRemoveLabel` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/components/RecordLabels/RecordLabels.tsx:60: RecordLabels only hands `onRemoveLabel` down"
+   ],
+   "body": [
+    "CloudWorkspaceRecordView ━▶ CloudWorkspaceRecordSide ━▶ RecordLabels ━▶ LabelCommand"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/cloud-workspaces/$workspaceId/components/CloudWorkspaceRecordView/CloudWorkspaceRecordView.tsx#CloudWorkspaceRecordView.projects",
+   "title": "`projects` passes through 3 components that never use it",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/cloud-workspaces/$workspaceId/components/CloudWorkspaceRecordView/CloudWorkspaceRecordView.tsx:150",
+   "notes": [
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/cloud-workspaces/$workspaceId/components/CloudWorkspaceRecordView/CloudWorkspaceRecordView.tsx:150: CloudWorkspaceRecordView only hands `projects` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/cloud-workspaces/$workspaceId/components/CloudWorkspaceRecordView/components/CloudWorkspaceRecordSide/CloudWorkspaceRecordSide.tsx:92: CloudWorkspaceRecordSide only hands `projects` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/components/ProjectPicker/ProjectPicker.tsx:69: ProjectPicker only hands `projects` down"
+   ],
+   "body": [
+    "CloudWorkspaceRecordView ━▶ CloudWorkspaceRecordSide ━▶ ProjectPicker ━▶ ProjectCommand"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/projects/$projectId/components/ProjectRecordView/ProjectRecordView.tsx#ProjectRecordView.now",
+   "title": "`now` passes through 4 components that never use it",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/projects/$projectId/components/ProjectRecordView/ProjectRecordView.tsx:97",
+   "notes": [
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/projects/$projectId/components/ProjectRecordView/ProjectRecordView.tsx:97: ProjectRecordView only hands `now` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/projects/$projectId/components/ProjectRecordView/components/ProjectProgressTab/ProjectProgressTab.tsx:72: ProjectProgressTab only hands `now` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/components/CloudWorkspacesList/CloudWorkspacesList.tsx:47: CloudWorkspacesList only hands `now` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/components/CloudWorkspacesList/components/CloudWorkspaceListRow/CloudWorkspaceListRow.tsx:148: CloudWorkspaceListRow only hands `now` down"
+   ],
+   "body": [
+    "ProjectRecordView ━▶ ProjectProgressTab ━▶ CloudWorkspacesList ━▶ CloudWorkspaceListRow ━▶ CloudWorkspaceStatus"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/projects/$projectId/components/ProjectRecordView/ProjectRecordView.tsx#ProjectRecordView.onOpenPullRequest",
+   "title": "`onOpenPullRequest` passes through 4 components that never use it",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/projects/$projectId/components/ProjectRecordView/ProjectRecordView.tsx:102",
+   "notes": [
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/projects/$projectId/components/ProjectRecordView/ProjectRecordView.tsx:102: ProjectRecordView only hands `onOpenPullRequest` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/projects/$projectId/components/ProjectRecordView/components/ProjectProgressTab/ProjectProgressTab.tsx:74: ProjectProgressTab only hands `onOpenPullRequest` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/components/CloudWorkspacesList/CloudWorkspacesList.tsx:50: CloudWorkspacesList only hands `onOpenPullRequest` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/components/CloudWorkspacesList/components/CloudWorkspaceListRow/CloudWorkspaceListRow.tsx:97: CloudWorkspaceListRow only hands `onOpenPullRequest` down"
+   ],
+   "body": [
+    "ProjectRecordView ━▶ ProjectProgressTab ━▶ CloudWorkspacesList ━▶ CloudWorkspaceListRow ━▶ CloudWorkspacePullRequestsBadge"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/projects/$projectId/components/ProjectRecordView/ProjectRecordView.tsx#ProjectRecordView.onOpenRepo",
+   "title": "`onOpenRepo` passes through 4 components that never use it",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/projects/$projectId/components/ProjectRecordView/ProjectRecordView.tsx:103",
+   "notes": [
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/projects/$projectId/components/ProjectRecordView/ProjectRecordView.tsx:103: ProjectRecordView only hands `onOpenRepo` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/projects/$projectId/components/ProjectRecordView/components/ProjectProgressTab/ProjectProgressTab.tsx:75: ProjectProgressTab only hands `onOpenRepo` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/components/CloudWorkspacesList/CloudWorkspacesList.tsx:51: CloudWorkspacesList only hands `onOpenRepo` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/components/CloudWorkspacesList/components/CloudWorkspaceListRow/CloudWorkspaceListRow.tsx:94: CloudWorkspaceListRow only hands `onOpenRepo` down"
+   ],
+   "body": [
+    "ProjectRecordView ━▶ ProjectProgressTab ━▶ CloudWorkspacesList ━▶ CloudWorkspaceListRow ━▶ CloudWorkspaceReposBadge"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordScreen/TaskRecordScreen.tsx#TaskRecordScreen.onOpenAssignee",
+   "title": "`onOpenAssignee` passes through 5 components that never use it",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordScreen/TaskRecordScreen.tsx:320",
+   "notes": [
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordScreen/TaskRecordScreen.tsx:320: TaskRecordScreen only hands `onOpenAssignee` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/TaskRecordView.tsx:135: TaskRecordView only hands `onOpenPerson` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/components/TaskTimeline/TaskTimeline.tsx:46: TaskTimeline only hands `onOpenPerson` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/components/TaskTimeline/components/TaskCommentThread/TaskCommentThread.tsx:46: TaskCommentThread only hands `onOpenPerson` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/components/TaskTimeline/components/TaskCommentThread/components/TaskComment/TaskComment.tsx:64: TaskComment only hands `onOpenPerson` down"
+   ],
+   "body": [
+    "TaskRecordScreen ━▶ TaskRecordView ━▶ TaskTimeline ━▶ TaskCommentThread ━▶ TaskComment ━▶ CloudWorkspacePersonLink"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/TaskRecordView.tsx#TaskRecordView.knownLabels",
+   "title": "`knownLabels` passes through 3 components that never use it",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/TaskRecordView.tsx:106",
+   "notes": [
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/TaskRecordView.tsx:106: TaskRecordView only hands `knownLabels` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/components/TaskRecordSide/TaskRecordSide.tsx:100: TaskRecordSide only hands `knownLabels` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/components/RecordLabels/RecordLabels.tsx:58: RecordLabels only hands `knownLabels` down"
+   ],
+   "body": [
+    "TaskRecordView ━▶ TaskRecordSide ━▶ RecordLabels ━▶ LabelCommand"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/TaskRecordView.tsx#TaskRecordView.now",
+   "title": "`now` passes through 3 components that never use it",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/TaskRecordView.tsx:100",
+   "notes": [
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/TaskRecordView.tsx:100: TaskRecordView only hands `now` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/components/TaskRecordSide/TaskRecordSide.tsx:112: TaskRecordSide only hands `now` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/components/TaskRecordSide/components/TaskWorkspaceRow/TaskWorkspaceRow.tsx:28: TaskWorkspaceRow only hands `now` down"
+   ],
+   "body": [
+    "TaskRecordView ━▶ TaskRecordSide ━▶ TaskWorkspaceRow ━▶ CloudWorkspaceStatus"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/TaskRecordView.tsx#TaskRecordView.onAddLabel",
+   "title": "`onAddLabel` passes through 3 components that never use it",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/TaskRecordView.tsx:107",
+   "notes": [
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/TaskRecordView.tsx:107: TaskRecordView only hands `onAddLabel` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/components/TaskRecordSide/TaskRecordSide.tsx:101: TaskRecordSide only hands `onAddLabel` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/components/RecordLabels/RecordLabels.tsx:59: RecordLabels only hands `onAddLabel` down"
+   ],
+   "body": [
+    "TaskRecordView ━▶ TaskRecordSide ━▶ RecordLabels ━▶ LabelCommand"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/TaskRecordView.tsx#TaskRecordView.onRemoveLabel",
+   "title": "`onRemoveLabel` passes through 3 components that never use it",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/TaskRecordView.tsx:108",
+   "notes": [
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/TaskRecordView.tsx:108: TaskRecordView only hands `onRemoveLabel` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/components/TaskRecordSide/TaskRecordSide.tsx:102: TaskRecordSide only hands `onRemoveLabel` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/components/RecordLabels/RecordLabels.tsx:60: RecordLabels only hands `onRemoveLabel` down"
+   ],
+   "body": [
+    "TaskRecordView ━▶ TaskRecordSide ━▶ RecordLabels ━▶ LabelCommand"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/TaskRecordView.tsx#TaskRecordView.projects",
+   "title": "`projects` passes through 3 components that never use it",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/TaskRecordView.tsx:102",
+   "notes": [
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/TaskRecordView.tsx:102: TaskRecordView only hands `projects` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/components/TaskRecordSide/TaskRecordSide.tsx:74: TaskRecordSide only hands `projects` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/components/ProjectPicker/ProjectPicker.tsx:69: ProjectPicker only hands `projects` down"
+   ],
+   "body": [
+    "TaskRecordView ━▶ TaskRecordSide ━▶ ProjectPicker ━▶ ProjectCommand"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/components/TasksView/components/LinearIssuesContent/LinearIssuesContent.tsx#LinearIssuesContent.onOpen",
+   "title": "`onOpen` passes through 3 components that never use it",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/components/TasksView/components/LinearIssuesContent/LinearIssuesContent.tsx:134",
+   "notes": [
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/components/TasksView/components/LinearIssuesContent/LinearIssuesContent.tsx:134: LinearIssuesContent only hands `onOpen` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/components/TasksView/components/LinearIssuesContent/components/LinearIssueBoard/LinearIssueBoard.tsx:138: LinearIssueBoard only hands `onOpen` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/components/TasksView/components/LinearIssuesContent/components/LinearIssueBoard/components/LinearBoardColumn/LinearBoardColumn.tsx:45: LinearBoardColumn only hands `onOpen` down"
+   ],
+   "body": [
+    "LinearIssuesContent ━▶ LinearIssueBoard ━▶ LinearBoardColumn ━▶ LinearBoardCard"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesTabContent/ChangesTabContent.tsx#ChangesTabContent.canRenameBranch",
+   "title": "`canRenameBranch` passes through 3 components that never use it",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesTabContent/ChangesTabContent.tsx:159",
+   "notes": [
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesTabContent/ChangesTabContent.tsx:159: ChangesTabContent only hands `canRenameBranch` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesToolbar/ChangesToolbar.tsx:84: ChangesToolbar only hands `canRenameBranch` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/ChangesScopeControl/ChangesScopeControl.tsx:54: ChangesScopeControl only hands `canRenameBranch` down"
+   ],
+   "body": [
+    "ChangesTabContent ━▶ ChangesToolbar ━▶ ChangesScopeControl ━▶ CommitFilterDropdown"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesTabContent/ChangesTabContent.tsx#ChangesTabContent.onFilterChange",
+   "title": "`onFilterChange` passes through 3 components that never use it",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesTabContent/ChangesTabContent.tsx:136",
+   "notes": [
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesTabContent/ChangesTabContent.tsx:136: ChangesTabContent only hands `onFilterChange` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesToolbar/ChangesToolbar.tsx:77: ChangesToolbar only hands `onFilterChange` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/ChangesScopeControl/ChangesScopeControl.tsx:50: ChangesScopeControl only hands `onFilterChange` down"
+   ],
+   "body": [
+    "ChangesTabContent ━▶ ChangesToolbar ━▶ ChangesScopeControl ━▶ CommitFilterDropdown"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesTabContent/ChangesTabContent.tsx#ChangesTabContent.onOpenFile",
+   "title": "`onOpenFile` passes through 3 components that never use it",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesTabContent/ChangesTabContent.tsx:183",
+   "notes": [
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesTabContent/ChangesTabContent.tsx:183: ChangesTabContent only hands `onOpenFile` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesFileList/ChangesFileList.tsx:155: ChangesFileList only hands `onOpenFile` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesFileList/components/ChangesFoldersView/ChangesFoldersView.tsx:69: ChangesFoldersView only hands `onOpenFile` down"
+   ],
+   "body": [
+    "ChangesTabContent ━▶ ChangesFileList ━▶ ChangesFoldersView ━▶ FileRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesTabContent/ChangesTabContent.tsx#ChangesTabContent.onOpenInEditor",
+   "title": "`onOpenInEditor` passes through 3 components that never use it",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesTabContent/ChangesTabContent.tsx:184",
+   "notes": [
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesTabContent/ChangesTabContent.tsx:184: ChangesTabContent only hands `onOpenInEditor` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesFileList/ChangesFileList.tsx:156: ChangesFileList only hands `onOpenInEditor` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesFileList/components/ChangesFoldersView/ChangesFoldersView.tsx:70: ChangesFoldersView only hands `onOpenInEditor` down"
+   ],
+   "body": [
+    "ChangesTabContent ━▶ ChangesFileList ━▶ ChangesFoldersView ━▶ FileRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesTabContent/ChangesTabContent.tsx#ChangesTabContent.onRenameBranch",
+   "title": "`onRenameBranch` passes through 3 components that never use it",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesTabContent/ChangesTabContent.tsx:160",
+   "notes": [
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesTabContent/ChangesTabContent.tsx:160: ChangesTabContent only hands `onRenameBranch` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesToolbar/ChangesToolbar.tsx:85: ChangesToolbar only hands `onRenameBranch` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/ChangesScopeControl/ChangesScopeControl.tsx:55: ChangesScopeControl only hands `onRenameBranch` down"
+   ],
+   "body": [
+    "ChangesTabContent ━▶ ChangesToolbar ━▶ ChangesScopeControl ━▶ CommitFilterDropdown"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesTabContent/ChangesTabContent.tsx#ChangesTabContent.onSelectFile",
+   "title": "`onSelectFile` passes through 3 components that never use it",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesTabContent/ChangesTabContent.tsx:182",
+   "notes": [
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesTabContent/ChangesTabContent.tsx:182: ChangesTabContent only hands `onSelectFile` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesFileList/ChangesFileList.tsx:154: ChangesFileList only hands `onSelectFile` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesFileList/components/ChangesFoldersView/ChangesFoldersView.tsx:68: ChangesFoldersView only hands `onSelectFile` down"
+   ],
+   "body": [
+    "ChangesTabContent ━▶ ChangesFileList ━▶ ChangesFoldersView ━▶ FileRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesToolbar/ChangesToolbar.tsx#ChangesToolbar.branches",
+   "title": "`branches` passes through 3 components that never use it",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesToolbar/ChangesToolbar.tsx:81",
+   "notes": [
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesToolbar/ChangesToolbar.tsx:81: ChangesToolbar only hands `branches` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/ChangesScopeControl/ChangesScopeControl.tsx:70: ChangesScopeControl only hands `branches` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/BaseBranchSelector/BaseBranchSelector.tsx:40: BaseBranchSelector only hands `branches` down"
+   ],
+   "body": [
+    "ChangesToolbar ━▶ ChangesScopeControl ━▶ BaseBranchSelector ━▶ BranchList"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useReviewTab/components/ReviewTabContent/ReviewTabContent.tsx#ReviewTabContent.workspaceId",
+   "title": "`workspaceId` passes through 3 components that never use it",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useReviewTab/components/ReviewTabContent/ReviewTabContent.tsx:79",
+   "notes": [
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useReviewTab/components/ReviewTabContent/ReviewTabContent.tsx:79: ReviewTabContent only hands `workspaceId` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useReviewTab/components/ChecksSection/ChecksSection.tsx:115: ChecksSection only hands `workspaceId` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useReviewTab/components/ChecksSection/ChecksSection.tsx:196: CheckRow only hands `workspaceId` down"
+   ],
+   "body": [
+    "ReviewTabContent ━▶ ChecksSection ━▶ CheckRow ━▶ CopyLogsButton"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/ChatSession/components/Transcript/components/TurnGroupSection/TurnGroupSection.tsx#TurnGroupSection.canForkToWorktree",
+   "title": "`canForkToWorktree` passes through 3 components that never use it",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/ChatSession/components/Transcript/components/TurnGroupSection/TurnGroupSection.tsx:131",
+   "notes": [
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/ChatSession/components/Transcript/components/TurnGroupSection/TurnGroupSection.tsx:131: TurnGroupSection only hands `canForkToWorktree` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/ChatSession/components/Transcript/components/TurnGroupSection/components/ItemRow/ItemRow.tsx:67: ItemRow only hands `canForkToWorktree` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/ChatSession/components/Transcript/components/AgentMessageRow/AgentMessageRow.tsx:54: AgentMessageRow only hands `canForkToWorktree` down"
+   ],
+   "body": [
+    "TurnGroupSection ━▶ ItemRow ━▶ AgentMessageRow ━▶ ReplyFooter"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/ChatSession/components/Transcript/components/TurnGroupSection/TurnGroupSection.tsx#TurnGroupSection.onFork",
+   "title": "`onFork` passes through 3 components that never use it",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/ChatSession/components/Transcript/components/TurnGroupSection/TurnGroupSection.tsx:137",
+   "notes": [
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/ChatSession/components/Transcript/components/TurnGroupSection/TurnGroupSection.tsx:137: TurnGroupSection only hands `onFork` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/ChatSession/components/Transcript/components/TurnGroupSection/components/ItemRow/ItemRow.tsx:70: ItemRow only hands `onFork` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/ChatSession/components/Transcript/components/AgentMessageRow/AgentMessageRow.tsx:57: AgentMessageRow only hands `onFork` down"
+   ],
+   "body": [
+    "TurnGroupSection ━▶ ItemRow ━▶ AgentMessageRow ━▶ ReplyFooter"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/FilesTreePane/FilesTreePane.tsx#FilesTreePane.onSearch",
+   "title": "`onSearch` passes through 3 components that never use it",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/FilesTreePane/FilesTreePane.tsx:21",
+   "notes": [
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/FilesTreePane/FilesTreePane.tsx:21: FilesTreePane only hands `onSearch` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/FileViewLayout/FileViewLayout.tsx:190: FileViewLayout only hands `onSearch` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/FileViewLayout/components/FileViewTree/FileViewTree.tsx:49: FileViewTree only hands `onSearch` down"
+   ],
+   "body": [
+    "FilesTreePane ━▶ FileViewLayout ━▶ FileViewTree ━▶ FilesTab"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/FilesTreePane/FilesTreePane.tsx#FilesTreePane.workspaceId",
+   "title": "`workspaceId` passes through 3 components that never use it",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/FilesTreePane/FilesTreePane.tsx:19",
+   "notes": [
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/FilesTreePane/FilesTreePane.tsx:19: FilesTreePane only hands `workspaceId` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/FileViewLayout/FileViewLayout.tsx:189: FileViewLayout only hands `workspaceId` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/FileViewLayout/components/FileViewTree/FileViewTree.tsx:41: FileViewTree only hands `workspaceId` down"
+   ],
+   "body": [
+    "FilesTreePane ━▶ FileViewLayout ━▶ FileViewTree ━▶ RepoPicker"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/MobilePane/components/LocalDevices/components/DeviceSession/DeviceSession.tsx#DeviceSession.workspaceId",
+   "title": "`workspaceId` passes through 4 components that never use it",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/MobilePane/components/LocalDevices/components/DeviceSession/DeviceSession.tsx:41",
+   "notes": [
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/MobilePane/components/LocalDevices/components/DeviceSession/DeviceSession.tsx:41: DeviceSession only hands `workspaceId` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/MobilePane/components/DeviceView/DeviceView.tsx:152: DeviceView only hands `workspaceId` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/MobilePane/components/DeviceView/components/ToolsPanel/ToolsPanel.tsx:55: ToolsPanel only hands `workspaceId` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/MobilePane/components/DeviceView/components/ToolsPanel/components/ScreenshotsSection/ScreenshotsSection.tsx:33: ScreenshotsSection only hands `workspaceId` down"
+   ],
+   "body": [
+    "DeviceSession ━▶ DeviceView ━▶ ToolsPanel ━▶ ScreenshotsSection ━▶ ScreenshotThumb"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/MobilePane/MobilePane.tsx#MobilePane.workspaceId",
+   "title": "`workspaceId` passes through 6 components that never use it",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/MobilePane/MobilePane.tsx:22",
+   "notes": [
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/MobilePane/MobilePane.tsx:22: MobilePane only hands `workspaceId` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/MobilePane/components/CloudSimulator/CloudSimulator.tsx:67: CloudSimulator only hands `workspaceId` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/MobilePane/components/CloudSimulator/components/RemoteSimulator/RemoteSimulator.tsx:36: RemoteSimulator only hands `workspaceId` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/MobilePane/components/DeviceView/DeviceView.tsx:152: DeviceView only hands `workspaceId` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/MobilePane/components/DeviceView/components/ToolsPanel/ToolsPanel.tsx:55: ToolsPanel only hands `workspaceId` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/MobilePane/components/DeviceView/components/ToolsPanel/components/ScreenshotsSection/ScreenshotsSection.tsx:33: ScreenshotsSection only hands `workspaceId` down"
+   ],
+   "body": [
+    "MobilePane ━▶ CloudSimulator ━▶ RemoteSimulator ━▶ DeviceView ━▶ ToolsPanel ━▶ ScreenshotsSection ━▶ ScreenshotThumb"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/mobile/screens/(authenticated)/(home)/home/components/HomeListItemView/HomeListItemView.tsx#HomeListItemView.card",
+   "title": "`card` passes through 3 components that never use it",
+   "at": "apps/mobile/screens/(authenticated)/(home)/home/components/HomeListItemView/HomeListItemView.tsx:161",
+   "notes": [
+    "apps/mobile/screens/(authenticated)/(home)/home/components/HomeListItemView/HomeListItemView.tsx:161: HomeListItemView only hands `card` down",
+    "apps/mobile/screens/(authenticated)/(home)/home/components/HomeListItemView/components/HostListRow/HostListRow.tsx:28: HostListRow only hands `card` down",
+    "apps/mobile/screens/(authenticated)/(home)/home/components/WorkspaceRow/WorkspaceRow.tsx:188: WorkspaceRow only hands `card` down"
+   ],
+   "body": [
+    "HomeListItemView ━▶ HostListRow ━▶ WorkspaceRow ━▶ WorkspaceRowFrame"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/panes/src/react/components/Workspace/components/Tab/Tab.tsx#Tab.registry",
+   "title": "`registry` passes through 3 components that never use it",
+   "at": "packages/panes/src/react/components/Workspace/components/Tab/Tab.tsx:343",
+   "notes": [
+    "packages/panes/src/react/components/Workspace/components/Tab/Tab.tsx:343: Tab only hands `registry` down",
+    "packages/panes/src/react/components/Workspace/components/Tab/Tab.tsx:300: LayoutNodeView only hands `registry` down",
+    "packages/panes/src/react/components/Workspace/components/Tab/Tab.tsx:133: SplitView only hands `registry` down"
+   ],
+   "body": [
+    "Tab ━▶ LayoutNodeView ━▶ SplitView ━▶ LayoutNodeView"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/panes/src/react/components/Workspace/Workspace.tsx#Workspace.contextMenuActions",
+   "title": "`contextMenuActions` passes through 4 components that never use it",
+   "at": "packages/panes/src/react/components/Workspace/Workspace.tsx:248",
+   "notes": [
+    "packages/panes/src/react/components/Workspace/Workspace.tsx:248: Workspace only hands `contextMenuActions` down",
+    "packages/panes/src/react/components/Workspace/components/Tab/Tab.tsx:345: Tab only hands `contextMenuActions` down",
+    "packages/panes/src/react/components/Workspace/components/Tab/Tab.tsx:302: LayoutNodeView only hands `contextMenuActions` down",
+    "packages/panes/src/react/components/Workspace/components/Tab/Tab.tsx:135: SplitView only hands `contextMenuActions` down"
+   ],
+   "body": [
+    "Workspace ━▶ Tab ━▶ LayoutNodeView ━▶ SplitView ━▶ LayoutNodeView"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/panes/src/react/components/Workspace/Workspace.tsx#Workspace.onPaneError",
+   "title": "`onPaneError` passes through 4 components that never use it",
+   "at": "packages/panes/src/react/components/Workspace/Workspace.tsx:249",
+   "notes": [
+    "packages/panes/src/react/components/Workspace/Workspace.tsx:249: Workspace only hands `onPaneError` down",
+    "packages/panes/src/react/components/Workspace/components/Tab/Tab.tsx:346: Tab only hands `onPaneError` down",
+    "packages/panes/src/react/components/Workspace/components/Tab/Tab.tsx:288: LayoutNodeView only hands `onPaneError` down",
+    "packages/panes/src/react/components/Workspace/components/Tab/components/Pane/Pane.tsx:360: Pane only hands `onPaneError` down"
+   ],
+   "body": [
+    "Workspace ━▶ Tab ━▶ LayoutNodeView ━▶ Pane ━▶ PaneErrorBoundary"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/panes/src/react/components/Workspace/Workspace.tsx#Workspace.paneActions",
+   "title": "`paneActions` passes through 4 components that never use it",
+   "at": "packages/panes/src/react/components/Workspace/Workspace.tsx:247",
+   "notes": [
+    "packages/panes/src/react/components/Workspace/Workspace.tsx:247: Workspace only hands `paneActions` down",
+    "packages/panes/src/react/components/Workspace/components/Tab/Tab.tsx:344: Tab only hands `paneActions` down",
+    "packages/panes/src/react/components/Workspace/components/Tab/Tab.tsx:301: LayoutNodeView only hands `paneActions` down",
+    "packages/panes/src/react/components/Workspace/components/Tab/Tab.tsx:134: SplitView only hands `paneActions` down"
+   ],
+   "body": [
+    "Workspace ━▶ Tab ━▶ LayoutNodeView ━▶ SplitView ━▶ LayoutNodeView"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/sdk/src/client.ts#Superset ~ packages/sdk/src/resources/agents.ts#Agents",
+   "title": "`Agents` and `Superset` know each other",
+   "at": "packages/sdk/src/resources/agents.ts:20",
+   "notes": [
+    "packages/sdk/src/resources/agents.ts:20: Agents uses Superset",
+    "packages/sdk/src/client.ts:1212: Superset uses Agents"
+   ],
+   "body": [
+    "Agents (packages/sdk/src/resources/agents.ts) ◀━━▶ Superset (packages/sdk/src/client.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/sdk/src/client.ts#Superset ~ packages/sdk/src/resources/tasks.ts#Tasks",
+   "title": "`Tasks` and `Superset` know each other",
+   "at": "packages/sdk/src/resources/tasks.ts:50",
+   "notes": [
+    "packages/sdk/src/resources/tasks.ts:50: Tasks uses Superset",
+    "packages/sdk/src/client.ts:1208: Superset uses Tasks"
+   ],
+   "body": [
+    "Tasks (packages/sdk/src/resources/tasks.ts) ◀━━▶ Superset (packages/sdk/src/client.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/sdk/src/client.ts#Superset ~ packages/sdk/src/resources/terminals.ts#Terminals",
+   "title": "`Terminals` and `Superset` know each other",
+   "at": "packages/sdk/src/resources/terminals.ts:18",
+   "notes": [
+    "packages/sdk/src/resources/terminals.ts:18: Terminals uses Superset",
+    "packages/sdk/src/client.ts:1214: Superset uses Terminals"
+   ],
+   "body": [
+    "Terminals (packages/sdk/src/resources/terminals.ts) ◀━━▶ Superset (packages/sdk/src/client.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/sdk/src/client.ts#Superset ~ packages/sdk/src/resources/workspaces.ts#Workspaces",
+   "title": "`Workspaces` and `Superset` know each other",
+   "at": "packages/sdk/src/resources/workspaces.ts:39",
+   "notes": [
+    "packages/sdk/src/resources/workspaces.ts:39: Workspaces uses Superset",
+    "packages/sdk/src/client.ts:1210: Superset uses Workspaces"
+   ],
+   "body": [
+    "Workspaces (packages/sdk/src/resources/workspaces.ts) ◀━━▶ Superset (packages/sdk/src/client.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/desktop/src/main/lib",
+   "title": "`apps/desktop/src/main/lib/` is wide: it holds 66 files and directories, more than 40",
+   "at": "apps/desktop/src/main/lib/adopt-desktop-install-list.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/desktop/src/renderer/components",
+   "title": "`apps/desktop/src/renderer/components/` is wide: it holds 51 files and directories, more than 40",
+   "at": "apps/desktop/src/renderer/components",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/desktop/src/renderer/hooks",
+   "title": "`apps/desktop/src/renderer/hooks/` is wide: it holds 55 files and directories, more than 40",
+   "at": "apps/desktop/src/renderer/hooks/useCopyToClipboard.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/desktop/src/renderer/lib",
+   "title": "`apps/desktop/src/renderer/lib/` is wide: it holds 57 files and directories, more than 40",
+   "at": "apps/desktop/src/renderer/lib/agent-launch-command.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/components",
+   "title": "`apps/desktop/src/renderer/routes/_authenticated/_dashboard/components/` is wide: it holds 101 files and directories, more than 40",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/components",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/hooks",
+   "title": "`apps/desktop/src/renderer/routes/_authenticated/_dashboard/hooks/` is wide: it holds 42 files and directories, more than 40",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/hooks",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks",
+   "title": "`apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/` is wide: it holds 51 files and directories, more than 40",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/components",
+   "title": "`apps/desktop/src/renderer/routes/_authenticated/components/` is wide: it holds 52 files and directories, more than 40",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/components",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/desktop/src/renderer/stores",
+   "title": "`apps/desktop/src/renderer/stores/` is wide: it holds 59 files and directories, more than 40",
+   "at": "apps/desktop/src/renderer/stores/add-repository-modal.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/marketing/src/app/[lang]",
+   "title": "`apps/marketing/src/app/[lang]/` is wide: it holds 42 files and directories, more than 40",
+   "at": "apps/marketing/src/app/[lang]/layout.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/marketing/src/app/[lang]/components",
+   "title": "`apps/marketing/src/app/[lang]/components/` is wide: it holds 61 files and directories, more than 40",
+   "at": "apps/marketing/src/app/[lang]/components",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/mobile/components/ai-elements",
+   "title": "`apps/mobile/components/ai-elements/` is wide: it holds 54 files and directories, more than 40",
+   "at": "apps/mobile/components/ai-elements/agent.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/agent-setup/src",
+   "title": "`packages/agent-setup/src/` is wide: it holds 49 files and directories, more than 40",
+   "at": "packages/agent-setup/src/agent-setup-targets.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/shared/src",
+   "title": "`packages/shared/src/` is wide: it holds 145 files and directories, more than 40",
+   "at": "packages/shared/src/account-labels.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/trpc/src/router",
+   "title": "`packages/trpc/src/router/` is wide: it holds 41 files and directories, more than 40",
+   "at": "packages/trpc/src/router",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

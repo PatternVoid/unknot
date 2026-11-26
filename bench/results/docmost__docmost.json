@@ -1,0 +1,582 @@
+{
+ "repo": "docmost/docmost",
+ "stars": 22429,
+ "sizeKb": 27763,
+ "created": "2023-08-03",
+ "pushed": "2026-11-25",
+ "desc": "Docmost is an open-source collaborative wiki and documentation software. It is an open-source alternative to Confluence and Notion.",
+ "measuredAt": "2026-11-26T08:36:20.420Z",
+ "commit": "1f5e550518fcffa996ebc91939bc8639e171da2b",
+ "seconds": 9.2,
+ "files": 1808,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "apps/server/src/core/integration/registry/integration-provider.interface.ts#IntegrationProvider.definition",
+   "title": "`IntegrationProvider.definition` is changed outside `IntegrationProvider`: 1 file in 1 module",
+   "at": "apps/server/src/core/integration/registry/integration-provider.interface.ts:204",
+   "notes": [
+    "apps/server/src/core/integration/registry/integration-registry.ts:22"
+   ],
+   "body": [
+    "IntegrationProvider.definition ◀━ apps/server/src/core/integration/registry"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/editor-ext/src/lib/prosemirror-docx/serializer.ts#DocxSerializerStateAsync.$footnoteCounter",
+   "title": "`DocxSerializerStateAsync.$footnoteCounter` is changed outside `DocxSerializerStateAsync`: 1 file in 1 module",
+   "at": "packages/editor-ext/src/lib/prosemirror-docx/serializer.ts:837",
+   "notes": [
+    "packages/editor-ext/src/lib/prosemirror-docx/schema.ts:288"
+   ],
+   "body": [
+    "DocxSerializerStateAsync.$footnoteCounter ◀━ packages/editor-ext/src/lib/prosemirror-docx",
+    "also changed outside: current, footnotes",
+    "kept: nodes, options, marks, children, sections, currentSectionIndex, numbering, nextRunOpts, currentLink, nextParentParagraphOpts, currentNumbering, numberedListDepth"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/editor-ext/src/lib/prosemirror-docx/serializer.ts#DocxSerializerStateAsync.current",
+   "title": "`DocxSerializerStateAsync.current` is changed outside `DocxSerializerStateAsync`: 1 file in 1 module",
+   "at": "packages/editor-ext/src/lib/prosemirror-docx/serializer.ts:542",
+   "notes": [
+    "packages/editor-ext/src/lib/prosemirror-docx/schema.ts:86"
+   ],
+   "body": [
+    "DocxSerializerStateAsync.current ◀━ packages/editor-ext/src/lib/prosemirror-docx",
+    "also changed outside: $footnoteCounter, footnotes",
+    "kept: nodes, options, marks, children, sections, currentSectionIndex, numbering, nextRunOpts, currentLink, nextParentParagraphOpts, currentNumbering, numberedListDepth"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/editor-ext/src/lib/prosemirror-docx/serializer.ts#DocxSerializerStateAsync.footnotes",
+   "title": "`DocxSerializerStateAsync.footnotes` is changed outside `DocxSerializerStateAsync`: 1 file in 1 module",
+   "at": "packages/editor-ext/src/lib/prosemirror-docx/serializer.ts:538",
+   "notes": [
+    "packages/editor-ext/src/lib/prosemirror-docx/schema.ts:292"
+   ],
+   "body": [
+    "DocxSerializerStateAsync.footnotes ◀━ packages/editor-ext/src/lib/prosemirror-docx",
+    "also changed outside: current, $footnoteCounter",
+    "kept: nodes, options, marks, children, sections, currentSectionIndex, numbering, nextRunOpts, currentLink, nextParentParagraphOpts, currentNumbering, numberedListDepth"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/server/src/core/group/services/group-user.service.ts#GroupUserService->GroupService",
+   "title": "`GroupUserService` reaches `GroupService` through forwardRef: the two depend on each other",
+   "at": "apps/server/src/core/group/services/group-user.service.ts:36",
+   "notes": [],
+   "body": [
+    "GroupUserService ◀━━▶ GroupService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/server/src/core/group/services/group.service.ts#GroupService->GroupUserService",
+   "title": "`GroupService` reaches `GroupUserService` through forwardRef: the two depend on each other",
+   "at": "apps/server/src/core/group/services/group.service.ts:31",
+   "notes": [],
+   "body": [
+    "GroupService ◀━━▶ GroupUserService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/client/src/components/ui/destination-picker/page-children.tsx <-> apps/client/src/components/ui/destination-picker/page-row.tsx",
+   "title": "2 files import each other",
+   "at": "apps/client/src/components/ui/destination-picker/page-children.tsx",
+   "notes": [
+    "apps/client/src/components/ui/destination-picker/page-children.tsx imports apps/client/src/components/ui/destination-picker/page-row.tsx",
+    "apps/client/src/components/ui/destination-picker/page-row.tsx imports apps/client/src/components/ui/destination-picker/page-children.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/client/src/ee/api-key/components/create-api-key-modal.tsx <-> apps/client/src/ee/api-key/components/revoke-api-key-modal.tsx <-> apps/client/src/ee/api-key/components/update-api-key-modal.tsx <-> apps/client/src/ee/api-key/index.ts <-> apps/client/src/ee/api-key/queries/api-key-query.ts",
+   "title": "5 files import each other",
+   "at": "apps/client/src/ee/api-key/components/create-api-key-modal.tsx",
+   "notes": [
+    "apps/client/src/ee/api-key/components/create-api-key-modal.tsx imports apps/client/src/ee/api-key/queries/api-key-query.ts",
+    "apps/client/src/ee/api-key/queries/api-key-query.ts imports apps/client/src/ee/api-key/index.ts",
+    "apps/client/src/ee/api-key/index.ts imports apps/client/src/ee/api-key/components/create-api-key-modal.tsx"
+   ],
+   "body": [
+    "in the cycle: apps/client/src/ee/api-key/components/create-api-key-modal.tsx, apps/client/src/ee/api-key/components/revoke-api-key-modal.tsx, apps/client/src/ee/api-key/components/update-api-key-modal.tsx, apps/client/src/ee/api-key/index.ts, apps/client/src/ee/api-key/queries/api-key-query.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/client/src/ee/base/components/row-detail-modal/fields/detail-field.tsx <-> apps/client/src/ee/base/components/row-detail-modal/fields/field-cell-adapter.tsx <-> apps/client/src/ee/base/components/row-detail-modal/fields/field-choice.tsx <-> apps/client/src/ee/base/components/row-detail-modal/fields/field-date.tsx <-> apps/client/src/ee/base/components/row-detail-modal/fields/field-long-text.tsx <-> apps/client/src/ee/base/components/row-detail-modal/fields/field-number.tsx <-> apps/client/src/ee/base/components/row-detail-modal/fields/field-text.tsx",
+   "title": "7 files import each other",
+   "at": "apps/client/src/ee/base/components/row-detail-modal/fields/detail-field.tsx",
+   "notes": [
+    "apps/client/src/ee/base/components/row-detail-modal/fields/detail-field.tsx imports apps/client/src/ee/base/components/row-detail-modal/fields/field-text.tsx",
+    "apps/client/src/ee/base/components/row-detail-modal/fields/field-text.tsx imports apps/client/src/ee/base/components/row-detail-modal/fields/detail-field.tsx"
+   ],
+   "body": [
+    "in the cycle: apps/client/src/ee/base/components/row-detail-modal/fields/detail-field.tsx, apps/client/src/ee/base/components/row-detail-modal/fields/field-cell-adapter.tsx, apps/client/src/ee/base/components/row-detail-modal/fields/field-choice.tsx, apps/client/src/ee/base/components/row-detail-modal/fields/field-date.tsx, apps/client/src/ee/base/components/row-detail-modal/fields/field-long-text.tsx, apps/client/src/ee/base/components/row-detail-modal/fields/field-number.tsx, apps/client/src/ee/base/components/row-detail-modal/fields/field-text.tsx"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/client/src/ee/mfa/components/mfa-backup-codes-modal.tsx <-> apps/client/src/ee/mfa/components/mfa-challenge.tsx <-> apps/client/src/ee/mfa/components/mfa-disable-modal.tsx <-> apps/client/src/ee/mfa/components/mfa-settings.tsx <-> apps/client/src/ee/mfa/components/mfa-setup-modal.tsx <-> apps/client/src/ee/mfa/hooks/use-mfa-page-protection.ts <-> apps/client/src/ee/mfa/index.ts <-> apps/client/src/ee/mfa/pages/mfa-challenge-page.tsx <-> apps/client/src/ee/mfa/pages/mfa-setup-required-page.tsx",
+   "title": "9 files import each other",
+   "at": "apps/client/src/ee/mfa/components/mfa-backup-codes-modal.tsx",
+   "notes": [
+    "apps/client/src/ee/mfa/components/mfa-backup-codes-modal.tsx imports apps/client/src/ee/mfa/index.ts",
+    "apps/client/src/ee/mfa/index.ts imports apps/client/src/ee/mfa/components/mfa-backup-codes-modal.tsx"
+   ],
+   "body": [
+    "in the cycle: apps/client/src/ee/mfa/components/mfa-backup-codes-modal.tsx, apps/client/src/ee/mfa/components/mfa-challenge.tsx, apps/client/src/ee/mfa/components/mfa-disable-modal.tsx, apps/client/src/ee/mfa/components/mfa-settings.tsx, apps/client/src/ee/mfa/components/mfa-setup-modal.tsx, apps/client/src/ee/mfa/hooks/use-mfa-page-protection.ts, apps/client/src/ee/mfa/index.ts, and 2 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/client/src/ee/page-permission/components/page-permission-list.tsx <-> apps/client/src/ee/page-permission/components/page-permission-tab.tsx <-> apps/client/src/ee/page-permission/components/page-share-modal.tsx <-> apps/client/src/ee/page-permission/index.ts",
+   "title": "4 files import each other",
+   "at": "apps/client/src/ee/page-permission/components/page-permission-list.tsx",
+   "notes": [
+    "apps/client/src/ee/page-permission/components/page-permission-list.tsx imports apps/client/src/ee/page-permission/index.ts",
+    "apps/client/src/ee/page-permission/index.ts imports apps/client/src/ee/page-permission/components/page-permission-list.tsx"
+   ],
+   "body": [
+    "in the cycle: apps/client/src/ee/page-permission/components/page-permission-list.tsx, apps/client/src/ee/page-permission/components/page-permission-tab.tsx, apps/client/src/ee/page-permission/components/page-share-modal.tsx, apps/client/src/ee/page-permission/index.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/server/src/core/group/services/group-user.service.ts <-> apps/server/src/core/group/services/group.service.ts",
+   "title": "2 files import each other",
+   "at": "apps/server/src/core/group/services/group-user.service.ts",
+   "notes": [
+    "apps/server/src/core/group/services/group-user.service.ts imports apps/server/src/core/group/services/group.service.ts",
+    "apps/server/src/core/group/services/group.service.ts imports apps/server/src/core/group/services/group-user.service.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/editor-ext/src/lib/comment/comment-decoration.ts <-> packages/editor-ext/src/lib/comment/comment.ts",
+   "title": "2 files import each other",
+   "at": "packages/editor-ext/src/lib/comment/comment-decoration.ts",
+   "notes": [
+    "packages/editor-ext/src/lib/comment/comment-decoration.ts imports packages/editor-ext/src/lib/comment/comment.ts",
+    "packages/editor-ext/src/lib/comment/comment.ts imports packages/editor-ext/src/lib/comment/comment-decoration.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/client/src/components/common <-> apps/client/src/ee/announcement/components <-> apps/client/src/ee/announcement/queries <-> apps/client/src/ee/components <-> apps/client/src/features/auth/components",
+   "title": "5 modules import each other; 2 imports go against the layers",
+   "at": "apps/client/src/ee/announcement/queries/announcement-query.ts",
+   "notes": [
+    "upward import: apps/client/src/ee/announcement/queries/announcement-query.ts -> apps/client/src/ee/announcement/components/announcement-conflict-summary.tsx",
+    "upward import: apps/client/src/ee/components/cloud-login-form.tsx -> apps/client/src/features/auth/components/auth-layout.tsx"
+   ],
+   "body": [
+    "layers, lowest first: apps/client/src/ee/components ◀ apps/client/src/components/common ◀ apps/client/src/ee/announcement/queries ◀ apps/client/src/ee/announcement/components ◀ apps/client/src/features/auth/components"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/client/src/ee/ai-chat/components <-> apps/client/src/ee/base/components <-> apps/client/src/ee/template/components <-> apps/client/src/features/comment/components <-> apps/client/src/features/editor <-> apps/client/src/features/editor/components/base-embed <-> apps/client/src/features/editor/components/common <-> apps/client/src/features/editor/components/drawio <-> apps/client/src/features/editor/components/embed <-> apps/client/src/features/editor/components/excalidraw <-> apps/client/src/features/editor/components/image <-> apps/client/src/features/editor/components/integration-link <-> apps/client/src/features/editor/components/link <-> apps/client/src/features/editor/components/microsoft <-> apps/client/src/features/editor/components/pages-by-label <-> apps/client/src/features/editor/components/pdf <-> apps/client/src/features/editor/components/recently-updated <-> apps/client/src/features/editor/components/slash-menu <-> apps/client/src/features/editor/components/subpages <-> apps/client/src/features/editor/components/transclusion <-> apps/client/src/features/editor/components/video <-> apps/client/src/features/editor/extensions <-> apps/client/src/features/home/components <-> apps/client/src/features/microsoft/picker <-> apps/client/src/features/page/trash/components <-> apps/client/src/features/public-space/components <-> apps/client/src/features/search/components <-> apps/client/src/features/space/components",
+   "title": "28 modules import each other; 18 imports go against the layers",
+   "at": "apps/client/src/ee/base/components/base-view.tsx",
+   "notes": [
+    "upward import: apps/client/src/ee/base/components/base-view.tsx -> apps/client/src/features/page/trash/components/deleted-page-banner.tsx",
+    "upward import: apps/client/src/features/editor/full-editor.tsx -> apps/client/src/features/page/trash/components/deleted-page-banner.tsx",
+    "upward import: apps/client/src/features/editor/full-editor.tsx -> apps/client/src/features/space/components/space-archived-notice.tsx",
+    "upward import: apps/client/src/features/editor/components/base-embed/base-paste-menu.tsx -> apps/client/src/features/editor/extensions/base-paste-menu.ts",
+    "upward import: apps/client/src/features/editor/components/common/editor-paste-handler.tsx -> apps/client/src/features/editor/components/image/upload-image-action.tsx",
+    "upward import: apps/client/src/features/editor/components/common/editor-paste-handler.tsx -> apps/client/src/features/editor/components/video/upload-video-action.tsx",
+    "upward import: apps/client/src/features/editor/components/common/editor-paste-handler.tsx -> apps/client/src/features/editor/components/pdf/upload-pdf-action.tsx",
+    "upward import: apps/client/src/features/editor/components/common/editor-paste-handler.tsx -> apps/client/src/features/editor/components/link/internal-link-paste.ts",
+    "upward import: apps/client/src/features/editor/components/common/editor-paste-handler.tsx -> apps/client/src/features/editor/extensions/integration-paste-menu.ts",
+    "upward import: apps/client/src/features/editor/components/common/editor-paste-handler.tsx -> apps/client/src/features/editor/components/integration-link/integration-display.ts",
+    "upward import: apps/client/src/features/editor/components/integration-link/integration-paste-menu.tsx -> apps/client/src/features/editor/extensions/integration-paste-menu.ts",
+    "upward import: apps/client/src/features/editor/components/slash-menu/menu-items.ts -> apps/client/src/features/editor/components/base-embed/insert-base-embed.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/client/src/features/editor/components/common ◀ apps/client/src/features/editor/components/drawio ◀ apps/client/src/features/editor/components/embed ◀ apps/client/src/features/editor/components/excalidraw ◀ apps/client/src/features/editor/components/image ◀ apps/client/src/features/editor/components/pages-by-label ◀ apps/client/src/features/editor/components/pdf ◀ apps/client/src/features/editor/components/recently-updated ◀ apps/client/src/features/editor/components/subpages ◀ apps/client/src/features/editor/components/video ◀ apps/client/src/features/editor/components/integration-link ◀ apps/client/src/features/editor/components/slash-menu ◀ apps/client/src/ee/base/components ◀ apps/client/src/features/editor/components/base-embed ◀ apps/client/src/features/editor/components/microsoft ◀ apps/client/src/features/microsoft/picker ◀ apps/client/src/features/editor/components/transclusion ◀ apps/client/src/features/editor/extensions ◀ apps/client/src/ee/ai-chat/components ◀ apps/client/src/ee/template/components ◀ apps/client/src/features/comment/components ◀ apps/client/src/features/editor/components/link ◀ apps/client/src/features/home/components ◀ apps/client/src/features/public-space/components ◀ apps/client/src/features/editor ◀ apps/client/src/features/page/trash/components ◀ apps/client/src/features/space/components ◀ apps/client/src/features/search/components"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/client/src/ee/base/components/calendar <-> apps/client/src/ee/base/components/cells <-> apps/client/src/ee/base/components/date-picker <-> apps/client/src/ee/base/components/form <-> apps/client/src/ee/base/components/formula <-> apps/client/src/ee/base/components/grid <-> apps/client/src/ee/base/components/kanban <-> apps/client/src/ee/base/components/kanban/card-field <-> apps/client/src/ee/base/components/property <-> apps/client/src/ee/base/components/row-detail-modal <-> apps/client/src/ee/base/components/views <-> apps/client/src/ee/base/csv-import <-> apps/client/src/ee/base/formatters <-> apps/client/src/ee/base/hooks <-> apps/client/src/ee/base/property-types <-> apps/client/src/ee/base/queries <-> apps/client/src/ee/base/reference <-> apps/client/src/ee/base/services",
+   "title": "18 modules import each other; 31 imports go against the layers",
+   "at": "apps/client/src/ee/base/components/cells/cell-long-text.tsx",
+   "notes": [
+    "upward import: apps/client/src/ee/base/components/cells/cell-long-text.tsx -> apps/client/src/ee/base/formatters/cell-formatters.ts",
+    "upward import: apps/client/src/ee/base/components/cells/cell-date.tsx -> apps/client/src/ee/base/components/date-picker/date-value-picker.tsx",
+    "upward import: apps/client/src/ee/base/components/cells/cell-date.tsx -> apps/client/src/ee/base/property-types/property-type.registry.tsx",
+    "upward import: apps/client/src/ee/base/components/property/choice-editor.tsx -> apps/client/src/ee/base/components/grid/base-drop-edge-indicator.tsx",
+    "upward import: apps/client/src/ee/base/components/property/property-options.tsx -> apps/client/src/ee/base/components/views/filter-person-input.tsx",
+    "upward import: apps/client/src/ee/base/hooks/use-base-table.ts -> apps/client/src/ee/base/property-types/property-type.registry.tsx",
+    "upward import: apps/client/src/ee/base/hooks/use-csv-import.ts -> apps/client/src/ee/base/services/base-service.ts",
+    "upward import: apps/client/src/ee/base/property-types/property-type.registry.tsx -> apps/client/src/ee/base/components/property/choice-editor.tsx",
+    "upward import: apps/client/src/ee/base/services/calendar-adapter.ts -> apps/client/src/ee/base/components/date-picker/date-edit.ts",
+    "upward import: apps/client/src/ee/base/queries/base-row-query.ts -> apps/client/src/ee/base/reference/reference-store.ts",
+    "upward import: apps/client/src/ee/base/queries/calendar-window-query.ts -> apps/client/src/ee/base/reference/reference-store.ts",
+    "upward import: apps/client/src/ee/base/hooks/use-row-autoscroll.ts -> apps/client/src/ee/base/components/grid/grid-row.tsx"
+   ],
+   "body": [
+    "layers, lowest first: apps/client/src/ee/base/hooks ◀ apps/client/src/ee/base/queries ◀ apps/client/src/ee/base/components/formula ◀ apps/client/src/ee/base/reference ◀ apps/client/src/ee/base/components/cells ◀ apps/client/src/ee/base/formatters ◀ apps/client/src/ee/base/components/kanban/card-field ◀ apps/client/src/ee/base/property-types ◀ apps/client/src/ee/base/csv-import ◀ apps/client/src/ee/base/services ◀ apps/client/src/ee/base/components/property ◀ apps/client/src/ee/base/components/grid ◀ apps/client/src/ee/base/components/form ◀ apps/client/src/ee/base/components/kanban ◀ apps/client/src/ee/base/components/row-detail-modal ◀ apps/client/src/ee/base/components/calendar ◀ apps/client/src/ee/base/components/views ◀ apps/client/src/ee/base/components/date-picker"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/client/src/features/page/components <-> apps/client/src/features/page/tree/components <-> apps/client/src/features/space/components/sidebar",
+   "title": "3 modules import each other; 2 imports go against the layers",
+   "at": "apps/client/src/features/page/components/move-page-modal.tsx",
+   "notes": [
+    "upward import: apps/client/src/features/page/components/move-page-modal.tsx -> apps/client/src/features/space/components/sidebar/space-select.tsx",
+    "upward import: apps/client/src/features/page/components/copy-page-modal.tsx -> apps/client/src/features/space/components/sidebar/space-select.tsx"
+   ],
+   "body": [
+    "layers, lowest first: apps/client/src/features/page/components ◀ apps/client/src/features/page/tree/components ◀ apps/client/src/features/space/components/sidebar"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/client/src/features/page/queries <-> apps/client/src/features/space/queries <-> apps/client/src/features/websocket",
+   "title": "3 modules import each other; 1 import goes against the layers",
+   "at": "apps/client/src/features/page/queries/page-query.ts",
+   "notes": [
+    "upward import: apps/client/src/features/page/queries/page-query.ts -> apps/client/src/features/websocket/use-query-emit.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/client/src/features/page/queries ◀ apps/client/src/features/space/queries ◀ apps/client/src/features/websocket"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/client/src/features/public-space/components/docs <-> apps/client/src/features/public-space/hooks",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/client/src/features/public-space/hooks/use-docs-current-page.ts",
+   "notes": [
+    "upward import: apps/client/src/features/public-space/hooks/use-docs-current-page.ts -> apps/client/src/features/public-space/components/docs/docs-surface-context.tsx"
+   ],
+   "body": [
+    "layers, lowest first: apps/client/src/features/public-space/hooks ◀ apps/client/src/features/public-space/components/docs"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/server/src/collaboration <-> apps/server/src/collaboration/services <-> apps/server/src/common/helpers/prosemirror <-> apps/server/src/core/attachment <-> apps/server/src/core/auth <-> apps/server/src/core/auth/services <-> apps/server/src/core/page/transclusion <-> apps/server/src/core/session <-> apps/server/src/core/space/services <-> apps/server/src/core/user <-> apps/server/src/core/workspace <-> apps/server/src/core/workspace/services <-> apps/server/src/database/repos/attachment <-> apps/server/src/integrations/export <-> apps/server/src/ws",
+   "title": "15 modules import each other; 9 imports go against the layers",
+   "at": "apps/server/src/common/helpers/prosemirror/utils.ts",
+   "notes": [
+    "upward import: apps/server/src/common/helpers/prosemirror/utils.ts -> apps/server/src/integrations/export/utils.ts",
+    "upward import: apps/server/src/core/attachment/attachment.controller.ts -> apps/server/src/database/repos/attachment/attachment.repo.ts",
+    "upward import: apps/server/src/core/auth/auth.controller.ts -> apps/server/src/core/session/session.service.ts",
+    "upward import: apps/server/src/core/auth/auth.module.ts -> apps/server/src/core/workspace/workspace.module.ts",
+    "upward import: apps/server/src/core/auth/services/signup.service.ts -> apps/server/src/core/workspace/services/workspace.service.ts",
+    "upward import: apps/server/src/core/auth/services/auth.service.ts -> apps/server/src/core/session/session.service.ts",
+    "upward import: apps/server/src/ws/ws.gateway.ts -> apps/server/src/core/auth/services/token.service.ts",
+    "upward import: apps/server/src/collaboration/collaboration.module.ts -> apps/server/src/core/page/transclusion/transclusion.service.ts",
+    "upward import: apps/server/src/collaboration/collaboration.module.ts -> apps/server/src/core/page/transclusion/transclusion.module.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/server/src/core/auth ◀ apps/server/src/core/user ◀ apps/server/src/core/workspace ◀ apps/server/src/ws ◀ apps/server/src/collaboration ◀ apps/server/src/common/helpers/prosemirror ◀ apps/server/src/collaboration/services ◀ apps/server/src/core/space/services ◀ apps/server/src/integrations/export ◀ apps/server/src/core/auth/services ◀ apps/server/src/core/session ◀ apps/server/src/core/workspace/services ◀ apps/server/src/core/attachment ◀ apps/server/src/database/repos/attachment ◀ apps/server/src/core/page/transclusion"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/server/src/core/label <-> apps/server/src/database/repos/label <-> apps/server/src/database/repos/page",
+   "title": "3 modules import each other; 2 imports go against the layers",
+   "at": "apps/server/src/database/repos/label/label.repo.ts",
+   "notes": [
+    "upward import: apps/server/src/database/repos/label/label.repo.ts -> apps/server/src/core/label/utils.ts",
+    "upward import: apps/server/src/database/repos/page/recently-updated-filter.ts -> apps/server/src/core/label/utils.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/server/src/database/repos/page ◀ apps/server/src/database/repos/label ◀ apps/server/src/core/label"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/server/src/core/notification <-> apps/server/src/database/repos/notification",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/server/src/core/notification/notification.service.ts",
+   "notes": [
+    "upward import: apps/server/src/core/notification/notification.service.ts -> apps/server/src/database/repos/notification/notification.repo.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/server/src/core/notification ◀ apps/server/src/database/repos/notification"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/server/src/core/page <-> apps/server/src/core/share",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/server/src/core/page/page.module.ts",
+   "notes": [
+    "upward import: apps/server/src/core/page/page.module.ts -> apps/server/src/core/share/share.module.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/server/src/core/page ◀ apps/server/src/core/share"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/client/src/components/ui/destination-picker/destination-picker-modal.tsx#DestinationPickerModal.excludePageId",
+   "title": "`excludePageId` passes through 4 components that never use it",
+   "at": "apps/client/src/components/ui/destination-picker/destination-picker-modal.tsx:49",
+   "notes": [
+    "apps/client/src/components/ui/destination-picker/destination-picker-modal.tsx:49: DestinationPickerModal only hands `excludePageId` down",
+    "apps/client/src/components/ui/destination-picker/destination-picker.tsx:229: DestinationPicker only hands `excludePageId` down",
+    "apps/client/src/components/ui/destination-picker/space-row.tsx:124: SpaceRow only hands `excludePageId` down",
+    "apps/client/src/components/ui/destination-picker/page-children.tsx:72: PageChildren only hands `excludePageId` down"
+   ],
+   "body": [
+    "DestinationPickerModal ━▶ DestinationPicker ━▶ SpaceRow ━▶ PageChildren ━▶ PageRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/client/src/components/ui/destination-picker/destination-picker-modal.tsx#DestinationPickerModal.pageLimit",
+   "title": "`pageLimit` passes through 3 components that never use it",
+   "at": "apps/client/src/components/ui/destination-picker/destination-picker-modal.tsx:50",
+   "notes": [
+    "apps/client/src/components/ui/destination-picker/destination-picker-modal.tsx:50: DestinationPickerModal only hands `pageLimit` down",
+    "apps/client/src/components/ui/destination-picker/destination-picker.tsx:227: DestinationPicker only hands `pageLimit` down",
+    "apps/client/src/components/ui/destination-picker/space-row.tsx:122: SpaceRow only hands `limit` down"
+   ],
+   "body": [
+    "DestinationPickerModal ━▶ DestinationPicker ━▶ SpaceRow ━▶ PageChildren"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/client/src/ee/base/components/base-table.tsx#BaseTable.onColumnReorder",
+   "title": "`onColumnReorder` passes through 3 components that never use it",
+   "at": "apps/client/src/ee/base/components/base-table.tsx:60",
+   "notes": [
+    "apps/client/src/ee/base/components/base-table.tsx:60: BaseTable only hands `onColumnReorder` down",
+    "apps/client/src/ee/base/components/grid/grid-container.tsx:509: GridContainer only hands `onColumnReorder` down",
+    "apps/client/src/ee/base/components/grid/grid-header.tsx:52: GridHeader only hands `onColumnReorder` down"
+   ],
+   "body": [
+    "BaseTable ━▶ GridContainer ━▶ GridHeader ━▶ GridHeaderCell"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/client/src/ee/base/components/form/form-builder.tsx#FormBuilder.users",
+   "title": "`users` passes through 3 components that never use it",
+   "at": "apps/client/src/ee/base/components/form/form-builder.tsx:181",
+   "notes": [
+    "apps/client/src/ee/base/components/form/form-builder.tsx:181: FormBuilder only hands `users` down",
+    "apps/client/src/ee/base/components/form/form-builder-question.tsx:218: FormBuilderQuestion only hands `users` down",
+    "apps/client/src/ee/base/components/form/form-field-control.tsx:416: FormFieldControl only hands `users` down"
+   ],
+   "body": [
+    "FormBuilder ━▶ FormBuilderQuestion ━▶ FormFieldControl ━▶ FormPersonPicker"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/client/src/ee/base/components/form/form-fill.tsx#FormFill.users",
+   "title": "`users` passes through 3 components that never use it",
+   "at": "apps/client/src/ee/base/components/form/form-fill.tsx:332",
+   "notes": [
+    "apps/client/src/ee/base/components/form/form-fill.tsx:332: FormFill only hands `users` down",
+    "apps/client/src/ee/base/components/form/form-fill.tsx:415: FormQuestion only hands `users` down",
+    "apps/client/src/ee/base/components/form/form-field-control.tsx:416: FormFieldControl only hands `users` down"
+   ],
+   "body": [
+    "FormFill ━▶ FormQuestion ━▶ FormFieldControl ━▶ FormPersonPicker"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/client/src/ee/base/components/property/property-options.tsx#PropertyOptions.dropdownPortalTarget",
+   "title": "`dropdownPortalTarget` passes through 6 components that never use it",
+   "at": "apps/client/src/ee/base/components/property/property-options.tsx:72",
+   "notes": [
+    "apps/client/src/ee/base/components/property/property-options.tsx:72: PropertyOptions only hands `dropdownPortalTarget` down",
+    "apps/client/src/ee/base/components/property/property-options.tsx:290: SelectOptions only hands `dropdownPortalTarget` down",
+    "apps/client/src/ee/base/components/property/choice-editor.tsx:277: ChoiceEditor only hands `dropdownPortalTarget` down",
+    "apps/client/src/ee/base/components/property/choice-editor.tsx:415: StatusChoiceList only hands `dropdownPortalTarget` down",
+    "apps/client/src/ee/base/components/property/choice-editor.tsx:479: CategorySection only hands `dropdownPortalTarget` down",
+    "apps/client/src/ee/base/components/property/choice-editor.tsx:595: SortableChoiceRow only hands `dropdownPortalTarget` down"
+   ],
+   "body": [
+    "PropertyOptions ━▶ SelectOptions ━▶ ChoiceEditor ━▶ StatusChoiceList ━▶ CategorySection ━▶ SortableChoiceRow ━▶ ColorDot"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "apps/server/src/core/watcher/watcher.service.ts",
+   "title": "`apps/server/src/core/watcher/watcher.service.ts` has 7 functions that only pass their arguments on",
+   "at": "apps/server/src/core/watcher/watcher.service.ts:57",
+   "notes": [
+    "apps/server/src/core/watcher/watcher.service.ts:57: WatcherService.unwatchPage ━▶ this.watcherRepo.mute (apps/server/src/database/repos/watcher/watcher.repo.ts)",
+    "apps/server/src/core/watcher/watcher.service.ts:66: WatcherService.isWatchingPage ━▶ this.watcherRepo.isWatching (apps/server/src/database/repos/watcher/watcher.repo.ts)",
+    "apps/server/src/core/watcher/watcher.service.ts:87: WatcherService.unwatchSpace ━▶ this.watcherRepo.deleteSpaceWatch (apps/server/src/database/repos/watcher/watcher.repo.ts)",
+    "apps/server/src/core/watcher/watcher.service.ts:109: WatcherService.isWatchingSpace ━▶ this.watcherRepo.isWatchingSpace (apps/server/src/database/repos/watcher/watcher.repo.ts)",
+    "apps/server/src/core/watcher/watcher.service.ts:113: WatcherService.getPageWatchers ━▶ this.watcherRepo.findPageWatchers (apps/server/src/database/repos/watcher/watcher.repo.ts)",
+    "apps/server/src/core/watcher/watcher.service.ts:117: WatcherService.getPageWatcherIds ━▶ this.watcherRepo.getPageWatcherIds (apps/server/src/database/repos/watcher/watcher.repo.ts)",
+    "apps/server/src/core/watcher/watcher.service.ts:124: WatcherService.countPageWatchers ━▶ this.watcherRepo.countPageWatchers (apps/server/src/database/repos/watcher/watcher.repo.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "apps/server/src/integrations/storage/storage.service.ts",
+   "title": "`apps/server/src/integrations/storage/storage.service.ts` has 7 functions that only pass their arguments on",
+   "at": "apps/server/src/integrations/storage/storage.service.ts:28",
+   "notes": [
+    "apps/server/src/integrations/storage/storage.service.ts:28: StorageService.read ━▶ this.storageDriver.read (apps/server/src/integrations/storage/interfaces/storage-driver.interface.ts)",
+    "apps/server/src/integrations/storage/storage.service.ts:32: StorageService.readStream ━▶ this.storageDriver.readStream (apps/server/src/integrations/storage/interfaces/storage-driver.interface.ts)",
+    "apps/server/src/integrations/storage/storage.service.ts:36: StorageService.readRangeStream ━▶ this.storageDriver.readRangeStream (apps/server/src/integrations/storage/interfaces/storage-driver.interface.ts)",
+    "apps/server/src/integrations/storage/storage.service.ts:43: StorageService.exists ━▶ this.storageDriver.exists (apps/server/src/integrations/storage/interfaces/storage-driver.interface.ts)",
+    "apps/server/src/integrations/storage/storage.service.ts:47: StorageService.getSignedUrl ━▶ this.storageDriver.getSignedUrl (apps/server/src/integrations/storage/interfaces/storage-driver.interface.ts)",
+    "apps/server/src/integrations/storage/storage.service.ts:51: StorageService.getUrl ━▶ this.storageDriver.getUrl (apps/server/src/integrations/storage/interfaces/storage-driver.interface.ts)",
+    "apps/server/src/integrations/storage/storage.service.ts:55: StorageService.delete ━▶ this.storageDriver.delete (apps/server/src/integrations/storage/interfaces/storage-driver.interface.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "apps/server/src/core/group/services/group-user.service.ts#GroupUserService ~ apps/server/src/core/group/services/group.service.ts#GroupService",
+   "title": "`GroupUserService` and `GroupService` know each other",
+   "at": "apps/server/src/core/group/services/group-user.service.ts:36",
+   "notes": [
+    "apps/server/src/core/group/services/group-user.service.ts:36: GroupUserService uses GroupService",
+    "apps/server/src/core/group/services/group.service.ts:31: GroupService uses GroupUserService"
+   ],
+   "body": [
+    "GroupUserService (apps/server/src/core/group/services/group-user.service.ts) ◀━━▶ GroupService (apps/server/src/core/group/services/group.service.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/editor-ext/src/lib",
+   "title": "`packages/editor-ext/src/lib/` is wide: it holds 50 files and directories, more than 40",
+   "at": "packages/editor-ext/src/lib/date.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/server/src/core/attachment/attachment.controller.ts#AttachmentController",
+   "title": "`AttachmentController` depends on 13 collaborators, more than 9",
+   "at": "apps/server/src/core/attachment/attachment.controller.ts:88",
+   "notes": [],
+   "body": [
+    "AttachmentController ━▶ AttachmentService, StorageService, WorkspaceAbilityFactory, SpaceAbilityFactory, PageRepo, AttachmentRepo, EnvironmentService, TokenService, PageAccessService, DomainService, TemplateRepo, SpaceMemberRepo, ModuleRef"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/server/src/core/auth/services/auth.service.ts#AuthService",
+   "title": "`AuthService` depends on 12 collaborators, more than 9",
+   "at": "apps/server/src/core/auth/services/auth.service.ts:52",
+   "notes": [],
+   "body": [
+    "AuthService ━▶ SignupService, TokenService, SessionService, UserSessionRepo, UserRepo, UserTokenRepo, MailService, DomainService, EnvironmentService, EventEmitter2, KyselyDB, WsService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/server/src/core/group/services/group-user.service.ts#GroupUserService",
+   "title": "`GroupUserService` depends on 10 collaborators, more than 9",
+   "at": "apps/server/src/core/group/services/group-user.service.ts:32",
+   "notes": [],
+   "body": [
+    "GroupUserService ━▶ GroupUserRepo, SpaceMemberRepo, UserRepo, GroupService, WatcherRepo, FavoriteRepo, KyselyDB, WsService, PagePermissionRepo, CollabAccessService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/server/src/core/integration/oauth/oauth.service.ts#OAuthService",
+   "title": "`OAuthService` depends on 11 collaborators, more than 9",
+   "at": "apps/server/src/core/integration/oauth/oauth.service.ts:114",
+   "notes": [],
+   "body": [
+    "OAuthService ━▶ KyselyDB, EnvironmentService, DomainService, IntegrationRegistry, IntegrationRepo, IntegrationConnectionRepo, WorkspaceRepo, EncryptionService, UserRepo, WorkspaceAbilityFactory, RedisService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/server/src/core/page/services/page.service.ts#PageService",
+   "title": "`PageService` depends on 18 collaborators, more than 9",
+   "at": "apps/server/src/core/page/services/page.service.ts:89",
+   "notes": [],
+   "body": [
+    "PageService ━▶ PageRepo, PagePermissionRepo, AttachmentRepo, KyselyDB, StorageService, Queue, Queue, Queue, EventEmitter2, CollaborationGateway, WatcherService, TransclusionService, LabelRepo, WsService, CollabAccessService, ShareService, UnsplashService, PageVerificationInvalidationService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/server/src/core/space/services/space.service.ts#SpaceService",
+   "title": "`SpaceService` depends on 10 collaborators, more than 9",
+   "at": "apps/server/src/core/space/services/space.service.ts:39",
+   "notes": [],
+   "body": [
+    "SpaceService ━▶ SpaceRepo, SpaceMemberService, ShareRepo, WorkspaceRepo, LicenseCheckService, KyselyDB, Queue, WsService, PageRepo, PagePermissionRepo"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/server/src/core/workspace/services/workspace.service.ts#WorkspaceService",
+   "title": "`WorkspaceService` depends on 21 collaborators, more than 9",
+   "at": "apps/server/src/core/workspace/services/workspace.service.ts:69",
+   "notes": [],
+   "body": [
+    "WorkspaceService ━▶ WorkspaceRepo, SpaceService, SpaceMemberService, GroupRepo, GroupUserRepo, UserRepo, EnvironmentService, DomainService, LicenseCheckService, ShareRepo, PublicSpaceRepo, WatcherRepo, FavoriteRepo, KyselyDB, Queue, Queue, Queue, UserSessionRepo, IntegrationConnectionRepo, WsService, CollabAccessService"
+   ],
+   "status": "new"
+  }
+ ]
+}

@@ -1,0 +1,328 @@
+{
+ "repo": "yikart/AiToEarn",
+ "stars": 28732,
+ "sizeKb": 377059,
+ "created": "2025-02-24",
+ "pushed": "2026-11-26",
+ "desc": "Let's use AI to Earn!",
+ "measuredAt": "2026-11-26T08:30:33.406Z",
+ "commit": "218833291ee3b39e5dd6e6a7af2d156893cc9fc6",
+ "seconds": 21,
+ "files": 1437,
+ "findings": [
+  {
+   "rule": "import-cycle",
+   "key": "project/aitoearn-web/src/components/PublishDialog/compoents/DesktopPublishContent/PublishDialogDraftPanel.tsx <-> project/aitoearn-web/src/components/PublishDialog/compoents/DesktopPublishContent/index.tsx <-> project/aitoearn-web/src/components/PublishDialog/index.tsx <-> project/aitoearn-web/src/components/draft-box/components/DraftContentModule/index.tsx",
+   "title": "4 files import each other",
+   "at": "project/aitoearn-web/src/components/PublishDialog/compoents/DesktopPublishContent/PublishDialogDraftPanel.tsx",
+   "notes": [
+    "project/aitoearn-web/src/components/PublishDialog/compoents/DesktopPublishContent/PublishDialogDraftPanel.tsx imports project/aitoearn-web/src/components/draft-box/components/DraftContentModule/index.tsx",
+    "project/aitoearn-web/src/components/draft-box/components/DraftContentModule/index.tsx imports project/aitoearn-web/src/components/PublishDialog/index.tsx",
+    "project/aitoearn-web/src/components/PublishDialog/index.tsx imports project/aitoearn-web/src/components/PublishDialog/compoents/DesktopPublishContent/index.tsx",
+    "project/aitoearn-web/src/components/PublishDialog/compoents/DesktopPublishContent/index.tsx imports project/aitoearn-web/src/components/PublishDialog/compoents/DesktopPublishContent/PublishDialogDraftPanel.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "project/aitoearn-web/src/components/PublishDialog/usePublishDialog.ts <-> project/aitoearn-web/src/components/PublishDialog/usePublishDialogStorageStore.tsx",
+   "title": "2 files import each other",
+   "at": "project/aitoearn-web/src/components/PublishDialog/usePublishDialog.ts",
+   "notes": [
+    "project/aitoearn-web/src/components/PublishDialog/usePublishDialog.ts imports project/aitoearn-web/src/components/PublishDialog/usePublishDialogStorageStore.tsx",
+    "project/aitoearn-web/src/components/PublishDialog/usePublishDialogStorageStore.tsx imports project/aitoearn-web/src/components/PublishDialog/usePublishDialog.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "project/aitoearn-web/src/components/draft-box/components/AiBatchGenerateBar/hooks/useAiBatchGenerateBarController.ts",
+   "title": "`project/aitoearn-web/src/components/draft-box/components/AiBatchGenerateBar/hooks/useAiBatchGenerateBarController.ts` is long: it has 1654 lines, more than 1500",
+   "at": "project/aitoearn-web/src/components/draft-box/components/AiBatchGenerateBar/hooks/useAiBatchGenerateBarController.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "project/aitoearn-backend/apps/aitoearn-ai/src/core/agent/mcp/volcengine <-> project/aitoearn-backend/apps/aitoearn-ai/src/core/ai/aideo",
+   "title": "2 modules import each other; 3 imports go against the layers",
+   "at": "project/aitoearn-backend/apps/aitoearn-ai/src/core/agent/mcp/volcengine/aideo.mcp.ts",
+   "notes": [
+    "upward import: project/aitoearn-backend/apps/aitoearn-ai/src/core/agent/mcp/volcengine/aideo.mcp.ts -> project/aitoearn-backend/apps/aitoearn-ai/src/core/ai/aideo/index.ts",
+    "upward import: project/aitoearn-backend/apps/aitoearn-ai/src/core/agent/mcp/volcengine/drama-recap.mcp.ts -> project/aitoearn-backend/apps/aitoearn-ai/src/core/ai/aideo/index.ts",
+    "upward import: project/aitoearn-backend/apps/aitoearn-ai/src/core/agent/mcp/volcengine/style-transfer.mcp.ts -> project/aitoearn-backend/apps/aitoearn-ai/src/core/ai/aideo/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: project/aitoearn-backend/apps/aitoearn-ai/src/core/agent/mcp/volcengine ◀ project/aitoearn-backend/apps/aitoearn-ai/src/core/ai/aideo"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "project/aitoearn-backend/apps/aitoearn-server/src/core/channels/accounts <-> project/aitoearn-backend/apps/aitoearn-server/src/core/channels/analytics <-> project/aitoearn-backend/apps/aitoearn-server/src/core/channels/auth <-> project/aitoearn-backend/apps/aitoearn-server/src/core/channels/engagement <-> project/aitoearn-backend/apps/aitoearn-server/src/core/channels/media <-> project/aitoearn-backend/apps/aitoearn-server/src/core/channels/platforms <-> project/aitoearn-backend/apps/aitoearn-server/src/core/channels/platforms/wechat <-> project/aitoearn-backend/apps/aitoearn-server/src/core/channels/publish/tasks <-> project/aitoearn-backend/apps/aitoearn-server/src/core/channels/relay <-> project/aitoearn-backend/apps/aitoearn-server/src/core/channels/utils",
+   "title": "10 modules import each other; 8 imports go against the layers",
+   "at": "project/aitoearn-backend/apps/aitoearn-server/src/core/channels/accounts/credential-health.scheduler.ts",
+   "notes": [
+    "upward import: project/aitoearn-backend/apps/aitoearn-server/src/core/channels/accounts/credential-health.scheduler.ts -> project/aitoearn-backend/apps/aitoearn-server/src/core/channels/auth/auth.service.ts",
+    "upward import: project/aitoearn-backend/apps/aitoearn-server/src/core/channels/analytics/analytics.service.ts -> project/aitoearn-backend/apps/aitoearn-server/src/core/channels/auth/auth.service.ts",
+    "upward import: project/aitoearn-backend/apps/aitoearn-server/src/core/channels/platforms/platforms.registry.ts -> project/aitoearn-backend/apps/aitoearn-server/src/core/channels/engagement/engagement.dto.ts",
+    "upward import: project/aitoearn-backend/apps/aitoearn-server/src/core/channels/platforms/platforms.service.ts -> project/aitoearn-backend/apps/aitoearn-server/src/core/channels/auth/auth.service.ts",
+    "upward import: project/aitoearn-backend/apps/aitoearn-server/src/core/channels/platforms/platforms.service.ts -> project/aitoearn-backend/apps/aitoearn-server/src/core/channels/relay/relay-account.exception.ts",
+    "upward import: project/aitoearn-backend/apps/aitoearn-server/src/core/channels/platforms/platforms.registry.module.ts -> project/aitoearn-backend/apps/aitoearn-server/src/core/channels/media/media.module.ts",
+    "upward import: project/aitoearn-backend/apps/aitoearn-server/src/core/channels/platforms/platforms.registry.module.ts -> project/aitoearn-backend/apps/aitoearn-server/src/core/channels/publish/tasks/publish-state.service.ts",
+    "upward import: project/aitoearn-backend/apps/aitoearn-server/src/core/channels/relay/relay-callback.controller.ts -> project/aitoearn-backend/apps/aitoearn-server/src/core/channels/accounts/account.service.ts"
+   ],
+   "body": [
+    "layers, lowest first: project/aitoearn-backend/apps/aitoearn-server/src/core/channels/platforms ◀ project/aitoearn-backend/apps/aitoearn-server/src/core/channels/media ◀ project/aitoearn-backend/apps/aitoearn-server/src/core/channels/utils ◀ project/aitoearn-backend/apps/aitoearn-server/src/core/channels/platforms/wechat ◀ project/aitoearn-backend/apps/aitoearn-server/src/core/channels/relay ◀ project/aitoearn-backend/apps/aitoearn-server/src/core/channels/analytics ◀ project/aitoearn-backend/apps/aitoearn-server/src/core/channels/accounts ◀ project/aitoearn-backend/apps/aitoearn-server/src/core/channels/auth ◀ project/aitoearn-backend/apps/aitoearn-server/src/core/channels/publish/tasks ◀ project/aitoearn-backend/apps/aitoearn-server/src/core/channels/engagement"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "project/aitoearn-backend/libs/common/src/exceptions <-> project/aitoearn-backend/libs/common/src/utils",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "project/aitoearn-backend/libs/common/src/exceptions/app.exception.ts",
+   "notes": [
+    "upward import: project/aitoearn-backend/libs/common/src/exceptions/app.exception.ts -> project/aitoearn-backend/libs/common/src/utils/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: project/aitoearn-backend/libs/common/src/exceptions ◀ project/aitoearn-backend/libs/common/src/utils"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "project/aitoearn-web/src/api/accounts <-> project/aitoearn-web/src/api/ai <-> project/aitoearn-web/src/api/auth <-> project/aitoearn-web/src/api/channels <-> project/aitoearn-web/src/api/materials <-> project/aitoearn-web/src/api/platforms <-> project/aitoearn-web/src/app/config <-> project/aitoearn-web/src/app/i18n <-> project/aitoearn-web/src/components/ui <-> project/aitoearn-web/src/hooks <-> project/aitoearn-web/src/store <-> project/aitoearn-web/src/store/agent <-> project/aitoearn-web/src/store/platformMetadata <-> project/aitoearn-web/src/store/user <-> project/aitoearn-web/src/utils <-> project/aitoearn-web/src/utils/request <-> project/aitoearn-web/src/utils/ui",
+   "title": "17 modules import each other; 8 imports go against the layers",
+   "at": "project/aitoearn-web/src/api/ai/ai.api.ts",
+   "notes": [
+    "upward import: project/aitoearn-web/src/api/ai/ai.api.ts -> project/aitoearn-web/src/store/agent/index.ts",
+    "upward import: project/aitoearn-web/src/api/channels/channel.server.ts -> project/aitoearn-web/src/store/platformMetadata/utils.ts",
+    "upward import: project/aitoearn-web/src/app/i18n/client.ts -> project/aitoearn-web/src/hooks/useSystem.ts",
+    "upward import: project/aitoearn-web/src/utils/metadata.ts -> project/aitoearn-web/src/app/i18n/languageConfig.ts",
+    "upward import: project/aitoearn-web/src/utils/request/client.ts -> project/aitoearn-web/src/app/i18n/client.ts",
+    "upward import: project/aitoearn-web/src/utils/request/client.ts -> project/aitoearn-web/src/store/configManagerDialog.ts",
+    "upward import: project/aitoearn-web/src/utils/request/client.ts -> project/aitoearn-web/src/store/user/index.ts",
+    "upward import: project/aitoearn-web/src/utils/request/client.ts -> project/aitoearn-web/src/utils/ui/notification.ts"
+   ],
+   "body": [
+    "layers, lowest first: project/aitoearn-web/src/utils ◀ project/aitoearn-web/src/utils/request ◀ project/aitoearn-web/src/api/accounts ◀ project/aitoearn-web/src/api/auth ◀ project/aitoearn-web/src/store/user ◀ project/aitoearn-web/src/api/materials ◀ project/aitoearn-web/src/app/i18n ◀ project/aitoearn-web/src/app/config ◀ project/aitoearn-web/src/api/channels ◀ project/aitoearn-web/src/api/platforms ◀ project/aitoearn-web/src/store ◀ project/aitoearn-web/src/store/platformMetadata ◀ project/aitoearn-web/src/api/ai ◀ project/aitoearn-web/src/hooks ◀ project/aitoearn-web/src/components/ui ◀ project/aitoearn-web/src/utils/ui ◀ project/aitoearn-web/src/store/agent"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "project/aitoearn-web/src/app/[lng]/accounts/components/CalendarTiming <-> project/aitoearn-web/src/app/[lng]/accounts/components/CalendarTimingItem",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "project/aitoearn-web/src/app/[lng]/accounts/components/CalendarTiming/index.tsx",
+   "notes": [
+    "upward import: project/aitoearn-web/src/app/[lng]/accounts/components/CalendarTiming/index.tsx -> project/aitoearn-web/src/app/[lng]/accounts/components/CalendarTimingItem/index.tsx"
+   ],
+   "body": [
+    "layers, lowest first: project/aitoearn-web/src/app/[lng]/accounts/components/CalendarTiming ◀ project/aitoearn-web/src/app/[lng]/accounts/components/CalendarTimingItem"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "project/aitoearn-web/src/components/draft-box/components/AiBatchGenerateBar/components/MediaMentionPromptInput/components/MediaMentionChip <-> project/aitoearn-web/src/components/draft-box/components/AiBatchGenerateBar/components/MediaMentionPromptInput/utils",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "project/aitoearn-web/src/components/draft-box/components/AiBatchGenerateBar/components/MediaMentionPromptInput/components/MediaMentionChip/index.tsx",
+   "notes": [
+    "upward import: project/aitoearn-web/src/components/draft-box/components/AiBatchGenerateBar/components/MediaMentionPromptInput/components/MediaMentionChip/index.tsx -> project/aitoearn-web/src/components/draft-box/components/AiBatchGenerateBar/components/MediaMentionPromptInput/utils/mentionItems.ts"
+   ],
+   "body": [
+    "layers, lowest first: project/aitoearn-web/src/components/draft-box/components/AiBatchGenerateBar/components/MediaMentionPromptInput/components/MediaMentionChip ◀ project/aitoearn-web/src/components/draft-box/components/AiBatchGenerateBar/components/MediaMentionPromptInput/utils"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "project/aitoearn-web/src/components/PublishDialog/compoents/PlatParamsSetting/hooks <-> project/aitoearn-web/src/components/PublishDialog/compoents/PlatParamsSetting/plats/TwitterParams <-> project/aitoearn-web/src/components/PublishDialog/hooks",
+   "title": "3 modules import each other; 1 import goes against the layers",
+   "at": "project/aitoearn-web/src/components/PublishDialog/compoents/PlatParamsSetting/hooks/usePlatParamsCoomon.tsx",
+   "notes": [
+    "upward import: project/aitoearn-web/src/components/PublishDialog/compoents/PlatParamsSetting/hooks/usePlatParamsCoomon.tsx -> project/aitoearn-web/src/components/PublishDialog/hooks/usePubParamsVerify.tsx"
+   ],
+   "body": [
+    "layers, lowest first: project/aitoearn-web/src/components/PublishDialog/compoents/PlatParamsSetting/hooks ◀ project/aitoearn-web/src/components/PublishDialog/compoents/PlatParamsSetting/plats/TwitterParams ◀ project/aitoearn-web/src/components/PublishDialog/hooks"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "project/aitoearn-web/src/app/layout/ConfigManagerDialog/components/ConfigField/index.tsx#ArrayField.disabled",
+   "title": "`disabled` passes through 3 components that never use it",
+   "at": "project/aitoearn-web/src/app/layout/ConfigManagerDialog/components/ConfigField/index.tsx:632",
+   "notes": [
+    "project/aitoearn-web/src/app/layout/ConfigManagerDialog/components/ConfigField/index.tsx:632: ArrayField only hands `disabled` down",
+    "project/aitoearn-web/src/app/layout/ConfigManagerDialog/components/ConfigField/index.tsx:536: ObjectArrayItem only hands `disabled` down",
+    "project/aitoearn-web/src/app/layout/ConfigManagerDialog/components/ConfigField/index.tsx:328: ArrayItemRemoveButton only hands `disabled` down"
+   ],
+   "body": [
+    "ArrayField ━▶ ObjectArrayItem ━▶ ArrayItemRemoveButton ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "project/aitoearn-web/src/components/draft-box/components/AiBatchGenerateBar/components/PromptComposer/index.tsx#PromptComposer.onLocalUpload",
+   "title": "`onLocalUpload` passes through 3 components that never use it",
+   "at": "project/aitoearn-web/src/components/draft-box/components/AiBatchGenerateBar/components/PromptComposer/index.tsx:81",
+   "notes": [
+    "project/aitoearn-web/src/components/draft-box/components/AiBatchGenerateBar/components/PromptComposer/index.tsx:81: PromptComposer only hands `onLocalUpload` down",
+    "project/aitoearn-web/src/components/draft-box/components/AiBatchGenerateBar/components/ImageStack/index.tsx:58: ImageStack only hands `onLocalUpload` down",
+    "project/aitoearn-web/src/components/draft-box/components/AiBatchGenerateBar/components/ImageStack/components/MobileImageStack/index.tsx:35: MobileImageStack only hands `onLocalUpload` down"
+   ],
+   "body": [
+    "PromptComposer ━▶ ImageStack ━▶ MobileImageStack ━▶ AddMediaButton"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "project/aitoearn-web/src/components/draft-box/components/DraftContentModule/index.tsx#DraftContentModule.enablePublishDrag",
+   "title": "`enablePublishDrag` passes through 3 components that never use it",
+   "at": "project/aitoearn-web/src/components/draft-box/components/DraftContentModule/index.tsx:200",
+   "notes": [
+    "project/aitoearn-web/src/components/draft-box/components/DraftContentModule/index.tsx:200: DraftContentModule only hands `enablePublishDrag` down",
+    "project/aitoearn-web/src/components/draft-box/components/DraftListSection.tsx:646: DraftListSection only hands `enablePublishDrag` down",
+    "project/aitoearn-web/src/components/draft-box/components/AllListSection/index.tsx:456: AllListSection only hands `enablePublishDrag` down"
+   ],
+   "body": [
+    "DraftContentModule ━▶ DraftListSection ━▶ AllListSection ━▶ AllDraftCard"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "project/aitoearn-backend/apps/aitoearn-ai/src/core/ai/aideo/aideo.service.ts",
+   "title": "`project/aitoearn-backend/apps/aitoearn-ai/src/core/ai/aideo/aideo.service.ts` has 4 functions that only pass their arguments on",
+   "at": "project/aitoearn-backend/apps/aitoearn-ai/src/core/ai/aideo/aideo.service.ts:514",
+   "notes": [
+    "project/aitoearn-backend/apps/aitoearn-ai/src/core/ai/aideo/aideo.service.ts:514: AideoService.submitVideoStyleTransferTask ━▶ this.videoStyleTransferService.submitVideoStyleTransferTask (project/aitoearn-backend/apps/aitoearn-ai/src/core/ai/aideo/video-style-transfer.service.ts)",
+    "project/aitoearn-backend/apps/aitoearn-ai/src/core/ai/aideo/aideo.service.ts:524: AideoService.getVideoStyleTransferTask ━▶ this.videoStyleTransferService.getVideoStyleTransferTask (project/aitoearn-backend/apps/aitoearn-ai/src/core/ai/aideo/video-style-transfer.service.ts)",
+    "project/aitoearn-backend/apps/aitoearn-ai/src/core/ai/aideo/aideo.service.ts:534: AideoService.submitDramaRecapTask ━▶ this.dramaRecapService.submitDramaRecapTask (project/aitoearn-backend/apps/aitoearn-ai/src/core/ai/aideo/drama-recap.service.ts)",
+    "project/aitoearn-backend/apps/aitoearn-ai/src/core/ai/aideo/aideo.service.ts:544: AideoService.getDramaRecapTask ━▶ this.dramaRecapService.getDramaRecapTask (project/aitoearn-backend/apps/aitoearn-ai/src/core/ai/aideo/drama-recap.service.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "project/aitoearn-backend/apps/aitoearn-server/src/core/channels/accounts/account-group.service.ts",
+   "title": "`project/aitoearn-backend/apps/aitoearn-server/src/core/channels/accounts/account-group.service.ts` has 5 functions that only pass their arguments on",
+   "at": "project/aitoearn-backend/apps/aitoearn-server/src/core/channels/accounts/account-group.service.ts:75",
+   "notes": [
+    "project/aitoearn-backend/apps/aitoearn-server/src/core/channels/accounts/account-group.service.ts:75: AccountGroupService.findOneById ━▶ this.accountGroupRepository.getById (project/aitoearn-backend/libs/mongodb/src/repositories/base.repository.ts)",
+    "project/aitoearn-backend/apps/aitoearn-server/src/core/channels/accounts/account-group.service.ts:79: AccountGroupService.getDefaultGroup ━▶ this.accountGroupRepository.getDefaultGroup (project/aitoearn-backend/libs/mongodb/src/repositories/account-group.repository.ts)",
+    "project/aitoearn-backend/apps/aitoearn-server/src/core/channels/accounts/account-group.service.ts:83: AccountGroupService.getAccountGroup ━▶ this.accountGroupRepository.getAccountGroup (project/aitoearn-backend/libs/mongodb/src/repositories/account-group.repository.ts)",
+    "project/aitoearn-backend/apps/aitoearn-server/src/core/channels/accounts/account-group.service.ts:87: AccountGroupService.sortRank ━▶ this.accountGroupRepository.sortRank (project/aitoearn-backend/libs/mongodb/src/repositories/account-group.repository.ts)",
+    "project/aitoearn-backend/apps/aitoearn-server/src/core/channels/accounts/account-group.service.ts:91: AccountGroupService.getAccountGroupByName ━▶ this.accountGroupRepository.getAccountGroupByName (project/aitoearn-backend/libs/mongodb/src/repositories/account-group.repository.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "project/aitoearn-backend/apps/aitoearn-server/src/core/channels/accounts/account.service.ts",
+   "title": "`project/aitoearn-backend/apps/aitoearn-server/src/core/channels/accounts/account.service.ts` has 17 functions that only pass their arguments on",
+   "at": "project/aitoearn-backend/apps/aitoearn-server/src/core/channels/accounts/account.service.ts:217",
+   "notes": [
+    "project/aitoearn-backend/apps/aitoearn-server/src/core/channels/accounts/account.service.ts:217: AccountService.getAccountById ━▶ this.accountRepository.getAccountById (project/aitoearn-backend/libs/mongodb/src/repositories/account.repository.ts)",
+    "project/aitoearn-backend/apps/aitoearn-server/src/core/channels/accounts/account.service.ts:221: AccountService.getUserAccounts ━▶ this.accountRepository.getUserAccounts (project/aitoearn-backend/libs/mongodb/src/repositories/account.repository.ts)",
+    "project/aitoearn-backend/apps/aitoearn-server/src/core/channels/accounts/account.service.ts:225: AccountService.getAccounts ━▶ this.accountRepository.getAccounts (project/aitoearn-backend/libs/mongodb/src/repositories/account.repository.ts)",
+    "project/aitoearn-backend/apps/aitoearn-server/src/core/channels/accounts/account.service.ts:229: AccountService.listByUserIdAndIds ━▶ this.accountRepository.listByUserIdAndIds (project/aitoearn-backend/libs/mongodb/src/repositories/account.repository.ts)",
+    "project/aitoearn-backend/apps/aitoearn-server/src/core/channels/accounts/account.service.ts:233: AccountService.getAccountListByIds ━▶ this.accountRepository.getAccountListByIds (project/aitoearn-backend/libs/mongodb/src/repositories/account.repository.ts)",
+    "project/aitoearn-backend/apps/aitoearn-server/src/core/channels/accounts/account.service.ts:237: AccountService.getAccountListByGroupId ━▶ this.accountRepository.getAccountListByGroupId (project/aitoearn-backend/libs/mongodb/src/repositories/account.repository.ts)",
+    "project/aitoearn-backend/apps/aitoearn-server/src/core/channels/accounts/account.service.ts:241: AccountService.getAccountListByUserIdAndGroupId ━▶ this.accountRepository.listByUserIdAndGroupId (project/aitoearn-backend/libs/mongodb/src/repositories/account.repository.ts)",
+    "project/aitoearn-backend/apps/aitoearn-server/src/core/channels/accounts/account.service.ts:245: AccountService.getUserAccountCount ━▶ this.accountRepository.getUserAccountCount (project/aitoearn-backend/libs/mongodb/src/repositories/account.repository.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "project/aitoearn-backend/apps/aitoearn-server/src/core/content/material-group.service.ts",
+   "title": "`project/aitoearn-backend/apps/aitoearn-server/src/core/content/material-group.service.ts` has 7 functions that only pass their arguments on",
+   "at": "project/aitoearn-backend/apps/aitoearn-server/src/core/content/material-group.service.ts:12",
+   "notes": [
+    "project/aitoearn-backend/apps/aitoearn-server/src/core/content/material-group.service.ts:12: MaterialGroupService.createGroup ━▶ this.materialGroupRepository.create (project/aitoearn-backend/libs/mongodb/src/repositories/material-group.repository.ts)",
+    "project/aitoearn-backend/apps/aitoearn-server/src/core/content/material-group.service.ts:16: MaterialGroupService.delGroup ━▶ this.materialGroupRepository.delete (project/aitoearn-backend/libs/mongodb/src/repositories/material-group.repository.ts)",
+    "project/aitoearn-backend/apps/aitoearn-server/src/core/content/material-group.service.ts:20: MaterialGroupService.updateGroupInfo ━▶ this.materialGroupRepository.update (project/aitoearn-backend/libs/mongodb/src/repositories/material-group.repository.ts)",
+    "project/aitoearn-backend/apps/aitoearn-server/src/core/content/material-group.service.ts:24: MaterialGroupService.getGroupInfo ━▶ this.materialGroupRepository.getById (project/aitoearn-backend/libs/mongodb/src/repositories/base.repository.ts)",
+    "project/aitoearn-backend/apps/aitoearn-server/src/core/content/material-group.service.ts:28: MaterialGroupService.getInfoByName ━▶ this.materialGroupRepository.getInfoByName (project/aitoearn-backend/libs/mongodb/src/repositories/material-group.repository.ts)",
+    "project/aitoearn-backend/apps/aitoearn-server/src/core/content/material-group.service.ts:32: MaterialGroupService.getDefaultGroup ━▶ this.materialGroupRepository.getDefaultGroup (project/aitoearn-backend/libs/mongodb/src/repositories/material-group.repository.ts)",
+    "project/aitoearn-backend/apps/aitoearn-server/src/core/content/material-group.service.ts:36: MaterialGroupService.ensureDefaultGroup ━▶ this.materialGroupRepository.createDefault (project/aitoearn-backend/libs/mongodb/src/repositories/material-group.repository.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "project/aitoearn-backend/apps/aitoearn-ai/src/core/agent/services/agent-runtime.service.ts#AgentRuntimeService",
+   "title": "`AgentRuntimeService` depends on 14 collaborators, more than 9",
+   "at": "project/aitoearn-backend/apps/aitoearn-ai/src/core/agent/services/agent-runtime.service.ts:96",
+   "notes": [],
+   "body": [
+    "AgentRuntimeService ━▶ MediaMcp, AideoMcp, UtilMcp, VideoEditMcp, AiLogRepository, ContentGenerationTaskRepository, AiAvailabilityService, DramaRecapMcp, VideoUtilsMcp, StyleTransferMcp, ImageEditMcp, SubtitleMcp, StorageProvider, RelayMediaResolverService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "project/aitoearn-backend/apps/aitoearn-ai/src/core/ai/video/video-task-status.scheduler.ts#VideoTaskStatusScheduler",
+   "title": "`VideoTaskStatusScheduler` depends on 12 collaborators, more than 9",
+   "at": "project/aitoearn-backend/apps/aitoearn-ai/src/core/ai/video/video-task-status.scheduler.ts:26",
+   "notes": [],
+   "body": [
+    "VideoTaskStatusScheduler ━▶ AiLogRepository, VideoService, VolcengineVideoService, OpenAIVideoService, VolcengineService, OpenaiService, GrokLibService, GrokVideoService, DashscopeLibService, DashscopeVideoService, RelayLibService, RelayVideoService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "project/aitoearn-backend/apps/aitoearn-ai/src/core/ai/video/video.service.ts#VideoService",
+   "title": "`VideoService` depends on 12 collaborators, more than 9",
+   "at": "project/aitoearn-backend/apps/aitoearn-ai/src/core/ai/video/video.service.ts:35",
+   "notes": [],
+   "body": [
+    "VideoService ━▶ UserRepository, AiLogRepository, ModelsConfigService, AssetsService, VideoMetadataService, MaterialGroupRepository, MediaRepository, VolcengineVideoService, OpenAIVideoService, GrokVideoService, DashscopeVideoService, RelayVideoService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "project/aitoearn-backend/apps/aitoearn-ai/src/core/draft-generation/draft-generation.service.ts#DraftGenerationService",
+   "title": "`DraftGenerationService` depends on 12 collaborators, more than 9",
+   "at": "project/aitoearn-backend/apps/aitoearn-ai/src/core/draft-generation/draft-generation.service.ts:152",
+   "notes": [],
+   "body": [
+    "DraftGenerationService ━▶ MaterialGroupRepository, MaterialRepository, AiLogRepository, QueueService, VideoService, AssetsService, VideoMetadataService, AiAvailabilityService, ImageService, MediaRepository, DraftGenerationPlannerService, DraftGenerationMemoryService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "project/aitoearn-backend/libs/aitoearn-queue/src/queue.service.ts#QueueService",
+   "title": "`QueueService` depends on 13 collaborators, more than 9",
+   "at": "project/aitoearn-backend/libs/aitoearn-queue/src/queue.service.ts:31",
+   "notes": [],
+   "body": [
+    "QueueService ━▶ QueueConfig, Queue, Queue, Queue, Queue, Queue, Queue, Queue, Queue, Queue, Queue, Queue, Queue"
+   ],
+   "status": "new"
+  }
+ ]
+}

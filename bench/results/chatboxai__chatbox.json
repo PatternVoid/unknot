@@ -1,0 +1,214 @@
+{
+ "repo": "chatboxai/chatbox",
+ "stars": 42544,
+ "sizeKb": 64376,
+ "created": "2023-03-06",
+ "pushed": "2026-11-18",
+ "desc": "Powerful AI Client",
+ "measuredAt": "2026-11-26T08:20:00.564Z",
+ "commit": "446bcf43e7a89a0411218821de54d87d7f3cfe11",
+ "seconds": 8.2,
+ "files": 1486,
+ "findings": [
+  {
+   "rule": "import-cycle",
+   "key": "packages/chatbox-core/src/persistence/session-row-import-sql.ts <-> packages/chatbox-core/src/persistence/session-row-local-sql.ts <-> packages/chatbox-core/src/persistence/session-row-sql.ts <-> packages/chatbox-core/src/persistence/session-row-transfer-sql.ts",
+   "title": "4 files import each other",
+   "at": "packages/chatbox-core/src/persistence/session-row-import-sql.ts",
+   "notes": [
+    "packages/chatbox-core/src/persistence/session-row-import-sql.ts imports packages/chatbox-core/src/persistence/session-row-sql.ts",
+    "packages/chatbox-core/src/persistence/session-row-sql.ts imports packages/chatbox-core/src/persistence/session-row-import-sql.ts"
+   ],
+   "body": [
+    "in the cycle: packages/chatbox-core/src/persistence/session-row-import-sql.ts, packages/chatbox-core/src/persistence/session-row-local-sql.ts, packages/chatbox-core/src/persistence/session-row-sql.ts, packages/chatbox-core/src/persistence/session-row-transfer-sql.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/renderer/storage/session-row-idb-links.ts <-> src/renderer/storage/session-row-idb-messages.ts <-> src/renderer/storage/session-row-idb-transcript.ts",
+   "title": "3 files import each other",
+   "at": "src/renderer/storage/session-row-idb-messages.ts",
+   "notes": [
+    "src/renderer/storage/session-row-idb-messages.ts imports src/renderer/storage/session-row-idb-transcript.ts",
+    "src/renderer/storage/session-row-idb-transcript.ts imports src/renderer/storage/session-row-idb-messages.ts"
+   ],
+   "body": [
+    "in the cycle: src/renderer/storage/session-row-idb-links.ts, src/renderer/storage/session-row-idb-messages.ts, src/renderer/storage/session-row-idb-transcript.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/renderer/stores/imageGenerationActions.ts <-> src/renderer/stores/imageGenerationStore.ts",
+   "title": "2 files import each other",
+   "at": "src/renderer/stores/imageGenerationActions.ts",
+   "notes": [
+    "src/renderer/stores/imageGenerationActions.ts imports src/renderer/stores/imageGenerationStore.ts",
+    "src/renderer/stores/imageGenerationStore.ts imports src/renderer/stores/imageGenerationActions.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/chatbox-core/src/generation/GenerationService.ts",
+   "title": "`packages/chatbox-core/src/generation/GenerationService.ts` is long: it has 1672 lines, more than 1500",
+   "at": "packages/chatbox-core/src/generation/GenerationService.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/chatbox-core/src/persistence/session-row-sql.ts",
+   "title": "`packages/chatbox-core/src/persistence/session-row-sql.ts` is long: it has 1518 lines, more than 1500",
+   "at": "packages/chatbox-core/src/persistence/session-row-sql.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/chatbox-react/src/query/session-transcript-window.ts",
+   "title": "`packages/chatbox-react/src/query/session-transcript-window.ts` is long: it has 1543 lines, more than 1500",
+   "at": "packages/chatbox-react/src/query/session-transcript-window.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/main/mcp/shell-env.cjs",
+   "title": "`src/main/mcp/shell-env.cjs` is long: it has 1899 lines, more than 1500",
+   "at": "src/main/mcp/shell-env.cjs:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/main/sandbox/manager.ts",
+   "title": "`src/main/sandbox/manager.ts` is long: it has 1679 lines, more than 1500",
+   "at": "src/main/sandbox/manager.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/renderer/components/InputBox/InputBox.tsx",
+   "title": "`src/renderer/components/InputBox/InputBox.tsx` is long: it has 2229 lines, more than 1500",
+   "at": "src/renderer/components/InputBox/InputBox.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/renderer/components/message-parts/ToolCallPartUI.tsx",
+   "title": "`src/renderer/components/message-parts/ToolCallPartUI.tsx` is long: it has 1550 lines, more than 1500",
+   "at": "src/renderer/components/message-parts/ToolCallPartUI.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/chatbox-core/src/application/context <-> packages/chatbox-core/src/generation",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/chatbox-core/src/application/context/compaction-summary.ts",
+   "notes": [
+    "upward import: packages/chatbox-core/src/application/context/compaction-summary.ts -> packages/chatbox-core/src/generation/model-message-preparation.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/chatbox-core/src/application/context ◀ packages/chatbox-core/src/generation"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/renderer/adapters <-> src/renderer/analytics <-> src/renderer/app <-> src/renderer/components <-> src/renderer/components/InputBox <-> src/renderer/components/ModelSelectorV2 <-> src/renderer/components/chat <-> src/renderer/components/common <-> src/renderer/components/dev <-> src/renderer/components/icons <-> src/renderer/components/knowledge-base <-> src/renderer/components/layout <-> src/renderer/components/mcp <-> src/renderer/components/message-parts <-> src/renderer/components/session <-> src/renderer/components/settings <-> src/renderer/components/settings/agent-persona <-> src/renderer/components/settings/mcp <-> src/renderer/components/settings/provider <-> src/renderer/components/settings/skills <-> src/renderer/components/ui <-> src/renderer/hooks <-> src/renderer/lib <-> src/renderer/modals <-> src/renderer/observability <-> src/renderer/packages <-> src/renderer/packages/chatbox-cli <-> src/renderer/packages/context-management <-> src/renderer/packages/mcp <-> src/renderer/packages/mobile-work-mode <-> src/renderer/packages/model-calls <-> src/renderer/packages/model-calls/toolsets <-> src/renderer/packages/model-registry <-> src/renderer/packages/model-setting-utils <-> src/renderer/packages/session-startup-recovery <-> src/renderer/packages/token-estimation <-> src/renderer/packages/token-estimation/hooks <-> src/renderer/packages/tools <-> src/renderer/packages/web-search <-> src/renderer/platform <-> src/renderer/presentation/session <-> src/renderer/react-bindings <-> src/renderer/routes/copilots/-components <-> src/renderer/routes/settings <-> src/renderer/routes/settings/provider <-> src/renderer/sandbox <-> src/renderer/setup <-> src/renderer/storage <-> src/renderer/stores <-> src/renderer/stores/atoms <-> src/renderer/stores/session <-> src/renderer/utils",
+   "title": "52 modules import each other; 196 imports go against the layers",
+   "at": "src/renderer/app/bootstrapRenderer.ts",
+   "notes": [
+    "upward import: src/renderer/app/bootstrapRenderer.ts -> src/renderer/packages/session-startup-recovery/index.ts",
+    "upward import: src/renderer/components/chat/MessageAttachmentGrid.tsx -> src/renderer/components/InputBox/Attachments.tsx",
+    "upward import: src/renderer/components/common/AdaptiveModal.tsx -> src/renderer/components/layout/Overlay.tsx",
+    "upward import: src/renderer/components/common/Avatar.tsx -> src/renderer/utils/providerIconSrc.ts",
+    "upward import: src/renderer/components/common/Avatar.tsx -> src/renderer/components/icons/Robot.tsx",
+    "upward import: src/renderer/components/common/CompressionModal.tsx -> src/renderer/packages/context-management/compaction.ts",
+    "upward import: src/renderer/components/layout/AppTitleBar.tsx -> src/renderer/components/dev/ThemeSwitchButton.tsx",
+    "upward import: src/renderer/components/layout/Toolbar.tsx -> src/renderer/presentation/session/session-deletion-confirmation.ts",
+    "upward import: src/renderer/components/layout/Toolbar.tsx -> src/renderer/components/session/SessionSidePanel.tsx",
+    "upward import: src/renderer/components/message-parts/ToolCallPartUI.tsx -> src/renderer/components/chat/ImageGenerationResultGallery.tsx",
+    "upward import: src/renderer/components/settings/BackupDialog.tsx -> src/renderer/components/layout/Overlay.tsx",
+    "upward import: src/renderer/hooks/useShortcut.tsx -> src/renderer/modals/settings-navigation.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/renderer/stores ◀ src/renderer/platform ◀ src/renderer/packages/model-registry ◀ src/renderer/packages/web-search ◀ src/renderer/react-bindings ◀ src/renderer/sandbox ◀ src/renderer/components/common ◀ src/renderer/hooks ◀ src/renderer/components/settings/agent-persona ◀ src/renderer/lib ◀ src/renderer/components/ui ◀ src/renderer/packages/mcp ◀ src/renderer/utils ◀ src/renderer/components/icons ◀ src/renderer/components/settings/provider ◀ src/renderer/storage ◀ src/renderer/stores/atoms ◀ src/renderer/packages ◀ src/renderer/app ◀ src/renderer/analytics ◀ src/renderer/components/ModelSelectorV2 ◀ src/renderer/observability ◀ src/renderer/packages/chatbox-cli ◀ src/renderer/packages/model-calls/toolsets ◀ src/renderer/packages/token-estimation/hooks ◀ src/renderer/packages/tools ◀ src/renderer/stores/session ◀ src/renderer/components/settings ◀ src/renderer/adapters ◀ src/renderer/components ◀ src/renderer/packages/mobile-work-mode ◀ src/renderer/packages/model-calls ◀ src/renderer/packages/model-setting-utils ◀ src/renderer/packages/token-estimation ◀ src/renderer/packages/context-management ◀ src/renderer/routes/copilots/-components ◀ src/renderer/routes/settings/provider ◀ src/renderer/routes/settings ◀ src/renderer/components/layout ◀ src/renderer/packages/session-startup-recovery ◀ src/renderer/presentation/session ◀ src/renderer/setup ◀ src/renderer/modals ◀ src/renderer/components/knowledge-base ◀ src/renderer/components/mcp ◀ src/renderer/components/message-parts ◀ src/renderer/components/chat ◀ src/renderer/components/InputBox ◀ src/renderer/components/session ◀ src/renderer/components/dev ◀ src/renderer/components/settings/skills ◀ src/renderer/components/settings/mcp"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/shared/models <-> src/shared/providers <-> src/shared/request <-> src/shared/utils",
+   "title": "4 modules import each other; 3 imports go against the layers",
+   "at": "src/shared/models/abstract-ai-sdk.ts",
+   "notes": [
+    "upward import: src/shared/models/abstract-ai-sdk.ts -> src/shared/utils/reasoning-control.ts",
+    "upward import: src/shared/models/index.ts -> src/shared/providers/index.ts",
+    "upward import: src/shared/providers/reasoning-replay-source.ts -> src/shared/request/chatbox-api-origin.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/shared/models ◀ src/shared/providers ◀ src/shared/utils ◀ src/shared/request"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/chatbox-core/src/application/session",
+   "title": "`packages/chatbox-core/src/application/session/` is wide: it holds 42 files and directories, more than 40",
+   "at": "packages/chatbox-core/src/application/session/ForkService.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/main",
+   "title": "`src/main/` is wide: it holds 45 files and directories, more than 40",
+   "at": "src/main/analystic-node.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/renderer/components",
+   "title": "`src/renderer/components/` is wide: it holds 42 files and directories, more than 40",
+   "at": "src/renderer/components/Accordion.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/renderer/packages",
+   "title": "`src/renderer/packages/` is wide: it holds 45 files and directories, more than 40",
+   "at": "src/renderer/packages/agent-mode-reward.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/shared",
+   "title": "`src/shared/` is wide: it holds 48 files and directories, more than 40",
+   "at": "src/shared/analytics.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

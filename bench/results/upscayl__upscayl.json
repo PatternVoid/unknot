@@ -1,0 +1,28 @@
+{
+ "repo": "upscayl/upscayl",
+ "stars": 53249,
+ "sizeKb": 568461,
+ "created": "2022-07-30",
+ "pushed": "2026-11-26",
+ "desc": "🆙 Upscayl - #1 Free and Open Source AI Image Upscaler for Linux, MacOS and Windows.",
+ "measuredAt": "2026-11-26T08:18:31.720Z",
+ "commit": "a00d55fee90e0f9435d5eaa86e76700df8199af8",
+ "seconds": 1.6,
+ "files": 108,
+ "findings": [
+  {
+   "rule": "import-cycle",
+   "key": "electron/main-window.ts <-> electron/utils/config-variables.ts <-> electron/utils/logit.ts",
+   "title": "3 files import each other",
+   "at": "electron/main-window.ts",
+   "notes": [
+    "electron/main-window.ts imports electron/utils/config-variables.ts",
+    "electron/utils/config-variables.ts imports electron/main-window.ts"
+   ],
+   "body": [
+    "in the cycle: electron/main-window.ts, electron/utils/config-variables.ts, electron/utils/logit.ts"
+   ],
+   "status": "new"
+  }
+ ]
+}

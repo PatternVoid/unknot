@@ -1,0 +1,514 @@
+{
+ "repo": "nexu-io/openmotion",
+ "stars": 16474,
+ "sizeKb": 909713,
+ "created": "2026-05-11",
+ "pushed": "2026-11-26",
+ "desc": "The open-source Claude Motion & CapCut alternative. Turn a reference video into editable motion graphics with your brand kit. Export MP4s fo",
+ "measuredAt": "2026-11-26T08:40:48.224Z",
+ "commit": "40617226cb55546755fa6892ad9d87ca6330b777",
+ "seconds": 10.3,
+ "files": 1758,
+ "findings": [
+  {
+   "rule": "import-cycle",
+   "key": "shared/integration.ts <-> shared/transcript-workflow.ts",
+   "title": "2 files import each other",
+   "at": "shared/integration.ts",
+   "notes": [
+    "shared/integration.ts imports shared/transcript-workflow.ts",
+    "shared/transcript-workflow.ts imports shared/integration.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "studio/src/motion/ApplicationChrome.tsx <-> studio/src/motion/WorkspaceFrame.tsx",
+   "title": "2 files import each other",
+   "at": "studio/src/motion/ApplicationChrome.tsx",
+   "notes": [
+    "studio/src/motion/ApplicationChrome.tsx imports studio/src/motion/WorkspaceFrame.tsx",
+    "studio/src/motion/WorkspaceFrame.tsx imports studio/src/motion/ApplicationChrome.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "studio/src/player/lib/timelineDOM.ts <-> studio/src/player/lib/timelineUntimedText.ts",
+   "title": "2 files import each other",
+   "at": "studio/src/player/lib/timelineDOM.ts",
+   "notes": [
+    "studio/src/player/lib/timelineDOM.ts imports studio/src/player/lib/timelineUntimedText.ts",
+    "studio/src/player/lib/timelineUntimedText.ts imports studio/src/player/lib/timelineDOM.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "desktop/src/main.ts",
+   "title": "`desktop/src/main.ts` is long: it has 2249 lines, more than 1500",
+   "at": "desktop/src/main.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "studio/src/motion/SoundStudioWorkspace.tsx",
+   "title": "`studio/src/motion/SoundStudioWorkspace.tsx` is long: it has 1508 lines, more than 1500",
+   "at": "studio/src/motion/SoundStudioWorkspace.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "studio/src/player/lib/clientCompositionCapture.ts",
+   "title": "`studio/src/player/lib/clientCompositionCapture.ts` is long: it has 2398 lines, more than 1500",
+   "at": "studio/src/player/lib/clientCompositionCapture.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "studio/src/scenario/AssetPoolPanel.tsx",
+   "title": "`studio/src/scenario/AssetPoolPanel.tsx` is long: it has 1832 lines, more than 1500",
+   "at": "studio/src/scenario/AssetPoolPanel.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "studio/src/scenario/ScenarioWorkspace.tsx",
+   "title": "`studio/src/scenario/ScenarioWorkspace.tsx` is long: it has 1593 lines, more than 1500",
+   "at": "studio/src/scenario/ScenarioWorkspace.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/edit-core <-> shared",
+   "title": "2 modules import each other; 3 imports go against the layers",
+   "at": "packages/edit-core/asset-placement.ts",
+   "notes": [
+    "upward import: packages/edit-core/asset-placement.ts -> shared/asset-names.ts",
+    "upward import: packages/edit-core/captions.ts -> shared/transcript.ts",
+    "upward import: packages/edit-core/captions.ts -> shared/caption-style.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/edit-core ◀ shared"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "studio/src/captions <-> studio/src/captions/components <-> studio/src/components <-> studio/src/components/dock <-> studio/src/components/editor <-> studio/src/components/feedback <-> studio/src/components/nle <-> studio/src/components/panels <-> studio/src/components/renders <-> studio/src/components/sidebar <-> studio/src/components/ui <-> studio/src/contexts <-> studio/src/design <-> studio/src/design/scenes <-> studio/src/hooks <-> studio/src/i18n <-> studio/src/motion <-> studio/src/player <-> studio/src/player/components <-> studio/src/player/hooks <-> studio/src/player/lib <-> studio/src/player/store <-> studio/src/render <-> studio/src/router <-> studio/src/scenario <-> studio/src/telemetry <-> studio/src/template-guide <-> studio/src/utils <-> studio/src/webmcp <-> studio/src/webmcp/tools",
+   "title": "30 modules import each other; 290 imports go against the layers",
+   "at": "studio/src/components/editor/topologyLensGeometry.ts",
+   "notes": [
+    "upward import: studio/src/components/editor/topologyLensGeometry.ts -> studio/src/webmcp/tools/lookTools.ts",
+    "upward import: studio/src/components/ui/ErrorNotice.tsx -> studio/src/motion/diagnostics.ts",
+    "upward import: studio/src/components/ui/ErrorNotice.tsx -> studio/src/hooks/useToast.ts",
+    "upward import: studio/src/contexts/VariablePromoteContext.tsx -> studio/src/components/panels/VariablesBindElement.tsx",
+    "upward import: studio/src/hooks/timelineTrackVisibility.ts -> studio/src/player/hooks/timelineSyncHydration.ts",
+    "upward import: studio/src/hooks/useTimelineClipTimingEditing.ts -> studio/src/components/nle/zLaneGesture.ts",
+    "upward import: studio/src/i18n/LanguageMenu.tsx -> studio/src/components/ui/index.ts",
+    "upward import: studio/src/motion/TemplateMotionGuide.tsx -> studio/src/template-guide/actions.ts",
+    "upward import: studio/src/motion/MotionStudioHost.tsx -> studio/src/components/renders/renderQueueState.ts",
+    "upward import: studio/src/player/components/timelineClipDragCommit.ts -> studio/src/components/nle/zLaneGesture.ts",
+    "upward import: studio/src/player/hooks/usePlayerHandle.ts -> studio/src/components/nle/NLEContext.tsx",
+    "upward import: studio/src/player/lib/timelineRestoreSync.ts -> studio/src/player/hooks/timelineSyncHydration.ts"
+   ],
+   "body": [
+    "layers, lowest first: studio/src/utils ◀ studio/src/i18n ◀ studio/src/components/ui ◀ studio/src/player/store ◀ studio/src/player/lib ◀ studio/src/contexts ◀ studio/src/player ◀ studio/src/motion ◀ studio/src/components/dock ◀ studio/src/router ◀ studio/src/telemetry ◀ studio/src/components/feedback ◀ studio/src/template-guide ◀ studio/src/components/editor ◀ studio/src/captions ◀ studio/src/webmcp ◀ studio/src/webmcp/tools ◀ studio/src/player/components ◀ studio/src/captions/components ◀ studio/src/hooks ◀ studio/src/components ◀ studio/src/player/hooks ◀ studio/src/components/nle ◀ studio/src/design ◀ studio/src/scenario ◀ studio/src/render ◀ studio/src/design/scenes ◀ studio/src/components/sidebar ◀ studio/src/components/renders ◀ studio/src/components/panels"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "studio/src/components/editor/propertyPanelFxRackChain.tsx#FxRackChain.onPreviewNode",
+   "title": "`onPreviewNode` passes through 5 components that never use it",
+   "at": "studio/src/components/editor/propertyPanelFxRackChain.tsx:188",
+   "notes": [
+    "studio/src/components/editor/propertyPanelFxRackChain.tsx:188: FxRackChain only hands `onPreviewNode` down",
+    "studio/src/components/editor/propertyPanelFxPresetRun.tsx:125: FxPresetRun only hands `onPreviewNode` down",
+    "studio/src/components/editor/propertyPanelFxNodeRow.tsx:348: FxNodeRow only hands `onPreview` down",
+    "studio/src/components/editor/propertyPanelFxNodeOpenBody.tsx:238: FxNodeOpenBody only hands `onPreview` down",
+    "studio/src/components/editor/propertyPanelFxNodeOpenBody.tsx:131: FxNodePrimaryKnob only hands `onPreview` down"
+   ],
+   "body": [
+    "FxRackChain ━▶ FxPresetRun ━▶ FxNodeRow ━▶ FxNodeOpenBody ━▶ FxNodePrimaryKnob ━▶ FxNodeParams"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "studio/src/components/editor/propertyPanelFxSection.tsx#FxSection.automatedTargets",
+   "title": "`automatedTargets` passes through 6 components that never use it",
+   "at": "studio/src/components/editor/propertyPanelFxSection.tsx:482",
+   "notes": [
+    "studio/src/components/editor/propertyPanelFxSection.tsx:482: FxSection only hands `automatedTargets` down",
+    "studio/src/components/editor/propertyPanelFxRackChain.tsx:178: FxRackChain only hands `automatedTargets` down",
+    "studio/src/components/editor/propertyPanelFxPresetRun.tsx:114: FxPresetRun only hands `automatedTargets` down",
+    "studio/src/components/editor/propertyPanelFxNodeRow.tsx:345: FxNodeRow only hands `automatedTargets` down",
+    "studio/src/components/editor/propertyPanelFxNodeOpenBody.tsx:235: FxNodeOpenBody only hands `automatedTargets` down",
+    "studio/src/components/editor/propertyPanelFxNodeOpenBody.tsx:128: FxNodePrimaryKnob only hands `automatedTargets` down"
+   ],
+   "body": [
+    "FxSection ━▶ FxRackChain ━▶ FxPresetRun ━▶ FxNodeRow ━▶ FxNodeOpenBody ━▶ FxNodePrimaryKnob ━▶ FxNodeParams"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "studio/src/components/editor/propertyPanelFxSection.tsx#FxSection.disabled",
+   "title": "`disabled` passes through 3 components that never use it",
+   "at": "studio/src/components/editor/propertyPanelFxSection.tsx:485",
+   "notes": [
+    "studio/src/components/editor/propertyPanelFxSection.tsx:485: FxSection only hands `disabled` down",
+    "studio/src/components/editor/propertyPanelFxRackChain.tsx:149: FxRackChain only hands `disabled` down",
+    "studio/src/components/editor/propertyPanelFxEqModule.tsx:170: FxEqModule only hands `disabled` down"
+   ],
+   "body": [
+    "FxSection ━▶ FxRackChain ━▶ FxEqModule ━▶ IconButton"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "studio/src/components/editor/propertyPanelFxSection.tsx#FxSection.liveAutomationValues",
+   "title": "`liveAutomationValues` passes through 6 components that never use it",
+   "at": "studio/src/components/editor/propertyPanelFxSection.tsx:483",
+   "notes": [
+    "studio/src/components/editor/propertyPanelFxSection.tsx:483: FxSection only hands `liveAutomationValues` down",
+    "studio/src/components/editor/propertyPanelFxRackChain.tsx:179: FxRackChain only hands `liveAutomationValues` down",
+    "studio/src/components/editor/propertyPanelFxPresetRun.tsx:115: FxPresetRun only hands `liveAutomationValues` down",
+    "studio/src/components/editor/propertyPanelFxNodeRow.tsx:346: FxNodeRow only hands `liveAutomationValues` down",
+    "studio/src/components/editor/propertyPanelFxNodeOpenBody.tsx:236: FxNodeOpenBody only hands `liveAutomationValues` down",
+    "studio/src/components/editor/propertyPanelFxNodeOpenBody.tsx:129: FxNodePrimaryKnob only hands `liveAutomationValues` down"
+   ],
+   "body": [
+    "FxSection ━▶ FxRackChain ━▶ FxPresetRun ━▶ FxNodeRow ━▶ FxNodeOpenBody ━▶ FxNodePrimaryKnob ━▶ FxNodeParams"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "studio/src/components/editor/propertyPanelFxSection.tsx#FxSection.onAutomateParam",
+   "title": "`onAutomateParam` passes through 6 components that never use it",
+   "at": "studio/src/components/editor/propertyPanelFxSection.tsx:517",
+   "notes": [
+    "studio/src/components/editor/propertyPanelFxSection.tsx:517: FxSection only hands `onAutomateParam` down",
+    "studio/src/components/editor/propertyPanelFxRackChain.tsx:180: FxRackChain only hands `onAutomateParam` down",
+    "studio/src/components/editor/propertyPanelFxPresetRun.tsx:116: FxPresetRun only hands `onAutomateParam` down",
+    "studio/src/components/editor/propertyPanelFxNodeRow.tsx:349: FxNodeRow only hands `onAutomateParam` down",
+    "studio/src/components/editor/propertyPanelFxNodeOpenBody.tsx:239: FxNodeOpenBody only hands `onAutomateParam` down",
+    "studio/src/components/editor/propertyPanelFxNodeOpenBody.tsx:132: FxNodePrimaryKnob only hands `onAutomateParam` down"
+   ],
+   "body": [
+    "FxSection ━▶ FxRackChain ━▶ FxPresetRun ━▶ FxNodeRow ━▶ FxNodeOpenBody ━▶ FxNodePrimaryKnob ━▶ FxNodeParams"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "studio/src/components/editor/propertyPanelFxSection.tsx#FxSection.onRemoveParamAutomation",
+   "title": "`onRemoveParamAutomation` passes through 6 components that never use it",
+   "at": "studio/src/components/editor/propertyPanelFxSection.tsx:518",
+   "notes": [
+    "studio/src/components/editor/propertyPanelFxSection.tsx:518: FxSection only hands `onRemoveParamAutomation` down",
+    "studio/src/components/editor/propertyPanelFxRackChain.tsx:181: FxRackChain only hands `onRemoveParamAutomation` down",
+    "studio/src/components/editor/propertyPanelFxPresetRun.tsx:117: FxPresetRun only hands `onRemoveParamAutomation` down",
+    "studio/src/components/editor/propertyPanelFxNodeRow.tsx:350: FxNodeRow only hands `onRemoveParamAutomation` down",
+    "studio/src/components/editor/propertyPanelFxNodeOpenBody.tsx:240: FxNodeOpenBody only hands `onRemoveParamAutomation` down",
+    "studio/src/components/editor/propertyPanelFxNodeOpenBody.tsx:133: FxNodePrimaryKnob only hands `onRemoveParamAutomation` down"
+   ],
+   "body": [
+    "FxSection ━▶ FxRackChain ━▶ FxPresetRun ━▶ FxNodeRow ━▶ FxNodeOpenBody ━▶ FxNodePrimaryKnob ━▶ FxNodeParams"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "studio/src/components/EditorShell.tsx#EditorShell.canPasteClip",
+   "title": "`canPasteClip` passes through 3 components that never use it",
+   "at": "studio/src/components/EditorShell.tsx:224",
+   "notes": [
+    "studio/src/components/EditorShell.tsx:224: EditorShell only hands `canPasteClip` down",
+    "studio/src/components/EditorShell.tsx:367: EditorShellBody only hands `canPasteClip` down",
+    "studio/src/components/nle/TimelinePane.tsx:150: TimelinePane only hands `canPasteClip` down"
+   ],
+   "body": [
+    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ Timeline"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "studio/src/components/EditorShell.tsx#EditorShell.clipMenuItems",
+   "title": "`clipMenuItems` passes through 3 components that never use it",
+   "at": "studio/src/components/EditorShell.tsx:225",
+   "notes": [
+    "studio/src/components/EditorShell.tsx:225: EditorShell only hands `clipMenuItems` down",
+    "studio/src/components/EditorShell.tsx:368: EditorShellBody only hands `clipMenuItems` down",
+    "studio/src/components/nle/TimelinePane.tsx:151: TimelinePane only hands `clipMenuItems` down"
+   ],
+   "body": [
+    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ Timeline"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "studio/src/components/EditorShell.tsx#EditorShell.handleTimelineBlockDrop",
+   "title": "`handleTimelineBlockDrop` passes through 3 components that never use it",
+   "at": "studio/src/components/EditorShell.tsx:218",
+   "notes": [
+    "studio/src/components/EditorShell.tsx:218: EditorShell only hands `handleTimelineBlockDrop` down",
+    "studio/src/components/EditorShell.tsx:361: EditorShellBody only hands `onBlockDrop` down",
+    "studio/src/components/nle/TimelinePane.tsx:137: TimelinePane only hands `onBlockDrop` down"
+   ],
+   "body": [
+    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ Timeline"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "studio/src/components/EditorShell.tsx#EditorShell.handleTimelineCompositionDrop",
+   "title": "`handleTimelineCompositionDrop` passes through 3 components that never use it",
+   "at": "studio/src/components/EditorShell.tsx:219",
+   "notes": [
+    "studio/src/components/EditorShell.tsx:219: EditorShell only hands `handleTimelineCompositionDrop` down",
+    "studio/src/components/EditorShell.tsx:362: EditorShellBody only hands `onCompositionDrop` down",
+    "studio/src/components/nle/TimelinePane.tsx:138: TimelinePane only hands `onCompositionDrop` down"
+   ],
+   "body": [
+    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ Timeline"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "studio/src/components/EditorShell.tsx#EditorShell.handleTimelineElementDelete",
+   "title": "`handleTimelineElementDelete` passes through 3 components that never use it",
+   "at": "studio/src/components/EditorShell.tsx:220",
+   "notes": [
+    "studio/src/components/EditorShell.tsx:220: EditorShell only hands `handleTimelineElementDelete` down",
+    "studio/src/components/EditorShell.tsx:363: EditorShellBody only hands `onDeleteElement` down",
+    "studio/src/components/nle/TimelinePane.tsx:135: TimelinePane only hands `onDeleteElement` down"
+   ],
+   "body": [
+    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ Timeline"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "studio/src/components/EditorShell.tsx#EditorShell.handleTimelineFileDrop",
+   "title": "`handleTimelineFileDrop` passes through 3 components that never use it",
+   "at": "studio/src/components/EditorShell.tsx:216",
+   "notes": [
+    "studio/src/components/EditorShell.tsx:216: EditorShell only hands `handleTimelineFileDrop` down",
+    "studio/src/components/EditorShell.tsx:359: EditorShellBody only hands `onFileDrop` down",
+    "studio/src/components/nle/TimelinePane.tsx:122: TimelinePane only hands `onFileDrop` down"
+   ],
+   "body": [
+    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ MotionTimelineMedia"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "studio/src/components/EditorShell.tsx#EditorShell.onCopyClip",
+   "title": "`onCopyClip` passes through 3 components that never use it",
+   "at": "studio/src/components/EditorShell.tsx:221",
+   "notes": [
+    "studio/src/components/EditorShell.tsx:221: EditorShell only hands `onCopyClip` down",
+    "studio/src/components/EditorShell.tsx:364: EditorShellBody only hands `onCopyClip` down",
+    "studio/src/components/nle/TimelinePane.tsx:147: TimelinePane only hands `onCopyClip` down"
+   ],
+   "body": [
+    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ Timeline"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "studio/src/components/EditorShell.tsx#EditorShell.onDuplicateClip",
+   "title": "`onDuplicateClip` passes through 3 components that never use it",
+   "at": "studio/src/components/EditorShell.tsx:223",
+   "notes": [
+    "studio/src/components/EditorShell.tsx:223: EditorShell only hands `onDuplicateClip` down",
+    "studio/src/components/EditorShell.tsx:366: EditorShellBody only hands `onDuplicateClip` down",
+    "studio/src/components/nle/TimelinePane.tsx:149: TimelinePane only hands `onDuplicateClip` down"
+   ],
+   "body": [
+    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ Timeline"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "studio/src/components/EditorShell.tsx#EditorShell.onPasteClip",
+   "title": "`onPasteClip` passes through 3 components that never use it",
+   "at": "studio/src/components/EditorShell.tsx:222",
+   "notes": [
+    "studio/src/components/EditorShell.tsx:222: EditorShell only hands `onPasteClip` down",
+    "studio/src/components/EditorShell.tsx:365: EditorShellBody only hands `onPasteClip` down",
+    "studio/src/components/nle/TimelinePane.tsx:148: TimelinePane only hands `onPasteClip` down"
+   ],
+   "body": [
+    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ Timeline"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "studio/src/components/EditorShell.tsx#EditorShell.splitShortcut",
+   "title": "`splitShortcut` passes through 3 components that never use it",
+   "at": "studio/src/components/EditorShell.tsx:226",
+   "notes": [
+    "studio/src/components/EditorShell.tsx:226: EditorShell only hands `splitShortcut` down",
+    "studio/src/components/EditorShell.tsx:369: EditorShellBody only hands `splitShortcut` down",
+    "studio/src/components/nle/TimelinePane.tsx:152: TimelinePane only hands `splitShortcut` down"
+   ],
+   "body": [
+    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ Timeline"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "studio/src/player/components/TimelineLanes.tsx#TimelineLanes.onSeek",
+   "title": "`onSeek` passes through 3 components that never use it",
+   "at": "studio/src/player/components/TimelineLanes.tsx:365",
+   "notes": [
+    "studio/src/player/components/TimelineLanes.tsx:365: TimelineLanes only hands `onSeek` down",
+    "studio/src/player/components/TimelineTrackHeader.tsx:434: TimelineTrackHeader only hands `onSeek` down",
+    "studio/src/player/components/trackHeaderLabelRows.tsx:151: PropertyGroupHeaderRow only hands `onSeek` down"
+   ],
+   "body": [
+    "TimelineLanes ━▶ TimelineTrackHeader ━▶ PropertyGroupHeaderRow ━▶ PropertyGroupNavigation"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "studio/src/player/components/TimelineLanes.tsx#TimelineLanes.onToggleTrackHidden",
+   "title": "`onToggleTrackHidden` passes through 3 components that never use it",
+   "at": "studio/src/player/components/TimelineLanes.tsx:362",
+   "notes": [
+    "studio/src/player/components/TimelineLanes.tsx:362: TimelineLanes only hands `onToggleTrackHidden` down",
+    "studio/src/player/components/TimelineTrackHeader.tsx:333: TimelineTrackHeader only hands `onToggleTrackHidden` down",
+    "studio/src/player/components/TimelineTrackPlainHeader.tsx:124: PlainTrackHeader only hands `onToggleTrackHidden` down"
+   ],
+   "body": [
+    "TimelineLanes ━▶ TimelineTrackHeader ━▶ PlainTrackHeader ━▶ VisibilityButton"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "studio/src/player/components/TimelineTrackHeader.tsx#TimelineTrackHeader.lanesId",
+   "title": "`lanesId` passes through 3 components that never use it",
+   "at": "studio/src/player/components/TimelineTrackHeader.tsx:393",
+   "notes": [
+    "studio/src/player/components/TimelineTrackHeader.tsx:393: TimelineTrackHeader only hands `lanesId` down",
+    "studio/src/player/components/LayerDisclosureRow.tsx:117: LayerDisclosureRow only hands `lanesId` down",
+    "studio/src/player/components/LayerDisclosureRow.tsx:38: LaneToggleButton only hands `lanesId` down"
+   ],
+   "body": [
+    "TimelineTrackHeader ━▶ LayerDisclosureRow ━▶ LaneToggleButton ━▶ IconButton"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/edit-core",
+   "title": "`packages/edit-core/` is wide: it holds 47 files and directories, more than 40",
+   "at": "packages/edit-core/animation-path.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "shared",
+   "title": "`shared/` is wide: it holds 96 files and directories, more than 40",
+   "at": "shared/asset-library.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "studio/src/components",
+   "title": "`studio/src/components/` is wide: it holds 50 files and directories, more than 40",
+   "at": "studio/src/components/AskAgentModal.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "studio/src/components/editor",
+   "title": "`studio/src/components/editor/` is wide: it holds 256 files and directories, more than 40",
+   "at": "studio/src/components/editor/AnimationCard.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "studio/src/hooks",
+   "title": "`studio/src/hooks/` is wide: it holds 197 files and directories, more than 40",
+   "at": "studio/src/hooks/appHotkeysDispatch.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "studio/src/motion",
+   "title": "`studio/src/motion/` is wide: it holds 275 files and directories, more than 40",
+   "at": "studio/src/motion/AccountSettings.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "studio/src/player/components",
+   "title": "`studio/src/player/components/` is wide: it holds 224 files and directories, more than 40",
+   "at": "studio/src/player/components/AudibleVideoClipContent.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "studio/src/player/lib",
+   "title": "`studio/src/player/lib/` is wide: it holds 54 files and directories, more than 40",
+   "at": "studio/src/player/lib/audioWaveformLoader.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "studio/src/utils",
+   "title": "`studio/src/utils/` is wide: it holds 129 files and directories, more than 40",
+   "at": "studio/src/utils/assetClickBehavior.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

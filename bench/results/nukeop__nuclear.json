@@ -1,0 +1,151 @@
+{
+ "repo": "nukeop/nuclear",
+ "stars": 19007,
+ "sizeKb": 226965,
+ "created": "2016-09-22",
+ "pushed": "2026-11-25",
+ "desc": "Streaming music player that finds free music for you",
+ "measuredAt": "2026-11-26T08:38:51.858Z",
+ "commit": "7462fa4057fa0a0bf175208501dcb33d30d2651d",
+ "seconds": 3.3,
+ "files": 1037,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "packages/hifi/src/fmp4/mse-test-mocks.ts#MockSourceBuffer.buffered",
+   "title": "`MockSourceBuffer.buffered` is changed outside `MockSourceBuffer`: 1 file in 1 module",
+   "at": "packages/hifi/src/fmp4/mse-test-mocks.ts:21",
+   "notes": [
+    "packages/hifi/src/fmp4/MseController.test-fixture.ts:85"
+   ],
+   "body": [
+    "MockSourceBuffer.buffered ◀━ packages/hifi/src/fmp4",
+    "kept: updating, appendBuffer, remove, abort, addEventListener, removeEventListener"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/ui/src/components/PlayerBar/PlayerBar.tsx <-> packages/ui/src/components/PlayerBar/PlayerBarControls.tsx <-> packages/ui/src/components/PlayerBar/PlayerBarRoot.tsx <-> packages/ui/src/components/PlayerBar/PlayerBarVolume.tsx <-> packages/ui/src/components/PlayerBar/index.ts <-> packages/ui/src/components/TrackTable/Headers/TextHeader.tsx <-> packages/ui/src/components/TrackTable/TrackTable.tsx <-> packages/ui/src/components/TrackTable/hooks/useColumns.tsx <-> packages/ui/src/components/TrackTable/index.ts <-> packages/ui/src/components/index.ts <-> packages/ui/src/index.ts",
+   "title": "11 files import each other",
+   "at": "packages/ui/src/components/PlayerBar/PlayerBar.tsx",
+   "notes": [
+    "packages/ui/src/components/PlayerBar/PlayerBar.tsx imports packages/ui/src/components/PlayerBar/PlayerBarControls.tsx",
+    "packages/ui/src/components/PlayerBar/PlayerBarControls.tsx imports packages/ui/src/components/index.ts",
+    "packages/ui/src/components/index.ts imports packages/ui/src/components/PlayerBar/index.ts",
+    "packages/ui/src/components/PlayerBar/index.ts imports packages/ui/src/components/PlayerBar/PlayerBar.tsx"
+   ],
+   "body": [
+    "in the cycle: packages/ui/src/components/PlayerBar/PlayerBar.tsx, packages/ui/src/components/PlayerBar/PlayerBarControls.tsx, packages/ui/src/components/PlayerBar/PlayerBarRoot.tsx, packages/ui/src/components/PlayerBar/PlayerBarVolume.tsx, packages/ui/src/components/PlayerBar/index.ts, packages/ui/src/components/TrackTable/Headers/TextHeader.tsx, packages/ui/src/components/TrackTable/TrackTable.tsx, and 4 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/ui/src/components/Select/Select.tsx <-> packages/ui/src/components/Select/SelectButton.tsx <-> packages/ui/src/components/Select/index.ts",
+   "title": "3 files import each other",
+   "at": "packages/ui/src/components/Select/Select.tsx",
+   "notes": [
+    "packages/ui/src/components/Select/Select.tsx imports packages/ui/src/components/Select/SelectButton.tsx",
+    "packages/ui/src/components/Select/SelectButton.tsx imports packages/ui/src/components/Select/index.ts",
+    "packages/ui/src/components/Select/index.ts imports packages/ui/src/components/Select/Select.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/player/src/apis <-> packages/player/src/services <-> packages/player/src/services/playback <-> packages/player/src/services/playlistFileService <-> packages/player/src/services/plugins <-> packages/player/src/shortcuts <-> packages/player/src/stores <-> packages/player/src/stores/queue <-> packages/player/src/utils",
+   "title": "9 modules import each other; 18 imports go against the layers",
+   "at": "packages/player/src/services/streamVerification.ts",
+   "notes": [
+    "upward import: packages/player/src/services/streamVerification.ts -> packages/player/src/apis/streamVerificationApi.ts",
+    "upward import: packages/player/src/stores/playlistStore.ts -> packages/player/src/services/playlistFileService/index.ts",
+    "upward import: packages/player/src/stores/shortcutsStore.ts -> packages/player/src/shortcuts/commands.ts",
+    "upward import: packages/player/src/stores/streamVerificationStore.ts -> packages/player/src/apis/streamVerificationApi.ts",
+    "upward import: packages/player/src/utils/logging.ts -> packages/player/src/services/logger.ts",
+    "upward import: packages/player/src/utils/path.ts -> packages/player/src/services/logger.ts",
+    "upward import: packages/player/src/services/queueHost.ts -> packages/player/src/stores/queue/queueStore.ts",
+    "upward import: packages/player/src/services/discordHandler.ts -> packages/player/src/stores/queue/queueStore.ts",
+    "upward import: packages/player/src/services/discoveryService.ts -> packages/player/src/stores/queue/queueStore.ts",
+    "upward import: packages/player/src/stores/pluginStore.tsx -> packages/player/src/services/plugins/createPluginAPI.ts",
+    "upward import: packages/player/src/stores/pluginStore.tsx -> packages/player/src/services/plugins/pluginDir.ts",
+    "upward import: packages/player/src/stores/pluginStore.tsx -> packages/player/src/services/plugins/PluginLoader.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/player/src/utils ◀ packages/player/src/stores ◀ packages/player/src/services/playlistFileService ◀ packages/player/src/services ◀ packages/player/src/apis ◀ packages/player/src/stores/queue ◀ packages/player/src/services/playback ◀ packages/player/src/shortcuts ◀ packages/player/src/services/plugins"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/player/src/components <-> packages/player/src/views/Plugins",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/player/src/components/useSettingsNavigation.tsx",
+   "notes": [
+    "upward import: packages/player/src/components/useSettingsNavigation.tsx -> packages/player/src/views/Plugins/Plugins.tsx"
+   ],
+   "body": [
+    "layers, lowest first: packages/player/src/components ◀ packages/player/src/views/Plugins"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/player/src/views/Plugins/InstalledPlugins.tsx#InstalledPlugins.onGoToStore",
+   "title": "`onGoToStore` passes through 3 components that never use it",
+   "at": "packages/player/src/views/Plugins/InstalledPlugins.tsx:56",
+   "notes": [
+    "packages/player/src/views/Plugins/InstalledPlugins.tsx:56: InstalledPlugins only hands `onGoToStore` down",
+    "packages/player/src/views/Plugins/InstalledPlugins.tsx:21: InstalledPluginsContent only hands `onGoToStore` down",
+    "packages/player/src/views/Plugins/InstalledPluginsEmptyState.tsx:26: InstalledPluginsEmptyState only hands `onGoToStore` down"
+   ],
+   "body": [
+    "InstalledPlugins ━▶ InstalledPluginsContent ━▶ InstalledPluginsEmptyState ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "packages/hifi/src/fmp4/MseController.ts",
+   "title": "`packages/hifi/src/fmp4/MseController.ts` has 3 functions that only pass their arguments on",
+   "at": "packages/hifi/src/fmp4/MseController.ts:49",
+   "notes": [
+    "packages/hifi/src/fmp4/MseController.ts:49: MseController.handleTimeUpdate ━▶ this.session?.onTimeUpdate (packages/hifi/src/fmp4/MseSession.ts)",
+    "packages/hifi/src/fmp4/MseController.ts:53: MseController.handleSeeking ━▶ this.session?.onSeeking (packages/hifi/src/fmp4/MseSession.ts)",
+    "packages/hifi/src/fmp4/MseController.ts:57: MseController.handleStall ━▶ this.session?.onStall (packages/hifi/src/fmp4/MseSession.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/player/src/services",
+   "title": "`packages/player/src/services/` is wide: it holds 45 files and directories, more than 40",
+   "at": "packages/player/src/services/advancedThemeDirService.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/ui/src/components",
+   "title": "`packages/ui/src/components/` is wide: it holds 63 files and directories, more than 40",
+   "at": "packages/ui/src/components/BottomBar.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/website/src/components",
+   "title": "`packages/website/src/components/` is wide: it holds 52 files and directories, more than 40",
+   "at": "packages/website/src/components/Avatar.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

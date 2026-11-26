@@ -1,0 +1,126 @@
+{
+ "repo": "puckeditor/puck",
+ "stars": 13768,
+ "sizeKb": 10285,
+ "created": "2023-06-02",
+ "pushed": "2026-11-25",
+ "desc": "The visual editor for React.",
+ "measuredAt": "2026-11-26T08:44:37.243Z",
+ "commit": "aea29a71a228f1b9ddf828d7659733f6872c2548",
+ "seconds": 10.4,
+ "files": 441,
+ "findings": [
+  {
+   "rule": "import-cycle",
+   "key": "apps/demo/config/blocks/Template/client.tsx <-> apps/demo/config/blocks/Template/index.tsx <-> apps/demo/config/index.tsx",
+   "title": "3 files import each other",
+   "at": "apps/demo/config/blocks/Template/client.tsx",
+   "notes": [
+    "apps/demo/config/blocks/Template/client.tsx imports apps/demo/config/index.tsx",
+    "apps/demo/config/index.tsx imports apps/demo/config/blocks/Template/index.tsx",
+    "apps/demo/config/blocks/Template/index.tsx imports apps/demo/config/blocks/Template/client.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/components/AutoField/fields/ArrayField/index.tsx <-> packages/core/components/AutoField/fields/CheckboxField/index.tsx <-> packages/core/components/AutoField/fields/DefaultField/index.tsx <-> packages/core/components/AutoField/fields/ExternalField/index.tsx <-> packages/core/components/AutoField/fields/ObjectField/index.tsx <-> packages/core/components/AutoField/fields/RadioField/index.tsx <-> packages/core/components/AutoField/fields/RichtextField/index.tsx <-> packages/core/components/AutoField/fields/SelectField/index.tsx <-> packages/core/components/AutoField/fields/TextareaField/index.tsx <-> packages/core/components/AutoField/fields/index.tsx <-> packages/core/components/AutoField/index.tsx <-> packages/core/components/AutoField/subfield.tsx <-> packages/core/components/ExternalInput/index.tsx",
+   "title": "13 files import each other",
+   "at": "packages/core/components/AutoField/fields/ObjectField/index.tsx",
+   "notes": [
+    "packages/core/components/AutoField/fields/ObjectField/index.tsx imports packages/core/components/AutoField/index.tsx",
+    "packages/core/components/AutoField/index.tsx imports packages/core/components/AutoField/fields/ObjectField/index.tsx"
+   ],
+   "body": [
+    "in the cycle: packages/core/components/AutoField/fields/ArrayField/index.tsx, packages/core/components/AutoField/fields/CheckboxField/index.tsx, packages/core/components/AutoField/fields/DefaultField/index.tsx, packages/core/components/AutoField/fields/ExternalField/index.tsx, packages/core/components/AutoField/fields/ObjectField/index.tsx, packages/core/components/AutoField/fields/RadioField/index.tsx, packages/core/components/AutoField/fields/RichtextField/index.tsx, and 6 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/components/Puck/components/Canvas/index.tsx <-> packages/core/components/Puck/components/Header/index.tsx <-> packages/core/components/Puck/components/Layout/index.tsx <-> packages/core/components/Puck/index.tsx",
+   "title": "4 files import each other",
+   "at": "packages/core/components/Puck/components/Layout/index.tsx",
+   "notes": [
+    "packages/core/components/Puck/components/Layout/index.tsx imports packages/core/components/Puck/index.tsx",
+    "packages/core/components/Puck/index.tsx imports packages/core/components/Puck/components/Layout/index.tsx"
+   ],
+   "body": [
+    "in the cycle: packages/core/components/Puck/components/Canvas/index.tsx, packages/core/components/Puck/components/Header/index.tsx, packages/core/components/Puck/components/Layout/index.tsx, packages/core/components/Puck/index.tsx"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/components/RichTextMenu/index.tsx <-> packages/core/components/RichTextMenu/inner.tsx",
+   "title": "2 files import each other",
+   "at": "packages/core/components/RichTextMenu/index.tsx",
+   "notes": [
+    "packages/core/components/RichTextMenu/index.tsx imports packages/core/components/RichTextMenu/inner.tsx",
+    "packages/core/components/RichTextMenu/inner.tsx imports packages/core/components/RichTextMenu/index.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/core/components/ActionBar <-> packages/core/components/ComponentList <-> packages/core/components/DragDropContext <-> packages/core/components/DragIcon <-> packages/core/components/DraggableComponent <-> packages/core/components/Drawer <-> packages/core/components/DropZone <-> packages/core/components/IconButton <-> packages/core/components/InlineTextField <-> packages/core/components/Loader <-> packages/core/components/MemoizeComponent <-> packages/core/components/Render <-> packages/core/components/RichTextEditor <-> packages/core/components/RichTextEditor/components <-> packages/core/components/RichTextEditor/lib <-> packages/core/components/RichTextMenu <-> packages/core/components/SlotRender <-> packages/core/components/ViewportControls <-> packages/core/lib <-> packages/core/lib/data <-> packages/core/lib/dnd <-> packages/core/lib/dnd/collision/dynamic <-> packages/core/lib/dnd/drag-handle <-> packages/core/lib/field-transforms <-> packages/core/lib/field-transforms/default-transforms <-> packages/core/lib/props/editor <-> packages/core/lib/props/render <-> packages/core/reducer <-> packages/core/reducer/actions <-> packages/core/store <-> packages/core/store/slices <-> packages/core/types <-> packages/core/types/API",
+   "title": "33 modules import each other; 43 imports go against the layers",
+   "at": "packages/core/components/DragDropContext/index.tsx",
+   "notes": [
+    "upward import: packages/core/components/DragDropContext/index.tsx -> packages/core/components/DraggableComponent/index.tsx",
+    "upward import: packages/core/components/DropZone/index.tsx -> packages/core/components/DraggableComponent/index.tsx",
+    "upward import: packages/core/components/DropZone/index.tsx -> packages/core/components/Drawer/index.tsx",
+    "upward import: packages/core/components/DropZone/index.tsx -> packages/core/components/Render/index.tsx",
+    "upward import: packages/core/components/DropZone/index.tsx -> packages/core/components/SlotRender/index.tsx",
+    "upward import: packages/core/components/DropZone/index.tsx -> packages/core/lib/props/editor/use-editor-props.tsx",
+    "upward import: packages/core/components/DropZone/index.tsx -> packages/core/lib/props/render/use-render-props.tsx",
+    "upward import: packages/core/components/RichTextEditor/components/Editor.tsx -> packages/core/components/RichTextEditor/lib/use-synced-editor.ts",
+    "upward import: packages/core/lib/insert-component.ts -> packages/core/reducer/actions/insert.ts",
+    "upward import: packages/core/lib/use-component-list.tsx -> packages/core/components/ComponentList/index.tsx",
+    "upward import: packages/core/lib/plugin-debug.tsx -> packages/core/components/ActionBar/index.tsx",
+    "upward import: packages/core/lib/plugin-debug.tsx -> packages/core/components/IconButton/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/core/types ◀ packages/core/components/RichTextEditor ◀ packages/core/lib/dnd/collision/dynamic ◀ packages/core/lib/data ◀ packages/core/lib ◀ packages/core/components/ActionBar ◀ packages/core/components/DragIcon ◀ packages/core/components/Loader ◀ packages/core/components/IconButton ◀ packages/core/components/MemoizeComponent ◀ packages/core/components/RichTextMenu ◀ packages/core/store/slices ◀ packages/core/store ◀ packages/core/components/InlineTextField ◀ packages/core/components/ViewportControls ◀ packages/core/lib/dnd/drag-handle ◀ packages/core/reducer ◀ packages/core/types/API ◀ packages/core/lib/field-transforms ◀ packages/core/lib/dnd ◀ packages/core/components/DropZone ◀ packages/core/components/DragDropContext ◀ packages/core/components/DraggableComponent ◀ packages/core/components/RichTextEditor/components ◀ packages/core/components/RichTextEditor/lib ◀ packages/core/lib/field-transforms/default-transforms ◀ packages/core/lib/props/render ◀ packages/core/components/SlotRender ◀ packages/core/lib/props/editor ◀ packages/core/components/Render ◀ packages/core/components/Drawer ◀ packages/core/reducer/actions ◀ packages/core/components/ComponentList"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/core/components/AutoField <-> packages/core/components/FieldGroup",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/core/components/AutoField/index.tsx",
+   "notes": [
+    "upward import: packages/core/components/AutoField/index.tsx -> packages/core/components/FieldGroup/index.tsx"
+   ],
+   "body": [
+    "layers, lowest first: packages/core/components/AutoField ◀ packages/core/components/FieldGroup"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/core/components/LayerTree/components/layer <-> packages/core/components/LayerTree/components/layer-tree-items <-> packages/core/components/LayerTree/components/layer-tree-zone",
+   "title": "3 modules import each other; 1 import goes against the layers",
+   "at": "packages/core/components/LayerTree/components/layer/index.tsx",
+   "notes": [
+    "upward import: packages/core/components/LayerTree/components/layer/index.tsx -> packages/core/components/LayerTree/components/layer-tree-zone/index.tsx"
+   ],
+   "body": [
+    "layers, lowest first: packages/core/components/LayerTree/components/layer ◀ packages/core/components/LayerTree/components/layer-tree-items ◀ packages/core/components/LayerTree/components/layer-tree-zone"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/core/lib",
+   "title": "`packages/core/lib/` is wide: it holds 67 files and directories, more than 40",
+   "at": "packages/core/lib/assign-refs.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

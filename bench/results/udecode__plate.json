@@ -1,0 +1,1234 @@
+{
+ "repo": "udecode/plate",
+ "stars": 16718,
+ "sizeKb": 351133,
+ "created": "2019-12-02",
+ "pushed": "2026-11-26",
+ "desc": "Rich-text editor with AI and shadcn/ui",
+ "measuredAt": "2026-11-26T08:39:58.198Z",
+ "commit": "01f2e4360db75f776ae475bb4999b32fc9ea4f39",
+ "seconds": 39,
+ "files": 2415,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "packages/platejs/src/docx/export/lib/internal/docx-document.ts#DocxDocument.documentXML",
+   "title": "`DocxDocument.documentXML` is changed outside `DocxDocument`: 1 file in 1 module",
+   "at": "packages/platejs/src/docx/export/lib/internal/docx-document.ts:509",
+   "notes": [
+    "packages/platejs/src/docx/export/lib/internal/html-to-docx.ts:332"
+   ],
+   "body": [
+    "DocxDocument.documentXML ◀━ packages/platejs/src/docx/export/lib/internal",
+    "also changed outside: relationshipFilename, headerObjects, footerObjects",
+    "kept: allowRemoteImages, availableDocumentSpace, complexScriptFontSize, createdAt, creator, description, font, fontSize, footer, footerType, header, headerType, height, htmlString, keywords, lang, lastFooterId, lastHeaderId, lastMediaId, lastModifiedBy, lastNumberingId, lineNumber, ListStyleBuilder, margins, mediaFiles, modifiedAt, namedStyleHtml, numberingObjects, fontTableObjects, orientation, pageNumber, pageSize, relationships, revision, skipFirstHeaderFooter, stylesObjects, subject, tableRowCantSplit, title, width, zip, generateSectionXML"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/platejs/src/docx/export/lib/internal/docx-document.ts#DocxDocument.footerObjects",
+   "title": "`DocxDocument.footerObjects` is changed outside `DocxDocument`: 1 file in 1 module",
+   "at": "packages/platejs/src/docx/export/lib/internal/docx-document.ts:513",
+   "notes": [
+    "packages/platejs/src/docx/export/lib/internal/html-to-docx.ts:398"
+   ],
+   "body": [
+    "DocxDocument.footerObjects ◀━ packages/platejs/src/docx/export/lib/internal",
+    "also changed outside: documentXML, relationshipFilename, headerObjects",
+    "kept: allowRemoteImages, availableDocumentSpace, complexScriptFontSize, createdAt, creator, description, font, fontSize, footer, footerType, header, headerType, height, htmlString, keywords, lang, lastFooterId, lastHeaderId, lastMediaId, lastModifiedBy, lastNumberingId, lineNumber, ListStyleBuilder, margins, mediaFiles, modifiedAt, namedStyleHtml, numberingObjects, fontTableObjects, orientation, pageNumber, pageSize, relationships, revision, skipFirstHeaderFooter, stylesObjects, subject, tableRowCantSplit, title, width, zip, generateSectionXML"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/platejs/src/docx/export/lib/internal/docx-document.ts#DocxDocument.headerObjects",
+   "title": "`DocxDocument.headerObjects` is changed outside `DocxDocument`: 1 file in 1 module",
+   "at": "packages/platejs/src/docx/export/lib/internal/docx-document.ts:516",
+   "notes": [
+    "packages/platejs/src/docx/export/lib/internal/html-to-docx.ts:371"
+   ],
+   "body": [
+    "DocxDocument.headerObjects ◀━ packages/platejs/src/docx/export/lib/internal",
+    "also changed outside: documentXML, relationshipFilename, footerObjects",
+    "kept: allowRemoteImages, availableDocumentSpace, complexScriptFontSize, createdAt, creator, description, font, fontSize, footer, footerType, header, headerType, height, htmlString, keywords, lang, lastFooterId, lastHeaderId, lastMediaId, lastModifiedBy, lastNumberingId, lineNumber, ListStyleBuilder, margins, mediaFiles, modifiedAt, namedStyleHtml, numberingObjects, fontTableObjects, orientation, pageNumber, pageSize, relationships, revision, skipFirstHeaderFooter, stylesObjects, subject, tableRowCantSplit, title, width, zip, generateSectionXML"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/platejs/src/docx/export/lib/internal/docx-document.ts#DocxDocument.relationshipFilename",
+   "title": "`DocxDocument.relationshipFilename` is changed outside `DocxDocument`: 1 file in 1 module",
+   "at": "packages/platejs/src/docx/export/lib/internal/docx-document.ts:538",
+   "notes": [
+    "packages/platejs/src/docx/export/lib/internal/html-to-docx.ts:353"
+   ],
+   "body": [
+    "DocxDocument.relationshipFilename ◀━ packages/platejs/src/docx/export/lib/internal",
+    "also changed outside: documentXML, headerObjects, footerObjects",
+    "kept: allowRemoteImages, availableDocumentSpace, complexScriptFontSize, createdAt, creator, description, font, fontSize, footer, footerType, header, headerType, height, htmlString, keywords, lang, lastFooterId, lastHeaderId, lastMediaId, lastModifiedBy, lastNumberingId, lineNumber, ListStyleBuilder, margins, mediaFiles, modifiedAt, namedStyleHtml, numberingObjects, fontTableObjects, orientation, pageNumber, pageSize, relationships, revision, skipFirstHeaderFooter, stylesObjects, subject, tableRowCantSplit, title, width, zip, generateSectionXML"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/plitejs/src/yjs/core/binding.ts#YjsBinding.published",
+   "title": "`YjsBinding.published` is changed outside `YjsBinding`: 1 file in 1 module",
+   "at": "packages/plitejs/src/yjs/core/binding.ts:49",
+   "notes": [
+    "packages/plitejs/src/yjs/core/plugin.ts:253"
+   ],
+   "body": [
+    "YjsBinding.published ◀━ packages/plitejs/src/yjs/core",
+    "also changed outside: records",
+    "kept: controller"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/plitejs/src/yjs/core/binding.ts#YjsBinding.records",
+   "title": "`YjsBinding.records` is changed outside `YjsBinding`: 1 file in 1 module",
+   "at": "packages/plitejs/src/yjs/core/binding.ts:50",
+   "notes": [
+    "packages/plitejs/src/yjs/core/plugin.ts:130"
+   ],
+   "body": [
+    "YjsBinding.records ◀━ packages/plitejs/src/yjs/core",
+    "also changed outside: published",
+    "kept: controller"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/platejs/src/features/board/lib/boardFrame.internal.ts <-> packages/platejs/src/features/board/lib/boardShape.internal.ts",
+   "title": "2 files import each other",
+   "at": "packages/platejs/src/features/board/lib/boardFrame.internal.ts",
+   "notes": [
+    "packages/platejs/src/features/board/lib/boardFrame.internal.ts imports packages/platejs/src/features/board/lib/boardShape.internal.ts",
+    "packages/platejs/src/features/board/lib/boardShape.internal.ts imports packages/platejs/src/features/board/lib/boardFrame.internal.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/platejs/src/react/core.tsx <-> packages/platejs/src/react/editor/getPlateCorePlugins.internal.ts <-> packages/platejs/src/react/editor/useCreateEditor.ts <-> packages/platejs/src/react/editor/withPlate.ts <-> packages/platejs/src/react/plugins/index.ts <-> packages/platejs/src/react/plugins/paragraph/ParagraphPlugin.tsx <-> packages/platejs/src/react/plugins/paragraph/index.ts",
+   "title": "7 files import each other",
+   "at": "packages/platejs/src/react/core.tsx",
+   "notes": [
+    "packages/platejs/src/react/core.tsx imports packages/platejs/src/react/plugins/paragraph/index.ts",
+    "packages/platejs/src/react/plugins/paragraph/index.ts imports packages/platejs/src/react/plugins/paragraph/ParagraphPlugin.tsx",
+    "packages/platejs/src/react/plugins/paragraph/ParagraphPlugin.tsx imports packages/platejs/src/react/core.tsx"
+   ],
+   "body": [
+    "in the cycle: packages/platejs/src/react/core.tsx, packages/platejs/src/react/editor/getPlateCorePlugins.internal.ts, packages/platejs/src/react/editor/useCreateEditor.ts, packages/platejs/src/react/editor/withPlate.ts, packages/platejs/src/react/plugins/index.ts, packages/platejs/src/react/plugins/paragraph/ParagraphPlugin.tsx, packages/platejs/src/react/plugins/paragraph/index.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/platejs/src/react/features/board/boardGesture.internal.ts <-> packages/platejs/src/react/features/board/boardView.internal.ts",
+   "title": "2 files import each other",
+   "at": "packages/platejs/src/react/features/board/boardGesture.internal.ts",
+   "notes": [
+    "packages/platejs/src/react/features/board/boardGesture.internal.ts imports packages/platejs/src/react/features/board/boardView.internal.ts",
+    "packages/platejs/src/react/features/board/boardView.internal.ts imports packages/platejs/src/react/features/board/boardGesture.internal.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/platejs/src/static/components/PlateStatic.tsx <-> packages/platejs/src/static/components/index.ts <-> packages/platejs/src/static/pluginRenderLeafStatic.internal.tsx <-> packages/platejs/src/static/pluginRenderTextStatic.internal.tsx",
+   "title": "4 files import each other",
+   "at": "packages/platejs/src/static/components/PlateStatic.tsx",
+   "notes": [
+    "packages/platejs/src/static/components/PlateStatic.tsx imports packages/platejs/src/static/pluginRenderLeafStatic.internal.tsx",
+    "packages/platejs/src/static/pluginRenderLeafStatic.internal.tsx imports packages/platejs/src/static/components/index.ts",
+    "packages/platejs/src/static/components/index.ts imports packages/platejs/src/static/components/PlateStatic.tsx"
+   ],
+   "body": [
+    "in the cycle: packages/platejs/src/static/components/PlateStatic.tsx, packages/platejs/src/static/components/index.ts, packages/platejs/src/static/pluginRenderLeafStatic.internal.tsx, packages/platejs/src/static/pluginRenderTextStatic.internal.tsx"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/platejs/src/tabbable/react/TabbableEffects.internal.tsx <-> packages/platejs/src/tabbable/react/TabbablePlugin.tsx",
+   "title": "2 files import each other",
+   "at": "packages/platejs/src/tabbable/react/TabbableEffects.internal.tsx",
+   "notes": [
+    "packages/platejs/src/tabbable/react/TabbableEffects.internal.tsx imports packages/platejs/src/tabbable/react/TabbablePlugin.tsx",
+    "packages/platejs/src/tabbable/react/TabbablePlugin.tsx imports packages/platejs/src/tabbable/react/TabbableEffects.internal.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/plitejs/src/core/change/effect-ledger-window.ts <-> packages/plitejs/src/core/change/effect-ledger.ts",
+   "title": "2 files import each other",
+   "at": "packages/plitejs/src/core/change/effect-ledger-window.ts",
+   "notes": [
+    "packages/plitejs/src/core/change/effect-ledger-window.ts imports packages/plitejs/src/core/change/effect-ledger.ts",
+    "packages/plitejs/src/core/change/effect-ledger.ts imports packages/plitejs/src/core/change/effect-ledger-window.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/plitejs/src/core/change/enclosure.ts <-> packages/plitejs/src/core/change/join.ts <-> packages/plitejs/src/core/change/root-change.ts",
+   "title": "3 files import each other",
+   "at": "packages/plitejs/src/core/change/enclosure.ts",
+   "notes": [
+    "packages/plitejs/src/core/change/enclosure.ts imports packages/plitejs/src/core/change/root-change.ts",
+    "packages/plitejs/src/core/change/root-change.ts imports packages/plitejs/src/core/change/enclosure.ts"
+   ],
+   "body": [
+    "in the cycle: packages/plitejs/src/core/change/enclosure.ts, packages/plitejs/src/core/change/join.ts, packages/plitejs/src/core/change/root-change.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/plitejs/src/core/transaction-values.ts <-> packages/plitejs/src/core/value-codec.ts",
+   "title": "2 files import each other",
+   "at": "packages/plitejs/src/core/transaction-values.ts",
+   "notes": [
+    "packages/plitejs/src/core/transaction-values.ts imports packages/plitejs/src/core/value-codec.ts",
+    "packages/plitejs/src/core/value-codec.ts imports packages/plitejs/src/core/transaction-values.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/plitejs/src/dom/dom-soft-line-end.ts <-> packages/plitejs/src/dom/plugin/dom-integrity-observer.ts <-> packages/plitejs/src/dom/plugin/dom-node-path.ts <-> packages/plitejs/src/dom/plugin/dom-root-runtime.ts <-> packages/plitejs/src/dom/plugin/dom-text-freshness.ts <-> packages/plitejs/src/dom/plugin/dom-text-proofs.ts",
+   "title": "6 files import each other",
+   "at": "packages/plitejs/src/dom/dom-soft-line-end.ts",
+   "notes": [
+    "packages/plitejs/src/dom/dom-soft-line-end.ts imports packages/plitejs/src/dom/plugin/dom-node-path.ts",
+    "packages/plitejs/src/dom/plugin/dom-node-path.ts imports packages/plitejs/src/dom/plugin/dom-root-runtime.ts",
+    "packages/plitejs/src/dom/plugin/dom-root-runtime.ts imports packages/plitejs/src/dom/plugin/dom-integrity-observer.ts",
+    "packages/plitejs/src/dom/plugin/dom-integrity-observer.ts imports packages/plitejs/src/dom/dom-soft-line-end.ts"
+   ],
+   "body": [
+    "in the cycle: packages/plitejs/src/dom/dom-soft-line-end.ts, packages/plitejs/src/dom/plugin/dom-integrity-observer.ts, packages/plitejs/src/dom/plugin/dom-node-path.ts, packages/plitejs/src/dom/plugin/dom-root-runtime.ts, packages/plitejs/src/dom/plugin/dom-text-freshness.ts, packages/plitejs/src/dom/plugin/dom-text-proofs.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/plitejs/src/dom/plugin/dom-clipboard-runtime.ts <-> packages/plitejs/src/dom/plugin/dom-drag.ts <-> packages/plitejs/src/dom/plugin/dom-editor.ts <-> packages/plitejs/src/dom/plugin/dom-event-range-targets.ts",
+   "title": "4 files import each other",
+   "at": "packages/plitejs/src/dom/plugin/dom-clipboard-runtime.ts",
+   "notes": [
+    "packages/plitejs/src/dom/plugin/dom-clipboard-runtime.ts imports packages/plitejs/src/dom/plugin/dom-editor.ts",
+    "packages/plitejs/src/dom/plugin/dom-editor.ts imports packages/plitejs/src/dom/plugin/dom-clipboard-runtime.ts"
+   ],
+   "body": [
+    "in the cycle: packages/plitejs/src/dom/plugin/dom-clipboard-runtime.ts, packages/plitejs/src/dom/plugin/dom-drag.ts, packages/plitejs/src/dom/plugin/dom-editor.ts, packages/plitejs/src/dom/plugin/dom-event-range-targets.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/plitejs/src/interfaces/location.ts <-> packages/plitejs/src/interfaces/range.ts",
+   "title": "2 files import each other",
+   "at": "packages/plitejs/src/interfaces/location.ts",
+   "notes": [
+    "packages/plitejs/src/interfaces/location.ts imports packages/plitejs/src/interfaces/range.ts",
+    "packages/plitejs/src/interfaces/range.ts imports packages/plitejs/src/interfaces/location.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/plitejs/src/yjs/core/addresses.ts <-> packages/plitejs/src/yjs/core/document.ts <-> packages/plitejs/src/yjs/core/text-runs.ts",
+   "title": "3 files import each other",
+   "at": "packages/plitejs/src/yjs/core/addresses.ts",
+   "notes": [
+    "packages/plitejs/src/yjs/core/addresses.ts imports packages/plitejs/src/yjs/core/text-runs.ts",
+    "packages/plitejs/src/yjs/core/text-runs.ts imports packages/plitejs/src/yjs/core/addresses.ts"
+   ],
+   "body": [
+    "in the cycle: packages/plitejs/src/yjs/core/addresses.ts, packages/plitejs/src/yjs/core/document.ts, packages/plitejs/src/yjs/core/text-runs.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": ".agents/pstack/plan-page.mjs",
+   "title": "`.agents/pstack/plan-page.mjs` is long: it has 2228 lines, more than 1500",
+   "at": ".agents/pstack/plan-page.mjs:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": ".agents/pstack/tasks.mjs",
+   "title": "`.agents/pstack/tasks.mjs` is long: it has 1507 lines, more than 1500",
+   "at": ".agents/pstack/tasks.mjs:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/plite/src/board-scale/board-probe.ts",
+   "title": "`apps/plite/src/board-scale/board-probe.ts` is long: it has 2248 lines, more than 1500",
+   "at": "apps/plite/src/board-scale/board-probe.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/www/scripts/run-editor-perf.mts",
+   "title": "`apps/www/scripts/run-editor-perf.mts` is long: it has 1672 lines, more than 1500",
+   "at": "apps/www/scripts/run-editor-perf.mts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/www/src/__registry__/index.tsx",
+   "title": "`apps/www/src/__registry__/index.tsx` is long: it has 4469 lines, more than 1500",
+   "at": "apps/www/src/__registry__/index.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/www/src/app/dev/editor-perf/page.tsx",
+   "title": "`apps/www/src/app/dev/editor-perf/page.tsx` is long: it has 4894 lines, more than 1500",
+   "at": "apps/www/src/app/dev/editor-perf/page.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/www/src/registry/registry-examples.ts",
+   "title": "`apps/www/src/registry/registry-examples.ts` is long: it has 1588 lines, more than 1500",
+   "at": "apps/www/src/registry/registry-examples.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/cli/src/generate.ts",
+   "title": "`packages/cli/src/generate.ts` is long: it has 1506 lines, more than 1500",
+   "at": "packages/cli/src/generate.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/platejs/src/ai/react/AIChatPlugin.ts",
+   "title": "`packages/platejs/src/ai/react/AIChatPlugin.ts` is long: it has 2083 lines, more than 1500",
+   "at": "packages/platejs/src/ai/react/AIChatPlugin.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/platejs/src/docx/export/lib/internal/xml-builder.ts",
+   "title": "`packages/platejs/src/docx/export/lib/internal/xml-builder.ts` is long: it has 3502 lines, more than 1500",
+   "at": "packages/platejs/src/docx/export/lib/internal/xml-builder.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/platejs/src/docx/import/lib/importDocx.ts",
+   "title": "`packages/platejs/src/docx/import/lib/importDocx.ts` is long: it has 2173 lines, more than 1500",
+   "at": "packages/platejs/src/docx/import/lib/importDocx.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/platejs/src/features/comments/BaseCommentsPlugin.ts",
+   "title": "`packages/platejs/src/features/comments/BaseCommentsPlugin.ts` is long: it has 1907 lines, more than 1500",
+   "at": "packages/platejs/src/features/comments/BaseCommentsPlugin.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/platejs/src/features/table/lib/BaseTablePlugin.ts",
+   "title": "`packages/platejs/src/features/table/lib/BaseTablePlugin.ts` is long: it has 2622 lines, more than 1500",
+   "at": "packages/platejs/src/features/table/lib/BaseTablePlugin.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/platejs/src/features/upload/lib/BaseUploadPlugin.ts",
+   "title": "`packages/platejs/src/features/upload/lib/BaseUploadPlugin.ts` is long: it has 1595 lines, more than 1500",
+   "at": "packages/platejs/src/features/upload/lib/BaseUploadPlugin.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/platejs/src/internal/plugin/compilePlateModel.ts",
+   "title": "`packages/platejs/src/internal/plugin/compilePlateModel.ts` is long: it has 1653 lines, more than 1500",
+   "at": "packages/platejs/src/internal/plugin/compilePlateModel.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/platejs/src/internal/plugin/resolvePlugins.ts",
+   "title": "`packages/platejs/src/internal/plugin/resolvePlugins.ts` is long: it has 2341 lines, more than 1500",
+   "at": "packages/platejs/src/internal/plugin/resolvePlugins.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/platejs/src/lib/editor/pluginRuntimeTypes.ts",
+   "title": "`packages/platejs/src/lib/editor/pluginRuntimeTypes.ts` is long: it has 2539 lines, more than 1500",
+   "at": "packages/platejs/src/lib/editor/pluginRuntimeTypes.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/platejs/src/lib/plugin/BasePlugin.ts",
+   "title": "`packages/platejs/src/lib/plugin/BasePlugin.ts` is long: it has 1839 lines, more than 1500",
+   "at": "packages/platejs/src/lib/plugin/BasePlugin.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/platejs/src/lib/plugins/html/HtmlPlugin.ts",
+   "title": "`packages/platejs/src/lib/plugins/html/HtmlPlugin.ts` is long: it has 3767 lines, more than 1500",
+   "at": "packages/platejs/src/lib/plugins/html/HtmlPlugin.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/platejs/src/markdown/lib/internal/markdownConversion.ts",
+   "title": "`packages/platejs/src/markdown/lib/internal/markdownConversion.ts` is long: it has 2321 lines, more than 1500",
+   "at": "packages/platejs/src/markdown/lib/internal/markdownConversion.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/platejs/src/math/lib/mathmlTex.internal.ts",
+   "title": "`packages/platejs/src/math/lib/mathmlTex.internal.ts` is long: it has 1535 lines, more than 1500",
+   "at": "packages/platejs/src/math/lib/mathmlTex.internal.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/platejs/src/react/features/board/boardView.internal.ts",
+   "title": "`packages/platejs/src/react/features/board/boardView.internal.ts` is long: it has 1714 lines, more than 1500",
+   "at": "packages/platejs/src/react/features/board/boardView.internal.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/authored/authored.ts",
+   "title": "`packages/plitejs/src/authored/authored.ts` is long: it has 2455 lines, more than 1500",
+   "at": "packages/plitejs/src/authored/authored.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/authored/tree/record.ts",
+   "title": "`packages/plitejs/src/authored/tree/record.ts` is long: it has 4804 lines, more than 1500",
+   "at": "packages/plitejs/src/authored/tree/record.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/authored/tree/resolve.ts",
+   "title": "`packages/plitejs/src/authored/tree/resolve.ts` is long: it has 3762 lines, more than 1500",
+   "at": "packages/plitejs/src/authored/tree/resolve.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/core/anchor-state.ts",
+   "title": "`packages/plitejs/src/core/anchor-state.ts` is long: it has 1550 lines, more than 1500",
+   "at": "packages/plitejs/src/core/anchor-state.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/core/anchor.ts",
+   "title": "`packages/plitejs/src/core/anchor.ts` is long: it has 1736 lines, more than 1500",
+   "at": "packages/plitejs/src/core/anchor.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/core/change/builder.ts",
+   "title": "`packages/plitejs/src/core/change/builder.ts` is long: it has 2158 lines, more than 1500",
+   "at": "packages/plitejs/src/core/change/builder.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/core/change/carried-projection.ts",
+   "title": "`packages/plitejs/src/core/change/carried-projection.ts` is long: it has 2230 lines, more than 1500",
+   "at": "packages/plitejs/src/core/change/carried-projection.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/core/change/document-change.ts",
+   "title": "`packages/plitejs/src/core/change/document-change.ts` is long: it has 1817 lines, more than 1500",
+   "at": "packages/plitejs/src/core/change/document-change.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/core/change/effect-ledger.ts",
+   "title": "`packages/plitejs/src/core/change/effect-ledger.ts` is long: it has 4203 lines, more than 1500",
+   "at": "packages/plitejs/src/core/change/effect-ledger.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/core/change/root-change.ts",
+   "title": "`packages/plitejs/src/core/change/root-change.ts` is long: it has 6442 lines, more than 1500",
+   "at": "packages/plitejs/src/core/change/root-change.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/core/editor-schema.ts",
+   "title": "`packages/plitejs/src/core/editor-schema.ts` is long: it has 5477 lines, more than 1500",
+   "at": "packages/plitejs/src/core/editor-schema.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/core/plugin.ts",
+   "title": "`packages/plitejs/src/core/plugin.ts` is long: it has 3012 lines, more than 1500",
+   "at": "packages/plitejs/src/core/plugin.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/core/public-state.ts",
+   "title": "`packages/plitejs/src/core/public-state.ts` is long: it has 13464 lines, more than 1500",
+   "at": "packages/plitejs/src/core/public-state.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/core/representation.ts",
+   "title": "`packages/plitejs/src/core/representation.ts` is long: it has 1644 lines, more than 1500",
+   "at": "packages/plitejs/src/core/representation.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/core/schema-compiler.ts",
+   "title": "`packages/plitejs/src/core/schema-compiler.ts` is long: it has 7295 lines, more than 1500",
+   "at": "packages/plitejs/src/core/schema-compiler.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/core/schema-definition.ts",
+   "title": "`packages/plitejs/src/core/schema-definition.ts` is long: it has 1633 lines, more than 1500",
+   "at": "packages/plitejs/src/core/schema-definition.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/core/slice-fit/compiled-slice-fitter.ts",
+   "title": "`packages/plitejs/src/core/slice-fit/compiled-slice-fitter.ts` is long: it has 5288 lines, more than 1500",
+   "at": "packages/plitejs/src/core/slice-fit/compiled-slice-fitter.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/core/snapshot-index.ts",
+   "title": "`packages/plitejs/src/core/snapshot-index.ts` is long: it has 2177 lines, more than 1500",
+   "at": "packages/plitejs/src/core/snapshot-index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/diff/lib/comparison-matcher.ts",
+   "title": "`packages/plitejs/src/diff/lib/comparison-matcher.ts` is long: it has 2368 lines, more than 1500",
+   "at": "packages/plitejs/src/diff/lib/comparison-matcher.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/dom/plugin/dom-editor.ts",
+   "title": "`packages/plitejs/src/dom/plugin/dom-editor.ts` is long: it has 3024 lines, more than 1500",
+   "at": "packages/plitejs/src/dom/plugin/dom-editor.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/dom/plugin/dom-geometry.ts",
+   "title": "`packages/plitejs/src/dom/plugin/dom-geometry.ts` is long: it has 1857 lines, more than 1500",
+   "at": "packages/plitejs/src/dom/plugin/dom-geometry.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/editor-runtime-view.ts",
+   "title": "`packages/plitejs/src/editor-runtime-view.ts` is long: it has 1920 lines, more than 1500",
+   "at": "packages/plitejs/src/editor-runtime-view.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/history/history-plugin.ts",
+   "title": "`packages/plitejs/src/history/history-plugin.ts` is long: it has 1696 lines, more than 1500",
+   "at": "packages/plitejs/src/history/history-plugin.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/history/history-state.ts",
+   "title": "`packages/plitejs/src/history/history-state.ts` is long: it has 2312 lines, more than 1500",
+   "at": "packages/plitejs/src/history/history-state.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/interfaces/editor.ts",
+   "title": "`packages/plitejs/src/interfaces/editor.ts` is long: it has 4190 lines, more than 1500",
+   "at": "packages/plitejs/src/interfaces/editor.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/interfaces/schema.ts",
+   "title": "`packages/plitejs/src/interfaces/schema.ts` is long: it has 1572 lines, more than 1500",
+   "at": "packages/plitejs/src/interfaces/schema.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/pagination/react.tsx",
+   "title": "`packages/plitejs/src/pagination/react.tsx` is long: it has 1559 lines, more than 1500",
+   "at": "packages/plitejs/src/pagination/react.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/react/components/editable-text-blocks.tsx",
+   "title": "`packages/plitejs/src/react/components/editable-text-blocks.tsx` is long: it has 1742 lines, more than 1500",
+   "at": "packages/plitejs/src/react/components/editable-text-blocks.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/react/components/editable-text-flow.tsx",
+   "title": "`packages/plitejs/src/react/components/editable-text-flow.tsx` is long: it has 1806 lines, more than 1500",
+   "at": "packages/plitejs/src/react/components/editable-text-flow.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/react/decoration-source.ts",
+   "title": "`packages/plitejs/src/react/decoration-source.ts` is long: it has 1665 lines, more than 1500",
+   "at": "packages/plitejs/src/react/decoration-source.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/react/editable/content-root-navigation.ts",
+   "title": "`packages/plitejs/src/react/editable/content-root-navigation.ts` is long: it has 1638 lines, more than 1500",
+   "at": "packages/plitejs/src/react/editable/content-root-navigation.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/react/editable/editable-dom-runtime.ts",
+   "title": "`packages/plitejs/src/react/editable/editable-dom-runtime.ts` is long: it has 1757 lines, more than 1500",
+   "at": "packages/plitejs/src/react/editable/editable-dom-runtime.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/react/editable/input-router.ts",
+   "title": "`packages/plitejs/src/react/editable/input-router.ts` is long: it has 1549 lines, more than 1500",
+   "at": "packages/plitejs/src/react/editable/input-router.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/react/editable/root-interaction-controller.ts",
+   "title": "`packages/plitejs/src/react/editable/root-interaction-controller.ts` is long: it has 2937 lines, more than 1500",
+   "at": "packages/plitejs/src/react/editable/root-interaction-controller.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/react/editable/selection-controller.ts",
+   "title": "`packages/plitejs/src/react/editable/selection-controller.ts` is long: it has 1742 lines, more than 1500",
+   "at": "packages/plitejs/src/react/editable/selection-controller.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/transforms-text/delete-text.ts",
+   "title": "`packages/plitejs/src/transforms-text/delete-text.ts` is long: it has 1822 lines, more than 1500",
+   "at": "packages/plitejs/src/transforms-text/delete-text.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/yjs/core/controller.ts",
+   "title": "`packages/plitejs/src/yjs/core/controller.ts` is long: it has 2354 lines, more than 1500",
+   "at": "packages/plitejs/src/yjs/core/controller.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/yjs/core/document.ts",
+   "title": "`packages/plitejs/src/yjs/core/document.ts` is long: it has 2375 lines, more than 1500",
+   "at": "packages/plitejs/src/yjs/core/document.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/yjs/core/event-change-bridge.ts",
+   "title": "`packages/plitejs/src/yjs/core/event-change-bridge.ts` is long: it has 6349 lines, more than 1500",
+   "at": "packages/plitejs/src/yjs/core/event-change-bridge.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plitejs/src/yjs/core/text-runs.ts",
+   "title": "`packages/plitejs/src/yjs/core/text-runs.ts` is long: it has 2146 lines, more than 1500",
+   "at": "packages/plitejs/src/yjs/core/text-runs.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "tooling/oxlint/plate-plugin.mjs",
+   "title": "`tooling/oxlint/plate-plugin.mjs` is long: it has 2246 lines, more than 1500",
+   "at": "tooling/oxlint/plate-plugin.mjs:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "tooling/scripts/check-plate-doc-code-contracts.mjs",
+   "title": "`tooling/scripts/check-plate-doc-code-contracts.mjs` is long: it has 1950 lines, more than 1500",
+   "at": "tooling/scripts/check-plate-doc-code-contracts.mjs:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "tooling/scripts/check-plate-schema-adoption.mjs",
+   "title": "`tooling/scripts/check-plate-schema-adoption.mjs` is long: it has 5962 lines, more than 1500",
+   "at": "tooling/scripts/check-plate-schema-adoption.mjs:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "tooling/scripts/check-plite-release-artifacts.mjs",
+   "title": "`tooling/scripts/check-plite-release-artifacts.mjs` is long: it has 2062 lines, more than 1500",
+   "at": "tooling/scripts/check-plite-release-artifacts.mjs:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "tooling/scripts/check.mjs",
+   "title": "`tooling/scripts/check.mjs` is long: it has 1572 lines, more than 1500",
+   "at": "tooling/scripts/check.mjs:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "tooling/scripts/generate-ui-changelog-entries.mjs",
+   "title": "`tooling/scripts/generate-ui-changelog-entries.mjs` is long: it has 1847 lines, more than 1500",
+   "at": "tooling/scripts/generate-ui-changelog-entries.mjs:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "tooling/scripts/knowledge/knowledge.mjs",
+   "title": "`tooling/scripts/knowledge/knowledge.mjs` is long: it has 1804 lines, more than 1500",
+   "at": "tooling/scripts/knowledge/knowledge.mjs:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "tooling/scripts/review-ledger.mjs",
+   "title": "`tooling/scripts/review-ledger.mjs` is long: it has 2488 lines, more than 1500",
+   "at": "tooling/scripts/review-ledger.mjs:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "tooling/scripts/triage.mjs",
+   "title": "`tooling/scripts/triage.mjs` is long: it has 4116 lines, more than 1500",
+   "at": "tooling/scripts/triage.mjs:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/platejs/src/internal <-> packages/platejs/src/internal/plugin <-> packages/platejs/src/lib/editor <-> packages/platejs/src/lib/plugin <-> packages/platejs/src/lib/plugins <-> packages/platejs/src/lib/plugins/debug <-> packages/platejs/src/lib/plugins/html <-> packages/platejs/src/lib/utils",
+   "title": "8 modules import each other; 8 imports go against the layers",
+   "at": "packages/platejs/src/internal/index.ts",
+   "notes": [
+    "upward import: packages/platejs/src/internal/index.ts -> packages/platejs/src/lib/plugins/html/htmlDom.ts",
+    "upward import: packages/platejs/src/internal/plugin/compilePlateFormats.ts -> packages/platejs/src/lib/plugins/html/HtmlPlugin.ts",
+    "upward import: packages/platejs/src/internal/plugin/resolveCreatePluginTest.ts -> packages/platejs/src/lib/editor/withPlite.ts",
+    "upward import: packages/platejs/src/internal/plugin/pluginInjectNodeProps.ts -> packages/platejs/src/lib/utils/getInjectMatch.ts",
+    "upward import: packages/platejs/src/internal/plugin/pluginInjectNodeProps.ts -> packages/platejs/src/lib/utils/isDefined.ts",
+    "upward import: packages/platejs/src/lib/plugin/createPluginContext.internal.ts -> packages/platejs/src/internal/plugin/compilePlateModel.ts",
+    "upward import: packages/platejs/src/lib/plugin/createPluginContext.internal.ts -> packages/platejs/src/internal/plugin/plateRuntime.ts",
+    "upward import: packages/platejs/src/lib/plugin/createPluginContext.internal.ts -> packages/platejs/src/internal/plugin/pluginStore.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/platejs/src/lib/plugin ◀ packages/platejs/src/lib/plugins/debug ◀ packages/platejs/src/internal/plugin ◀ packages/platejs/src/lib/plugins ◀ packages/platejs/src/lib/utils ◀ packages/platejs/src/internal ◀ packages/platejs/src/lib/editor ◀ packages/platejs/src/lib/plugins/html"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/platejs/src/markdown/lib/deserializer <-> packages/platejs/src/markdown/lib/internal <-> packages/platejs/src/markdown/lib/serializer <-> packages/platejs/src/markdown/lib/utils",
+   "title": "4 modules import each other; 9 imports go against the layers",
+   "at": "packages/platejs/src/markdown/lib/internal/markdownConversion.ts",
+   "notes": [
+    "upward import: packages/platejs/src/markdown/lib/internal/markdownConversion.ts -> packages/platejs/src/markdown/lib/utils/remarkPlugins.ts",
+    "upward import: packages/platejs/src/markdown/lib/deserializer/convertNodesDeserialize.ts -> packages/platejs/src/markdown/lib/internal/markdownDocument.ts",
+    "upward import: packages/platejs/src/markdown/lib/deserializer/convertNodesDeserialize.ts -> packages/platejs/src/markdown/lib/internal/markdownMappings.ts",
+    "upward import: packages/platejs/src/markdown/lib/deserializer/convertNodesDeserialize.ts -> packages/platejs/src/markdown/lib/internal/markdownTags.ts",
+    "upward import: packages/platejs/src/markdown/lib/serializer/convertPhrasingSerialize.ts -> packages/platejs/src/markdown/lib/internal/markdownIntrinsics.ts",
+    "upward import: packages/platejs/src/markdown/lib/serializer/convertPhrasingSerialize.ts -> packages/platejs/src/markdown/lib/internal/markdownMappings.ts",
+    "upward import: packages/platejs/src/markdown/lib/serializer/listToMdastTree.ts -> packages/platejs/src/markdown/lib/internal/markdownIntrinsics.ts",
+    "upward import: packages/platejs/src/markdown/lib/serializer/listToMdastTree.ts -> packages/platejs/src/markdown/lib/internal/markdownMappings.ts",
+    "upward import: packages/platejs/src/markdown/lib/serializer/convertNodesSerialize.ts -> packages/platejs/src/markdown/lib/internal/markdownIntrinsics.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/platejs/src/markdown/lib/deserializer ◀ packages/platejs/src/markdown/lib/serializer ◀ packages/platejs/src/markdown/lib/internal ◀ packages/platejs/src/markdown/lib/utils"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/platejs/src/react/components <-> packages/platejs/src/react/internal <-> packages/platejs/src/react/libs <-> packages/platejs/src/react/stores/element <-> packages/platejs/src/react/stores/plate <-> packages/platejs/src/react/stores/plate-controller <-> packages/platejs/src/react/utils",
+   "title": "7 modules import each other; 19 imports go against the layers",
+   "at": "packages/platejs/src/react/internal/plate-context.tsx",
+   "notes": [
+    "upward import: packages/platejs/src/react/internal/plate-context.tsx -> packages/platejs/src/react/stores/plate-controller/document-focus.internal.ts",
+    "upward import: packages/platejs/src/react/internal/index.ts -> packages/platejs/src/react/components/EditorRefEffect.tsx",
+    "upward import: packages/platejs/src/react/internal/index.ts -> packages/platejs/src/react/libs/index.ts",
+    "upward import: packages/platejs/src/react/internal/index.ts -> packages/platejs/src/react/stores/element/useElementStore.tsx",
+    "upward import: packages/platejs/src/react/internal/index.ts -> packages/platejs/src/react/stores/plate/useEditor.ts",
+    "upward import: packages/platejs/src/react/utils/pluginRenderElement.internal.tsx -> packages/platejs/src/react/components/index.ts",
+    "upward import: packages/platejs/src/react/utils/pipeRenderElement.internal.tsx -> packages/platejs/src/react/components/index.ts",
+    "upward import: packages/platejs/src/react/utils/pluginRenderLeaf.internal.tsx -> packages/platejs/src/react/components/plate-nodes.tsx",
+    "upward import: packages/platejs/src/react/utils/pipeRenderLeaf.internal.tsx -> packages/platejs/src/react/components/index.ts",
+    "upward import: packages/platejs/src/react/utils/pluginRenderText.internal.tsx -> packages/platejs/src/react/components/plate-nodes.tsx",
+    "upward import: packages/platejs/src/react/utils/pipeRenderText.internal.tsx -> packages/platejs/src/react/components/plate-nodes.tsx",
+    "upward import: packages/platejs/src/react/internal/index.ts -> packages/platejs/src/react/utils/getRenderNodeProps.internal.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/platejs/src/react/internal ◀ packages/platejs/src/react/libs ◀ packages/platejs/src/react/stores/element ◀ packages/platejs/src/react/stores/plate ◀ packages/platejs/src/react/stores/plate-controller ◀ packages/platejs/src/react/utils ◀ packages/platejs/src/react/components"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/platejs/src/static/components <-> packages/platejs/src/static/internal",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/platejs/src/static/internal/renderStaticHtmlWithOverrides.tsx",
+   "notes": [
+    "upward import: packages/platejs/src/static/internal/renderStaticHtmlWithOverrides.tsx -> packages/platejs/src/static/components/PlateStatic.tsx"
+   ],
+   "body": [
+    "layers, lowest first: packages/platejs/src/static/internal ◀ packages/platejs/src/static/components"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/plitejs/src/authored/facts <-> packages/plitejs/src/authored/ledger <-> packages/plitejs/src/authored/tree",
+   "title": "3 modules import each other; 38 imports go against the layers",
+   "at": "packages/plitejs/src/authored/ledger/pairs.ts",
+   "notes": [
+    "upward import: packages/plitejs/src/authored/ledger/pairs.ts -> packages/plitejs/src/authored/facts/editing.ts",
+    "upward import: packages/plitejs/src/authored/ledger/runs.ts -> packages/plitejs/src/authored/facts/records.ts",
+    "upward import: packages/plitejs/src/authored/ledger/book.ts -> packages/plitejs/src/authored/facts/facts.ts",
+    "upward import: packages/plitejs/src/authored/ledger/book.ts -> packages/plitejs/src/authored/facts/records.ts",
+    "upward import: packages/plitejs/src/authored/ledger/ledger.ts -> packages/plitejs/src/authored/facts/facts.ts",
+    "upward import: packages/plitejs/src/authored/ledger/ledger.ts -> packages/plitejs/src/authored/facts/records.ts",
+    "upward import: packages/plitejs/src/authored/tree/holders.ts -> packages/plitejs/src/authored/ledger/roots.ts",
+    "upward import: packages/plitejs/src/authored/tree/resolve.ts -> packages/plitejs/src/authored/ledger/work.ts",
+    "upward import: packages/plitejs/src/authored/tree/alignment.ts -> packages/plitejs/src/authored/ledger/work.ts",
+    "upward import: packages/plitejs/src/authored/tree/command-values.ts -> packages/plitejs/src/authored/ledger/roots.ts",
+    "upward import: packages/plitejs/src/authored/tree/readiness.ts -> packages/plitejs/src/authored/ledger/roots.ts",
+    "upward import: packages/plitejs/src/authored/tree/record.ts -> packages/plitejs/src/authored/ledger/work.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/plitejs/src/authored/tree ◀ packages/plitejs/src/authored/ledger ◀ packages/plitejs/src/authored/facts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/plitejs/src/core <-> packages/plitejs/src/core/change <-> packages/plitejs/src/editor <-> packages/plitejs/src/interfaces <-> packages/plitejs/src/internal <-> packages/plitejs/src/transforms-node <-> packages/plitejs/src/transforms-selection <-> packages/plitejs/src/transforms-text <-> packages/plitejs/src/utils",
+   "title": "9 modules import each other; 145 imports go against the layers",
+   "at": "packages/plitejs/src/core/public-state.ts",
+   "notes": [
+    "upward import: packages/plitejs/src/core/public-state.ts -> packages/plitejs/src/transforms-selection/index.ts",
+    "upward import: packages/plitejs/src/interfaces/node.ts -> packages/plitejs/src/core/change/document-index.ts",
+    "upward import: packages/plitejs/src/interfaces/editor.ts -> packages/plitejs/src/transforms-node/index.ts",
+    "upward import: packages/plitejs/src/interfaces/editor.ts -> packages/plitejs/src/transforms-text/delete-text.ts",
+    "upward import: packages/plitejs/src/utils/match-path.ts -> packages/plitejs/src/editor/node.ts",
+    "upward import: packages/plitejs/src/core/public-state.ts -> packages/plitejs/src/transforms-node/index.ts",
+    "upward import: packages/plitejs/src/core/transfer.ts -> packages/plitejs/src/transforms-node/index.ts",
+    "upward import: packages/plitejs/src/interfaces/editor.ts -> packages/plitejs/src/transforms-selection/index.ts",
+    "upward import: packages/plitejs/src/interfaces/editor.ts -> packages/plitejs/src/transforms-selection/move.ts",
+    "upward import: packages/plitejs/src/internal/index.ts -> packages/plitejs/src/utils/node-keys.ts",
+    "upward import: packages/plitejs/src/internal/index.ts -> packages/plitejs/src/utils/format-debug-value.ts",
+    "upward import: packages/plitejs/src/internal/index.ts -> packages/plitejs/src/utils/is-object.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/plitejs/src/interfaces ◀ packages/plitejs/src/core ◀ packages/plitejs/src/internal ◀ packages/plitejs/src/utils ◀ packages/plitejs/src/core/change ◀ packages/plitejs/src/transforms-selection ◀ packages/plitejs/src/editor ◀ packages/plitejs/src/transforms-text ◀ packages/plitejs/src/transforms-node"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/plitejs/src/react/components <-> packages/plitejs/src/react/editable <-> packages/plitejs/src/react/hooks <-> packages/plitejs/src/react/hooks/android-input-manager <-> packages/plitejs/src/react/plugin",
+   "title": "5 modules import each other; 36 imports go against the layers",
+   "at": "packages/plitejs/src/react/editable/runtime-android-engine.ts",
+   "notes": [
+    "upward import: packages/plitejs/src/react/editable/runtime-android-engine.ts -> packages/plitejs/src/react/hooks/android-input-manager/use-android-input-manager.ts",
+    "upward import: packages/plitejs/src/react/hooks/use-plite-runtime.tsx -> packages/plitejs/src/react/components/editor-announcement-live-region.tsx",
+    "upward import: packages/plitejs/src/react/plugin/with-react.ts -> packages/plitejs/src/react/editable/editable-dom-runtime.ts",
+    "upward import: packages/plitejs/src/react/plugin/with-react.ts -> packages/plitejs/src/react/editable/typed-text.ts",
+    "upward import: packages/plitejs/src/react/hooks/use-plite-runtime.tsx -> packages/plitejs/src/react/plugin/react-editor.ts",
+    "upward import: packages/plitejs/src/react/hooks/use-runtime-focus-state.ts -> packages/plitejs/src/react/plugin/react-editor.ts",
+    "upward import: packages/plitejs/src/react/hooks/use-element-selected.ts -> packages/plitejs/src/react/plugin/react-editor.ts",
+    "upward import: packages/plitejs/src/react/hooks/use-editor.ts -> packages/plitejs/src/react/plugin/with-react.ts",
+    "upward import: packages/plitejs/src/react/hooks/focus-plite-editable.ts -> packages/plitejs/src/react/editable/editable-dom-runtime.ts",
+    "upward import: packages/plitejs/src/react/hooks/focus-plite-editable.ts -> packages/plitejs/src/react/editable/model-selection-dom-preference.ts",
+    "upward import: packages/plitejs/src/react/hooks/focus-plite-editable.ts -> packages/plitejs/src/react/editable/runtime-editor-api.ts",
+    "upward import: packages/plitejs/src/react/hooks/focus-plite-editable.ts -> packages/plitejs/src/react/editable/view-caret-restore.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/plitejs/src/react/hooks ◀ packages/plitejs/src/react/plugin ◀ packages/plitejs/src/react/editable ◀ packages/plitejs/src/react/hooks/android-input-manager ◀ packages/plitejs/src/react/components"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "tooling/config <-> tooling/entrypoints <-> tooling/scripts",
+   "title": "3 modules import each other; 3 imports go against the layers",
+   "at": "tooling/config/direct-package.config.mts",
+   "notes": [
+    "upward import: tooling/config/direct-package.config.mts -> tooling/scripts/check-package-build-artifacts.mjs",
+    "upward import: tooling/entrypoints/entrypoint-turbo.mjs -> tooling/config/test-suites.mjs",
+    "upward import: tooling/entrypoints/entrypoint-turbo.mjs -> tooling/scripts/import-graph.mjs"
+   ],
+   "body": [
+    "layers, lowest first: tooling/entrypoints ◀ tooling/config ◀ tooling/scripts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/www/src/app/(app)/examples/plite/plite-examples-shell.tsx#PliteExamplesShell.activeExample",
+   "title": "`activeExample` passes through 3 components that never use it",
+   "at": "apps/www/src/app/(app)/examples/plite/plite-examples-shell.tsx:46",
+   "notes": [
+    "apps/www/src/app/(app)/examples/plite/plite-examples-shell.tsx:46: PliteExamplesShell only hands `activeExample` down",
+    "apps/www/src/app/(app)/examples/plite/plite-examples-shell.tsx:98: PliteExamplesSidebar only hands `activeExample` down",
+    "apps/www/src/app/(app)/examples/plite/plite-examples-shell.tsx:77: PliteExamplesSidebarNav only hands `activeExample` down"
+   ],
+   "body": [
+    "PliteExamplesShell ━▶ PliteExamplesSidebar ━▶ PliteExamplesSidebarNav ━▶ PliteExamplesNavLinks"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "packages/plitejs/src/react/editable/editing-epoch-adapter.ts",
+   "title": "`packages/plitejs/src/react/editable/editing-epoch-adapter.ts` has 3 functions that only pass their arguments on",
+   "at": "packages/plitejs/src/react/editable/editing-epoch-adapter.ts:62",
+   "notes": [
+    "packages/plitejs/src/react/editable/editing-epoch-adapter.ts:62: isDestructiveEditableCommand ━▶ DOMRootRuntime.isDestructiveInputCommand (packages/plitejs/src/dom/plugin/dom-root-runtime.ts)",
+    "packages/plitejs/src/react/editable/editing-epoch-adapter.ts:67: isEditableEditingEpochCommand ━▶ DOMRootRuntime.isInputEditingEpochCommand (packages/plitejs/src/dom/plugin/dom-root-runtime.ts)",
+    "packages/plitejs/src/react/editable/editing-epoch-adapter.ts:72: getInputRuntime ━▶ DOMRootRuntime.resolveInputRuntime (packages/plitejs/src/dom/plugin/dom-root-runtime.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/plitejs/src/react/editable/editable-dom-runtime.ts#EditableDOMRuntime ~ packages/plitejs/src/react/editable/external-text-runtime.ts#ExternalTextRuntime",
+   "title": "`ExternalTextRuntime` and `EditableDOMRuntime` know each other",
+   "at": "packages/plitejs/src/react/editable/external-text-runtime.ts:300",
+   "notes": [
+    "packages/plitejs/src/react/editable/external-text-runtime.ts:300: ExternalTextRuntime uses EditableDOMRuntime",
+    "packages/plitejs/src/react/editable/editable-dom-runtime.ts:447: EditableDOMRuntime uses ExternalTextRuntime"
+   ],
+   "body": [
+    "ExternalTextRuntime (packages/plitejs/src/react/editable/external-text-runtime.ts) ◀━━▶ EditableDOMRuntime (packages/plitejs/src/react/editable/editable-dom-runtime.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/plitejs/src/react/editable/editable-dom-runtime.ts#EditableDOMRuntime ~ packages/plitejs/src/react/editable/render-contract-monitor.ts#RenderContractMonitor",
+   "title": "`RenderContractMonitor` and `EditableDOMRuntime` know each other",
+   "at": "packages/plitejs/src/react/editable/render-contract-monitor.ts:71",
+   "notes": [
+    "packages/plitejs/src/react/editable/render-contract-monitor.ts:71: RenderContractMonitor uses EditableDOMRuntime",
+    "packages/plitejs/src/react/editable/editable-dom-runtime.ts:449: EditableDOMRuntime uses RenderContractMonitor"
+   ],
+   "body": [
+    "RenderContractMonitor (packages/plitejs/src/react/editable/render-contract-monitor.ts) ◀━━▶ EditableDOMRuntime (packages/plitejs/src/react/editable/editable-dom-runtime.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/www/src/app/(app)/examples/plite/_examples",
+   "title": "`apps/www/src/app/(app)/examples/plite/_examples/` is wide: it holds 51 files and directories, more than 40",
+   "at": "apps/www/src/app/(app)/examples/plite/_examples/android-tests.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/www/src/components",
+   "title": "`apps/www/src/components/` is wide: it holds 67 files and directories, more than 40",
+   "at": "apps/www/src/components/api-list.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/www/src/lib",
+   "title": "`apps/www/src/lib/` is wide: it holds 49 files and directories, more than 40",
+   "at": "apps/www/src/lib/absoluteUrl.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/www/src/registry/components/editor",
+   "title": "`apps/www/src/registry/components/editor/` is wide: it holds 157 files and directories, more than 40",
+   "at": "apps/www/src/registry/components/editor/ai-menu.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/www/src/registry/examples",
+   "title": "`apps/www/src/registry/examples/` is wide: it holds 61 files and directories, more than 40",
+   "at": "apps/www/src/registry/examples/ai-demo.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/www/src/registry/examples/values",
+   "title": "`apps/www/src/registry/examples/values/` is wide: it holds 60 files and directories, more than 40",
+   "at": "apps/www/src/registry/examples/values/ai-value.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/www/src/registry/examples/values/cn",
+   "title": "`apps/www/src/registry/examples/values/cn/` is wide: it holds 46 files and directories, more than 40",
+   "at": "apps/www/src/registry/examples/values/cn/ai-value.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/plitejs/src/core",
+   "title": "`packages/plitejs/src/core/` is wide: it holds 121 files and directories, more than 40",
+   "at": "packages/plitejs/src/core/anchor-state.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/plitejs/src/editor",
+   "title": "`packages/plitejs/src/editor/` is wide: it holds 53 files and directories, more than 40",
+   "at": "packages/plitejs/src/editor/above.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/plitejs/src/react/editable",
+   "title": "`packages/plitejs/src/react/editable/` is wide: it holds 97 files and directories, more than 40",
+   "at": "packages/plitejs/src/react/editable/android-composition.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "templates/plate-playground-template/src/components/editor/plugins",
+   "title": "`templates/plate-playground-template/src/components/editor/plugins/` is wide: it holds 60 files and directories, more than 40",
+   "at": "templates/plate-playground-template/src/components/editor/plugins/ai-kit.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "tooling/scripts",
+   "title": "`tooling/scripts/` is wide: it holds 86 files and directories, more than 40",
+   "at": "tooling/scripts/auto-release-pr.mjs",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

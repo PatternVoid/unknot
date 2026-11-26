@@ -1,0 +1,844 @@
+{
+ "repo": "code-yeongyu/oh-my-openagent",
+ "stars": 71127,
+ "sizeKb": 669650,
+ "created": "2025-12-03",
+ "pushed": "2026-11-26",
+ "desc": "OmO: Just type \"mass ulw\" keyword with your prompt. Now you are the master of graph engineering.",
+ "measuredAt": "2026-11-26T08:18:18.375Z",
+ "commit": "a110e42a8404fa764549a15e6ad4f404d26959ed",
+ "seconds": 69.8,
+ "files": 6056,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "packages/memory-core/src/sync/engine/status-tracker.ts#StatusTracker.frozen",
+   "title": "`StatusTracker.frozen` is changed outside `StatusTracker`: 1 file in 1 module",
+   "at": "packages/memory-core/src/sync/engine/status-tracker.ts:23",
+   "notes": [
+    "packages/memory-core/src/sync/engine/engine.ts:316"
+   ],
+   "body": [
+    "StatusTracker.frozen ◀━ packages/memory-core/src/sync/engine"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/senpi-task/src/__adversarial__/chaos-host-harness.ts#ChaosDaemon.alive",
+   "title": "`ChaosDaemon.alive` is changed outside `ChaosDaemon`: 1 file in 1 module",
+   "at": "packages/senpi-task/src/__adversarial__/chaos-host-harness.ts:18",
+   "notes": [
+    "packages/senpi-task/src/__adversarial__/chaos-host-actions.ts:29"
+   ],
+   "body": [
+    "ChaosDaemon.alive ◀━ packages/senpi-task/src/__adversarial__",
+    "also changed outside: drainingAttemptsLeft"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/senpi-task/src/__adversarial__/chaos-host-harness.ts#ChaosDaemon.drainingAttemptsLeft",
+   "title": "`ChaosDaemon.drainingAttemptsLeft` is changed outside `ChaosDaemon`: 1 file in 1 module",
+   "at": "packages/senpi-task/src/__adversarial__/chaos-host-harness.ts:20",
+   "notes": [
+    "packages/senpi-task/src/__adversarial__/chaos-host-actions.ts:43"
+   ],
+   "body": [
+    "ChaosDaemon.drainingAttemptsLeft ◀━ packages/senpi-task/src/__adversarial__",
+    "also changed outside: alive"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/device-service-core/src/local-api/validate-command.ts <-> packages/device-service-core/src/local-api/validate-delegated.ts",
+   "title": "2 files import each other",
+   "at": "packages/device-service-core/src/local-api/validate-command.ts",
+   "notes": [
+    "packages/device-service-core/src/local-api/validate-command.ts imports packages/device-service-core/src/local-api/validate-delegated.ts",
+    "packages/device-service-core/src/local-api/validate-delegated.ts imports packages/device-service-core/src/local-api/validate-command.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/device-service-core/vendor/omo-5.1.66-decoder/validate-command.ts <-> packages/device-service-core/vendor/omo-5.1.66-decoder/validate-delegated.ts",
+   "title": "2 files import each other",
+   "at": "packages/device-service-core/vendor/omo-5.1.66-decoder/validate-command.ts",
+   "notes": [
+    "packages/device-service-core/vendor/omo-5.1.66-decoder/validate-command.ts imports packages/device-service-core/vendor/omo-5.1.66-decoder/validate-delegated.ts",
+    "packages/device-service-core/vendor/omo-5.1.66-decoder/validate-delegated.ts imports packages/device-service-core/vendor/omo-5.1.66-decoder/validate-command.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/memory-core/src/git/path-state-files.ts <-> packages/memory-core/src/git/path-state-index.ts <-> packages/memory-core/src/git/path-state.ts",
+   "title": "3 files import each other",
+   "at": "packages/memory-core/src/git/path-state-files.ts",
+   "notes": [
+    "packages/memory-core/src/git/path-state-files.ts imports packages/memory-core/src/git/path-state.ts",
+    "packages/memory-core/src/git/path-state.ts imports packages/memory-core/src/git/path-state-files.ts"
+   ],
+   "body": [
+    "in the cycle: packages/memory-core/src/git/path-state-files.ts, packages/memory-core/src/git/path-state-index.ts, packages/memory-core/src/git/path-state.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/omo-codex/plugin/components/bootstrap/src/provision.ts <-> packages/omo-codex/plugin/components/bootstrap/src/setup.ts <-> packages/omo-codex/plugin/components/bootstrap/src/worker.ts",
+   "title": "3 files import each other",
+   "at": "packages/omo-codex/plugin/components/bootstrap/src/provision.ts",
+   "notes": [
+    "packages/omo-codex/plugin/components/bootstrap/src/provision.ts imports packages/omo-codex/plugin/components/bootstrap/src/worker.ts",
+    "packages/omo-codex/plugin/components/bootstrap/src/worker.ts imports packages/omo-codex/plugin/components/bootstrap/src/provision.ts"
+   ],
+   "body": [
+    "in the cycle: packages/omo-codex/plugin/components/bootstrap/src/provision.ts, packages/omo-codex/plugin/components/bootstrap/src/setup.ts, packages/omo-codex/plugin/components/bootstrap/src/worker.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/omo-codex/plugin/components/ulw-loop/src/plan-commit.ts <-> packages/omo-codex/plugin/components/ulw-loop/src/plan-io.ts",
+   "title": "2 files import each other",
+   "at": "packages/omo-codex/plugin/components/ulw-loop/src/plan-commit.ts",
+   "notes": [
+    "packages/omo-codex/plugin/components/ulw-loop/src/plan-commit.ts imports packages/omo-codex/plugin/components/ulw-loop/src/plan-io.ts",
+    "packages/omo-codex/plugin/components/ulw-loop/src/plan-io.ts imports packages/omo-codex/plugin/components/ulw-loop/src/plan-commit.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/omo-native/sync-cli.ts <-> packages/omo-native/sync-recover-cli.ts",
+   "title": "2 files import each other",
+   "at": "packages/omo-native/sync-cli.ts",
+   "notes": [
+    "packages/omo-native/sync-cli.ts imports packages/omo-native/sync-recover-cli.ts",
+    "packages/omo-native/sync-recover-cli.ts imports packages/omo-native/sync-cli.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/omo-opencode/src/cli/fallback-chain-resolution.ts <-> packages/omo-opencode/src/cli/model-fallback.ts <-> packages/omo-opencode/src/cli/provider-availability.ts",
+   "title": "3 files import each other",
+   "at": "packages/omo-opencode/src/cli/model-fallback.ts",
+   "notes": [
+    "packages/omo-opencode/src/cli/model-fallback.ts imports packages/omo-opencode/src/cli/provider-availability.ts",
+    "packages/omo-opencode/src/cli/provider-availability.ts imports packages/omo-opencode/src/cli/model-fallback.ts"
+   ],
+   "body": [
+    "in the cycle: packages/omo-opencode/src/cli/fallback-chain-resolution.ts, packages/omo-opencode/src/cli/model-fallback.ts, packages/omo-opencode/src/cli/provider-availability.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/omo-opencode/src/cli/service-auth/keychain-helper/darwin-backend.ts <-> packages/omo-opencode/src/cli/service-auth/keychain-helper/store-binding.ts <-> packages/omo-opencode/src/cli/service-auth/keystore.ts",
+   "title": "3 files import each other",
+   "at": "packages/omo-opencode/src/cli/service-auth/keychain-helper/darwin-backend.ts",
+   "notes": [
+    "packages/omo-opencode/src/cli/service-auth/keychain-helper/darwin-backend.ts imports packages/omo-opencode/src/cli/service-auth/keystore.ts",
+    "packages/omo-opencode/src/cli/service-auth/keystore.ts imports packages/omo-opencode/src/cli/service-auth/keychain-helper/darwin-backend.ts"
+   ],
+   "body": [
+    "in the cycle: packages/omo-opencode/src/cli/service-auth/keychain-helper/darwin-backend.ts, packages/omo-opencode/src/cli/service-auth/keychain-helper/store-binding.ts, packages/omo-opencode/src/cli/service-auth/keystore.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/omo-opencode/src/hooks/ulw-execute/context-info-builder.ts <-> packages/omo-opencode/src/hooks/ulw-execute/context-info-formatters.ts <-> packages/omo-opencode/src/hooks/ulw-execute/explicit-plan-context.ts <-> packages/omo-opencode/src/hooks/ulw-execute/notepad-scaffold.ts <-> packages/omo-opencode/src/hooks/ulw-execute/plan-discovery-context.ts <-> packages/omo-opencode/src/hooks/ulw-execute/ulw-execute-hook.ts <-> packages/omo-opencode/src/hooks/ulw-execute/work-initializer.ts",
+   "title": "7 files import each other",
+   "at": "packages/omo-opencode/src/hooks/ulw-execute/context-info-builder.ts",
+   "notes": [
+    "packages/omo-opencode/src/hooks/ulw-execute/context-info-builder.ts imports packages/omo-opencode/src/hooks/ulw-execute/ulw-execute-hook.ts",
+    "packages/omo-opencode/src/hooks/ulw-execute/ulw-execute-hook.ts imports packages/omo-opencode/src/hooks/ulw-execute/context-info-builder.ts"
+   ],
+   "body": [
+    "in the cycle: packages/omo-opencode/src/hooks/ulw-execute/context-info-builder.ts, packages/omo-opencode/src/hooks/ulw-execute/context-info-formatters.ts, packages/omo-opencode/src/hooks/ulw-execute/explicit-plan-context.ts, packages/omo-opencode/src/hooks/ulw-execute/notepad-scaffold.ts, packages/omo-opencode/src/hooks/ulw-execute/plan-discovery-context.ts, packages/omo-opencode/src/hooks/ulw-execute/ulw-execute-hook.ts, packages/omo-opencode/src/hooks/ulw-execute/work-initializer.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/omo-opencode/src/hooks/write-existing-file-guard/hook.ts <-> packages/omo-opencode/src/hooks/write-existing-file-guard/tool-execute-before-handler.ts",
+   "title": "2 files import each other",
+   "at": "packages/omo-opencode/src/hooks/write-existing-file-guard/hook.ts",
+   "notes": [
+    "packages/omo-opencode/src/hooks/write-existing-file-guard/hook.ts imports packages/omo-opencode/src/hooks/write-existing-file-guard/tool-execute-before-handler.ts",
+    "packages/omo-opencode/src/hooks/write-existing-file-guard/tool-execute-before-handler.ts imports packages/omo-opencode/src/hooks/write-existing-file-guard/hook.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/omo-senpi/src/components/memory/facts-run-cleanup.ts <-> packages/omo-senpi/src/components/memory/facts-run-storage.ts",
+   "title": "2 files import each other",
+   "at": "packages/omo-senpi/src/components/memory/facts-run-cleanup.ts",
+   "notes": [
+    "packages/omo-senpi/src/components/memory/facts-run-cleanup.ts imports packages/omo-senpi/src/components/memory/facts-run-storage.ts",
+    "packages/omo-senpi/src/components/memory/facts-run-storage.ts imports packages/omo-senpi/src/components/memory/facts-run-cleanup.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/omo-senpi/src/components/onboarding/scan-runtime.ts <-> packages/omo-senpi/src/components/onboarding/tui-scan-runtime.ts",
+   "title": "2 files import each other",
+   "at": "packages/omo-senpi/src/components/onboarding/scan-runtime.ts",
+   "notes": [
+    "packages/omo-senpi/src/components/onboarding/scan-runtime.ts imports packages/omo-senpi/src/components/onboarding/tui-scan-runtime.ts",
+    "packages/omo-senpi/src/components/onboarding/tui-scan-runtime.ts imports packages/omo-senpi/src/components/onboarding/scan-runtime.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/omo-senpi/src/components/remote/aliases.ts <-> packages/omo-senpi/src/components/remote/attach.ts <-> packages/omo-senpi/src/components/remote/client.ts <-> packages/omo-senpi/src/components/remote/follow.ts <-> packages/omo-senpi/src/components/remote/resolve.ts <-> packages/omo-senpi/src/components/remote/sessions.ts",
+   "title": "6 files import each other",
+   "at": "packages/omo-senpi/src/components/remote/attach.ts",
+   "notes": [
+    "packages/omo-senpi/src/components/remote/attach.ts imports packages/omo-senpi/src/components/remote/client.ts",
+    "packages/omo-senpi/src/components/remote/client.ts imports packages/omo-senpi/src/components/remote/attach.ts"
+   ],
+   "body": [
+    "in the cycle: packages/omo-senpi/src/components/remote/aliases.ts, packages/omo-senpi/src/components/remote/attach.ts, packages/omo-senpi/src/components/remote/client.ts, packages/omo-senpi/src/components/remote/follow.ts, packages/omo-senpi/src/components/remote/resolve.ts, packages/omo-senpi/src/components/remote/sessions.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/omo-senpi/src/components/telemetry/index.ts <-> packages/omo-senpi/src/components/telemetry/omo-native-component.ts <-> packages/omo-senpi/src/components/telemetry/omo-native-notice.ts <-> packages/omo-senpi/src/components/telemetry/omo-native-session.ts",
+   "title": "4 files import each other",
+   "at": "packages/omo-senpi/src/components/telemetry/index.ts",
+   "notes": [
+    "packages/omo-senpi/src/components/telemetry/index.ts imports packages/omo-senpi/src/components/telemetry/omo-native-session.ts",
+    "packages/omo-senpi/src/components/telemetry/omo-native-session.ts imports packages/omo-senpi/src/components/telemetry/index.ts"
+   ],
+   "body": [
+    "in the cycle: packages/omo-senpi/src/components/telemetry/index.ts, packages/omo-senpi/src/components/telemetry/omo-native-component.ts, packages/omo-senpi/src/components/telemetry/omo-native-notice.ts, packages/omo-senpi/src/components/telemetry/omo-native-session.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/omo-senpi/src/components/thread/gateway/backlog.ts <-> packages/omo-senpi/src/components/thread/gateway/store-ops.ts <-> packages/omo-senpi/src/components/thread/gateway/store-retention.ts",
+   "title": "3 files import each other",
+   "at": "packages/omo-senpi/src/components/thread/gateway/backlog.ts",
+   "notes": [
+    "packages/omo-senpi/src/components/thread/gateway/backlog.ts imports packages/omo-senpi/src/components/thread/gateway/store-ops.ts",
+    "packages/omo-senpi/src/components/thread/gateway/store-ops.ts imports packages/omo-senpi/src/components/thread/gateway/backlog.ts"
+   ],
+   "body": [
+    "in the cycle: packages/omo-senpi/src/components/thread/gateway/backlog.ts, packages/omo-senpi/src/components/thread/gateway/store-ops.ts, packages/omo-senpi/src/components/thread/gateway/store-retention.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/senpi-task/src/dag/infrastructure-retry.ts <-> packages/senpi-task/src/dag/node-control-context.ts <-> packages/senpi-task/src/dag/node-retry.ts <-> packages/senpi-task/src/dag/node-send.ts <-> packages/senpi-task/src/dag/paused-controls.ts <-> packages/senpi-task/src/dag/scheduler.ts",
+   "title": "6 files import each other",
+   "at": "packages/senpi-task/src/dag/node-control-context.ts",
+   "notes": [
+    "packages/senpi-task/src/dag/node-control-context.ts imports packages/senpi-task/src/dag/scheduler.ts",
+    "packages/senpi-task/src/dag/scheduler.ts imports packages/senpi-task/src/dag/node-control-context.ts"
+   ],
+   "body": [
+    "in the cycle: packages/senpi-task/src/dag/infrastructure-retry.ts, packages/senpi-task/src/dag/node-control-context.ts, packages/senpi-task/src/dag/node-retry.ts, packages/senpi-task/src/dag/node-send.ts, packages/senpi-task/src/dag/paused-controls.ts, packages/senpi-task/src/dag/scheduler.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/senpi-task/src/dag/scheduler-admission.ts <-> packages/senpi-task/src/dag/scheduler-frontier.ts",
+   "title": "2 files import each other",
+   "at": "packages/senpi-task/src/dag/scheduler-admission.ts",
+   "notes": [
+    "packages/senpi-task/src/dag/scheduler-admission.ts imports packages/senpi-task/src/dag/scheduler-frontier.ts",
+    "packages/senpi-task/src/dag/scheduler-frontier.ts imports packages/senpi-task/src/dag/scheduler-admission.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/senpi-task/src/lifecycle/destroy.ts <-> packages/senpi-task/src/lifecycle/shutdown.ts <-> packages/senpi-task/src/lifecycle/stopped-owner.ts",
+   "title": "3 files import each other",
+   "at": "packages/senpi-task/src/lifecycle/destroy.ts",
+   "notes": [
+    "packages/senpi-task/src/lifecycle/destroy.ts imports packages/senpi-task/src/lifecycle/shutdown.ts",
+    "packages/senpi-task/src/lifecycle/shutdown.ts imports packages/senpi-task/src/lifecycle/destroy.ts"
+   ],
+   "body": [
+    "in the cycle: packages/senpi-task/src/lifecycle/destroy.ts, packages/senpi-task/src/lifecycle/shutdown.ts, packages/senpi-task/src/lifecycle/stopped-owner.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/senpi-task/src/lifecycle/park-terminal-resident.ts <-> packages/senpi-task/src/lifecycle/residency.ts",
+   "title": "2 files import each other",
+   "at": "packages/senpi-task/src/lifecycle/park-terminal-resident.ts",
+   "notes": [
+    "packages/senpi-task/src/lifecycle/park-terminal-resident.ts imports packages/senpi-task/src/lifecycle/residency.ts",
+    "packages/senpi-task/src/lifecycle/residency.ts imports packages/senpi-task/src/lifecycle/park-terminal-resident.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/omo-opencode/src/features/background-agent/manager.ts",
+   "title": "`packages/omo-opencode/src/features/background-agent/manager.ts` is long: it has 3586 lines, more than 1500",
+   "at": "packages/omo-opencode/src/features/background-agent/manager.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/senpi-task/src/manager/manager.ts",
+   "title": "`packages/senpi-task/src/manager/manager.ts` is long: it has 2109 lines, more than 1500",
+   "at": "packages/senpi-task/src/manager/manager.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/isolation-core/src/backends <-> packages/isolation-core/src/git <-> packages/isolation-core/src/merge",
+   "title": "3 modules import each other; 1 import goes against the layers",
+   "at": "packages/isolation-core/src/git/delta.ts",
+   "notes": [
+    "upward import: packages/isolation-core/src/git/delta.ts -> packages/isolation-core/src/merge/shared.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/isolation-core/src/git ◀ packages/isolation-core/src/backends ◀ packages/isolation-core/src/merge"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/memory-core/src/agreements <-> packages/memory-core/src/facts <-> packages/memory-core/src/memfs <-> packages/memory-core/src/tools",
+   "title": "4 modules import each other; 4 imports go against the layers",
+   "at": "packages/memory-core/src/agreements/ledger-file.ts",
+   "notes": [
+    "upward import: packages/memory-core/src/agreements/ledger-file.ts -> packages/memory-core/src/tools/claim-frontmatter.ts",
+    "upward import: packages/memory-core/src/agreements/format.ts -> packages/memory-core/src/facts/person-routing.ts",
+    "upward import: packages/memory-core/src/memfs/normalize.ts -> packages/memory-core/src/tools/claim-frontmatter.ts",
+    "upward import: packages/memory-core/src/memfs/memory-hook.ts -> packages/memory-core/src/tools/claim-frontmatter.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/memory-core/src/memfs ◀ packages/memory-core/src/agreements ◀ packages/memory-core/src/tools ◀ packages/memory-core/src/facts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/memory-core/src/compile <-> packages/memory-core/src/recall",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/memory-core/src/compile/block-persist.ts",
+   "notes": [
+    "upward import: packages/memory-core/src/compile/block-persist.ts -> packages/memory-core/src/recall/bm25-persist-gate.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/memory-core/src/compile ◀ packages/memory-core/src/recall"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/memory-core/src/git <-> packages/memory-core/src/sync",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/memory-core/src/git/secret.ts",
+   "notes": [
+    "upward import: packages/memory-core/src/git/secret.ts -> packages/memory-core/src/sync/redact.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/memory-core/src/git ◀ packages/memory-core/src/sync"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/memory-core/src/reflection <-> packages/memory-core/src/retention",
+   "title": "2 modules import each other; 6 imports go against the layers",
+   "at": "packages/memory-core/src/reflection/reflection-lock-bundle.ts",
+   "notes": [
+    "upward import: packages/memory-core/src/reflection/reflection-lock-bundle.ts -> packages/memory-core/src/retention/host-step.ts",
+    "upward import: packages/memory-core/src/reflection/reflection-lock-bundle.ts -> packages/memory-core/src/retention/size.ts",
+    "upward import: packages/memory-core/src/reflection/reflection-lock-bundle.ts -> packages/memory-core/src/retention/cap.ts",
+    "upward import: packages/memory-core/src/reflection/reflection-lock-bundle.ts -> packages/memory-core/src/retention/past-retention.ts",
+    "upward import: packages/memory-core/src/reflection/reflection-lock-bundle.ts -> packages/memory-core/src/retention/policy.ts",
+    "upward import: packages/memory-core/src/reflection/reflection-lock-bundle.ts -> packages/memory-core/src/retention/log.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/memory-core/src/reflection ◀ packages/memory-core/src/retention"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/memory-core/src/sync/account <-> packages/memory-core/src/sync/engine <-> packages/memory-core/src/sync/genesis <-> packages/memory-core/src/sync/recovery",
+   "title": "4 modules import each other; 9 imports go against the layers",
+   "at": "packages/memory-core/src/sync/account/freeze-settler.ts",
+   "notes": [
+    "upward import: packages/memory-core/src/sync/account/freeze-settler.ts -> packages/memory-core/src/sync/engine/push.ts",
+    "upward import: packages/memory-core/src/sync/genesis/complete.ts -> packages/memory-core/src/sync/account/account-chain.ts",
+    "upward import: packages/memory-core/src/sync/genesis/phrase-bridge.ts -> packages/memory-core/src/sync/recovery/derive.ts",
+    "upward import: packages/memory-core/src/sync/genesis/phrase-bridge.ts -> packages/memory-core/src/sync/recovery/key-material.ts",
+    "upward import: packages/memory-core/src/sync/genesis/phrase-bridge.ts -> packages/memory-core/src/sync/recovery/phrase.ts",
+    "upward import: packages/memory-core/src/sync/genesis/build.ts -> packages/memory-core/src/sync/recovery/keyring-append.ts",
+    "upward import: packages/memory-core/src/sync/genesis/intent-verify.ts -> packages/memory-core/src/sync/recovery/keyring-append.ts",
+    "upward import: packages/memory-core/src/sync/genesis/intent-verify.ts -> packages/memory-core/src/sync/recovery/served-chain.ts",
+    "upward import: packages/memory-core/src/sync/genesis/vector.test-support.ts -> packages/memory-core/src/sync/recovery/derive.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/memory-core/src/sync/genesis ◀ packages/memory-core/src/sync/recovery ◀ packages/memory-core/src/sync/account ◀ packages/memory-core/src/sync/engine"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/omo-native <-> packages/omo-senpi/src/components/claim-receipt <-> packages/omo-senpi/src/components/comment-checker <-> packages/omo-senpi/src/components/computer-use <-> packages/omo-senpi/src/components/desktop-toolkit <-> packages/omo-senpi/src/components/device-service <-> packages/omo-senpi/src/components/feedback <-> packages/omo-senpi/src/components/formatter <-> packages/omo-senpi/src/components/init-deep-advisor <-> packages/omo-senpi/src/components/js-kernel-guard <-> packages/omo-senpi/src/components/lsp <-> packages/omo-senpi/src/components/memory <-> packages/omo-senpi/src/components/memory/commands <-> packages/omo-senpi/src/components/memory/desktop-sync <-> packages/omo-senpi/src/components/memory/device-session <-> packages/omo-senpi/src/components/memory/kibitzer <-> packages/omo-senpi/src/components/memory/palace <-> packages/omo-senpi/src/components/memory/worker <-> packages/omo-senpi/src/components/model-profile <-> packages/omo-senpi/src/components/omo-sdk <-> packages/omo-senpi/src/components/onboarding <-> packages/omo-senpi/src/components/remote <-> packages/omo-senpi/src/components/remote/port <-> packages/omo-senpi/src/components/side-panel <-> packages/omo-senpi/src/components/skill-pointers <-> packages/omo-senpi/src/components/task <-> packages/omo-senpi/src/components/telemetry <-> packages/omo-senpi/src/components/thread <-> packages/omo-senpi/src/components/thread/address <-> packages/omo-senpi/src/components/thread/consumer <-> packages/omo-senpi/src/components/thread/control <-> packages/omo-senpi/src/components/thread/gateway <-> packages/omo-senpi/src/components/thread/remote <-> packages/omo-senpi/src/components/thread/tools <-> packages/omo-senpi/src/components/thread/wake <-> packages/omo-senpi/src/components/thread/worktree <-> packages/omo-senpi/src/components/todo-fanout-reminder <-> packages/omo-senpi/src/components/ultrawork <-> packages/omo-senpi/src/components/ulw-loop <-> packages/omo-senpi/src/extension <-> packages/omo-senpi/test-support <-> packages/senpi-task/src/lifecycle/__fixtures__ <-> packages/senpi-task/src/manager/__fixtures__ <-> packages/senpi-task/src/runners/rpc-host/__fixtures__ <-> packages/senpi-task/src/tools/task/__fixtures__",
+   "title": "45 modules import each other; 74 imports go against the layers",
+   "at": "packages/omo-senpi/src/components/comment-checker/component.ts",
+   "notes": [
+    "upward import: packages/omo-senpi/src/components/comment-checker/component.ts -> packages/omo-senpi/src/extension/tool-hook-status.ts",
+    "upward import: packages/omo-senpi/src/components/device-service/index.ts -> packages/omo-senpi/src/extension/startup-deferral.ts",
+    "upward import: packages/omo-senpi/src/components/formatter/formatter.ts -> packages/omo-senpi/src/components/lsp/daemon-tool-client.ts",
+    "upward import: packages/omo-senpi/src/components/memory/sandbox-platform.ts -> packages/omo-native/trust-userns.ts",
+    "upward import: packages/omo-senpi/src/components/memory/desktop-sync/hostSelection.fixture.ts -> packages/omo-senpi/src/components/memory/device-session/selected-account-source.ts",
+    "upward import: packages/omo-senpi/src/components/memory/palace/runtime.ts -> packages/omo-senpi/src/components/memory/commands/people-runtime.ts",
+    "upward import: packages/omo-senpi/src/components/memory/worker/runner.ts -> packages/omo-senpi/src/components/task/usage-guidance.ts",
+    "upward import: packages/omo-senpi/src/components/skill-pointers/index.ts -> packages/omo-senpi/src/components/ulw-loop/session-scope.ts",
+    "upward import: packages/omo-senpi/src/components/skill-pointers/index.ts -> packages/omo-senpi/src/extension/sdk-root-provisioning.ts",
+    "upward import: packages/omo-senpi/src/components/task/process-sweep.ts -> packages/omo-senpi/src/components/lsp/daemon-runtime.ts",
+    "upward import: packages/omo-senpi/src/components/task/host-prewarm.test-support.ts -> packages/senpi-task/src/runners/rpc-host/__fixtures__/fake-host.ts",
+    "upward import: packages/omo-senpi/src/components/telemetry/omo-native-kibitzer-summary.ts -> packages/omo-senpi/src/components/memory/kibitzer/wake-observers.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/omo-senpi/src/components/thread/gateway ◀ packages/omo-senpi/src/components/thread/remote ◀ packages/omo-senpi/src/components/remote/port ◀ packages/omo-senpi/src/components/thread/tools ◀ packages/omo-senpi/src/components/thread/address ◀ packages/omo-senpi/test-support ◀ packages/omo-senpi/src/components/model-profile ◀ packages/omo-senpi/src/components/telemetry ◀ packages/omo-senpi/src/components/feedback ◀ packages/omo-senpi/src/components/side-panel ◀ packages/omo-senpi/src/components/memory/desktop-sync ◀ packages/omo-senpi/src/components/memory/device-session ◀ packages/omo-senpi/src/components/omo-sdk ◀ packages/omo-senpi/src/components/thread ◀ packages/omo-senpi/src/components/thread/control ◀ packages/omo-senpi/src/components/remote ◀ packages/omo-senpi/src/components/thread/worktree ◀ packages/omo-senpi/src/components/memory/worker ◀ packages/omo-senpi/src/components/memory/kibitzer ◀ packages/omo-senpi/src/components/task ◀ packages/omo-senpi/src/components/memory ◀ packages/omo-senpi/src/components/onboarding ◀ packages/senpi-task/src/manager/__fixtures__ ◀ packages/senpi-task/src/tools/task/__fixtures__ ◀ packages/omo-senpi/src/components/comment-checker ◀ packages/omo-senpi/src/components/device-service ◀ packages/omo-senpi/src/components/memory/palace ◀ packages/omo-senpi/src/components/memory/commands ◀ packages/omo-senpi/src/components/skill-pointers ◀ packages/omo-senpi/src/components/claim-receipt ◀ packages/omo-senpi/src/components/thread/consumer ◀ packages/omo-senpi/src/components/thread/wake ◀ packages/omo-senpi/src/components/ultrawork ◀ packages/omo-senpi/src/components/todo-fanout-reminder ◀ packages/omo-senpi/src/extension ◀ packages/omo-senpi/src/components/computer-use ◀ packages/omo-senpi/src/components/desktop-toolkit ◀ packages/omo-senpi/src/components/init-deep-advisor ◀ packages/omo-senpi/src/components/js-kernel-guard ◀ packages/omo-senpi/src/components/ulw-loop ◀ packages/senpi-task/src/lifecycle/__fixtures__ ◀ packages/senpi-task/src/runners/rpc-host/__fixtures__ ◀ packages/omo-senpi/src/components/formatter ◀ packages/omo-senpi/src/components/lsp ◀ packages/omo-native"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/omo-opencode/src/agents <-> packages/omo-opencode/src/config/schema <-> packages/omo-opencode/src/features/background-agent <-> packages/omo-opencode/src/features/btw-side <-> packages/omo-opencode/src/features/builtin-commands <-> packages/omo-opencode/src/features/claude-code-mcp-loader <-> packages/omo-opencode/src/features/claude-code-session-state <-> packages/omo-opencode/src/features/hook-message-injector <-> packages/omo-opencode/src/features/opencode-skill-loader <-> packages/omo-opencode/src/features/task-toast-manager <-> packages/omo-opencode/src/features/team-mode <-> packages/omo-opencode/src/features/team-mode/team-runtime <-> packages/omo-opencode/src/features/team-mode/tools <-> packages/omo-opencode/src/features/tool-metadata-store <-> packages/omo-opencode/src/hooks <-> packages/omo-opencode/src/hooks/auto-slash-command <-> packages/omo-opencode/src/hooks/goal <-> packages/omo-opencode/src/hooks/keyword-detector <-> packages/omo-opencode/src/hooks/model-fallback <-> packages/omo-opencode/src/hooks/runtime-fallback <-> packages/omo-opencode/src/hooks/shared <-> packages/omo-opencode/src/hooks/team-session-events <-> packages/omo-opencode/src/mcp <-> packages/omo-opencode/src/plugin <-> packages/omo-opencode/src/shared <-> packages/omo-opencode/src/tools <-> packages/omo-opencode/src/tools/delegate-task <-> packages/omo-opencode/src/tools/grep <-> packages/omo-opencode/src/tools/shared <-> packages/omo-opencode/src/tools/skill <-> packages/omo-opencode/src/tools/slashcommand",
+   "title": "31 modules import each other; 8 imports go against the layers",
+   "at": "packages/omo-opencode/src/agents/builtin-agents.ts",
+   "notes": [
+    "upward import: packages/omo-opencode/src/agents/builtin-agents.ts -> packages/omo-opencode/src/tools/delegate-task/constants.ts",
+    "upward import: packages/omo-opencode/src/features/background-agent/wait-for-task-session.ts -> packages/omo-opencode/src/tools/delegate-task/timing.ts",
+    "upward import: packages/omo-opencode/src/shared/session-utils.ts -> packages/omo-opencode/src/features/hook-message-injector/index.ts",
+    "upward import: packages/omo-opencode/src/shared/live-server-route.ts -> packages/omo-opencode/src/features/claude-code-session-state/state.ts",
+    "upward import: packages/omo-opencode/src/shared/ripgrep-cli.ts -> packages/omo-opencode/src/tools/grep/downloader.ts",
+    "upward import: packages/omo-opencode/src/tools/skill/mcp-capability-formatter.ts -> packages/omo-opencode/src/plugin/normalize-tool-arg-schemas.ts",
+    "upward import: packages/omo-opencode/src/shared/migration.ts -> packages/omo-opencode/src/tools/delegate-task/constants.ts",
+    "upward import: packages/omo-opencode/src/shared/merge-categories.ts -> packages/omo-opencode/src/tools/delegate-task/constants.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/omo-opencode/src/shared ◀ packages/omo-opencode/src/features/btw-side ◀ packages/omo-opencode/src/features/claude-code-mcp-loader ◀ packages/omo-opencode/src/features/claude-code-session-state ◀ packages/omo-opencode/src/features/builtin-commands ◀ packages/omo-opencode/src/features/hook-message-injector ◀ packages/omo-opencode/src/features/opencode-skill-loader ◀ packages/omo-opencode/src/features/task-toast-manager ◀ packages/omo-opencode/src/features/team-mode ◀ packages/omo-opencode/src/features/tool-metadata-store ◀ packages/omo-opencode/src/hooks ◀ packages/omo-opencode/src/hooks/keyword-detector ◀ packages/omo-opencode/src/hooks/model-fallback ◀ packages/omo-opencode/src/hooks/shared ◀ packages/omo-opencode/src/hooks/goal ◀ packages/omo-opencode/src/hooks/runtime-fallback ◀ packages/omo-opencode/src/hooks/team-session-events ◀ packages/omo-opencode/src/mcp ◀ packages/omo-opencode/src/config/schema ◀ packages/omo-opencode/src/tools/shared ◀ packages/omo-opencode/src/tools/grep ◀ packages/omo-opencode/src/tools/slashcommand ◀ packages/omo-opencode/src/hooks/auto-slash-command ◀ packages/omo-opencode/src/agents ◀ packages/omo-opencode/src/features/background-agent ◀ packages/omo-opencode/src/tools/skill ◀ packages/omo-opencode/src/tools/delegate-task ◀ packages/omo-opencode/src/features/team-mode/team-runtime ◀ packages/omo-opencode/src/features/team-mode/tools ◀ packages/omo-opencode/src/tools ◀ packages/omo-opencode/src/plugin"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/omo-opencode/src/cli/config-manager <-> packages/omo-opencode/src/cli/doctor/checks",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/omo-opencode/src/cli/config-manager/add-tui-plugin-to-tui-config.ts",
+   "notes": [
+    "upward import: packages/omo-opencode/src/cli/config-manager/add-tui-plugin-to-tui-config.ts -> packages/omo-opencode/src/cli/doctor/checks/tui-plugin-config.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/omo-opencode/src/cli/config-manager ◀ packages/omo-opencode/src/cli/doctor/checks"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/senpi-task/src/completion <-> packages/senpi-task/src/kernel-tools <-> packages/senpi-task/src/lifecycle <-> packages/senpi-task/src/manager <-> packages/senpi-task/src/runners <-> packages/senpi-task/src/runners/child-dialogs <-> packages/senpi-task/src/runners/in-process <-> packages/senpi-task/src/runners/rpc <-> packages/senpi-task/src/runners/rpc-host <-> packages/senpi-task/src/state <-> packages/senpi-task/src/steering <-> packages/senpi-task/src/store <-> packages/senpi-task/src/store/__fixtures__ <-> packages/senpi-task/src/team <-> packages/senpi-task/src/team/member-extension <-> packages/senpi-task/src/tools <-> packages/senpi-task/src/tools/control <-> packages/senpi-task/src/tools/output <-> packages/senpi-task/src/tools/output/transcript <-> packages/senpi-task/src/tools/task <-> packages/senpi-task/src/tools/team <-> packages/senpi-task/src/workpool",
+   "title": "22 modules import each other; 27 imports go against the layers",
+   "at": "packages/senpi-task/src/completion/notification.ts",
+   "notes": [
+    "upward import: packages/senpi-task/src/completion/notification.ts -> packages/senpi-task/src/tools/output/render.ts",
+    "upward import: packages/senpi-task/src/lifecycle/admission-lease.ts -> packages/senpi-task/src/store/record-lock.ts",
+    "upward import: packages/senpi-task/src/lifecycle/suspended-expiry.ts -> packages/senpi-task/src/completion/recovery-failure-notice.ts",
+    "upward import: packages/senpi-task/src/runners/in-process.ts -> packages/senpi-task/src/workpool/worker-tool-identity.ts",
+    "upward import: packages/senpi-task/src/runners/in-process/child-options.ts -> packages/senpi-task/src/workpool/worker-tool-identity.ts",
+    "upward import: packages/senpi-task/src/runners/rpc/spawn.ts -> packages/senpi-task/src/team/member-extension/identity.ts",
+    "upward import: packages/senpi-task/src/runners/rpc/protocol-client.ts -> packages/senpi-task/src/lifecycle/teardown-budget.ts",
+    "upward import: packages/senpi-task/src/runners/rpc/handle.ts -> packages/senpi-task/src/runners/rpc-host/handle-listeners.ts",
+    "upward import: packages/senpi-task/src/runners/rpc/model-admission.ts -> packages/senpi-task/src/runners/in-process/runner-error.ts",
+    "upward import: packages/senpi-task/src/runners/rpc-host/reconcile-turn.ts -> packages/senpi-task/src/manager/interrupted-turn.ts",
+    "upward import: packages/senpi-task/src/team/member-extension/member-session.ts -> packages/senpi-task/src/runners/rpc-host/session-role.ts",
+    "upward import: packages/senpi-task/src/team/member-extension/tools.ts -> packages/senpi-task/src/tools/control/tool-result.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/senpi-task/src/state ◀ packages/senpi-task/src/store/__fixtures__ ◀ packages/senpi-task/src/runners/rpc ◀ packages/senpi-task/src/runners/child-dialogs ◀ packages/senpi-task/src/lifecycle ◀ packages/senpi-task/src/store ◀ packages/senpi-task/src/team ◀ packages/senpi-task/src/runners/in-process ◀ packages/senpi-task/src/kernel-tools ◀ packages/senpi-task/src/runners ◀ packages/senpi-task/src/steering ◀ packages/senpi-task/src/workpool ◀ packages/senpi-task/src/tools ◀ packages/senpi-task/src/team/member-extension ◀ packages/senpi-task/src/tools/task ◀ packages/senpi-task/src/runners/rpc-host ◀ packages/senpi-task/src/manager ◀ packages/senpi-task/src/tools/output/transcript ◀ packages/senpi-task/src/tools/control ◀ packages/senpi-task/src/tools/team ◀ packages/senpi-task/src/completion ◀ packages/senpi-task/src/tools/output"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/team-core/src/team-mailbox <-> packages/team-core/src/team-state-store",
+   "title": "2 modules import each other; 2 imports go against the layers",
+   "at": "packages/team-core/src/team-state-store/reservation-reconciliation.ts",
+   "notes": [
+    "upward import: packages/team-core/src/team-state-store/reservation-reconciliation.ts -> packages/team-core/src/team-mailbox/ack.ts",
+    "upward import: packages/team-core/src/team-state-store/reservation-reconciliation.ts -> packages/team-core/src/team-mailbox/reservation.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/team-core/src/team-state-store ◀ packages/team-core/src/team-mailbox"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/web/app/_components <-> packages/web/components/home",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/web/components/home/home-document.tsx",
+   "notes": [
+    "upward import: packages/web/components/home/home-document.tsx -> packages/web/app/_components/site-metadata.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/web/components/home ◀ packages/web/app/_components"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "packages/lsp-daemon/src/client.ts",
+   "title": "`packages/lsp-daemon/src/client.ts` has 4 functions that only pass their arguments on",
+   "at": "packages/lsp-daemon/src/client.ts:198",
+   "notes": [
+    "packages/lsp-daemon/src/client.ts:198: callToolViaDaemon ━▶ callToolViaDaemonInternal (packages/lsp-daemon/src/daemon-client.ts)",
+    "packages/lsp-daemon/src/client.ts:206: callDiagnosticsViaDaemon ━▶ callDiagnosticsViaDaemonInternal (packages/lsp-daemon/src/daemon-client.ts)",
+    "packages/lsp-daemon/src/client.ts:210: callFormatViaDaemon ━▶ callFormatViaDaemonInternal (packages/lsp-daemon/src/daemon-client.ts)",
+    "packages/lsp-daemon/src/client.ts:214: currentRequestContext ━▶ currentRequestContextInternal (packages/lsp-daemon/src/daemon-client.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "packages/omo-native/bin/lib/doctor-reflection-lock.js",
+   "title": "`packages/omo-native/bin/lib/doctor-reflection-lock.js` has 3 functions that only pass their arguments on",
+   "at": "packages/omo-native/bin/lib/doctor-reflection-lock.js:35",
+   "notes": [
+    "packages/omo-native/bin/lib/doctor-reflection-lock.js:35: classifyReflectionLock ━▶ classifyReflectionLockHolder (packages/omo-native/bin/lib/reflection-lock.generated.js)",
+    "packages/omo-native/bin/lib/doctor-reflection-lock.js:39: decideReflectionLock ━▶ decideStaleReflectionLock (packages/omo-native/bin/lib/reflection-lock.generated.js)",
+    "packages/omo-native/bin/lib/doctor-reflection-lock.js:43: decideStrandedReflectionRun ━▶ decideStrandedRun (packages/omo-native/bin/lib/reflection-lock.generated.js)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "packages/omo-opencode/src/features/background-agent/parent-wake-notifier.ts",
+   "title": "`packages/omo-opencode/src/features/background-agent/parent-wake-notifier.ts` has 9 functions that only pass their arguments on",
+   "at": "packages/omo-opencode/src/features/background-agent/parent-wake-notifier.ts:78",
+   "notes": [
+    "packages/omo-opencode/src/features/background-agent/parent-wake-notifier.ts:78: ParentWakeNotifier.hasInFlightParentWakeDispatch ━▶ this.dispatchedTracker.hasInFlight (packages/omo-opencode/src/features/background-agent/parent-wake-dispatched-tracker.ts)",
+    "packages/omo-opencode/src/features/background-agent/parent-wake-notifier.ts:82: ParentWakeNotifier.reserveNotificationPreparation ━▶ this.dispatchedTracker.reserveNotificationPreparation (packages/omo-opencode/src/features/background-agent/parent-wake-dispatched-tracker.ts)",
+    "packages/omo-opencode/src/features/background-agent/parent-wake-notifier.ts:86: ParentWakeNotifier.releaseNotificationPreparation ━▶ this.dispatchedTracker.releaseNotificationPreparation (packages/omo-opencode/src/features/background-agent/parent-wake-dispatched-tracker.ts)",
+    "packages/omo-opencode/src/features/background-agent/parent-wake-notifier.ts:90: ParentWakeNotifier.hasNotificationPreparation ━▶ this.dispatchedTracker.hasNotificationPreparation (packages/omo-opencode/src/features/background-agent/parent-wake-dispatched-tracker.ts)",
+    "packages/omo-opencode/src/features/background-agent/parent-wake-notifier.ts:94: ParentWakeNotifier.recordParentSessionActivity ━▶ this.sessionInspector.recordActivity (packages/omo-opencode/src/features/background-agent/parent-wake-session-inspector.ts)",
+    "packages/omo-opencode/src/features/background-agent/parent-wake-notifier.ts:109: ParentWakeNotifier.flushPendingParentWake ━▶ this.flushRunner.flushPendingParentWake (packages/omo-opencode/src/features/background-agent/parent-wake-flush-runner.ts)",
+    "packages/omo-opencode/src/features/background-agent/parent-wake-notifier.ts:113: ParentWakeNotifier.clearDispatchedParentWake ━▶ this.dispatchedTracker.clearWake (packages/omo-opencode/src/features/background-agent/parent-wake-dispatched-tracker.ts)",
+    "packages/omo-opencode/src/features/background-agent/parent-wake-notifier.ts:158: ParentWakeNotifier.schedulePendingParentWakeFlush ━▶ this.flushRunner.schedulePendingParentWakeFlush (packages/omo-opencode/src/features/background-agent/parent-wake-flush-runner.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages",
+   "title": "`packages/` is wide: it holds 48 files and directories, more than 40",
+   "at": "packages",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/device-service-core/src/local-api",
+   "title": "`packages/device-service-core/src/local-api/` is wide: it holds 49 files and directories, more than 40",
+   "at": "packages/device-service-core/src/local-api/access.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/lsp-core/src/lsp",
+   "title": "`packages/lsp-core/src/lsp/` is wide: it holds 59 files and directories, more than 40",
+   "at": "packages/lsp-core/src/lsp/bun-command-output.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/omo-codex/plugin/components/ulw-loop/src",
+   "title": "`packages/omo-codex/plugin/components/ulw-loop/src/` is wide: it holds 57 files and directories, more than 40",
+   "at": "packages/omo-codex/plugin/components/ulw-loop/src/checkpoint-codex-validation.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/omo-codex/src/install",
+   "title": "`packages/omo-codex/src/install/` is wide: it holds 72 files and directories, more than 40",
+   "at": "packages/omo-codex/src/install/agent-model-overrides.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/omo-native",
+   "title": "`packages/omo-native/` is wide: it holds 79 files and directories, more than 40",
+   "at": "packages/omo-native/account-cli.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/omo-native/bin/lib",
+   "title": "`packages/omo-native/bin/lib/` is wide: it holds 81 files and directories, more than 40",
+   "at": "packages/omo-native/bin/lib/agent-dir.js",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/omo-opencode/src/cli",
+   "title": "`packages/omo-opencode/src/cli/` is wide: it holds 41 files and directories, more than 40",
+   "at": "packages/omo-opencode/src/cli/cleanup-command.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/omo-opencode/src/cli/install-codex",
+   "title": "`packages/omo-opencode/src/cli/install-codex/` is wide: it holds 42 files and directories, more than 40",
+   "at": "packages/omo-opencode/src/cli/install-codex/codex-cache-bins.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/omo-opencode/src/cli/service-auth",
+   "title": "`packages/omo-opencode/src/cli/service-auth/` is wide: it holds 43 files and directories, more than 40",
+   "at": "packages/omo-opencode/src/cli/service-auth/account-home.fixture.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/omo-opencode/src/features/background-agent",
+   "title": "`packages/omo-opencode/src/features/background-agent/` is wide: it holds 50 files and directories, more than 40",
+   "at": "packages/omo-opencode/src/features/background-agent/abort-with-timeout.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/omo-opencode/src/hooks",
+   "title": "`packages/omo-opencode/src/hooks/` is wide: it holds 83 files and directories, more than 40",
+   "at": "packages/omo-opencode/src/hooks/bash-file-read-guard.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/omo-opencode/src/plugin",
+   "title": "`packages/omo-opencode/src/plugin/` is wide: it holds 43 files and directories, more than 40",
+   "at": "packages/omo-opencode/src/plugin/available-categories.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/omo-opencode/src/shared",
+   "title": "`packages/omo-opencode/src/shared/` is wide: it holds 147 files and directories, more than 40",
+   "at": "packages/omo-opencode/src/shared/agent-display-names.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/omo-opencode/src/tools/delegate-task",
+   "title": "`packages/omo-opencode/src/tools/delegate-task/` is wide: it holds 62 files and directories, more than 40",
+   "at": "packages/omo-opencode/src/tools/delegate-task/available-models.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/omo-senpi/src/components",
+   "title": "`packages/omo-senpi/src/components/` is wide: it holds 42 files and directories, more than 40",
+   "at": "packages/omo-senpi/src/components",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/omo-senpi/src/components/memory",
+   "title": "`packages/omo-senpi/src/components/memory/` is wide: it holds 182 files and directories, more than 40",
+   "at": "packages/omo-senpi/src/components/memory/agreement-notice.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/omo-senpi/src/components/memory/commands",
+   "title": "`packages/omo-senpi/src/components/memory/commands/` is wide: it holds 44 files and directories, more than 40",
+   "at": "packages/omo-senpi/src/components/memory/commands/agreements.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/omo-senpi/src/components/memory/worker",
+   "title": "`packages/omo-senpi/src/components/memory/worker/` is wide: it holds 77 files and directories, more than 40",
+   "at": "packages/omo-senpi/src/components/memory/worker/child-log.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/omo-senpi/src/components/task",
+   "title": "`packages/omo-senpi/src/components/task/` is wide: it holds 99 files and directories, more than 40",
+   "at": "packages/omo-senpi/src/components/task/category-config-generation.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/omo-senpi/src/components/telemetry",
+   "title": "`packages/omo-senpi/src/components/telemetry/` is wide: it holds 75 files and directories, more than 40",
+   "at": "packages/omo-senpi/src/components/telemetry/account-inventory.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/omo-senpi/src/components/thread/gateway",
+   "title": "`packages/omo-senpi/src/components/thread/gateway/` is wide: it holds 50 files and directories, more than 40",
+   "at": "packages/omo-senpi/src/components/thread/gateway/adapter.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/senpi-task/src/dag",
+   "title": "`packages/senpi-task/src/dag/` is wide: it holds 41 files and directories, more than 40",
+   "at": "packages/senpi-task/src/dag/amend-safety.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/senpi-task/src/lifecycle",
+   "title": "`packages/senpi-task/src/lifecycle/` is wide: it holds 50 files and directories, more than 40",
+   "at": "packages/senpi-task/src/lifecycle/admission-lease-wait.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/senpi-task/src/manager",
+   "title": "`packages/senpi-task/src/manager/` is wide: it holds 64 files and directories, more than 40",
+   "at": "packages/senpi-task/src/manager/child-facts.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/senpi-task/src/runners/rpc-host",
+   "title": "`packages/senpi-task/src/runners/rpc-host/` is wide: it holds 73 files and directories, more than 40",
+   "at": "packages/senpi-task/src/runners/rpc-host/admission.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/telemetry-core/src",
+   "title": "`packages/telemetry-core/src/` is wide: it holds 61 files and directories, more than 40",
+   "at": "packages/telemetry-core/src/activity-state.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/utils/src",
+   "title": "`packages/utils/src/` is wide: it holds 47 files and directories, more than 40",
+   "at": "packages/utils/src/archive-entry-validator.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "script",
+   "title": "`script/` is wide: it holds 130 files and directories, more than 40",
+   "at": "script/agent-command-string-scan.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "script/sdk-parity",
+   "title": "`script/sdk-parity/` is wide: it holds 46 files and directories, more than 40",
+   "at": "script/sdk-parity/arity-check.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

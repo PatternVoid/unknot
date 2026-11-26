@@ -1,0 +1,100 @@
+{
+ "repo": "conwnet/github1s",
+ "stars": 23316,
+ "sizeKb": 19834,
+ "created": "2019-06-16",
+ "pushed": "2026-11-17",
+ "desc": "One second to read GitHub code with VS Code.",
+ "measuredAt": "2026-11-26T08:34:47.319Z",
+ "commit": "98ddf0fbd549c398ffbd2bb6f62051d156d50394",
+ "seconds": 3.2,
+ "files": 186,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "extensions/github1s/src/providers/file-system/types.ts#Directory.entries",
+   "title": "`Directory.entries` is changed outside `Directory`: 1 file in 1 module",
+   "at": "extensions/github1s/src/providers/file-system/types.ts:38",
+   "notes": [
+    "extensions/github1s/src/providers/file-system/index.ts:70"
+   ],
+   "body": [
+    "Directory.entries ◀━ extensions/github1s/src/providers/file-system",
+    "also changed outside: name, uri",
+    "kept: type, ctime, mtime, size, sha, isSubmodule"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "extensions/github1s/src/providers/file-system/types.ts#Directory.name",
+   "title": "`Directory.name` is changed outside `Directory`: 1 file in 1 module",
+   "at": "extensions/github1s/src/providers/file-system/types.ts:37",
+   "notes": [
+    "extensions/github1s/src/providers/file-system/index.ts:177"
+   ],
+   "body": [
+    "Directory.name ◀━ extensions/github1s/src/providers/file-system",
+    "also changed outside: entries, uri",
+    "kept: type, ctime, mtime, size, sha, isSubmodule"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "extensions/github1s/src/providers/file-system/types.ts#Directory.uri",
+   "title": "`Directory.uri` is changed outside `Directory`: 1 file in 1 module",
+   "at": "extensions/github1s/src/providers/file-system/types.ts:42",
+   "notes": [
+    "extensions/github1s/src/providers/file-system/index.ts:179"
+   ],
+   "body": [
+    "Directory.uri ◀━ extensions/github1s/src/providers/file-system",
+    "also changed outside: entries, name",
+    "kept: type, ctime, mtime, size, sha, isSubmodule"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "extensions/github1s/src/adapters/github1s/authentication.ts <-> extensions/github1s/src/adapters/github1s/data-source.ts <-> extensions/github1s/src/adapters/github1s/fetcher.ts <-> extensions/github1s/src/adapters/github1s/parse-path.ts <-> extensions/github1s/src/adapters/github1s/settings.ts",
+   "title": "5 files import each other",
+   "at": "extensions/github1s/src/adapters/github1s/authentication.ts",
+   "notes": [
+    "extensions/github1s/src/adapters/github1s/authentication.ts imports extensions/github1s/src/adapters/github1s/settings.ts",
+    "extensions/github1s/src/adapters/github1s/settings.ts imports extensions/github1s/src/adapters/github1s/fetcher.ts",
+    "extensions/github1s/src/adapters/github1s/fetcher.ts imports extensions/github1s/src/adapters/github1s/authentication.ts"
+   ],
+   "body": [
+    "in the cycle: extensions/github1s/src/adapters/github1s/authentication.ts, extensions/github1s/src/adapters/github1s/data-source.ts, extensions/github1s/src/adapters/github1s/fetcher.ts, extensions/github1s/src/adapters/github1s/parse-path.ts, extensions/github1s/src/adapters/github1s/settings.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "extensions/github1s/src/adapters/gitlab1s/data-source.ts <-> extensions/github1s/src/adapters/gitlab1s/fetcher.ts <-> extensions/github1s/src/adapters/gitlab1s/parse-path.ts",
+   "title": "3 files import each other",
+   "at": "extensions/github1s/src/adapters/gitlab1s/data-source.ts",
+   "notes": [
+    "extensions/github1s/src/adapters/gitlab1s/data-source.ts imports extensions/github1s/src/adapters/gitlab1s/fetcher.ts",
+    "extensions/github1s/src/adapters/gitlab1s/fetcher.ts imports extensions/github1s/src/adapters/gitlab1s/parse-path.ts",
+    "extensions/github1s/src/adapters/gitlab1s/parse-path.ts imports extensions/github1s/src/adapters/gitlab1s/data-source.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "extensions/github1s-ai/src/common <-> extensions/github1s-ai/src/helpers",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "extensions/github1s-ai/src/helpers/highlighting.ts",
+   "notes": [
+    "upward import: extensions/github1s-ai/src/helpers/highlighting.ts -> extensions/github1s-ai/src/common/highlighting.ts"
+   ],
+   "body": [
+    "layers, lowest first: extensions/github1s-ai/src/helpers ◀ extensions/github1s-ai/src/common"
+   ],
+   "status": "new"
+  }
+ ]
+}

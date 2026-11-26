@@ -1,0 +1,1673 @@
+{
+ "repo": "siyuan-note/siyuan",
+ "stars": 47401,
+ "sizeKb": 864163,
+ "created": "2020-08-30",
+ "pushed": "2026-11-26",
+ "desc": "An open-source, privacy-first, self-hosted knowledge workspace where humans and AI agents work together 开源、隐私优先、自托管的知识工作空间，让人与智能体在此协作",
+ "measuredAt": "2026-11-26T08:19:49.824Z",
+ "commit": "c901a60323f3ad22867145f16ace0cface627b5a",
+ "seconds": 20.2,
+ "files": 1425,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "app/src/ai/skills/state.ts#SkillSourceState.text",
+   "title": "`SkillSourceState.text` is changed outside `SkillSourceState`: 1 file in 1 module",
+   "at": "app/src/ai/skills/state.ts:28",
+   "notes": [
+    "app/src/ai/skills/manager.ts:411"
+   ],
+   "body": [
+    "SkillSourceState.text ◀━ app/src/ai/skills",
+    "kept: path, revision"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/dialog/index.ts#Dialog.data",
+   "title": "`Dialog.data` is changed outside `Dialog`: 3 files in 2 modules",
+   "at": "app/src/dialog/index.ts:19",
+   "notes": [
+    "app/src/search/spread.ts:112",
+    "app/src/menus/importObsidian.ts:217",
+    "app/src/menus/dataMigration.ts:213"
+   ],
+   "body": [
+    "Dialog.data ◀━ app/src/search, app/src/menus",
+    "also changed outside: editors, element"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/dialog/index.ts#Dialog.editors",
+   "title": "`Dialog.editors` is changed outside `Dialog`: 4 files in 3 modules",
+   "at": "app/src/dialog/index.ts:18",
+   "notes": [
+    "app/src/card/openCard.ts:926",
+    "app/src/search/spread.ts:187",
+    "app/src/card/viewCards.ts:95",
+    "app/src/protyle/header/documentTitleDialog.ts:31"
+   ],
+   "body": [
+    "Dialog.editors ◀━ app/src/card, app/src/search, app/src/protyle/header",
+    "also changed outside: data, element"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/dialog/index.ts#Dialog.element",
+   "title": "`Dialog.element` is changed outside `Dialog`: 2 files in 2 modules",
+   "at": "app/src/dialog/index.ts:14",
+   "notes": [
+    "app/src/protyle/header/documentTitleDialog.ts:90",
+    "app/src/util/kernelFault.ts:67"
+   ],
+   "body": [
+    "Dialog.element ◀━ app/src/protyle/header, app/src/util",
+    "also changed outside: editors, data"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/editor/index.ts#Editor.databaseRow",
+   "title": "`Editor.databaseRow` is changed outside `Editor`: 2 files in 2 modules",
+   "at": "app/src/editor/index.ts:17",
+   "notes": [
+    "app/src/protyle/render/av/openDatabaseRow.ts:203",
+    "app/src/layout/util.ts:1075"
+   ],
+   "body": [
+    "Editor.databaseRow ◀━ app/src/protyle/render/av, app/src/layout",
+    "kept: element, editor, headElement"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/layout/dock/BacklinkContent.ts#BacklinkContent.blockId",
+   "title": "`BacklinkContent.blockId` is changed outside `BacklinkContent`: 1 file in 1 module",
+   "at": "app/src/layout/dock/BacklinkContent.ts:131",
+   "notes": [
+    "app/src/layout/dock/util.ts:283"
+   ],
+   "body": [
+    "BacklinkContent.blockId ◀━ app/src/layout/dock",
+    "kept: element, inputsElement, type, rootId, ownerProtyle, tree, notebookId, mTree, editors, status"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/layout/dock/docTree/DocTreeModel.ts#DocTreeModel.directories",
+   "title": "`DocTreeModel.directories` is changed outside `DocTreeModel`: 1 file in 1 module",
+   "at": "app/src/layout/dock/docTree/DocTreeModel.ts:33",
+   "notes": [
+    "app/src/layout/dock/docTree/DocTreeController.ts:1678"
+   ],
+   "body": [
+    "DocTreeModel.directories ◀━ app/src/layout/dock/docTree",
+    "also changed outside: expanded, roots",
+    "kept: rowCount"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/layout/dock/docTree/DocTreeModel.ts#DocTreeModel.expanded",
+   "title": "`DocTreeModel.expanded` is changed outside `DocTreeModel`: 1 file in 1 module",
+   "at": "app/src/layout/dock/docTree/DocTreeModel.ts:34",
+   "notes": [
+    "app/src/layout/dock/docTree/DocTreeController.ts:456"
+   ],
+   "body": [
+    "DocTreeModel.expanded ◀━ app/src/layout/dock/docTree",
+    "also changed outside: roots, directories",
+    "kept: rowCount"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/layout/dock/docTree/DocTreeModel.ts#DocTreeModel.roots",
+   "title": "`DocTreeModel.roots` is changed outside `DocTreeModel`: 1 file in 1 module",
+   "at": "app/src/layout/dock/docTree/DocTreeModel.ts:32",
+   "notes": [
+    "app/src/layout/dock/docTree/DocTreeController.ts:1174"
+   ],
+   "body": [
+    "DocTreeModel.roots ◀━ app/src/layout/dock/docTree",
+    "also changed outside: expanded, directories",
+    "kept: rowCount"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/layout/dock/Graph.ts#Graph.blockId",
+   "title": "`Graph.blockId` is changed outside `Graph`: 1 file in 1 module",
+   "at": "app/src/layout/dock/Graph.ts:39",
+   "notes": [
+    "app/src/layout/dock/util.ts:270"
+   ],
+   "body": [
+    "Graph.blockId ◀━ app/src/layout/dock",
+    "also changed outside: graphData, notebookId",
+    "kept: inputElement, rootId, type"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/layout/dock/Graph.ts#Graph.graphData",
+   "title": "`Graph.graphData` is changed outside `Graph`: 1 file in 1 module",
+   "at": "app/src/layout/dock/Graph.ts:42",
+   "notes": [
+    "app/src/layout/dock/util.ts:271"
+   ],
+   "body": [
+    "Graph.graphData ◀━ app/src/layout/dock",
+    "also changed outside: blockId, notebookId",
+    "kept: inputElement, rootId, type"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/layout/dock/Graph.ts#Graph.notebookId",
+   "title": "`Graph.notebookId` is changed outside `Graph`: 1 file in 1 module",
+   "at": "app/src/layout/dock/Graph.ts:41",
+   "notes": [
+    "app/src/editor/util.ts:915"
+   ],
+   "body": [
+    "Graph.notebookId ◀━ app/src/editor",
+    "also changed outside: blockId, graphData",
+    "kept: inputElement, rootId, type"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/layout/dock/Outline.ts#Outline.isPreview",
+   "title": "`Outline.isPreview` is changed outside `Outline`: 2 files in 2 modules",
+   "at": "app/src/layout/dock/Outline.ts:56",
+   "notes": [
+    "app/src/layout/dock/util.ts:257",
+    "app/src/editor/util.ts:878"
+   ],
+   "body": [
+    "Outline.isPreview ◀━ app/src/layout/dock, app/src/editor",
+    "kept: tree, element, headerElement, type, blockId, notebookId, protyle"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/layout/index.ts#Layout.children",
+   "title": "`Layout.children` is changed outside `Layout`: 1 file in 1 module",
+   "at": "app/src/layout/index.ts:13",
+   "notes": [
+    "app/src/layout/Wnd.ts:1302"
+   ],
+   "body": [
+    "Layout.children ◀━ app/src/layout",
+    "also changed outside: direction, resize",
+    "kept: element, parent, type, id, size"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/layout/index.ts#Layout.direction",
+   "title": "`Layout.direction` is changed outside `Layout`: 1 file in 1 module",
+   "at": "app/src/layout/index.ts:15",
+   "notes": [
+    "app/src/layout/Wnd.ts:1284"
+   ],
+   "body": [
+    "Layout.direction ◀━ app/src/layout",
+    "also changed outside: children, resize",
+    "kept: element, parent, type, id, size"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/layout/index.ts#Layout.resize",
+   "title": "`Layout.resize` is changed outside `Layout`: 1 file in 1 module",
+   "at": "app/src/layout/index.ts:18",
+   "notes": [
+    "app/src/layout/Wnd.ts:1309"
+   ],
+   "body": [
+    "Layout.resize ◀━ app/src/layout",
+    "also changed outside: direction, children",
+    "kept: element, parent, type, id, size"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/layout/Model.ts#Model.parent",
+   "title": "`Model.parent` is changed outside `Model`: 1 file in 1 module",
+   "at": "app/src/layout/Model.ts:25",
+   "notes": [
+    "app/src/layout/Tab.ts:208"
+   ],
+   "body": [
+    "Model.parent ◀━ app/src/layout",
+    "kept: ws, reqId, null, app"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/layout/Tab.ts#Tab.callback",
+   "title": "`Tab.callback` is changed outside `Tab`: 1 file in 1 module",
+   "at": "app/src/layout/Tab.ts:65",
+   "notes": [
+    "app/src/protyle/render/av/openDatabaseRow.ts:327"
+   ],
+   "body": [
+    "Tab.callback ◀━ app/src/protyle/render/av",
+    "also changed outside: panelElement, parent",
+    "kept: id, headElement, model, title, icon, docIcon"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/layout/Tab.ts#Tab.panelElement",
+   "title": "`Tab.panelElement` is changed outside `Tab`: 2 files in 1 module",
+   "at": "app/src/layout/Tab.ts:64",
+   "notes": [
+    "app/src/layout/dock/Outline.ts:81",
+    "app/src/layout/dock/Files.ts:104"
+   ],
+   "body": [
+    "Tab.panelElement ◀━ app/src/layout/dock",
+    "also changed outside: parent, callback",
+    "kept: id, headElement, model, title, icon, docIcon"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/layout/Tab.ts#Tab.parent",
+   "title": "`Tab.parent` is changed outside `Tab`: 2 files in 2 modules",
+   "at": "app/src/layout/Tab.ts:61",
+   "notes": [
+    "app/src/protyle/render/av/openDatabaseRow.ts:304",
+    "app/src/layout/Wnd.ts:856"
+   ],
+   "body": [
+    "Tab.parent ◀━ app/src/protyle/render/av, app/src/layout",
+    "also changed outside: panelElement, callback",
+    "kept: id, headElement, model, title, icon, docIcon"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/layout/Wnd.ts#Wnd.children",
+   "title": "`Wnd.children` is changed outside `Wnd`: 1 file in 1 module",
+   "at": "app/src/layout/Wnd.ts:179",
+   "notes": [
+    "app/src/layout/Tab.ts:224"
+   ],
+   "body": [
+    "Wnd.children ◀━ app/src/layout",
+    "also changed outside: parent",
+    "kept: id, element, headersElement, resize"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/layout/Wnd.ts#Wnd.parent",
+   "title": "`Wnd.parent` is changed outside `Wnd`: 1 file in 1 module",
+   "at": "app/src/layout/Wnd.ts:176",
+   "notes": [
+    "app/src/layout/index.ts:113"
+   ],
+   "body": [
+    "Wnd.parent ◀━ app/src/layout",
+    "also changed outside: children",
+    "kept: id, element, headersElement, resize"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/menus/index.ts#Menus.menu",
+   "title": "`Menus.menu` is changed outside `Menus`: 2 files in 2 modules",
+   "at": "app/src/menus/index.ts:25",
+   "notes": [
+    "app/src/menus/protyle.ts:404",
+    "app/src/protyle/header/openDocTagMenu.ts:49"
+   ],
+   "body": [
+    "Menus.menu ◀━ app/src/menus, app/src/protyle/header"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/menus/Menu.ts#Menu.data",
+   "title": "`Menu.data` is changed outside `Menu`: 2 files in 1 module",
+   "at": "app/src/menus/Menu.ts:47",
+   "notes": [
+    "app/src/menus/protyle.ts:786",
+    "app/src/menus/menuToggle.ts:25"
+   ],
+   "body": [
+    "Menu.data ◀━ app/src/menus",
+    "also changed outside: removeCB",
+    "kept: element"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/menus/Menu.ts#Menu.removeCB",
+   "title": "`Menu.removeCB` is changed outside `Menu`: 9 files in 8 modules",
+   "at": "app/src/menus/Menu.ts:48",
+   "notes": [
+    "app/src/plugin/Menu.ts:83",
+    "app/src/protyle/render/av/fieldVisibility.ts:195",
+    "app/src/menus/mainMenu.ts:447",
+    "app/src/boot/globalEvent/command/panel.ts:123",
+    "app/src/config/bazaar/filterMenu.ts:75",
+    "app/src/layout/Wnd.ts:973",
+    "app/src/menus/protyle.ts:404",
+    "app/src/protyle/render/av/calendar/undated.ts:206"
+   ],
+   "body": [
+    "Menu.removeCB ◀━ app/src/plugin, app/src/protyle/render/av, app/src/menus, app/src/boot/globalEvent/command, app/src/config/bazaar, app/src/layout, app/src/protyle/render/av/calendar, app/src/protyle/header",
+    "also changed outside: data",
+    "kept: element"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/plugin/index.ts#Plugin.docks",
+   "title": "`Plugin.docks` is changed outside `Plugin`: 1 file in 1 module",
+   "at": "app/src/plugin/index.ts:111",
+   "notes": [
+    "app/src/plugin/loader.ts:332"
+   ],
+   "body": [
+    "Plugin.docks ◀━ app/src/plugin",
+    "also changed outside: topBarIcons",
+    "kept: i18n, eventBus, kernel, data, displayName, protyleSlash, customBlockRenders, setting, statusBarIcons, commands, agentCapabilities, models"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/plugin/index.ts#Plugin.topBarIcons",
+   "title": "`Plugin.topBarIcons` is changed outside `Plugin`: 2 files in 1 module",
+   "at": "app/src/plugin/index.ts:100",
+   "notes": [
+    "app/src/plugin/openTopBarMenu.ts:36",
+    "app/src/plugin/uninstall.ts:113"
+   ],
+   "body": [
+    "Plugin.topBarIcons ◀━ app/src/plugin",
+    "also changed outside: docks",
+    "kept: i18n, eventBus, kernel, data, displayName, protyleSlash, customBlockRenders, setting, statusBarIcons, commands, agentCapabilities, models"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/plugin/Menu.ts#Menu.element",
+   "title": "`Menu.element` is changed outside `Menu`: 1 file in 1 module",
+   "at": "app/src/plugin/Menu.ts:34",
+   "notes": [
+    "app/src/protyle/render/av/newItemTemplate.ts:964"
+   ],
+   "body": [
+    "Menu.element ◀━ app/src/protyle/render/av",
+    "kept: isOpen"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/protyle/header/Background.ts#Background.ial",
+   "title": "`Background.ial` is changed outside `Background`: 1 file in 1 module",
+   "at": "app/src/protyle/header/Background.ts:121",
+   "notes": [
+    "app/src/protyle/wysiwyg/transaction.ts:206"
+   ],
+   "body": [
+    "Background.ial ◀━ app/src/protyle/wysiwyg",
+    "kept: element"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/protyle/hint/index.ts#Hint.enableExtend",
+   "title": "`Hint.enableExtend` is changed outside `Hint`: 5 files in 4 modules",
+   "at": "app/src/protyle/hint/index.ts:142",
+   "notes": [
+    "app/src/layout/dock/agent/AgentComposer.ts:95",
+    "app/src/mobile/util/liteSlashMenu.ts:117",
+    "app/src/protyle/util/paste.ts:1205",
+    "app/src/protyle/wysiwyg/keydown.ts:2012",
+    "app/src/protyle/wysiwyg/index.ts:4633"
+   ],
+   "body": [
+    "Hint.enableExtend ◀━ app/src/layout/dock/agent, app/src/mobile/util, app/src/protyle/util, app/src/protyle/wysiwyg",
+    "also changed outside: splitChar, lastIndex, enableSlash, hashTagSearchElement",
+    "kept: timeId, element, closeKeyTyped"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/protyle/hint/index.ts#Hint.enableSlash",
+   "title": "`Hint.enableSlash` is changed outside `Hint`: 1 file in 1 module",
+   "at": "app/src/protyle/hint/index.ts:140",
+   "notes": [
+    "app/src/protyle/wysiwyg/keydown.ts:473"
+   ],
+   "body": [
+    "Hint.enableSlash ◀━ app/src/protyle/wysiwyg",
+    "also changed outside: splitChar, lastIndex, enableExtend, hashTagSearchElement",
+    "kept: timeId, element, closeKeyTyped"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/protyle/hint/index.ts#Hint.hashTagSearchElement",
+   "title": "`Hint.hashTagSearchElement` is changed outside `Hint`: 1 file in 1 module",
+   "at": "app/src/protyle/hint/index.ts:153",
+   "notes": [
+    "app/src/protyle/wysiwyg/keydown.ts:2013"
+   ],
+   "body": [
+    "Hint.hashTagSearchElement ◀━ app/src/protyle/wysiwyg",
+    "also changed outside: splitChar, lastIndex, enableExtend, enableSlash",
+    "kept: timeId, element, closeKeyTyped"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/protyle/hint/index.ts#Hint.lastIndex",
+   "title": "`Hint.lastIndex` is changed outside `Hint`: 3 files in 3 modules",
+   "at": "app/src/protyle/hint/index.ts:152",
+   "notes": [
+    "app/src/protyle/hint/extend.ts:816",
+    "app/src/command/insertCommands.ts:102",
+    "app/src/mobile/util/keyboardToolbar.ts:751"
+   ],
+   "body": [
+    "Hint.lastIndex ◀━ app/src/protyle/hint, app/src/command, app/src/mobile/util",
+    "also changed outside: splitChar, enableExtend, enableSlash, hashTagSearchElement",
+    "kept: timeId, element, closeKeyTyped"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/protyle/hint/index.ts#Hint.splitChar",
+   "title": "`Hint.splitChar` is changed outside `Hint`: 2 files in 2 modules",
+   "at": "app/src/protyle/hint/index.ts:143",
+   "notes": [
+    "app/src/protyle/hint/extend.ts:815",
+    "app/src/mobile/util/keyboardToolbar.ts:750"
+   ],
+   "body": [
+    "Hint.splitChar ◀━ app/src/protyle/hint, app/src/mobile/util",
+    "also changed outside: lastIndex, enableExtend, enableSlash, hashTagSearchElement",
+    "kept: timeId, element, closeKeyTyped"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/protyle/index.ts#Protyle.protyle",
+   "title": "`Protyle.protyle` is changed outside `Protyle`: 5 files in 4 modules",
+   "at": "app/src/protyle/index.ts:132",
+   "notes": [
+    "app/src/layout/dock/BacklinkContent.ts:1397",
+    "app/src/search/util.ts:1347",
+    "app/src/editor/index.ts:90",
+    "app/src/editor/util.ts:595",
+    "app/src/mobile/editor.ts:270"
+   ],
+   "body": [
+    "Protyle.protyle ◀━ app/src/layout/dock, app/src/search, app/src/editor, app/src/mobile"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/protyle/preview/index.ts#Preview.element",
+   "title": "`Preview.element` is changed outside `Preview`: 1 file in 1 module",
+   "at": "app/src/protyle/preview/index.ts:35",
+   "notes": [
+    "app/src/util/highlightById.ts:25"
+   ],
+   "body": [
+    "Preview.element ◀━ app/src/util",
+    "kept: previewElement"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/protyle/scroll/index.ts#Scroll.keepLoadedContent",
+   "title": "`Scroll.keepLoadedContent` is changed outside `Scroll`: 2 files in 2 modules",
+   "at": "app/src/protyle/scroll/index.ts:38",
+   "notes": [
+    "app/src/config/tabs/editorRuntime.ts:56",
+    "app/src/protyle/breadcrumb/index.ts:1119"
+   ],
+   "body": [
+    "Scroll.keepLoadedContent ◀━ app/src/config/tabs, app/src/protyle/breadcrumb",
+    "also changed outside: lastScrollTop",
+    "kept: element"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/protyle/scroll/index.ts#Scroll.lastScrollTop",
+   "title": "`Scroll.lastScrollTop` is changed outside `Scroll`: 16 files in 7 modules",
+   "at": "app/src/protyle/scroll/index.ts:37",
+   "notes": [
+    "app/src/protyle/scroll/preventScroll.ts:3",
+    "app/src/protyle/wysiwyg/commonHotkey.ts:493",
+    "app/src/card/viewCards.ts:365",
+    "app/src/protyle/header/titleEnter.ts:32",
+    "app/src/search/util.ts:1311",
+    "app/src/block/Panel.ts:514",
+    "app/src/protyle/scroll/event.ts:128",
+    "app/src/protyle/util/reloadScroll.ts:90"
+   ],
+   "body": [
+    "Scroll.lastScrollTop ◀━ app/src/protyle/scroll, app/src/protyle/wysiwyg, app/src/card, app/src/protyle/header, app/src/search, app/src/block, app/src/protyle/util",
+    "also changed outside: keepLoadedContent",
+    "kept: element"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/protyle/toolbar/index.ts#Toolbar.range",
+   "title": "`Toolbar.range` is changed outside `Toolbar`: 34 files in 21 modules",
+   "at": "app/src/protyle/toolbar/index.ts:180",
+   "notes": [
+    "app/src/protyle/toolbar/Font.ts:385",
+    "app/src/layout/dock/agent/AgentComposer.ts:516",
+    "app/src/ai/editor.ts:370",
+    "app/src/ai/actions.ts:336",
+    "app/src/util/backForward.ts:203",
+    "app/src/command/insertCommands.ts:101",
+    "app/src/protyle/render/av/bindBlock.ts:10",
+    "app/src/protyle/undo/index.ts:34"
+   ],
+   "body": [
+    "Toolbar.range ◀━ app/src/protyle/toolbar, app/src/layout/dock/agent, app/src/ai, app/src/util, app/src/command, app/src/protyle/render/av, app/src/protyle/undo, app/src/editor, app/src/protyle/ui, app/src/layout, app/src/mobile/util, app/src/protyle/wysiwyg, app/src/protyle/render/listMindmap, app/src/protyle/upload, app/src/protyle/util, app/src/menus, app/src/protyle/render, app/src/plugin, app/src/block, app/src/protyle/hint, app/src/protyle/gutter",
+    "also changed outside: subElement, rangePosition",
+    "kept: element, subElementCloseCB, subElementResizeCB, toolbarHeight"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/protyle/toolbar/index.ts#Toolbar.rangePosition",
+   "title": "`Toolbar.rangePosition` is changed outside `Toolbar`: 1 file in 1 module",
+   "at": "app/src/protyle/toolbar/index.ts:181",
+   "notes": [
+    "app/src/protyle/wysiwyg/keydown.ts:2214"
+   ],
+   "body": [
+    "Toolbar.rangePosition ◀━ app/src/protyle/wysiwyg",
+    "also changed outside: subElement, range",
+    "kept: element, subElementCloseCB, subElementResizeCB, toolbarHeight"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/protyle/toolbar/index.ts#Toolbar.subElement",
+   "title": "`Toolbar.subElement` is changed outside `Toolbar`: 3 files in 2 modules",
+   "at": "app/src/protyle/toolbar/index.ts:176",
+   "notes": [
+    "app/src/protyle/toolbar/Font.ts:108",
+    "app/src/protyle/toolbar/tableCell.ts:27",
+    "app/src/protyle/gutter/index.ts:1461"
+   ],
+   "body": [
+    "Toolbar.subElement ◀━ app/src/protyle/toolbar, app/src/protyle/gutter",
+    "also changed outside: range, rangePosition",
+    "kept: element, subElementCloseCB, subElementResizeCB, toolbarHeight"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/protyle/wysiwyg/index.ts#WYSIWYG.element",
+   "title": "`WYSIWYG.element` is changed outside `WYSIWYG`: 2 files in 2 modules",
+   "at": "app/src/protyle/wysiwyg/index.ts:407",
+   "notes": [
+    "app/src/protyle/wysiwyg/transaction.ts:161",
+    "app/src/protyle/util/onGet.ts:388"
+   ],
+   "body": [
+    "WYSIWYG.element ◀━ app/src/protyle/wysiwyg, app/src/protyle/util",
+    "also changed outside: lastHTMLs, preventKeyup",
+    "kept: tableControl"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/protyle/wysiwyg/index.ts#WYSIWYG.lastHTMLs",
+   "title": "`WYSIWYG.lastHTMLs` is changed outside `WYSIWYG`: 8 files in 5 modules",
+   "at": "app/src/protyle/wysiwyg/index.ts:406",
+   "notes": [
+    "app/src/protyle/undo/index.ts:70",
+    "app/src/protyle/wysiwyg/input.ts:480",
+    "app/src/protyle/util/insertHTML.ts:1426",
+    "app/src/protyle/render/listMindmap/editor.ts:489",
+    "app/src/protyle/util/destroy.ts:67",
+    "app/src/protyle/wysiwyg/remove.ts:983",
+    "app/src/protyle/util/selection.ts:844",
+    "app/src/protyle/index.ts:570"
+   ],
+   "body": [
+    "WYSIWYG.lastHTMLs ◀━ app/src/protyle/undo, app/src/protyle/wysiwyg, app/src/protyle/util, app/src/protyle/render/listMindmap, app/src/protyle",
+    "also changed outside: element, preventKeyup",
+    "kept: tableControl"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/protyle/wysiwyg/index.ts#WYSIWYG.preventKeyup",
+   "title": "`WYSIWYG.preventKeyup` is changed outside `WYSIWYG`: 3 files in 3 modules",
+   "at": "app/src/protyle/wysiwyg/index.ts:408",
+   "notes": [
+    "app/src/protyle/hint/index.ts:512",
+    "app/src/protyle/wysiwyg/keydown.ts:234",
+    "app/src/protyle/header/Title.ts:180"
+   ],
+   "body": [
+    "WYSIWYG.preventKeyup ◀━ app/src/protyle/hint, app/src/protyle/wysiwyg, app/src/protyle/header",
+    "also changed outside: lastHTMLs, element",
+    "kept: tableControl"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/search/index.ts#Search.config",
+   "title": "`Search.config` is changed outside `Search`: 1 file in 1 module",
+   "at": "app/src/search/index.ts:13",
+   "notes": [
+    "app/src/search/util.ts:104"
+   ],
+   "body": [
+    "Search.config ◀━ app/src/search",
+    "kept: element, editors"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/util/documentCreationPlan.ts#DocumentCreationAttempt.plan",
+   "title": "`DocumentCreationAttempt.plan` is changed outside `DocumentCreationAttempt`: 1 file in 1 module",
+   "at": "app/src/util/documentCreationPlan.ts:19",
+   "notes": [
+    "app/src/util/configuredDocument.ts:60"
+   ],
+   "body": [
+    "DocumentCreationAttempt.plan ◀━ app/src/util",
+    "kept: next, completed, uncertainID, failure, requiresReview, running"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "app/src/util/Tree.ts#Tree.element",
+   "title": "`Tree.element` is changed outside `Tree`: 2 files in 2 modules",
+   "at": "app/src/util/Tree.ts:20",
+   "notes": [
+    "app/src/layout/dock/BacklinkContent.ts:943",
+    "app/src/mobile/dock/MobileOutline.ts:543"
+   ],
+   "body": [
+    "Tree.element ◀━ app/src/layout/dock, app/src/mobile/dock",
+    "kept: click"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "app/src/boot/globalEvent/keydown.ts",
+   "title": "`app/src/boot/globalEvent/keydown.ts` is long: it has 1753 lines, more than 1500",
+   "at": "app/src/boot/globalEvent/keydown.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "app/src/config/bazaar.ts",
+   "title": "`app/src/config/bazaar.ts` is long: it has 2052 lines, more than 1500",
+   "at": "app/src/config/bazaar.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "app/src/emoji/index.ts",
+   "title": "`app/src/emoji/index.ts` is long: it has 1656 lines, more than 1500",
+   "at": "app/src/emoji/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "app/src/layout/dock/agent/AgentChat.ts",
+   "title": "`app/src/layout/dock/agent/AgentChat.ts` is long: it has 5397 lines, more than 1500",
+   "at": "app/src/layout/dock/agent/AgentChat.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "app/src/layout/dock/BacklinkContent.ts",
+   "title": "`app/src/layout/dock/BacklinkContent.ts` is long: it has 2567 lines, more than 1500",
+   "at": "app/src/layout/dock/BacklinkContent.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "app/src/layout/dock/docTree/DocTreeController.ts",
+   "title": "`app/src/layout/dock/docTree/DocTreeController.ts` is long: it has 1688 lines, more than 1500",
+   "at": "app/src/layout/dock/docTree/DocTreeController.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "app/src/menus/protyle.ts",
+   "title": "`app/src/menus/protyle.ts` is long: it has 2826 lines, more than 1500",
+   "at": "app/src/menus/protyle.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "app/src/mobile/util/keyboardToolbar.ts",
+   "title": "`app/src/mobile/util/keyboardToolbar.ts` is long: it has 2001 lines, more than 1500",
+   "at": "app/src/mobile/util/keyboardToolbar.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "app/src/protyle/gutter/index.ts",
+   "title": "`app/src/protyle/gutter/index.ts` is long: it has 4082 lines, more than 1500",
+   "at": "app/src/protyle/gutter/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "app/src/protyle/hint/index.ts",
+   "title": "`app/src/protyle/hint/index.ts` is long: it has 1895 lines, more than 1500",
+   "at": "app/src/protyle/hint/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "app/src/protyle/render/av/action.ts",
+   "title": "`app/src/protyle/render/av/action.ts` is long: it has 1694 lines, more than 1500",
+   "at": "app/src/protyle/render/av/action.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "app/src/protyle/render/av/cell.ts",
+   "title": "`app/src/protyle/render/av/cell.ts` is long: it has 2066 lines, more than 1500",
+   "at": "app/src/protyle/render/av/cell.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "app/src/protyle/render/av/col.ts",
+   "title": "`app/src/protyle/render/av/col.ts` is long: it has 2417 lines, more than 1500",
+   "at": "app/src/protyle/render/av/col.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "app/src/protyle/render/listMindmap/view.ts",
+   "title": "`app/src/protyle/render/listMindmap/view.ts` is long: it has 4954 lines, more than 1500",
+   "at": "app/src/protyle/render/listMindmap/view.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "app/src/protyle/toolbar/index.ts",
+   "title": "`app/src/protyle/toolbar/index.ts` is long: it has 2893 lines, more than 1500",
+   "at": "app/src/protyle/toolbar/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "app/src/protyle/util/editorCommonEvent.ts",
+   "title": "`app/src/protyle/util/editorCommonEvent.ts` is long: it has 3147 lines, more than 1500",
+   "at": "app/src/protyle/util/editorCommonEvent.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "app/src/protyle/util/insertHTML.ts",
+   "title": "`app/src/protyle/util/insertHTML.ts` is long: it has 1714 lines, more than 1500",
+   "at": "app/src/protyle/util/insertHTML.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "app/src/protyle/util/paste.ts",
+   "title": "`app/src/protyle/util/paste.ts` is long: it has 1671 lines, more than 1500",
+   "at": "app/src/protyle/util/paste.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "app/src/protyle/util/tableControl.ts",
+   "title": "`app/src/protyle/util/tableControl.ts` is long: it has 3467 lines, more than 1500",
+   "at": "app/src/protyle/util/tableControl.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "app/src/protyle/wysiwyg/index.ts",
+   "title": "`app/src/protyle/wysiwyg/index.ts` is long: it has 5661 lines, more than 1500",
+   "at": "app/src/protyle/wysiwyg/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "app/src/protyle/wysiwyg/keydown.ts",
+   "title": "`app/src/protyle/wysiwyg/keydown.ts` is long: it has 2919 lines, more than 1500",
+   "at": "app/src/protyle/wysiwyg/keydown.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "app/src/protyle/wysiwyg/list.ts",
+   "title": "`app/src/protyle/wysiwyg/list.ts` is long: it has 1555 lines, more than 1500",
+   "at": "app/src/protyle/wysiwyg/list.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "app/src/protyle/wysiwyg/remove.ts",
+   "title": "`app/src/protyle/wysiwyg/remove.ts` is long: it has 2179 lines, more than 1500",
+   "at": "app/src/protyle/wysiwyg/remove.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "app/src/protyle/wysiwyg/transaction.ts",
+   "title": "`app/src/protyle/wysiwyg/transaction.ts` is long: it has 2930 lines, more than 1500",
+   "at": "app/src/protyle/wysiwyg/transaction.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "app/src/search/util.ts",
+   "title": "`app/src/search/util.ts` is long: it has 1737 lines, more than 1500",
+   "at": "app/src/search/util.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "app/electron/ipc <-> app/electron/startup",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "app/electron/startup/bootstrap.ts",
+   "notes": [
+    "upward import: app/electron/startup/bootstrap.ts -> app/electron/ipc/register.ts"
+   ],
+   "body": [
+    "layers, lowest first: app/electron/startup ◀ app/electron/ipc"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "app/src/ai <-> app/src/ai/memory <-> app/src/ai/skills <-> app/src/asset <-> app/src/asset/pdf <-> app/src/block <-> app/src/boot <-> app/src/boot/globalEvent <-> app/src/boot/globalEvent/command <-> app/src/business <-> app/src/card <-> app/src/colorPicker <-> app/src/command <-> app/src/config <-> app/src/config/bazaar <-> app/src/config/entryVisibility <-> app/src/config/render <-> app/src/config/search <-> app/src/config/setting <-> app/src/config/tabs <-> app/src/config/tabs/ai <-> app/src/config/util <-> app/src/datePicker <-> app/src/dialog <-> app/src/editor <-> app/src/emoji <-> app/src/history <-> app/src/layout <-> app/src/layout/dock <-> app/src/layout/dock/agent <-> app/src/layout/dock/docTree <-> app/src/markdown <-> app/src/menus <-> app/src/mobile <-> app/src/mobile/dock <-> app/src/mobile/menu <-> app/src/mobile/tabs <-> app/src/mobile/util <-> app/src/onboarding <-> app/src/plugin <-> app/src/protyle <-> app/src/protyle/breadcrumb <-> app/src/protyle/export <-> app/src/protyle/gutter <-> app/src/protyle/header <-> app/src/protyle/hint <-> app/src/protyle/lite <-> app/src/protyle/preview <-> app/src/protyle/render <-> app/src/protyle/render/av <-> app/src/protyle/render/av/calendar <-> app/src/protyle/render/av/gallery <-> app/src/protyle/render/av/kanban <-> app/src/protyle/render/listMindmap <-> app/src/protyle/scroll <-> app/src/protyle/toolbar <-> app/src/protyle/ui <-> app/src/protyle/undo <-> app/src/protyle/upload <-> app/src/protyle/util <-> app/src/protyle/wysiwyg <-> app/src/search <-> app/src/sync <-> app/src/template <-> app/src/util <-> app/src/window",
+   "title": "66 modules import each other; 1007 imports go against the layers",
+   "at": "app/src/ai/editor.ts",
+   "notes": [
+    "upward import: app/src/ai/editor.ts -> app/src/config/tabs/ai/aiProviderUi.ts",
+    "upward import: app/src/ai/memory/manager.ts -> app/src/config/tabs/ai/aiRuntime.ts",
+    "upward import: app/src/asset/index.ts -> app/src/window/setHeader.ts",
+    "upward import: app/src/block/Panel.ts -> app/src/protyle/index.ts",
+    "upward import: app/src/block/Panel.ts -> app/src/window/openNewWindow.ts",
+    "upward import: app/src/block/popover.ts -> app/src/layout/dock/docTree/rowData.ts",
+    "upward import: app/src/block/util.ts -> app/src/mobile/editor.ts",
+    "upward import: app/src/boot/onGetConfig.ts -> app/src/config/index.ts",
+    "upward import: app/src/boot/onGetConfig.ts -> app/src/markdown/keymapSync.ts",
+    "upward import: app/src/boot/onGetConfig.ts -> app/src/onboarding/index.ts",
+    "upward import: app/src/boot/globalEvent/command/protyle.ts -> app/src/protyle/breadcrumb/action.ts",
+    "upward import: app/src/card/openCard.ts -> app/src/protyle/breadcrumb/action.ts"
+   ],
+   "body": [
+    "layers, lowest first: app/src/util ◀ app/src/protyle/util ◀ app/src/dialog ◀ app/src/asset/pdf ◀ app/src/colorPicker ◀ app/src/protyle/render ◀ app/src/layout ◀ app/src/menus ◀ app/src/datePicker ◀ app/src/plugin ◀ app/src/editor ◀ app/src/ai/skills ◀ app/src/config/util ◀ app/src/emoji ◀ app/src/protyle/ui ◀ app/src/protyle/wysiwyg ◀ app/src/search ◀ app/src/protyle/toolbar ◀ app/src/config/render ◀ app/src/protyle/upload ◀ app/src/protyle/render/av ◀ app/src/protyle/export ◀ app/src/protyle/preview ◀ app/src/protyle/scroll ◀ app/src/layout/dock ◀ app/src/config/tabs ◀ app/src/asset ◀ app/src/block ◀ app/src/business ◀ app/src/protyle/lite ◀ app/src/config/entryVisibility ◀ app/src/boot ◀ app/src/protyle ◀ app/src/ai ◀ app/src/command ◀ app/src/config ◀ app/src/protyle/undo ◀ app/src/sync ◀ app/src/config/setting ◀ app/src/config/bazaar ◀ app/src/config/search ◀ app/src/mobile/util ◀ app/src/card ◀ app/src/history ◀ app/src/layout/dock/docTree ◀ app/src/mobile ◀ app/src/template ◀ app/src/protyle/hint ◀ app/src/boot/globalEvent ◀ app/src/mobile/dock ◀ app/src/mobile/menu ◀ app/src/protyle/render/listMindmap ◀ app/src/protyle/gutter ◀ app/src/ai/memory ◀ app/src/config/tabs/ai ◀ app/src/protyle/header ◀ app/src/window ◀ app/src/protyle/render/av/gallery ◀ app/src/protyle/render/av/kanban ◀ app/src/boot/globalEvent/command ◀ app/src/protyle/breadcrumb ◀ app/src/layout/dock/agent ◀ app/src/onboarding ◀ app/src/mobile/tabs ◀ app/src/markdown ◀ app/src/protyle/render/av/calendar"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/dialog/index.ts#Dialog ~ app/src/menus/Menu.ts#Menu",
+   "title": "`Menu` and `Dialog` know each other",
+   "at": "app/src/menus/Menu.ts:750",
+   "notes": [
+    "app/src/menus/Menu.ts:750: Menu uses Dialog",
+    "app/src/dialog/index.ts:30: Dialog uses Menu"
+   ],
+   "body": [
+    "Menu (app/src/menus/Menu.ts) ◀━━▶ Dialog (app/src/dialog/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/editor/index.ts#Editor ~ app/src/layout/Tab.ts#Tab",
+   "title": "`Editor` and `Tab` know each other",
+   "at": "app/src/editor/index.ts:40",
+   "notes": [
+    "app/src/editor/index.ts:40: Editor uses Tab",
+    "app/src/layout/Tab.ts:182: Tab uses Editor"
+   ],
+   "body": [
+    "Editor (app/src/editor/index.ts) ◀━━▶ Tab (app/src/layout/Tab.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/editor/index.ts#Editor ~ app/src/protyle/index.ts#Protyle",
+   "title": "`Editor` and `Protyle` know each other",
+   "at": "app/src/editor/index.ts:59",
+   "notes": [
+    "app/src/editor/index.ts:59: Editor uses Protyle",
+    "app/src/protyle/index.ts:612: Protyle uses Editor"
+   ],
+   "body": [
+    "Editor (app/src/editor/index.ts) ◀━━▶ Protyle (app/src/protyle/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/index.ts#App ~ app/src/layout/dock/index.ts#Dock",
+   "title": "`Dock` and `App` know each other",
+   "at": "app/src/layout/dock/index.ts:952",
+   "notes": [
+    "app/src/layout/dock/index.ts:952: Dock uses App",
+    "app/src/index.ts:140: App uses Dock"
+   ],
+   "body": [
+    "Dock (app/src/layout/dock/index.ts) ◀━━▶ App (app/src/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/index.ts#App ~ app/src/plugin/index.ts#Plugin",
+   "title": "`Plugin` and `App` know each other",
+   "at": "app/src/plugin/index.ts:137",
+   "notes": [
+    "app/src/plugin/index.ts:137: Plugin uses App",
+    "app/src/index.ts:322: App uses Plugin"
+   ],
+   "body": [
+    "Plugin (app/src/plugin/index.ts) ◀━━▶ App (app/src/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/layout/dock/Bookmark.ts#Bookmark ~ app/src/layout/dock/index.ts#Dock",
+   "title": "`Bookmark` and `Dock` know each other",
+   "at": "app/src/layout/dock/Bookmark.ts:167",
+   "notes": [
+    "app/src/layout/dock/Bookmark.ts:167: Bookmark uses Dock",
+    "app/src/layout/dock/index.ts:863: Dock uses Bookmark"
+   ],
+   "body": [
+    "Bookmark (app/src/layout/dock/Bookmark.ts) ◀━━▶ Dock (app/src/layout/dock/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/layout/dock/Files.ts#Files ~ app/src/layout/dock/index.ts#Dock",
+   "title": "`Dock` and `Files` know each other",
+   "at": "app/src/layout/dock/index.ts:856",
+   "notes": [
+    "app/src/layout/dock/index.ts:856: Dock uses Files",
+    "app/src/layout/dock/Files.ts:219: Files uses Dock"
+   ],
+   "body": [
+    "Dock (app/src/layout/dock/index.ts) ◀━━▶ Files (app/src/layout/dock/Files.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/layout/dock/Graph.ts#Graph ~ app/src/layout/dock/index.ts#Dock",
+   "title": "`Dock` and `Graph` know each other",
+   "at": "app/src/layout/dock/index.ts:823",
+   "notes": [
+    "app/src/layout/dock/index.ts:823: Dock uses Graph",
+    "app/src/layout/dock/Graph.ts:300: Graph uses Dock"
+   ],
+   "body": [
+    "Dock (app/src/layout/dock/index.ts) ◀━━▶ Graph (app/src/layout/dock/Graph.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/layout/dock/Inbox.ts#Inbox ~ app/src/layout/dock/index.ts#Dock",
+   "title": "`Inbox` and `Dock` know each other",
+   "at": "app/src/layout/dock/Inbox.ts:106",
+   "notes": [
+    "app/src/layout/dock/Inbox.ts:106: Inbox uses Dock",
+    "app/src/layout/dock/index.ts:932: Dock uses Inbox"
+   ],
+   "body": [
+    "Inbox (app/src/layout/dock/Inbox.ts) ◀━━▶ Dock (app/src/layout/dock/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/layout/dock/index.ts#Dock ~ app/src/plugin/index.ts#Plugin",
+   "title": "`Dock` and `Plugin` know each other",
+   "at": "app/src/layout/dock/index.ts:953",
+   "notes": [
+    "app/src/layout/dock/index.ts:953: Dock uses Plugin",
+    "app/src/plugin/index.ts:768: Plugin uses Dock"
+   ],
+   "body": [
+    "Dock (app/src/layout/dock/index.ts) ◀━━▶ Plugin (app/src/plugin/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/layout/dock/Outline.ts#Outline ~ app/src/layout/dock/index.ts#Dock",
+   "title": "`Outline` and `Dock` know each other",
+   "at": "app/src/layout/dock/Outline.ts:241",
+   "notes": [
+    "app/src/layout/dock/Outline.ts:241: Outline uses Dock",
+    "app/src/layout/dock/index.ts:877: Dock uses Outline"
+   ],
+   "body": [
+    "Outline (app/src/layout/dock/Outline.ts) ◀━━▶ Dock (app/src/layout/dock/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/layout/dock/Outline.ts#Outline ~ app/src/protyle/index.ts#Protyle",
+   "title": "`Outline` and `Protyle` know each other",
+   "at": "app/src/layout/dock/Outline.ts:214",
+   "notes": [
+    "app/src/layout/dock/Outline.ts:214: Outline uses Protyle",
+    "app/src/protyle/index.ts:256: Protyle uses Outline"
+   ],
+   "body": [
+    "Outline (app/src/layout/dock/Outline.ts) ◀━━▶ Protyle (app/src/protyle/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/layout/dock/Outline.ts#Outline ~ app/src/protyle/preview/index.ts#Preview",
+   "title": "`Outline` and `Preview` know each other",
+   "at": "app/src/layout/dock/Outline.ts:261",
+   "notes": [
+    "app/src/layout/dock/Outline.ts:261: Outline uses Preview",
+    "app/src/protyle/preview/index.ts:211: Preview uses Outline"
+   ],
+   "body": [
+    "Outline (app/src/layout/dock/Outline.ts) ◀━━▶ Preview (app/src/protyle/preview/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/layout/dock/Outline.ts#Outline ~ app/src/protyle/wysiwyg/index.ts#WYSIWYG",
+   "title": "`Outline` and `WYSIWYG` know each other",
+   "at": "app/src/layout/dock/Outline.ts:492",
+   "notes": [
+    "app/src/layout/dock/Outline.ts:492: Outline uses WYSIWYG",
+    "app/src/protyle/wysiwyg/index.ts:770: WYSIWYG uses Outline"
+   ],
+   "body": [
+    "Outline (app/src/layout/dock/Outline.ts) ◀━━▶ WYSIWYG (app/src/protyle/wysiwyg/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/layout/dock/Tag.ts#Tag ~ app/src/layout/dock/index.ts#Dock",
+   "title": "`Dock` and `Tag` know each other",
+   "at": "app/src/layout/dock/index.ts:870",
+   "notes": [
+    "app/src/layout/dock/index.ts:870: Dock uses Tag",
+    "app/src/layout/dock/Tag.ts:81: Tag uses Dock"
+   ],
+   "body": [
+    "Dock (app/src/layout/dock/index.ts) ◀━━▶ Tag (app/src/layout/dock/Tag.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/layout/Tab.ts#Tab ~ app/src/layout/Wnd.ts#Wnd",
+   "title": "`Wnd` and `Tab` know each other",
+   "at": "app/src/layout/Wnd.ts:491",
+   "notes": [
+    "app/src/layout/Wnd.ts:491: Wnd uses Tab",
+    "app/src/layout/Tab.ts:167: Tab uses Wnd"
+   ],
+   "body": [
+    "Wnd (app/src/layout/Wnd.ts) ◀━━▶ Tab (app/src/layout/Tab.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/layout/Tab.ts#Tab ~ app/src/protyle/index.ts#Protyle",
+   "title": "`Tab` and `Protyle` know each other",
+   "at": "app/src/layout/Tab.ts:182",
+   "notes": [
+    "app/src/layout/Tab.ts:182: Tab uses Protyle",
+    "app/src/protyle/index.ts:357: Protyle uses Tab"
+   ],
+   "body": [
+    "Tab (app/src/layout/Tab.ts) ◀━━▶ Protyle (app/src/protyle/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/layout/Wnd.ts#Wnd ~ app/src/layout/dock/Graph.ts#Graph",
+   "title": "`Graph` and `Wnd` know each other",
+   "at": "app/src/layout/dock/Graph.ts:365",
+   "notes": [
+    "app/src/layout/dock/Graph.ts:365: Graph uses Wnd",
+    "app/src/layout/Wnd.ts:742: Wnd uses Graph"
+   ],
+   "body": [
+    "Graph (app/src/layout/dock/Graph.ts) ◀━━▶ Wnd (app/src/layout/Wnd.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/layout/Wnd.ts#Wnd ~ app/src/layout/index.ts#Layout",
+   "title": "`Layout` and `Wnd` know each other",
+   "at": "app/src/layout/index.ts:83",
+   "notes": [
+    "app/src/layout/index.ts:83: Layout uses Wnd",
+    "app/src/layout/Wnd.ts:868: Wnd uses Layout"
+   ],
+   "body": [
+    "Layout (app/src/layout/index.ts) ◀━━▶ Wnd (app/src/layout/Wnd.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/layout/Wnd.ts#Wnd ~ app/src/protyle/index.ts#Protyle",
+   "title": "`Wnd` and `Protyle` know each other",
+   "at": "app/src/layout/Wnd.ts:685",
+   "notes": [
+    "app/src/layout/Wnd.ts:685: Wnd uses Protyle",
+    "app/src/protyle/index.ts:430: Protyle uses Wnd"
+   ],
+   "body": [
+    "Wnd (app/src/layout/Wnd.ts) ◀━━▶ Protyle (app/src/protyle/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/menus/index.ts#Menus ~ app/src/plugin/Menu.ts#Menu",
+   "title": "`Menu` and `Menus` know each other",
+   "at": "app/src/plugin/Menu.ts:38",
+   "notes": [
+    "app/src/plugin/Menu.ts:38: Menu uses Menus",
+    "app/src/menus/index.ts:145: Menus uses Menu"
+   ],
+   "body": [
+    "Menu (app/src/plugin/Menu.ts) ◀━━▶ Menus (app/src/menus/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/mobile/dock/MobileOutline.ts#MobileOutline ~ app/src/protyle/preview/index.ts#Preview",
+   "title": "`Preview` and `MobileOutline` know each other",
+   "at": "app/src/protyle/preview/index.ts:217",
+   "notes": [
+    "app/src/protyle/preview/index.ts:217: Preview uses MobileOutline",
+    "app/src/mobile/dock/MobileOutline.ts:572: MobileOutline uses Preview"
+   ],
+   "body": [
+    "Preview (app/src/protyle/preview/index.ts) ◀━━▶ MobileOutline (app/src/mobile/dock/MobileOutline.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/protyle/breadcrumb/index.ts#Breadcrumb ~ app/src/protyle/index.ts#Protyle",
+   "title": "`Breadcrumb` and `Protyle` know each other",
+   "at": "app/src/protyle/breadcrumb/index.ts:767",
+   "notes": [
+    "app/src/protyle/breadcrumb/index.ts:767: Breadcrumb uses Protyle",
+    "app/src/protyle/index.ts:196: Protyle uses Breadcrumb"
+   ],
+   "body": [
+    "Breadcrumb (app/src/protyle/breadcrumb/index.ts) ◀━━▶ Protyle (app/src/protyle/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/protyle/breadcrumb/index.ts#Breadcrumb ~ app/src/protyle/wysiwyg/index.ts#WYSIWYG",
+   "title": "`WYSIWYG` and `Breadcrumb` know each other",
+   "at": "app/src/protyle/wysiwyg/index.ts:2293",
+   "notes": [
+    "app/src/protyle/wysiwyg/index.ts:2293: WYSIWYG uses Breadcrumb",
+    "app/src/protyle/breadcrumb/index.ts:202: Breadcrumb uses WYSIWYG"
+   ],
+   "body": [
+    "WYSIWYG (app/src/protyle/wysiwyg/index.ts) ◀━━▶ Breadcrumb (app/src/protyle/breadcrumb/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/protyle/gutter/index.ts#Gutter ~ app/src/protyle/toolbar/index.ts#Toolbar",
+   "title": "`Toolbar` and `Gutter` know each other",
+   "at": "app/src/protyle/toolbar/index.ts:2229",
+   "notes": [
+    "app/src/protyle/toolbar/index.ts:2229: Toolbar uses Gutter",
+    "app/src/protyle/gutter/index.ts:432: Gutter uses Toolbar"
+   ],
+   "body": [
+    "Toolbar (app/src/protyle/toolbar/index.ts) ◀━━▶ Gutter (app/src/protyle/gutter/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/protyle/gutter/index.ts#Gutter ~ app/src/protyle/wysiwyg/index.ts#WYSIWYG",
+   "title": "`WYSIWYG` and `Gutter` know each other",
+   "at": "app/src/protyle/wysiwyg/index.ts:3820",
+   "notes": [
+    "app/src/protyle/wysiwyg/index.ts:3820: WYSIWYG uses Gutter",
+    "app/src/protyle/gutter/index.ts:289: Gutter uses WYSIWYG"
+   ],
+   "body": [
+    "WYSIWYG (app/src/protyle/wysiwyg/index.ts) ◀━━▶ Gutter (app/src/protyle/gutter/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/protyle/header/Title.ts#Title ~ app/src/protyle/index.ts#Protyle",
+   "title": "`Title` and `Protyle` know each other",
+   "at": "app/src/protyle/header/Title.ts:461",
+   "notes": [
+    "app/src/protyle/header/Title.ts:461: Title uses Protyle",
+    "app/src/protyle/index.ts:199: Protyle uses Title"
+   ],
+   "body": [
+    "Title (app/src/protyle/header/Title.ts) ◀━━▶ Protyle (app/src/protyle/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/protyle/hint/index.ts#Hint ~ app/src/protyle/toolbar/index.ts#Toolbar",
+   "title": "`Hint` and `Toolbar` know each other",
+   "at": "app/src/protyle/hint/index.ts:299",
+   "notes": [
+    "app/src/protyle/hint/index.ts:299: Hint uses Toolbar",
+    "app/src/protyle/toolbar/index.ts:1498: Toolbar uses Hint"
+   ],
+   "body": [
+    "Hint (app/src/protyle/hint/index.ts) ◀━━▶ Toolbar (app/src/protyle/toolbar/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/protyle/hint/index.ts#Hint ~ app/src/protyle/wysiwyg/index.ts#WYSIWYG",
+   "title": "`Hint` and `WYSIWYG` know each other",
+   "at": "app/src/protyle/hint/index.ts:283",
+   "notes": [
+    "app/src/protyle/hint/index.ts:283: Hint uses WYSIWYG",
+    "app/src/protyle/wysiwyg/index.ts:3394: WYSIWYG uses Hint"
+   ],
+   "body": [
+    "Hint (app/src/protyle/hint/index.ts) ◀━━▶ WYSIWYG (app/src/protyle/wysiwyg/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/protyle/index.ts#Protyle ~ app/src/protyle/scroll/index.ts#Scroll",
+   "title": "`Scroll` and `Protyle` know each other",
+   "at": "app/src/protyle/scroll/index.ts:69",
+   "notes": [
+    "app/src/protyle/scroll/index.ts:69: Scroll uses Protyle",
+    "app/src/protyle/index.ts:235: Protyle uses Scroll"
+   ],
+   "body": [
+    "Scroll (app/src/protyle/scroll/index.ts) ◀━━▶ Protyle (app/src/protyle/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/protyle/scroll/index.ts#Scroll ~ app/src/protyle/wysiwyg/index.ts#WYSIWYG",
+   "title": "`Scroll` and `WYSIWYG` know each other",
+   "at": "app/src/protyle/scroll/index.ts:181",
+   "notes": [
+    "app/src/protyle/scroll/index.ts:181: Scroll uses WYSIWYG",
+    "app/src/protyle/wysiwyg/index.ts:520: WYSIWYG uses Scroll"
+   ],
+   "body": [
+    "Scroll (app/src/protyle/scroll/index.ts) ◀━━▶ WYSIWYG (app/src/protyle/wysiwyg/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/protyle/toolbar/BlockRef.ts#BlockRef ~ app/src/protyle/toolbar/index.ts#Toolbar",
+   "title": "`BlockRef` and `Toolbar` know each other",
+   "at": "app/src/protyle/toolbar/BlockRef.ts:16",
+   "notes": [
+    "app/src/protyle/toolbar/BlockRef.ts:16: BlockRef uses Toolbar",
+    "app/src/protyle/toolbar/index.ts:2800: Toolbar uses BlockRef"
+   ],
+   "body": [
+    "BlockRef (app/src/protyle/toolbar/BlockRef.ts) ◀━━▶ Toolbar (app/src/protyle/toolbar/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/protyle/toolbar/BlockType.ts#BlockType ~ app/src/protyle/toolbar/index.ts#Toolbar",
+   "title": "`BlockType` and `Toolbar` know each other",
+   "at": "app/src/protyle/toolbar/BlockType.ts:169",
+   "notes": [
+    "app/src/protyle/toolbar/BlockType.ts:169: BlockType uses Toolbar",
+    "app/src/protyle/toolbar/index.ts:2784: Toolbar uses BlockType"
+   ],
+   "body": [
+    "BlockType (app/src/protyle/toolbar/BlockType.ts) ◀━━▶ Toolbar (app/src/protyle/toolbar/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/protyle/toolbar/Font.ts#Font ~ app/src/protyle/toolbar/index.ts#Toolbar",
+   "title": "`Font` and `Toolbar` know each other",
+   "at": "app/src/protyle/toolbar/Font.ts:88",
+   "notes": [
+    "app/src/protyle/toolbar/Font.ts:88: Font uses Toolbar",
+    "app/src/protyle/toolbar/index.ts:2812: Toolbar uses Font"
+   ],
+   "body": [
+    "Font (app/src/protyle/toolbar/Font.ts) ◀━━▶ Toolbar (app/src/protyle/toolbar/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/protyle/toolbar/fontControls.ts#FontControl ~ app/src/protyle/toolbar/index.ts#Toolbar",
+   "title": "`FontControl` and `Toolbar` know each other",
+   "at": "app/src/protyle/toolbar/fontControls.ts:122",
+   "notes": [
+    "app/src/protyle/toolbar/fontControls.ts:122: FontControl uses Toolbar",
+    "app/src/protyle/toolbar/index.ts:2816: Toolbar uses FontControl"
+   ],
+   "body": [
+    "FontControl (app/src/protyle/toolbar/fontControls.ts) ◀━━▶ Toolbar (app/src/protyle/toolbar/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/protyle/toolbar/FormatPainter.ts#FormatPainterController ~ app/src/protyle/wysiwyg/index.ts#WYSIWYG",
+   "title": "`FormatPainterController` and `WYSIWYG` know each other",
+   "at": "app/src/protyle/toolbar/FormatPainter.ts:122",
+   "notes": [
+    "app/src/protyle/toolbar/FormatPainter.ts:122: FormatPainterController uses WYSIWYG",
+    "app/src/protyle/wysiwyg/index.ts:5668: WYSIWYG uses FormatPainterController"
+   ],
+   "body": [
+    "FormatPainterController (app/src/protyle/toolbar/FormatPainter.ts) ◀━━▶ WYSIWYG (app/src/protyle/wysiwyg/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/protyle/toolbar/index.ts#Toolbar ~ app/src/protyle/wysiwyg/index.ts#WYSIWYG",
+   "title": "`WYSIWYG` and `Toolbar` know each other",
+   "at": "app/src/protyle/wysiwyg/index.ts:571",
+   "notes": [
+    "app/src/protyle/wysiwyg/index.ts:571: WYSIWYG uses Toolbar",
+    "app/src/protyle/toolbar/index.ts:300: Toolbar uses WYSIWYG"
+   ],
+   "body": [
+    "WYSIWYG (app/src/protyle/wysiwyg/index.ts) ◀━━▶ Toolbar (app/src/protyle/toolbar/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/protyle/toolbar/InlineMath.ts#InlineMath ~ app/src/protyle/toolbar/index.ts#Toolbar",
+   "title": "`InlineMath` and `Toolbar` know each other",
+   "at": "app/src/protyle/toolbar/InlineMath.ts:14",
+   "notes": [
+    "app/src/protyle/toolbar/InlineMath.ts:14: InlineMath uses Toolbar",
+    "app/src/protyle/toolbar/index.ts:2803: Toolbar uses InlineMath"
+   ],
+   "body": [
+    "InlineMath (app/src/protyle/toolbar/InlineMath.ts) ◀━━▶ Toolbar (app/src/protyle/toolbar/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/protyle/toolbar/InlineMemo.ts#InlineMemo ~ app/src/protyle/toolbar/index.ts#Toolbar",
+   "title": "`InlineMemo` and `Toolbar` know each other",
+   "at": "app/src/protyle/toolbar/InlineMemo.ts:16",
+   "notes": [
+    "app/src/protyle/toolbar/InlineMemo.ts:16: InlineMemo uses Toolbar",
+    "app/src/protyle/toolbar/index.ts:2806: Toolbar uses InlineMemo"
+   ],
+   "body": [
+    "InlineMemo (app/src/protyle/toolbar/InlineMemo.ts) ◀━━▶ Toolbar (app/src/protyle/toolbar/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/protyle/toolbar/Link.ts#Link ~ app/src/protyle/toolbar/index.ts#Toolbar",
+   "title": "`Link` and `Toolbar` know each other",
+   "at": "app/src/protyle/toolbar/Link.ts:16",
+   "notes": [
+    "app/src/protyle/toolbar/Link.ts:16: Link uses Toolbar",
+    "app/src/protyle/toolbar/index.ts:2823: Toolbar uses Link"
+   ],
+   "body": [
+    "Link (app/src/protyle/toolbar/Link.ts) ◀━━▶ Toolbar (app/src/protyle/toolbar/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/protyle/toolbar/ToolbarItem.ts#ToolbarItem ~ app/src/protyle/toolbar/index.ts#Toolbar",
+   "title": "`ToolbarItem` and `Toolbar` know each other",
+   "at": "app/src/protyle/toolbar/ToolbarItem.ts:22",
+   "notes": [
+    "app/src/protyle/toolbar/ToolbarItem.ts:22: ToolbarItem uses Toolbar",
+    "app/src/protyle/toolbar/index.ts:2797: Toolbar uses ToolbarItem"
+   ],
+   "body": [
+    "ToolbarItem (app/src/protyle/toolbar/ToolbarItem.ts) ◀━━▶ Toolbar (app/src/protyle/toolbar/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "app/src/protyle/util/tableControl.ts#TableControl ~ app/src/protyle/wysiwyg/index.ts#WYSIWYG",
+   "title": "`TableControl` and `WYSIWYG` know each other",
+   "at": "app/src/protyle/util/tableControl.ts:2450",
+   "notes": [
+    "app/src/protyle/util/tableControl.ts:2450: TableControl uses WYSIWYG",
+    "app/src/protyle/wysiwyg/index.ts:564: WYSIWYG uses TableControl"
+   ],
+   "body": [
+    "TableControl (app/src/protyle/util/tableControl.ts) ◀━━▶ WYSIWYG (app/src/protyle/wysiwyg/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "app/src/layout/dock",
+   "title": "`app/src/layout/dock/` is wide: it holds 42 files and directories, more than 40",
+   "at": "app/src/layout/dock/Backlink.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "app/src/mobile/util",
+   "title": "`app/src/mobile/util/` is wide: it holds 60 files and directories, more than 40",
+   "at": "app/src/mobile/util/MobileBackFoward.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "app/src/protyle/render",
+   "title": "`app/src/protyle/render/` is wide: it holds 45 files and directories, more than 40",
+   "at": "app/src/protyle/render/abcRender.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "app/src/protyle/render/av",
+   "title": "`app/src/protyle/render/av/` is wide: it holds 153 files and directories, more than 40",
+   "at": "app/src/protyle/render/av/action.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "app/src/protyle/util",
+   "title": "`app/src/protyle/util/` is wide: it holds 115 files and directories, more than 40",
+   "at": "app/src/protyle/util/Options.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "app/src/protyle/wysiwyg",
+   "title": "`app/src/protyle/wysiwyg/` is wide: it holds 70 files and directories, more than 40",
+   "at": "app/src/protyle/wysiwyg/backlinkReference.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "app/src/util",
+   "title": "`app/src/util/` is wide: it holds 92 files and directories, more than 40",
+   "at": "app/src/util/Tree.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

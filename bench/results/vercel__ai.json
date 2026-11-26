@@ -1,0 +1,576 @@
+{
+ "repo": "vercel/ai",
+ "stars": 28219,
+ "sizeKb": 489702,
+ "created": "2023-05-23",
+ "pushed": "2026-11-26",
+ "desc": "The AI Toolkit for TypeScript. From the creators of Next.js, the AI SDK is a free open-source library for building AI-powered applications a",
+ "measuredAt": "2026-11-26T08:30:52.842Z",
+ "commit": "0411a13df36b20bf6c67c82c1056e99d0e48257b",
+ "seconds": 46.4,
+ "files": 6225,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "examples/ai-e2e-next/app/api/chat/mcp-with-auth/oauth-session.ts#SessionOAuthProvider.pendingAuthorization",
+   "title": "`SessionOAuthProvider.pendingAuthorization` is changed outside `SessionOAuthProvider`: 1 file in 1 module",
+   "at": "examples/ai-e2e-next/app/api/chat/mcp-with-auth/oauth-session.ts:20",
+   "notes": [
+    "examples/ai-e2e-next/app/api/chat/mcp-with-auth/route.ts:76"
+   ],
+   "body": [
+    "SessionOAuthProvider.pendingAuthorization ◀━ examples/ai-e2e-next/app/api/chat/mcp-with-auth"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/ai/src/realtime/realtime-attempt.ts#RealtimeAttempt.cause",
+   "title": "`RealtimeAttempt.cause` is changed outside `RealtimeAttempt`: 1 file in 1 module",
+   "at": "packages/ai/src/realtime/realtime-attempt.ts:12",
+   "notes": [
+    "packages/ai/src/realtime/realtime-session.ts:461"
+   ],
+   "body": [
+    "RealtimeAttempt.cause ◀━ packages/ai/src/realtime",
+    "also changed outside: transportClosing, ready",
+    "kept: closePromise, active, closing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/ai/src/realtime/realtime-attempt.ts#RealtimeAttempt.ready",
+   "title": "`RealtimeAttempt.ready` is changed outside `RealtimeAttempt`: 1 file in 1 module",
+   "at": "packages/ai/src/realtime/realtime-attempt.ts:9",
+   "notes": [
+    "packages/ai/src/realtime/realtime-session.ts:1021"
+   ],
+   "body": [
+    "RealtimeAttempt.ready ◀━ packages/ai/src/realtime",
+    "also changed outside: transportClosing, cause",
+    "kept: closePromise, active, closing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/ai/src/realtime/realtime-attempt.ts#RealtimeAttempt.transportClosing",
+   "title": "`RealtimeAttempt.transportClosing` is changed outside `RealtimeAttempt`: 1 file in 1 module",
+   "at": "packages/ai/src/realtime/realtime-attempt.ts:11",
+   "notes": [
+    "packages/ai/src/realtime/realtime-session.ts:277"
+   ],
+   "body": [
+    "RealtimeAttempt.transportClosing ◀━ packages/ai/src/realtime",
+    "also changed outside: cause, ready",
+    "kept: closePromise, active, closing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/provider-utils/src/to-json-schema/zod3-to-json-schema/parse-def.ts <-> packages/provider-utils/src/to-json-schema/zod3-to-json-schema/parsers/array.ts <-> packages/provider-utils/src/to-json-schema/zod3-to-json-schema/parsers/branded.ts <-> packages/provider-utils/src/to-json-schema/zod3-to-json-schema/parsers/catch.ts <-> packages/provider-utils/src/to-json-schema/zod3-to-json-schema/parsers/default.ts <-> packages/provider-utils/src/to-json-schema/zod3-to-json-schema/parsers/effects.ts <-> packages/provider-utils/src/to-json-schema/zod3-to-json-schema/parsers/intersection.ts <-> packages/provider-utils/src/to-json-schema/zod3-to-json-schema/parsers/map.ts <-> packages/provider-utils/src/to-json-schema/zod3-to-json-schema/parsers/nullable.ts <-> packages/provider-utils/src/to-json-schema/zod3-to-json-schema/parsers/object.ts <-> packages/provider-utils/src/to-json-schema/zod3-to-json-schema/parsers/optional.ts <-> packages/provider-utils/src/to-json-schema/zod3-to-json-schema/parsers/pipeline.ts <-> packages/provider-utils/src/to-json-schema/zod3-to-json-schema/parsers/promise.ts <-> packages/provider-utils/src/to-json-schema/zod3-to-json-schema/parsers/readonly.ts <-> packages/provider-utils/src/to-json-schema/zod3-to-json-schema/parsers/record.ts <-> packages/provider-utils/src/to-json-schema/zod3-to-json-schema/parsers/set.ts <-> packages/provider-utils/src/to-json-schema/zod3-to-json-schema/parsers/tuple.ts <-> packages/provider-utils/src/to-json-schema/zod3-to-json-schema/parsers/union.ts <-> packages/provider-utils/src/to-json-schema/zod3-to-json-schema/select-parser.ts",
+   "title": "19 files import each other",
+   "at": "packages/provider-utils/src/to-json-schema/zod3-to-json-schema/parse-def.ts",
+   "notes": [
+    "packages/provider-utils/src/to-json-schema/zod3-to-json-schema/parse-def.ts imports packages/provider-utils/src/to-json-schema/zod3-to-json-schema/select-parser.ts",
+    "packages/provider-utils/src/to-json-schema/zod3-to-json-schema/select-parser.ts imports packages/provider-utils/src/to-json-schema/zod3-to-json-schema/parsers/array.ts",
+    "packages/provider-utils/src/to-json-schema/zod3-to-json-schema/parsers/array.ts imports packages/provider-utils/src/to-json-schema/zod3-to-json-schema/parse-def.ts"
+   ],
+   "body": [
+    "in the cycle: packages/provider-utils/src/to-json-schema/zod3-to-json-schema/parse-def.ts, packages/provider-utils/src/to-json-schema/zod3-to-json-schema/parsers/array.ts, packages/provider-utils/src/to-json-schema/zod3-to-json-schema/parsers/branded.ts, packages/provider-utils/src/to-json-schema/zod3-to-json-schema/parsers/catch.ts, packages/provider-utils/src/to-json-schema/zod3-to-json-schema/parsers/default.ts, packages/provider-utils/src/to-json-schema/zod3-to-json-schema/parsers/effects.ts, packages/provider-utils/src/to-json-schema/zod3-to-json-schema/parsers/intersection.ts, and 12 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ai/src/generate-text/generate-text.ts",
+   "title": "`packages/ai/src/generate-text/generate-text.ts` is long: it has 1714 lines, more than 1500",
+   "at": "packages/ai/src/generate-text/generate-text.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ai/src/generate-text/stream-text.ts",
+   "title": "`packages/ai/src/generate-text/stream-text.ts` is long: it has 3693 lines, more than 1500",
+   "at": "packages/ai/src/generate-text/stream-text.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/amazon-bedrock/src/amazon-bedrock-chat-language-model.ts",
+   "title": "`packages/amazon-bedrock/src/amazon-bedrock-chat-language-model.ts` is long: it has 1705 lines, more than 1500",
+   "at": "packages/amazon-bedrock/src/amazon-bedrock-chat-language-model.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/anthropic/src/anthropic-language-model.ts",
+   "title": "`packages/anthropic/src/anthropic-language-model.ts` is long: it has 3803 lines, more than 1500",
+   "at": "packages/anthropic/src/anthropic-language-model.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/anthropic/src/convert-to-anthropic-prompt.ts",
+   "title": "`packages/anthropic/src/convert-to-anthropic-prompt.ts` is long: it has 1779 lines, more than 1500",
+   "at": "packages/anthropic/src/convert-to-anthropic-prompt.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/google/src/google-language-model.ts",
+   "title": "`packages/google/src/google-language-model.ts` is long: it has 2061 lines, more than 1500",
+   "at": "packages/google/src/google-language-model.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/harness-acp/src/v1/acp-v1-harness.ts",
+   "title": "`packages/harness-acp/src/v1/acp-v1-harness.ts` is long: it has 2176 lines, more than 1500",
+   "at": "packages/harness-acp/src/v1/acp-v1-harness.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/harness-opencode/src/bridge/index.ts",
+   "title": "`packages/harness-opencode/src/bridge/index.ts` is long: it has 2147 lines, more than 1500",
+   "at": "packages/harness-opencode/src/bridge/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/harness-pi/src/pi-session.ts",
+   "title": "`packages/harness-pi/src/pi-session.ts` is long: it has 2196 lines, more than 1500",
+   "at": "packages/harness-pi/src/pi-session.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/harness/src/agent/internal/run-prompt.ts",
+   "title": "`packages/harness/src/agent/internal/run-prompt.ts` is long: it has 1779 lines, more than 1500",
+   "at": "packages/harness/src/agent/internal/run-prompt.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/langchain/src/utils.ts",
+   "title": "`packages/langchain/src/utils.ts` is long: it has 2041 lines, more than 1500",
+   "at": "packages/langchain/src/utils.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/mcp/src/tool/mcp-client.ts",
+   "title": "`packages/mcp/src/tool/mcp-client.ts` is long: it has 1607 lines, more than 1500",
+   "at": "packages/mcp/src/tool/mcp-client.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/openai/src/responses/convert-to-openai-responses-input.ts",
+   "title": "`packages/openai/src/responses/convert-to-openai-responses-input.ts` is long: it has 2130 lines, more than 1500",
+   "at": "packages/openai/src/responses/convert-to-openai-responses-input.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/openai/src/responses/openai-responses-api.ts",
+   "title": "`packages/openai/src/responses/openai-responses-api.ts` is long: it has 1746 lines, more than 1500",
+   "at": "packages/openai/src/responses/openai-responses-api.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/openai/src/responses/openai-responses-language-model.ts",
+   "title": "`packages/openai/src/responses/openai-responses-language-model.ts` is long: it has 3266 lines, more than 1500",
+   "at": "packages/openai/src/responses/openai-responses-language-model.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/otel/src/open-telemetry.ts",
+   "title": "`packages/otel/src/open-telemetry.ts` is long: it has 2540 lines, more than 1500",
+   "at": "packages/otel/src/open-telemetry.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/workflow/src/workflow-agent.ts",
+   "title": "`packages/workflow/src/workflow-agent.ts` is long: it has 2987 lines, more than 1500",
+   "at": "packages/workflow/src/workflow-agent.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "examples/next-langchain/app <-> examples/next-langchain/components",
+   "title": "2 modules import each other; 2 imports go against the layers",
+   "at": "examples/next-langchain/components/sidebar.tsx",
+   "notes": [
+    "upward import: examples/next-langchain/components/sidebar.tsx -> examples/next-langchain/app/constants.ts",
+    "upward import: examples/next-langchain/components/mobile-nav.tsx -> examples/next-langchain/app/constants.ts"
+   ],
+   "body": [
+    "layers, lowest first: examples/next-langchain/components ◀ examples/next-langchain/app"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/ai/src/error <-> packages/ai/src/logger <-> packages/ai/src/prompt <-> packages/ai/src/types <-> packages/ai/src/util",
+   "title": "5 modules import each other; 8 imports go against the layers",
+   "at": "packages/ai/src/util/log-v2-compatibility-warning.ts",
+   "notes": [
+    "upward import: packages/ai/src/util/log-v2-compatibility-warning.ts -> packages/ai/src/logger/create-log-warnings.ts",
+    "upward import: packages/ai/src/error/index.ts -> packages/ai/src/prompt/invalid-data-content-error.ts",
+    "upward import: packages/ai/src/error/index.ts -> packages/ai/src/prompt/invalid-message-role-error.ts",
+    "upward import: packages/ai/src/error/index.ts -> packages/ai/src/prompt/message-conversion-error.ts",
+    "upward import: packages/ai/src/util/prepare-retries.ts -> packages/ai/src/error/invalid-argument-error.ts",
+    "upward import: packages/ai/src/util/split-array.ts -> packages/ai/src/error/invalid-argument-error.ts",
+    "upward import: packages/ai/src/util/cosine-similarity.ts -> packages/ai/src/error/invalid-argument-error.ts",
+    "upward import: packages/ai/src/util/data-url.ts -> packages/ai/src/error/invalid-argument-error.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/ai/src/util ◀ packages/ai/src/logger ◀ packages/ai/src/types ◀ packages/ai/src/error ◀ packages/ai/src/prompt"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/ai/src/generate-text <-> packages/ai/src/tool-search <-> packages/ai/src/ui <-> packages/ai/src/ui-message-stream",
+   "title": "4 modules import each other; 4 imports go against the layers",
+   "at": "packages/ai/src/tool-search/prepare-tool-search.ts",
+   "notes": [
+    "upward import: packages/ai/src/tool-search/prepare-tool-search.ts -> packages/ai/src/generate-text/tool-caller-configuration.ts",
+    "upward import: packages/ai/src/ui-message-stream/to-ui-message-chunk.ts -> packages/ai/src/generate-text/tool-call.ts",
+    "upward import: packages/ai/src/ui-message-stream/handle-ui-message-stream-finish.ts -> packages/ai/src/ui/process-ui-message-stream.ts",
+    "upward import: packages/ai/src/ui-message-stream/read-ui-message-stream.ts -> packages/ai/src/ui/process-ui-message-stream.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/ai/src/ui-message-stream ◀ packages/ai/src/ui ◀ packages/ai/src/tool-search ◀ packages/ai/src/generate-text"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/harness/src/bridge <-> packages/harness/src/utils",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/harness/src/utils/convert-harness-tool-model-output.ts",
+   "notes": [
+    "upward import: packages/harness/src/utils/convert-harness-tool-model-output.ts -> packages/harness/src/bridge/harness-bridge-capability-unsupported-error.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/harness/src/utils ◀ packages/harness/src/bridge"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/devtools/src/viewer/client/components/step-card.tsx#NestedRunCard.depth",
+   "title": "`depth` passes through 3 components that never use it",
+   "at": "packages/devtools/src/viewer/client/components/step-card.tsx:465",
+   "notes": [
+    "packages/devtools/src/viewer/client/components/step-card.tsx:465: NestedRunCard only hands `depth` down",
+    "packages/devtools/src/viewer/client/components/step-card.tsx:218: StepCard only hands `depth` down",
+    "packages/devtools/src/viewer/client/components/step-card.tsx:315: StepDetailContent only hands `depth` down"
+   ],
+   "body": [
+    "NestedRunCard ━▶ StepCard ━▶ StepDetailContent ━▶ NestedChildRuns"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/devtools/src/viewer/client/components/trace-timeline.tsx#SpanDetailPanel.formatDuration",
+   "title": "`formatDuration` passes through 3 components that never use it",
+   "at": "packages/devtools/src/viewer/client/components/trace-timeline.tsx:536",
+   "notes": [
+    "packages/devtools/src/viewer/client/components/trace-timeline.tsx:536: SpanDetailPanel only hands `formatDuration` down",
+    "packages/devtools/src/viewer/client/components/step-card.tsx:314: StepDetailContent only hands `formatDuration` down",
+    "packages/devtools/src/viewer/client/components/step-card.tsx:362: NestedChildRuns only hands `formatDuration` down"
+   ],
+   "body": [
+    "SpanDetailPanel ━▶ StepDetailContent ━▶ NestedChildRuns ━▶ NestedRunCard"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "examples/ai-e2e-next/app/api/chat",
+   "title": "`examples/ai-e2e-next/app/api/chat/` is wide: it holds 100 files and directories, more than 40",
+   "at": "examples/ai-e2e-next/app/api/chat/route.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "examples/ai-e2e-next/app/chat",
+   "title": "`examples/ai-e2e-next/app/chat/` is wide: it holds 106 files and directories, more than 40",
+   "at": "examples/ai-e2e-next/app/chat",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "examples/ai-functions/src/generate-text/amazon-bedrock",
+   "title": "`examples/ai-functions/src/generate-text/amazon-bedrock/` is wide: it holds 58 files and directories, more than 40",
+   "at": "examples/ai-functions/src/generate-text/amazon-bedrock/anthropic-all-models.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "examples/ai-functions/src/generate-text/anthropic",
+   "title": "`examples/ai-functions/src/generate-text/anthropic/` is wide: it holds 107 files and directories, more than 40",
+   "at": "examples/ai-functions/src/generate-text/anthropic/adaptive-thinking.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "examples/ai-functions/src/generate-text/google",
+   "title": "`examples/ai-functions/src/generate-text/google/` is wide: it holds 158 files and directories, more than 40",
+   "at": "examples/ai-functions/src/generate-text/google/audio.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "examples/ai-functions/src/generate-text/openai",
+   "title": "`examples/ai-functions/src/generate-text/openai/` is wide: it holds 165 files and directories, more than 40",
+   "at": "examples/ai-functions/src/generate-text/openai/active-tools.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "examples/ai-functions/src/harness-agent/claude-code",
+   "title": "`examples/ai-functions/src/harness-agent/claude-code/` is wide: it holds 45 files and directories, more than 40",
+   "at": "examples/ai-functions/src/harness-agent/claude-code/_create.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "examples/ai-functions/src/harness-agent/cline",
+   "title": "`examples/ai-functions/src/harness-agent/cline/` is wide: it holds 42 files and directories, more than 40",
+   "at": "examples/ai-functions/src/harness-agent/cline/_create.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "examples/ai-functions/src/harness-agent/codex",
+   "title": "`examples/ai-functions/src/harness-agent/codex/` is wide: it holds 43 files and directories, more than 40",
+   "at": "examples/ai-functions/src/harness-agent/codex/_create.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "examples/ai-functions/src/harness-agent/codex-acp",
+   "title": "`examples/ai-functions/src/harness-agent/codex-acp/` is wide: it holds 41 files and directories, more than 40",
+   "at": "examples/ai-functions/src/harness-agent/codex-acp/_create.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "examples/ai-functions/src/harness-agent/cursor",
+   "title": "`examples/ai-functions/src/harness-agent/cursor/` is wide: it holds 41 files and directories, more than 40",
+   "at": "examples/ai-functions/src/harness-agent/cursor/_create.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "examples/ai-functions/src/harness-agent/fx",
+   "title": "`examples/ai-functions/src/harness-agent/fx/` is wide: it holds 42 files and directories, more than 40",
+   "at": "examples/ai-functions/src/harness-agent/fx/_create.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "examples/ai-functions/src/harness-agent/github-copilot",
+   "title": "`examples/ai-functions/src/harness-agent/github-copilot/` is wide: it holds 43 files and directories, more than 40",
+   "at": "examples/ai-functions/src/harness-agent/github-copilot/_create.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "examples/ai-functions/src/harness-agent/grok-build",
+   "title": "`examples/ai-functions/src/harness-agent/grok-build/` is wide: it holds 42 files and directories, more than 40",
+   "at": "examples/ai-functions/src/harness-agent/grok-build/_create.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "examples/ai-functions/src/harness-agent/opencode",
+   "title": "`examples/ai-functions/src/harness-agent/opencode/` is wide: it holds 43 files and directories, more than 40",
+   "at": "examples/ai-functions/src/harness-agent/opencode/_create.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "examples/ai-functions/src/harness-agent/pi",
+   "title": "`examples/ai-functions/src/harness-agent/pi/` is wide: it holds 44 files and directories, more than 40",
+   "at": "examples/ai-functions/src/harness-agent/pi/_create.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "examples/ai-functions/src/stream-text/amazon-bedrock",
+   "title": "`examples/ai-functions/src/stream-text/amazon-bedrock/` is wide: it holds 48 files and directories, more than 40",
+   "at": "examples/ai-functions/src/stream-text/amazon-bedrock/activetools.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "examples/ai-functions/src/stream-text/anthropic",
+   "title": "`examples/ai-functions/src/stream-text/anthropic/` is wide: it holds 68 files and directories, more than 40",
+   "at": "examples/ai-functions/src/stream-text/anthropic/advisor-20260301.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "examples/ai-functions/src/stream-text/google",
+   "title": "`examples/ai-functions/src/stream-text/google/` is wide: it holds 115 files and directories, more than 40",
+   "at": "examples/ai-functions/src/stream-text/google/audio-output.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "examples/ai-functions/src/stream-text/openai",
+   "title": "`examples/ai-functions/src/stream-text/openai/` is wide: it holds 138 files and directories, more than 40",
+   "at": "examples/ai-functions/src/stream-text/openai/abort.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages",
+   "title": "`packages/` is wide: it holds 88 files and directories, more than 40",
+   "at": "packages",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/ai/src/generate-text",
+   "title": "`packages/ai/src/generate-text/` is wide: it holds 63 files and directories, more than 40",
+   "at": "packages/ai/src/generate-text/active-tools.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/ai/src/util",
+   "title": "`packages/ai/src/util/` is wide: it holds 44 files and directories, more than 40",
+   "at": "packages/ai/src/util/array-output-stream.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/codemod/src/codemods/v5",
+   "title": "`packages/codemod/src/codemods/v5/` is wide: it holds 51 files and directories, more than 40",
+   "at": "packages/codemod/src/codemods/v5/flatten-streamtext-file-properties.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/gateway/src",
+   "title": "`packages/gateway/src/` is wide: it holds 44 files and directories, more than 40",
+   "at": "packages/gateway/src/gateway-batch.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/google/src",
+   "title": "`packages/google/src/` is wide: it holds 46 files and directories, more than 40",
+   "at": "packages/google/src/continue-google-stream.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/provider-utils/src",
+   "title": "`packages/provider-utils/src/` is wide: it holds 99 files and directories, more than 40",
+   "at": "packages/provider-utils/src/add-additional-properties-to-json-schema.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

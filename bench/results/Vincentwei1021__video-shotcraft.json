@@ -1,0 +1,49 @@
+{
+ "repo": "Vincentwei1021/video-shotcraft",
+ "stars": 22657,
+ "sizeKb": 205935,
+ "created": "2026-07-19",
+ "pushed": "2026-11-25",
+ "desc": "AI video skill for Claude Code & Codex — cinematic, editable product promos with Remotion: 124 shot recipe cards, 150 motion previews, beat ",
+ "measuredAt": "2026-11-26T08:36:06.013Z",
+ "commit": "1152363da5c824b32dba6d8a2ef7f935b677e445",
+ "seconds": 1.4,
+ "files": 58,
+ "findings": [
+  {
+   "rule": "import-cycle",
+   "key": "template/src/aifl/Main.tsx <-> template/src/aifl/live/SceneOpen.tsx <-> template/src/aifl/live/SceneOutroLive.tsx",
+   "title": "3 files import each other",
+   "at": "template/src/aifl/Main.tsx",
+   "notes": [
+    "template/src/aifl/Main.tsx imports template/src/aifl/live/SceneOpen.tsx",
+    "template/src/aifl/live/SceneOpen.tsx imports template/src/aifl/Main.tsx"
+   ],
+   "body": [
+    "in the cycle: template/src/aifl/Main.tsx, template/src/aifl/live/SceneOpen.tsx, template/src/aifl/live/SceneOutroLive.tsx"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "template/src/aifl <-> template/src/aifl/live <-> template/src/themes",
+   "title": "3 modules import each other; 9 imports go against the layers",
+   "at": "template/src/themes/ThemedFilm.tsx",
+   "notes": [
+    "upward import: template/src/themes/ThemedFilm.tsx -> template/src/aifl/Main.tsx",
+    "upward import: template/src/themes/manifest.tsx -> template/src/aifl/PaperTitleCard.tsx",
+    "upward import: template/src/themes/manifest.tsx -> template/src/aifl/Caption.tsx",
+    "upward import: template/src/themes/manifest.tsx -> template/src/aifl/live/SceneOpen.tsx",
+    "upward import: template/src/themes/manifest.tsx -> template/src/aifl/live/SceneFlyIn.tsx",
+    "upward import: template/src/themes/manifest.tsx -> template/src/aifl/live/SceneDetail.tsx",
+    "upward import: template/src/themes/manifest.tsx -> template/src/aifl/live/ScenePapers.tsx",
+    "upward import: template/src/themes/manifest.tsx -> template/src/aifl/live/SceneWbr.tsx",
+    "upward import: template/src/themes/manifest.tsx -> template/src/aifl/live/SceneOutroLive.tsx"
+   ],
+   "body": [
+    "layers, lowest first: template/src/themes ◀ template/src/aifl ◀ template/src/aifl/live"
+   ],
+   "status": "new"
+  }
+ ]
+}

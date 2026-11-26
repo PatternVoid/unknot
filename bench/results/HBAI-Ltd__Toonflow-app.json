@@ -1,0 +1,198 @@
+{
+ "repo": "HBAI-Ltd/Toonflow-app",
+ "stars": 22864,
+ "sizeKb": 313589,
+ "created": "2026-01-29",
+ "pushed": "2026-11-20",
+ "desc": "短剧、漫剧制作工具 Toonflow：开源 AI 视频创作平台，集成剧本创作、智能分镜、角色与场景资产管理、图像生成和视频生成。融合无限画布、AI Agent 与可视化工作流，支持本地部署、自选模型、跨平台客户端、MCP 与插件扩展。Open-source AI short dr",
+ "measuredAt": "2026-11-26T08:35:34.195Z",
+ "commit": "eecf51547af47eb504822186bd3f2dee369125ff",
+ "seconds": 33.2,
+ "files": 2031,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "packages/nodes/trumanMap/src/masterArchitecture/guFengKit.ts#GB.up",
+   "title": "`GB.up` is changed outside `GB`: 1 file in 1 module",
+   "at": "packages/nodes/trumanMap/src/masterArchitecture/guFengKit.ts:13",
+   "notes": [
+    "packages/nodes/trumanMap/src/masterArchitecture/whiteboxGuFeng.ts:37"
+   ],
+   "body": [
+    "GB.up ◀━ packages/nodes/trumanMap/src/masterArchitecture"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/server/src/utils/mcp/dxt.ts <-> apps/server/src/utils/mcp/servers.ts",
+   "title": "2 files import each other",
+   "at": "apps/server/src/utils/mcp/dxt.ts",
+   "notes": [
+    "apps/server/src/utils/mcp/dxt.ts imports apps/server/src/utils/mcp/servers.ts",
+    "apps/server/src/utils/mcp/servers.ts imports apps/server/src/utils/mcp/dxt.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/server/src/utils/multiTenant/index.ts <-> apps/server/src/utils/multiTenant/management.ts <-> apps/server/src/utils/multiTenant/runtime.ts",
+   "title": "3 files import each other",
+   "at": "apps/server/src/utils/multiTenant/index.ts",
+   "notes": [
+    "apps/server/src/utils/multiTenant/index.ts imports apps/server/src/utils/multiTenant/runtime.ts",
+    "apps/server/src/utils/multiTenant/runtime.ts imports apps/server/src/utils/multiTenant/index.ts"
+   ],
+   "body": [
+    "in the cycle: apps/server/src/utils/multiTenant/index.ts, apps/server/src/utils/multiTenant/management.ts, apps/server/src/utils/multiTenant/runtime.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/nodes/trumanMap/src/performanceClips.ts <-> packages/nodes/trumanMap/src/performanceDocument.ts",
+   "title": "2 files import each other",
+   "at": "packages/nodes/trumanMap/src/performanceClips.ts",
+   "notes": [
+    "packages/nodes/trumanMap/src/performanceClips.ts imports packages/nodes/trumanMap/src/performanceDocument.ts",
+    "packages/nodes/trumanMap/src/performanceDocument.ts imports packages/nodes/trumanMap/src/performanceClips.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/nodes/trumanMap/src/sceneStudio.vue",
+   "title": "`packages/nodes/trumanMap/src/sceneStudio.vue` is long: it has 5073 lines, more than 1500",
+   "at": "packages/nodes/trumanMap/src/sceneStudio.vue:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/nodes/trumanMap/src/sceneViewport.ts",
+   "title": "`packages/nodes/trumanMap/src/sceneViewport.ts` is long: it has 4746 lines, more than 1500",
+   "at": "packages/nodes/trumanMap/src/sceneViewport.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/nodes/trumanMap/src/worldLife.ts",
+   "title": "`packages/nodes/trumanMap/src/worldLife.ts` is long: it has 2433 lines, more than 1500",
+   "at": "packages/nodes/trumanMap/src/worldLife.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/server/src/agent <-> apps/server/src/agent/runtime <-> apps/server/src/agent/skills <-> apps/server/src/agent/teams <-> apps/server/src/agent/tools <-> apps/server/src/utils/ai <-> apps/server/src/utils/assets <-> apps/server/src/utils/mcp <-> apps/server/src/utils/media <-> apps/server/src/utils/mobileLink <-> apps/server/src/utils/multiTenant <-> apps/server/src/utils/plugins <-> apps/server/src/utils/skills <-> apps/server/src/utils/teams <-> apps/server/src/utils/workspace",
+   "title": "15 modules import each other; 18 imports go against the layers",
+   "at": "apps/server/src/agent/teams/index.ts",
+   "notes": [
+    "upward import: apps/server/src/agent/teams/index.ts -> apps/server/src/agent/tools/index.ts",
+    "upward import: apps/server/src/agent/tools/index.ts -> apps/server/src/utils/mcp/servers.ts",
+    "upward import: apps/server/src/utils/ai/index.ts -> apps/server/src/utils/media/generation.ts",
+    "upward import: apps/server/src/utils/ai/index.ts -> apps/server/src/utils/multiTenant/gateway.ts",
+    "upward import: apps/server/src/utils/assets/index.ts -> apps/server/src/agent/mentionSources.ts",
+    "upward import: apps/server/src/utils/mobileLink/index.ts -> apps/server/src/utils/multiTenant/mode.ts",
+    "upward import: apps/server/src/utils/plugins/install.ts -> apps/server/src/utils/media/provider.ts",
+    "upward import: apps/server/src/utils/workspace/index.ts -> apps/server/src/utils/mobileLink/index.ts",
+    "upward import: apps/server/src/utils/multiTenant/modelAdapters.ts -> apps/server/src/utils/media/provider.ts",
+    "upward import: apps/server/src/utils/multiTenant/providerAdapters.ts -> apps/server/src/utils/media/provider.ts",
+    "upward import: apps/server/src/utils/multiTenant/management.ts -> apps/server/src/utils/mcp/control.ts",
+    "upward import: apps/server/src/utils/multiTenant/index.ts -> apps/server/src/utils/mcp/control.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/server/src/utils/workspace ◀ apps/server/src/utils/skills ◀ apps/server/src/agent/skills ◀ apps/server/src/utils/plugins ◀ apps/server/src/utils/teams ◀ apps/server/src/utils/ai ◀ apps/server/src/utils/assets ◀ apps/server/src/agent ◀ apps/server/src/utils/mobileLink ◀ apps/server/src/utils/multiTenant ◀ apps/server/src/utils/media ◀ apps/server/src/agent/runtime ◀ apps/server/src/agent/teams ◀ apps/server/src/agent/tools ◀ apps/server/src/utils/mcp"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/web/src/components <-> apps/web/src/lib <-> apps/web/src/pages/multiTenant <-> apps/web/src/router <-> apps/web/src/stores",
+   "title": "5 modules import each other; 4 imports go against the layers",
+   "at": "apps/web/src/lib/anonymousData.ts",
+   "notes": [
+    "upward import: apps/web/src/lib/anonymousData.ts -> apps/web/src/router/index.ts",
+    "upward import: apps/web/src/stores/settings.ts -> apps/web/src/lib/canvasShortcuts.ts",
+    "upward import: apps/web/src/stores/settings.ts -> apps/web/src/lib/http.ts",
+    "upward import: apps/web/src/stores/desktopUpdate.ts -> apps/web/src/lib/platform.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/web/src/stores ◀ apps/web/src/lib ◀ apps/web/src/components ◀ apps/web/src/pages/multiTenant ◀ apps/web/src/router"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/nodes/trumanMap/src/masterArchitecture <-> packages/nodes/trumanMap/src/masterObjects <-> packages/nodes/trumanMap/src/masterTransport",
+   "title": "3 modules import each other; 9 imports go against the layers",
+   "at": "packages/nodes/trumanMap/src/masterTransport/aerospaceExpansionBatchEight.ts",
+   "notes": [
+    "upward import: packages/nodes/trumanMap/src/masterTransport/aerospaceExpansionBatchEight.ts -> packages/nodes/trumanMap/src/masterArchitecture/spatialShells.ts",
+    "upward import: packages/nodes/trumanMap/src/masterTransport/aerospaceExpansionBatchSixteen.ts -> packages/nodes/trumanMap/src/masterArchitecture/spatialShells.ts",
+    "upward import: packages/nodes/trumanMap/src/masterTransport/aerospaceExpansionBatchTwenty.ts -> packages/nodes/trumanMap/src/masterArchitecture/spatialShells.ts",
+    "upward import: packages/nodes/trumanMap/src/masterObjects/heritageFurnitureBatchTwo.ts -> packages/nodes/trumanMap/src/masterTransport/parts.ts",
+    "upward import: packages/nodes/trumanMap/src/masterObjects/culinaryExpansionBatchFour.ts -> packages/nodes/trumanMap/src/masterTransport/parts.ts",
+    "upward import: packages/nodes/trumanMap/src/masterObjects/husbandryEquipmentBatchOne.ts -> packages/nodes/trumanMap/src/masterTransport/marineEquipmentModels.ts",
+    "upward import: packages/nodes/trumanMap/src/masterObjects/culinaryExpansionBatchFive.ts -> packages/nodes/trumanMap/src/masterTransport/parts.ts",
+    "upward import: packages/nodes/trumanMap/src/masterObjects/stageTextileExpansionBatchFour.ts -> packages/nodes/trumanMap/src/masterTransport/parts.ts",
+    "upward import: packages/nodes/trumanMap/src/masterObjects/logisticsEquipmentBatchThree.ts -> packages/nodes/trumanMap/src/masterTransport/parts.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/nodes/trumanMap/src/masterObjects ◀ packages/nodes/trumanMap/src/masterTransport ◀ packages/nodes/trumanMap/src/masterArchitecture"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/nodes/trumanMap/src",
+   "title": "`packages/nodes/trumanMap/src/` is wide: it holds 130 files and directories, more than 40",
+   "at": "packages/nodes/trumanMap/src/agentConversation.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/nodes/trumanMap/src/masterArchitecture",
+   "title": "`packages/nodes/trumanMap/src/masterArchitecture/` is wide: it holds 459 files and directories, more than 40",
+   "at": "packages/nodes/trumanMap/src/masterArchitecture/actuationSystems.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/nodes/trumanMap/src/masterNature",
+   "title": "`packages/nodes/trumanMap/src/masterNature/` is wide: it holds 243 files and directories, more than 40",
+   "at": "packages/nodes/trumanMap/src/masterNature/algalForms.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/nodes/trumanMap/src/masterObjects",
+   "title": "`packages/nodes/trumanMap/src/masterObjects/` is wide: it holds 171 files and directories, more than 40",
+   "at": "packages/nodes/trumanMap/src/masterObjects/acousticInstruments.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/nodes/trumanMap/src/masterTransport",
+   "title": "`packages/nodes/trumanMap/src/masterTransport/` is wide: it holds 197 files and directories, more than 40",
+   "at": "packages/nodes/trumanMap/src/masterTransport/advancedAirModels.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

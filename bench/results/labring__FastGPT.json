@@ -1,0 +1,433 @@
+{
+ "repo": "labring/FastGPT",
+ "stars": 30110,
+ "sizeKb": 563047,
+ "created": "2023-02-23",
+ "pushed": "2026-11-26",
+ "desc": "FastGPT is a knowledge-based platform built on the LLMs, offers a comprehensive suite of out-of-the-box capabilities such as data processing",
+ "measuredAt": "2026-11-26T08:29:00.896Z",
+ "commit": "668e9668673f4de605847ab1dfd0ae9bd40f1df5",
+ "seconds": 88.3,
+ "files": 4062,
+ "findings": [
+  {
+   "rule": "import-cycle",
+   "key": "packages/service/core/dataset/apiDataset/custom/api.ts <-> packages/service/core/dataset/apiDataset/index.ts <-> packages/service/core/dataset/read.ts",
+   "title": "3 files import each other",
+   "at": "packages/service/core/dataset/apiDataset/custom/api.ts",
+   "notes": [
+    "packages/service/core/dataset/apiDataset/custom/api.ts imports packages/service/core/dataset/read.ts",
+    "packages/service/core/dataset/read.ts imports packages/service/core/dataset/apiDataset/index.ts",
+    "packages/service/core/dataset/apiDataset/index.ts imports packages/service/core/dataset/apiDataset/custom/api.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/service/core/dataset/delete/index.ts <-> packages/service/core/dataset/delete/processor.ts",
+   "title": "2 files import each other",
+   "at": "packages/service/core/dataset/delete/index.ts",
+   "notes": [
+    "packages/service/core/dataset/delete/index.ts imports packages/service/core/dataset/delete/processor.ts",
+    "packages/service/core/dataset/delete/processor.ts imports packages/service/core/dataset/delete/index.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/service/core/workflow/dispatch/abandoned/runApp.ts <-> packages/service/core/workflow/dispatch/abandoned/runLoop.ts <-> packages/service/core/workflow/dispatch/ai/agent/adapter/runtime.ts <-> packages/service/core/workflow/dispatch/ai/agent/index.ts <-> packages/service/core/workflow/dispatch/ai/agent/sub/app/index.ts <-> packages/service/core/workflow/dispatch/ai/agent/sub/utils.ts <-> packages/service/core/workflow/dispatch/ai/agent/toolProvider/createWorkflowAgentToolProvider.ts <-> packages/service/core/workflow/dispatch/ai/agent/toolProvider/index.ts <-> packages/service/core/workflow/dispatch/ai/toolcall/index.ts <-> packages/service/core/workflow/dispatch/ai/toolcall/toolCall.ts <-> packages/service/core/workflow/dispatch/ai/toolcall/toolProvider/createToolCallToolProvider.ts <-> packages/service/core/workflow/dispatch/ai/toolcall/toolProvider/index.ts <-> packages/service/core/workflow/dispatch/child/runApp.ts <-> packages/service/core/workflow/dispatch/constants.ts <-> packages/service/core/workflow/dispatch/index.ts <-> packages/service/core/workflow/dispatch/loopRun/runLoopRun.ts <-> packages/service/core/workflow/dispatch/parallelRun/runParallelRun.ts <-> packages/service/core/workflow/dispatch/plugin/run.ts <-> packages/service/core/workflow/dispatch/queue.ts",
+   "title": "19 files import each other",
+   "at": "packages/service/core/workflow/dispatch/abandoned/runLoop.ts",
+   "notes": [
+    "packages/service/core/workflow/dispatch/abandoned/runLoop.ts imports packages/service/core/workflow/dispatch/index.ts",
+    "packages/service/core/workflow/dispatch/index.ts imports packages/service/core/workflow/dispatch/queue.ts",
+    "packages/service/core/workflow/dispatch/queue.ts imports packages/service/core/workflow/dispatch/constants.ts",
+    "packages/service/core/workflow/dispatch/constants.ts imports packages/service/core/workflow/dispatch/abandoned/runLoop.ts"
+   ],
+   "body": [
+    "in the cycle: packages/service/core/workflow/dispatch/abandoned/runApp.ts, packages/service/core/workflow/dispatch/abandoned/runLoop.ts, packages/service/core/workflow/dispatch/ai/agent/adapter/runtime.ts, packages/service/core/workflow/dispatch/ai/agent/index.ts, packages/service/core/workflow/dispatch/ai/agent/sub/app/index.ts, packages/service/core/workflow/dispatch/ai/agent/sub/utils.ts, packages/service/core/workflow/dispatch/ai/agent/toolProvider/createWorkflowAgentToolProvider.ts, and 12 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/service/support/permission/controller.ts <-> packages/service/support/permission/memberGroup/controllers.ts <-> packages/service/support/user/team/controller.ts",
+   "title": "3 files import each other",
+   "at": "packages/service/support/permission/controller.ts",
+   "notes": [
+    "packages/service/support/permission/controller.ts imports packages/service/support/permission/memberGroup/controllers.ts",
+    "packages/service/support/permission/memberGroup/controllers.ts imports packages/service/support/user/team/controller.ts",
+    "packages/service/support/user/team/controller.ts imports packages/service/support/permission/controller.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "projects/app/src/components/core/app/VariableEdit.tsx <-> projects/app/src/components/core/app/VariableEditModal/index.tsx",
+   "title": "2 files import each other",
+   "at": "projects/app/src/components/core/app/VariableEdit.tsx",
+   "notes": [
+    "projects/app/src/components/core/app/VariableEdit.tsx imports projects/app/src/components/core/app/VariableEditModal/index.tsx",
+    "projects/app/src/components/core/app/VariableEditModal/index.tsx imports projects/app/src/components/core/app/VariableEdit.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "projects/app/src/components/support/permission/MemberManager/MemberListCard.tsx <-> projects/app/src/components/support/permission/MemberManager/context.tsx",
+   "title": "2 files import each other",
+   "at": "projects/app/src/components/support/permission/MemberManager/MemberListCard.tsx",
+   "notes": [
+    "projects/app/src/components/support/permission/MemberManager/MemberListCard.tsx imports projects/app/src/components/support/permission/MemberManager/context.tsx",
+    "projects/app/src/components/support/permission/MemberManager/context.tsx imports projects/app/src/components/support/permission/MemberManager/MemberListCard.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/NodeTemplatesModal.tsx <-> projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/components/NodeTemplates/list.tsx",
+   "title": "2 files import each other",
+   "at": "projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/NodeTemplatesModal.tsx",
+   "notes": [
+    "projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/NodeTemplatesModal.tsx imports projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/components/NodeTemplates/list.tsx",
+    "projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/components/NodeTemplates/list.tsx imports projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/NodeTemplatesModal.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "projects/app/src/pageComponents/chat/SandboxEditor/Editor.tsx <-> projects/app/src/pageComponents/chat/SandboxEditor/hook.tsx <-> projects/app/src/pageComponents/chat/SandboxEditor/modal.tsx",
+   "title": "3 files import each other",
+   "at": "projects/app/src/pageComponents/chat/SandboxEditor/Editor.tsx",
+   "notes": [
+    "projects/app/src/pageComponents/chat/SandboxEditor/Editor.tsx imports projects/app/src/pageComponents/chat/SandboxEditor/hook.tsx",
+    "projects/app/src/pageComponents/chat/SandboxEditor/hook.tsx imports projects/app/src/pageComponents/chat/SandboxEditor/modal.tsx",
+    "projects/app/src/pageComponents/chat/SandboxEditor/modal.tsx imports projects/app/src/pageComponents/chat/SandboxEditor/Editor.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "projects/app/src/web/core/workflow/adapt.ts <-> projects/app/src/web/core/workflow/utils.ts",
+   "title": "2 files import each other",
+   "at": "projects/app/src/web/core/workflow/adapt.ts",
+   "notes": [
+    "projects/app/src/web/core/workflow/adapt.ts imports projects/app/src/web/core/workflow/utils.ts",
+    "projects/app/src/web/core/workflow/utils.ts imports projects/app/src/web/core/workflow/adapt.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "cli/src/domain/workflow/workflow-local-service.ts",
+   "title": "`cli/src/domain/workflow/workflow-local-service.ts` is long: it has 1687 lines, more than 1500",
+   "at": "cli/src/domain/workflow/workflow-local-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "document/script/syncOpenApiDocs.mts",
+   "title": "`document/script/syncOpenApiDocs.mts` is long: it has 2473 lines, more than 1500",
+   "at": "document/script/syncOpenApiDocs.mts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/web/components/common/Textarea/PromptEditor/plugins/SkillPickerPlugin/index.tsx",
+   "title": "`packages/web/components/common/Textarea/PromptEditor/plugins/SkillPickerPlugin/index.tsx` is long: it has 1532 lines, more than 1500",
+   "at": "packages/web/components/common/Textarea/PromptEditor/plugins/SkillPickerPlugin/index.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "projects/app/src/pageComponents/chat/SandboxEditor/hook.tsx",
+   "title": "`projects/app/src/pageComponents/chat/SandboxEditor/hook.tsx` is long: it has 1739 lines, more than 1500",
+   "at": "projects/app/src/pageComponents/chat/SandboxEditor/hook.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "sdk/client/src/generated/types.ts",
+   "title": "`sdk/client/src/generated/types.ts` is long: it has 6315 lines, more than 1500",
+   "at": "sdk/client/src/generated/types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "sdk/openapi-codegen/src/goEmitter.ts",
+   "title": "`sdk/openapi-codegen/src/goEmitter.ts` is long: it has 3371 lines, more than 1500",
+   "at": "sdk/openapi-codegen/src/goEmitter.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/global/common/error <-> packages/global/common/file <-> packages/global/common/string <-> packages/global/common/type",
+   "title": "4 modules import each other; 2 imports go against the layers",
+   "at": "packages/global/common/error/utils.ts",
+   "notes": [
+    "upward import: packages/global/common/error/utils.ts -> packages/global/common/string/tools.ts",
+    "upward import: packages/global/common/file/type.ts -> packages/global/common/type/mongo.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/global/common/file ◀ packages/global/common/error ◀ packages/global/common/string ◀ packages/global/common/type"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/global/common/error/code <-> packages/global/common/middle/tracks <-> packages/global/common/workflow <-> packages/global/core/ai/auxiliaryGeneration <-> packages/global/core/ai/llm <-> packages/global/core/ai/model <-> packages/global/core/ai/skill <-> packages/global/core/app <-> packages/global/core/app/formEdit <-> packages/global/core/app/tool <-> packages/global/core/app/variable <-> packages/global/core/chat <-> packages/global/core/chat/input <-> packages/global/core/dataset <-> packages/global/core/plugin/moderation <-> packages/global/core/workflow/builder <-> packages/global/core/workflow/migration <-> packages/global/core/workflow/migration/legacy <-> packages/global/core/workflow/node/agent/promptRef <-> packages/global/core/workflow/runtime <-> packages/global/core/workflow/template <-> packages/global/core/workflow/template/system/aiChat <-> packages/global/core/workflow/template/system/interactive <-> packages/global/core/workflow/type <-> packages/global/openapi/core/ai/skill <-> packages/global/openapi/core/app/common <-> packages/global/openapi/core/chat/completion <-> packages/global/openapi/core/workflow <-> packages/global/support/outLink",
+   "title": "29 modules import each other; 30 imports go against the layers",
+   "at": "packages/global/common/error/code/chat.ts",
+   "notes": [
+    "upward import: packages/global/common/error/code/chat.ts -> packages/global/core/plugin/moderation/constants.ts",
+    "upward import: packages/global/core/ai/llm/type.ts -> packages/global/core/chat/input/type.ts",
+    "upward import: packages/global/core/ai/llm/type.ts -> packages/global/core/chat/constants.ts",
+    "upward import: packages/global/core/ai/skill/api.ts -> packages/global/openapi/core/ai/skill/api.ts",
+    "upward import: packages/global/core/app/utils.ts -> packages/global/core/workflow/node/agent/promptRef/legacy.ts",
+    "upward import: packages/global/core/app/formEdit/type.ts -> packages/global/core/ai/skill/type.ts",
+    "upward import: packages/global/core/app/tool/type.ts -> packages/global/core/workflow/migration/index.ts",
+    "upward import: packages/global/core/app/tool/runtime.ts -> packages/global/core/app/formEdit/utils.ts",
+    "upward import: packages/global/core/app/tool/runtime.ts -> packages/global/common/workflow/reference.ts",
+    "upward import: packages/global/core/chat/type.ts -> packages/global/core/ai/auxiliaryGeneration/chatAgentBuilderVersion.ts",
+    "upward import: packages/global/core/chat/error.ts -> packages/global/core/plugin/moderation/constants.ts",
+    "upward import: packages/global/core/chat/utils.ts -> packages/global/support/outLink/constant.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/global/core/workflow/type ◀ packages/global/core/app/variable ◀ packages/global/core/ai/llm ◀ packages/global/core/ai/model ◀ packages/global/core/dataset ◀ packages/global/core/workflow/template ◀ packages/global/core/workflow/template/system/aiChat ◀ packages/global/core/app ◀ packages/global/common/error/code ◀ packages/global/core/workflow/template/system/interactive ◀ packages/global/core/app/tool ◀ packages/global/core/app/formEdit ◀ packages/global/core/workflow/migration ◀ packages/global/core/workflow/builder ◀ packages/global/core/chat/input ◀ packages/global/core/chat ◀ packages/global/common/middle/tracks ◀ packages/global/core/ai/auxiliaryGeneration ◀ packages/global/core/plugin/moderation ◀ packages/global/core/workflow/runtime ◀ packages/global/support/outLink ◀ packages/global/core/workflow/migration/legacy ◀ packages/global/common/workflow ◀ packages/global/openapi/core/app/common ◀ packages/global/openapi/core/workflow ◀ packages/global/openapi/core/chat/completion ◀ packages/global/core/ai/skill ◀ packages/global/openapi/core/ai/skill ◀ packages/global/core/workflow/node/agent/promptRef"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/global/support/wallet/bill <-> packages/global/support/wallet/sub",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/global/support/wallet/bill/type.ts",
+   "notes": [
+    "upward import: packages/global/support/wallet/bill/type.ts -> packages/global/support/wallet/sub/constants.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/global/support/wallet/bill ◀ packages/global/support/wallet/sub"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/service/common/api <-> packages/service/common/file <-> packages/service/common/file/image <-> packages/service/common/file/read <-> packages/service/common/http <-> packages/service/common/i18n <-> packages/service/common/middle <-> packages/service/common/opsPerf <-> packages/service/common/parentFolder <-> packages/service/common/response <-> packages/service/common/s3 <-> packages/service/common/s3/accessLink <-> packages/service/common/s3/buckets <-> packages/service/common/s3/config <-> packages/service/common/s3/contracts <-> packages/service/common/s3/queue <-> packages/service/common/s3/sources/avatar <-> packages/service/common/s3/sources/chat <-> packages/service/common/s3/sources/dataset <-> packages/service/common/s3/sources/rawText <-> packages/service/common/s3/sources/sandbox <-> packages/service/common/s3/uploadPolicy <-> packages/service/common/s3/utils <-> packages/service/common/security <-> packages/service/common/string <-> packages/service/common/string/tiktoken <-> packages/service/common/system <-> packages/service/common/system/systemInstanceConfig <-> packages/service/common/vectorDB <-> packages/service/common/vectorDB/milvus <-> packages/service/core/ai <-> packages/service/core/ai/embedding <-> packages/service/core/ai/llm/promptCall <-> packages/service/core/ai/llm/request <-> packages/service/core/ai/record <-> packages/service/core/ai/rerank <-> packages/service/core/ai/sandbox/application <-> packages/service/core/ai/sandbox/interface/resource <-> packages/service/core/app <-> packages/service/core/app/httpTool <-> packages/service/core/app/logs <-> packages/service/core/app/resource <-> packages/service/core/app/tool/systemTool <-> packages/service/core/app/tool/utils <-> packages/service/core/app/version <-> packages/service/core/chat <-> packages/service/core/chat/favouriteApp <-> packages/service/core/chat/file <-> packages/service/core/chat/inputGuide <-> packages/service/core/chat/publishSource <-> packages/service/core/chat/setting <-> packages/service/core/chat/utils <-> packages/service/core/dataset <-> packages/service/core/dataset/collection <-> packages/service/core/dataset/data <-> packages/service/core/dataset/synonym <-> packages/service/core/dataset/training <-> packages/service/core/plugin <-> packages/service/core/plugin/moderation <-> packages/service/core/workflow/dispatch <-> packages/service/core/workflow/dispatch/context <-> packages/service/core/workflow/dispatch/utils <-> packages/service/core/workflow/resource <-> packages/service/core/workflow/utils <-> packages/service/support/mcp <-> packages/service/support/openapi <-> packages/service/support/outLink <-> packages/service/support/outLink/runtime <-> packages/service/support/permission <-> packages/service/support/permission/app <-> packages/service/support/permission/auth <-> packages/service/support/permission/collection <-> packages/service/support/permission/dataset <-> packages/service/support/permission/memberGroup <-> packages/service/support/permission/model <-> packages/service/support/permission/publish <-> packages/service/support/permission/skill <-> packages/service/support/permission/user <-> packages/service/support/user <-> packages/service/support/user/account/cancellation <-> packages/service/support/user/team <-> packages/service/support/wallet/sub <-> packages/service/support/wallet/usage <-> packages/service/thirdProvider/aiproxy <-> packages/service/thirdProvider/doc2x <-> packages/service/thirdProvider/fastgptPro <-> packages/service/thirdProvider/sangfor <-> packages/service/thirdProvider/somark <-> packages/service/thirdProvider/textin <-> packages/service/worker",
+   "title": "90 modules import each other; 67 imports go against the layers",
+   "at": "packages/service/common/api/frequencyLimit.ts",
+   "notes": [
+    "upward import: packages/service/common/api/frequencyLimit.ts -> packages/service/common/response/index.ts",
+    "upward import: packages/service/common/file/image/controller.ts -> packages/service/common/s3/sources/avatar/index.ts",
+    "upward import: packages/service/common/file/read/utils.ts -> packages/service/support/wallet/usage/controller.ts",
+    "upward import: packages/service/common/file/read/utils.ts -> packages/service/worker/function.ts",
+    "upward import: packages/service/common/response/index.ts -> packages/service/common/i18n/request.ts",
+    "upward import: packages/service/common/s3/accessLink/type.ts -> packages/service/common/s3/contracts/type.ts",
+    "upward import: packages/service/common/s3/accessLink/type.ts -> packages/service/common/s3/uploadPolicy/type.ts",
+    "upward import: packages/service/common/s3/utils/preview.ts -> packages/service/common/s3/contracts/type.ts",
+    "upward import: packages/service/common/s3/utils/preview.ts -> packages/service/common/s3/accessLink/index.ts",
+    "upward import: packages/service/common/system/sso.ts -> packages/service/thirdProvider/fastgptPro/plusRequest.ts",
+    "upward import: packages/service/common/system/systemInstanceConfig/controller.ts -> packages/service/common/http/apiError.ts",
+    "upward import: packages/service/common/system/systemInstanceConfig/probe.ts -> packages/service/common/api/axios.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/service/common/system ◀ packages/service/common/system/systemInstanceConfig ◀ packages/service/common/parentFolder ◀ packages/service/common/s3 ◀ packages/service/common/s3/config ◀ packages/service/common/security ◀ packages/service/core/ai/record ◀ packages/service/core/plugin/moderation ◀ packages/service/support/user ◀ packages/service/support/wallet/sub ◀ packages/service/common/api ◀ packages/service/core/app/httpTool ◀ packages/service/thirdProvider/aiproxy ◀ packages/service/core/ai ◀ packages/service/support/user/team ◀ packages/service/support/user/account/cancellation ◀ packages/service/common/s3/utils ◀ packages/service/common/s3/accessLink ◀ packages/service/common/file ◀ packages/service/common/s3/queue ◀ packages/service/core/chat/file ◀ packages/service/thirdProvider/somark ◀ packages/service/core/app/version ◀ packages/service/common/file/image ◀ packages/service/thirdProvider/doc2x ◀ packages/service/thirdProvider/textin ◀ packages/service/common/file/read ◀ packages/service/common/s3/uploadPolicy ◀ packages/service/common/s3/contracts ◀ packages/service/common/s3/buckets ◀ packages/service/common/s3/sources/chat ◀ packages/service/common/s3/sources/rawText ◀ packages/service/common/s3/sources/dataset ◀ packages/service/common/s3/sources/sandbox ◀ packages/service/thirdProvider/sangfor ◀ packages/service/worker ◀ packages/service/common/string ◀ packages/service/common/string/tiktoken ◀ packages/service/core/ai/embedding ◀ packages/service/core/ai/llm/promptCall ◀ packages/service/core/ai/llm/request ◀ packages/service/core/ai/rerank ◀ packages/service/core/chat ◀ packages/service/core/dataset/data ◀ packages/service/common/vectorDB/milvus ◀ packages/service/core/dataset ◀ packages/service/support/openapi ◀ packages/service/support/permission/auth ◀ packages/service/support/permission/memberGroup ◀ packages/service/support/permission/model ◀ packages/service/support/permission/skill ◀ packages/service/support/permission/user ◀ packages/service/core/app ◀ packages/service/core/chat/favouriteApp ◀ packages/service/core/chat/inputGuide ◀ packages/service/core/chat/setting ◀ packages/service/support/mcp ◀ packages/service/support/outLink ◀ packages/service/support/wallet/usage ◀ packages/service/common/response ◀ packages/service/common/middle ◀ packages/service/common/i18n ◀ packages/service/common/vectorDB ◀ packages/service/common/opsPerf ◀ packages/service/support/permission ◀ packages/service/core/plugin ◀ packages/service/support/permission/dataset ◀ packages/service/core/app/resource ◀ packages/service/support/permission/app ◀ packages/service/core/app/tool/systemTool ◀ packages/service/core/app/tool/utils ◀ packages/service/core/workflow/utils ◀ packages/service/core/workflow/dispatch/context ◀ packages/service/core/workflow/resource ◀ packages/service/core/workflow/dispatch/utils ◀ packages/service/core/dataset/collection ◀ packages/service/support/permission/collection ◀ packages/service/core/dataset/synonym ◀ packages/service/core/dataset/training ◀ packages/service/core/ai/sandbox/application ◀ packages/service/core/ai/sandbox/interface/resource ◀ packages/service/core/workflow/dispatch ◀ packages/service/core/chat/publishSource ◀ packages/service/core/chat/utils ◀ packages/service/support/outLink/runtime ◀ packages/service/support/permission/publish ◀ packages/service/core/app/logs ◀ packages/service/common/s3/sources/avatar ◀ packages/service/common/http ◀ packages/service/thirdProvider/fastgptPro"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/web/components/common/Avatar <-> packages/web/components/common/Image <-> packages/web/components/common/MyMenu <-> packages/web/components/common/MyModal <-> packages/web/components/common/MyPopover <-> packages/web/components/common/MySelect <-> packages/web/components/common/TagFilter <-> packages/web/components/v2/common/MyModal <-> packages/web/hooks",
+   "title": "9 modules import each other; 5 imports go against the layers",
+   "at": "packages/web/hooks/useConfirm.tsx",
+   "notes": [
+    "upward import: packages/web/hooks/useConfirm.tsx -> packages/web/components/v2/common/MyModal/index.tsx",
+    "upward import: packages/web/hooks/useConfirm.tsx -> packages/web/components/common/Avatar/index.tsx",
+    "upward import: packages/web/hooks/usePagination.tsx -> packages/web/components/common/MyMenu/index.tsx",
+    "upward import: packages/web/hooks/useCopyData.tsx -> packages/web/components/common/MyModal/index.tsx",
+    "upward import: packages/web/hooks/useEditTextarea.tsx -> packages/web/components/common/MyModal/index.tsx"
+   ],
+   "body": [
+    "layers, lowest first: packages/web/hooks ◀ packages/web/components/common/Image ◀ packages/web/components/common/Avatar ◀ packages/web/components/common/MyPopover ◀ packages/web/components/common/TagFilter ◀ packages/web/components/common/MySelect ◀ packages/web/components/common/MyMenu ◀ packages/web/components/v2/common/MyModal ◀ packages/web/components/common/MyModal"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/web/components/common/Icon <-> packages/web/components/common/MyTooltip",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/web/components/common/Icon/button.tsx",
+   "notes": [
+    "upward import: packages/web/components/common/Icon/button.tsx -> packages/web/components/common/MyTooltip/index.tsx"
+   ],
+   "body": [
+    "layers, lowest first: packages/web/components/common/Icon ◀ packages/web/components/common/MyTooltip"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/workflow-core/src/config <-> packages/workflow-core/src/domain <-> packages/workflow-core/src/edge <-> packages/workflow-core/src/nesting <-> packages/workflow-core/src/node <-> packages/workflow-core/src/reference <-> packages/workflow-core/src/template",
+   "title": "7 modules import each other; 1 import goes against the layers",
+   "at": "packages/workflow-core/src/domain/defaults.ts",
+   "notes": [
+    "upward import: packages/workflow-core/src/domain/defaults.ts -> packages/workflow-core/src/node/add.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/workflow-core/src/domain ◀ packages/workflow-core/src/template ◀ packages/workflow-core/src/nesting ◀ packages/workflow-core/src/edge ◀ packages/workflow-core/src/reference ◀ packages/workflow-core/src/config ◀ packages/workflow-core/src/node"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "projects/app/src/components/Markdown/components <-> projects/app/src/components/ProTip <-> projects/app/src/components/Select <-> projects/app/src/components/common/ComplianceTip <-> projects/app/src/components/common/Modal <-> projects/app/src/components/common/PromptEditor/OptimizerPopover <-> projects/app/src/components/common/folder <-> projects/app/src/components/core/ai <-> projects/app/src/components/core/ai/AISettingModal <-> projects/app/src/components/core/ai/ModelTable <-> projects/app/src/components/core/ai/SettingLLMModel <-> projects/app/src/components/core/app <-> projects/app/src/components/core/app/FileSelector <-> projects/app/src/components/core/app/InputGuideConfig <-> projects/app/src/components/core/app/formRender <-> projects/app/src/components/core/chat/ChatAgentHelper <-> projects/app/src/components/core/chat/ChatContainer/ChatBox <-> projects/app/src/components/core/chat/ChatContainer/ChatBox/Input <-> projects/app/src/components/core/chat/ChatContainer/ChatBox/components <-> projects/app/src/components/core/chat/ChatContainer/ChatBox/components/AIChatBubble <-> projects/app/src/components/core/chat/ChatContainer/ChatBox/hooks <-> projects/app/src/components/core/chat/ChatContainer/ChatBox/utils <-> projects/app/src/components/core/chat/ChatContainer/PluginRunBox <-> projects/app/src/components/core/chat/ChatContainer/components <-> projects/app/src/components/core/chat/ChatContainer/context <-> projects/app/src/components/core/chat/components <-> projects/app/src/components/core/chat/components/AIResponseBox <-> projects/app/src/components/core/chat/components/AIResponseBox/WorkflowBuilder <-> projects/app/src/components/core/chat/components/Interactive <-> projects/app/src/components/core/dataset <-> projects/app/src/components/core/skill <-> projects/app/src/components/support/permission/MemberManager <-> projects/app/src/components/support/wallet <-> projects/app/src/components/support/wallet/NotSufficientModal <-> projects/app/src/pageComponents/account/team/OrgManage <-> projects/app/src/pageComponents/app/detail <-> projects/app/src/pageComponents/app/detail/Edit/ChatAgent <-> projects/app/src/pageComponents/app/detail/Edit/ChatAgent/hooks <-> projects/app/src/pageComponents/app/detail/Edit/FormComponent <-> projects/app/src/pageComponents/app/detail/Edit/FormComponent/ToolSelector <-> projects/app/src/pageComponents/app/detail/Edit/SimpleApp <-> projects/app/src/pageComponents/app/detail/Logs <-> projects/app/src/pageComponents/app/detail/Publish <-> projects/app/src/pageComponents/app/detail/Workflow/components <-> projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/canvas <-> projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/components <-> projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/context <-> projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/hooks <-> projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/nodes/NodeAgent <-> projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/nodes/components <-> projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/nodes/components/ToolParamsEditModal <-> projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/nodes/render <-> projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/nodes/render/Handle <-> projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/nodes/render/RenderInput <-> projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/nodes/render/RenderInput/templates <-> projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/nodes/render/RenderOutput <-> projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/nodes/render/RenderToolInput <-> projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/panels <-> projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/utils <-> projects/app/src/pageComponents/app/detail/WorkflowComponents/WorkflowBuilder <-> projects/app/src/pageComponents/app/detail/WorkflowComponents/WorkflowBuilder/hooks <-> projects/app/src/pageComponents/app/detail/WorkflowComponents/WorkflowBuilder/presentation <-> projects/app/src/pageComponents/app/detail/WorkflowComponents/debug <-> projects/app/src/pageComponents/app/detail/components <-> projects/app/src/pageComponents/app/detail/hooks <-> projects/app/src/pageComponents/app/tool <-> projects/app/src/pageComponents/chat <-> projects/app/src/pageComponents/chat/ChatQuoteList <-> projects/app/src/pageComponents/chat/ChatWindow <-> projects/app/src/pageComponents/chat/SandboxEditor <-> projects/app/src/pageComponents/chat/slider <-> projects/app/src/pageComponents/dashboard/agent/utils <-> projects/app/src/pageComponents/dashboard/skill/detail <-> projects/app/src/pageComponents/dataset/detail <-> projects/app/src/pageComponents/dataset/detail/CollectionCard <-> projects/app/src/pageComponents/dataset/detail/Form <-> projects/app/src/pageComponents/dataset/detail/Import <-> projects/app/src/pageComponents/dataset/detail/Import/components <-> projects/app/src/pageComponents/dataset/detail/components/InputDataModal <-> projects/app/src/pageComponents/price <-> projects/app/src/pages/dataset/detail <-> projects/app/src/web/common/api <-> projects/app/src/web/common/file <-> projects/app/src/web/common/file/hooks <-> projects/app/src/web/common/hooks <-> projects/app/src/web/common/middle/tracks <-> projects/app/src/web/common/system <-> projects/app/src/web/common/utils <-> projects/app/src/web/core/ai <-> projects/app/src/web/core/ai/model <-> projects/app/src/web/core/app <-> projects/app/src/web/core/app/api <-> projects/app/src/web/core/chat <-> projects/app/src/web/core/chat/context <-> projects/app/src/web/core/chat/feedback <-> projects/app/src/web/core/chat/history <-> projects/app/src/web/core/chat/inputDraft <-> projects/app/src/web/core/chat/inputGuide <-> projects/app/src/web/core/chat/record <-> projects/app/src/web/core/dataset <-> projects/app/src/web/core/dataset/api <-> projects/app/src/web/core/dataset/components <-> projects/app/src/web/core/dataset/context <-> projects/app/src/web/core/dataset/hooks <-> projects/app/src/web/core/plugin/team <-> projects/app/src/web/core/plugin/toolTag <-> projects/app/src/web/core/skill <-> projects/app/src/web/core/workflow <-> projects/app/src/web/core/workflow/editor/session <-> projects/app/src/web/core/workflow/localDraft <-> projects/app/src/web/support/outLink <-> projects/app/src/web/support/user <-> projects/app/src/web/support/user/loginRedirect <-> projects/app/src/web/support/user/team <-> projects/app/src/web/support/user/team/group <-> projects/app/src/web/support/user/team/org <-> projects/app/src/web/support/wallet/bill <-> projects/app/src/web/support/wallet/sub/discountCoupon",
+   "title": "118 modules import each other; 62 imports go against the layers",
+   "at": "projects/app/src/components/common/folder/SlideCard.tsx",
+   "notes": [
+    "upward import: projects/app/src/components/common/folder/SlideCard.tsx -> projects/app/src/components/support/permission/MemberManager/context.tsx",
+    "upward import: projects/app/src/components/core/ai/SettingLLMModel/index.tsx -> projects/app/src/components/core/ai/AISettingModal/index.tsx",
+    "upward import: projects/app/src/components/core/app/DatasetParamsModal.tsx -> projects/app/src/components/core/dataset/DatasetTagFilterRows.tsx",
+    "upward import: projects/app/src/components/core/app/DatasetParamsModal.tsx -> projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/nodes/render/RenderInput/templates/Reference.tsx",
+    "upward import: projects/app/src/components/core/app/DatasetParamsModal.tsx -> projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/nodes/render/ValueTypeLabel.tsx",
+    "upward import: projects/app/src/components/core/app/DatasetSelectModal.tsx -> projects/app/src/pageComponents/app/detail/components/QuickCreateDatasetModal.tsx",
+    "upward import: projects/app/src/components/core/chat/ChatContainer/ChatBox/index.tsx -> projects/app/src/components/core/chat/components/AIResponseBox/WorkflowBuilder/WorkflowBuilderPreviewComposer.tsx",
+    "upward import: projects/app/src/components/core/chat/ChatContainer/ChatBox/utils/agentAsk.ts -> projects/app/src/components/core/chat/ChatContainer/ChatBox/components/AIChatBubble/utils.ts",
+    "upward import: projects/app/src/components/core/chat/ChatContainer/context/chatFeedbackContext.tsx -> projects/app/src/components/core/chat/ChatContainer/ChatBox/constants.ts",
+    "upward import: projects/app/src/components/core/dataset/DatasetTagFilterRows.tsx -> projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/nodes/render/RenderInput/templates/Reference.tsx",
+    "upward import: projects/app/src/components/core/dataset/DatasetTagFilterRows.tsx -> projects/app/src/pageComponents/dataset/detail/CollectionCard/TagValueInputs.tsx",
+    "upward import: projects/app/src/pageComponents/app/detail/Edit/FormComponent/Header.tsx -> projects/app/src/pageComponents/app/detail/Workflow/components/SaveButton.tsx"
+   ],
+   "body": [
+    "layers, lowest first: projects/app/src/web/core/chat/context ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/panels ◀ projects/app/src/web/common/system ◀ projects/app/src/components/ProTip ◀ projects/app/src/components/common/ComplianceTip ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/WorkflowBuilder/presentation ◀ projects/app/src/web/common/api ◀ projects/app/src/web/common/file ◀ projects/app/src/components/common/Modal ◀ projects/app/src/web/common/hooks ◀ projects/app/src/web/common/middle/tracks ◀ projects/app/src/web/core/ai ◀ projects/app/src/web/core/app/api ◀ projects/app/src/web/core/chat/feedback ◀ projects/app/src/web/core/chat/history ◀ projects/app/src/web/core/chat/inputGuide ◀ projects/app/src/web/core/chat/record ◀ projects/app/src/web/core/dataset ◀ projects/app/src/web/core/dataset/api ◀ projects/app/src/components/Markdown/components ◀ projects/app/src/web/core/dataset/hooks ◀ projects/app/src/web/core/dataset/context ◀ projects/app/src/pageComponents/dataset/detail/Form ◀ projects/app/src/pageComponents/dataset/detail/Import ◀ projects/app/src/web/core/plugin/team ◀ projects/app/src/web/core/plugin/toolTag ◀ projects/app/src/web/core/skill ◀ projects/app/src/web/support/outLink ◀ projects/app/src/web/support/user/team ◀ projects/app/src/web/support/user/team/group ◀ projects/app/src/web/support/user/team/org ◀ projects/app/src/web/support/wallet/bill ◀ projects/app/src/web/support/wallet/sub/discountCoupon ◀ projects/app/src/web/core/ai/model ◀ projects/app/src/pageComponents/dataset/detail/components/InputDataModal ◀ projects/app/src/web/core/chat ◀ projects/app/src/components/core/chat/ChatContainer/context ◀ projects/app/src/web/support/user ◀ projects/app/src/components/core/ai/ModelTable ◀ projects/app/src/components/support/wallet ◀ projects/app/src/pageComponents/app/detail/Publish ◀ projects/app/src/pageComponents/app/detail/hooks ◀ projects/app/src/pageComponents/chat/slider ◀ projects/app/src/web/common/file/hooks ◀ projects/app/src/components/core/app/FileSelector ◀ projects/app/src/components/core/app/InputGuideConfig ◀ projects/app/src/components/core/chat/components ◀ projects/app/src/web/core/workflow ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/nodes/components/ToolParamsEditModal ◀ projects/app/src/components/core/chat/ChatContainer/ChatBox/utils ◀ projects/app/src/web/core/chat/inputDraft ◀ projects/app/src/components/core/chat/ChatContainer/ChatBox/hooks ◀ projects/app/src/components/core/chat/ChatContainer/PluginRunBox ◀ projects/app/src/web/core/workflow/editor/session ◀ projects/app/src/web/core/app ◀ projects/app/src/web/common/utils ◀ projects/app/src/components/core/chat/ChatContainer/ChatBox ◀ projects/app/src/components/core/chat/ChatAgentHelper ◀ projects/app/src/components/common/folder ◀ projects/app/src/components/support/permission/MemberManager ◀ projects/app/src/components/core/ai ◀ projects/app/src/components/Select ◀ projects/app/src/components/common/PromptEditor/OptimizerPopover ◀ projects/app/src/components/core/app/formRender ◀ projects/app/src/components/core/chat/ChatContainer/components ◀ projects/app/src/pageComponents/account/team/OrgManage ◀ projects/app/src/pageComponents/app/detail ◀ projects/app/src/pageComponents/app/tool ◀ projects/app/src/pageComponents/price ◀ projects/app/src/components/support/wallet/NotSufficientModal ◀ projects/app/src/components/core/skill ◀ projects/app/src/web/core/dataset/components ◀ projects/app/src/components/core/app ◀ projects/app/src/pageComponents/app/detail/Edit/FormComponent/ToolSelector ◀ projects/app/src/pageComponents/app/detail/Edit/ChatAgent/hooks ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/WorkflowBuilder/hooks ◀ projects/app/src/components/core/dataset ◀ projects/app/src/components/core/chat/ChatContainer/ChatBox/components ◀ projects/app/src/pageComponents/chat ◀ projects/app/src/pageComponents/chat/ChatQuoteList ◀ projects/app/src/pageComponents/dataset/detail ◀ projects/app/src/pageComponents/app/detail/Edit/FormComponent ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/canvas ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/context ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/debug ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/nodes/render/Handle ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/utils ◀ projects/app/src/pageComponents/chat/SandboxEditor ◀ projects/app/src/pageComponents/app/detail/Logs ◀ projects/app/src/pageComponents/dashboard/skill/detail ◀ projects/app/src/components/core/ai/SettingLLMModel ◀ projects/app/src/components/core/ai/AISettingModal ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/hooks ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/nodes/render ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/components ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/nodes/render/RenderOutput ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/nodes/render/RenderToolInput ◀ projects/app/src/pageComponents/chat/ChatWindow ◀ projects/app/src/pages/dataset/detail ◀ projects/app/src/pageComponents/dataset/detail/CollectionCard ◀ projects/app/src/web/core/workflow/localDraft ◀ projects/app/src/web/support/user/loginRedirect ◀ projects/app/src/pageComponents/dataset/detail/Import/components ◀ projects/app/src/pageComponents/app/detail/components ◀ projects/app/src/pageComponents/app/detail/Edit/ChatAgent ◀ projects/app/src/pageComponents/app/detail/Edit/SimpleApp ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/nodes/components ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/nodes/render/RenderInput ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/nodes/NodeAgent ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/nodes/render/RenderInput/templates ◀ projects/app/src/pageComponents/dashboard/agent/utils ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/WorkflowBuilder ◀ projects/app/src/pageComponents/app/detail/Workflow/components ◀ projects/app/src/components/core/chat/ChatContainer/ChatBox/Input ◀ projects/app/src/components/core/chat/components/AIResponseBox/WorkflowBuilder ◀ projects/app/src/components/core/chat/components/Interactive ◀ projects/app/src/components/core/chat/components/AIResponseBox ◀ projects/app/src/components/core/chat/ChatContainer/ChatBox/components/AIChatBubble"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "projects/app/src/components/core/chat/components/WholeResponseModal/ResponseBox.tsx#ResponseBox.dataId",
+   "title": "`dataId` passes through 3 components that never use it",
+   "at": "projects/app/src/components/core/chat/components/WholeResponseModal/ResponseBox.tsx:119",
+   "notes": [
+    "projects/app/src/components/core/chat/components/WholeResponseModal/ResponseBox.tsx:119: ResponseBox only hands `dataId` down",
+    "projects/app/src/components/core/chat/components/WholeResponseModal/WholeResponseContent.tsx:60: WholeResponseContent only hands `dataId` down",
+    "projects/app/src/components/core/chat/components/WholeResponseModal/ResponseRows.tsx:532: DatasetSearchRows only hands `dataId` down"
+   ],
+   "body": [
+    "ResponseBox ━▶ WholeResponseContent ━▶ DatasetSearchRows ━▶ QuoteList"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "projects/app/src/components/core/chat/components/WholeResponseModal/SideTab.tsx#WholeResponseSideTab.onChange",
+   "title": "`onChange` passes through 3 components that never use it",
+   "at": "projects/app/src/components/core/chat/components/WholeResponseModal/SideTab.tsx:224",
+   "notes": [
+    "projects/app/src/components/core/chat/components/WholeResponseModal/SideTab.tsx:224: WholeResponseSideTab only hands `onChange` down",
+    "projects/app/src/components/core/chat/components/WholeResponseModal/SideTab.tsx:189: SideTabItem only hands `onChange` down",
+    "projects/app/src/components/core/chat/components/WholeResponseModal/SideTab.tsx:137: AccordionSideTabItem only hands `onChange` down"
+   ],
+   "body": [
+    "WholeResponseSideTab ━▶ SideTabItem ━▶ AccordionSideTabItem ━▶ NormalSideTabItem"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "projects/app/src/components/core/chat/components/WholeResponseModal/SideTab.tsx#WholeResponseSideTab.value",
+   "title": "`value` passes through 3 components that never use it",
+   "at": "projects/app/src/components/core/chat/components/WholeResponseModal/SideTab.tsx:224",
+   "notes": [
+    "projects/app/src/components/core/chat/components/WholeResponseModal/SideTab.tsx:224: WholeResponseSideTab only hands `value` down",
+    "projects/app/src/components/core/chat/components/WholeResponseModal/SideTab.tsx:190: SideTabItem only hands `value` down",
+    "projects/app/src/components/core/chat/components/WholeResponseModal/SideTab.tsx:136: AccordionSideTabItem only hands `value` down"
+   ],
+   "body": [
+    "WholeResponseSideTab ━▶ SideTabItem ━▶ AccordionSideTabItem ━▶ NormalSideTabItem"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "projects/app/src/components/core/chat/components/WholeResponseModal/WorkflowToolResponseBox.tsx#WorkflowToolResponseBox.dataId",
+   "title": "`dataId` passes through 3 components that never use it",
+   "at": "projects/app/src/components/core/chat/components/WholeResponseModal/WorkflowToolResponseBox.tsx:108",
+   "notes": [
+    "projects/app/src/components/core/chat/components/WholeResponseModal/WorkflowToolResponseBox.tsx:108: WorkflowToolResponseBox only hands `dataId` down",
+    "projects/app/src/components/core/chat/components/WholeResponseModal/WholeResponseContent.tsx:60: WholeResponseContent only hands `dataId` down",
+    "projects/app/src/components/core/chat/components/WholeResponseModal/ResponseRows.tsx:532: DatasetSearchRows only hands `dataId` down"
+   ],
+   "body": [
+    "WorkflowToolResponseBox ━▶ WholeResponseContent ━▶ DatasetSearchRows ━▶ QuoteList"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "projects/app/src/components/core/dataset/DatasetTagFilterRows.tsx#DatasetTagFilterRows.usePortal",
+   "title": "`usePortal` passes through 3 components that never use it",
+   "at": "projects/app/src/components/core/dataset/DatasetTagFilterRows.tsx:679",
+   "notes": [
+    "projects/app/src/components/core/dataset/DatasetTagFilterRows.tsx:679: DatasetTagFilterRows only hands `usePortal` down",
+    "projects/app/src/components/core/dataset/DatasetTagFilterRows.tsx:484: TagFilterConditionRow only hands `usePortal` down",
+    "projects/app/src/components/core/dataset/TagFilterSelects.tsx:328: TagFilterAttrSelect only hands `usePortal` down"
+   ],
+   "body": [
+    "DatasetTagFilterRows ━▶ TagFilterConditionRow ━▶ TagFilterAttrSelect ━▶ TagFilterDropdownSelect"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "packages/service/core/app/evaluation/mq.ts",
+   "title": "`packages/service/core/app/evaluation/mq.ts` has 3 functions that only pass their arguments on",
+   "at": "packages/service/core/app/evaluation/mq.ts:18",
+   "notes": [
+    "packages/service/core/app/evaluation/mq.ts:18: addEvaluationJob ━▶ evaluationMQService.addJob (packages/dal/redis/bullmq/services/evaluation.ts)",
+    "packages/service/core/app/evaluation/mq.ts:19: checkEvaluationJobActive ━▶ evaluationMQService.isJobActive (packages/dal/redis/bullmq/services/evaluation.ts)",
+    "packages/service/core/app/evaluation/mq.ts:44: removeEvaluationJob ━▶ evaluationMQService.removeJob (packages/dal/redis/bullmq/services/evaluation.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "packages/service/core/dataset/datasetSync/index.ts",
+   "title": "`packages/service/core/dataset/datasetSync/index.ts` has 6 functions that only pass their arguments on",
+   "at": "packages/service/core/dataset/datasetSync/index.ts:15",
+   "notes": [
+    "packages/service/core/dataset/datasetSync/index.ts:15: addDatasetSyncJob ━▶ datasetSyncMQService.addJob (packages/dal/redis/bullmq/services/datasetSync.ts)",
+    "packages/service/core/dataset/datasetSync/index.ts:16: getDatasetSyncDatasetStatus ━▶ datasetSyncMQService.getDatasetStatus (packages/dal/redis/bullmq/services/datasetSync.ts)",
+    "packages/service/core/dataset/datasetSync/index.ts:18: getDatasetSyncWorker ━▶ datasetSyncMQService.getWorker (packages/dal/redis/bullmq/services/datasetSync.ts)",
+    "packages/service/core/dataset/datasetSync/index.ts:21: getDatasetSyncJobScheduler ━▶ datasetSyncMQService.getScheduler (packages/dal/redis/bullmq/services/datasetSync.ts)",
+    "packages/service/core/dataset/datasetSync/index.ts:23: removeDatasetSyncJobScheduler ━▶ datasetSyncMQService.removeScheduler (packages/dal/redis/bullmq/services/datasetSync.ts)",
+    "packages/service/core/dataset/datasetSync/index.ts:25: upsertDatasetSyncJobScheduler ━▶ datasetSyncMQService.upsertScheduler (packages/dal/redis/bullmq/services/datasetSync.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  }
+ ]
+}

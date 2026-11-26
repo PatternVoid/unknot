@@ -1,0 +1,93 @@
+{
+ "repo": "Fission-AI/OpenSpec",
+ "stars": 75748,
+ "sizeKb": 13396,
+ "created": "2025-08-05",
+ "pushed": "2026-11-25",
+ "desc": "Spec-driven development (SDD) for AI coding assistants.",
+ "measuredAt": "2026-11-26T08:18:15.270Z",
+ "commit": "f1cd852f4edce22b8df9548a4df889172ca8ff25",
+ "seconds": 1.9,
+ "files": 249,
+ "findings": [
+  {
+   "rule": "import-cycle",
+   "key": "src/core/migration.ts <-> src/core/profile-sync-drift.ts <-> src/core/released-output-sweep.ts <-> src/core/shared/command-reconcile.ts <-> src/core/shared/shared-skill-install.ts",
+   "title": "5 files import each other",
+   "at": "src/core/migration.ts",
+   "notes": [
+    "src/core/migration.ts imports src/core/profile-sync-drift.ts",
+    "src/core/profile-sync-drift.ts imports src/core/shared/command-reconcile.ts",
+    "src/core/shared/command-reconcile.ts imports src/core/migration.ts"
+   ],
+   "body": [
+    "in the cycle: src/core/migration.ts, src/core/profile-sync-drift.ts, src/core/released-output-sweep.ts, src/core/shared/command-reconcile.ts, src/core/shared/shared-skill-install.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/core/archive.ts",
+   "title": "`src/core/archive.ts` is long: it has 2123 lines, more than 1500",
+   "at": "src/core/archive.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/core/update.ts",
+   "title": "`src/core/update.ts` is long: it has 1531 lines, more than 1500",
+   "at": "src/core/update.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/core <-> src/core/artifact-graph <-> src/core/command-generation <-> src/core/parsers <-> src/telemetry <-> src/utils",
+   "title": "6 modules import each other; 15 imports go against the layers",
+   "at": "src/core/version-check.ts",
+   "notes": [
+    "upward import: src/core/version-check.ts -> src/telemetry/opt-out.ts",
+    "upward import: src/utils/command-references.ts -> src/core/command-generation/invocation.ts",
+    "upward import: src/utils/spec-discovery.ts -> src/core/parsers/requirement-blocks.ts",
+    "upward import: src/utils/requirement-diff.ts -> src/core/parsers/requirement-blocks.ts",
+    "upward import: src/utils/spec-path-containment.ts -> src/core/project-dir.ts",
+    "upward import: src/utils/change-metadata.ts -> src/core/project-config.ts",
+    "upward import: src/utils/change-metadata.ts -> src/core/references.ts",
+    "upward import: src/utils/change-utils.ts -> src/core/project-config.ts",
+    "upward import: src/utils/change-utils.ts -> src/core/id.ts",
+    "upward import: src/utils/change-metadata.ts -> src/core/artifact-graph/resolver.ts",
+    "upward import: src/utils/task-progress.ts -> src/core/artifact-graph/index.ts",
+    "upward import: src/utils/nested-change.ts -> src/core/artifact-graph/outputs.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/utils ◀ src/core/artifact-graph ◀ src/core/command-generation ◀ src/core/parsers ◀ src/core ◀ src/telemetry"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/core/schemas <-> src/core/validation",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "src/core/validation/validator.ts",
+   "notes": [
+    "upward import: src/core/validation/validator.ts -> src/core/schemas/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/core/validation ◀ src/core/schemas"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/core",
+   "title": "`src/core/` is wide: it holds 57 files and directories, more than 40",
+   "at": "src/core/archive.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

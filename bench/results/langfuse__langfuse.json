@@ -1,0 +1,1447 @@
+{
+ "repo": "langfuse/langfuse",
+ "stars": 37862,
+ "sizeKb": 296880,
+ "created": "2023-05-18",
+ "pushed": "2026-11-26",
+ "desc": "🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One ope",
+ "measuredAt": "2026-11-26T08:22:50.193Z",
+ "commit": "8a9655560a435a269c2ba865fd6c01c81c3cc6fc",
+ "seconds": 25,
+ "files": 5485,
+ "findings": [
+  {
+   "rule": "import-cycle",
+   "key": "packages/shared/src/index.ts <-> packages/shared/src/server/services/DashboardService/types.ts",
+   "title": "2 files import each other",
+   "at": "packages/shared/src/index.ts",
+   "notes": [
+    "packages/shared/src/index.ts imports packages/shared/src/server/services/DashboardService/types.ts",
+    "packages/shared/src/server/services/DashboardService/types.ts imports packages/shared/src/index.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/shared/src/server/instrumentation/index.ts <-> packages/shared/src/server/logger.ts",
+   "title": "2 files import each other",
+   "at": "packages/shared/src/server/instrumentation/index.ts",
+   "notes": [
+    "packages/shared/src/server/instrumentation/index.ts imports packages/shared/src/server/logger.ts",
+    "packages/shared/src/server/logger.ts imports packages/shared/src/server/instrumentation/index.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/shared/src/server/services/S3ChunkedUploadStrategy.ts <-> packages/shared/src/server/services/StorageService.ts",
+   "title": "2 files import each other",
+   "at": "packages/shared/src/server/services/S3ChunkedUploadStrategy.ts",
+   "notes": [
+    "packages/shared/src/server/services/S3ChunkedUploadStrategy.ts imports packages/shared/src/server/services/StorageService.ts",
+    "packages/shared/src/server/services/StorageService.ts imports packages/shared/src/server/services/S3ChunkedUploadStrategy.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/shared/src/utils/normalized-io/conventions/index.ts <-> packages/shared/src/utils/normalized-io/conventions/providers/agno/index.ts <-> packages/shared/src/utils/normalized-io/conventions/providers/ai-sdk/index.ts <-> packages/shared/src/utils/normalized-io/conventions/providers/anthropic/index.ts <-> packages/shared/src/utils/normalized-io/conventions/providers/gemini/index.ts <-> packages/shared/src/utils/normalized-io/conventions/providers/langchain/index.ts <-> packages/shared/src/utils/normalized-io/conventions/providers/langfuse-agent-plugins/index.ts <-> packages/shared/src/utils/normalized-io/conventions/providers/openai/index.ts <-> packages/shared/src/utils/normalized-io/conventions/providers/otel-genai/index.ts <-> packages/shared/src/utils/normalized-io/conventions/providers/pydantic-ai/index.ts <-> packages/shared/src/utils/normalized-io/core/normalize/tool-definitions.ts",
+   "title": "11 files import each other",
+   "at": "packages/shared/src/utils/normalized-io/conventions/index.ts",
+   "notes": [
+    "packages/shared/src/utils/normalized-io/conventions/index.ts imports packages/shared/src/utils/normalized-io/conventions/providers/agno/index.ts",
+    "packages/shared/src/utils/normalized-io/conventions/providers/agno/index.ts imports packages/shared/src/utils/normalized-io/conventions/index.ts"
+   ],
+   "body": [
+    "in the cycle: packages/shared/src/utils/normalized-io/conventions/index.ts, packages/shared/src/utils/normalized-io/conventions/providers/agno/index.ts, packages/shared/src/utils/normalized-io/conventions/providers/ai-sdk/index.ts, packages/shared/src/utils/normalized-io/conventions/providers/anthropic/index.ts, packages/shared/src/utils/normalized-io/conventions/providers/gemini/index.ts, packages/shared/src/utils/normalized-io/conventions/providers/langchain/index.ts, packages/shared/src/utils/normalized-io/conventions/providers/langfuse-agent-plugins/index.ts, and 4 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "web/src/components/ui/CodeJsonViewer.tsx <-> web/src/components/ui/MarkdownJsonView.tsx <-> web/src/components/ui/MarkdownView.tsx <-> web/src/components/ui/MarkdownViewContent.tsx <-> web/src/components/ui/PrettyJsonView.tsx <-> web/src/components/ui/PrettyJsonViewContent.tsx",
+   "title": "6 files import each other",
+   "at": "web/src/components/ui/CodeJsonViewer.tsx",
+   "notes": [
+    "web/src/components/ui/CodeJsonViewer.tsx imports web/src/components/ui/MarkdownJsonView.tsx",
+    "web/src/components/ui/MarkdownJsonView.tsx imports web/src/components/ui/PrettyJsonView.tsx",
+    "web/src/components/ui/PrettyJsonView.tsx imports web/src/components/ui/PrettyJsonViewContent.tsx",
+    "web/src/components/ui/PrettyJsonViewContent.tsx imports web/src/components/ui/CodeJsonViewer.tsx"
+   ],
+   "body": [
+    "in the cycle: web/src/components/ui/CodeJsonViewer.tsx, web/src/components/ui/MarkdownJsonView.tsx, web/src/components/ui/MarkdownView.tsx, web/src/components/ui/MarkdownViewContent.tsx, web/src/components/ui/PrettyJsonView.tsx, web/src/components/ui/PrettyJsonViewContent.tsx"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "worker/src/app.ts <-> worker/src/utils/shutdown.ts",
+   "title": "2 files import each other",
+   "at": "worker/src/app.ts",
+   "notes": [
+    "worker/src/app.ts imports worker/src/utils/shutdown.ts",
+    "worker/src/utils/shutdown.ts imports worker/src/app.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/shared/src/server/otel/OtelIngestionProcessor.ts",
+   "title": "`packages/shared/src/server/otel/OtelIngestionProcessor.ts` is long: it has 4189 lines, more than 1500",
+   "at": "packages/shared/src/server/otel/OtelIngestionProcessor.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/shared/src/server/repositories/dataset-items.ts",
+   "title": "`packages/shared/src/server/repositories/dataset-items.ts` is long: it has 1770 lines, more than 1500",
+   "at": "packages/shared/src/server/repositories/dataset-items.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/shared/src/server/repositories/events.ts",
+   "title": "`packages/shared/src/server/repositories/events.ts` is long: it has 3914 lines, more than 1500",
+   "at": "packages/shared/src/server/repositories/events.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/shared/src/server/repositories/observations.ts",
+   "title": "`packages/shared/src/server/repositories/observations.ts` is long: it has 1950 lines, more than 1500",
+   "at": "packages/shared/src/server/repositories/observations.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/shared/src/server/repositories/scores.ts",
+   "title": "`packages/shared/src/server/repositories/scores.ts` is long: it has 3229 lines, more than 1500",
+   "at": "packages/shared/src/server/repositories/scores.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/shared/src/server/repositories/traces.ts",
+   "title": "`packages/shared/src/server/repositories/traces.ts` is long: it has 1745 lines, more than 1500",
+   "at": "packages/shared/src/server/repositories/traces.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/shared/src/server/services/StorageService.ts",
+   "title": "`packages/shared/src/server/services/StorageService.ts` is long: it has 2047 lines, more than 1500",
+   "at": "packages/shared/src/server/services/StorageService.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "web/src/components/design-system/QueryInput/QueryInput.tsx",
+   "title": "`web/src/components/design-system/QueryInput/QueryInput.tsx` is long: it has 2182 lines, more than 1500",
+   "at": "web/src/components/design-system/QueryInput/QueryInput.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "web/src/components/table/data-table-controls.tsx",
+   "title": "`web/src/components/table/data-table-controls.tsx` is long: it has 2097 lines, more than 1500",
+   "at": "web/src/components/table/data-table-controls.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "web/src/components/table/data-table.tsx",
+   "title": "`web/src/components/table/data-table.tsx` is long: it has 1798 lines, more than 1500",
+   "at": "web/src/components/table/data-table.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "web/src/ee/features/billing/server/stripe/stripeBillingService.ts",
+   "title": "`web/src/ee/features/billing/server/stripe/stripeBillingService.ts` is long: it has 2067 lines, more than 1500",
+   "at": "web/src/ee/features/billing/server/stripe/stripeBillingService.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "web/src/features/datasets/server/dataset-router.ts",
+   "title": "`web/src/features/datasets/server/dataset-router.ts` is long: it has 2598 lines, more than 1500",
+   "at": "web/src/features/datasets/server/dataset-router.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "web/src/features/evals/server/legacyCompatibilityService.ts",
+   "title": "`web/src/features/evals/server/legacyCompatibilityService.ts` is long: it has 1517 lines, more than 1500",
+   "at": "web/src/features/evals/server/legacyCompatibilityService.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "web/src/features/events/components/EventsTable.tsx",
+   "title": "`web/src/features/events/components/EventsTable.tsx` is long: it has 2555 lines, more than 1500",
+   "at": "web/src/features/events/components/EventsTable.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "web/src/features/experiments/components/table/ExperimentItemsTable.tsx",
+   "title": "`web/src/features/experiments/components/table/ExperimentItemsTable.tsx` is long: it has 1999 lines, more than 1500",
+   "at": "web/src/features/experiments/components/table/ExperimentItemsTable.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "web/src/features/filters/hooks/useSidebarFilterState.tsx",
+   "title": "`web/src/features/filters/hooks/useSidebarFilterState.tsx` is long: it has 1915 lines, more than 1500",
+   "at": "web/src/features/filters/hooks/useSidebarFilterState.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "web/src/features/in-app-agent/components/InAppAiAgentProvider.tsx",
+   "title": "`web/src/features/in-app-agent/components/InAppAiAgentProvider.tsx` is long: it has 1609 lines, more than 1500",
+   "at": "web/src/features/in-app-agent/components/InAppAiAgentProvider.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "web/src/features/prompts/server/routers/promptRouter.ts",
+   "title": "`web/src/features/prompts/server/routers/promptRouter.ts` is long: it has 1847 lines, more than 1500",
+   "at": "web/src/features/prompts/server/routers/promptRouter.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "web/src/features/public-api/components/CreateLLMApiKeyForm.tsx",
+   "title": "`web/src/features/public-api/components/CreateLLMApiKeyForm.tsx` is long: it has 1773 lines, more than 1500",
+   "at": "web/src/features/public-api/components/CreateLLMApiKeyForm.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "web/src/features/scores/components/DualAnnotationContent.clienttest.tsx",
+   "title": "`web/src/features/scores/components/DualAnnotationContent.clienttest.tsx` is long: it has 1687 lines, more than 1500",
+   "at": "web/src/features/scores/components/DualAnnotationContent.clienttest.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "web/src/features/search-bar/lib/completions.ts",
+   "title": "`web/src/features/search-bar/lib/completions.ts` is long: it has 1851 lines, more than 1500",
+   "at": "web/src/features/search-bar/lib/completions.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "web/src/features/sessions/SessionPages.tsx",
+   "title": "`web/src/features/sessions/SessionPages.tsx` is long: it has 2355 lines, more than 1500",
+   "at": "web/src/features/sessions/SessionPages.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "web/src/features/traces/components/TraceTimelineDense/TimelineDense.tsx",
+   "title": "`web/src/features/traces/components/TraceTimelineDense/TimelineDense.tsx` is long: it has 1745 lines, more than 1500",
+   "at": "web/src/features/traces/components/TraceTimelineDense/TimelineDense.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "web/src/features/traces/fns/treeBuilding.clienttest.ts",
+   "title": "`web/src/features/traces/fns/treeBuilding.clienttest.ts` is long: it has 2307 lines, more than 1500",
+   "at": "web/src/features/traces/fns/treeBuilding.clienttest.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "web/src/features/traces/TracesTable.tsx",
+   "title": "`web/src/features/traces/TracesTable.tsx` is long: it has 1768 lines, more than 1500",
+   "at": "web/src/features/traces/TracesTable.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "web/src/features/tracing-tables/observations/ObservationsTable.tsx",
+   "title": "`web/src/features/tracing-tables/observations/ObservationsTable.tsx` is long: it has 1737 lines, more than 1500",
+   "at": "web/src/features/tracing-tables/observations/ObservationsTable.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "web/src/features/v4-migration/V4MigrationContent.clienttest.tsx",
+   "title": "`web/src/features/v4-migration/V4MigrationContent.clienttest.tsx` is long: it has 1513 lines, more than 1500",
+   "at": "web/src/features/v4-migration/V4MigrationContent.clienttest.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "web/src/features/v4-migration/V4MigrationContent.tsx",
+   "title": "`web/src/features/v4-migration/V4MigrationContent.tsx` is long: it has 1690 lines, more than 1500",
+   "at": "web/src/features/v4-migration/V4MigrationContent.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "web/src/features/widgets/components/WidgetForm.tsx",
+   "title": "`web/src/features/widgets/components/WidgetForm.tsx` is long: it has 1629 lines, more than 1500",
+   "at": "web/src/features/widgets/components/WidgetForm.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "web/src/pages/api/public/otel/otlp-proto/generated/root.ts",
+   "title": "`web/src/pages/api/public/otel/otlp-proto/generated/root.ts` is long: it has 10790 lines, more than 1500",
+   "at": "web/src/pages/api/public/otel/otlp-proto/generated/root.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "web/src/utils/sentryFilters.clienttest.ts",
+   "title": "`web/src/utils/sentryFilters.clienttest.ts` is long: it has 2576 lines, more than 1500",
+   "at": "web/src/utils/sentryFilters.clienttest.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "worker/src/features/evaluation/evalService.ts",
+   "title": "`worker/src/features/evaluation/evalService.ts` is long: it has 1615 lines, more than 1500",
+   "at": "worker/src/features/evaluation/evalService.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "worker/src/features/in-app-agent/runtime/agent.ts",
+   "title": "`worker/src/features/in-app-agent/runtime/agent.ts` is long: it has 1522 lines, more than 1500",
+   "at": "worker/src/features/in-app-agent/runtime/agent.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "worker/src/queues/coreDataS3ExportQueue.ts",
+   "title": "`worker/src/queues/coreDataS3ExportQueue.ts` is long: it has 1743 lines, more than 1500",
+   "at": "worker/src/queues/coreDataS3ExportQueue.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "worker/src/services/IngestionService/index.ts",
+   "title": "`worker/src/services/IngestionService/index.ts` is long: it has 1770 lines, more than 1500",
+   "at": "worker/src/services/IngestionService/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/shared/src/domain <-> packages/shared/src/features/batchAction <-> packages/shared/src/features/evals <-> packages/shared/src/features/filters <-> packages/shared/src/features/inAppAgent <-> packages/shared/src/features/memberships <-> packages/shared/src/features/monitors <-> packages/shared/src/features/monitors/scheduler <-> packages/shared/src/features/monitors/service <-> packages/shared/src/features/pagerduty <-> packages/shared/src/features/prompts <-> packages/shared/src/features/query <-> packages/shared/src/features/rbac <-> packages/shared/src/features/scoreConfigs <-> packages/shared/src/features/scores/interfaces/api/v3 <-> packages/shared/src/features/skills <-> packages/shared/src/in-app-agent <-> packages/shared/src/in-app-agent/server <-> packages/shared/src/interfaces <-> packages/shared/src/query-ast <-> packages/shared/src/server <-> packages/shared/src/server/auth <-> packages/shared/src/server/cache <-> packages/shared/src/server/clickhouse <-> packages/shared/src/server/datasets <-> packages/shared/src/server/ee/bedrockRoleAuth <-> packages/shared/src/server/ee/storageRoleAuth <-> packages/shared/src/server/evals <-> packages/shared/src/server/ingestion <-> packages/shared/src/server/instrumentation <-> packages/shared/src/server/llm <-> packages/shared/src/server/llm/ai-sdk/providers <-> packages/shared/src/server/media <-> packages/shared/src/server/normalized-io <-> packages/shared/src/server/notifications <-> packages/shared/src/server/otel <-> packages/shared/src/server/outbound-url <-> packages/shared/src/server/pricing-tiers <-> packages/shared/src/server/queries <-> packages/shared/src/server/queries/clickhouse-sql <-> packages/shared/src/server/queries/postgres-sql <-> packages/shared/src/server/query-ast <-> packages/shared/src/server/redis <-> packages/shared/src/server/repositories <-> packages/shared/src/server/s3 <-> packages/shared/src/server/services <-> packages/shared/src/server/services/DatasetService <-> packages/shared/src/server/services/LLMApiKeys <-> packages/shared/src/server/services/email/blobStorageExportFailed <-> packages/shared/src/server/services/email/evaluatorBlocked <-> packages/shared/src/server/services/email/integrationExportFailed <-> packages/shared/src/server/services/email/posthogExportFailed <-> packages/shared/src/server/tableMappings <-> packages/shared/src/server/topics <-> packages/shared/src/server/transcript <-> packages/shared/src/server/utils <-> packages/shared/src/server/webhooks <-> packages/shared/src/tableDefinitions <-> packages/shared/src/topics <-> packages/shared/src/utils",
+   "title": "60 modules import each other; 76 imports go against the layers",
+   "at": "packages/shared/src/domain/automations.ts",
+   "notes": [
+    "upward import: packages/shared/src/domain/automations.ts -> packages/shared/src/features/pagerduty/types.ts",
+    "upward import: packages/shared/src/domain/session-views.ts -> packages/shared/src/features/filters/sessionTraceFilters.ts",
+    "upward import: packages/shared/src/features/evals/observationForEval.ts -> packages/shared/src/server/ingestion/types.ts",
+    "upward import: packages/shared/src/features/rbac/roleAssignmentService.ts -> packages/shared/src/server/auth/apiKeys.ts",
+    "upward import: packages/shared/src/in-app-agent/index.ts -> packages/shared/src/features/inAppAgent/types.ts",
+    "upward import: packages/shared/src/interfaces/customLLMProviderConfigSchemas.ts -> packages/shared/src/domain/storage-role-auth.ts",
+    "upward import: packages/shared/src/server/clickhouse/schemaUtils.ts -> packages/shared/src/server/ingestion/types.ts",
+    "upward import: packages/shared/src/server/clickhouse/queryTracking.ts -> packages/shared/src/server/repositories/clickhouse.ts",
+    "upward import: packages/shared/src/server/ingestion/processEventBatch.ts -> packages/shared/src/server/s3/index.ts",
+    "upward import: packages/shared/src/server/llm/internalTraceEvents.ts -> packages/shared/src/features/skills/trace.ts",
+    "upward import: packages/shared/src/server/llm/mediaMessages.ts -> packages/shared/src/server/media/getMediaDownloadUrl.ts",
+    "upward import: packages/shared/src/server/llm/mediaMessages.ts -> packages/shared/src/server/s3/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/shared/src/utils ◀ packages/shared/src/server/pricing-tiers ◀ packages/shared/src/server/services/DatasetService ◀ packages/shared/src/server/services/email/evaluatorBlocked ◀ packages/shared/src/server/services/email/integrationExportFailed ◀ packages/shared/src/server/services/email/blobStorageExportFailed ◀ packages/shared/src/server/services/email/posthogExportFailed ◀ packages/shared/src/interfaces ◀ packages/shared/src/features/monitors/service ◀ packages/shared/src/query-ast ◀ packages/shared/src/server/queries ◀ packages/shared/src/server/queries/clickhouse-sql ◀ packages/shared/src/domain ◀ packages/shared/src/features/scoreConfigs ◀ packages/shared/src/features/scores/interfaces/api/v3 ◀ packages/shared/src/server/ee/storageRoleAuth ◀ packages/shared/src/server/ee/bedrockRoleAuth ◀ packages/shared/src/server/utils ◀ packages/shared/src/server/normalized-io ◀ packages/shared/src/server/queries/postgres-sql ◀ packages/shared/src/server/query-ast ◀ packages/shared/src/server/transcript ◀ packages/shared/src/server/clickhouse ◀ packages/shared/src/server/instrumentation ◀ packages/shared/src/server/cache ◀ packages/shared/src/tableDefinitions ◀ packages/shared/src/features/batchAction ◀ packages/shared/src/features/evals ◀ packages/shared/src/features/query ◀ packages/shared/src/features/monitors/scheduler ◀ packages/shared/src/topics ◀ packages/shared/src/server/outbound-url ◀ packages/shared/src/server/llm/ai-sdk/providers ◀ packages/shared/src/server/webhooks ◀ packages/shared/src/server/llm ◀ packages/shared/src/features/filters ◀ packages/shared/src/features/prompts ◀ packages/shared/src/features/skills ◀ packages/shared/src/server ◀ packages/shared/src/server/services/LLMApiKeys ◀ packages/shared/src/server/tableMappings ◀ packages/shared/src/server/redis ◀ packages/shared/src/server/ingestion ◀ packages/shared/src/server/repositories ◀ packages/shared/src/server/datasets ◀ packages/shared/src/features/rbac ◀ packages/shared/src/server/auth ◀ packages/shared/src/features/memberships ◀ packages/shared/src/in-app-agent ◀ packages/shared/src/features/inAppAgent ◀ packages/shared/src/server/services ◀ packages/shared/src/server/notifications ◀ packages/shared/src/server/s3 ◀ packages/shared/src/server/media ◀ packages/shared/src/server/otel ◀ packages/shared/src/server/topics ◀ packages/shared/src/server/evals ◀ packages/shared/src/in-app-agent/server ◀ packages/shared/src/features/monitors ◀ packages/shared/src/features/pagerduty"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "web/src/components <-> web/src/components/BaseUrlPicker <-> web/src/components/ChatMessages <-> web/src/components/ChatMessages/messageSearch <-> web/src/components/MarkdownRenderCharacterLimitProvider <-> web/src/components/MediaTag <-> web/src/components/ModelParameters <-> web/src/components/ObservabilityEntityDetailHeader <-> web/src/components/ObservabilityEntityDetailHeader/fns <-> web/src/components/OrganizationDropdownMenu <-> web/src/components/ProjectDropdownMenu <-> web/src/components/ScoreBadge <-> web/src/components/TableCard <-> web/src/components/TextActionButton <-> web/src/components/design-system/AsyncMultiSelectTagInput <-> web/src/components/design-system/AsyncSelectInput <-> web/src/components/design-system/Avatar <-> web/src/components/design-system/Badge <-> web/src/components/design-system/Button <-> web/src/components/design-system/Checkbox <-> web/src/components/design-system/CodeSection <-> web/src/components/design-system/Codeblock <-> web/src/components/design-system/ConfirmationDialogController <-> web/src/components/design-system/ControlledDropdownMenu <-> web/src/components/design-system/ControlledHoverCard <-> web/src/components/design-system/CopyInput <-> web/src/components/design-system/CustomTooltip <-> web/src/components/design-system/DataCard <-> web/src/components/design-system/DateRangeInput <-> web/src/components/design-system/Dialog <-> web/src/components/design-system/DisabledActionTooltip <-> web/src/components/design-system/DropdownMenu <-> web/src/components/design-system/Dropzone <-> web/src/components/design-system/ExpandableContentPeek <-> web/src/components/design-system/FeatureReleaseStatus <-> web/src/components/design-system/FloatingController <-> web/src/components/design-system/Form <-> web/src/components/design-system/HoverCard <-> web/src/components/design-system/HoverCardController <-> web/src/components/design-system/IconButton <-> web/src/components/design-system/Input <-> web/src/components/design-system/KeyboardShortcut <-> web/src/components/design-system/LabelList <-> web/src/components/design-system/LangfuseLogo <-> web/src/components/design-system/LangfuseWordmark <-> web/src/components/design-system/Metric <-> web/src/components/design-system/MultiSelectInput <-> web/src/components/design-system/MultiSelectTagInput <-> web/src/components/design-system/OverflowList <-> web/src/components/design-system/PaginationBar <-> web/src/components/design-system/PasswordInput <-> web/src/components/design-system/QueryInput <-> web/src/components/design-system/QueryTokens <-> web/src/components/design-system/SearchInput <-> web/src/components/design-system/SelectDropdown <-> web/src/components/design-system/SelectInput <-> web/src/components/design-system/SortableList <-> web/src/components/design-system/Stepper <-> web/src/components/design-system/Switch <-> web/src/components/design-system/SwitchInput <-> web/src/components/design-system/TabBar <-> web/src/components/design-system/Tabs <-> web/src/components/design-system/Tooltip <-> web/src/components/design-system/charts/AreaChart <-> web/src/components/design-system/charts/BarChart <-> web/src/components/design-system/charts/GroupedBarChart <-> web/src/components/design-system/charts/HistogramChart <-> web/src/components/design-system/charts/HorizontalBarChart <-> web/src/components/design-system/charts/LineChart <-> web/src/components/design-system/charts/PieChart <-> web/src/components/design-system/charts/StackedBarChart <-> web/src/components/design-system/charts/ValueChart <-> web/src/components/design-system/charts/internal/VisualizationFrame <-> web/src/components/design-system/internal/InputControl <-> web/src/components/design-system/internal/InputDropdown <-> web/src/components/design-system/internal/QueryInput/fns <-> web/src/components/design-system/internal/charts <-> web/src/components/design-system/table <-> web/src/components/design-system/table/columns <-> web/src/components/design-system/table/components/IOTableCell <-> web/src/components/design-system/table/components/UserTableCell <-> web/src/components/editor <-> web/src/components/layouts <-> web/src/components/magicui <-> web/src/components/metric-strip <-> web/src/components/nav <-> web/src/components/nav/AppSidebar <-> web/src/components/onboarding <-> web/src/components/table <-> web/src/components/table/data-table-multi-select-actions <-> web/src/components/table/hooks <-> web/src/components/table/peek <-> web/src/components/table/peek/TablePeekViewSessionDetail <-> web/src/components/table/peek/hooks <-> web/src/components/table/table-view-presets/components <-> web/src/components/table/table-view-presets/hooks <-> web/src/components/ui <-> web/src/components/ui/StatusBadge <-> web/src/components/ui/media <-> web/src/ee/features/access-audit-log/components <-> web/src/ee/features/access-audit-log/hooks <-> web/src/ee/features/access-audit-log/server <-> web/src/ee/features/admin-api/server <-> web/src/ee/features/audit-log-viewer <-> web/src/ee/features/billing/components <-> web/src/ee/features/billing/server <-> web/src/ee/features/billing/server/chb <-> web/src/ee/features/billing/utils <-> web/src/ee/features/external-media-storage <-> web/src/ee/features/external-media-storage/components/ExternalMediaStorageIntegrationCard <-> web/src/ee/features/external-media-storage/hooks <-> web/src/ee/features/external-media-storage/server <-> web/src/ee/features/multi-tenant-sso <-> web/src/ee/features/multi-tenant-sso/server <-> web/src/ee/features/sso-settings/components <-> web/src/ee/features/storage-role-auth/components <-> web/src/ee/features/ui-customization <-> web/src/ee/features/verified-domains/components <-> web/src/ee/features/verified-domains/server <-> web/src/features/account <-> web/src/features/ai-gateway/components/ConnectionTestStatus <-> web/src/features/ai-gateway/components/CreateGatewayApiKeyDialogController <-> web/src/features/ai-gateway/components/GatewayAnalyticsPage <-> web/src/features/ai-gateway/components/GatewayAnalyticsPage/components/GatewayAnalyticsFilter <-> web/src/features/ai-gateway/components/GatewayAnalyticsPage/components/GatewayAnalyticsTitleFilters <-> web/src/features/ai-gateway/components/GatewayAnalyticsPage/fns <-> web/src/features/ai-gateway/components/GatewayAnalyticsPage/hooks <-> web/src/features/ai-gateway/components/GatewayApiKeysPage <-> web/src/features/ai-gateway/components/GatewayApiKeysPage/components/ConnectedGatewayApiKeyDialog <-> web/src/features/ai-gateway/components/GatewayApiKeysPage/components/GatewayApiKeyDialog <-> web/src/features/ai-gateway/components/GatewayApiKeysPage/components/GatewayApiKeyMetadataField <-> web/src/features/ai-gateway/components/GatewayApiKeysPage/components/GatewayApiKeyModelsField <-> web/src/features/ai-gateway/components/GatewayApiKeysPage/components/GatewayApiKeysHeaderActions <-> web/src/features/ai-gateway/components/GatewayApiKeysPage/components/GeneratedKeyContent <-> web/src/features/ai-gateway/components/GatewayApiKeysPage/components/GeneratedKeyContent/components <-> web/src/features/ai-gateway/components/GatewayApiKeysPage/components/SetupInstructions <-> web/src/features/ai-gateway/components/GatewayApiKeysPage/components/SetupInstructions/components <-> web/src/features/ai-gateway/components/GatewayApiKeysPage/components/TeamInviteDialogController <-> web/src/features/ai-gateway/components/GatewayApiKeysPage/components/UsageInstructionsDialogController <-> web/src/features/ai-gateway/components/GatewayBudgetsPage <-> web/src/features/ai-gateway/components/GatewayBudgetsPage/components/GatewayBudgetDialog <-> web/src/features/ai-gateway/components/GatewayBudgetsPage/components/GatewayBudgetsHeaderActions <-> web/src/features/ai-gateway/components/GatewayBudgetsPage/components/GatewayOrganizationBudgetDialogController <-> web/src/features/ai-gateway/components/GatewayBudgetsPage/fns <-> web/src/features/ai-gateway/components/GatewayBudgetsPage/hooks <-> web/src/features/ai-gateway/components/GatewayBudgetsPage/stores <-> web/src/features/ai-gateway/components/GatewayCreateFirstKeyPlaceholder <-> web/src/features/ai-gateway/components/GatewayFanOutDiagram <-> web/src/features/ai-gateway/components/GatewayGuardrailDialogController <-> web/src/features/ai-gateway/components/GatewayGuardrailsHeaderActions <-> web/src/features/ai-gateway/components/GatewayGuardrailsPage <-> web/src/features/ai-gateway/components/GatewayLaunch <-> web/src/features/ai-gateway/components/GatewayModelsPage <-> web/src/features/ai-gateway/components/GatewayModelsPage/components/GatewayProvidersHeaderActions <-> web/src/features/ai-gateway/components/GatewayModelsPage/fns <-> web/src/features/ai-gateway/components/GatewayNotDeployedNotice <-> web/src/features/ai-gateway/components/GatewayNotSetUpNotice <-> web/src/features/ai-gateway/components/GatewayOverviewPage <-> web/src/features/ai-gateway/components/GatewayOverviewPage/components/GatewayIngestionHeaderAction <-> web/src/features/ai-gateway/components/GatewayPlaceholder <-> web/src/features/ai-gateway/components/GatewayRoutesCell <-> web/src/features/ai-gateway/components/GatewaySetupPage/components/IngestionDialogController <-> web/src/features/ai-gateway/components/GatewaySetupPage/components/ProviderDialogController <-> web/src/features/ai-gateway/components/GatewaySetupPage/fns <-> web/src/features/ai-gateway/components/GatewaySetupPage/hooks <-> web/src/features/ai-gateway/components/GatewaySpendBudgetField <-> web/src/features/ai-gateway/components/GatewaySpendBudgetStatusDot <-> web/src/features/ai-gateway/fns <-> web/src/features/ai-gateway/hooks <-> web/src/features/ai-gateway/server <-> web/src/features/ai-gateway/server/apiKey <-> web/src/features/ai-gateway/server/auth <-> web/src/features/ai-gateway/server/config <-> web/src/features/ai-gateway/server/guardrails <-> web/src/features/ai-gateway/server/provider/connection <-> web/src/features/ai-gateway/server/provider/models <-> web/src/features/ai-gateway/server/provider/models/adapters <-> web/src/features/ai-gateway/server/resolve <-> web/src/features/ai-gateway/server/routing <-> web/src/features/ai-gateway/server/spendLimits <-> web/src/features/ai-gateway/server/team <-> web/src/features/ai-gateway/stores <-> web/src/features/ai-gateway/types <-> web/src/features/analytics-integrations/components <-> web/src/features/annotation-queues/components <-> web/src/features/annotation-queues/components/shared <-> web/src/features/annotation-queues/hooks <-> web/src/features/annotation-queues/server <-> web/src/features/apiKey <-> web/src/features/apiKey/components/ApiKeyExpirationInput <-> web/src/features/audit-logs/server <-> web/src/features/auth <-> web/src/features/auth-credentials/lib <-> web/src/features/auth-credentials/server <-> web/src/features/auth/lib <-> web/src/features/auth/server <-> web/src/features/automations/components <-> web/src/features/automations/hooks <-> web/src/features/automations/server <-> web/src/features/background-migrations/server <-> web/src/features/batch-actions/components <-> web/src/features/batch-actions/components/AddObservationsToDatasetDialog <-> web/src/features/batch-actions/components/RunEvaluationDialog <-> web/src/features/batch-actions/server <-> web/src/features/batch-exports/components <-> web/src/features/batch-exports/server <-> web/src/features/blobstorage-integration <-> web/src/features/chart-view <-> web/src/features/chart-view/components <-> web/src/features/chart-view/lib <-> web/src/features/cloud-status-notification/components <-> web/src/features/cloud-status-notification/server <-> web/src/features/column-visibility/hooks <-> web/src/features/command-k-menu <-> web/src/features/comments <-> web/src/features/comments/components <-> web/src/features/comments/hooks <-> web/src/features/dashboard/components <-> web/src/features/dashboard/hooks <-> web/src/features/dashboard/lib <-> web/src/features/dashboard/server <-> web/src/features/dashboard/utils <-> web/src/features/datasets/components <-> web/src/features/datasets/constants <-> web/src/features/datasets/contexts <-> web/src/features/datasets/hooks <-> web/src/features/datasets/server <-> web/src/features/datasets/utils <-> web/src/features/developer-tools/components <-> web/src/features/evals <-> web/src/features/evals/components <-> web/src/features/evals/constants <-> web/src/features/evals/hooks <-> web/src/features/evals/server <-> web/src/features/evals/utils <-> web/src/features/evals/v2/components/Evaluators/JudgeModelPicker <-> web/src/features/evals/v2/components/Evaluators/Testing/components/EvaluatorSampleDetail <-> web/src/features/evals/v2/components/Evaluators/Testing/components/RuleSampleObservationSelector <-> web/src/features/evals/v2/components/Evaluators/Testing/components/SampleObservationSelectorBase <-> web/src/features/evals/v2/components/Evaluators/Testing/components/SampleObservationSelectorBase/components <-> web/src/features/evals/v2/components/Evaluators/Testing/components/SampleObservationSelectorBase/components/ObservationFilterBuilder <-> web/src/features/evals/v2/components/Evaluators/Testing/components/SampleObservationSelectorBase/fns <-> web/src/features/evals/v2/components/Evaluators/Testing/components/SectionHeader <-> web/src/features/evals/v2/components/Rules/EvaluatorAssignmentsEditor <-> web/src/features/evals/v2/components/Rules/EvaluatorMappingRow <-> web/src/features/evals/v2/components/Rules/RuleSetup/components <-> web/src/features/evals/v2/components/VariableMapping <-> web/src/features/evals/v2/constants <-> web/src/features/evals/v2/fns <-> web/src/features/evals/v2/fns/evaluators <-> web/src/features/evals/v2/fns/rules <-> web/src/features/evals/v2/fns/templateGallery <-> web/src/features/evals/v2/fns/variableMapping <-> web/src/features/evals/v2/hooks <-> web/src/features/evals/v2/server/evaluators <-> web/src/features/evals/v2/server/rules <-> web/src/features/evals/v2/store/evaluatorSetupStore <-> web/src/features/evals/v2/utils <-> web/src/features/events/actions <-> web/src/features/events/components <-> web/src/features/events/config <-> web/src/features/events/hooks <-> web/src/features/events/lib <-> web/src/features/events/server <-> web/src/features/experiments/components <-> web/src/features/experiments/components/filters <-> web/src/features/experiments/components/table <-> web/src/features/experiments/config <-> web/src/features/experiments/constants <-> web/src/features/experiments/fns <-> web/src/features/experiments/hooks <-> web/src/features/experiments/lib <-> web/src/features/experiments/server <-> web/src/features/experiments/utils <-> web/src/features/feature-flags/components <-> web/src/features/feature-flags/hooks <-> web/src/features/feature-previews/components <-> web/src/features/filters/components <-> web/src/features/filters/config <-> web/src/features/filters/hooks <-> web/src/features/filters/lib <-> web/src/features/folders/components <-> web/src/features/global-time-range <-> web/src/features/in-app-agent/components <-> web/src/features/in-app-agent/fns <-> web/src/features/in-app-agent/lib <-> web/src/features/in-app-agent/server <-> web/src/features/llm-api-key <-> web/src/features/llm-api-key/components/AnthropicModelFamilyCheckbox <-> web/src/features/llm-api-key/components/BedrockRoleSetupInstructions <-> web/src/features/llm-api-key/server <-> web/src/features/llm-schemas/server <-> web/src/features/llm-tools/server <-> web/src/features/mcp/core <-> web/src/features/metrics/components <-> web/src/features/mixpanel-integration <-> web/src/features/models/ModelDefinitionsTable <-> web/src/features/models/components <-> web/src/features/models/components/PricingSection <-> web/src/features/models/components/UpsertModelFormDialog <-> web/src/features/models/components/test-match <-> web/src/features/models/hooks <-> web/src/features/models/server <-> web/src/features/natural-language-filters/server <-> web/src/features/navigate-detail-pages <-> web/src/features/notifications <-> web/src/features/notifications/components <-> web/src/features/notifications/hooks <-> web/src/features/onboarding/lib <-> web/src/features/onboarding/server <-> web/src/features/organization-usage/components <-> web/src/features/organization-usage/server <-> web/src/features/organizations <-> web/src/features/organizations/components <-> web/src/features/organizations/hooks <-> web/src/features/organizations/server <-> web/src/features/playground/page/components <-> web/src/features/playground/page/context <-> web/src/features/playground/page/hooks <-> web/src/features/posthog-integration <-> web/src/features/projects <-> web/src/features/projects/components <-> web/src/features/projects/components/IntegrationCardHeader <-> web/src/features/projects/server <-> web/src/features/prompts/components <-> web/src/features/prompts/constants <-> web/src/features/prompts/server/actions <-> web/src/features/prompts/server/routers <-> web/src/features/prompts/server/utils <-> web/src/features/public-api/components <-> web/src/features/public-api/components/LLMApiKeySettingsTable <-> web/src/features/public-api/hooks <-> web/src/features/public-api/server <-> web/src/features/public-api/types <-> web/src/features/rbac/components <-> web/src/features/rbac/components/MembersSettingsTable <-> web/src/features/rbac/components/MembershipInvitesSettingsTable <-> web/src/features/rbac/server <-> web/src/features/score-analytics/lib <-> web/src/features/score-analytics/server <-> web/src/features/score-configs/ScoreConfigsTable <-> web/src/features/score-configs/components <-> web/src/features/scores/actions <-> web/src/features/scores/adapters <-> web/src/features/scores/components <-> web/src/features/scores/constants <-> web/src/features/scores/hooks <-> web/src/features/sdk-version/hooks <-> web/src/features/search-bar/components <-> web/src/features/search-bar/hooks <-> web/src/features/search-bar/lib <-> web/src/features/search-bar/lib/fns <-> web/src/features/search-bar/server <-> web/src/features/search-bar/store <-> web/src/features/sessions <-> web/src/features/sessions/SessionCustomizationDialog <-> web/src/features/sessions/SessionHeaderMetricsControl <-> web/src/features/sessions/fns <-> web/src/features/sessions/hooks <-> web/src/features/sessions/server <-> web/src/features/settings <-> web/src/features/setup/components <-> web/src/features/skills/constants <-> web/src/features/skills/server <-> web/src/features/slack/hooks <-> web/src/features/slack/server <-> web/src/features/support-chat <-> web/src/features/support-chat/trpc <-> web/src/features/table/components <-> web/src/features/table/hooks <-> web/src/features/table/server <-> web/src/features/tag/components <-> web/src/features/theming <-> web/src/features/topics <-> web/src/features/topics/server <-> web/src/features/topics/trace <-> web/src/features/traces <-> web/src/features/traces/components <-> web/src/features/traces/components/AdvancedJsonViewer/lazy/react <-> web/src/features/traces/components/ConnectedSessionScopeActions <-> web/src/features/traces/components/IOPreview <-> web/src/features/traces/components/ObservationDetailView/components <-> web/src/features/traces/contexts <-> web/src/features/traces/fns <-> web/src/features/traces/hooks <-> web/src/features/traces/parsers <-> web/src/features/traces/state <-> web/src/features/tracing-tables/observations <-> web/src/features/v4-migration <-> web/src/features/v4-migration/hooks <-> web/src/features/v4-migration/server <-> web/src/features/v4/server <-> web/src/features/version-update <-> web/src/features/web-callouts <-> web/src/features/web-callouts/components <-> web/src/features/web-callouts/server <-> web/src/features/widgets <-> web/src/features/widgets/chart-library <-> web/src/features/widgets/components <-> web/src/features/widgets/fns <-> web/src/features/widgets/utils <-> web/src/hooks <-> web/src/server <-> web/src/server/api <-> web/src/server/utils <-> web/src/utils <-> web/src/workers",
+   "title": "407 modules import each other; 288 imports go against the layers",
+   "at": "web/src/components/usePublishObject.ts",
+   "notes": [
+    "upward import: web/src/components/usePublishObject.ts -> web/src/features/events/hooks/useReadPath.ts",
+    "upward import: web/src/components/EntityTitle.tsx -> web/src/features/traces/components/ObservationLevelBadge.tsx",
+    "upward import: web/src/components/design-system/table/columns/createTokenUsageTableColumn.tsx -> web/src/features/traces/components/BreakdownTooltip.tsx",
+    "upward import: web/src/components/editor/PromptLinkingEditor.tsx -> web/src/features/prompts/components/PromptSelectionDialog.tsx",
+    "upward import: web/src/components/layouts/app-shell-chrome.clienttest.tsx -> web/src/components/nav/AppSidebar/AppSidebar.tsx",
+    "upward import: web/src/components/layouts/breadcrumb.tsx -> web/src/features/projects/hooks.ts",
+    "upward import: web/src/components/layouts/routes.tsx -> web/src/features/events/components/V4SidebarToggle.tsx",
+    "upward import: web/src/components/layouts/routes.tsx -> web/src/features/command-k-menu/CommandMenuProvider.tsx",
+    "upward import: web/src/components/layouts/routes.tsx -> web/src/features/cloud-status-notification/components/CloudStatusMenu.tsx",
+    "upward import: web/src/components/layouts/routes.tsx -> web/src/features/ai-gateway/hooks/useGatewayKeyReminder.ts",
+    "upward import: web/src/components/table/DataTableAIFilters.tsx -> web/src/features/projects/hooks.ts",
+    "upward import: web/src/components/table/DataTableAIFilters.tsx -> web/src/features/organizations/components/AIFeaturesDisabledNotice.tsx"
+   ],
+   "body": [
+    "layers, lowest first: web/src/utils ◀ web/src/components/TextActionButton ◀ web/src/components/design-system/Badge ◀ web/src/components/ScoreBadge ◀ web/src/components/design-system/Button ◀ web/src/components/design-system/Checkbox ◀ web/src/components/design-system/Dropzone ◀ web/src/components/design-system/ExpandableContentPeek ◀ web/src/components/design-system/FeatureReleaseStatus ◀ web/src/components/design-system/IconButton ◀ web/src/components/design-system/LangfuseWordmark ◀ web/src/components/design-system/LangfuseLogo ◀ web/src/components/design-system/Metric ◀ web/src/components/design-system/OverflowList ◀ web/src/components/design-system/QueryTokens ◀ web/src/components/design-system/SortableList ◀ web/src/components/design-system/Switch ◀ web/src/components/design-system/SwitchInput ◀ web/src/components/design-system/charts/ValueChart ◀ web/src/components/design-system/internal/InputControl ◀ web/src/components/design-system/CopyInput ◀ web/src/components/design-system/Input ◀ web/src/components/design-system/DateRangeInput ◀ web/src/components/design-system/PasswordInput ◀ web/src/components/design-system/internal/QueryInput/fns ◀ web/src/components/magicui ◀ web/src/components/metric-strip ◀ web/src/components/ui/StatusBadge ◀ web/src/ee/features/external-media-storage/hooks ◀ web/src/features/ai-gateway/components/ConnectionTestStatus ◀ web/src/features/ai-gateway/components/GatewayFanOutDiagram ◀ web/src/features/ai-gateway/components/GatewayPlaceholder ◀ web/src/features/ai-gateway/components/GatewayNotDeployedNotice ◀ web/src/features/ai-gateway/components/GatewaySpendBudgetStatusDot ◀ web/src/features/apiKey ◀ web/src/features/automations/hooks ◀ web/src/features/chart-view ◀ web/src/features/dashboard/lib ◀ web/src/features/evals/utils ◀ web/src/features/evals/v2/components/Evaluators/Testing/components/SectionHeader ◀ web/src/features/evals/v2/fns ◀ web/src/features/evals/v2/fns/variableMapping ◀ web/src/features/evals/v2/components/VariableMapping ◀ web/src/features/evals/v2/fns/evaluators ◀ web/src/features/evals/v2/fns/rules ◀ web/src/features/evals/v2/store/evaluatorSetupStore ◀ web/src/features/events/lib ◀ web/src/features/global-time-range ◀ web/src/features/in-app-agent/fns ◀ web/src/features/llm-api-key ◀ web/src/features/notifications/hooks ◀ web/src/features/onboarding/lib ◀ web/src/features/projects/components/IntegrationCardHeader ◀ web/src/features/score-analytics/lib ◀ web/src/features/scores/adapters ◀ web/src/features/sdk-version/hooks ◀ web/src/features/theming ◀ web/src/features/traces/components/AdvancedJsonViewer/lazy/react ◀ web/src/features/widgets/utils ◀ web/src/features/dashboard/utils ◀ web/src/server/utils ◀ web/src/components/ui ◀ web/src/components/MarkdownRenderCharacterLimitProvider ◀ web/src/components/design-system/SearchInput ◀ web/src/components/table/data-table-multi-select-actions ◀ web/src/features/ai-gateway/components/GatewayApiKeysPage/components/SetupInstructions ◀ web/src/features/analytics-integrations/components ◀ web/src/features/evals/v2/components/Evaluators/JudgeModelPicker ◀ web/src/features/folders/components ◀ web/src/features/models/components/PricingSection ◀ web/src/hooks ◀ web/src/components/design-system/FloatingController ◀ web/src/components/design-system/CustomTooltip ◀ web/src/components/design-system/HoverCardController ◀ web/src/components/design-system/ControlledHoverCard ◀ web/src/components/MediaTag ◀ web/src/components/design-system/HoverCard ◀ web/src/components/design-system/KeyboardShortcut ◀ web/src/components/design-system/LabelList ◀ web/src/components/design-system/Tooltip ◀ web/src/components/design-system/Avatar ◀ web/src/components/design-system/CodeSection ◀ web/src/components/design-system/ControlledDropdownMenu ◀ web/src/components/OrganizationDropdownMenu ◀ web/src/components/design-system/DisabledActionTooltip ◀ web/src/components/design-system/Dialog ◀ web/src/components/design-system/ConfirmationDialogController ◀ web/src/components/design-system/DropdownMenu ◀ web/src/components/ProjectDropdownMenu ◀ web/src/components/design-system/QueryInput ◀ web/src/components/design-system/Stepper ◀ web/src/components/design-system/internal/InputDropdown ◀ web/src/components/design-system/AsyncMultiSelectTagInput ◀ web/src/components/design-system/AsyncSelectInput ◀ web/src/components/design-system/MultiSelectInput ◀ web/src/components/design-system/MultiSelectTagInput ◀ web/src/components/design-system/SelectDropdown ◀ web/src/components/design-system/Codeblock ◀ web/src/components/design-system/SelectInput ◀ web/src/components/BaseUrlPicker ◀ web/src/components/design-system/Form ◀ web/src/components/design-system/PaginationBar ◀ web/src/components/design-system/Tabs ◀ web/src/components/design-system/TabBar ◀ web/src/components/design-system/internal/charts ◀ web/src/components/design-system/charts/AreaChart ◀ web/src/components/design-system/charts/BarChart ◀ web/src/components/design-system/charts/GroupedBarChart ◀ web/src/components/design-system/charts/HistogramChart ◀ web/src/components/design-system/charts/HorizontalBarChart ◀ web/src/components/design-system/charts/LineChart ◀ web/src/components/design-system/charts/PieChart ◀ web/src/components/design-system/charts/StackedBarChart ◀ web/src/components/design-system/charts/internal/VisualizationFrame ◀ web/src/components/design-system/DataCard ◀ web/src/components/design-system/table/components/UserTableCell ◀ web/src/components/table/hooks ◀ web/src/components/ui/media ◀ web/src/components/design-system/table/components/IOTableCell ◀ web/src/ee/features/storage-role-auth/components ◀ web/src/features/ai-gateway/components/GatewayApiKeysPage/components/GatewayApiKeyMetadataField ◀ web/src/features/ai-gateway/components/GatewayApiKeysPage/components/GeneratedKeyContent ◀ web/src/features/ai-gateway/components/GatewayApiKeysPage/components/GeneratedKeyContent/components ◀ web/src/features/ai-gateway/components/GatewayApiKeysPage/components/SetupInstructions/components ◀ web/src/features/ai-gateway/components/GatewayApiKeysPage/components/UsageInstructionsDialogController ◀ web/src/features/ai-gateway/components/GatewayRoutesCell ◀ web/src/features/ai-gateway/components/GatewaySpendBudgetField ◀ web/src/features/ai-gateway/fns ◀ web/src/features/ai-gateway/components/GatewayApiKeysPage/components/GatewayApiKeyModelsField ◀ web/src/features/ai-gateway/components/GatewayApiKeysPage/components/GatewayApiKeyDialog ◀ web/src/features/ai-gateway/components/GatewayApiKeysPage/components/TeamInviteDialogController ◀ web/src/features/ai-gateway/components/GatewayBudgetsPage/fns ◀ web/src/features/ai-gateway/components/GatewayModelsPage/fns ◀ web/src/features/ai-gateway/components/GatewaySetupPage/fns ◀ web/src/features/ai-gateway/server/provider/models/adapters ◀ web/src/features/ai-gateway/server/routing ◀ web/src/features/ai-gateway/types ◀ web/src/features/ai-gateway/components/GatewayBudgetsPage/components/GatewayBudgetDialog ◀ web/src/features/apiKey/components/ApiKeyExpirationInput ◀ web/src/features/comments/hooks ◀ web/src/features/comments/components ◀ web/src/features/evals/v2/components/Evaluators/Testing/components/SampleObservationSelectorBase/components ◀ web/src/features/llm-api-key/components/AnthropicModelFamilyCheckbox ◀ web/src/features/llm-api-key/components/BedrockRoleSetupInstructions ◀ web/src/features/sessions/SessionCustomizationDialog ◀ web/src/features/tag/components ◀ web/src/features/widgets/chart-library ◀ web/src/features/ai-gateway/components/GatewayAnalyticsPage/fns ◀ web/src/features/widgets/fns ◀ web/src/workers ◀ web/src/components ◀ web/src/ee/features/external-media-storage/components/ExternalMediaStorageIntegrationCard ◀ web/src/features/ai-gateway/components/GatewayLaunch ◀ web/src/features/column-visibility/hooks ◀ web/src/features/experiments/config ◀ web/src/features/in-app-agent/lib ◀ web/src/features/organization-usage/components ◀ web/src/features/sessions/hooks ◀ web/src/features/table/hooks ◀ web/src/features/notifications ◀ web/src/features/annotation-queues/hooks ◀ web/src/features/datasets/contexts ◀ web/src/features/datasets/utils ◀ web/src/features/events/actions ◀ web/src/features/feature-flags/hooks ◀ web/src/features/playground/page/hooks ◀ web/src/features/rbac/components ◀ web/src/features/scores/hooks ◀ web/src/features/slack/hooks ◀ web/src/features/web-callouts/components ◀ web/src/components/design-system/table/columns ◀ web/src/features/search-bar/lib ◀ web/src/features/datasets/constants ◀ web/src/features/filters/lib ◀ web/src/features/skills/constants ◀ web/src/components/table ◀ web/src/features/ai-gateway/components/GatewayBudgetsPage/stores ◀ web/src/features/ai-gateway/stores ◀ web/src/features/experiments/components/filters ◀ web/src/features/table/components ◀ web/src/features/traces/fns ◀ web/src/features/traces/state ◀ web/src/components/layouts ◀ web/src/components/design-system/table ◀ web/src/components/TableCard ◀ web/src/ee/features/external-media-storage ◀ web/src/ee/features/verified-domains/components ◀ web/src/features/batch-actions/components ◀ web/src/features/batch-exports/components ◀ web/src/features/developer-tools/components ◀ web/src/features/public-api/components/LLMApiKeySettingsTable ◀ web/src/features/rbac/components/MembershipInvitesSettingsTable ◀ web/src/features/topics/trace ◀ web/src/features/web-callouts ◀ web/src/features/events/hooks ◀ web/src/features/navigate-detail-pages ◀ web/src/components/ObservabilityEntityDetailHeader/fns ◀ web/src/features/traces/contexts ◀ web/src/features/comments ◀ web/src/features/evals/hooks ◀ web/src/components/editor ◀ web/src/components/ChatMessages/messageSearch ◀ web/src/features/playground/page/context ◀ web/src/components/ChatMessages ◀ web/src/features/traces/hooks ◀ web/src/components/table/peek/hooks ◀ web/src/features/traces/components/ConnectedSessionScopeActions ◀ web/src/features/traces/components/IOPreview ◀ web/src/features/traces/parsers ◀ web/src/components/table/table-view-presets/hooks ◀ web/src/components/table/table-view-presets/components ◀ web/src/features/evals/v2/constants ◀ web/src/features/evals/v2/components/Evaluators/Testing/components/SampleObservationSelectorBase/fns ◀ web/src/features/evals/v2/fns/templateGallery ◀ web/src/features/evals/v2/hooks ◀ web/src/features/evals/v2/components/Rules/EvaluatorMappingRow ◀ web/src/features/evals/v2/utils ◀ web/src/features/search-bar/store ◀ web/src/features/filters/hooks ◀ web/src/features/experiments/hooks ◀ web/src/features/dashboard/hooks ◀ web/src/features/auth/lib ◀ web/src/features/account ◀ web/src/features/auth-credentials/lib ◀ web/src/features/filters/config ◀ web/src/features/evals/constants ◀ web/src/features/events/config ◀ web/src/features/prompts/constants ◀ web/src/features/scores/constants ◀ web/src/features/search-bar/hooks ◀ web/src/features/ai-gateway/hooks ◀ web/src/features/ai-gateway/components/GatewayAnalyticsPage/hooks ◀ web/src/features/ai-gateway/components/GatewayApiKeysPage/components/ConnectedGatewayApiKeyDialog ◀ web/src/features/ai-gateway/components/CreateGatewayApiKeyDialogController ◀ web/src/features/ai-gateway/components/GatewayApiKeysPage/components/GatewayApiKeysHeaderActions ◀ web/src/features/ai-gateway/components/GatewayBudgetsPage/components/GatewayOrganizationBudgetDialogController ◀ web/src/features/ai-gateway/components/GatewayBudgetsPage/hooks ◀ web/src/features/ai-gateway/components/GatewayBudgetsPage/components/GatewayBudgetsHeaderActions ◀ web/src/features/ai-gateway/components/GatewayGuardrailDialogController ◀ web/src/features/ai-gateway/components/GatewayGuardrailsHeaderActions ◀ web/src/features/ai-gateway/components/GatewaySetupPage/hooks ◀ web/src/features/ai-gateway/components/GatewaySetupPage/components/IngestionDialogController ◀ web/src/features/ai-gateway/components/GatewayOverviewPage/components/GatewayIngestionHeaderAction ◀ web/src/features/organizations/hooks ◀ web/src/features/experiments/fns ◀ web/src/ee/features/billing/utils ◀ web/src/features/search-bar/components ◀ web/src/features/search-bar/lib/fns ◀ web/src/features/datasets/hooks ◀ web/src/features/datasets/components ◀ web/src/features/batch-actions/components/AddObservationsToDatasetDialog ◀ web/src/features/public-api/types ◀ web/src/features/evals/server ◀ web/src/features/experiments/lib ◀ web/src/features/organizations ◀ web/src/ee/features/access-audit-log/hooks ◀ web/src/ee/features/access-audit-log/components ◀ web/src/ee/features/audit-log-viewer ◀ web/src/features/auth ◀ web/src/features/settings ◀ web/src/features/projects ◀ web/src/features/evals ◀ web/src/features/feature-previews/components ◀ web/src/features/feature-flags/components ◀ web/src/features/models/hooks ◀ web/src/features/models/components/test-match ◀ web/src/features/rbac/components/MembersSettingsTable ◀ web/src/features/traces/components ◀ web/src/components/ObservabilityEntityDetailHeader ◀ web/src/components/table/peek/TablePeekViewSessionDetail ◀ web/src/features/evals/v2/components/Evaluators/Testing/components/EvaluatorSampleDetail ◀ web/src/features/evals/v2/components/Evaluators/Testing/components/SampleObservationSelectorBase ◀ web/src/features/evals/v2/components/Evaluators/Testing/components/RuleSampleObservationSelector ◀ web/src/features/sessions/fns ◀ web/src/features/sessions/SessionHeaderMetricsControl ◀ web/src/features/in-app-agent/components ◀ web/src/ee/features/ui-customization ◀ web/src/features/projects/components ◀ web/src/features/public-api/hooks ◀ web/src/features/public-api/components ◀ web/src/components/ModelParameters ◀ web/src/features/playground/page/components ◀ web/src/features/audit-logs/server ◀ web/src/features/mcp/core ◀ web/src/features/experiments/constants ◀ web/src/features/experiments/utils ◀ web/src/features/v4-migration ◀ web/src/features/support-chat ◀ web/src/components/nav ◀ web/src/ee/features/billing/components ◀ web/src/features/v4-migration/hooks ◀ web/src/features/organizations/components ◀ web/src/features/setup/components ◀ web/src/components/onboarding ◀ web/src/features/widgets/components ◀ web/src/features/dashboard/components ◀ web/src/features/experiments/components ◀ web/src/features/filters/components ◀ web/src/features/evals/v2/components/Evaluators/Testing/components/SampleObservationSelectorBase/components/ObservationFilterBuilder ◀ web/src/features/metrics/components ◀ web/src/features/widgets ◀ web/src/features/chart-view/components ◀ web/src/features/chart-view/lib ◀ web/src/features/ai-gateway/server/resolve ◀ web/src/ee/features/billing/server/chb ◀ web/src/features/ai-gateway/server/config ◀ web/src/features/ai-gateway/server/apiKey ◀ web/src/features/public-api/server ◀ web/src/features/prompts/server/utils ◀ web/src/features/prompts/server/actions ◀ web/src/features/evals/v2/server/evaluators ◀ web/src/features/score-configs/components ◀ web/src/features/score-configs/ScoreConfigsTable ◀ web/src/features/ai-gateway/server ◀ web/src/server/api ◀ web/src/ee/features/access-audit-log/server ◀ web/src/ee/features/billing/server ◀ web/src/ee/features/external-media-storage/server ◀ web/src/ee/features/multi-tenant-sso/server ◀ web/src/ee/features/verified-domains/server ◀ web/src/features/automations/server ◀ web/src/features/background-migrations/server ◀ web/src/features/batch-actions/server ◀ web/src/features/batch-exports/server ◀ web/src/features/blobstorage-integration ◀ web/src/features/cloud-status-notification/server ◀ web/src/features/dashboard/server ◀ web/src/features/events/server ◀ web/src/features/experiments/server ◀ web/src/features/llm-api-key/server ◀ web/src/features/llm-schemas/server ◀ web/src/features/llm-tools/server ◀ web/src/features/mixpanel-integration ◀ web/src/features/models/server ◀ web/src/features/natural-language-filters/server ◀ web/src/features/organization-usage/server ◀ web/src/features/organizations/server ◀ web/src/features/posthog-integration ◀ web/src/features/projects/server ◀ web/src/features/onboarding/server ◀ web/src/features/prompts/server/routers ◀ web/src/features/score-analytics/server ◀ web/src/features/search-bar/server ◀ web/src/features/sessions/server ◀ web/src/features/skills/server ◀ web/src/features/support-chat/trpc ◀ web/src/features/table/server ◀ web/src/features/annotation-queues/server ◀ web/src/features/datasets/server ◀ web/src/features/topics/server ◀ web/src/features/web-callouts/server ◀ web/src/features/scores/components ◀ web/src/features/annotation-queues/components ◀ web/src/features/scores/actions ◀ web/src/components/table/peek ◀ web/src/features/models/components/UpsertModelFormDialog ◀ web/src/features/models/ModelDefinitionsTable ◀ web/src/features/models/components ◀ web/src/features/topics ◀ web/src/features/traces/components/ObservationDetailView/components ◀ web/src/features/rbac/server ◀ web/src/ee/features/admin-api/server ◀ web/src/ee/features/multi-tenant-sso ◀ web/src/features/ai-gateway/server/team ◀ web/src/features/ai-gateway/server/spendLimits ◀ web/src/features/auth/server ◀ web/src/features/auth-credentials/server ◀ web/src/features/traces ◀ web/src/features/ai-gateway/server/provider/models ◀ web/src/features/ai-gateway/server/provider/connection ◀ web/src/features/ai-gateway/server/guardrails ◀ web/src/features/ai-gateway/server/auth ◀ web/src/features/evals/v2/components/Rules/EvaluatorAssignmentsEditor ◀ web/src/features/evals/v2/components/Rules/RuleSetup/components ◀ web/src/features/v4-migration/server ◀ web/src/features/v4/server ◀ web/src/features/batch-actions/components/RunEvaluationDialog ◀ web/src/features/events/components ◀ web/src/features/tracing-tables/observations ◀ web/src/features/prompts/components ◀ web/src/features/evals/components ◀ web/src/server ◀ web/src/features/slack/server ◀ web/src/features/in-app-agent/server ◀ web/src/features/evals/v2/server/rules ◀ web/src/features/experiments/components/table ◀ web/src/features/sessions ◀ web/src/features/automations/components ◀ web/src/features/notifications/components ◀ web/src/ee/features/sso-settings/components ◀ web/src/features/annotation-queues/components/shared ◀ web/src/features/ai-gateway/components/GatewaySetupPage/components/ProviderDialogController ◀ web/src/features/ai-gateway/components/GatewayNotSetUpNotice ◀ web/src/features/ai-gateway/components/GatewayCreateFirstKeyPlaceholder ◀ web/src/features/ai-gateway/components/GatewayAnalyticsPage ◀ web/src/features/ai-gateway/components/GatewayOverviewPage ◀ web/src/features/ai-gateway/components/GatewayModelsPage/components/GatewayProvidersHeaderActions ◀ web/src/features/ai-gateway/components/GatewayModelsPage ◀ web/src/features/ai-gateway/components/GatewayGuardrailsPage ◀ web/src/features/ai-gateway/components/GatewayBudgetsPage ◀ web/src/features/ai-gateway/components/GatewayApiKeysPage ◀ web/src/features/ai-gateway/components/GatewayAnalyticsPage/components/GatewayAnalyticsFilter ◀ web/src/features/ai-gateway/components/GatewayAnalyticsPage/components/GatewayAnalyticsTitleFilters ◀ web/src/features/command-k-menu ◀ web/src/features/cloud-status-notification/components ◀ web/src/components/nav/AppSidebar ◀ web/src/features/version-update"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "web/src/components/design-system/Layer <-> web/src/context/LayerContext",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "web/src/components/design-system/Layer/Layer.tsx",
+   "notes": [
+    "upward import: web/src/components/design-system/Layer/Layer.tsx -> web/src/context/LayerContext/LayerContext.tsx"
+   ],
+   "body": [
+    "layers, lowest first: web/src/components/design-system/Layer ◀ web/src/context/LayerContext"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "web/src/features/ai-gateway/components/GatewayApiKeysPage/components/GatewayApiKeyDialog/fns <-> web/src/features/ai-gateway/components/GatewayApiKeysPage/components/GatewayApiKeyDialog/types",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "web/src/features/ai-gateway/components/GatewayApiKeysPage/components/GatewayApiKeyDialog/fns/getLoadedGatewayApiKeySections.ts",
+   "notes": [
+    "upward import: web/src/features/ai-gateway/components/GatewayApiKeysPage/components/GatewayApiKeyDialog/fns/getLoadedGatewayApiKeySections.ts -> web/src/features/ai-gateway/components/GatewayApiKeysPage/components/GatewayApiKeyDialog/types/gatewayApiKeyFormSchema.ts"
+   ],
+   "body": [
+    "layers, lowest first: web/src/features/ai-gateway/components/GatewayApiKeysPage/components/GatewayApiKeyDialog/fns ◀ web/src/features/ai-gateway/components/GatewayApiKeysPage/components/GatewayApiKeyDialog/types"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "web/src/features/auth/policy <-> web/src/features/rbac",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "web/src/features/rbac/authorize.ts",
+   "notes": [
+    "upward import: web/src/features/rbac/authorize.ts -> web/src/features/auth/policy/types.ts"
+   ],
+   "body": [
+    "layers, lowest first: web/src/features/rbac ◀ web/src/features/auth/policy"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "web/src/features/scores/contexts <-> web/src/features/scores/lib",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "web/src/features/scores/contexts/ScoreCacheProvider.tsx",
+   "notes": [
+    "upward import: web/src/features/scores/contexts/ScoreCacheProvider.tsx -> web/src/features/scores/lib/aggregateScores.ts"
+   ],
+   "body": [
+    "layers, lowest first: web/src/features/scores/contexts ◀ web/src/features/scores/lib"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "web/src/features/skills/actions <-> web/src/features/skills/components <-> web/src/features/skills/hooks",
+   "title": "3 modules import each other; 3 imports go against the layers",
+   "at": "web/src/features/skills/hooks/useStoredSkillDraft.ts",
+   "notes": [
+    "upward import: web/src/features/skills/hooks/useStoredSkillDraft.ts -> web/src/features/skills/components/skillDraftStorage.ts",
+    "upward import: web/src/features/skills/actions/importSkillFiles.ts -> web/src/features/skills/components/skillFileTree.ts",
+    "upward import: web/src/features/skills/actions/importSkillFiles.ts -> web/src/features/skills/components/skillEditorStore.ts"
+   ],
+   "body": [
+    "layers, lowest first: web/src/features/skills/hooks ◀ web/src/features/skills/actions ◀ web/src/features/skills/components"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "web/src/features/traces/components/IOPreview/components <-> web/src/features/traces/components/IOPreview/hooks",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "web/src/features/traces/components/IOPreview/hooks/useStatusMessage.ts",
+   "notes": [
+    "upward import: web/src/features/traces/components/IOPreview/hooks/useStatusMessage.ts -> web/src/features/traces/components/IOPreview/components/statusMessagePresentation.ts"
+   ],
+   "body": [
+    "layers, lowest first: web/src/features/traces/components/IOPreview/hooks ◀ web/src/features/traces/components/IOPreview/components"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "worker/src/backgroundMigrations <-> worker/src/features/audit-log-relay <-> worker/src/features/blobstorage <-> worker/src/features/evaluation <-> worker/src/features/eventPropagation <-> worker/src/features/eventsDispatch <-> worker/src/features/experiments <-> worker/src/features/health <-> worker/src/features/internal-tracing <-> worker/src/features/otel-ingestion <-> worker/src/features/topics <-> worker/src/features/traceDispatch <-> worker/src/features/v4 <-> worker/src/queues <-> worker/src/services/ClickhouseWriter <-> worker/src/services/IngestionService <-> worker/src/utils",
+   "title": "17 modules import each other; 10 imports go against the layers",
+   "at": "worker/src/features/evaluation/evalExecutionDeps.ts",
+   "notes": [
+    "upward import: worker/src/features/evaluation/evalExecutionDeps.ts -> worker/src/features/internal-tracing/createInternalEventsWriter.ts",
+    "upward import: worker/src/features/eventsDispatch/transcriptCleaner.ts -> worker/src/utils/PeriodicExclusiveRunner.ts",
+    "upward import: worker/src/services/ClickhouseWriter/index.ts -> worker/src/queues/jobFailureReason.ts",
+    "upward import: worker/src/utils/shutdown.ts -> worker/src/queues/workerManager.ts",
+    "upward import: worker/src/utils/shutdown.ts -> worker/src/features/blobstorage/inFlightExports.ts",
+    "upward import: worker/src/utils/shutdown.ts -> worker/src/backgroundMigrations/backgroundMigrationManager.ts",
+    "upward import: worker/src/features/evaluation/scheduleEvals.ts -> worker/src/features/traceDispatch/traceDispatchRules.ts",
+    "upward import: worker/src/features/evaluation/scheduleEvals.ts -> worker/src/features/traceDispatch/traceRuleRecording.ts",
+    "upward import: worker/src/features/eventsDispatch/eventsDispatch.ts -> worker/src/features/traceDispatch/traceReadiness.ts",
+    "upward import: worker/src/features/eventsDispatch/eventsDispatch.ts -> worker/src/features/traceDispatch/traceRuleRecording.ts"
+   ],
+   "body": [
+    "layers, lowest first: worker/src/features/evaluation ◀ worker/src/features/eventsDispatch ◀ worker/src/services/ClickhouseWriter ◀ worker/src/features/eventPropagation ◀ worker/src/features/health ◀ worker/src/utils ◀ worker/src/features/audit-log-relay ◀ worker/src/backgroundMigrations ◀ worker/src/features/blobstorage ◀ worker/src/features/traceDispatch ◀ worker/src/features/topics ◀ worker/src/features/v4 ◀ worker/src/services/IngestionService ◀ worker/src/features/internal-tracing ◀ worker/src/features/experiments ◀ worker/src/features/otel-ingestion ◀ worker/src/queues"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/components/table/data-table.tsx#DataTable.getRowClassName",
+   "title": "`getRowClassName` passes through 3 components that never use it",
+   "at": "web/src/components/table/data-table.tsx:841",
+   "notes": [
+    "web/src/components/table/data-table.tsx:841: DataTable only hands `getRowClassName` down",
+    "web/src/components/table/data-table.tsx:1693: TableBodyComponent only hands `getRowClassName` down",
+    "web/src/components/table/data-table.tsx:1889: TableDataRow only hands `getRowClassName` down"
+   ],
+   "body": [
+    "DataTable ━▶ TableBodyComponent ━▶ TableDataRow ━▶ TableRowComponent"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/components/table/data-table.tsx#DataTable.selectionStore",
+   "title": "`selectionStore` passes through 3 components that never use it",
+   "at": "web/src/components/table/data-table.tsx:843",
+   "notes": [
+    "web/src/components/table/data-table.tsx:843: DataTable only hands `selectionStore` down",
+    "web/src/components/table/data-table.tsx:1695: TableBodyComponent only hands `selectionStore` down",
+    "web/src/components/table/data-table.tsx:1891: TableDataRow only hands `selectionStore` down"
+   ],
+   "body": [
+    "DataTable ━▶ TableBodyComponent ━▶ TableDataRow ━▶ TableRowComponent"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/components/ui/PrettyJsonView.tsx#PrettyJsonView.rowActions",
+   "title": "`rowActions` passes through 3 components that never use it",
+   "at": "web/src/components/ui/PrettyJsonView.tsx:65",
+   "notes": [
+    "web/src/components/ui/PrettyJsonView.tsx:65: PrettyJsonView only hands `rowActions` down",
+    "web/src/components/ui/PrettyJsonViewContent.tsx:668: PrettyJsonViewContent only hands `rowActions` down",
+    "web/src/components/ui/PrettyJsonViewContent.tsx:338: JsonPrettyTable only hands `rowActions` down"
+   ],
+   "body": [
+    "PrettyJsonView ━▶ PrettyJsonViewContent ━▶ JsonPrettyTable ━▶ ValueCell"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/ai-gateway/components/GatewayAnalyticsPage/GatewayAnalyticsPage.tsx#GatewayAnalyticsContent.onCreateKey",
+   "title": "`onCreateKey` passes through 3 components that never use it",
+   "at": "web/src/features/ai-gateway/components/GatewayAnalyticsPage/GatewayAnalyticsPage.tsx:73",
+   "notes": [
+    "web/src/features/ai-gateway/components/GatewayAnalyticsPage/GatewayAnalyticsPage.tsx:73: GatewayAnalyticsContent only hands `onCreateKey` down",
+    "web/src/features/ai-gateway/components/GatewayCreateFirstKeyPlaceholder/ConnectedGatewayCreateFirstKeyPlaceholder.tsx:20: ConnectedGatewayCreateFirstKeyPlaceholder only hands `onCreateKey` down",
+    "web/src/features/ai-gateway/components/GatewayCreateFirstKeyPlaceholder/GatewayCreateFirstKeyPlaceholder.tsx:42: GatewayCreateFirstKeyPlaceholder only hands `onCreateKey` down"
+   ],
+   "body": [
+    "GatewayAnalyticsContent ━▶ ConnectedGatewayCreateFirstKeyPlaceholder ━▶ GatewayCreateFirstKeyPlaceholder ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/ai-gateway/components/GatewayApiKeysPage/components/GatewayApiKeysTable/ConnectedGatewayApiKeysTable.tsx#ConnectedGatewayApiKeysTable.onCreateKey",
+   "title": "`onCreateKey` passes through 3 components that never use it",
+   "at": "web/src/features/ai-gateway/components/GatewayApiKeysPage/components/GatewayApiKeysTable/ConnectedGatewayApiKeysTable.tsx:149",
+   "notes": [
+    "web/src/features/ai-gateway/components/GatewayApiKeysPage/components/GatewayApiKeysTable/ConnectedGatewayApiKeysTable.tsx:149: ConnectedGatewayApiKeysTable only hands `onCreateKey` down",
+    "web/src/features/ai-gateway/components/GatewayApiKeysPage/components/GatewayApiKeysTable/GatewayApiKeysTable.tsx:278: GatewayApiKeysTable only hands `onCreateKey` down",
+    "web/src/features/ai-gateway/components/GatewayApiKeysPage/components/GatewayApiKeysTable/components/GatewayApiKeysEmptyState/GatewayApiKeysEmptyState.tsx:27: GatewayApiKeysEmptyState only hands `onCreateKey` down"
+   ],
+   "body": [
+    "ConnectedGatewayApiKeysTable ━▶ GatewayApiKeysTable ━▶ GatewayApiKeysEmptyState ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/ai-gateway/components/GatewayApiKeysPage/components/SetupInstructions/SetupInstructions.tsx#SetupInstructions.defaultExpanded",
+   "title": "`defaultExpanded` passes through 4 components that never use it",
+   "at": "web/src/features/ai-gateway/components/GatewayApiKeysPage/components/SetupInstructions/SetupInstructions.tsx:41",
+   "notes": [
+    "web/src/features/ai-gateway/components/GatewayApiKeysPage/components/SetupInstructions/SetupInstructions.tsx:41: SetupInstructions only hands `defaultExpanded` down",
+    "web/src/features/ai-gateway/components/GatewayApiKeysPage/components/SetupInstructions/components/SetupInstructionsTabs/SetupInstructionsTabs.tsx:128: SetupInstructionsTabs only hands `defaultExpanded` down",
+    "web/src/features/ai-gateway/components/GatewayApiKeysPage/components/SetupInstructions/components/AgentVariantTabs.tsx:53: AgentVariantTabs only hands `defaultExpanded` down",
+    "web/src/features/ai-gateway/components/GatewayApiKeysPage/components/SetupInstructions/components/AgentInstructionsPanel.tsx:36: AgentInstructionsPanel only hands `defaultExpanded` down"
+   ],
+   "body": [
+    "SetupInstructions ━▶ SetupInstructionsTabs ━▶ AgentVariantTabs ━▶ AgentInstructionsPanel ━▶ ExpandableContentPeek"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/batch-actions/components/RunEvaluationDialog/EvaluatorMappingStep.tsx#EvaluatorMappingStep.evaluatorOptions",
+   "title": "`evaluatorOptions` passes through 3 components that never use it",
+   "at": "web/src/features/batch-actions/components/RunEvaluationDialog/EvaluatorMappingStep.tsx:70",
+   "notes": [
+    "web/src/features/batch-actions/components/RunEvaluationDialog/EvaluatorMappingStep.tsx:70: EvaluatorMappingStep only hands `evaluatorOptions` down",
+    "web/src/features/batch-actions/components/RunEvaluationDialog/EvaluatorMappingStep.tsx:151: EvaluatorMappingStepWithCosts only hands `evaluatorOptions` down",
+    "web/src/features/batch-actions/components/RunEvaluationDialog/EvaluatorMappingStep.tsx:207: EvaluatorMappingEditor only hands `evaluatorOptions` down"
+   ],
+   "body": [
+    "EvaluatorMappingStep ━▶ EvaluatorMappingStepWithCosts ━▶ EvaluatorMappingEditor ━▶ EvaluatorAssignmentsEditor"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/batch-actions/components/RunEvaluationDialog/EvaluatorMappingStep.tsx#EvaluatorMappingStep.onSearchChange",
+   "title": "`onSearchChange` passes through 4 components that never use it",
+   "at": "web/src/features/batch-actions/components/RunEvaluationDialog/EvaluatorMappingStep.tsx:75",
+   "notes": [
+    "web/src/features/batch-actions/components/RunEvaluationDialog/EvaluatorMappingStep.tsx:75: EvaluatorMappingStep only hands `onSearchChange` down",
+    "web/src/features/batch-actions/components/RunEvaluationDialog/EvaluatorMappingStep.tsx:156: EvaluatorMappingStepWithCosts only hands `onSearchChange` down",
+    "web/src/features/batch-actions/components/RunEvaluationDialog/EvaluatorMappingStep.tsx:210: EvaluatorMappingEditor only hands `onSearchChange` down",
+    "web/src/features/evals/v2/components/Rules/EvaluatorAssignmentsEditor/EvaluatorAssignmentsEditor.tsx:123: EvaluatorAssignmentsEditor only hands `onSearchChange` down"
+   ],
+   "body": [
+    "EvaluatorMappingStep ━▶ EvaluatorMappingStepWithCosts ━▶ EvaluatorMappingEditor ━▶ EvaluatorAssignmentsEditor ━▶ CommandInput"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/batch-actions/components/RunEvaluationDialog/EvaluatorMappingStep.tsx#EvaluatorMappingStep.sampleObject",
+   "title": "`sampleObject` passes through 4 components that never use it",
+   "at": "web/src/features/batch-actions/components/RunEvaluationDialog/EvaluatorMappingStep.tsx:76",
+   "notes": [
+    "web/src/features/batch-actions/components/RunEvaluationDialog/EvaluatorMappingStep.tsx:76: EvaluatorMappingStep only hands `sampleObject` down",
+    "web/src/features/batch-actions/components/RunEvaluationDialog/EvaluatorMappingStep.tsx:157: EvaluatorMappingStepWithCosts only hands `sampleObject` down",
+    "web/src/features/batch-actions/components/RunEvaluationDialog/EvaluatorMappingStep.tsx:211: EvaluatorMappingEditor only hands `sampleObject` down",
+    "web/src/features/evals/v2/components/Rules/EvaluatorAssignmentsEditor/EvaluatorAssignmentsEditor.tsx:210: EvaluatorAssignmentsEditor only hands `sampleObject` down"
+   ],
+   "body": [
+    "EvaluatorMappingStep ━▶ EvaluatorMappingStepWithCosts ━▶ EvaluatorMappingEditor ━▶ EvaluatorAssignmentsEditor ━▶ EvaluatorMappingRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/batch-actions/components/RunEvaluationDialog/EvaluatorMappingStep.tsx#EvaluatorMappingStep.search",
+   "title": "`search` passes through 4 components that never use it",
+   "at": "web/src/features/batch-actions/components/RunEvaluationDialog/EvaluatorMappingStep.tsx:74",
+   "notes": [
+    "web/src/features/batch-actions/components/RunEvaluationDialog/EvaluatorMappingStep.tsx:74: EvaluatorMappingStep only hands `search` down",
+    "web/src/features/batch-actions/components/RunEvaluationDialog/EvaluatorMappingStep.tsx:155: EvaluatorMappingStepWithCosts only hands `search` down",
+    "web/src/features/batch-actions/components/RunEvaluationDialog/EvaluatorMappingStep.tsx:209: EvaluatorMappingEditor only hands `search` down",
+    "web/src/features/evals/v2/components/Rules/EvaluatorAssignmentsEditor/EvaluatorAssignmentsEditor.tsx:122: EvaluatorAssignmentsEditor only hands `search` down"
+   ],
+   "body": [
+    "EvaluatorMappingStep ━▶ EvaluatorMappingStepWithCosts ━▶ EvaluatorMappingEditor ━▶ EvaluatorAssignmentsEditor ━▶ CommandInput"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/datasets/components/DatasetItemFields.tsx#DatasetItemFields.pendingUploads",
+   "title": "`pendingUploads` passes through 3 components that never use it",
+   "at": "web/src/features/datasets/components/DatasetItemFields.tsx:251",
+   "notes": [
+    "web/src/features/datasets/components/DatasetItemFields.tsx:251: DatasetItemFields only hands `pendingUploads` down",
+    "web/src/features/datasets/components/DatasetItemFields.tsx:75: FormModeMediaAttachments only hands `pendingUploads` down",
+    "web/src/features/datasets/components/DatasetItemMediaAttachments.tsx:393: DatasetItemFormMediaAttachments only hands `pendingUploads` down"
+   ],
+   "body": [
+    "DatasetItemFields ━▶ FormModeMediaAttachments ━▶ DatasetItemFormMediaAttachments ━▶ DatasetItemAttachments"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/datasets/components/DatasetRunAggregateColumnHelpers.tsx#DatasetAggregateCellWithBaselineDetection.projectId",
+   "title": "`projectId` passes through 3 components that never use it",
+   "at": "web/src/features/datasets/components/DatasetRunAggregateColumnHelpers.tsx:38",
+   "notes": [
+    "web/src/features/datasets/components/DatasetRunAggregateColumnHelpers.tsx:38: DatasetAggregateCellWithBaselineDetection only hands `projectId` down",
+    "web/src/features/datasets/components/DatasetAggregateTableCell.tsx:372: DatasetAggregateTableCell only hands `projectId` down",
+    "web/src/features/datasets/components/DatasetAggregateTableCell.tsx:319: DatasetAggregateCellAgainstBaseline only hands `projectId` down"
+   ],
+   "body": [
+    "DatasetAggregateCellWithBaselineDetection ━▶ DatasetAggregateTableCell ━▶ DatasetAggregateCellAgainstBaseline ━▶ DatasetAggregateCellContent"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/evals/v2/components/Evaluators/DecisionModel/DecisionModelStateEditor/DecisionModelStateEditor.tsx#DecisionModelStateEditor.hasMatchingObservations",
+   "title": "`hasMatchingObservations` passes through 3 components that never use it",
+   "at": "web/src/features/evals/v2/components/Evaluators/DecisionModel/DecisionModelStateEditor/DecisionModelStateEditor.tsx:81",
+   "notes": [
+    "web/src/features/evals/v2/components/Evaluators/DecisionModel/DecisionModelStateEditor/DecisionModelStateEditor.tsx:81: DecisionModelStateEditor only hands `hasMatchingObservations` down",
+    "web/src/features/evals/v2/components/VariableMapping/components/EditableVariableMapping/EditableVariableMapping.tsx:527: EditableVariableMapping only hands `hasMatchingObservations` down",
+    "web/src/features/evals/v2/components/VariableMapping/components/EditableVariableMapping/EditableVariableMapping.tsx:337: VariableMappingRow only hands `hasMatchingObservations` down"
+   ],
+   "body": [
+    "DecisionModelStateEditor ━▶ EditableVariableMapping ━▶ VariableMappingRow ━▶ TreeSelectorBody"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/evals/v2/components/Evaluators/EvaluatorSetupEditor/EvaluatorSetupEditor.tsx#EvaluatorSetupEditor.canSetProjectDefault",
+   "title": "`canSetProjectDefault` passes through 3 components that never use it",
+   "at": "web/src/features/evals/v2/components/Evaluators/EvaluatorSetupEditor/EvaluatorSetupEditor.tsx:58",
+   "notes": [
+    "web/src/features/evals/v2/components/Evaluators/EvaluatorSetupEditor/EvaluatorSetupEditor.tsx:58: EvaluatorSetupEditor only hands `canSetProjectDefault` down",
+    "web/src/features/evals/v2/components/Evaluators/EvaluatorSetupEditor/components/DefinitionStep/components/DefinitionStepContainer/DefinitionStepContainer.tsx:87: DefinitionStepContainer only hands `canSetProjectDefault` down",
+    "web/src/features/evals/v2/components/Evaluators/EvaluatorSetupEditor/components/DefinitionStep/components/ModelSelector/ModelSelector.tsx:112: ModelSelector only hands `canSetProjectDefault` down"
+   ],
+   "body": [
+    "EvaluatorSetupEditor ━▶ DefinitionStepContainer ━▶ ModelSelector ━▶ JudgeModelPicker"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/evals/v2/components/Evaluators/EvaluatorSetupEditor/EvaluatorSetupEditor.tsx#EvaluatorSetupEditor.codeValidationResult",
+   "title": "`codeValidationResult` passes through 3 components that never use it",
+   "at": "web/src/features/evals/v2/components/Evaluators/EvaluatorSetupEditor/EvaluatorSetupEditor.tsx:62",
+   "notes": [
+    "web/src/features/evals/v2/components/Evaluators/EvaluatorSetupEditor/EvaluatorSetupEditor.tsx:62: EvaluatorSetupEditor only hands `codeValidationResult` down",
+    "web/src/features/evals/v2/components/Evaluators/EvaluatorSetupEditor/components/DefinitionStep/components/DefinitionStepContainer/DefinitionStepContainer.tsx:106: DefinitionStepContainer only hands `codeValidationResult` down",
+    "web/src/features/evals/v2/components/Evaluators/EvaluatorSetupEditor/components/DefinitionStep/components/CodeEditor/CodeEditor.tsx:46: CodeEditor only hands `validationResult` down"
+   ],
+   "body": [
+    "EvaluatorSetupEditor ━▶ DefinitionStepContainer ━▶ CodeEditor ━▶ CodeEvalTemplateFormBody"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/evals/v2/components/Evaluators/EvaluatorSetupEditor/EvaluatorSetupEditor.tsx#EvaluatorSetupEditor.onConfigureProviders",
+   "title": "`onConfigureProviders` passes through 3 components that never use it",
+   "at": "web/src/features/evals/v2/components/Evaluators/EvaluatorSetupEditor/EvaluatorSetupEditor.tsx:60",
+   "notes": [
+    "web/src/features/evals/v2/components/Evaluators/EvaluatorSetupEditor/EvaluatorSetupEditor.tsx:60: EvaluatorSetupEditor only hands `onConfigureProviders` down",
+    "web/src/features/evals/v2/components/Evaluators/EvaluatorSetupEditor/components/DefinitionStep/components/DefinitionStepContainer/DefinitionStepContainer.tsx:88: DefinitionStepContainer only hands `onConfigureProviders` down",
+    "web/src/features/evals/v2/components/Evaluators/EvaluatorSetupEditor/components/DefinitionStep/components/ModelSelector/ModelSelector.tsx:106: ModelSelector only hands `onConfigureProviders` down"
+   ],
+   "body": [
+    "EvaluatorSetupEditor ━▶ DefinitionStepContainer ━▶ ModelSelector ━▶ JudgeModelPicker"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/evals/v2/components/Evaluators/EvaluatorSetupEditor/EvaluatorSetupEditor.tsx#EvaluatorSetupEditor.projectId",
+   "title": "`projectId` passes through 6 components that never use it",
+   "at": "web/src/features/evals/v2/components/Evaluators/EvaluatorSetupEditor/EvaluatorSetupEditor.tsx:51",
+   "notes": [
+    "web/src/features/evals/v2/components/Evaluators/EvaluatorSetupEditor/EvaluatorSetupEditor.tsx:51: EvaluatorSetupEditor only hands `projectId` down",
+    "web/src/features/evals/v2/components/Evaluators/EvaluatorSetupEditor/components/DefinitionStep/components/DefinitionStepContainer/DefinitionStepContainer.tsx:81: DefinitionStepContainer only hands `projectId` down",
+    "web/src/features/evals/v2/components/Evaluators/EvaluatorSetupEditor/components/DefinitionStep/components/ModelSelector/ModelSelector.tsx:130: ModelSelector only hands `projectId` down",
+    "web/src/features/evals/v2/components/Evaluators/JudgeModelConfigurationDialog/JudgeModelConfigurationDialog.tsx:34: JudgeModelConfigurationDialog only hands `projectId` down",
+    "web/src/features/evals/v2/components/Evaluators/JudgeModelConfigurationDialog/JudgeModelConfigurationDialog.tsx:81: JudgeModelConfigurationDialogContent only hands `projectId` down",
+    "web/src/components/ModelParameters/index.tsx:355: ModelParameterSettings only hands `projectId` down"
+   ],
+   "body": [
+    "EvaluatorSetupEditor ━▶ DefinitionStepContainer ━▶ ModelSelector ━▶ JudgeModelConfigurationDialog ━▶ JudgeModelConfigurationDialogContent ━▶ ModelParameterSettings ━▶ LLMApiKeyComponent"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/evals/v2/components/EvaluatorTestPanel/components/EvaluatorTestPanelContainer/EvaluatorTestPanelContainer.tsx#EvaluatorTestPanelContainer.onOpenExecutionTrace",
+   "title": "`onOpenExecutionTrace` passes through 3 components that never use it",
+   "at": "web/src/features/evals/v2/components/EvaluatorTestPanel/components/EvaluatorTestPanelContainer/EvaluatorTestPanelContainer.tsx:65",
+   "notes": [
+    "web/src/features/evals/v2/components/EvaluatorTestPanel/components/EvaluatorTestPanelContainer/EvaluatorTestPanelContainer.tsx:65: EvaluatorTestPanelContainer only hands `onOpenExecutionTrace` down",
+    "web/src/features/evals/v2/components/EvaluatorTestPanel/components/TestSection/components/TestSectionContainer/TestSectionContainer.tsx:83: TestSectionContainer only hands `onOpenExecutionTrace` down",
+    "web/src/features/evals/v2/components/EvaluatorTestPanel/components/TestSection/components/TestResultActions/TestResultActions.tsx:16: TestResultActions only hands `onOpenExecutionTrace` down"
+   ],
+   "body": [
+    "EvaluatorTestPanelContainer ━▶ TestSectionContainer ━▶ TestResultActions ━▶ TestResultTraceActionsDropdownMenu"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/evals/v2/components/EvaluatorTestPanel/components/EvaluatorTestPanelContainer/EvaluatorTestPanelContainer.tsx#EvaluatorTestPanelContainer.onRawResultOpenChange",
+   "title": "`onRawResultOpenChange` passes through 4 components that never use it",
+   "at": "web/src/features/evals/v2/components/EvaluatorTestPanel/components/EvaluatorTestPanelContainer/EvaluatorTestPanelContainer.tsx:63",
+   "notes": [
+    "web/src/features/evals/v2/components/EvaluatorTestPanel/components/EvaluatorTestPanelContainer/EvaluatorTestPanelContainer.tsx:63: EvaluatorTestPanelContainer only hands `onRawResultOpenChange` down",
+    "web/src/features/evals/v2/components/EvaluatorTestPanel/components/TestSection/components/TestSectionContainer/TestSectionContainer.tsx:78: TestSectionContainer only hands `onRawResultOpenChange` down",
+    "web/src/features/evals/v2/components/Evaluators/Testing/components/TestResultPanelView/TestResultPanelView.tsx:266: TestResultPanelView only hands `onRawOpenChange` down",
+    "web/src/features/evals/v2/components/Evaluators/Testing/components/TestResultPanelView/TestResultPanelView.tsx:98: TestResultHeader only hands `onRawOpenChange` down"
+   ],
+   "body": [
+    "EvaluatorTestPanelContainer ━▶ TestSectionContainer ━▶ TestResultPanelView ━▶ TestResultHeader ━▶ Switch"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/evals/v2/components/EvaluatorTestPanel/components/EvaluatorTestPanelContainer/EvaluatorTestPanelContainer.tsx#EvaluatorTestPanelContainer.onRunTest",
+   "title": "`onRunTest` passes through 4 components that never use it",
+   "at": "web/src/features/evals/v2/components/EvaluatorTestPanel/components/EvaluatorTestPanelContainer/EvaluatorTestPanelContainer.tsx:64",
+   "notes": [
+    "web/src/features/evals/v2/components/EvaluatorTestPanel/components/EvaluatorTestPanelContainer/EvaluatorTestPanelContainer.tsx:64: EvaluatorTestPanelContainer only hands `onRunTest` down",
+    "web/src/features/evals/v2/components/EvaluatorTestPanel/components/TestSection/components/TestSectionContainer/TestSectionContainer.tsx:64: TestSectionContainer only hands `onRunTest` down",
+    "web/src/features/evals/v2/components/EvaluatorTestPanel/components/TestSection/components/TestRunCard/TestRunCard.tsx:35: TestRunCard only hands `onRunTest` down",
+    "web/src/features/evals/v2/components/Evaluators/Testing/components/TestRunButton/TestRunButton.tsx:33: TestRunButton only hands `onRun` down"
+   ],
+   "body": [
+    "EvaluatorTestPanelContainer ━▶ TestSectionContainer ━▶ TestRunCard ━▶ TestRunButton ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/evals/v2/components/Rules/CreateRuleDialog/components/CreateRuleDialogContent/CreateRuleDialogContent.tsx#CreateRuleDialogContent.evaluatorSearch",
+   "title": "`evaluatorSearch` passes through 4 components that never use it",
+   "at": "web/src/features/evals/v2/components/Rules/CreateRuleDialog/components/CreateRuleDialogContent/CreateRuleDialogContent.tsx:224",
+   "notes": [
+    "web/src/features/evals/v2/components/Rules/CreateRuleDialog/components/CreateRuleDialogContent/CreateRuleDialogContent.tsx:224: CreateRuleDialogContent only hands `evaluatorSearch` down",
+    "web/src/features/evals/v2/components/Rules/RuleSetup/RuleSetup.tsx:37: RuleSetup only hands `evaluatorSearch` down",
+    "web/src/features/evals/v2/components/Rules/RuleSetup/components/RuleEvaluatorsStep.tsx:148: RuleEvaluatorsStep only hands `search` down",
+    "web/src/features/evals/v2/components/Rules/EvaluatorAssignmentsEditor/EvaluatorAssignmentsEditor.tsx:122: EvaluatorAssignmentsEditor only hands `search` down"
+   ],
+   "body": [
+    "CreateRuleDialogContent ━▶ RuleSetup ━▶ RuleEvaluatorsStep ━▶ EvaluatorAssignmentsEditor ━▶ CommandInput"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/evals/v2/components/Rules/CreateRuleDialog/components/CreateRuleDialogContent/CreateRuleDialogContent.tsx#CreateRuleDialogContent.onEvaluatorSearchChange",
+   "title": "`onEvaluatorSearchChange` passes through 4 components that never use it",
+   "at": "web/src/features/evals/v2/components/Rules/CreateRuleDialog/components/CreateRuleDialogContent/CreateRuleDialogContent.tsx:225",
+   "notes": [
+    "web/src/features/evals/v2/components/Rules/CreateRuleDialog/components/CreateRuleDialogContent/CreateRuleDialogContent.tsx:225: CreateRuleDialogContent only hands `onEvaluatorSearchChange` down",
+    "web/src/features/evals/v2/components/Rules/RuleSetup/RuleSetup.tsx:38: RuleSetup only hands `onEvaluatorSearchChange` down",
+    "web/src/features/evals/v2/components/Rules/RuleSetup/components/RuleEvaluatorsStep.tsx:149: RuleEvaluatorsStep only hands `onSearchChange` down",
+    "web/src/features/evals/v2/components/Rules/EvaluatorAssignmentsEditor/EvaluatorAssignmentsEditor.tsx:123: EvaluatorAssignmentsEditor only hands `onSearchChange` down"
+   ],
+   "body": [
+    "CreateRuleDialogContent ━▶ RuleSetup ━▶ RuleEvaluatorsStep ━▶ EvaluatorAssignmentsEditor ━▶ CommandInput"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/evals/v2/components/Rules/EditRuleDialog/components/EditRuleDialogContent/EditRuleDialogContent.tsx#EditRuleDialogContent.evaluatorSearch",
+   "title": "`evaluatorSearch` passes through 4 components that never use it",
+   "at": "web/src/features/evals/v2/components/Rules/EditRuleDialog/components/EditRuleDialogContent/EditRuleDialogContent.tsx:151",
+   "notes": [
+    "web/src/features/evals/v2/components/Rules/EditRuleDialog/components/EditRuleDialogContent/EditRuleDialogContent.tsx:151: EditRuleDialogContent only hands `evaluatorSearch` down",
+    "web/src/features/evals/v2/components/Rules/RuleSetup/RuleSetup.tsx:37: RuleSetup only hands `evaluatorSearch` down",
+    "web/src/features/evals/v2/components/Rules/RuleSetup/components/RuleEvaluatorsStep.tsx:148: RuleEvaluatorsStep only hands `search` down",
+    "web/src/features/evals/v2/components/Rules/EvaluatorAssignmentsEditor/EvaluatorAssignmentsEditor.tsx:122: EvaluatorAssignmentsEditor only hands `search` down"
+   ],
+   "body": [
+    "EditRuleDialogContent ━▶ RuleSetup ━▶ RuleEvaluatorsStep ━▶ EvaluatorAssignmentsEditor ━▶ CommandInput"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/evals/v2/components/Rules/EditRuleDialog/components/EditRuleDialogContent/EditRuleDialogContent.tsx#EditRuleDialogContent.onEvaluatorSearchChange",
+   "title": "`onEvaluatorSearchChange` passes through 4 components that never use it",
+   "at": "web/src/features/evals/v2/components/Rules/EditRuleDialog/components/EditRuleDialogContent/EditRuleDialogContent.tsx:152",
+   "notes": [
+    "web/src/features/evals/v2/components/Rules/EditRuleDialog/components/EditRuleDialogContent/EditRuleDialogContent.tsx:152: EditRuleDialogContent only hands `onEvaluatorSearchChange` down",
+    "web/src/features/evals/v2/components/Rules/RuleSetup/RuleSetup.tsx:38: RuleSetup only hands `onEvaluatorSearchChange` down",
+    "web/src/features/evals/v2/components/Rules/RuleSetup/components/RuleEvaluatorsStep.tsx:149: RuleEvaluatorsStep only hands `onSearchChange` down",
+    "web/src/features/evals/v2/components/Rules/EvaluatorAssignmentsEditor/EvaluatorAssignmentsEditor.tsx:123: EvaluatorAssignmentsEditor only hands `onSearchChange` down"
+   ],
+   "body": [
+    "EditRuleDialogContent ━▶ RuleSetup ━▶ RuleEvaluatorsStep ━▶ EvaluatorAssignmentsEditor ━▶ CommandInput"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/evals/v2/components/VariableMapping/components/EditableVariableMapping/EditableVariableMapping.tsx#VariableMappingRow.onExpandedChange",
+   "title": "`onExpandedChange` passes through 3 components that never use it",
+   "at": "web/src/features/evals/v2/components/VariableMapping/components/EditableVariableMapping/EditableVariableMapping.tsx:429",
+   "notes": [
+    "web/src/features/evals/v2/components/VariableMapping/components/EditableVariableMapping/EditableVariableMapping.tsx:429: VariableMappingRow only hands `onExpandedChange` down",
+    "web/src/features/evals/v2/components/VariableMapping/components/VariableMappingCardShell.tsx:65: VariableMappingCardShell only hands `onExpandedChange` down",
+    "web/src/features/evals/v2/components/CollapsibleCard/CollapsibleCard.tsx:46: CollapsibleCard only hands `onOpenChange` down"
+   ],
+   "body": [
+    "VariableMappingRow ━▶ VariableMappingCardShell ━▶ CollapsibleCard ━▶ Collapsible"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/experiments/components/filters/AvailableExperimentFilters.tsx#AvailableExperimentFilters.portalContainer",
+   "title": "`portalContainer` passes through 4 components that never use it",
+   "at": "web/src/features/experiments/components/filters/AvailableExperimentFilters.tsx:23",
+   "notes": [
+    "web/src/features/experiments/components/filters/AvailableExperimentFilters.tsx:23: AvailableExperimentFilters only hands `portalContainer` down",
+    "web/src/features/experiments/components/filters/ExperimentFilterAvailableChoice.tsx:20: ExperimentFilterAvailableChoice only hands `portalContainer` down",
+    "web/src/features/experiments/components/filters/ExperimentFilterMetadataChoice.tsx:45: ExperimentFilterMetadataChoice only hands `portalContainer` down",
+    "web/src/components/ui/popover.tsx:144: PopoverController only hands `portalContainer` down"
+   ],
+   "body": [
+    "AvailableExperimentFilters ━▶ ExperimentFilterAvailableChoice ━▶ ExperimentFilterMetadataChoice ━▶ PopoverController ━▶ PopoverContent"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/experiments/components/filters/ExperimentFilterSidebar.tsx#ExperimentFilterSidebar.options",
+   "title": "`options` passes through 4 components that never use it",
+   "at": "web/src/features/experiments/components/filters/ExperimentFilterSidebar.tsx:85",
+   "notes": [
+    "web/src/features/experiments/components/filters/ExperimentFilterSidebar.tsx:85: ExperimentFilterSidebar only hands `options` down",
+    "web/src/features/experiments/components/filters/ExperimentFilterSidebarView.tsx:153: ExperimentFilterSidebarView only hands `options` down",
+    "web/src/features/experiments/components/filters/ExperimentFilterAddButton.tsx:20: ExperimentFilterAddButton only hands `options` down",
+    "web/src/features/experiments/components/filters/ExperimentFilterCreationPopup.tsx:17: ExperimentFilterCreationPopup only hands `options` down"
+   ],
+   "body": [
+    "ExperimentFilterSidebar ━▶ ExperimentFilterSidebarView ━▶ ExperimentFilterAddButton ━▶ ExperimentFilterCreationPopup ━▶ ExperimentFilterCreationContent"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/experiments/components/table/ExperimentCompareTable.tsx#ExperimentCompareTable.highlightAllRows",
+   "title": "`highlightAllRows` passes through 4 components that never use it",
+   "at": "web/src/features/experiments/components/table/ExperimentCompareTable.tsx:122",
+   "notes": [
+    "web/src/features/experiments/components/table/ExperimentCompareTable.tsx:122: ExperimentCompareTable only hands `highlightAllRows` down",
+    "web/src/components/table/data-table.tsx:842: DataTable only hands `highlightAllRows` down",
+    "web/src/components/table/data-table.tsx:1694: TableBodyComponent only hands `highlightAllRows` down",
+    "web/src/components/table/data-table.tsx:1890: TableDataRow only hands `highlightAllRows` down"
+   ],
+   "body": [
+    "ExperimentCompareTable ━▶ DataTable ━▶ TableBodyComponent ━▶ TableDataRow ━▶ TableRowComponent"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/experiments/components/table/ExperimentGridView.tsx#ExperimentGridView.highlightAllRows",
+   "title": "`highlightAllRows` passes through 4 components that never use it",
+   "at": "web/src/features/experiments/components/table/ExperimentGridView.tsx:377",
+   "notes": [
+    "web/src/features/experiments/components/table/ExperimentGridView.tsx:377: ExperimentGridView only hands `highlightAllRows` down",
+    "web/src/components/table/data-table.tsx:842: DataTable only hands `highlightAllRows` down",
+    "web/src/components/table/data-table.tsx:1694: TableBodyComponent only hands `highlightAllRows` down",
+    "web/src/components/table/data-table.tsx:1890: TableDataRow only hands `highlightAllRows` down"
+   ],
+   "body": [
+    "ExperimentGridView ━▶ DataTable ━▶ TableBodyComponent ━▶ TableDataRow ━▶ TableRowComponent"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/in-app-agent/components/InAppAgentQuestionnaireCard/components/QuestionnaireStep/components/MultipleChoiceOptions/MultipleChoiceOptions.tsx#MultipleChoiceOptions.isDisabled",
+   "title": "`isDisabled` passes through 3 components that never use it",
+   "at": "web/src/features/in-app-agent/components/InAppAgentQuestionnaireCard/components/QuestionnaireStep/components/MultipleChoiceOptions/MultipleChoiceOptions.tsx:55",
+   "notes": [
+    "web/src/features/in-app-agent/components/InAppAgentQuestionnaireCard/components/QuestionnaireStep/components/MultipleChoiceOptions/MultipleChoiceOptions.tsx:55: MultipleChoiceOptions only hands `isDisabled` down",
+    "web/src/features/in-app-agent/components/InAppAgentQuestionnaireCard/components/QuestionnaireStep/components/MultipleChoiceOptions/MultipleChoiceOptions.tsx:148: CheckboxOtherAnswerRow only hands `isDisabled` down",
+    "web/src/features/in-app-agent/components/InAppAgentQuestionnaireCard/components/QuestionnaireStep/components/OtherAnswerInput/OtherAnswerInput.tsx:27: OtherAnswerInput only hands `isDisabled` down"
+   ],
+   "body": [
+    "MultipleChoiceOptions ━▶ CheckboxOtherAnswerRow ━▶ OtherAnswerInput ━▶ Input"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/in-app-agent/components/InAppAgentQuestionnaireCard/components/QuestionnaireStep/components/MultipleChoiceOptions/MultipleChoiceOptions.tsx#MultipleChoiceOptions.otherInputRef",
+   "title": "`otherInputRef` passes through 3 components that never use it",
+   "at": "web/src/features/in-app-agent/components/InAppAgentQuestionnaireCard/components/QuestionnaireStep/components/MultipleChoiceOptions/MultipleChoiceOptions.tsx:56",
+   "notes": [
+    "web/src/features/in-app-agent/components/InAppAgentQuestionnaireCard/components/QuestionnaireStep/components/MultipleChoiceOptions/MultipleChoiceOptions.tsx:56: MultipleChoiceOptions only hands `otherInputRef` down",
+    "web/src/features/in-app-agent/components/InAppAgentQuestionnaireCard/components/QuestionnaireStep/components/MultipleChoiceOptions/MultipleChoiceOptions.tsx:146: CheckboxOtherAnswerRow only hands `otherInputRef` down",
+    "web/src/features/in-app-agent/components/InAppAgentQuestionnaireCard/components/QuestionnaireStep/components/OtherAnswerInput/OtherAnswerInput.tsx:22: OtherAnswerInput only hands `ref` down"
+   ],
+   "body": [
+    "MultipleChoiceOptions ━▶ CheckboxOtherAnswerRow ━▶ OtherAnswerInput ━▶ Input"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/in-app-agent/components/InAppAgentQuestionnaireCard/components/QuestionnaireStep/components/SingleChoiceOptions/SingleChoiceOptions.tsx#SingleChoiceOptions.otherInputRef",
+   "title": "`otherInputRef` passes through 3 components that never use it",
+   "at": "web/src/features/in-app-agent/components/InAppAgentQuestionnaireCard/components/QuestionnaireStep/components/SingleChoiceOptions/SingleChoiceOptions.tsx:86",
+   "notes": [
+    "web/src/features/in-app-agent/components/InAppAgentQuestionnaireCard/components/QuestionnaireStep/components/SingleChoiceOptions/SingleChoiceOptions.tsx:86: SingleChoiceOptions only hands `otherInputRef` down",
+    "web/src/features/in-app-agent/components/InAppAgentQuestionnaireCard/components/QuestionnaireStep/components/SingleChoiceOptions/SingleChoiceOptions.tsx:161: RadioOtherAnswerRow only hands `otherInputRef` down",
+    "web/src/features/in-app-agent/components/InAppAgentQuestionnaireCard/components/QuestionnaireStep/components/OtherAnswerInput/OtherAnswerInput.tsx:22: OtherAnswerInput only hands `ref` down"
+   ],
+   "body": [
+    "SingleChoiceOptions ━▶ RadioOtherAnswerRow ━▶ OtherAnswerInput ━▶ Input"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/monitors/automations/components/NewMonitorAutomationDialog.tsx#NewMonitorAutomationDialog.pagerDuty",
+   "title": "`pagerDuty` passes through 3 components that never use it",
+   "at": "web/src/features/monitors/automations/components/NewMonitorAutomationDialog.tsx:101",
+   "notes": [
+    "web/src/features/monitors/automations/components/NewMonitorAutomationDialog.tsx:101: NewMonitorAutomationDialog only hands `pagerDuty` down",
+    "web/src/features/monitors/automations/components/NewMonitorAutomationDialog.tsx:177: ActionFields only hands `pagerDuty` down",
+    "web/src/features/monitors/automations/components/PagerDutyActionFields.tsx:54: PagerDutyActionFields only hands `testEvent` down"
+   ],
+   "body": [
+    "NewMonitorAutomationDialog ━▶ ActionFields ━▶ PagerDutyActionFields ━▶ PagerDutyTestEventButtonsView"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/monitors/components/MonitorAutomationsPanel.tsx#AddAutomationDropdown.projectId",
+   "title": "`projectId` passes through 3 components that never use it",
+   "at": "web/src/features/monitors/components/MonitorAutomationsPanel.tsx:260",
+   "notes": [
+    "web/src/features/monitors/components/MonitorAutomationsPanel.tsx:260: AddAutomationDropdown only hands `projectId` down",
+    "web/src/features/monitors/automations/NewMonitorAutomationDialogController.tsx:31: NewMonitorAutomationDialogController only hands `projectId` down",
+    "web/src/features/monitors/automations/NewMonitorAutomationDialogController.tsx:87: ConnectedNewMonitorAutomationDialogController only hands `projectId` down"
+   ],
+   "body": [
+    "AddAutomationDropdown ━▶ NewMonitorAutomationDialogController ━▶ ConnectedNewMonitorAutomationDialogController ━▶ ConnectedNewMonitorAutomationDialog"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/onboarding/components/ConnectedOnboardingSurvey.tsx#NewsletterOptInStep.isCompleting",
+   "title": "`isCompleting` passes through 3 components that never use it",
+   "at": "web/src/features/onboarding/components/ConnectedOnboardingSurvey.tsx:357",
+   "notes": [
+    "web/src/features/onboarding/components/ConnectedOnboardingSurvey.tsx:357: NewsletterOptInStep only hands `isCompleting` down",
+    "web/src/features/onboarding/components/NewsletterOptIn.tsx:109: NewsletterOptIn only hands `isContinuing` down",
+    "web/src/features/onboarding/components/NewsletterOptIn.tsx:301: NewsletterFallback only hands `isContinuing` down"
+   ],
+   "body": [
+    "NewsletterOptInStep ━▶ NewsletterOptIn ━▶ NewsletterFallback ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/sessions/components/ConnectedModernSessionBodyTimeline/components/ConnectedSessionConversationTimeline/components/SessionConversationalView/components/SessionConversationTimeline/components/SessionConversationTimelineTrace/components/SessionTranscriptContent/SessionTranscriptContent.tsx#SessionTranscriptContent.variant",
+   "title": "`variant` passes through 4 components that never use it",
+   "at": "web/src/features/sessions/components/ConnectedModernSessionBodyTimeline/components/ConnectedSessionConversationTimeline/components/SessionConversationalView/components/SessionConversationTimeline/components/SessionConversationTimelineTrace/components/SessionTranscriptContent/SessionTranscriptContent.tsx:72",
+   "notes": [
+    "web/src/features/sessions/components/ConnectedModernSessionBodyTimeline/components/ConnectedSessionConversationTimeline/components/SessionConversationalView/components/SessionConversationTimeline/components/SessionConversationTimelineTrace/components/SessionTranscriptContent/SessionTranscriptContent.tsx:72: SessionTranscriptContent only hands `variant` down",
+    "web/src/features/sessions/components/ConnectedModernSessionBodyTimeline/components/ConnectedSessionConversationTimeline/components/SessionConversationalView/components/SessionConversationTimeline/components/SessionConversationTimelineTrace/components/SessionTranscriptContent/SessionTranscriptContent.tsx:156: SessionTranscriptThread only hands `variant` down",
+    "web/src/features/sessions/components/ConnectedModernSessionBodyTimeline/components/ConnectedSessionConversationTimeline/components/SessionConversationalView/components/SessionConversationTimeline/components/SessionConversationTimelineTrace/components/SessionTranscriptContent/SessionTranscriptContent.tsx:231: SessionTranscriptRow only hands `variant` down",
+    "web/src/features/sessions/components/ConnectedModernSessionBodyTimeline/components/ConnectedSessionConversationTimeline/components/SessionConversationalView/components/SessionConversationTimeline/components/SessionConversationTimelineTrace/components/SessionTranscriptContent/SessionTranscriptContent.tsx:444: SessionTranscriptMessage only hands `variant` down"
+   ],
+   "body": [
+    "SessionTranscriptContent ━▶ SessionTranscriptThread ━▶ SessionTranscriptRow ━▶ SessionTranscriptMessage ━▶ SessionTimelineContentMessage"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/sessions/components/ConnectedModernSessionBodyTimeline/components/ConnectedSessionConversationTimeline/components/SessionConversationalView/components/SessionConversationTimeline/components/SessionConversationTimelineTrace/SessionConversationTimelineTrace.tsx#SessionConversationTimelineTrace.onOpenObservation",
+   "title": "`onOpenObservation` passes through 3 components that never use it",
+   "at": "web/src/features/sessions/components/ConnectedModernSessionBodyTimeline/components/ConnectedSessionConversationTimeline/components/SessionConversationalView/components/SessionConversationTimeline/components/SessionConversationTimelineTrace/SessionConversationTimelineTrace.tsx:322",
+   "notes": [
+    "web/src/features/sessions/components/ConnectedModernSessionBodyTimeline/components/ConnectedSessionConversationTimeline/components/SessionConversationalView/components/SessionConversationTimeline/components/SessionConversationTimelineTrace/SessionConversationTimelineTrace.tsx:322: SessionConversationTimelineTrace only hands `onOpenObservation` down",
+    "web/src/features/sessions/components/ConnectedModernSessionBodyTimeline/components/ConnectedSessionConversationTimeline/components/SessionConversationalView/components/SessionConversationTimeline/components/SessionConversationTimelineTrace/components/SessionTranscriptContent/SessionTranscriptContent.tsx:74: SessionTranscriptContent only hands `onOpenObservation` down",
+    "web/src/features/sessions/components/ConnectedModernSessionBodyTimeline/components/ConnectedSessionConversationTimeline/components/SessionConversationalView/components/SessionConversationTimeline/components/SessionConversationTimelineTrace/components/SessionTranscriptContent/SessionTranscriptContent.tsx:151: SessionTranscriptThread only hands `onOpenObservation` down"
+   ],
+   "body": [
+    "SessionConversationTimelineTrace ━▶ SessionTranscriptContent ━▶ SessionTranscriptThread ━▶ SessionTranscriptToolGroup"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/sessions/components/ConnectedModernSessionBodyTimeline/components/ConnectedSessionConversationTimeline/components/SessionConversationalView/components/SessionConversationTimeline/components/SessionConversationTimelineTrace/SessionConversationTimelineTrace.tsx#SessionConversationTimelineTrace.scrollTarget",
+   "title": "`scrollTarget` passes through 3 components that never use it",
+   "at": "web/src/features/sessions/components/ConnectedModernSessionBodyTimeline/components/ConnectedSessionConversationTimeline/components/SessionConversationalView/components/SessionConversationTimeline/components/SessionConversationTimelineTrace/SessionConversationTimelineTrace.tsx:323",
+   "notes": [
+    "web/src/features/sessions/components/ConnectedModernSessionBodyTimeline/components/ConnectedSessionConversationTimeline/components/SessionConversationalView/components/SessionConversationTimeline/components/SessionConversationTimelineTrace/SessionConversationTimelineTrace.tsx:323: SessionConversationTimelineTrace only hands `scrollTarget` down",
+    "web/src/features/sessions/components/ConnectedModernSessionBodyTimeline/components/ConnectedSessionConversationTimeline/components/SessionConversationalView/components/SessionConversationTimeline/components/SessionConversationTimelineTrace/components/SessionTranscriptContent/SessionTranscriptContent.tsx:75: SessionTranscriptContent only hands `scrollTarget` down",
+    "web/src/features/sessions/components/ConnectedModernSessionBodyTimeline/components/ConnectedSessionConversationTimeline/components/SessionConversationalView/components/SessionConversationTimeline/components/SessionConversationTimelineTrace/components/SessionTranscriptContent/SessionTranscriptContent.tsx:152: SessionTranscriptThread only hands `scrollTarget` down"
+   ],
+   "body": [
+    "SessionConversationTimelineTrace ━▶ SessionTranscriptContent ━▶ SessionTranscriptThread ━▶ SessionTranscriptToolGroup"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/sessions/ModernSessionFilterControls.tsx#ModernSessionFilterControls.filterColumns",
+   "title": "`filterColumns` passes through 3 components that never use it",
+   "at": "web/src/features/sessions/ModernSessionFilterControls.tsx:301",
+   "notes": [
+    "web/src/features/sessions/ModernSessionFilterControls.tsx:301: ModernSessionFilterControls only hands `filterColumns` down",
+    "web/src/features/sessions/ModernSessionFilterDialogContent.tsx:55: ModernSessionFilterDialogContent only hands `filterColumns` down",
+    "web/src/features/filters/components/filter-builder.tsx:530: InlineFilterBuilder only hands `columns` down"
+   ],
+   "body": [
+    "ModernSessionFilterControls ━▶ ModernSessionFilterDialogContent ━▶ InlineFilterBuilder ━▶ FilterBuilderForm"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/sessions/ModernSessionFilterControls.tsx#ModernSessionFilterControls.filterColumnsWithCustomSelect",
+   "title": "`filterColumnsWithCustomSelect` passes through 3 components that never use it",
+   "at": "web/src/features/sessions/ModernSessionFilterControls.tsx:302",
+   "notes": [
+    "web/src/features/sessions/ModernSessionFilterControls.tsx:302: ModernSessionFilterControls only hands `filterColumnsWithCustomSelect` down",
+    "web/src/features/sessions/ModernSessionFilterDialogContent.tsx:58: ModernSessionFilterDialogContent only hands `filterColumnsWithCustomSelect` down",
+    "web/src/features/filters/components/filter-builder.tsx:534: InlineFilterBuilder only hands `columnsWithCustomSelect` down"
+   ],
+   "body": [
+    "ModernSessionFilterControls ━▶ ModernSessionFilterDialogContent ━▶ InlineFilterBuilder ━▶ FilterBuilderForm"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/sessions/TraceEventsRow.tsx#TraceEventsRow.contentMode",
+   "title": "`contentMode` passes through 3 components that never use it",
+   "at": "web/src/features/sessions/TraceEventsRow.tsx:437",
+   "notes": [
+    "web/src/features/sessions/TraceEventsRow.tsx:437: TraceEventsRow only hands `contentMode` down",
+    "web/src/features/sessions/SessionObservationIO.tsx:209: SessionObservationIO only hands `contentMode` down",
+    "web/src/features/traces/components/IOPreview/IOPreview.tsx:317: IOPreview only hands `contentMode` down"
+   ],
+   "body": [
+    "TraceEventsRow ━▶ SessionObservationIO ━▶ IOPreview ━▶ IOPreviewPretty"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/sessions/TraceEventsRow.tsx#TraceEventsRow.showSystemPrompt",
+   "title": "`showSystemPrompt` passes through 3 components that never use it",
+   "at": "web/src/features/sessions/TraceEventsRow.tsx:438",
+   "notes": [
+    "web/src/features/sessions/TraceEventsRow.tsx:438: TraceEventsRow only hands `showSystemPrompt` down",
+    "web/src/features/sessions/SessionObservationIO.tsx:210: SessionObservationIO only hands `showSystemPrompt` down",
+    "web/src/features/traces/components/IOPreview/IOPreview.tsx:318: IOPreview only hands `showSystemPrompt` down"
+   ],
+   "body": [
+    "TraceEventsRow ━▶ SessionObservationIO ━▶ IOPreview ━▶ IOPreviewPretty"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/topics/CurrentTopics.tsx#CurrentTopics.mapActions",
+   "title": "`mapActions` passes through 4 components that never use it",
+   "at": "web/src/features/topics/CurrentTopics.tsx:99",
+   "notes": [
+    "web/src/features/topics/CurrentTopics.tsx:99: CurrentTopics only hands `mapActions` down",
+    "web/src/features/topics/CurrentTopics.tsx:167: CurrentFacet only hands `mapActions` down",
+    "web/src/features/topics/CurrentTopics.tsx:245: MobileTopics only hands `mapActions` down",
+    "web/src/features/topics/MobileTopicsView.tsx:199: MobileTopicsView only hands `mapActions` down"
+   ],
+   "body": [
+    "CurrentTopics ━▶ CurrentFacet ━▶ MobileTopics ━▶ MobileTopicsView ━▶ TopicsEmptyActions"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/topics/CurrentTopics.tsx#CurrentTopics.tracePanelRef",
+   "title": "`tracePanelRef` passes through 3 components that never use it",
+   "at": "web/src/features/topics/CurrentTopics.tsx:96",
+   "notes": [
+    "web/src/features/topics/CurrentTopics.tsx:96: CurrentTopics only hands `tracePanelRef` down",
+    "web/src/features/topics/CurrentTopics.tsx:180: CurrentFacet only hands `tracePanelRef` down",
+    "web/src/features/topics/scatter/ScatterTopicsView.tsx:283: ScatterTopicsView only hands `tracePanelRef` down"
+   ],
+   "body": [
+    "CurrentTopics ━▶ CurrentFacet ━▶ ScatterTopicsView ━▶ TopicTraceList"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/topics/TopicRuleDialogView.tsx#TopicRuleDialogView.onFilterChange",
+   "title": "`onFilterChange` passes through 3 components that never use it",
+   "at": "web/src/features/topics/TopicRuleDialogView.tsx:63",
+   "notes": [
+    "web/src/features/topics/TopicRuleDialogView.tsx:63: TopicRuleDialogView only hands `onFilterChange` down",
+    "web/src/features/topics/TopicTraceFilterSection.tsx:143: TopicTraceFilterSection only hands `onFiltersChange` down",
+    "web/src/features/evals/v2/components/Evaluators/Testing/components/SampleObservationSelectorBase/components/ObservationFilterBuilder/ObservationFilterBuilder.tsx:39: ObservationFilterBuilder only hands `onChange` down"
+   ],
+   "body": [
+    "TopicRuleDialogView ━▶ TopicTraceFilterSection ━▶ ObservationFilterBuilder ━▶ InlineFilterBuilder"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/topics/TopicSetupFlowDialog.tsx#TopicSetupFlowDialog.filter",
+   "title": "`filter` passes through 3 components that never use it",
+   "at": "web/src/features/topics/TopicSetupFlowDialog.tsx:363",
+   "notes": [
+    "web/src/features/topics/TopicSetupFlowDialog.tsx:363: TopicSetupFlowDialog only hands `filter` down",
+    "web/src/features/topics/TopicTraceFilterSection.tsx:142: TopicTraceFilterSection only hands `filters` down",
+    "web/src/features/evals/v2/components/Evaluators/Testing/components/SampleObservationSelectorBase/components/ObservationFilterBuilder/ObservationFilterBuilder.tsx:38: ObservationFilterBuilder only hands `filterState` down"
+   ],
+   "body": [
+    "TopicSetupFlowDialog ━▶ TopicTraceFilterSection ━▶ ObservationFilterBuilder ━▶ InlineFilterBuilder"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/topics/TopicSetupFlowDialog.tsx#TopicSetupFlowDialog.onFilterChange",
+   "title": "`onFilterChange` passes through 3 components that never use it",
+   "at": "web/src/features/topics/TopicSetupFlowDialog.tsx:364",
+   "notes": [
+    "web/src/features/topics/TopicSetupFlowDialog.tsx:364: TopicSetupFlowDialog only hands `onFilterChange` down",
+    "web/src/features/topics/TopicTraceFilterSection.tsx:143: TopicTraceFilterSection only hands `onFiltersChange` down",
+    "web/src/features/evals/v2/components/Evaluators/Testing/components/SampleObservationSelectorBase/components/ObservationFilterBuilder/ObservationFilterBuilder.tsx:39: ObservationFilterBuilder only hands `onChange` down"
+   ],
+   "body": [
+    "TopicSetupFlowDialog ━▶ TopicTraceFilterSection ━▶ ObservationFilterBuilder ━▶ InlineFilterBuilder"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/topics/TopicsPage.tsx#TopicsWorkspaceView.openSetup",
+   "title": "`openSetup` passes through 3 components that never use it",
+   "at": "web/src/features/topics/TopicsPage.tsx:220",
+   "notes": [
+    "web/src/features/topics/TopicsPage.tsx:220: TopicsWorkspaceView only hands `openSetup` down",
+    "web/src/features/topics/TopicsPage.tsx:759: TopicsWorkspaceContent only hands `openSetup` down",
+    "web/src/features/topics/TopicSetupNotice.tsx:70: TopicSetupNotice only hands `onStart` down"
+   ],
+   "body": [
+    "TopicsWorkspaceView ━▶ TopicsWorkspaceContent ━▶ TopicSetupNotice ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "packages/shared/scripts/seeder/utils/clickhouse-builder.ts",
+   "title": "`packages/shared/scripts/seeder/utils/clickhouse-builder.ts` has 4 functions that only pass their arguments on",
+   "at": "packages/shared/scripts/seeder/utils/clickhouse-builder.ts:92",
+   "notes": [
+    "packages/shared/scripts/seeder/utils/clickhouse-builder.ts:92: ClickHouseQueryBuilder.executeTracesInsert ━▶ createTracesCh (packages/shared/src/server/test-utils/clickhouse-helpers.ts)",
+    "packages/shared/scripts/seeder/utils/clickhouse-builder.ts:102: ClickHouseQueryBuilder.executeObservationsInsert ━▶ createObservationsCh (packages/shared/src/server/test-utils/clickhouse-helpers.ts)",
+    "packages/shared/scripts/seeder/utils/clickhouse-builder.ts:112: ClickHouseQueryBuilder.executeDatasetRunItemsInsert ━▶ createDatasetRunItemsCh (packages/shared/src/server/test-utils/clickhouse-helpers.ts)",
+    "packages/shared/scripts/seeder/utils/clickhouse-builder.ts:122: ClickHouseQueryBuilder.executeScoresInsert ━▶ createScoresCh (packages/shared/src/server/test-utils/clickhouse-helpers.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/shared/src/server",
+   "title": "`packages/shared/src/server/` is wide: it holds 52 files and directories, more than 40",
+   "at": "packages/shared/src/server/automations.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/shared/src/server/redis",
+   "title": "`packages/shared/src/server/redis/` is wide: it holds 46 files and directories, more than 40",
+   "at": "packages/shared/src/server/redis/batchActionQueue.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/shared/src/server/repositories",
+   "title": "`packages/shared/src/server/repositories/` is wide: it holds 43 files and directories, more than 40",
+   "at": "packages/shared/src/server/repositories/auditLogs.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "web/src/components",
+   "title": "`web/src/components/` is wide: it holds 64 files and directories, more than 40",
+   "at": "web/src/components/ActionButton.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "web/src/components/design-system",
+   "title": "`web/src/components/design-system/` is wide: it holds 77 files and directories, more than 40",
+   "at": "web/src/components/design-system",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "web/src/features",
+   "title": "`web/src/features/` is wide: it holds 90 files and directories, more than 40",
+   "at": "web/src/features",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "web/src/features/ai-gateway/fns",
+   "title": "`web/src/features/ai-gateway/fns/` is wide: it holds 48 files and directories, more than 40",
+   "at": "web/src/features/ai-gateway/fns/azureResource.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "web/src/features/datasets/components",
+   "title": "`web/src/features/datasets/components/` is wide: it holds 56 files and directories, more than 40",
+   "at": "web/src/features/datasets/components/AnnotationPanel.clienttest.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "web/src/features/sessions",
+   "title": "`web/src/features/sessions/` is wide: it holds 62 files and directories, more than 40",
+   "at": "web/src/features/sessions/ConnectedModernSessionBodyLegacy.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "web/src/features/topics",
+   "title": "`web/src/features/topics/` is wide: it holds 89 files and directories, more than 40",
+   "at": "web/src/features/topics/AutomaticProcessingDialog.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "web/src/features/traces/components",
+   "title": "`web/src/features/traces/components/` is wide: it holds 67 files and directories, more than 40",
+   "at": "web/src/features/traces/components/BreakdownTooltip.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "web/src/features/traces/fns",
+   "title": "`web/src/features/traces/fns/` is wide: it holds 48 files and directories, more than 40",
+   "at": "web/src/features/traces/fns/attributeColumnFilter.clienttest.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "web/src/hooks",
+   "title": "`web/src/hooks/` is wide: it holds 50 files and directories, more than 40",
+   "at": "web/src/hooks/parsedIoCacheKey.clienttest.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "web/src/utils",
+   "title": "`web/src/utils/` is wide: it holds 63 files and directories, more than 40",
+   "at": "web/src/utils/NextAdapterPagesWithReadyGuard.clienttest.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "worker/src/features",
+   "title": "`worker/src/features/` is wide: it holds 44 files and directories, more than 40",
+   "at": "worker/src/features/analyticsIntegrationEgress.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

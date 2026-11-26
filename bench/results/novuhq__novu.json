@@ -1,0 +1,2724 @@
+{
+ "repo": "novuhq/novu",
+ "stars": 40430,
+ "sizeKb": 535656,
+ "created": "2021-08-26",
+ "pushed": "2026-11-25",
+ "desc": "The open-source communication infrastructure for agents and products",
+ "measuredAt": "2026-11-26T08:20:53.514Z",
+ "commit": "14400ef5434668ede3b088403caad1b997524335",
+ "seconds": 25.3,
+ "files": 8563,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "packages/js/src/preferences/preference.ts#Preference.schedule",
+   "title": "`Preference.schedule` is changed outside `Preference`: 1 file in 1 module",
+   "at": "packages/js/src/preferences/preference.ts:23",
+   "notes": [
+    "packages/js/src/cache/preferences-cache.ts:86"
+   ],
+   "body": [
+    "Preference.schedule ◀━ packages/js/src/cache"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/api/src/app/agents/agents.module.ts#AgentsModule->IntegrationModule",
+   "title": "`AgentsModule` reaches `IntegrationModule` through forwardRef: the two depend on each other",
+   "at": "apps/api/src/app/agents/agents.module.ts:141",
+   "notes": [],
+   "body": [
+    "AgentsModule ◀━━▶ IntegrationModule"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/api/src/app/agents/conversation-runtime/conversation/conversation-activity-ledger.ts#ConversationActivityLedger->WebChatLiveActivityPublisher",
+   "title": "`ConversationActivityLedger` reaches `WebChatLiveActivityPublisher` through forwardRef: the two depend on each other",
+   "at": "apps/api/src/app/agents/conversation-runtime/conversation/conversation-activity-ledger.ts:83",
+   "notes": [],
+   "body": [
+    "ConversationActivityLedger ◀━━▶ WebChatLiveActivityPublisher"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/api/src/app/agents/conversation-runtime/egress/outbound.gateway.ts#OutboundGateway->ChatInstanceRegistry",
+   "title": "`OutboundGateway` reaches `ChatInstanceRegistry` through forwardRef: the two depend on each other",
+   "at": "apps/api/src/app/agents/conversation-runtime/egress/outbound.gateway.ts:116",
+   "notes": [],
+   "body": [
+    "OutboundGateway ◀━━▶ ChatInstanceRegistry"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/api/src/app/agents/conversation-runtime/ingress/chat-instance.registry.ts#ChatInstanceRegistry->PlanLimitGateService",
+   "title": "`ChatInstanceRegistry` reaches `PlanLimitGateService` through forwardRef: the two depend on each other",
+   "at": "apps/api/src/app/agents/conversation-runtime/ingress/chat-instance.registry.ts:176",
+   "notes": [],
+   "body": [
+    "ChatInstanceRegistry ◀━━▶ PlanLimitGateService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/api/src/app/agents/conversation-runtime/ingress/plan-limit-gate.service.ts#PlanLimitGateService->OutboundGateway",
+   "title": "`PlanLimitGateService` reaches `OutboundGateway` through forwardRef: the two depend on each other",
+   "at": "apps/api/src/app/agents/conversation-runtime/ingress/plan-limit-gate.service.ts:93",
+   "notes": [],
+   "body": [
+    "PlanLimitGateService ◀━━▶ OutboundGateway"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/api/src/app/agents/human-relay/human-interaction-settlement.service.ts#HumanInteractionSettlementService->ResumeManagedHuman",
+   "title": "`HumanInteractionSettlementService` reaches `ResumeManagedHuman` through forwardRef: the two depend on each other",
+   "at": "apps/api/src/app/agents/human-relay/human-interaction-settlement.service.ts:25",
+   "notes": [],
+   "body": [
+    "HumanInteractionSettlementService ◀━━▶ ResumeManagedHuman"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/api/src/app/agents/managed-runtime/novu-human/handle-novu-human.usecase.ts#HandleNovuHuman->ManagedAgentService",
+   "title": "`HandleNovuHuman` reaches `ManagedAgentService` through forwardRef: the two depend on each other",
+   "at": "apps/api/src/app/agents/managed-runtime/novu-human/handle-novu-human.usecase.ts:24",
+   "notes": [],
+   "body": [
+    "HandleNovuHuman ◀━━▶ ManagedAgentService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/api/src/app/agents/managed-runtime/novu-human/resume-managed-human.usecase.ts#ResumeManagedHuman->ManagedAgentService",
+   "title": "`ResumeManagedHuman` reaches `ManagedAgentService` through forwardRef: the two depend on each other",
+   "at": "apps/api/src/app/agents/managed-runtime/novu-human/resume-managed-human.usecase.ts:13",
+   "notes": [],
+   "body": [
+    "ResumeManagedHuman ◀━━▶ ManagedAgentService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/api/src/app/agents/managed-runtime/novu-resolve/handle-novu-resolve.usecase.ts#HandleNovuResolve->ManagedAgentService",
+   "title": "`HandleNovuResolve` reaches `ManagedAgentService` through forwardRef: the two depend on each other",
+   "at": "apps/api/src/app/agents/managed-runtime/novu-resolve/handle-novu-resolve.usecase.ts:12",
+   "notes": [],
+   "body": [
+    "HandleNovuResolve ◀━━▶ ManagedAgentService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/api/src/app/agents/managed-runtime/tool-approval/handle-pending-tool-approvals.usecase.ts#HandlePendingToolApprovals->ManagedAgentService",
+   "title": "`HandlePendingToolApprovals` reaches `ManagedAgentService` through forwardRef: the two depend on each other",
+   "at": "apps/api/src/app/agents/managed-runtime/tool-approval/handle-pending-tool-approvals.usecase.ts:39",
+   "notes": [],
+   "body": [
+    "HandlePendingToolApprovals ◀━━▶ ManagedAgentService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/api/src/app/agents/managed-runtime/tool-connect/handle-novu-tools.usecase.ts#HandleNovuTools->ManagedAgentService",
+   "title": "`HandleNovuTools` reaches `ManagedAgentService` through forwardRef: the two depend on each other",
+   "at": "apps/api/src/app/agents/managed-runtime/tool-connect/handle-novu-tools.usecase.ts:31",
+   "notes": [],
+   "body": [
+    "HandleNovuTools ◀━━▶ ManagedAgentService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/api/src/app/agents/web-chat/web-chat-live-activity.publisher.ts#WebChatLiveActivityPublisher->AgentConversationService",
+   "title": "`WebChatLiveActivityPublisher` reaches `AgentConversationService` through forwardRef: the two depend on each other",
+   "at": "apps/api/src/app/agents/web-chat/web-chat-live-activity.publisher.ts:62",
+   "notes": [],
+   "body": [
+    "WebChatLiveActivityPublisher ◀━━▶ AgentConversationService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/api/src/app/auth/services/community.auth.service.ts#CommunityAuthService->SwitchOrganization",
+   "title": "`CommunityAuthService` reaches `SwitchOrganization` through forwardRef: the two depend on each other",
+   "at": "apps/api/src/app/auth/services/community.auth.service.ts:58",
+   "notes": [],
+   "body": [
+    "CommunityAuthService ◀━━▶ SwitchOrganization"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/api/src/app/change/change.module.ts#ChangeModule->AuthModule",
+   "title": "`ChangeModule` reaches `AuthModule` through forwardRef: the two depend on each other",
+   "at": "apps/api/src/app/change/change.module.ts:28",
+   "notes": [],
+   "body": [
+    "ChangeModule ◀━━▶ AuthModule"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/api/src/app/change/usecases/promote-notification-template-change/promote-notification-template-change.usecase.ts#PromoteNotificationTemplateChange->ApplyChange",
+   "title": "`PromoteNotificationTemplateChange` reaches `ApplyChange` through forwardRef: the two depend on each other",
+   "at": "apps/api/src/app/change/usecases/promote-notification-template-change/promote-notification-template-change.usecase.ts:52",
+   "notes": [],
+   "body": [
+    "PromoteNotificationTemplateChange ◀━━▶ ApplyChange"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/api/src/app/change/usecases/promote-translation-change/promote-translation-change.usecase.ts#PromoteTranslationChange->ApplyChange",
+   "title": "`PromoteTranslationChange` reaches `ApplyChange` through forwardRef: the two depend on each other",
+   "at": "apps/api/src/app/change/usecases/promote-translation-change/promote-translation-change.usecase.ts:14",
+   "notes": [],
+   "body": [
+    "PromoteTranslationChange ◀━━▶ ApplyChange"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/api/src/app/change/usecases/promote-translation-group-change/promote-translation-group-change.usecase.ts#PromoteTranslationGroupChange->ApplyChange",
+   "title": "`PromoteTranslationGroupChange` reaches `ApplyChange` through forwardRef: the two depend on each other",
+   "at": "apps/api/src/app/change/usecases/promote-translation-group-change/promote-translation-group-change.usecase.ts:14",
+   "notes": [],
+   "body": [
+    "PromoteTranslationGroupChange ◀━━▶ ApplyChange"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/api/src/app/environments-v1/environments-v1.module.ts#EnvironmentsModuleV1->AuthModule",
+   "title": "`EnvironmentsModuleV1` reaches `AuthModule` through forwardRef: the two depend on each other",
+   "at": "apps/api/src/app/environments-v1/environments-v1.module.ts:16",
+   "notes": [],
+   "body": [
+    "EnvironmentsModuleV1 ◀━━▶ AuthModule"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/api/src/app/environments-v1/environments-v1.module.ts#EnvironmentsModuleV1->IntegrationModule",
+   "title": "`EnvironmentsModuleV1` reaches `IntegrationModule` through forwardRef: the two depend on each other",
+   "at": "apps/api/src/app/environments-v1/environments-v1.module.ts:18",
+   "notes": [],
+   "body": [
+    "EnvironmentsModuleV1 ◀━━▶ IntegrationModule"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/api/src/app/environments-v1/environments-v1.module.ts#EnvironmentsModuleV1->LayoutsV1Module",
+   "title": "`EnvironmentsModuleV1` reaches `LayoutsV1Module` through forwardRef: the two depend on each other",
+   "at": "apps/api/src/app/environments-v1/environments-v1.module.ts:17",
+   "notes": [],
+   "body": [
+    "EnvironmentsModuleV1 ◀━━▶ LayoutsV1Module"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/api/src/app/human/human.module.ts#HumanModule->IntegrationModule",
+   "title": "`HumanModule` reaches `IntegrationModule` through forwardRef: the two depend on each other",
+   "at": "apps/api/src/app/human/human.module.ts:128",
+   "notes": [],
+   "body": [
+    "HumanModule ◀━━▶ IntegrationModule"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/api/src/app/integrations/integrations.module.ts#IntegrationModule->AgentsModule",
+   "title": "`IntegrationModule` reaches `AgentsModule` through forwardRef: the two depend on each other",
+   "at": "apps/api/src/app/integrations/integrations.module.ts:45",
+   "notes": [],
+   "body": [
+    "IntegrationModule ◀━━▶ AgentsModule"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/api/src/app/integrations/integrations.module.ts#IntegrationModule->AuthModule",
+   "title": "`IntegrationModule` reaches `AuthModule` through forwardRef: the two depend on each other",
+   "at": "apps/api/src/app/integrations/integrations.module.ts:41",
+   "notes": [],
+   "body": [
+    "IntegrationModule ◀━━▶ AuthModule"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/api/src/app/layouts-v1/layouts-v1.module.ts#LayoutsV1Module->AuthModule",
+   "title": "`LayoutsV1Module` reaches `AuthModule` through forwardRef: the two depend on each other",
+   "at": "apps/api/src/app/layouts-v1/layouts-v1.module.ts:12",
+   "notes": [],
+   "body": [
+    "LayoutsV1Module ◀━━▶ AuthModule"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/api/src/app/messages/messages.module.ts#MessagesModule->WidgetsModule",
+   "title": "`MessagesModule` reaches `WidgetsModule` through forwardRef: the two depend on each other",
+   "at": "apps/api/src/app/messages/messages.module.ts:11",
+   "notes": [],
+   "body": [
+    "MessagesModule ◀━━▶ WidgetsModule"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/api/src/app/notification-groups/notification-groups.module.ts#NotificationGroupsModule->AuthModule",
+   "title": "`NotificationGroupsModule` reaches `AuthModule` through forwardRef: the two depend on each other",
+   "at": "apps/api/src/app/notification-groups/notification-groups.module.ts:9",
+   "notes": [],
+   "body": [
+    "NotificationGroupsModule ◀━━▶ AuthModule"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/api/src/app/organization/organization.module.ts#OrganizationModule->AuthModule",
+   "title": "`OrganizationModule` reaches `AuthModule` through forwardRef: the two depend on each other",
+   "at": "apps/api/src/app/organization/organization.module.ts:48",
+   "notes": [],
+   "body": [
+    "OrganizationModule ◀━━▶ AuthModule"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/api/src/app/subscribers/subscribersV1.module.ts#SubscribersV1Module->WidgetsModule",
+   "title": "`SubscribersV1Module` reaches `WidgetsModule` through forwardRef: the two depend on each other",
+   "at": "apps/api/src/app/subscribers/subscribersV1.module.ts:18",
+   "notes": [],
+   "body": [
+    "SubscribersV1Module ◀━━▶ WidgetsModule"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/api/src/app/user/usecases/update-profile-email/update-profile-email.usecase.ts#UpdateProfileEmail->AnalyticsService",
+   "title": "`UpdateProfileEmail` reaches `AnalyticsService` through forwardRef: the two depend on each other",
+   "at": "apps/api/src/app/user/usecases/update-profile-email/update-profile-email.usecase.ts:23",
+   "notes": [],
+   "body": [
+    "UpdateProfileEmail ◀━━▶ AnalyticsService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/api/src/app/widgets/widgets.module.ts#WidgetsModule->SubscribersV1Module",
+   "title": "`WidgetsModule` reaches `SubscribersV1Module` through forwardRef: the two depend on each other",
+   "at": "apps/api/src/app/widgets/widgets.module.ts:15",
+   "notes": [],
+   "body": [
+    "WidgetsModule ◀━━▶ SubscribersV1Module"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/worker/src/app/workflow/services/standard.worker.ts#StandardWorker->SetJobAsFailed",
+   "title": "`StandardWorker` reaches `SetJobAsFailed` through forwardRef: the two depend on each other",
+   "at": "apps/worker/src/app/workflow/services/standard.worker.ts:40",
+   "notes": [],
+   "body": [
+    "StandardWorker ◀━━▶ SetJobAsFailed"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/worker/src/app/workflow/services/standard.worker.ts#StandardWorker->WebhookFilterBackoffStrategy",
+   "title": "`StandardWorker` reaches `WebhookFilterBackoffStrategy` through forwardRef: the two depend on each other",
+   "at": "apps/worker/src/app/workflow/services/standard.worker.ts:41",
+   "notes": [],
+   "body": [
+    "StandardWorker ◀━━▶ WebhookFilterBackoffStrategy"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/worker/src/app/workflow/services/standard.worker.ts#StandardWorker->WorkflowInMemoryProviderService",
+   "title": "`StandardWorker` reaches `WorkflowInMemoryProviderService` through forwardRef: the two depend on each other",
+   "at": "apps/worker/src/app/workflow/services/standard.worker.ts:43",
+   "notes": [],
+   "body": [
+    "StandardWorker ◀━━▶ WorkflowInMemoryProviderService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/worker/src/app/workflow/usecases/add-job/add-job.usecase.ts#AddJob->ComputeJobWaitDurationService",
+   "title": "`AddJob` reaches `ComputeJobWaitDurationService` through forwardRef: the two depend on each other",
+   "at": "apps/worker/src/app/workflow/usecases/add-job/add-job.usecase.ts:109",
+   "notes": [],
+   "body": [
+    "AddJob ◀━━▶ ComputeJobWaitDurationService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/worker/src/app/workflow/usecases/add-job/add-job.usecase.ts#AddJob->ConditionsFilter",
+   "title": "`AddJob` reaches `ConditionsFilter` through forwardRef: the two depend on each other",
+   "at": "apps/worker/src/app/workflow/usecases/add-job/add-job.usecase.ts:111",
+   "notes": [],
+   "body": [
+    "AddJob ◀━━▶ ConditionsFilter"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/worker/src/app/workflow/usecases/add-job/add-job.usecase.ts#AddJob->CreateExecutionDetails",
+   "title": "`AddJob` reaches `CreateExecutionDetails` through forwardRef: the two depend on each other",
+   "at": "apps/worker/src/app/workflow/usecases/add-job/add-job.usecase.ts:106",
+   "notes": [],
+   "body": [
+    "AddJob ◀━━▶ CreateExecutionDetails"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/worker/src/app/workflow/usecases/add-job/add-job.usecase.ts#AddJob->StandardQueueService",
+   "title": "`AddJob` reaches `StandardQueueService` through forwardRef: the two depend on each other",
+   "at": "apps/worker/src/app/workflow/usecases/add-job/add-job.usecase.ts:104",
+   "notes": [],
+   "body": [
+    "AddJob ◀━━▶ StandardQueueService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/worker/src/app/workflow/usecases/add-job/merge-or-create-digest.usecase.ts#MergeOrCreateDigest->CreateExecutionDetails",
+   "title": "`MergeOrCreateDigest` reaches `CreateExecutionDetails` through forwardRef: the two depend on each other",
+   "at": "apps/worker/src/app/workflow/usecases/add-job/merge-or-create-digest.usecase.ts:32",
+   "notes": [],
+   "body": [
+    "MergeOrCreateDigest ◀━━▶ CreateExecutionDetails"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/worker/src/app/workflow/usecases/queue-next-job/queue-next-job.usecase.ts#QueueNextJob->AddJob",
+   "title": "`QueueNextJob` reaches `AddJob` through forwardRef: the two depend on each other",
+   "at": "apps/worker/src/app/workflow/usecases/queue-next-job/queue-next-job.usecase.ts:11",
+   "notes": [],
+   "body": [
+    "QueueNextJob ◀━━▶ AddJob"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/worker/src/app/workflow/usecases/run-job/run-job.usecase.ts#RunJob->AddJob",
+   "title": "`RunJob` reaches `AddJob` through forwardRef: the two depend on each other",
+   "at": "apps/worker/src/app/workflow/usecases/run-job/run-job.usecase.ts:74",
+   "notes": [],
+   "body": [
+    "RunJob ◀━━▶ AddJob"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "apps/worker/src/app/workflow/usecases/run-job/run-job.usecase.ts#RunJob->SetJobAsFailed",
+   "title": "`RunJob` reaches `SetJobAsFailed` through forwardRef: the two depend on each other",
+   "at": "apps/worker/src/app/workflow/usecases/run-job/run-job.usecase.ts:75",
+   "notes": [],
+   "body": [
+    "RunJob ◀━━▶ SetJobAsFailed"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "libs/application-generic/src/services/queues/subscriber-process-queue.service.ts#SubscriberProcessQueueService->WorkflowInMemoryProviderService",
+   "title": "`SubscriberProcessQueueService` reaches `WorkflowInMemoryProviderService` through forwardRef: the two depend on each other",
+   "at": "libs/application-generic/src/services/queues/subscriber-process-queue.service.ts:14",
+   "notes": [],
+   "body": [
+    "SubscriberProcessQueueService ◀━━▶ WorkflowInMemoryProviderService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "libs/application-generic/src/usecases/build-step-issues/build-step-issues.usecase.ts#BuildStepIssuesUsecase->TierRestrictionsValidateUsecase",
+   "title": "`BuildStepIssuesUsecase` reaches `TierRestrictionsValidateUsecase` through forwardRef: the two depend on each other",
+   "at": "libs/application-generic/src/usecases/build-step-issues/build-step-issues.usecase.ts:77",
+   "notes": [],
+   "body": [
+    "BuildStepIssuesUsecase ◀━━▶ TierRestrictionsValidateUsecase"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "libs/application-generic/src/usecases/conditions-filter/conditions-filter.usecase.ts#ConditionsFilter->CreateExecutionDetails",
+   "title": "`ConditionsFilter` reaches `CreateExecutionDetails` through forwardRef: the two depend on each other",
+   "at": "libs/application-generic/src/usecases/conditions-filter/conditions-filter.usecase.ts:64",
+   "notes": [],
+   "body": [
+    "ConditionsFilter ◀━━▶ CreateExecutionDetails"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "forward-ref",
+   "key": "libs/application-generic/src/usecases/subscribers/update-subscriber-channel/update-subscriber-channel.usecase.ts#UpdateSubscriberChannel->InvalidateCacheService",
+   "title": "`UpdateSubscriberChannel` reaches `InvalidateCacheService` through forwardRef: the two depend on each other",
+   "at": "libs/application-generic/src/usecases/subscribers/update-subscriber-channel/update-subscriber-channel.usecase.ts:13",
+   "notes": [],
+   "body": [
+    "UpdateSubscriberChannel ◀━━▶ InvalidateCacheService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/api/src/app/agents/managed-runtime/managed-agent-event-handler.service.ts <-> apps/api/src/app/agents/managed-runtime/managed-agent.service.ts <-> apps/api/src/app/agents/managed-runtime/novu-human/handle-novu-human.usecase.ts <-> apps/api/src/app/agents/managed-runtime/novu-resolve/handle-novu-resolve.usecase.ts <-> apps/api/src/app/agents/managed-runtime/tool-approval/handle-pending-tool-approvals.usecase.ts <-> apps/api/src/app/agents/managed-runtime/tool-connect/handle-novu-tools.usecase.ts <-> apps/api/src/app/agents/shared/agent-event-sink.service.ts",
+   "title": "7 files import each other",
+   "at": "apps/api/src/app/agents/managed-runtime/managed-agent-event-handler.service.ts",
+   "notes": [
+    "apps/api/src/app/agents/managed-runtime/managed-agent-event-handler.service.ts imports apps/api/src/app/agents/shared/agent-event-sink.service.ts",
+    "apps/api/src/app/agents/shared/agent-event-sink.service.ts imports apps/api/src/app/agents/managed-runtime/tool-approval/handle-pending-tool-approvals.usecase.ts",
+    "apps/api/src/app/agents/managed-runtime/tool-approval/handle-pending-tool-approvals.usecase.ts imports apps/api/src/app/agents/managed-runtime/managed-agent.service.ts",
+    "apps/api/src/app/agents/managed-runtime/managed-agent.service.ts imports apps/api/src/app/agents/managed-runtime/managed-agent-event-handler.service.ts"
+   ],
+   "body": [
+    "in the cycle: apps/api/src/app/agents/managed-runtime/managed-agent-event-handler.service.ts, apps/api/src/app/agents/managed-runtime/managed-agent.service.ts, apps/api/src/app/agents/managed-runtime/novu-human/handle-novu-human.usecase.ts, apps/api/src/app/agents/managed-runtime/novu-resolve/handle-novu-resolve.usecase.ts, apps/api/src/app/agents/managed-runtime/tool-approval/handle-pending-tool-approvals.usecase.ts, apps/api/src/app/agents/managed-runtime/tool-connect/handle-novu-tools.usecase.ts, apps/api/src/app/agents/shared/agent-event-sink.service.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/api/src/app/blueprint/usecases/get-grouped-blueprints/get-grouped-blueprints.usecase.ts <-> apps/api/src/app/blueprint/usecases/get-grouped-blueprints/index.ts",
+   "title": "2 files import each other",
+   "at": "apps/api/src/app/blueprint/usecases/get-grouped-blueprints/get-grouped-blueprints.usecase.ts",
+   "notes": [
+    "apps/api/src/app/blueprint/usecases/get-grouped-blueprints/get-grouped-blueprints.usecase.ts imports apps/api/src/app/blueprint/usecases/get-grouped-blueprints/index.ts",
+    "apps/api/src/app/blueprint/usecases/get-grouped-blueprints/index.ts imports apps/api/src/app/blueprint/usecases/get-grouped-blueprints/get-grouped-blueprints.usecase.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/api/src/app/workflows-v2/exceptions/workflow-not-duplicable-exception.ts <-> apps/api/src/app/workflows-v2/usecases/duplicate-workflow/duplicate-workflow.usecase.ts <-> apps/api/src/app/workflows-v2/usecases/duplicate-workflow/index.ts <-> apps/api/src/app/workflows-v2/usecases/index.ts",
+   "title": "4 files import each other",
+   "at": "apps/api/src/app/workflows-v2/exceptions/workflow-not-duplicable-exception.ts",
+   "notes": [
+    "apps/api/src/app/workflows-v2/exceptions/workflow-not-duplicable-exception.ts imports apps/api/src/app/workflows-v2/usecases/index.ts",
+    "apps/api/src/app/workflows-v2/usecases/index.ts imports apps/api/src/app/workflows-v2/usecases/duplicate-workflow/index.ts",
+    "apps/api/src/app/workflows-v2/usecases/duplicate-workflow/index.ts imports apps/api/src/app/workflows-v2/usecases/duplicate-workflow/duplicate-workflow.usecase.ts",
+    "apps/api/src/app/workflows-v2/usecases/duplicate-workflow/duplicate-workflow.usecase.ts imports apps/api/src/app/workflows-v2/exceptions/workflow-not-duplicable-exception.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/dashboard/src/components/contexts/context-list-blank.tsx <-> apps/dashboard/src/components/contexts/context-list.tsx",
+   "title": "2 files import each other",
+   "at": "apps/dashboard/src/components/contexts/context-list-blank.tsx",
+   "notes": [
+    "apps/dashboard/src/components/contexts/context-list-blank.tsx imports apps/dashboard/src/components/contexts/context-list.tsx",
+    "apps/dashboard/src/components/contexts/context-list.tsx imports apps/dashboard/src/components/contexts/context-list-blank.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/dashboard/src/components/schema-editor/components/array-section.tsx <-> apps/dashboard/src/components/schema-editor/components/object-section.tsx <-> apps/dashboard/src/components/schema-editor/schema-property-row.tsx",
+   "title": "3 files import each other",
+   "at": "apps/dashboard/src/components/schema-editor/components/array-section.tsx",
+   "notes": [
+    "apps/dashboard/src/components/schema-editor/components/array-section.tsx imports apps/dashboard/src/components/schema-editor/schema-property-row.tsx",
+    "apps/dashboard/src/components/schema-editor/schema-property-row.tsx imports apps/dashboard/src/components/schema-editor/components/array-section.tsx"
+   ],
+   "body": [
+    "in the cycle: apps/dashboard/src/components/schema-editor/components/array-section.tsx, apps/dashboard/src/components/schema-editor/components/object-section.tsx, apps/dashboard/src/components/schema-editor/schema-property-row.tsx"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/dashboard/src/components/topics/topic-list-blank.tsx <-> apps/dashboard/src/components/topics/topic-list.tsx",
+   "title": "2 files import each other",
+   "at": "apps/dashboard/src/components/topics/topic-list-blank.tsx",
+   "notes": [
+    "apps/dashboard/src/components/topics/topic-list-blank.tsx imports apps/dashboard/src/components/topics/topic-list.tsx",
+    "apps/dashboard/src/components/topics/topic-list.tsx imports apps/dashboard/src/components/topics/topic-list-blank.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/dashboard/src/components/workflow-editor/steps/controls/select-widget.tsx <-> apps/dashboard/src/components/workflow-editor/steps/controls/switch-widget.tsx <-> apps/dashboard/src/components/workflow-editor/steps/controls/template-utils.tsx <-> apps/dashboard/src/components/workflow-editor/steps/controls/text-widget.tsx",
+   "title": "4 files import each other",
+   "at": "apps/dashboard/src/components/workflow-editor/steps/controls/select-widget.tsx",
+   "notes": [
+    "apps/dashboard/src/components/workflow-editor/steps/controls/select-widget.tsx imports apps/dashboard/src/components/workflow-editor/steps/controls/template-utils.tsx",
+    "apps/dashboard/src/components/workflow-editor/steps/controls/template-utils.tsx imports apps/dashboard/src/components/workflow-editor/steps/controls/select-widget.tsx"
+   ],
+   "body": [
+    "in the cycle: apps/dashboard/src/components/workflow-editor/steps/controls/select-widget.tsx, apps/dashboard/src/components/workflow-editor/steps/controls/switch-widget.tsx, apps/dashboard/src/components/workflow-editor/steps/controls/template-utils.tsx, apps/dashboard/src/components/workflow-editor/steps/controls/text-widget.tsx"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/dashboard/src/components/workflow-editor/workflow-provider.tsx <-> apps/dashboard/src/components/workflow-editor/workflow-schema-provider.tsx",
+   "title": "2 files import each other",
+   "at": "apps/dashboard/src/components/workflow-editor/workflow-provider.tsx",
+   "notes": [
+    "apps/dashboard/src/components/workflow-editor/workflow-provider.tsx imports apps/dashboard/src/components/workflow-editor/workflow-schema-provider.tsx",
+    "apps/dashboard/src/components/workflow-editor/workflow-schema-provider.tsx imports apps/dashboard/src/components/workflow-editor/workflow-provider.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/dashboard/src/utils/better-auth/components/index.ts <-> apps/dashboard/src/utils/better-auth/components/invitation-accept.tsx <-> apps/dashboard/src/utils/better-auth/components/organization-create.tsx <-> apps/dashboard/src/utils/better-auth/components/organization-dropdown.tsx <-> apps/dashboard/src/utils/better-auth/components/organization-settings.tsx <-> apps/dashboard/src/utils/better-auth/components/sign-up.tsx <-> apps/dashboard/src/utils/better-auth/components/team-members.tsx <-> apps/dashboard/src/utils/better-auth/components/user-button.tsx <-> apps/dashboard/src/utils/better-auth/components/user-profile.tsx <-> apps/dashboard/src/utils/better-auth/index.tsx",
+   "title": "10 files import each other",
+   "at": "apps/dashboard/src/utils/better-auth/components/index.ts",
+   "notes": [
+    "apps/dashboard/src/utils/better-auth/components/index.ts imports apps/dashboard/src/utils/better-auth/components/invitation-accept.tsx",
+    "apps/dashboard/src/utils/better-auth/components/invitation-accept.tsx imports apps/dashboard/src/utils/better-auth/index.tsx",
+    "apps/dashboard/src/utils/better-auth/index.tsx imports apps/dashboard/src/utils/better-auth/components/index.ts"
+   ],
+   "body": [
+    "in the cycle: apps/dashboard/src/utils/better-auth/components/index.ts, apps/dashboard/src/utils/better-auth/components/invitation-accept.tsx, apps/dashboard/src/utils/better-auth/components/organization-create.tsx, apps/dashboard/src/utils/better-auth/components/organization-dropdown.tsx, apps/dashboard/src/utils/better-auth/components/organization-settings.tsx, apps/dashboard/src/utils/better-auth/components/sign-up.tsx, apps/dashboard/src/utils/better-auth/components/team-members.tsx, and 3 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/dashboard/src/utils/self-hosted/index.tsx <-> apps/dashboard/src/utils/self-hosted/organization-switcher.tsx <-> apps/dashboard/src/utils/self-hosted/user-button.tsx",
+   "title": "3 files import each other",
+   "at": "apps/dashboard/src/utils/self-hosted/index.tsx",
+   "notes": [
+    "apps/dashboard/src/utils/self-hosted/index.tsx imports apps/dashboard/src/utils/self-hosted/organization-switcher.tsx",
+    "apps/dashboard/src/utils/self-hosted/organization-switcher.tsx imports apps/dashboard/src/utils/self-hosted/index.tsx"
+   ],
+   "body": [
+    "in the cycle: apps/dashboard/src/utils/self-hosted/index.tsx, apps/dashboard/src/utils/self-hosted/organization-switcher.tsx, apps/dashboard/src/utils/self-hosted/user-button.tsx"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "libs/dal/src/index.ts <-> libs/dal/src/repositories/topic/index.ts <-> libs/dal/src/repositories/topic/topic-subscribers.repository.ts",
+   "title": "3 files import each other",
+   "at": "libs/dal/src/index.ts",
+   "notes": [
+    "libs/dal/src/index.ts imports libs/dal/src/repositories/topic/index.ts",
+    "libs/dal/src/repositories/topic/index.ts imports libs/dal/src/repositories/topic/topic-subscribers.repository.ts",
+    "libs/dal/src/repositories/topic/topic-subscribers.repository.ts imports libs/dal/src/index.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "libs/maily-core/src/editor/nodes/button/button-view.tsx <-> libs/maily-core/src/editor/nodes/button/button.tsx",
+   "title": "2 files import each other",
+   "at": "libs/maily-core/src/editor/nodes/button/button-view.tsx",
+   "notes": [
+    "libs/maily-core/src/editor/nodes/button/button-view.tsx imports libs/maily-core/src/editor/nodes/button/button.tsx",
+    "libs/maily-core/src/editor/nodes/button/button.tsx imports libs/maily-core/src/editor/nodes/button/button-view.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "libs/maily-core/src/editor/nodes/logo/logo-view.tsx <-> libs/maily-core/src/editor/nodes/logo/logo.ts",
+   "title": "2 files import each other",
+   "at": "libs/maily-core/src/editor/nodes/logo/logo-view.tsx",
+   "notes": [
+    "libs/maily-core/src/editor/nodes/logo/logo-view.tsx imports libs/maily-core/src/editor/nodes/logo/logo.ts",
+    "libs/maily-core/src/editor/nodes/logo/logo.ts imports libs/maily-core/src/editor/nodes/logo/logo-view.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/js/src/notifications/helpers.ts <-> packages/js/src/notifications/notification.ts",
+   "title": "2 files import each other",
+   "at": "packages/js/src/notifications/helpers.ts",
+   "notes": [
+    "packages/js/src/notifications/helpers.ts imports packages/js/src/notifications/notification.ts",
+    "packages/js/src/notifications/notification.ts imports packages/js/src/notifications/helpers.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/js/src/preferences/helpers.ts <-> packages/js/src/preferences/preference.ts <-> packages/js/src/preferences/schedule.ts",
+   "title": "3 files import each other",
+   "at": "packages/js/src/preferences/helpers.ts",
+   "notes": [
+    "packages/js/src/preferences/helpers.ts imports packages/js/src/preferences/preference.ts",
+    "packages/js/src/preferences/preference.ts imports packages/js/src/preferences/helpers.ts"
+   ],
+   "body": [
+    "in the cycle: packages/js/src/preferences/helpers.ts, packages/js/src/preferences/preference.ts, packages/js/src/preferences/schedule.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/js/src/subscriptions/helpers.ts <-> packages/js/src/subscriptions/subscription-preference.ts <-> packages/js/src/subscriptions/subscription.ts",
+   "title": "3 files import each other",
+   "at": "packages/js/src/subscriptions/helpers.ts",
+   "notes": [
+    "packages/js/src/subscriptions/helpers.ts imports packages/js/src/subscriptions/subscription.ts",
+    "packages/js/src/subscriptions/subscription.ts imports packages/js/src/subscriptions/helpers.ts"
+   ],
+   "body": [
+    "in the cycle: packages/js/src/subscriptions/helpers.ts, packages/js/src/subscriptions/subscription-preference.ts, packages/js/src/subscriptions/subscription.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/js/src/ui/components/primitives/Popover/PopoverClose.tsx <-> packages/js/src/ui/components/primitives/Popover/PopoverTrigger.tsx <-> packages/js/src/ui/components/primitives/Popover/index.ts",
+   "title": "3 files import each other",
+   "at": "packages/js/src/ui/components/primitives/Popover/PopoverClose.tsx",
+   "notes": [
+    "packages/js/src/ui/components/primitives/Popover/PopoverClose.tsx imports packages/js/src/ui/components/primitives/Popover/index.ts",
+    "packages/js/src/ui/components/primitives/Popover/index.ts imports packages/js/src/ui/components/primitives/Popover/PopoverClose.tsx"
+   ],
+   "body": [
+    "in the cycle: packages/js/src/ui/components/primitives/Popover/PopoverClose.tsx, packages/js/src/ui/components/primitives/Popover/PopoverTrigger.tsx, packages/js/src/ui/components/primitives/Popover/index.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/novu/src/commands/dev/dev.ts <-> packages/novu/src/commands/dev/index.ts <-> packages/novu/src/commands/index.ts <-> packages/novu/src/index.ts",
+   "title": "4 files import each other",
+   "at": "packages/novu/src/commands/dev/dev.ts",
+   "notes": [
+    "packages/novu/src/commands/dev/dev.ts imports packages/novu/src/index.ts",
+    "packages/novu/src/index.ts imports packages/novu/src/commands/index.ts",
+    "packages/novu/src/commands/index.ts imports packages/novu/src/commands/dev/index.ts",
+    "packages/novu/src/commands/dev/index.ts imports packages/novu/src/commands/dev/dev.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/novu/src/commands/wizard/context/classify-workspace.ts <-> packages/novu/src/commands/wizard/context/detect-install-targets.ts <-> packages/novu/src/commands/wizard/context/detect-project.ts",
+   "title": "3 files import each other",
+   "at": "packages/novu/src/commands/wizard/context/detect-install-targets.ts",
+   "notes": [
+    "packages/novu/src/commands/wizard/context/detect-install-targets.ts imports packages/novu/src/commands/wizard/context/detect-project.ts",
+    "packages/novu/src/commands/wizard/context/detect-project.ts imports packages/novu/src/commands/wizard/context/detect-install-targets.ts"
+   ],
+   "body": [
+    "in the cycle: packages/novu/src/commands/wizard/context/classify-workspace.ts, packages/novu/src/commands/wizard/context/detect-install-targets.ts, packages/novu/src/commands/wizard/context/detect-project.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/api/src/app/agents/conversation-runtime/ingress/inbound-turn.handler.ts",
+   "title": "`apps/api/src/app/agents/conversation-runtime/ingress/inbound-turn.handler.ts` is long: it has 2605 lines, more than 1500",
+   "at": "apps/api/src/app/agents/conversation-runtime/ingress/inbound-turn.handler.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "libs/maily-render/src/maily.tsx",
+   "title": "`libs/maily-render/src/maily.tsx` is long: it has 1655 lines, more than 1500",
+   "at": "libs/maily-render/src/maily.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/agentinbox/src/listen/loop.ts",
+   "title": "`packages/agentinbox/src/listen/loop.ts` is long: it has 1600 lines, more than 1500",
+   "at": "packages/agentinbox/src/listen/loop.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/agentinbox/src/listen/opencode.ts",
+   "title": "`packages/agentinbox/src/listen/opencode.ts` is long: it has 1566 lines, more than 1500",
+   "at": "packages/agentinbox/src/listen/opencode.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/framework/src/jsonSchemaFaker.js",
+   "title": "`packages/framework/src/jsonSchemaFaker.js` is long: it has 6043 lines, more than 1500",
+   "at": "packages/framework/src/jsonSchemaFaker.js:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/api/src/app/agents <-> apps/api/src/app/agents/channels <-> apps/api/src/app/agents/channels/whatsapp/configure-whatsapp-webhook <-> apps/api/src/app/agents/conversation-runtime/access <-> apps/api/src/app/agents/conversation-runtime/ack <-> apps/api/src/app/agents/conversation-runtime/conversation <-> apps/api/src/app/agents/conversation-runtime/egress <-> apps/api/src/app/agents/conversation-runtime/ingress <-> apps/api/src/app/agents/conversation-runtime/link <-> apps/api/src/app/agents/conversation-runtime/reply <-> apps/api/src/app/agents/conversation-runtime/reply/handle-agent-reply <-> apps/api/src/app/agents/conversation-runtime/reply/handle-plan-progress <-> apps/api/src/app/agents/conversation-runtime/runtime <-> apps/api/src/app/agents/email <-> apps/api/src/app/agents/human-relay <-> apps/api/src/app/agents/managed-runtime <-> apps/api/src/app/agents/managed-runtime/novu-human <-> apps/api/src/app/agents/managed-runtime/novu-resolve <-> apps/api/src/app/agents/managed-runtime/tool-approval <-> apps/api/src/app/agents/managed-runtime/tool-connect <-> apps/api/src/app/agents/mcp/connections/ensure-provider-managed-vault <-> apps/api/src/app/agents/mcp/connections/get-mcp-novu-app-credentials <-> apps/api/src/app/agents/mcp/oauth <-> apps/api/src/app/agents/mcp/oauth/generate-mcp-oauth-url <-> apps/api/src/app/agents/shared <-> apps/api/src/app/agents/shared/dtos <-> apps/api/src/app/agents/web-chat <-> apps/api/src/app/auth <-> apps/api/src/app/change <-> apps/api/src/app/channel-endpoints/usecases/create-channel-endpoint <-> apps/api/src/app/connect <-> apps/api/src/app/content-templates <-> apps/api/src/app/environments-v1 <-> apps/api/src/app/events <-> apps/api/src/app/execution-details <-> apps/api/src/app/human/dtos <-> apps/api/src/app/human/email <-> apps/api/src/app/human/services <-> apps/api/src/app/human/usecases/create-conversation-interaction <-> apps/api/src/app/human/usecases/setup-human-relay <-> apps/api/src/app/integrations <-> apps/api/src/app/integrations/usecases/update-integration <-> apps/api/src/app/integrations/usecases/whatsapp <-> apps/api/src/app/keyless <-> apps/api/src/app/layouts-v1 <-> apps/api/src/app/message-template <-> apps/api/src/app/notification-groups <-> apps/api/src/app/subscribers <-> apps/api/src/app/telegram-linking <-> apps/api/src/app/telegram-linking/configure-telegram-webhook <-> apps/api/src/app/telegram-linking/consume-telegram-mobile-link <-> apps/api/src/app/telegram-linking/get-telegram-mobile-link-status <-> apps/api/src/app/telegram-linking/issue-telegram-subscriber-link <-> apps/api/src/app/telegram-linking/link-telegram-chat-to-subscriber <-> apps/api/src/app/tenant <-> apps/api/src/app/widgets",
+   "title": "56 modules import each other; 49 imports go against the layers",
+   "at": "apps/api/src/app/agents/conversation-runtime/conversation/conversation-activity-ledger.ts",
+   "notes": [
+    "upward import: apps/api/src/app/agents/conversation-runtime/conversation/conversation-activity-ledger.ts -> apps/api/src/app/agents/web-chat/web-chat-live-activity.publisher.ts",
+    "upward import: apps/api/src/app/agents/conversation-runtime/conversation/agent-subscriber-resolver.service.ts -> apps/api/src/app/agents/human-relay/whatsapp-number-proof.ts",
+    "upward import: apps/api/src/app/agents/conversation-runtime/egress/outbound.gateway.ts -> apps/api/src/app/agents/channels/agent-config-resolver.service.ts",
+    "upward import: apps/api/src/app/agents/conversation-runtime/egress/outbound.gateway.ts -> apps/api/src/app/agents/conversation-runtime/ingress/chat-instance.registry.ts",
+    "upward import: apps/api/src/app/agents/email/agent-email-actions.controller.ts -> apps/api/src/app/agents/conversation-runtime/ingress/inbound.dispatcher.ts",
+    "upward import: apps/api/src/app/agents/human-relay/contact-handle.service.ts -> apps/api/src/app/agents/channels/agent-config-resolver.service.ts",
+    "upward import: apps/api/src/app/agents/human-relay/human-interaction-settlement.service.ts -> apps/api/src/app/agents/managed-runtime/novu-human/resume-managed-human.usecase.ts",
+    "upward import: apps/api/src/app/agents/human-relay/human-interaction-inbound.service.ts -> apps/api/src/app/agents/conversation-runtime/runtime/platform-thread.util.ts",
+    "upward import: apps/api/src/app/agents/human-relay/human-email-actions.controller.ts -> apps/api/src/app/agents/conversation-runtime/ingress/inbound.dispatcher.ts",
+    "upward import: apps/api/src/app/agents/human-relay/human-email-actions.controller.ts -> apps/api/src/app/agents/email/agent-email-action-token.service.ts",
+    "upward import: apps/api/src/app/agents/managed-runtime/managed-agent-event-handler.service.ts -> apps/api/src/app/agents/shared/agent-event-sink.service.ts",
+    "upward import: apps/api/src/app/agents/managed-runtime/managed.runtime.ts -> apps/api/src/app/agents/conversation-runtime/runtime/platform-thread.util.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/api/src/app/agents/conversation-runtime/conversation ◀ apps/api/src/app/agents/conversation-runtime/egress ◀ apps/api/src/app/agents/conversation-runtime/ack ◀ apps/api/src/app/keyless ◀ apps/api/src/app/human/services ◀ apps/api/src/app/human/dtos ◀ apps/api/src/app/agents/shared/dtos ◀ apps/api/src/app/human/email ◀ apps/api/src/app/telegram-linking ◀ apps/api/src/app/telegram-linking/get-telegram-mobile-link-status ◀ apps/api/src/app/auth ◀ apps/api/src/app/change ◀ apps/api/src/app/connect ◀ apps/api/src/app/execution-details ◀ apps/api/src/app/message-template ◀ apps/api/src/app/layouts-v1 ◀ apps/api/src/app/content-templates ◀ apps/api/src/app/notification-groups ◀ apps/api/src/app/tenant ◀ apps/api/src/app/agents/human-relay ◀ apps/api/src/app/agents/channels ◀ apps/api/src/app/agents/conversation-runtime/link ◀ apps/api/src/app/channel-endpoints/usecases/create-channel-endpoint ◀ apps/api/src/app/human/usecases/create-conversation-interaction ◀ apps/api/src/app/agents/managed-runtime/novu-human ◀ apps/api/src/app/telegram-linking/configure-telegram-webhook ◀ apps/api/src/app/telegram-linking/issue-telegram-subscriber-link ◀ apps/api/src/app/telegram-linking/consume-telegram-mobile-link ◀ apps/api/src/app/telegram-linking/link-telegram-chat-to-subscriber ◀ apps/api/src/app/agents/conversation-runtime/reply/handle-agent-reply ◀ apps/api/src/app/agents/conversation-runtime/reply/handle-plan-progress ◀ apps/api/src/app/agents/managed-runtime/novu-resolve ◀ apps/api/src/app/agents/managed-runtime ◀ apps/api/src/app/agents/mcp/connections/ensure-provider-managed-vault ◀ apps/api/src/app/agents/mcp/oauth ◀ apps/api/src/app/agents/mcp/connections/get-mcp-novu-app-credentials ◀ apps/api/src/app/agents/mcp/oauth/generate-mcp-oauth-url ◀ apps/api/src/app/agents/managed-runtime/tool-connect ◀ apps/api/src/app/agents/managed-runtime/tool-approval ◀ apps/api/src/app/agents/shared ◀ apps/api/src/app/agents/conversation-runtime/runtime ◀ apps/api/src/app/agents/conversation-runtime/reply ◀ apps/api/src/app/agents/conversation-runtime/access ◀ apps/api/src/app/agents/web-chat ◀ apps/api/src/app/integrations ◀ apps/api/src/app/agents/email ◀ apps/api/src/app/integrations/usecases/update-integration ◀ apps/api/src/app/agents/channels/whatsapp/configure-whatsapp-webhook ◀ apps/api/src/app/integrations/usecases/whatsapp ◀ apps/api/src/app/subscribers ◀ apps/api/src/app/widgets ◀ apps/api/src/app/agents/conversation-runtime/ingress ◀ apps/api/src/app/events ◀ apps/api/src/app/agents ◀ apps/api/src/app/environments-v1 ◀ apps/api/src/app/human/usecases/setup-human-relay"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/api/src/app/auth/services <-> apps/api/src/app/auth/usecases/switch-organization",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/api/src/app/auth/usecases/switch-organization/switch-organization.usecase.ts",
+   "notes": [
+    "upward import: apps/api/src/app/auth/usecases/switch-organization/switch-organization.usecase.ts -> apps/api/src/app/auth/services/auth.service.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/api/src/app/auth/usecases/switch-organization ◀ apps/api/src/app/auth/services"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/api/src/app/change/usecases/apply-change <-> apps/api/src/app/change/usecases/promote-change-to-environment <-> apps/api/src/app/change/usecases/promote-translation-change <-> apps/api/src/app/change/usecases/promote-translation-group-change",
+   "title": "4 modules import each other; 1 import goes against the layers",
+   "at": "apps/api/src/app/change/usecases/apply-change/apply-change.usecase.ts",
+   "notes": [
+    "upward import: apps/api/src/app/change/usecases/apply-change/apply-change.usecase.ts -> apps/api/src/app/change/usecases/promote-change-to-environment/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/api/src/app/change/usecases/apply-change ◀ apps/api/src/app/change/usecases/promote-translation-change ◀ apps/api/src/app/change/usecases/promote-translation-group-change ◀ apps/api/src/app/change/usecases/promote-change-to-environment"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/api/src/app/environments-v2/usecases/sync-strategies/adapters <-> apps/api/src/app/environments-v2/usecases/sync-strategies/comparators <-> apps/api/src/app/environments-v2/usecases/sync-strategies/operations",
+   "title": "3 modules import each other; 4 imports go against the layers",
+   "at": "apps/api/src/app/environments-v2/usecases/sync-strategies/adapters/layout-comparator.adapter.ts",
+   "notes": [
+    "upward import: apps/api/src/app/environments-v2/usecases/sync-strategies/adapters/layout-comparator.adapter.ts -> apps/api/src/app/environments-v2/usecases/sync-strategies/comparators/layout.comparator.ts",
+    "upward import: apps/api/src/app/environments-v2/usecases/sync-strategies/adapters/workflow-comparator.adapter.ts -> apps/api/src/app/environments-v2/usecases/sync-strategies/comparators/workflow.comparator.ts",
+    "upward import: apps/api/src/app/environments-v2/usecases/sync-strategies/adapters/layout-repository.adapter.ts -> apps/api/src/app/environments-v2/usecases/sync-strategies/operations/layout-repository.service.ts",
+    "upward import: apps/api/src/app/environments-v2/usecases/sync-strategies/adapters/workflow-repository.adapter.ts -> apps/api/src/app/environments-v2/usecases/sync-strategies/operations/workflow-repository.service.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/api/src/app/environments-v2/usecases/sync-strategies/adapters ◀ apps/api/src/app/environments-v2/usecases/sync-strategies/operations ◀ apps/api/src/app/environments-v2/usecases/sync-strategies/comparators"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/api/src/app/inbox/dtos <-> apps/api/src/app/shared/dtos/subscriptions",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/api/src/app/inbox/dtos/create-topic-subscription-request.dto.ts",
+   "notes": [
+    "upward import: apps/api/src/app/inbox/dtos/create-topic-subscription-request.dto.ts -> apps/api/src/app/shared/dtos/subscriptions/create-subscriptions.dto.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/api/src/app/inbox/dtos ◀ apps/api/src/app/shared/dtos/subscriptions"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/api/src/app/shared/framework/constants <-> apps/api/src/app/shared/framework/swagger",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/api/src/app/shared/framework/constants/responses.schema.ts",
+   "notes": [
+    "upward import: apps/api/src/app/shared/framework/constants/responses.schema.ts -> apps/api/src/app/shared/framework/swagger/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/api/src/app/shared/framework/constants ◀ apps/api/src/app/shared/framework/swagger"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/api/src/app/subscribers/usecases/chat-oauth <-> apps/api/src/app/subscribers/usecases/chat-oauth-callback",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/api/src/app/subscribers/usecases/chat-oauth/chat-oauth.command.ts",
+   "notes": [
+    "upward import: apps/api/src/app/subscribers/usecases/chat-oauth/chat-oauth.command.ts -> apps/api/src/app/subscribers/usecases/chat-oauth-callback/chat-oauth-callback.command.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/api/src/app/subscribers/usecases/chat-oauth ◀ apps/api/src/app/subscribers/usecases/chat-oauth-callback"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/api/src/app/workflows-v2/exceptions <-> apps/api/src/app/workflows-v2/usecases/sync-to-environment",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/api/src/app/workflows-v2/exceptions/workflow-not-syncable-exception.ts",
+   "notes": [
+    "upward import: apps/api/src/app/workflows-v2/exceptions/workflow-not-syncable-exception.ts -> apps/api/src/app/workflows-v2/usecases/sync-to-environment/sync-to-environment.usecase.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/api/src/app/workflows-v2/exceptions ◀ apps/api/src/app/workflows-v2/usecases/sync-to-environment"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/dashboard/src/components/agents <-> apps/dashboard/src/components/ai-sidekick <-> apps/dashboard/src/components/analytics/charts <-> apps/dashboard/src/components/analytics/components <-> apps/dashboard/src/components/integrations/components <-> apps/dashboard/src/components/integrations/components/utils <-> apps/dashboard/src/components/primitives <-> apps/dashboard/src/components/side-navigation <-> apps/dashboard/src/components/workflow-editor <-> apps/dashboard/src/hooks",
+   "title": "10 modules import each other; 9 imports go against the layers",
+   "at": "apps/dashboard/src/components/analytics/charts/chart-wrapper.tsx",
+   "notes": [
+    "upward import: apps/dashboard/src/components/analytics/charts/chart-wrapper.tsx -> apps/dashboard/src/components/analytics/components/flickering-grid-placeholder.tsx",
+    "upward import: apps/dashboard/src/components/primitives/analytics-card.tsx -> apps/dashboard/src/components/analytics/components/flickering-grid-placeholder.tsx",
+    "upward import: apps/dashboard/src/components/ai-sidekick/chat-chain-of-thought.tsx -> apps/dashboard/src/components/workflow-editor/payload-schema-drawer.tsx",
+    "upward import: apps/dashboard/src/components/ai-sidekick/chat-chain-of-thought.tsx -> apps/dashboard/src/components/workflow-editor/workflow-provider.tsx",
+    "upward import: apps/dashboard/src/components/primitives/analytics-card.tsx -> apps/dashboard/src/hooks/use-delayed-loading.ts",
+    "upward import: apps/dashboard/src/components/primitives/variable-editor.tsx -> apps/dashboard/src/hooks/use-variables.ts",
+    "upward import: apps/dashboard/src/hooks/use-create-layout.ts -> apps/dashboard/src/components/workflow-editor/toasts.tsx",
+    "upward import: apps/dashboard/src/hooks/use-create-workflow.ts -> apps/dashboard/src/components/workflow-editor/toasts.tsx",
+    "upward import: apps/dashboard/src/hooks/use-duplicate-workflow.ts -> apps/dashboard/src/components/workflow-editor/toasts.tsx"
+   ],
+   "body": [
+    "layers, lowest first: apps/dashboard/src/components/primitives ◀ apps/dashboard/src/components/integrations/components/utils ◀ apps/dashboard/src/components/agents ◀ apps/dashboard/src/hooks ◀ apps/dashboard/src/components/side-navigation ◀ apps/dashboard/src/components/integrations/components ◀ apps/dashboard/src/components/analytics/charts ◀ apps/dashboard/src/components/analytics/components ◀ apps/dashboard/src/components/ai-sidekick ◀ apps/dashboard/src/components/workflow-editor"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/human-dashboard/src/app/(account)/(dashboard)/configure <-> apps/human-dashboard/src/app/(account)/(dashboard)/contacts <-> apps/human-dashboard/src/app/(account)/(dashboard)/inbox <-> apps/human-dashboard/src/app/(account)/(dashboard)/settings",
+   "title": "4 modules import each other; 2 imports go against the layers",
+   "at": "apps/human-dashboard/src/app/(account)/(dashboard)/configure/agent-settings.tsx",
+   "notes": [
+    "upward import: apps/human-dashboard/src/app/(account)/(dashboard)/configure/agent-settings.tsx -> apps/human-dashboard/src/app/(account)/(dashboard)/contacts/dialog-mark.tsx",
+    "upward import: apps/human-dashboard/src/app/(account)/(dashboard)/configure/agent-settings.tsx -> apps/human-dashboard/src/app/(account)/(dashboard)/settings/api-key-card.tsx"
+   ],
+   "body": [
+    "layers, lowest first: apps/human-dashboard/src/app/(account)/(dashboard)/configure ◀ apps/human-dashboard/src/app/(account)/(dashboard)/inbox ◀ apps/human-dashboard/src/app/(account)/(dashboard)/contacts ◀ apps/human-dashboard/src/app/(account)/(dashboard)/settings"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "libs/application-generic/src/config <-> libs/application-generic/src/services/in-memory-provider",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "libs/application-generic/src/config/queue-backend.ts",
+   "notes": [
+    "upward import: libs/application-generic/src/config/queue-backend.ts -> libs/application-generic/src/services/in-memory-provider/utils.ts"
+   ],
+   "body": [
+    "layers, lowest first: libs/application-generic/src/config ◀ libs/application-generic/src/services/in-memory-provider"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "libs/application-generic/src/services <-> libs/application-generic/src/usecases/build-step-data <-> libs/application-generic/src/usecases/preview",
+   "title": "3 modules import each other; 2 imports go against the layers",
+   "at": "libs/application-generic/src/services/control-value-sanitizer.service.ts",
+   "notes": [
+    "upward import: libs/application-generic/src/services/control-value-sanitizer.service.ts -> libs/application-generic/src/usecases/preview/preview.constants.ts",
+    "upward import: libs/application-generic/src/usecases/build-step-data/build-step-data.usecase.ts -> libs/application-generic/src/services/workflow-data.container.ts"
+   ],
+   "body": [
+    "layers, lowest first: libs/application-generic/src/usecases/build-step-data ◀ libs/application-generic/src/services ◀ libs/application-generic/src/usecases/preview"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "libs/application-generic/src/services/query-parser <-> libs/application-generic/src/utils",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "libs/application-generic/src/services/query-parser/query-parser.service.ts",
+   "notes": [
+    "upward import: libs/application-generic/src/services/query-parser/query-parser.service.ts -> libs/application-generic/src/utils/object.ts"
+   ],
+   "body": [
+    "layers, lowest first: libs/application-generic/src/services/query-parser ◀ libs/application-generic/src/utils"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "libs/application-generic/src/usecases/execute-bridge-request <-> libs/application-generic/src/usecases/execute-step-resolver",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "libs/application-generic/src/usecases/execute-bridge-request/execute-bridge-request.usecase.ts",
+   "notes": [
+    "upward import: libs/application-generic/src/usecases/execute-bridge-request/execute-bridge-request.usecase.ts -> libs/application-generic/src/usecases/execute-step-resolver/execute-step-resolver-request.usecase.ts"
+   ],
+   "body": [
+    "layers, lowest first: libs/application-generic/src/usecases/execute-bridge-request ◀ libs/application-generic/src/usecases/execute-step-resolver"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "libs/application-generic/src/usecases/trigger-broadcast <-> libs/application-generic/src/usecases/trigger-event <-> libs/application-generic/src/usecases/trigger-multicast",
+   "title": "3 modules import each other; 2 imports go against the layers",
+   "at": "libs/application-generic/src/usecases/trigger-broadcast/trigger-broadcast.command.ts",
+   "notes": [
+    "upward import: libs/application-generic/src/usecases/trigger-broadcast/trigger-broadcast.command.ts -> libs/application-generic/src/usecases/trigger-event/index.ts",
+    "upward import: libs/application-generic/src/usecases/trigger-event/trigger-event.usecase.ts -> libs/application-generic/src/usecases/trigger-multicast/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: libs/application-generic/src/usecases/trigger-broadcast ◀ libs/application-generic/src/usecases/trigger-event ◀ libs/application-generic/src/usecases/trigger-multicast"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "libs/internal-sdk/src/lib <-> libs/internal-sdk/src/models/components <-> libs/internal-sdk/src/models/errors",
+   "title": "3 modules import each other; 4 imports go against the layers",
+   "at": "libs/internal-sdk/src/lib/schemas.ts",
+   "notes": [
+    "upward import: libs/internal-sdk/src/lib/schemas.ts -> libs/internal-sdk/src/models/errors/sdkvalidationerror.ts",
+    "upward import: libs/internal-sdk/src/lib/sdks.ts -> libs/internal-sdk/src/models/errors/httpclienterrors.ts",
+    "upward import: libs/internal-sdk/src/lib/matchers.ts -> libs/internal-sdk/src/models/errors/responsevalidationerror.ts",
+    "upward import: libs/internal-sdk/src/lib/matchers.ts -> libs/internal-sdk/src/models/errors/sdkerror.ts"
+   ],
+   "body": [
+    "layers, lowest first: libs/internal-sdk/src/lib ◀ libs/internal-sdk/src/models/components ◀ libs/internal-sdk/src/models/errors"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "libs/maily-core/src/editor/bubble-suggestions/providers <-> libs/maily-core/src/editor/components <-> libs/maily-core/src/editor/extensions <-> libs/maily-core/src/editor/nodes <-> libs/maily-core/src/editor/nodes/variable <-> libs/maily-core/src/editor/utils",
+   "title": "6 modules import each other; 5 imports go against the layers",
+   "at": "libs/maily-core/src/editor/bubble-suggestions/providers/variable-provider.ts",
+   "notes": [
+    "upward import: libs/maily-core/src/editor/bubble-suggestions/providers/variable-provider.ts -> libs/maily-core/src/editor/nodes/variable/variable.ts",
+    "upward import: libs/maily-core/src/editor/utils/is-custom-node-selected.ts -> libs/maily-core/src/editor/nodes/spacer.ts",
+    "upward import: libs/maily-core/src/editor/utils/is-custom-node-selected.ts -> libs/maily-core/src/editor/nodes/variable/variable.ts",
+    "upward import: libs/maily-core/src/editor/utils/is-custom-node-selected.ts -> libs/maily-core/src/editor/extensions/horizontal-rule.tsx",
+    "upward import: libs/maily-core/src/editor/utils/is-custom-node-selected.ts -> libs/maily-core/src/editor/extensions/link-card.ts"
+   ],
+   "body": [
+    "layers, lowest first: libs/maily-core/src/editor/utils ◀ libs/maily-core/src/editor/components ◀ libs/maily-core/src/editor/nodes ◀ libs/maily-core/src/editor/bubble-suggestions/providers ◀ libs/maily-core/src/editor/nodes/variable ◀ libs/maily-core/src/editor/extensions"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/agent-toolkit/src/core <-> packages/agent-toolkit/src/tools",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/agent-toolkit/src/core/novu-toolkit.ts",
+   "notes": [
+    "upward import: packages/agent-toolkit/src/core/novu-toolkit.ts -> packages/agent-toolkit/src/tools/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/agent-toolkit/src/core ◀ packages/agent-toolkit/src/tools"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/framework/src/errors <-> packages/framework/src/filters <-> packages/framework/src/utils",
+   "title": "3 modules import each other; 4 imports go against the layers",
+   "at": "packages/framework/src/errors/handler.errors.ts",
+   "notes": [
+    "upward import: packages/framework/src/errors/handler.errors.ts -> packages/framework/src/utils/string.utils.ts",
+    "upward import: packages/framework/src/errors/resource.errors.ts -> packages/framework/src/utils/string.utils.ts",
+    "upward import: packages/framework/src/filters/digest.ts -> packages/framework/src/utils/object.utils.ts",
+    "upward import: packages/framework/src/filters/to-sentence.ts -> packages/framework/src/utils/object.utils.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/framework/src/filters ◀ packages/framework/src/errors ◀ packages/framework/src/utils"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/js/src/api <-> packages/js/src/web-chat",
+   "title": "2 modules import each other; 2 imports go against the layers",
+   "at": "packages/js/src/api/web-chat-service.ts",
+   "notes": [
+    "upward import: packages/js/src/api/web-chat-service.ts -> packages/js/src/web-chat/validate-envelope.ts",
+    "upward import: packages/js/src/api/web-chat-service.ts -> packages/js/src/web-chat/web-chat-plan-limit-error.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/js/src/api ◀ packages/js/src/web-chat"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/js/src/cache <-> packages/js/src/notifications <-> packages/js/src/subscriptions <-> packages/js/src/ui/internal",
+   "title": "4 modules import each other; 2 imports go against the layers",
+   "at": "packages/js/src/cache/subscriptions-cache.ts",
+   "notes": [
+    "upward import: packages/js/src/cache/subscriptions-cache.ts -> packages/js/src/subscriptions/subscription.ts",
+    "upward import: packages/js/src/notifications/notifications.ts -> packages/js/src/cache/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/js/src/notifications ◀ packages/js/src/ui/internal ◀ packages/js/src/cache ◀ packages/js/src/subscriptions"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/js/src/ui/components/elements <-> packages/js/src/ui/components/primitives/Tooltip",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/js/src/ui/components/elements/Footer.tsx",
+   "notes": [
+    "upward import: packages/js/src/ui/components/elements/Footer.tsx -> packages/js/src/ui/components/primitives/Tooltip/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/js/src/ui/components/elements ◀ packages/js/src/ui/components/primitives/Tooltip"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/js/src/ui/context <-> packages/js/src/ui/helpers",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/js/src/ui/context/FocusManagerContext.tsx",
+   "notes": [
+    "upward import: packages/js/src/ui/context/FocusManagerContext.tsx -> packages/js/src/ui/helpers/useFocusTrap.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/js/src/ui/context ◀ packages/js/src/ui/helpers"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/novu/src/commands/connect/api <-> packages/novu/src/commands/connect/auth <-> packages/novu/src/commands/connect/pipeline",
+   "title": "3 modules import each other; 1 import goes against the layers",
+   "at": "packages/novu/src/commands/connect/api/channel-endpoints.ts",
+   "notes": [
+    "upward import: packages/novu/src/commands/connect/api/channel-endpoints.ts -> packages/novu/src/commands/connect/pipeline/poll-until.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/novu/src/commands/connect/api ◀ packages/novu/src/commands/connect/auth ◀ packages/novu/src/commands/connect/pipeline"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/novu/src/commands/connect/pipeline/ai-sdk <-> packages/novu/src/commands/connect/pipeline/bridge-adapter",
+   "title": "2 modules import each other; 2 imports go against the layers",
+   "at": "packages/novu/src/commands/connect/pipeline/ai-sdk/run-bridge.ts",
+   "notes": [
+    "upward import: packages/novu/src/commands/connect/pipeline/ai-sdk/run-bridge.ts -> packages/novu/src/commands/connect/pipeline/bridge-adapter/run-bridge.ts",
+    "upward import: packages/novu/src/commands/connect/pipeline/ai-sdk/index.ts -> packages/novu/src/commands/connect/pipeline/bridge-adapter/engine.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/novu/src/commands/connect/pipeline/ai-sdk ◀ packages/novu/src/commands/connect/pipeline/bridge-adapter"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/novu/src/commands/connect/pipeline/bridge <-> packages/novu/src/commands/connect/pipeline/chat-sdk <-> packages/novu/src/commands/init/templates",
+   "title": "3 modules import each other; 3 imports go against the layers",
+   "at": "packages/novu/src/commands/connect/pipeline/bridge/scaffold-project.ts",
+   "notes": [
+    "upward import: packages/novu/src/commands/connect/pipeline/bridge/scaffold-project.ts -> packages/novu/src/commands/init/templates/index.ts",
+    "upward import: packages/novu/src/commands/connect/pipeline/bridge/create-bridge-agent.ts -> packages/novu/src/commands/connect/pipeline/chat-sdk/derive-identifier.ts",
+    "upward import: packages/novu/src/commands/connect/pipeline/chat-sdk/scaffold.ts -> packages/novu/src/commands/init/templates/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/novu/src/commands/connect/pipeline/bridge ◀ packages/novu/src/commands/connect/pipeline/chat-sdk ◀ packages/novu/src/commands/init/templates"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/novu/src/commands/connect/pipeline/web-chat <-> packages/novu/src/commands/connect/ui",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/novu/src/commands/connect/ui/format-web-chat-success.ts",
+   "notes": [
+    "upward import: packages/novu/src/commands/connect/ui/format-web-chat-success.ts -> packages/novu/src/commands/connect/pipeline/web-chat/run-web-chat-setup.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/novu/src/commands/connect/ui ◀ packages/novu/src/commands/connect/pipeline/web-chat"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/react/src/components/notification-item <-> packages/react/src/hooks/internal",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/react/src/hooks/internal/useNotificationOutlets.tsx",
+   "notes": [
+    "upward import: packages/react/src/hooks/internal/useNotificationOutlets.tsx -> packages/react/src/components/notification-item/context.tsx"
+   ],
+   "body": [
+    "layers, lowest first: packages/react/src/hooks/internal ◀ packages/react/src/components/notification-item"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/react/src/context <-> packages/react/src/utils",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/react/src/context/NovuUIContext.tsx",
+   "notes": [
+    "upward import: packages/react/src/context/NovuUIContext.tsx -> packages/react/src/utils/createContextAndHook.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/react/src/context ◀ packages/react/src/utils"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/dashboard/src/components/agents/agent-integrations-tab.tsx#IntegrationsMainPanel.canRemoveAgentIntegration",
+   "title": "`canRemoveAgentIntegration` passes through 4 components that never use it",
+   "at": "apps/dashboard/src/components/agents/agent-integrations-tab.tsx:209",
+   "notes": [
+    "apps/dashboard/src/components/agents/agent-integrations-tab.tsx:209: IntegrationsMainPanel only hands `canRemoveAgentIntegration` down",
+    "apps/dashboard/src/components/agents/agent-integration-guides/resolve-agent-integration-guide.tsx:118: ResolveAgentIntegrationGuide only hands `canRemoveIntegration` down",
+    "apps/dashboard/src/components/agents/agent-integration-guides/email-agent-integration-guide.tsx:155: EmailAgentIntegrationGuide only hands `canRemoveIntegration` down",
+    "apps/dashboard/src/components/agents/agent-integration-guides/agent-integration-guide-layout.tsx:176: AgentIntegrationGuideLayout only hands `canRemoveIntegration` down"
+   ],
+   "body": [
+    "IntegrationsMainPanel ━▶ ResolveAgentIntegrationGuide ━▶ EmailAgentIntegrationGuide ━▶ AgentIntegrationGuideLayout ━▶ AgentIntegrationGuideHeader"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/dashboard/src/components/agents/agent-integrations-tab.tsx#IntegrationsMainPanel.isRemovingIntegration",
+   "title": "`isRemovingIntegration` passes through 4 components that never use it",
+   "at": "apps/dashboard/src/components/agents/agent-integrations-tab.tsx:211",
+   "notes": [
+    "apps/dashboard/src/components/agents/agent-integrations-tab.tsx:211: IntegrationsMainPanel only hands `isRemovingIntegration` down",
+    "apps/dashboard/src/components/agents/agent-integration-guides/resolve-agent-integration-guide.tsx:120: ResolveAgentIntegrationGuide only hands `isRemovingIntegration` down",
+    "apps/dashboard/src/components/agents/agent-integration-guides/email-agent-integration-guide.tsx:157: EmailAgentIntegrationGuide only hands `isRemovingIntegration` down",
+    "apps/dashboard/src/components/agents/agent-integration-guides/agent-integration-guide-layout.tsx:178: AgentIntegrationGuideLayout only hands `isRemovingIntegration` down"
+   ],
+   "body": [
+    "IntegrationsMainPanel ━▶ ResolveAgentIntegrationGuide ━▶ EmailAgentIntegrationGuide ━▶ AgentIntegrationGuideLayout ━▶ AgentIntegrationGuideHeader"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/dashboard/src/components/agents/agent-integrations-tab.tsx#IntegrationsMainPanel.onBackFromGuide",
+   "title": "`onBackFromGuide` passes through 3 components that never use it",
+   "at": "apps/dashboard/src/components/agents/agent-integrations-tab.tsx:206",
+   "notes": [
+    "apps/dashboard/src/components/agents/agent-integrations-tab.tsx:206: IntegrationsMainPanel only hands `onBackFromGuide` down",
+    "apps/dashboard/src/components/agents/agent-integration-guides/resolve-agent-integration-guide.tsx:115: ResolveAgentIntegrationGuide only hands `onBack` down",
+    "apps/dashboard/src/components/agents/agent-integration-guides/email-agent-integration-guide.tsx:151: EmailAgentIntegrationGuide only hands `onBack` down"
+   ],
+   "body": [
+    "IntegrationsMainPanel ━▶ ResolveAgentIntegrationGuide ━▶ EmailAgentIntegrationGuide ━▶ AgentIntegrationGuideLayout"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/dashboard/src/components/agents/agent-integrations-tab.tsx#IntegrationsMainPanel.onRequestRemoveSelected",
+   "title": "`onRequestRemoveSelected` passes through 4 components that never use it",
+   "at": "apps/dashboard/src/components/agents/agent-integrations-tab.tsx:210",
+   "notes": [
+    "apps/dashboard/src/components/agents/agent-integrations-tab.tsx:210: IntegrationsMainPanel only hands `onRequestRemoveSelected` down",
+    "apps/dashboard/src/components/agents/agent-integration-guides/resolve-agent-integration-guide.tsx:119: ResolveAgentIntegrationGuide only hands `onRequestRemoveIntegration` down",
+    "apps/dashboard/src/components/agents/agent-integration-guides/email-agent-integration-guide.tsx:156: EmailAgentIntegrationGuide only hands `onRequestRemoveIntegration` down",
+    "apps/dashboard/src/components/agents/agent-integration-guides/agent-integration-guide-layout.tsx:177: AgentIntegrationGuideLayout only hands `onRequestRemoveIntegration` down"
+   ],
+   "body": [
+    "IntegrationsMainPanel ━▶ ResolveAgentIntegrationGuide ━▶ EmailAgentIntegrationGuide ━▶ AgentIntegrationGuideLayout ━▶ AgentIntegrationGuideHeader"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/dashboard/src/components/agents/agent-whats-next-section.tsx#AddAnotherChannelCard.onChannelAdded",
+   "title": "`onChannelAdded` passes through 3 components that never use it",
+   "at": "apps/dashboard/src/components/agents/agent-whats-next-section.tsx:296",
+   "notes": [
+    "apps/dashboard/src/components/agents/agent-whats-next-section.tsx:296: AddAnotherChannelCard only hands `onChannelAdded` down",
+    "apps/dashboard/src/components/agents/agent-whats-next-section.tsx:246: AddAnotherChannelStep only hands `onChannelAdded` down",
+    "apps/dashboard/src/components/agents/add-channel-picker.tsx:87: AddChannelPicker only hands `onSelected` down"
+   ],
+   "body": [
+    "AddAnotherChannelCard ━▶ AddAnotherChannelStep ━▶ AddChannelPicker ━▶ ProviderDropdown"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/dashboard/src/components/ai-sidekick/chat-body.tsx#ChatBody.isActionPending",
+   "title": "`isActionPending` passes through 3 components that never use it",
+   "at": "apps/dashboard/src/components/ai-sidekick/chat-body.tsx:207",
+   "notes": [
+    "apps/dashboard/src/components/ai-sidekick/chat-body.tsx:207: ChatBody only hands `isActionPending` down",
+    "apps/dashboard/src/components/ai-sidekick/assistant-message.tsx:59: AssistantMessage only hands `isActionPending` down",
+    "apps/dashboard/src/components/ai-sidekick/chat-message-actions.tsx:38: ChatMessageActions only hands `isActionPending` down"
+   ],
+   "body": [
+    "ChatBody ━▶ AssistantMessage ━▶ ChatMessageActions ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/dashboard/src/components/ai-sidekick/chat-body.tsx#ChatBody.onKeepAll",
+   "title": "`onKeepAll` passes through 3 components that never use it",
+   "at": "apps/dashboard/src/components/ai-sidekick/chat-body.tsx:208",
+   "notes": [
+    "apps/dashboard/src/components/ai-sidekick/chat-body.tsx:208: ChatBody only hands `onKeepAll` down",
+    "apps/dashboard/src/components/ai-sidekick/assistant-message.tsx:60: AssistantMessage only hands `onKeepAll` down",
+    "apps/dashboard/src/components/ai-sidekick/chat-message-actions.tsx:37: ChatMessageActions only hands `onKeepAll` down"
+   ],
+   "body": [
+    "ChatBody ━▶ AssistantMessage ━▶ ChatMessageActions ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/dashboard/src/components/billing/active-plan-banner.tsx#ActivePlanBanner.selectedBillingInterval",
+   "title": "`selectedBillingInterval` passes through 3 components that never use it",
+   "at": "apps/dashboard/src/components/billing/active-plan-banner.tsx:402",
+   "notes": [
+    "apps/dashboard/src/components/billing/active-plan-banner.tsx:402: ActivePlanBanner only hands `selectedBillingInterval` down",
+    "apps/dashboard/src/components/billing/active-plan-banner.tsx:360: PlanCard only hands `selectedBillingInterval` down",
+    "apps/dashboard/src/components/billing/active-plan-banner.tsx:285: ActionButton only hands `selectedBillingInterval` down"
+   ],
+   "body": [
+    "ActivePlanBanner ━▶ PlanCard ━▶ ActionButton ━▶ PlanActionButton"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/dashboard/src/components/billing/usage-limits/usage-tier-suggestion-banner.tsx#UsageTierSuggestionBanner.source",
+   "title": "`source` passes through 3 components that never use it",
+   "at": "apps/dashboard/src/components/billing/usage-limits/usage-tier-suggestion-banner.tsx:80",
+   "notes": [
+    "apps/dashboard/src/components/billing/usage-limits/usage-tier-suggestion-banner.tsx:80: UsageTierSuggestionBanner only hands `source` down",
+    "apps/dashboard/src/components/billing/usage-limits/tier-suggestion-card.tsx:291: TierSuggestionBanner only hands `source` down",
+    "apps/dashboard/src/components/billing/usage-limits/tier-suggestion-card.tsx:205: TierSuggestionCta only hands `source` down"
+   ],
+   "body": [
+    "UsageTierSuggestionBanner ━▶ TierSuggestionBanner ━▶ TierSuggestionCta ━▶ UpgradeToTeamsButton"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/dashboard/src/components/header-navigation/change-cards.tsx#ChangeCards.environments",
+   "title": "`environments` passes through 4 components that never use it",
+   "at": "apps/dashboard/src/components/header-navigation/change-cards.tsx:138",
+   "notes": [
+    "apps/dashboard/src/components/header-navigation/change-cards.tsx:138: ChangeCards only hands `environments` down",
+    "apps/dashboard/src/components/header-navigation/change-cards.tsx:216: ChangeCard only hands `environments` down",
+    "apps/dashboard/src/components/header-navigation/change-cards.tsx:497: ChangeSectionRow only hands `environments` down",
+    "apps/dashboard/src/components/header-navigation/step-change-list.tsx:65: StepChangeList only hands `environments` down"
+   ],
+   "body": [
+    "ChangeCards ━▶ ChangeCard ━▶ ChangeSectionRow ━▶ StepChangeList ━▶ StepChangeRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/dashboard/src/components/header-navigation/change-cards.tsx#ChangeSectionRow.workflowId",
+   "title": "`workflowId` passes through 3 components that never use it",
+   "at": "apps/dashboard/src/components/header-navigation/change-cards.tsx:467",
+   "notes": [
+    "apps/dashboard/src/components/header-navigation/change-cards.tsx:467: ChangeSectionRow only hands `workflowId` down",
+    "apps/dashboard/src/components/header-navigation/layout-change-preview.tsx:74: LayoutContentCompare only hands `layoutId` down",
+    "apps/dashboard/src/components/header-navigation/layout-change-preview.tsx:111: LayoutHtmlDiff only hands `layoutId` down"
+   ],
+   "body": [
+    "ChangeSectionRow ━▶ LayoutContentCompare ━▶ LayoutHtmlDiff ━▶ HtmlSourceCompare"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/dashboard/src/components/integrations/components/configuration-group.tsx#ConfigurationGroup.isReadOnly",
+   "title": "`isReadOnly` passes through 4 components that never use it",
+   "at": "apps/dashboard/src/components/integrations/components/configuration-group.tsx:44",
+   "notes": [
+    "apps/dashboard/src/components/integrations/components/configuration-group.tsx:44: ConfigurationGroup only hands `isReadOnly` down",
+    "apps/dashboard/src/components/integrations/components/cross-channel-configs-group.tsx:24: CrossChannelConfigsGroup only hands `isReadOnly` down",
+    "apps/dashboard/src/components/integrations/components/credential-section.tsx:403: CredentialSection only hands `isReadOnly` down",
+    "apps/dashboard/src/components/integrations/components/credential-section.tsx:340: InputControl only hands `isReadOnly` down"
+   ],
+   "body": [
+    "ConfigurationGroup ━▶ CrossChannelConfigsGroup ━▶ CredentialSection ━▶ InputControl ━▶ SwitchInput"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/dashboard/src/components/integrations/components/credential-section.tsx#InputControl.tooltip",
+   "title": "`tooltip` passes through 3 components that never use it",
+   "at": "apps/dashboard/src/components/integrations/components/credential-section.tsx:343",
+   "notes": [
+    "apps/dashboard/src/components/integrations/components/credential-section.tsx:343: InputControl only hands `tooltip` down",
+    "apps/dashboard/src/components/integrations/components/credential-section.tsx:64: SwitchInput only hands `tooltip` down",
+    "apps/dashboard/src/components/integrations/components/credential-section.tsx:40: FormLabel only hands `tooltip` down"
+   ],
+   "body": [
+    "InputControl ━▶ SwitchInput ━▶ FormLabel ━▶ FormLabel"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/dashboard/src/components/primitives/form/faceted-filter/components/multi-filter-content.tsx#MultiFilterContent.onClear",
+   "title": "`onClear` passes through 3 components that never use it",
+   "at": "apps/dashboard/src/components/primitives/form/faceted-filter/components/multi-filter-content.tsx:49",
+   "notes": [
+    "apps/dashboard/src/components/primitives/form/faceted-filter/components/multi-filter-content.tsx:49: MultiFilterContent only hands `onClear` down",
+    "apps/dashboard/src/components/primitives/form/faceted-filter/components/base-filter-content.tsx:42: BaseFilterContent only hands `onClear` down",
+    "apps/dashboard/src/components/primitives/form/faceted-filter/components/clear-button.tsx:20: ClearButton only hands `onClick` down"
+   ],
+   "body": [
+    "MultiFilterContent ━▶ BaseFilterContent ━▶ ClearButton ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/dashboard/src/components/primitives/form/faceted-filter/components/single-filter-content.tsx#SingleFilterContent.onClear",
+   "title": "`onClear` passes through 3 components that never use it",
+   "at": "apps/dashboard/src/components/primitives/form/faceted-filter/components/single-filter-content.tsx:50",
+   "notes": [
+    "apps/dashboard/src/components/primitives/form/faceted-filter/components/single-filter-content.tsx:50: SingleFilterContent only hands `onClear` down",
+    "apps/dashboard/src/components/primitives/form/faceted-filter/components/base-filter-content.tsx:42: BaseFilterContent only hands `onClear` down",
+    "apps/dashboard/src/components/primitives/form/faceted-filter/components/clear-button.tsx:20: ClearButton only hands `onClick` down"
+   ],
+   "body": [
+    "SingleFilterContent ━▶ BaseFilterContent ━▶ ClearButton ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/dashboard/src/components/primitives/form/faceted-filter/components/single-filter-content.tsx#SingleFilterContent.searchQuery",
+   "title": "`searchQuery` passes through 3 components that never use it",
+   "at": "apps/dashboard/src/components/primitives/form/faceted-filter/components/single-filter-content.tsx:54",
+   "notes": [
+    "apps/dashboard/src/components/primitives/form/faceted-filter/components/single-filter-content.tsx:54: SingleFilterContent only hands `searchQuery` down",
+    "apps/dashboard/src/components/primitives/form/faceted-filter/components/base-filter-content.tsx:49: BaseFilterContent only hands `searchValue` down",
+    "apps/dashboard/src/components/primitives/form/faceted-filter/components/filter-input.tsx:21: FilterInput only hands `value` down"
+   ],
+   "body": [
+    "SingleFilterContent ━▶ BaseFilterContent ━▶ FilterInput ━▶ InputEl"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/dashboard/src/components/primitives/form/faceted-filter/components/text-filter-content.tsx#TextFilterContent.onClear",
+   "title": "`onClear` passes through 3 components that never use it",
+   "at": "apps/dashboard/src/components/primitives/form/faceted-filter/components/text-filter-content.tsx:31",
+   "notes": [
+    "apps/dashboard/src/components/primitives/form/faceted-filter/components/text-filter-content.tsx:31: TextFilterContent only hands `onClear` down",
+    "apps/dashboard/src/components/primitives/form/faceted-filter/components/base-filter-content.tsx:42: BaseFilterContent only hands `onClear` down",
+    "apps/dashboard/src/components/primitives/form/faceted-filter/components/clear-button.tsx:20: ClearButton only hands `onClick` down"
+   ],
+   "body": [
+    "TextFilterContent ━▶ BaseFilterContent ━▶ ClearButton ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/dashboard/src/components/primitives/form/faceted-filter/components/text-filter-content.tsx#TextFilterContent.value",
+   "title": "`value` passes through 3 components that never use it",
+   "at": "apps/dashboard/src/components/primitives/form/faceted-filter/components/text-filter-content.tsx:35",
+   "notes": [
+    "apps/dashboard/src/components/primitives/form/faceted-filter/components/text-filter-content.tsx:35: TextFilterContent only hands `value` down",
+    "apps/dashboard/src/components/primitives/form/faceted-filter/components/base-filter-content.tsx:49: BaseFilterContent only hands `searchValue` down",
+    "apps/dashboard/src/components/primitives/form/faceted-filter/components/filter-input.tsx:21: FilterInput only hands `value` down"
+   ],
+   "body": [
+    "TextFilterContent ━▶ BaseFilterContent ━▶ FilterInput ━▶ InputEl"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/dashboard/src/components/primitives/form/faceted-filter/facated-form-filter.tsx#FacetedFormFilter.placeholder",
+   "title": "`placeholder` passes through 4 components that never use it",
+   "at": "apps/dashboard/src/components/primitives/form/faceted-filter/facated-form-filter.tsx:138",
+   "notes": [
+    "apps/dashboard/src/components/primitives/form/faceted-filter/facated-form-filter.tsx:138: FacetedFormFilter only hands `placeholder` down",
+    "apps/dashboard/src/components/primitives/form/faceted-filter/components/text-filter-content.tsx:37: TextFilterContent only hands `placeholder` down",
+    "apps/dashboard/src/components/primitives/form/faceted-filter/components/base-filter-content.tsx:51: BaseFilterContent only hands `searchPlaceholder` down",
+    "apps/dashboard/src/components/primitives/form/faceted-filter/components/filter-input.tsx:23: FilterInput only hands `placeholder` down"
+   ],
+   "body": [
+    "FacetedFormFilter ━▶ TextFilterContent ━▶ BaseFilterContent ━▶ FilterInput ━▶ InputEl"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/dashboard/src/components/subscribers/credentials/credential-section.tsx#CredentialSection.subscriberId",
+   "title": "`subscriberId` passes through 3 components that never use it",
+   "at": "apps/dashboard/src/components/subscribers/credentials/credential-section.tsx:103",
+   "notes": [
+    "apps/dashboard/src/components/subscribers/credentials/credential-section.tsx:103: CredentialSection only hands `subscriberId` down",
+    "apps/dashboard/src/components/subscribers/credentials/credential-row.tsx:159: CredentialRow only hands `subscriberId` down",
+    "apps/dashboard/src/components/subscribers/credentials/chat-integration-card.tsx:58: ChatIntegrationCard only hands `subscriberId` down"
+   ],
+   "body": [
+    "CredentialSection ━▶ CredentialRow ━▶ ChatIntegrationCard ━▶ AddCredentialDropdown"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/dashboard/src/utils/better-auth/components/organization-create.tsx#OrganizationCreate.afterCreateOrganizationUrl",
+   "title": "`afterCreateOrganizationUrl` passes through 5 components that never use it",
+   "at": "apps/dashboard/src/utils/better-auth/components/organization-create.tsx:397",
+   "notes": [
+    "apps/dashboard/src/utils/better-auth/components/organization-create.tsx:397: OrganizationCreate only hands `afterCreateOrganizationUrl` down",
+    "apps/dashboard/src/utils/better-auth/components/organization-create.tsx:381: PlatformOrganizationCreate only hands `afterCreateOrganizationUrl` down",
+    "apps/dashboard/src/utils/better-auth/components/organization-create.tsx:349: PageContent only hands `afterCreateOrganizationUrl` down",
+    "apps/dashboard/src/utils/better-auth/components/organization-create.tsx:331: MainContent only hands `afterCreateOrganizationUrl` down",
+    "apps/dashboard/src/utils/better-auth/components/organization-create.tsx:305: OrganizationFormSection only hands `afterCreateOrganizationUrl` down"
+   ],
+   "body": [
+    "OrganizationCreate ━▶ PlatformOrganizationCreate ━▶ PageContent ━▶ MainContent ━▶ OrganizationFormSection ━▶ OrganizationListContent"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/dashboard/src/utils/better-auth/components/organization-create.tsx#OrganizationCreate.afterSelectOrganizationUrl",
+   "title": "`afterSelectOrganizationUrl` passes through 5 components that never use it",
+   "at": "apps/dashboard/src/utils/better-auth/components/organization-create.tsx:398",
+   "notes": [
+    "apps/dashboard/src/utils/better-auth/components/organization-create.tsx:398: OrganizationCreate only hands `afterSelectOrganizationUrl` down",
+    "apps/dashboard/src/utils/better-auth/components/organization-create.tsx:382: PlatformOrganizationCreate only hands `afterSelectOrganizationUrl` down",
+    "apps/dashboard/src/utils/better-auth/components/organization-create.tsx:350: PageContent only hands `afterSelectOrganizationUrl` down",
+    "apps/dashboard/src/utils/better-auth/components/organization-create.tsx:332: MainContent only hands `afterSelectOrganizationUrl` down",
+    "apps/dashboard/src/utils/better-auth/components/organization-create.tsx:306: OrganizationFormSection only hands `afterSelectOrganizationUrl` down"
+   ],
+   "body": [
+    "OrganizationCreate ━▶ PlatformOrganizationCreate ━▶ PageContent ━▶ MainContent ━▶ OrganizationFormSection ━▶ OrganizationListContent"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/human-dashboard/src/app/(account)/(dashboard)/inbox/thread-drawer.tsx#ThreadDrawer.agentName",
+   "title": "`agentName` passes through 4 components that never use it",
+   "at": "apps/human-dashboard/src/app/(account)/(dashboard)/inbox/thread-drawer.tsx:115",
+   "notes": [
+    "apps/human-dashboard/src/app/(account)/(dashboard)/inbox/thread-drawer.tsx:115: ThreadDrawer only hands `agentName` down",
+    "apps/human-dashboard/src/app/(account)/(dashboard)/inbox/thread-drawer.tsx:184: ThreadScroll only hands `agentName` down",
+    "apps/human-dashboard/src/app/(account)/(dashboard)/inbox/thread-messages.tsx:90: ThreadMessages only hands `agentName` down",
+    "apps/human-dashboard/src/app/(account)/(dashboard)/inbox/thread-messages.tsx:200: ListRow only hands `agentName` down"
+   ],
+   "body": [
+    "ThreadDrawer ━▶ ThreadScroll ━▶ ThreadMessages ━▶ ListRow ━▶ ReadMarker"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/js/src/ui/components/Inbox.tsx#Inbox.onNotificationClick",
+   "title": "`onNotificationClick` passes through 5 components that never use it",
+   "at": "packages/js/src/ui/components/Inbox.tsx:223",
+   "notes": [
+    "packages/js/src/ui/components/Inbox.tsx:223: Inbox only hands `onNotificationClick` down",
+    "packages/js/src/ui/components/Inbox.tsx:183: InboxContent only hands `onNotificationClick` down",
+    "packages/js/src/ui/components/InboxTabs/InboxTabs.tsx:161: InboxTabs only hands `onNotificationClick` down",
+    "packages/js/src/ui/components/Notification/NotificationList.tsx:186: NotificationList only hands `onNotificationClick` down",
+    "packages/js/src/ui/components/Notification/Notification.tsx:41: Notification only hands `onNotificationClick` down"
+   ],
+   "body": [
+    "Inbox ━▶ InboxContent ━▶ InboxTabs ━▶ NotificationList ━▶ Notification ━▶ DefaultNotification"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/js/src/ui/components/Inbox.tsx#Inbox.onPrimaryActionClick",
+   "title": "`onPrimaryActionClick` passes through 5 components that never use it",
+   "at": "packages/js/src/ui/components/Inbox.tsx:224",
+   "notes": [
+    "packages/js/src/ui/components/Inbox.tsx:224: Inbox only hands `onPrimaryActionClick` down",
+    "packages/js/src/ui/components/Inbox.tsx:184: InboxContent only hands `onPrimaryActionClick` down",
+    "packages/js/src/ui/components/InboxTabs/InboxTabs.tsx:162: InboxTabs only hands `onPrimaryActionClick` down",
+    "packages/js/src/ui/components/Notification/NotificationList.tsx:187: NotificationList only hands `onPrimaryActionClick` down",
+    "packages/js/src/ui/components/Notification/Notification.tsx:42: Notification only hands `onPrimaryActionClick` down"
+   ],
+   "body": [
+    "Inbox ━▶ InboxContent ━▶ InboxTabs ━▶ NotificationList ━▶ Notification ━▶ DefaultNotification"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/js/src/ui/components/Inbox.tsx#Inbox.onSecondaryActionClick",
+   "title": "`onSecondaryActionClick` passes through 5 components that never use it",
+   "at": "packages/js/src/ui/components/Inbox.tsx:225",
+   "notes": [
+    "packages/js/src/ui/components/Inbox.tsx:225: Inbox only hands `onSecondaryActionClick` down",
+    "packages/js/src/ui/components/Inbox.tsx:185: InboxContent only hands `onSecondaryActionClick` down",
+    "packages/js/src/ui/components/InboxTabs/InboxTabs.tsx:163: InboxTabs only hands `onSecondaryActionClick` down",
+    "packages/js/src/ui/components/Notification/NotificationList.tsx:188: NotificationList only hands `onSecondaryActionClick` down",
+    "packages/js/src/ui/components/Notification/Notification.tsx:43: Notification only hands `onSecondaryActionClick` down"
+   ],
+   "body": [
+    "Inbox ━▶ InboxContent ━▶ InboxTabs ━▶ NotificationList ━▶ Notification ━▶ DefaultNotification"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/js/src/ui/components/Inbox.tsx#Inbox.renderAvatar",
+   "title": "`renderAvatar` passes through 5 components that never use it",
+   "at": "packages/js/src/ui/components/Inbox.tsx:218",
+   "notes": [
+    "packages/js/src/ui/components/Inbox.tsx:218: Inbox only hands `renderAvatar` down",
+    "packages/js/src/ui/components/Inbox.tsx:178: InboxContent only hands `renderAvatar` down",
+    "packages/js/src/ui/components/InboxTabs/InboxTabs.tsx:156: InboxTabs only hands `renderAvatar` down",
+    "packages/js/src/ui/components/Notification/NotificationList.tsx:181: NotificationList only hands `renderAvatar` down",
+    "packages/js/src/ui/components/Notification/Notification.tsx:36: Notification only hands `renderAvatar` down"
+   ],
+   "body": [
+    "Inbox ━▶ InboxContent ━▶ InboxTabs ━▶ NotificationList ━▶ Notification ━▶ DefaultNotification"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/js/src/ui/components/Inbox.tsx#Inbox.renderBody",
+   "title": "`renderBody` passes through 5 components that never use it",
+   "at": "packages/js/src/ui/components/Inbox.tsx:220",
+   "notes": [
+    "packages/js/src/ui/components/Inbox.tsx:220: Inbox only hands `renderBody` down",
+    "packages/js/src/ui/components/Inbox.tsx:180: InboxContent only hands `renderBody` down",
+    "packages/js/src/ui/components/InboxTabs/InboxTabs.tsx:158: InboxTabs only hands `renderBody` down",
+    "packages/js/src/ui/components/Notification/NotificationList.tsx:183: NotificationList only hands `renderBody` down",
+    "packages/js/src/ui/components/Notification/Notification.tsx:38: Notification only hands `renderBody` down"
+   ],
+   "body": [
+    "Inbox ━▶ InboxContent ━▶ InboxTabs ━▶ NotificationList ━▶ Notification ━▶ DefaultNotification"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/js/src/ui/components/Inbox.tsx#Inbox.renderCustomActions",
+   "title": "`renderCustomActions` passes through 5 components that never use it",
+   "at": "packages/js/src/ui/components/Inbox.tsx:222",
+   "notes": [
+    "packages/js/src/ui/components/Inbox.tsx:222: Inbox only hands `renderCustomActions` down",
+    "packages/js/src/ui/components/Inbox.tsx:182: InboxContent only hands `renderCustomActions` down",
+    "packages/js/src/ui/components/InboxTabs/InboxTabs.tsx:160: InboxTabs only hands `renderCustomActions` down",
+    "packages/js/src/ui/components/Notification/NotificationList.tsx:185: NotificationList only hands `renderCustomActions` down",
+    "packages/js/src/ui/components/Notification/Notification.tsx:40: Notification only hands `renderCustomActions` down"
+   ],
+   "body": [
+    "Inbox ━▶ InboxContent ━▶ InboxTabs ━▶ NotificationList ━▶ Notification ━▶ DefaultNotification"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/js/src/ui/components/Inbox.tsx#Inbox.renderDefaultActions",
+   "title": "`renderDefaultActions` passes through 5 components that never use it",
+   "at": "packages/js/src/ui/components/Inbox.tsx:221",
+   "notes": [
+    "packages/js/src/ui/components/Inbox.tsx:221: Inbox only hands `renderDefaultActions` down",
+    "packages/js/src/ui/components/Inbox.tsx:181: InboxContent only hands `renderDefaultActions` down",
+    "packages/js/src/ui/components/InboxTabs/InboxTabs.tsx:159: InboxTabs only hands `renderDefaultActions` down",
+    "packages/js/src/ui/components/Notification/NotificationList.tsx:184: NotificationList only hands `renderDefaultActions` down",
+    "packages/js/src/ui/components/Notification/Notification.tsx:39: Notification only hands `renderDefaultActions` down"
+   ],
+   "body": [
+    "Inbox ━▶ InboxContent ━▶ InboxTabs ━▶ NotificationList ━▶ Notification ━▶ DefaultNotification"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/js/src/ui/components/Inbox.tsx#Inbox.renderSubject",
+   "title": "`renderSubject` passes through 5 components that never use it",
+   "at": "packages/js/src/ui/components/Inbox.tsx:219",
+   "notes": [
+    "packages/js/src/ui/components/Inbox.tsx:219: Inbox only hands `renderSubject` down",
+    "packages/js/src/ui/components/Inbox.tsx:179: InboxContent only hands `renderSubject` down",
+    "packages/js/src/ui/components/InboxTabs/InboxTabs.tsx:157: InboxTabs only hands `renderSubject` down",
+    "packages/js/src/ui/components/Notification/NotificationList.tsx:182: NotificationList only hands `renderSubject` down",
+    "packages/js/src/ui/components/Notification/Notification.tsx:37: Notification only hands `renderSubject` down"
+   ],
+   "body": [
+    "Inbox ━▶ InboxContent ━▶ InboxTabs ━▶ NotificationList ━▶ Notification ━▶ DefaultNotification"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/js/src/ui/components/Inbox.tsx#InboxContent.renderNotification",
+   "title": "`renderNotification` passes through 3 components that never use it",
+   "at": "packages/js/src/ui/components/Inbox.tsx:177",
+   "notes": [
+    "packages/js/src/ui/components/Inbox.tsx:177: InboxContent only hands `renderNotification` down",
+    "packages/js/src/ui/components/InboxTabs/InboxTabs.tsx:155: InboxTabs only hands `renderNotification` down",
+    "packages/js/src/ui/components/Notification/NotificationList.tsx:180: NotificationList only hands `renderNotification` down"
+   ],
+   "body": [
+    "InboxContent ━▶ InboxTabs ━▶ NotificationList ━▶ Notification"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/js/src/ui/components/subscription/SubscriptionCog.tsx#SubscriptionCog.onSubscribeClick",
+   "title": "`onSubscribeClick` passes through 4 components that never use it",
+   "at": "packages/js/src/ui/components/subscription/SubscriptionCog.tsx:120",
+   "notes": [
+    "packages/js/src/ui/components/subscription/SubscriptionCog.tsx:120: SubscriptionCog only hands `onSubscribeClick` down",
+    "packages/js/src/ui/components/subscription/SubscriptionPreferences.tsx:217: SubscriptionPreferences only hands `onSubscribeClick` down",
+    "packages/js/src/ui/components/subscription/SubscriptionPreferencesFallback.tsx:86: SubscriptionPreferencesFallback only hands `onSubscribeClick` down",
+    "packages/js/src/ui/components/subscription/SubscriptionButton.tsx:44: SubscriptionButton only hands `onClick` down"
+   ],
+   "body": [
+    "SubscriptionCog ━▶ SubscriptionPreferences ━▶ SubscriptionPreferencesFallback ━▶ SubscriptionButton ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "apps/api/src/app/agents/conversation-runtime/conversation/agent-conversation.service.ts",
+   "title": "`apps/api/src/app/agents/conversation-runtime/conversation/agent-conversation.service.ts` has 40 functions that only pass their arguments on",
+   "at": "apps/api/src/app/agents/conversation-runtime/conversation/agent-conversation.service.ts:354",
+   "notes": [
+    "apps/api/src/app/agents/conversation-runtime/conversation/agent-conversation.service.ts:354: AgentConversationService.persistInboundMessage ━▶ this.ledger.persistInboundMessage (apps/api/src/app/agents/conversation-runtime/conversation/conversation-activity-ledger.ts)",
+    "apps/api/src/app/agents/conversation-runtime/conversation/agent-conversation.service.ts:358: AgentConversationService.countInboundMessagesSince ━▶ this.ledger.countInboundMessagesSince (apps/api/src/app/agents/conversation-runtime/conversation/conversation-activity-ledger.ts)",
+    "apps/api/src/app/agents/conversation-runtime/conversation/agent-conversation.service.ts:368: AgentConversationService.updateInboundMessage ━▶ this.ledger.updateInboundMessage (apps/api/src/app/agents/conversation-runtime/conversation/conversation-activity-ledger.ts)",
+    "apps/api/src/app/agents/conversation-runtime/conversation/agent-conversation.service.ts:372: AgentConversationService.deleteInboundMessage ━▶ this.ledger.deleteInboundMessage (apps/api/src/app/agents/conversation-runtime/conversation/conversation-activity-ledger.ts)",
+    "apps/api/src/app/agents/conversation-runtime/conversation/agent-conversation.service.ts:376: AgentConversationService.persistInboundReaction ━▶ this.ledger.persistInboundReaction (apps/api/src/app/agents/conversation-runtime/conversation/conversation-activity-ledger.ts)",
+    "apps/api/src/app/agents/conversation-runtime/conversation/agent-conversation.service.ts:380: AgentConversationService.importInboundMessages ━▶ this.ledger.importInboundMessages (apps/api/src/app/agents/conversation-runtime/conversation/conversation-activity-ledger.ts)",
+    "apps/api/src/app/agents/conversation-runtime/conversation/agent-conversation.service.ts:384: AgentConversationService.persistAgentMessage ━▶ this.ledger.persistAgentMessage (apps/api/src/app/agents/conversation-runtime/conversation/conversation-activity-ledger.ts)",
+    "apps/api/src/app/agents/conversation-runtime/conversation/agent-conversation.service.ts:388: AgentConversationService.setAgentMessagePlatformMessageId ━▶ this.ledger.setAgentMessagePlatformMessageId (apps/api/src/app/agents/conversation-runtime/conversation/conversation-activity-ledger.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "apps/api/src/app/agents/agents.module.ts#AgentsModule ~ apps/api/src/app/integrations/integrations.module.ts#IntegrationModule",
+   "title": "`IntegrationModule` and `AgentsModule` know each other",
+   "at": "apps/api/src/app/integrations/integrations.module.ts:45",
+   "notes": [
+    "apps/api/src/app/integrations/integrations.module.ts:45: IntegrationModule uses AgentsModule",
+    "apps/api/src/app/agents/agents.module.ts:141: AgentsModule uses IntegrationModule"
+   ],
+   "body": [
+    "IntegrationModule (apps/api/src/app/integrations/integrations.module.ts) ◀━━▶ AgentsModule (apps/api/src/app/agents/agents.module.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "apps/api/src/app/subscribers/subscribersV1.module.ts#SubscribersV1Module ~ apps/api/src/app/widgets/widgets.module.ts#WidgetsModule",
+   "title": "`WidgetsModule` and `SubscribersV1Module` know each other",
+   "at": "apps/api/src/app/widgets/widgets.module.ts:15",
+   "notes": [
+    "apps/api/src/app/widgets/widgets.module.ts:15: WidgetsModule uses SubscribersV1Module",
+    "apps/api/src/app/subscribers/subscribersV1.module.ts:18: SubscribersV1Module uses WidgetsModule"
+   ],
+   "body": [
+    "WidgetsModule (apps/api/src/app/widgets/widgets.module.ts) ◀━━▶ SubscribersV1Module (apps/api/src/app/subscribers/subscribersV1.module.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "libs/application-generic/src/services/workflow-data.container.ts#WorkflowDataContainer ~ libs/application-generic/src/usecases/build-step-data/build-step-data.usecase.ts#BuildStepDataUsecase",
+   "title": "`BuildStepDataUsecase` and `WorkflowDataContainer` know each other",
+   "at": "libs/application-generic/src/usecases/build-step-data/build-step-data.usecase.ts:45",
+   "notes": [
+    "libs/application-generic/src/usecases/build-step-data/build-step-data.usecase.ts:45: BuildStepDataUsecase uses WorkflowDataContainer",
+    "libs/application-generic/src/services/workflow-data.container.ts:258: WorkflowDataContainer uses BuildStepDataUsecase"
+   ],
+   "body": [
+    "BuildStepDataUsecase (libs/application-generic/src/usecases/build-step-data/build-step-data.usecase.ts) ◀━━▶ WorkflowDataContainer (libs/application-generic/src/services/workflow-data.container.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/js/src/web-chat/agent-conversation-runtime.ts#AgentConversationRuntime ~ packages/js/src/web-chat/web-chat.ts#WebChat",
+   "title": "`WebChat` and `AgentConversationRuntime` know each other",
+   "at": "packages/js/src/web-chat/web-chat.ts:128",
+   "notes": [
+    "packages/js/src/web-chat/web-chat.ts:128: WebChat uses AgentConversationRuntime",
+    "packages/js/src/web-chat/agent-conversation-runtime.ts:114: AgentConversationRuntime uses WebChat"
+   ],
+   "body": [
+    "WebChat (packages/js/src/web-chat/web-chat.ts) ◀━━▶ AgentConversationRuntime (packages/js/src/web-chat/agent-conversation-runtime.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/api/src/app",
+   "title": "`apps/api/src/app/` is wide: it holds 57 files and directories, more than 40",
+   "at": "apps/api/src/app",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/api/src/app/agents/shared/dtos",
+   "title": "`apps/api/src/app/agents/shared/dtos/` is wide: it holds 49 files and directories, more than 40",
+   "at": "apps/api/src/app/agents/shared/dtos/add-agent-integration-request.dto.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/api/src/app/human/usecases",
+   "title": "`apps/api/src/app/human/usecases/` is wide: it holds 48 files and directories, more than 40",
+   "at": "apps/api/src/app/human/usecases/inbox-thread.command.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/dashboard/src/components",
+   "title": "`apps/dashboard/src/components/` is wide: it holds 87 files and directories, more than 40",
+   "at": "apps/dashboard/src/components/amount-input.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/dashboard/src/components/agents",
+   "title": "`apps/dashboard/src/components/agents/` is wide: it holds 87 files and directories, more than 40",
+   "at": "apps/dashboard/src/components/agents/add-channel-picker.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/dashboard/src/components/icons",
+   "title": "`apps/dashboard/src/components/icons/` is wide: it holds 64 files and directories, more than 40",
+   "at": "apps/dashboard/src/components/icons/add-subscriber-illustration.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/dashboard/src/components/primitives",
+   "title": "`apps/dashboard/src/components/primitives/` is wide: it holds 82 files and directories, more than 40",
+   "at": "apps/dashboard/src/components/primitives/accordion.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/dashboard/src/components/workflow-editor",
+   "title": "`apps/dashboard/src/components/workflow-editor/` is wide: it holds 53 files and directories, more than 40",
+   "at": "apps/dashboard/src/components/workflow-editor/add-step-menu.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/dashboard/src/hooks",
+   "title": "`apps/dashboard/src/hooks/` is wide: it holds 197 files and directories, more than 40",
+   "at": "apps/dashboard/src/hooks/use-activity-url-state.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/dashboard/src/pages",
+   "title": "`apps/dashboard/src/pages/` is wide: it holds 70 files and directories, more than 40",
+   "at": "apps/dashboard/src/pages/access-denied-page.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/dashboard/src/utils",
+   "title": "`apps/dashboard/src/utils/` is wide: it holds 85 files and directories, more than 40",
+   "at": "apps/dashboard/src/utils/activityFilters.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/human-dashboard/src/components/sapien",
+   "title": "`apps/human-dashboard/src/components/sapien/` is wide: it holds 41 files and directories, more than 40",
+   "at": "apps/human-dashboard/src/components/sapien/agent-id-card.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/human-dashboard/src/lib",
+   "title": "`apps/human-dashboard/src/lib/` is wide: it holds 82 files and directories, more than 40",
+   "at": "apps/human-dashboard/src/lib/agent-card.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "libs/application-generic/src/factories/sms/handlers",
+   "title": "`libs/application-generic/src/factories/sms/handlers/` is wide: it holds 41 files and directories, more than 40",
+   "at": "libs/application-generic/src/factories/sms/handlers/africas-talking.handler.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "libs/application-generic/src/services",
+   "title": "`libs/application-generic/src/services/` is wide: it holds 44 files and directories, more than 40",
+   "at": "libs/application-generic/src/services/agent-entitlements.service.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "libs/application-generic/src/usecases",
+   "title": "`libs/application-generic/src/usecases/` is wide: it holds 67 files and directories, more than 40",
+   "at": "libs/application-generic/src/usecases/index.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "libs/application-generic/src/utils",
+   "title": "`libs/application-generic/src/utils/` is wide: it holds 62 files and directories, more than 40",
+   "at": "libs/application-generic/src/utils/agent-inbox-address.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "libs/dal/src/repositories",
+   "title": "`libs/dal/src/repositories/` is wide: it holds 50 files and directories, more than 40",
+   "at": "libs/dal/src/repositories/base-repository-v2.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "libs/internal-sdk/src/funcs",
+   "title": "`libs/internal-sdk/src/funcs/` is wide: it holds 156 files and directories, more than 40",
+   "at": "libs/internal-sdk/src/funcs/activityChartsRetrieve.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "libs/internal-sdk/src/models/components",
+   "title": "`libs/internal-sdk/src/models/components/` is wide: it holds 424 files and directories, more than 40",
+   "at": "libs/internal-sdk/src/models/components/actiondto.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "libs/internal-sdk/src/models/operations",
+   "title": "`libs/internal-sdk/src/models/operations/` is wide: it holds 157 files and directories, more than 40",
+   "at": "libs/internal-sdk/src/models/operations/activitycontrollergetcharts.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "libs/internal-sdk/src/react-query",
+   "title": "`libs/internal-sdk/src/react-query/` is wide: it holds 210 files and directories, more than 40",
+   "at": "libs/internal-sdk/src/react-query/_context.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/shared/src/types",
+   "title": "`packages/shared/src/types/` is wide: it holds 46 files and directories, more than 40",
+   "at": "packages/shared/src/types/agent.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "playground/nextjs/src/components/ai-elements",
+   "title": "`playground/nextjs/src/components/ai-elements/` is wide: it holds 48 files and directories, more than 40",
+   "at": "playground/nextjs/src/components/ai-elements/agent.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/activity/usecases/get-charts/get-charts.usecase.ts#GetCharts",
+   "title": "`GetCharts` depends on 14 collaborators, more than 9",
+   "at": "apps/api/src/app/activity/usecases/get-charts/get-charts.usecase.ts:40",
+   "notes": [],
+   "body": [
+    "GetCharts ━▶ BuildDeliveryTrendChart, BuildInteractionTrendChart, BuildWorkflowByVolumeChart, BuildProviderByVolumeChart, BuildMessagesDeliveredChart, BuildActiveSubscribersChart, BuildActiveSubscribersTrendChart, BuildAvgMessagesPerSubscriberChart, BuildWorkflowRunsCountChart, BuildWorkflowRunsMetricChart, BuildTotalInteractionsChart, BuildWorkflowRunsTrendChart, ActivityRetentionService, PinoLogger"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/agents/channels/integrations/agent-integrations.controller.ts#AgentIntegrationsController",
+   "title": "`AgentIntegrationsController` depends on 19 collaborators, more than 9",
+   "at": "apps/api/src/app/agents/channels/integrations/agent-integrations.controller.ts:135",
+   "notes": [],
+   "body": [
+    "AgentIntegrationsController ━▶ AddAgentIntegration, ListAgentIntegrations, UpdateAgentIntegration, RemoveAgentIntegration, SendAgentTestEmail, SendAgentWelcomeMessage, ConfigureWhatsAppWebhook, ConfigureSendblueWebhook, RemoveSendblueWebhooks, SendWhatsAppTestTemplate, SendAgentSendblueTestMessage, ConfigurePhotonWebhook, RemovePhotonWebhooks, SendAgentPhotonTestMessage, StartPhotonDeviceAuth, PollPhotonDeviceAuth, RegisterPhotonRecipient, IssueSlackSetupLink, UpdateAgentInboxShared"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/agents/conversation-runtime/ingress/chat-instance.registry.ts#ChatInstanceRegistry",
+   "title": "`ChatInstanceRegistry` depends on 12 collaborators, more than 9",
+   "at": "apps/api/src/app/agents/conversation-runtime/ingress/chat-instance.registry.ts:164",
+   "notes": [],
+   "body": [
+    "ChatInstanceRegistry ━▶ PinoLogger, CacheService, AgentConfigResolver, AgentEmailActionTokenService, AgentActionTokenService, AgentEmailSender, WebChatSessionVerifier, WebChatPlatformDeliveryService, WebChatResumeAuthorizationService, WebChatAcceptIdempotencyService, HumanRelayEmailService, WrapperType<PlanLimitGateService>"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/agents/conversation-runtime/ingress/inbound-turn.handler.ts#AgentInboundHandler",
+   "title": "`AgentInboundHandler` depends on 28 collaborators, more than 9",
+   "at": "apps/api/src/app/agents/conversation-runtime/ingress/inbound-turn.handler.ts:338",
+   "notes": [],
+   "body": [
+    "AgentInboundHandler ━▶ PinoLogger, AgentSubscriberResolver, AgentConversationService, RuntimeResolver, InboundDispatcher, OutboundGateway, AgentRepository, AgentIntegrationRepository, SubscriberRepository, AnalyticsService, AgentAttachmentStorage, TelegramStartCodeService, ChannelEndpointRepository, LinkTelegramChatToSubscriber, ConnectClaimTokenService, KeylessAbuseGuardService, PlanLimitGateService, InboundAckService, InboundConnectionContextResolver, ReplyApprovalInterceptor, WorkflowOriginService, HumanConversationInboundInterceptor, AgentConfigResolver, KeylessEmailGateService, ContactHandleService, WhatsAppBindInbound, WhatsAppHeldRelease, FeatureFlagsService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/agents/conversation-runtime/reply/handle-agent-reply/handle-agent-reply.usecase.ts#HandleAgentReply",
+   "title": "`HandleAgentReply` depends on 13 collaborators, more than 9",
+   "at": "apps/api/src/app/agents/conversation-runtime/reply/handle-agent-reply/handle-agent-reply.usecase.ts:69",
+   "notes": [],
+   "body": [
+    "HandleAgentReply ━▶ AgentRepository, SubscriberRepository, BridgeExecutorService, AgentConfigResolver, AgentConversationService, PinoLogger, ParseEventRequest, AnalyticsService, OutboundGateway, InboundAckService, ConversationActivationService, CreateConversationInteraction, FeatureFlagsService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/agents/conversation-runtime/reply/send-agent-welcome-message/send-agent-welcome-message.usecase.ts#SendAgentWelcomeMessage",
+   "title": "`SendAgentWelcomeMessage` depends on 10 collaborators, more than 9",
+   "at": "apps/api/src/app/agents/conversation-runtime/reply/send-agent-welcome-message/send-agent-welcome-message.usecase.ts:31",
+   "notes": [],
+   "body": [
+    "SendAgentWelcomeMessage ━▶ AgentRepository, IntegrationRepository, ChannelEndpointRepository, ChannelConnectionRepository, SubscriberRepository, AgentConversationService, AnalyticsService, OutboundGateway, ConnectClaimTokenService, PinoLogger"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/agents/conversation-runtime/runtime/cancel-conversation-turn.usecase.ts#CancelConversationTurn",
+   "title": "`CancelConversationTurn` depends on 10 collaborators, more than 9",
+   "at": "apps/api/src/app/agents/conversation-runtime/runtime/cancel-conversation-turn.usecase.ts:32",
+   "notes": [],
+   "body": [
+    "CancelConversationTurn ━▶ AgentTurnAbortStore, AgentConversationService, AgentRepository, IntegrationRepository, SubscriberRepository, AgentConfigResolver, InboundConnectionContextResolver, BridgeExecutorService, OutboundGateway, PinoLogger"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/agents/managed-runtime/managed-agent.service.ts#ManagedAgentService",
+   "title": "`ManagedAgentService` depends on 12 collaborators, more than 9",
+   "at": "apps/api/src/app/agents/managed-runtime/managed-agent.service.ts:83",
+   "notes": [],
+   "body": [
+    "ManagedAgentService ━▶ AgentRepository, ManagedAgentProviderFactory, ManagedAgentEventHandler, ConversationRepository, AgentConversationService, SubscriberRepository, AgentMcpSessionService, DemoClaudeQuotaPolicy, InboundAckService, AgentRuntimeDefinitionService, AgentAttachmentStorage, PinoLogger"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/agents/managed-runtime/tool-approval/handle-pending-tool-approvals.usecase.ts#HandlePendingToolApprovals",
+   "title": "`HandlePendingToolApprovals` depends on 11 collaborators, more than 9",
+   "at": "apps/api/src/app/agents/managed-runtime/tool-approval/handle-pending-tool-approvals.usecase.ts:35",
+   "notes": [],
+   "body": [
+    "HandlePendingToolApprovals ━▶ ManagedAgentProviderFactory, ConversationRepository, ToolTrustService, WrapperType<ManagedAgentService>, AgentSubscriberResolver, HandleNovuTools, HandleNovuResolve, HandleNovuHuman, HandleAgentReply, HandlePlanProgress, PinoLogger"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/agents/managed-runtime/tool-connect/handle-novu-tools.usecase.ts#HandleNovuTools",
+   "title": "`HandleNovuTools` depends on 10 collaborators, more than 9",
+   "at": "apps/api/src/app/agents/managed-runtime/tool-connect/handle-novu-tools.usecase.ts:22",
+   "notes": [],
+   "body": [
+    "HandleNovuTools ━▶ SubscriberRepository, AgentMcpServerRepository, McpConnectionRepository, GenerateMcpOAuthUrl, EnsureProviderManagedVault, McpConnectRedirectService, AgentConversationService, HandleAgentReply, WrapperType<ManagedAgentService>, PinoLogger"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/agents/management/agent-runtime.controller.ts#AgentRuntimeController",
+   "title": "`AgentRuntimeController` depends on 14 collaborators, more than 9",
+   "at": "apps/api/src/app/agents/management/agent-runtime.controller.ts:94",
+   "notes": [],
+   "body": [
+    "AgentRuntimeController ━▶ GetAgentRuntimeConfig, UpdateAgentRuntimeConfig, UploadCustomSkill, EnableAgentMcpServer, DisableAgentMcpServer, SetAgentMcpServers, ListAgentMcpServers, GenerateMcpOAuthUrl, EnsureProviderManagedVault, GetMcpConnectionStatus, VerifyManagedCredentials, GenerateManagedAgent, GetAgentDemoQuota, MigrateAgentRuntime"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/agents/mcp/connections/ensure-provider-managed-vault/ensure-provider-managed-vault.usecase.ts#EnsureProviderManagedVault",
+   "title": "`EnsureProviderManagedVault` depends on 11 collaborators, more than 9",
+   "at": "apps/api/src/app/agents/mcp/connections/ensure-provider-managed-vault/ensure-provider-managed-vault.usecase.ts:80",
+   "notes": [],
+   "body": [
+    "EnsureProviderManagedVault ━▶ AgentRepository, AgentMcpServerRepository, McpConnectionRepository, IntegrationRepository, SubscriberRepository, EnvironmentRepository, CreateOrUpdateSubscriberUseCase, EnableAgentMcpServer, McpConnectionVaultService, FeatureFlagsService, PinoLogger"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/agents/mcp/oauth/generate-mcp-oauth-url/generate-mcp-oauth-url.usecase.ts#GenerateMcpOAuthUrl",
+   "title": "`GenerateMcpOAuthUrl` depends on 10 collaborators, more than 9",
+   "at": "apps/api/src/app/agents/mcp/oauth/generate-mcp-oauth-url/generate-mcp-oauth-url.usecase.ts:99",
+   "notes": [],
+   "body": [
+    "GenerateMcpOAuthUrl ━▶ AgentRepository, AgentMcpServerRepository, McpConnectionRepository, EnvironmentRepository, SubscriberRepository, McpOAuthDiscoveryService, McpNovuAppCredentialsService, FeatureFlagsService, AnalyticsService, PinoLogger"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/agents/mcp/oauth/mcp-oauth-callback/mcp-oauth-callback.usecase.ts#McpOAuthCallback",
+   "title": "`McpOAuthCallback` depends on 15 collaborators, more than 9",
+   "at": "apps/api/src/app/agents/mcp/oauth/mcp-oauth-callback/mcp-oauth-callback.usecase.ts:98",
+   "notes": [],
+   "body": [
+    "McpOAuthCallback ━▶ EnvironmentRepository, AgentRepository, AgentMcpServerRepository, IntegrationRepository, McpConnectionRepository, AgentToolTrustRepository, SubscriberRepository, McpOAuthDiscoveryService, McpConnectionVaultService, ManagedAgentService, AgentConversationService, OutboundGateway, McpNovuAppCredentialsService, AnalyticsService, PinoLogger"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/agents/shared/agent-event-sink.service.ts#AgentEventSink",
+   "title": "`AgentEventSink` depends on 13 collaborators, more than 9",
+   "at": "apps/api/src/app/agents/shared/agent-event-sink.service.ts:74",
+   "notes": [],
+   "body": [
+    "AgentEventSink ━▶ HandleAgentReply, HandlePlanProgress, HandlePendingToolApprovals, InboundAckService, DemoClaudeQuotaPolicy, ConversationRepository, OutboundGateway, AgentConversationService, McpConnectionErrorHandler, WebChatLiveActivityPublisher, LiveReplyStreamer, ManagedAgentProviderFactory, PinoLogger"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/auth/auth.controller.ts#AuthController",
+   "title": "`AuthController` depends on 10 collaborators, more than 9",
+   "at": "apps/api/src/app/auth/auth.controller.ts:51",
+   "notes": [],
+   "body": [
+    "AuthController ━▶ UserRepository, AuthService, UserRegister, Login, SwitchOrganization, MemberRepository, PasswordResetRequest, PasswordReset, UpdatePassword, PinoLogger"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/bridge/usecases/sync/sync.usecase.ts#Sync",
+   "title": "`Sync` depends on 12 collaborators, more than 9",
+   "at": "apps/api/src/app/bridge/usecases/sync/sync.usecase.ts:61",
+   "notes": [],
+   "body": [
+    "Sync ━▶ CreateWorkflowV0, UpdateWorkflowV0, DeleteWorkflowUseCase, NotificationTemplateRepository, NotificationGroupRepository, EnvironmentRepository, ExecuteBridgeRequest, BuildStepIssuesUsecase, BuildVariableSchemaUsecase, AnalyticsService, ControlValuesRepository, GetWorkflowWithPreferencesUseCase"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/change/usecases/promote-change-to-environment/promote-change-to-environment.usecase.ts#PromoteChangeToEnvironment",
+   "title": "`PromoteChangeToEnvironment` depends on 10 collaborators, more than 9",
+   "at": "apps/api/src/app/change/usecases/promote-change-to-environment/promote-change-to-environment.usecase.ts:24",
+   "notes": [],
+   "body": [
+    "PromoteChangeToEnvironment ━▶ ChangeRepository, EnvironmentRepository, PromoteLayoutChange, INotificationTemplateChangeService, PromoteMessageTemplateChange, PromoteNotificationGroupChange, PromoteFeedChange, PromoteTranslationChange, PromoteTranslationGroupChange, PinoLogger"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/change/usecases/promote-notification-template-change/promote-notification-template-change.usecase.ts#PromoteNotificationTemplateChange",
+   "title": "`PromoteNotificationTemplateChange` depends on 10 collaborators, more than 9",
+   "at": "apps/api/src/app/change/usecases/promote-notification-template-change/promote-notification-template-change.usecase.ts:46",
+   "notes": [],
+   "body": [
+    "PromoteNotificationTemplateChange ━▶ InvalidateCacheService, NotificationTemplateRepository, EnvironmentRepository, MessageTemplateRepository, NotificationGroupRepository, WrapperType<ApplyChange>, ChangeRepository, UpsertPreferences, DeletePreferencesUseCase, PinoLogger"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/connect/usecases/claim-keyless-connect/claim-keyless-connect.usecase.ts#ClaimKeylessConnect",
+   "title": "`ClaimKeylessConnect` depends on 15 collaborators, more than 9",
+   "at": "apps/api/src/app/connect/usecases/claim-keyless-connect/claim-keyless-connect.usecase.ts:41",
+   "notes": [],
+   "body": [
+    "ClaimKeylessConnect ━▶ ConnectClaimTokenService, EnvironmentRepository, AgentRepository, AgentIntegrationRepository, IntegrationRepository, ChannelConnectionRepository, ChannelEndpointRepository, ConversationRepository, ConversationActivityRepository, SubscriberRepository, AgentMcpServerRepository, McpConnectionRepository, HumanInteractionRepository, HumanContactRepository, PinoLogger"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/domains/domains.controller.ts#DomainsController",
+   "title": "`DomainsController` depends on 15 collaborators, more than 9",
+   "at": "apps/api/src/app/domains/domains.controller.ts:83",
+   "notes": [],
+   "body": [
+    "DomainsController ━▶ CreateDomain, GetDomains, GetDomain, DeleteDomain, UpdateDomain, VerifyDomain, DiagnoseDomain, GetDomainConnectStatus, CreateDomainConnectApplyUrl, ListDomainRoutes, CreateDomainRoute, GetDomainRoute, UpdateDomainRoute, DeleteDomainRoute, TestDomainRoute"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/environments-v1/environments-v1.controller.ts#EnvironmentsControllerV1",
+   "title": "`EnvironmentsControllerV1` depends on 12 collaborators, more than 9",
+   "at": "apps/api/src/app/environments-v1/environments-v1.controller.ts:76",
+   "notes": [],
+   "body": [
+    "EnvironmentsControllerV1 ━▶ CreateEnvironment, UpdateEnvironment, GetApiKeys, CreateApiKey, DeleteApiKey, RegenerateApiKeys, GetEnvironment, GetMyEnvironments, DeleteEnvironment, BuildDashboardInboxHashes, CommunityOrganizationRepository, FeatureFlagsService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/environments-v1/usecases/construct-framework-workflow/construct-framework-workflow.usecase.ts#ConstructFrameworkWorkflow",
+   "title": "`ConstructFrameworkWorkflow` depends on 17 collaborators, more than 9",
+   "at": "apps/api/src/app/environments-v1/usecases/construct-framework-workflow/construct-framework-workflow.usecase.ts:131",
+   "notes": [],
+   "body": [
+    "ConstructFrameworkWorkflow ━▶ PinoLogger, ControlsTranslationService, NotificationTemplateRepository, EnvironmentRepository, CommunityOrganizationRepository, InAppOutputRendererUsecase, EmailOutputRendererUsecase, SmsOutputRendererUsecase, ChatOutputRendererUsecase, PushOutputRendererUsecase, ToolOutputRendererUsecase, DelayOutputRendererUsecase, DigestOutputRendererUsecase, ThrottleOutputRendererUsecase, InMemoryLRUCacheService, JobRepository, CreateStepConditionEvaluationDetail"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/events/usecases/parse-event-request/parse-event-request.usecase.ts#ParseEventRequest",
+   "title": "`ParseEventRequest` depends on 11 collaborators, more than 9",
+   "at": "apps/api/src/app/events/usecases/parse-event-request/parse-event-request.usecase.ts:59",
+   "notes": [],
+   "body": [
+    "ParseEventRequest ━▶ NotificationTemplateRepository, StorageHelperService, WorkflowQueueService, TenantRepository, WorkflowOverrideRepository, ExecuteBridgeRequest, PinoLogger, FeatureFlagsService, TraceLogRepository, ModuleRef, AgentRepository"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/human/human-interactions.controller.ts#HumanInteractionsController",
+   "title": "`HumanInteractionsController` depends on 24 collaborators, more than 9",
+   "at": "apps/api/src/app/human/human-interactions.controller.ts:144",
+   "notes": [],
+   "body": [
+    "HumanInteractionsController ━▶ CreateInteraction, GetInteraction, ListInteractions, CancelInteraction, SetupHumanRelay, ListContacts, GetContact, RemoveContact, CreateHumanInvite, RequestAddressVerification, GetKeylessClaimToken, HumanOperatorService, UpdateHumanAgent, DeleteHumanAgent, HumanAgentPictureService, SetOperatorDefaultChannel, ChangeOperatorEmail, SendHumanTestEmail, AgentInboxAddressService, HumanHostStatusService, UpdateContact, ShowHumanAgentCard, AgentInboxFeaturesService, HumanMessageQuotaService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/human/services/human-delivery.service.ts#HumanDeliveryService",
+   "title": "`HumanDeliveryService` depends on 11 collaborators, more than 9",
+   "at": "apps/api/src/app/human/services/human-delivery.service.ts:186",
+   "notes": [],
+   "body": [
+    "HumanDeliveryService ━▶ AgentIntegrationRepository, ChannelEndpointRepository, IntegrationRepository, HumanContactRepository, OutboundGateway, KeylessEmailGateService, HumanChannelGate, WhatsAppWindowService, WhatsAppFirstMessageService, AgentRepository, HumanInteractionRepository"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/human/usecases/connect-human-invite-channel/connect-human-invite-channel.usecase.ts#ConnectHumanInviteChannel",
+   "title": "`ConnectHumanInviteChannel` depends on 10 collaborators, more than 9",
+   "at": "apps/api/src/app/human/usecases/connect-human-invite-channel/connect-human-invite-channel.usecase.ts:34",
+   "notes": [],
+   "body": [
+    "ConnectHumanInviteChannel ━▶ HumanInviteTokenService, HumanDeliveryService, IssueTelegramSubscriberLink, GenerateConnectOauthUrl, RequestAddressVerification, EnvironmentRepository, AnalyticsService, HumanChannelGate, IssueHumanWhatsAppLink, AgentRepository"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/human/usecases/create-interaction/create-interaction.usecase.ts#CreateInteraction",
+   "title": "`CreateInteraction` depends on 18 collaborators, more than 9",
+   "at": "apps/api/src/app/human/usecases/create-interaction/create-interaction.usecase.ts:97",
+   "notes": [],
+   "body": [
+    "CreateInteraction ━▶ HumanInteractionRepository, AgentRepository, HumanDeliveryService, ConnectClaimTokenService, PinoLogger, HumanInteractionActivityRecorder, AgentEmailInboxQuotaService, HumanMessageQuotaService, HumanKeylessCapService, HumanInboxService, AgentConversationService, CreateConversationInteraction, KeylessEmailGateService, HumanContactRepository, SubscriberRepository, AnalyticsService, HumanChannelGate, HumanOperatorService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/human/usecases/delete-human-account/delete-human-account.usecase.ts#DeleteHumanAccount",
+   "title": "`DeleteHumanAccount` depends on 18 collaborators, more than 9",
+   "at": "apps/api/src/app/human/usecases/delete-human-account/delete-human-account.usecase.ts:50",
+   "notes": [],
+   "body": [
+    "DeleteHumanAccount ━▶ HumanBackingAccounts, CommunityOrganizationRepository, EnvironmentRepository, AgentRepository, AgentIntegrationRepository, IntegrationRepository, ChannelConnectionRepository, ChannelEndpointRepository, ConversationRepository, ConversationActivityRepository, AgentMcpServerRepository, McpConnectionRepository, HumanInteractionRepository, HumanContactRepository, SubscriberRepository, HumanInviteTokenService, InvalidateCacheService, InMemoryLRUCacheService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/human/usecases/delete-human-agent/delete-human-agent.usecase.ts#DeleteHumanAgent",
+   "title": "`DeleteHumanAgent` depends on 11 collaborators, more than 9",
+   "at": "apps/api/src/app/human/usecases/delete-human-agent/delete-human-agent.usecase.ts:46",
+   "notes": [],
+   "body": [
+    "DeleteHumanAgent ━▶ AgentRepository, AgentIntegrationRepository, IntegrationRepository, ChannelConnectionRepository, ChannelEndpointRepository, ConversationRepository, ConversationActivityRepository, HumanInteractionRepository, HumanContactRepository, DomainRouteRepository, HumanAgentPictureService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/human/usecases/request-address-verification/request-address-verification.usecase.ts#RequestAddressVerification",
+   "title": "`RequestAddressVerification` depends on 10 collaborators, more than 9",
+   "at": "apps/api/src/app/human/usecases/request-address-verification/request-address-verification.usecase.ts:42",
+   "notes": [],
+   "body": [
+    "RequestAddressVerification ━▶ SetupHumanRelay, AgentRepository, AgentIntegrationRepository, IntegrationRepository, HumanContactRepository, HumanVerificationRateLimitService, HumanVerificationTokenService, HumanVerificationEmailSender, AgentEmailInboxQuotaService, KeylessEmailGateService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/inbox/inbox.controller.ts#InboxController",
+   "title": "`InboxController` depends on 26 collaborators, more than 9",
+   "at": "apps/api/src/app/inbox/inbox.controller.ts:134",
+   "notes": [],
+   "body": [
+    "InboxController ━▶ Session, GetNotifications, NotificationsCount, MarkNotificationAs, UpdateNotificationAction, UpdateAllNotifications, GetInboxPreferences, UpdatePreferences, BulkUpdatePreferences, SnoozeNotification, UnsnoozeNotification, MarkNotificationsAsSeen, TriggerKeylessEvent, GetSubscriberGlobalPreference, DeleteNotification, DeleteAllNotifications, ListChannelConnections, GetChannelConnection, DeleteChannelConnection, ListChannelEndpoints, GetChannelEndpoint, DeleteChannelEndpoint, GenerateConnectOauthUrl, GenerateLinkUserOauthUrl, IssueTelegramSubscriberLink, IntegrationRepository"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/inbox/usecases/session/session.usecase.ts#Session",
+   "title": "`Session` depends on 27 collaborators, more than 9",
+   "at": "apps/api/src/app/inbox/usecases/session/session.usecase.ts:114",
+   "notes": [],
+   "body": [
+    "Session ━▶ EnvironmentRepository, CreateOrUpdateSubscriberUseCase, AuthService, SelectIntegration, AnalyticsService, NotificationsCount, IntegrationRepository, CommunityOrganizationRepository, CommunityOrganizationRepository, ContextRepository, GenerateUniqueApiKey, CreateNovuIntegrations, CommunityUserRepository, NotificationTemplateRepository, MessageTemplateRepository, MessageRepository, PreferencesRepository, UpsertControlValuesUseCase, GetOrganizationSettings, PinoLogger, FeatureFlagsService, GetSubscriberSchedule, UpdatePreferences, KeylessAbuseGuardService, SubscriberSessionAuthStatsService, ApiKeyRevocationService, NovuTokens"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/inbox/usecases/snooze-notification/snooze-notification.usecase.ts#SnoozeNotification",
+   "title": "`SnoozeNotification` depends on 11 collaborators, more than 9",
+   "at": "apps/api/src/app/inbox/usecases/snooze-notification/snooze-notification.usecase.ts:50",
+   "notes": [],
+   "body": [
+    "SnoozeNotification ━▶ PinoLogger, MessageRepository, JobRepository, NotificationRepository, StandardQueueService, CommunityOrganizationRepository, CreateExecutionDetails, MarkNotificationAs, AnalyticsService, GetSubscriber, StepRunV2Writer"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/integrations/integrations.controller.ts#IntegrationsController",
+   "title": "`IntegrationsController` depends on 32 collaborators, more than 9",
+   "at": "apps/api/src/app/integrations/integrations.controller.ts:145",
+   "notes": [],
+   "body": [
+    "IntegrationsController ━▶ GetInAppActivated, GetIntegrations, GetActiveIntegrations, GetWebhookSupportStatus, CreateIntegration, UpdateIntegration, AutoConfigureIntegration, SetIntegrationAsPrimary, RemoveIntegration, CalculateLimitNovuIntegration, CommunityOrganizationRepository, GenerateChatOauthUrl, GenerateConnectOauthUrl, GenerateLinkUserOauthUrl, ChatOauthCallback, SlackQuickSetup, FeatureFlagsService, GenerateMsTeamsArmTemplate, GetMsTeamsArmTemplate, GenerateAzureSetupOauthUrl, AzureSetupOauthCallback, MsTeamsHealthCheck, WhatsAppValidateToken, WhatsAppEmbeddedSignup, WhatsAppEmbeddedSignupAvailability, IssueWhatsAppSignupLink, IssueIntegrationStoreTelegramMobileLink, IssueTelegramSubscriberLink, IssueTelegramMobileLink, ConfigureTelegramWebhook, IntegrationRepository, PinoLogger"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/integrations/usecases/chat-oauth-callback/slack-oauth-callback/slack-oauth-callback.usecase.ts#SlackOauthCallback",
+   "title": "`SlackOauthCallback` depends on 10 collaborators, more than 9",
+   "at": "apps/api/src/app/integrations/usecases/chat-oauth-callback/slack-oauth-callback/slack-oauth-callback.usecase.ts:50",
+   "notes": [],
+   "body": [
+    "SlackOauthCallback ━▶ IntegrationRepository, EnvironmentRepository, GetNovuProviderCredentials, ChannelConnectionRepository, CreateChannelConnection, UpdateChannelConnection, CreateChannelEndpoint, AgentIntegrationRepository, AgentRepository, AgentInboxFeaturesService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/layouts-v2/usecases/upsert-layout/upsert-layout.usecase.ts#UpsertLayout",
+   "title": "`UpsertLayout` depends on 11 collaborators, more than 9",
+   "at": "apps/api/src/app/layouts-v2/usecases/upsert-layout/upsert-layout.usecase.ts:39",
+   "notes": [],
+   "body": [
+    "UpsertLayout ━▶ GetLayoutUseCaseV0, CreateLayoutUseCase, UpdateLayoutUseCase, ControlValuesRepository, UpsertControlValuesUseCase, LayoutRepository, AnalyticsService, BuildLayoutIssuesUsecase, GetLayoutUseCase, ModuleRef, PinoLogger"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/step-resolvers/usecases/deploy-step-resolver/deploy-step-resolver.usecase.ts#DeployStepResolverUsecase",
+   "title": "`DeployStepResolverUsecase` depends on 10 collaborators, more than 9",
+   "at": "apps/api/src/app/step-resolvers/usecases/deploy-step-resolver/deploy-step-resolver.usecase.ts:49",
+   "notes": [],
+   "body": [
+    "DeployStepResolverUsecase ━▶ GetWorkflowByIdsUseCase, CloudflareStepResolverDeployService, ControlValuesRepository, MessageTemplateRepository, NotificationTemplateRepository, BuildStepIssuesUsecase, FeatureFlagsService, ResourceValidatorService, AnalyticsService, PinoLogger"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/subscribers-v2/subscribers.controller.ts#SubscribersController",
+   "title": "`SubscribersController` depends on 22 collaborators, more than 9",
+   "at": "apps/api/src/app/subscribers-v2/subscribers.controller.ts:120",
+   "notes": [],
+   "body": [
+    "SubscribersController ━▶ ListSubscribersUseCase, GetSubscriber, PatchSubscriber, RemoveSubscriber, GetSubscriberPreferences, UpdateSubscriberPreferences, BulkUpdatePreferences, CreateOrUpdateSubscriberUseCase, ListSubscriberSubscriptionsUseCase, GetSubscriberGlobalPreference, GetNotifications, NotificationsCount, MarkNotificationAs, SnoozeNotification, UnsnoozeNotification, DeleteNotification, UpdateNotificationAction, MarkNotificationsAsSeen, UpdateAllNotifications, DeleteAllNotifications, FeatureFlagsService, CreateSubscriberToken"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/subscribers/subscribersV1.controller.ts#SubscribersV1Controller",
+   "title": "`SubscribersV1Controller` depends on 19 collaborators, more than 9",
+   "at": "apps/api/src/app/subscribers/subscribersV1.controller.ts:124",
+   "notes": [],
+   "body": [
+    "SubscribersV1Controller ━▶ CreateOrUpdateSubscriberUseCase, BulkCreateSubscribers, UpdateSubscriber, UpdateSubscriberChannel, RemoveSubscriber, GetSubscriber, GetSubscribers, GetPreferencesByLevel, UpdatePreferences, GetNotificationsFeed, GetFeedCount, MarkMessageAs, MarkMessageAsByMark, UpdateMessageActions, UpdateSubscriberOnlineFlag, ChatOauthCallback, ChatOauth, DeleteSubscriberCredentials, MarkAllMessagesAs"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/topics-v2/topics.controller.ts#TopicsController",
+   "title": "`TopicsController` depends on 10 collaborators, more than 9",
+   "at": "apps/api/src/app/topics-v2/topics.controller.ts:75",
+   "notes": [],
+   "body": [
+    "TopicsController ━▶ ListTopicsUseCase, UpsertTopicUseCase, GetTopicUseCase, UpdateTopicUseCase, DeleteTopicUseCase, ListTopicSubscriptionsUseCase, CreateSubscriptionsUsecase, DeleteTopicSubscriptionsUsecase, UpdateSubscriptionUsecase, GetSubscription"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/widgets/widgets.controller.ts#WidgetsController",
+   "title": "`WidgetsController` depends on 15 collaborators, more than 9",
+   "at": "apps/api/src/app/widgets/widgets.controller.ts:85",
+   "notes": [],
+   "body": [
+    "WidgetsController ━▶ InitializeSession, GetNotificationsFeed, GetFeedCount, MarkMessageAs, MarkMessageAsByMark, RemoveMessage, RemoveAllMessages, RemoveMessagesBulk, UpdateMessageActions, GetOrganizationData, GetSubscriberPreference, GetPreferencesByLevel, UpdatePreferences, MarkAllMessagesAs, AnalyticsService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/workflows-v2/usecases/sync-to-environment/sync-to-environment.usecase.ts#SyncToEnvironmentUseCase",
+   "title": "`SyncToEnvironmentUseCase` depends on 12 collaborators, more than 9",
+   "at": "apps/api/src/app/workflows-v2/usecases/sync-to-environment/sync-to-environment.usecase.ts:66",
+   "notes": [],
+   "body": [
+    "SyncToEnvironmentUseCase ━▶ GetWorkflowUseCase, PreferencesRepository, UpsertWorkflowUseCase, LayoutSyncToEnvironmentUseCase, SyncAgentToEnvironment, SyncStepResolverToEnvironmentUsecase, FeatureFlagsService, ModuleRef, NotificationTemplateRepository, EnvironmentRepository, ResolveAgentInboundAddresses, SendWebhookMessage"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/api/src/app/workflows-v2/workflow.controller.ts#WorkflowController",
+   "title": "`WorkflowController` depends on 11 collaborators, more than 9",
+   "at": "apps/api/src/app/workflows-v2/workflow.controller.ts:85",
+   "notes": [],
+   "body": [
+    "WorkflowController ━▶ UpsertWorkflow, GetWorkflowUseCase, ListWorkflowsUseCase, DeleteWorkflowUseCase, SyncToEnvironmentUseCase, PreviewUsecase, BuildWorkflowTestDataUseCase, BuildStepDataUsecase, PatchWorkflowUsecase, DuplicateWorkflowUseCase, TestHttpEndpointUsecase"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/worker/src/app/workflow/services/standard.worker.ts#StandardWorker",
+   "title": "`StandardWorker` depends on 10 collaborators, more than 9",
+   "at": "apps/worker/src/app/workflow/services/standard.worker.ts:37",
+   "notes": [],
+   "body": [
+    "StandardWorker ━▶ HandleLastFailedJob, RunJob, SetJobAsFailed, WebhookFilterBackoffStrategy, WorkflowInMemoryProviderService, JobRepository, SqsService, PinoLogger, FeatureFlagsService, StepRunV2Writer"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/worker/src/app/workflow/usecases/add-job/add-job.usecase.ts#AddJob",
+   "title": "`AddJob` depends on 15 collaborators, more than 9",
+   "at": "apps/worker/src/app/workflow/usecases/add-job/add-job.usecase.ts:102",
+   "notes": [],
+   "body": [
+    "AddJob ━▶ JobRepository, StandardQueueService, CreateExecutionDetails, MergeOrCreateDigest, ComputeJobWaitDurationService, ConditionsFilter, NormalizeVariables, TierRestrictionsValidateUsecase, ExecuteBridgeJob, StepRunRepository, SubscriberRepository, RedisThrottleService, NotificationRepository, PinoLogger, StepRunV2Writer"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/worker/src/app/workflow/usecases/execute-bridge-job/execute-bridge-job.usecase.ts#ExecuteBridgeJob",
+   "title": "`ExecuteBridgeJob` depends on 10 collaborators, more than 9",
+   "at": "apps/worker/src/app/workflow/usecases/execute-bridge-job/execute-bridge-job.usecase.ts:59",
+   "notes": [],
+   "body": [
+    "ExecuteBridgeJob ━▶ JobRepository, NotificationTemplateRepository, NotificationPayloadService, MessageRepository, EnvironmentRepository, ControlValuesRepository, CreateExecutionDetails, ExecuteBridgeRequest, PinoLogger, InMemoryLRUCacheService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/worker/src/app/workflow/usecases/run-job/run-job.usecase.ts#RunJob",
+   "title": "`RunJob` depends on 20 collaborators, more than 9",
+   "at": "apps/worker/src/app/workflow/usecases/run-job/run-job.usecase.ts:71",
+   "notes": [],
+   "body": [
+    "RunJob ━▶ JobRepository, SendMessage, AddJob, SetJobAsFailed, StorageHelperService, NotificationRepository, NotificationTemplateRepository, StepTemplateHydrationService, ProcessUnsnoozeJob, StepRunRepository, WorkflowRunService, CreateExecutionDetails, GetSubscriberSchedule, PinoLogger, SubscriberRepository, FeatureFlagsService, ExecuteBridgeJob, InMemoryLRUCacheService, NotificationPayloadService, StepRunV2Writer"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/worker/src/app/workflow/usecases/send-message/execute-http-request-step.usecase.ts#ExecuteHttpRequestStep",
+   "title": "`ExecuteHttpRequestStep` depends on 10 collaborators, more than 9",
+   "at": "apps/worker/src/app/workflow/usecases/send-message/execute-http-request-step.usecase.ts:54",
+   "notes": [],
+   "body": [
+    "ExecuteHttpRequestStep ━▶ JobRepository, HttpClientService, ControlValuesRepository, NotificationTemplateRepository, PinoLogger, GetDecryptedSecretKey, ExecuteBridgeJob, CreateStepConditionEvaluationDetail, MessageRepository, CreateExecutionDetails"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/worker/src/app/workflow/usecases/send-message/send-message-chat.usecase.ts#SendMessageChat",
+   "title": "`SendMessageChat` depends on 14 collaborators, more than 9",
+   "at": "apps/worker/src/app/workflow/usecases/send-message/send-message-chat.usecase.ts:179",
+   "notes": [],
+   "body": [
+    "SendMessageChat ━▶ SubscriberRepository, MessageRepository, CompileTemplate, SelectIntegration, GetNovuProviderCredentials, SelectVariant, CreateExecutionDetails, ModuleRef, SendWebhookMessage, ResolveChannelEndpoints, AgentRepository, AgentIntegrationRepository, FeatureFlagsService, MsTeamsTokenService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/worker/src/app/workflow/usecases/send-message/send-message-email.usecase.ts#SendMessageEmail",
+   "title": "`SendMessageEmail` depends on 15 collaborators, more than 9",
+   "at": "apps/worker/src/app/workflow/usecases/send-message/send-message-email.usecase.ts:67",
+   "notes": [],
+   "body": [
+    "SendMessageEmail ━▶ EnvironmentRepository, SubscriberRepository, MessageRepository, LayoutRepository, CreateExecutionDetails, CompileEmailTemplate, SelectIntegration, GetNovuProviderCredentials, SelectVariant, ModuleRef, FeatureFlagsService, GetLayoutUseCaseV0, SendWebhookMessage, ResolveAgentInboundAddresses, AgentRepository"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/worker/src/app/workflow/usecases/send-message/send-message-in-app.usecase.ts#SendMessageInApp",
+   "title": "`SendMessageInApp` depends on 11 collaborators, more than 9",
+   "at": "apps/worker/src/app/workflow/usecases/send-message/send-message-in-app.usecase.ts:43",
+   "notes": [],
+   "body": [
+    "SendMessageInApp ━▶ InvalidateCacheService, MessageRepository, WebSocketsQueueService, CreateExecutionDetails, SubscriberRepository, SelectIntegration, GetNovuProviderCredentials, SelectVariant, ModuleRef, CompileInAppTemplate, SendWebhookMessage"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/worker/src/app/workflow/usecases/send-message/send-message-push.usecase.ts#SendMessagePush",
+   "title": "`SendMessagePush` depends on 11 collaborators, more than 9",
+   "at": "apps/worker/src/app/workflow/usecases/send-message/send-message-push.usecase.ts:128",
+   "notes": [],
+   "body": [
+    "SendMessagePush ━▶ SubscriberRepository, MessageRepository, CreateExecutionDetails, CompileTemplate, SelectIntegration, GetNovuProviderCredentials, SelectVariant, ModuleRef, SendWebhookMessage, InvalidateCacheService, FeatureFlagsService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/worker/src/app/workflow/usecases/send-message/send-message-tool.usecase.ts#SendMessageTool",
+   "title": "`SendMessageTool` depends on 10 collaborators, more than 9",
+   "at": "apps/worker/src/app/workflow/usecases/send-message/send-message-tool.usecase.ts:50",
+   "notes": [],
+   "body": [
+    "SendMessageTool ━▶ SubscriberRepository, MessageRepository, CreateExecutionDetails, CompileTemplate, SelectIntegration, GetNovuProviderCredentials, SelectVariant, ModuleRef, GetDecryptedIntegrations, ResolveChannelEndpoints"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/worker/src/app/workflow/usecases/send-message/send-message.usecase.ts#SendMessage",
+   "title": "`SendMessage` depends on 23 collaborators, more than 9",
+   "at": "apps/worker/src/app/workflow/usecases/send-message/send-message.usecase.ts:62",
+   "notes": [],
+   "body": [
+    "SendMessage ━▶ SendMessageEmail, SendMessageSms, SendMessageInApp, SendMessageChat, SendMessagePush, SendMessageTool, Digest, CreateExecutionDetails, GetSubscriberTemplatePreference, NotificationTemplateRepository, SendMessageDelay, Throttle, ExecuteCodeFirstCustomStep, ExecuteHttpRequestStep, ConditionsFilter, SubscriberRepository, TenantRepository, ContextRepository, EnvironmentVariableRepository, EnvironmentRepository, ExecuteBridgeJob, InMemoryLRUCacheService, CreateStepConditionEvaluationDetail"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/worker/src/app/workflow/usecases/subscriber-job-bound/subscriber-job-bound.usecase.ts#SubscriberJobBound",
+   "title": "`SubscriberJobBound` depends on 13 collaborators, more than 9",
+   "at": "apps/worker/src/app/workflow/usecases/subscriber-job-bound/subscriber-job-bound.usecase.ts:62",
+   "notes": [],
+   "body": [
+    "SubscriberJobBound ━▶ StoreSubscriberJobs, CreateNotificationJobs, CreateOrUpdateSubscriberUseCase, IntegrationRepository, NotificationTemplateRepository, PinoLogger, AnalyticsService, TraceLogRepository, GetPreferences, PreferencesRepository, FeatureFlagsService, InMemoryLRUCacheService, ContextRepository"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "libs/application-generic/src/usecases/create-workflow-v0/create-workflow.usecase.ts#CreateWorkflowV0",
+   "title": "`CreateWorkflowV0` depends on 10 collaborators, more than 9",
+   "at": "libs/application-generic/src/usecases/create-workflow-v0/create-workflow.usecase.ts:46",
+   "notes": [],
+   "body": [
+    "CreateWorkflowV0 ━▶ NotificationTemplateRepository, NotificationGroupRepository, CreateMessageTemplate, CreateChange, AnalyticsService, PinoLogger, ModuleRef, UpsertPreferences, GetWorkflowWithPreferencesUseCase, ResourceValidatorService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "libs/application-generic/src/usecases/preview/preview.usecase.ts#PreviewUsecase",
+   "title": "`PreviewUsecase` depends on 12 collaborators, more than 9",
+   "at": "libs/application-generic/src/usecases/preview/preview.usecase.ts:32",
+   "notes": [],
+   "body": [
+    "PreviewUsecase ━▶ PreviewStep, BuildStepDataUsecase, GetWorkflowByIdsUseCase, CreateVariablesObject, ControlValueSanitizerService, PayloadMergerService, PreviewPayloadProcessorService, PreviewErrorHandler, GetDecryptedSecretKey, PinoLogger, EnvironmentVariableRepository, EnvironmentRepository"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "libs/application-generic/src/usecases/trigger-event/trigger-event.usecase.ts#TriggerEvent",
+   "title": "`TriggerEvent` depends on 13 collaborators, more than 9",
+   "at": "libs/application-generic/src/usecases/trigger-event/trigger-event.usecase.ts:40",
+   "notes": [],
+   "body": [
+    "TriggerEvent ━▶ CreateOrUpdateSubscriberUseCase, JobRepository, NotificationTemplateRepository, ProcessTenant, PinoLogger, TriggerBroadcast, TriggerMulticast, AnalyticsService, TraceLogRepository, ResolveTriggerContexts, VerifyPayload, FeatureFlagsService, InMemoryLRUCacheService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "libs/application-generic/src/usecases/update-workflow-v0/update-workflow.usecase.ts#UpdateWorkflowV0",
+   "title": "`UpdateWorkflowV0` depends on 16 collaborators, more than 9",
+   "at": "libs/application-generic/src/usecases/update-workflow-v0/update-workflow.usecase.ts:62",
+   "notes": [],
+   "body": [
+    "UpdateWorkflowV0 ━▶ NotificationTemplateRepository, MessageTemplateRepository, ChangeRepository, NotificationGroupRepository, CreateMessageTemplate, UpdateMessageTemplate, DeleteMessageTemplate, CreateChange, AnalyticsService, PinoLogger, ModuleRef, UpsertPreferences, DeletePreferencesUseCase, GetWorkflowWithPreferencesUseCase, ControlValuesRepository, ResourceValidatorService"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "libs/application-generic/src/usecases/upsert-workflow/upsert-workflow.usecase.ts#UpsertWorkflowUseCase",
+   "title": "`UpsertWorkflowUseCase` depends on 14 collaborators, more than 9",
+   "at": "libs/application-generic/src/usecases/upsert-workflow/upsert-workflow.usecase.ts:100",
+   "notes": [],
+   "body": [
+    "UpsertWorkflowUseCase ━▶ CreateWorkflowV0, UpdateWorkflowV0, NotificationGroupRepository, GetWorkflowByIdsUseCase, GetWorkflowUseCase, BuildStepIssuesUsecase, ControlValuesRepository, UpsertControlValuesUseCase, PreviewUsecase, GetLayoutUseCase, AnalyticsService, PinoLogger, SendWebhookMessage, ResourceValidatorService"
+   ],
+   "status": "new"
+  }
+ ]
+}

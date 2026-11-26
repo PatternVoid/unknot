@@ -1,0 +1,183 @@
+{
+ "repo": "getmaxun/maxun",
+ "stars": 18563,
+ "sizeKb": 8121,
+ "created": "2023-10-23",
+ "pushed": "2026-11-26",
+ "desc": "Turn any website into a structured API. Extract, automate, search and monitor the web.",
+ "measuredAt": "2026-11-26T08:39:28.228Z",
+ "commit": "887c519d03dbdb068af735029bcb05ab7517e10f",
+ "seconds": 4.2,
+ "files": 207,
+ "findings": [
+  {
+   "rule": "import-cycle",
+   "key": "src/components/run/ColapsibleRow.tsx <-> src/components/run/RunsTable.tsx",
+   "title": "2 files import each other",
+   "at": "src/components/run/ColapsibleRow.tsx",
+   "notes": [
+    "src/components/run/ColapsibleRow.tsx imports src/components/run/RunsTable.tsx",
+    "src/components/run/RunsTable.tsx imports src/components/run/ColapsibleRow.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "maxun-core/src/interpret.ts",
+   "title": "`maxun-core/src/interpret.ts` is long: it has 3123 lines, more than 1500",
+   "at": "maxun-core/src/interpret.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/api/sdk.ts",
+   "title": "`server/src/api/sdk.ts` is long: it has 1567 lines, more than 1500",
+   "at": "server/src/api/sdk.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/routes/storage.ts",
+   "title": "`server/src/routes/storage.ts` is long: it has 2192 lines, more than 1500",
+   "at": "server/src/routes/storage.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/sdk/browserSide/pageAnalyzer.js",
+   "title": "`server/src/sdk/browserSide/pageAnalyzer.js` is long: it has 2782 lines, more than 1500",
+   "at": "server/src/sdk/browserSide/pageAnalyzer.js:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/sdk/workflowEnricher.ts",
+   "title": "`server/src/sdk/workflowEnricher.ts` is long: it has 2929 lines, more than 1500",
+   "at": "server/src/sdk/workflowEnricher.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/workflow-management/classes/DocumentInterpreter.ts",
+   "title": "`server/src/workflow-management/classes/DocumentInterpreter.ts` is long: it has 2104 lines, more than 1500",
+   "at": "server/src/workflow-management/classes/DocumentInterpreter.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/workflow-management/selector.ts",
+   "title": "`server/src/workflow-management/selector.ts` is long: it has 2825 lines, more than 1500",
+   "at": "server/src/workflow-management/selector.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/components/browser/BrowserWindow.tsx",
+   "title": "`src/components/browser/BrowserWindow.tsx` is long: it has 2242 lines, more than 1500",
+   "at": "src/components/browser/BrowserWindow.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/components/robot/pages/RobotEditPage.tsx",
+   "title": "`src/components/robot/pages/RobotEditPage.tsx` is long: it has 1588 lines, more than 1500",
+   "at": "src/components/robot/pages/RobotEditPage.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/components/run/RunContent.tsx",
+   "title": "`src/components/run/RunContent.tsx` is long: it has 2628 lines, more than 1500",
+   "at": "src/components/run/RunContent.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/helpers/clientSelectorGenerator.ts",
+   "title": "`src/helpers/clientSelectorGenerator.ts` is long: it has 4410 lines, more than 1500",
+   "at": "src/helpers/clientSelectorGenerator.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "server/src/browser-management <-> server/src/socket-connection",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "server/src/browser-management/controller.ts",
+   "notes": [
+    "upward import: server/src/browser-management/controller.ts -> server/src/socket-connection/connection.ts"
+   ],
+   "body": [
+    "layers, lowest first: server/src/browser-management ◀ server/src/socket-connection"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "server/src/markdownify <-> server/src/models <-> server/src/storage <-> server/src/utils",
+   "title": "4 modules import each other; 3 imports go against the layers",
+   "at": "server/src/storage/schedule.ts",
+   "notes": [
+    "upward import: server/src/storage/schedule.ts -> server/src/models/Robot.ts",
+    "upward import: server/src/storage/schedule.ts -> server/src/utils/schedule.ts",
+    "upward import: server/src/utils/output-post-processor.ts -> server/src/markdownify/markdown.ts"
+   ],
+   "body": [
+    "layers, lowest first: server/src/storage ◀ server/src/models ◀ server/src/utils ◀ server/src/markdownify"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "server/src/routes <-> server/src/utils/document <-> server/src/workflow-management/classes",
+   "title": "3 modules import each other; 3 imports go against the layers",
+   "at": "server/src/workflow-management/classes/DocumentInterpreter.ts",
+   "notes": [
+    "upward import: server/src/workflow-management/classes/DocumentInterpreter.ts -> server/src/utils/document/documentFile.ts",
+    "upward import: server/src/utils/document/executeDocumentRun.ts -> server/src/routes/webhook.ts",
+    "upward import: server/src/utils/document/executeDocumentParseRun.ts -> server/src/routes/webhook.ts"
+   ],
+   "body": [
+    "layers, lowest first: server/src/workflow-management/classes ◀ server/src/utils/document ◀ server/src/routes"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "server/src/browser-management/controller.ts",
+   "title": "`server/src/browser-management/controller.ts` has 3 functions that only pass their arguments on",
+   "at": "server/src/browser-management/controller.ts:241",
+   "notes": [
+    "server/src/browser-management/controller.ts:241: getActiveBrowserId ━▶ browserPool.getActiveBrowserId (server/src/browser-management/classes/BrowserPool.ts)",
+    "server/src/browser-management/controller.ts:252: getActiveBrowserIdByState ━▶ browserPool.getActiveBrowserId (server/src/browser-management/classes/BrowserPool.ts)",
+    "server/src/browser-management/controller.ts:265: canCreateBrowserInState ━▶ browserPool.hasAvailableBrowserSlots (server/src/browser-management/classes/BrowserPool.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  }
+ ]
+}

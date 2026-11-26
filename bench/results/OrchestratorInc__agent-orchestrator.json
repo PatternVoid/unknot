@@ -1,0 +1,1170 @@
+{
+ "repo": "OrchestratorInc/agent-orchestrator",
+ "stars": 15166,
+ "sizeKb": 917556,
+ "created": "2026-02-13",
+ "pushed": "2026-11-26",
+ "desc": "Plan, run and supervise fleets of agents from task to merged PR. Desktop (macOS, Windows, Linux) + iPhone & Android apps.  Supports Claude C",
+ "measuredAt": "2026-11-26T08:43:40.470Z",
+ "commit": "4ff60101970ff40f92f006687d4ffe64b6b792ef",
+ "seconds": 12.5,
+ "files": 1981,
+ "findings": [
+  {
+   "rule": "import-cycle",
+   "key": "frontend/src/main/cloud-auth-local.ts <-> frontend/src/main/cloud-auth.ts",
+   "title": "2 files import each other",
+   "at": "frontend/src/main/cloud-auth-local.ts",
+   "notes": [
+    "frontend/src/main/cloud-auth-local.ts imports frontend/src/main/cloud-auth.ts",
+    "frontend/src/main/cloud-auth.ts imports frontend/src/main/cloud-auth-local.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "frontend/src/renderer/hooks/useCanResumeAgent.ts <-> frontend/src/renderer/hooks/useConversation.ts <-> frontend/src/renderer/hooks/useSessionInterfaceTransition.ts",
+   "title": "3 files import each other",
+   "at": "frontend/src/renderer/hooks/useCanResumeAgent.ts",
+   "notes": [
+    "frontend/src/renderer/hooks/useCanResumeAgent.ts imports frontend/src/renderer/hooks/useSessionInterfaceTransition.ts",
+    "frontend/src/renderer/hooks/useSessionInterfaceTransition.ts imports frontend/src/renderer/hooks/useConversation.ts",
+    "frontend/src/renderer/hooks/useConversation.ts imports frontend/src/renderer/hooks/useCanResumeAgent.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/mobile/lib/agentsView.ts <-> packages/mobile/lib/archive/archiveOrder.ts",
+   "title": "2 files import each other",
+   "at": "packages/mobile/lib/agentsView.ts",
+   "notes": [
+    "packages/mobile/lib/agentsView.ts imports packages/mobile/lib/archive/archiveOrder.ts",
+    "packages/mobile/lib/archive/archiveOrder.ts imports packages/mobile/lib/agentsView.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/src/api/schema.ts",
+   "title": "`frontend/src/api/schema.ts` is long: it has 27763 lines, more than 1500",
+   "at": "frontend/src/api/schema.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/src/main.ts",
+   "title": "`frontend/src/main.ts` is long: it has 4290 lines, more than 1500",
+   "at": "frontend/src/main.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/src/main/auto-updater.ts",
+   "title": "`frontend/src/main/auto-updater.ts` is long: it has 2339 lines, more than 1500",
+   "at": "frontend/src/main/auto-updater.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/src/main/browser-profile-import.ts",
+   "title": "`frontend/src/main/browser-profile-import.ts` is long: it has 1688 lines, more than 1500",
+   "at": "frontend/src/main/browser-profile-import.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/src/main/browser-view-host.ts",
+   "title": "`frontend/src/main/browser-view-host.ts` is long: it has 6290 lines, more than 1500",
+   "at": "frontend/src/main/browser-view-host.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/src/renderer/components/BrowserPanel.tsx",
+   "title": "`frontend/src/renderer/components/BrowserPanel.tsx` is long: it has 1995 lines, more than 1500",
+   "at": "frontend/src/renderer/components/BrowserPanel.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/src/renderer/components/chat/ChatComposer.tsx",
+   "title": "`frontend/src/renderer/components/chat/ChatComposer.tsx` is long: it has 2653 lines, more than 1500",
+   "at": "frontend/src/renderer/components/chat/ChatComposer.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/src/renderer/components/chat/ChatTimelineItems.tsx",
+   "title": "`frontend/src/renderer/components/chat/ChatTimelineItems.tsx` is long: it has 3546 lines, more than 1500",
+   "at": "frontend/src/renderer/components/chat/ChatTimelineItems.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/src/renderer/components/chat/ChatWorkspace.tsx",
+   "title": "`frontend/src/renderer/components/chat/ChatWorkspace.tsx` is long: it has 7295 lines, more than 1500",
+   "at": "frontend/src/renderer/components/chat/ChatWorkspace.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/src/renderer/components/chat/CloudSessionChatSurface.tsx",
+   "title": "`frontend/src/renderer/components/chat/CloudSessionChatSurface.tsx` is long: it has 2334 lines, more than 1500",
+   "at": "frontend/src/renderer/components/chat/CloudSessionChatSurface.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/src/renderer/components/chat/IndependentSideChats.tsx",
+   "title": "`frontend/src/renderer/components/chat/IndependentSideChats.tsx` is long: it has 2331 lines, more than 1500",
+   "at": "frontend/src/renderer/components/chat/IndependentSideChats.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/src/renderer/components/chat/TurnSettingsBar.tsx",
+   "title": "`frontend/src/renderer/components/chat/TurnSettingsBar.tsx` is long: it has 1678 lines, more than 1500",
+   "at": "frontend/src/renderer/components/chat/TurnSettingsBar.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/src/renderer/components/CommandPalette.tsx",
+   "title": "`frontend/src/renderer/components/CommandPalette.tsx` is long: it has 1532 lines, more than 1500",
+   "at": "frontend/src/renderer/components/CommandPalette.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/src/renderer/components/CreateProjectFlow.tsx",
+   "title": "`frontend/src/renderer/components/CreateProjectFlow.tsx` is long: it has 2440 lines, more than 1500",
+   "at": "frontend/src/renderer/components/CreateProjectFlow.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/src/renderer/components/onboarding/OnboardingSchematic.tsx",
+   "title": "`frontend/src/renderer/components/onboarding/OnboardingSchematic.tsx` is long: it has 1677 lines, more than 1500",
+   "at": "frontend/src/renderer/components/onboarding/OnboardingSchematic.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/src/renderer/components/SessionInspector.tsx",
+   "title": "`frontend/src/renderer/components/SessionInspector.tsx` is long: it has 2842 lines, more than 1500",
+   "at": "frontend/src/renderer/components/SessionInspector.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/src/renderer/components/SessionView.tsx",
+   "title": "`frontend/src/renderer/components/SessionView.tsx` is long: it has 3357 lines, more than 1500",
+   "at": "frontend/src/renderer/components/SessionView.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/src/renderer/components/Sidebar.tsx",
+   "title": "`frontend/src/renderer/components/Sidebar.tsx` is long: it has 3461 lines, more than 1500",
+   "at": "frontend/src/renderer/components/Sidebar.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/src/renderer/components/TaskComposer.tsx",
+   "title": "`frontend/src/renderer/components/TaskComposer.tsx` is long: it has 1721 lines, more than 1500",
+   "at": "frontend/src/renderer/components/TaskComposer.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/src/renderer/components/XtermTerminal.tsx",
+   "title": "`frontend/src/renderer/components/XtermTerminal.tsx` is long: it has 2253 lines, more than 1500",
+   "at": "frontend/src/renderer/components/XtermTerminal.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/src/renderer/hooks/useConversation.ts",
+   "title": "`frontend/src/renderer/hooks/useConversation.ts` is long: it has 2170 lines, more than 1500",
+   "at": "frontend/src/renderer/hooks/useConversation.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/src/renderer/routes/_shell.tsx",
+   "title": "`frontend/src/renderer/routes/_shell.tsx` is long: it has 1679 lines, more than 1500",
+   "at": "frontend/src/renderer/routes/_shell.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/cloud-client/src/client.ts",
+   "title": "`packages/cloud-client/src/client.ts` is long: it has 1574 lines, more than 1500",
+   "at": "packages/cloud-client/src/client.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/cloud-client/src/schema.ts",
+   "title": "`packages/cloud-client/src/schema.ts` is long: it has 9772 lines, more than 1500",
+   "at": "packages/cloud-client/src/schema.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/product-ui/src/SessionInspectorView.tsx",
+   "title": "`packages/product-ui/src/SessionInspectorView.tsx` is long: it has 1606 lines, more than 1500",
+   "at": "packages/product-ui/src/SessionInspectorView.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/src/browser-extension <-> frontend/src/main",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "frontend/src/browser-extension/executor.ts",
+   "notes": [
+    "upward import: frontend/src/browser-extension/executor.ts -> frontend/src/main/browser-act-matcher.ts"
+   ],
+   "body": [
+    "layers, lowest first: frontend/src/browser-extension ◀ frontend/src/main"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/src/docs/src/components <-> frontend/src/docs/src/lib",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "frontend/src/docs/src/lib/layout.shared.tsx",
+   "notes": [
+    "upward import: frontend/src/docs/src/lib/layout.shared.tsx -> frontend/src/docs/src/components/language-select.tsx"
+   ],
+   "body": [
+    "layers, lowest first: frontend/src/docs/src/lib ◀ frontend/src/docs/src/components"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/src/renderer/components <-> frontend/src/renderer/components/chat <-> frontend/src/renderer/components/diffs <-> frontend/src/renderer/components/settings <-> frontend/src/renderer/components/share <-> frontend/src/renderer/components/teams <-> frontend/src/renderer/components/ui <-> frontend/src/renderer/hooks <-> frontend/src/renderer/lib <-> frontend/src/renderer/lib/cloud-cp <-> frontend/src/renderer/stores <-> frontend/src/renderer/types",
+   "title": "12 modules import each other; 133 imports go against the layers",
+   "at": "frontend/src/renderer/components/settings/AgentModelCombobox.tsx",
+   "notes": [
+    "upward import: frontend/src/renderer/components/settings/AgentModelCombobox.tsx -> frontend/src/renderer/components/chat/AgentSwitchPicker.tsx",
+    "upward import: frontend/src/renderer/components/ui/tooltip.tsx -> frontend/src/renderer/stores/keybindings-store.ts",
+    "upward import: frontend/src/renderer/hooks/usePierreFileHighlight.ts -> frontend/src/renderer/components/diffs/pierreTheme.ts",
+    "upward import: frontend/src/renderer/hooks/useLinkThisComputerOnSignIn.ts -> frontend/src/renderer/components/settings/ConnectMobileContent.tsx",
+    "upward import: frontend/src/renderer/hooks/useChatFind.tsx -> frontend/src/renderer/components/ui/button.tsx",
+    "upward import: frontend/src/renderer/hooks/useSessionInterfaceSwitch.tsx -> frontend/src/renderer/components/ui/button.tsx",
+    "upward import: frontend/src/renderer/stores/orchestrator-reply-store.ts -> frontend/src/renderer/components/chat/background-turns.ts",
+    "upward import: frontend/src/renderer/stores/orchestrator-reply-store.ts -> frontend/src/renderer/components/chat/WorkerUpdates.tsx",
+    "upward import: frontend/src/renderer/hooks/useFileAnnotation.ts -> frontend/src/renderer/components/WorkspaceDiffView.tsx",
+    "upward import: frontend/src/renderer/hooks/useSessionInterfaceSwitch.tsx -> frontend/src/renderer/components/ConfirmDialog.tsx",
+    "upward import: frontend/src/renderer/hooks/useSessionInterfaceSwitch.tsx -> frontend/src/renderer/components/SessionInterfaceSwitch.tsx",
+    "upward import: frontend/src/renderer/lib/command-palette-icons.ts -> frontend/src/renderer/components/icons.tsx"
+   ],
+   "body": [
+    "layers, lowest first: frontend/src/renderer/lib ◀ frontend/src/renderer/types ◀ frontend/src/renderer/hooks ◀ frontend/src/renderer/components/ui ◀ frontend/src/renderer/stores ◀ frontend/src/renderer/lib/cloud-cp ◀ frontend/src/renderer/components/share ◀ frontend/src/renderer/components/teams ◀ frontend/src/renderer/components/settings ◀ frontend/src/renderer/components/diffs ◀ frontend/src/renderer/components/chat ◀ frontend/src/renderer/components"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/mobile/lib/chat <-> packages/mobile/lib/cloud <-> packages/mobile/lib/files <-> packages/mobile/lib/localProject <-> packages/mobile/lib/session",
+   "title": "5 modules import each other; 16 imports go against the layers",
+   "at": "packages/mobile/lib/session/TerminalSessionScreen.tsx",
+   "notes": [
+    "upward import: packages/mobile/lib/session/TerminalSessionScreen.tsx -> packages/mobile/lib/files/navigation.ts",
+    "upward import: packages/mobile/lib/cloud/NewProjectForm.android.tsx -> packages/mobile/lib/localProject/PlacementPicker.tsx",
+    "upward import: packages/mobile/lib/cloud/NewProjectForm.tsx -> packages/mobile/lib/localProject/PlacementPicker.tsx",
+    "upward import: packages/mobile/lib/files/cloudBackend.ts -> packages/mobile/lib/cloud/errors.ts",
+    "upward import: packages/mobile/lib/files/useFilesBackend.ts -> packages/mobile/lib/cloud/CloudProvider.tsx",
+    "upward import: packages/mobile/lib/files/useFilesBackend.ts -> packages/mobile/lib/cloud/mapping.ts",
+    "upward import: packages/mobile/lib/session/interfaceTransitionBackend.ts -> packages/mobile/lib/chat/api.ts",
+    "upward import: packages/mobile/lib/session/Composer.tsx -> packages/mobile/lib/chat/composer-glass.tsx",
+    "upward import: packages/mobile/lib/session/Composer.tsx -> packages/mobile/lib/chat/composerStyles.ts",
+    "upward import: packages/mobile/lib/session/TerminalSessionScreen.tsx -> packages/mobile/lib/chat/api.ts",
+    "upward import: packages/mobile/lib/chat/AutomationMessage.tsx -> packages/mobile/lib/files/navigation.ts",
+    "upward import: packages/mobile/lib/chat/ChatComposer.tsx -> packages/mobile/lib/files/model.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/mobile/lib/session ◀ packages/mobile/lib/chat ◀ packages/mobile/lib/files ◀ packages/mobile/lib/cloud ◀ packages/mobile/lib/localProject"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/renderer/components/ArtifactsView.tsx#ArtifactCard.previewLive",
+   "title": "`previewLive` passes through 3 components that never use it",
+   "at": "frontend/src/renderer/components/ArtifactsView.tsx:772",
+   "notes": [
+    "frontend/src/renderer/components/ArtifactsView.tsx:772: ArtifactCard only hands `previewLive` down",
+    "frontend/src/renderer/components/ArtifactGalleryCard.tsx:46: ArtifactGalleryCard only hands `previewLive` down",
+    "frontend/src/renderer/components/ArtifactSnapshotThumbnail.tsx:70: ArtifactSnapshotThumbnail only hands `previewLive` down"
+   ],
+   "body": [
+    "ArtifactCard ━▶ ArtifactGalleryCard ━▶ ArtifactSnapshotThumbnail ━▶ LiveThumbnail"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/renderer/components/chat/ChatWorkspace.tsx#ChatWorkspaceContent.activateBranchError",
+   "title": "`activateBranchError` passes through 4 components that never use it",
+   "at": "frontend/src/renderer/components/chat/ChatWorkspace.tsx:2407",
+   "notes": [
+    "frontend/src/renderer/components/chat/ChatWorkspace.tsx:2407: ChatWorkspaceContent only hands `activateBranchError` down",
+    "frontend/src/renderer/components/chat/ChatWorkspace.tsx:5900: Timeline only hands `activateBranchError` down",
+    "frontend/src/renderer/components/chat/ChatWorkspace.tsx:6490: TurnGroup only hands `activateBranchError` down",
+    "frontend/src/renderer/components/chat/ChatWorkspace.tsx:6848: TimelineItem only hands `activateBranchError` down"
+   ],
+   "body": [
+    "ChatWorkspaceContent ━▶ Timeline ━▶ TurnGroup ━▶ TimelineItem ━▶ HumanMessage"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/renderer/components/chat/ChatWorkspace.tsx#ChatWorkspaceContent.activateBranchPending",
+   "title": "`activateBranchPending` passes through 5 components that never use it",
+   "at": "frontend/src/renderer/components/chat/ChatWorkspace.tsx:2404",
+   "notes": [
+    "frontend/src/renderer/components/chat/ChatWorkspace.tsx:2404: ChatWorkspaceContent only hands `activateBranchPending` down",
+    "frontend/src/renderer/components/chat/ChatWorkspace.tsx:5897: Timeline only hands `activateBranchPending` down",
+    "frontend/src/renderer/components/chat/ChatWorkspace.tsx:6487: TurnGroup only hands `activateBranchPending` down",
+    "frontend/src/renderer/components/chat/ChatWorkspace.tsx:6845: TimelineItem only hands `activateBranchPending` down",
+    "frontend/src/renderer/components/chat/ChatTimelineItems.tsx:1374: HumanMessage only hands `activateBranchPending` down"
+   ],
+   "body": [
+    "ChatWorkspaceContent ━▶ Timeline ━▶ TurnGroup ━▶ TimelineItem ━▶ HumanMessage ━▶ ConversationBranchNavigator"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/renderer/components/chat/ChatWorkspace.tsx#ChatWorkspaceContent.activateBranchTarget",
+   "title": "`activateBranchTarget` passes through 4 components that never use it",
+   "at": "frontend/src/renderer/components/chat/ChatWorkspace.tsx:2406",
+   "notes": [
+    "frontend/src/renderer/components/chat/ChatWorkspace.tsx:2406: ChatWorkspaceContent only hands `activateBranchTarget` down",
+    "frontend/src/renderer/components/chat/ChatWorkspace.tsx:5899: Timeline only hands `activateBranchTarget` down",
+    "frontend/src/renderer/components/chat/ChatWorkspace.tsx:6489: TurnGroup only hands `activateBranchTarget` down",
+    "frontend/src/renderer/components/chat/ChatWorkspace.tsx:6847: TimelineItem only hands `activateBranchTarget` down"
+   ],
+   "body": [
+    "ChatWorkspaceContent ━▶ Timeline ━▶ TurnGroup ━▶ TimelineItem ━▶ HumanMessage"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/renderer/components/chat/ChatWorkspace.tsx#Timeline.rollbackDisabled",
+   "title": "`rollbackDisabled` passes through 5 components that never use it",
+   "at": "frontend/src/renderer/components/chat/ChatWorkspace.tsx:5905",
+   "notes": [
+    "frontend/src/renderer/components/chat/ChatWorkspace.tsx:5905: Timeline only hands `rollbackDisabled` down",
+    "frontend/src/renderer/components/chat/ChatWorkspace.tsx:6501: TurnGroup only hands `rollbackDisabled` down",
+    "frontend/src/renderer/components/chat/ChatWorkspace.tsx:6808: TimelineItem only hands `rollbackDisabled` down",
+    "frontend/src/renderer/components/chat/ChatTimelineItems.tsx:1513: AssistantMessage only hands `rollbackDisabled` down",
+    "frontend/src/renderer/components/chat/ChatTimelineItems.tsx:920: TurnActions only hands `rollbackDisabled` down"
+   ],
+   "body": [
+    "Timeline ━▶ TurnGroup ━▶ TimelineItem ━▶ AssistantMessage ━▶ TurnActions ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/renderer/components/chat/ChatWorkspace.tsx#TurnGroup.activateBranchDisabled",
+   "title": "`activateBranchDisabled` passes through 3 components that never use it",
+   "at": "frontend/src/renderer/components/chat/ChatWorkspace.tsx:6488",
+   "notes": [
+    "frontend/src/renderer/components/chat/ChatWorkspace.tsx:6488: TurnGroup only hands `activateBranchDisabled` down",
+    "frontend/src/renderer/components/chat/ChatWorkspace.tsx:6846: TimelineItem only hands `activateBranchDisabled` down",
+    "frontend/src/renderer/components/chat/ChatTimelineItems.tsx:1375: HumanMessage only hands `activateBranchDisabled` down"
+   ],
+   "body": [
+    "TurnGroup ━▶ TimelineItem ━▶ HumanMessage ━▶ ConversationBranchNavigator"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/renderer/components/chat/ChatWorkspace.tsx#TurnGroup.editBusy",
+   "title": "`editBusy` passes through 3 components that never use it",
+   "at": "frontend/src/renderer/components/chat/ChatWorkspace.tsx:6482",
+   "notes": [
+    "frontend/src/renderer/components/chat/ChatWorkspace.tsx:6482: TurnGroup only hands `editBusy` down",
+    "frontend/src/renderer/components/chat/ChatWorkspace.tsx:6841: TimelineItem only hands `editBusy` down",
+    "frontend/src/renderer/components/chat/ChatTimelineItems.tsx:1302: HumanMessage only hands `editBusy` down"
+   ],
+   "body": [
+    "TurnGroup ━▶ TimelineItem ━▶ HumanMessage ━▶ HumanMessageEditor"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/renderer/components/chat/ChatWorkspace.tsx#TurnGroup.editError",
+   "title": "`editError` passes through 3 components that never use it",
+   "at": "frontend/src/renderer/components/chat/ChatWorkspace.tsx:6483",
+   "notes": [
+    "frontend/src/renderer/components/chat/ChatWorkspace.tsx:6483: TurnGroup only hands `editError` down",
+    "frontend/src/renderer/components/chat/ChatWorkspace.tsx:6842: TimelineItem only hands `editError` down",
+    "frontend/src/renderer/components/chat/ChatTimelineItems.tsx:1303: HumanMessage only hands `editError` down"
+   ],
+   "body": [
+    "TurnGroup ━▶ TimelineItem ━▶ HumanMessage ━▶ HumanMessageEditor"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/renderer/components/chat/ChatWorkspace.tsx#TurnGroup.editPending",
+   "title": "`editPending` passes through 3 components that never use it",
+   "at": "frontend/src/renderer/components/chat/ChatWorkspace.tsx:6479",
+   "notes": [
+    "frontend/src/renderer/components/chat/ChatWorkspace.tsx:6479: TurnGroup only hands `editPending` down",
+    "frontend/src/renderer/components/chat/ChatWorkspace.tsx:6838: TimelineItem only hands `editPending` down",
+    "frontend/src/renderer/components/chat/ChatTimelineItems.tsx:1298: HumanMessage only hands `editPending` down"
+   ],
+   "body": [
+    "TurnGroup ━▶ TimelineItem ━▶ HumanMessage ━▶ HumanMessageEditor"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/renderer/components/chat/ChatWorkspace.tsx#TurnGroup.editSendBlocked",
+   "title": "`editSendBlocked` passes through 3 components that never use it",
+   "at": "frontend/src/renderer/components/chat/ChatWorkspace.tsx:6480",
+   "notes": [
+    "frontend/src/renderer/components/chat/ChatWorkspace.tsx:6480: TurnGroup only hands `editSendBlocked` down",
+    "frontend/src/renderer/components/chat/ChatWorkspace.tsx:6839: TimelineItem only hands `editSendBlocked` down",
+    "frontend/src/renderer/components/chat/ChatTimelineItems.tsx:1301: HumanMessage only hands `editSendBlocked` down"
+   ],
+   "body": [
+    "TurnGroup ━▶ TimelineItem ━▶ HumanMessage ━▶ HumanMessageEditor"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/renderer/components/chat/ChatWorkspace.tsx#TurnGroup.onAbandonEditRecovery",
+   "title": "`onAbandonEditRecovery` passes through 3 components that never use it",
+   "at": "frontend/src/renderer/components/chat/ChatWorkspace.tsx:6477",
+   "notes": [
+    "frontend/src/renderer/components/chat/ChatWorkspace.tsx:6477: TurnGroup only hands `onAbandonEditRecovery` down",
+    "frontend/src/renderer/components/chat/ChatWorkspace.tsx:6837: TimelineItem only hands `onAbandonEditRecovery` down",
+    "frontend/src/renderer/components/chat/ChatTimelineItems.tsx:1306: HumanMessage only hands `onEditAbandonRecovery` down"
+   ],
+   "body": [
+    "TurnGroup ━▶ TimelineItem ━▶ HumanMessage ━▶ HumanMessageEditor"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/renderer/components/chat/ChatWorkspace.tsx#TurnGroup.onSelectAnnotation",
+   "title": "`onSelectAnnotation` passes through 3 components that never use it",
+   "at": "frontend/src/renderer/components/chat/ChatWorkspace.tsx:6502",
+   "notes": [
+    "frontend/src/renderer/components/chat/ChatWorkspace.tsx:6502: TurnGroup only hands `onSelectAnnotation` down",
+    "frontend/src/renderer/components/chat/ChatWorkspace.tsx:6849: TimelineItem only hands `onSelectAnnotation` down",
+    "frontend/src/renderer/components/chat/ChatTimelineItems.tsx:1254: HumanMessage only hands `onSelectAnnotation` down"
+   ],
+   "body": [
+    "TurnGroup ━▶ TimelineItem ━▶ HumanMessage ━▶ ChatAnnotationSummary"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/renderer/components/chat/ChatWorkspace.tsx#TurnGroup.onUpdateMessageEdit",
+   "title": "`onUpdateMessageEdit` passes through 3 components that never use it",
+   "at": "frontend/src/renderer/components/chat/ChatWorkspace.tsx:6475",
+   "notes": [
+    "frontend/src/renderer/components/chat/ChatWorkspace.tsx:6475: TurnGroup only hands `onUpdateMessageEdit` down",
+    "frontend/src/renderer/components/chat/ChatWorkspace.tsx:6835: TimelineItem only hands `onUpdateMessageEdit` down",
+    "frontend/src/renderer/components/chat/ChatTimelineItems.tsx:1304: HumanMessage only hands `onEditDraftChange` down"
+   ],
+   "body": [
+    "TurnGroup ━▶ TimelineItem ━▶ HumanMessage ━▶ HumanMessageEditor"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/renderer/components/chat/ChatWorkspace.tsx#TurnGroup.queued",
+   "title": "`queued` passes through 3 components that never use it",
+   "at": "frontend/src/renderer/components/chat/ChatWorkspace.tsx:6492",
+   "notes": [
+    "frontend/src/renderer/components/chat/ChatWorkspace.tsx:6492: TurnGroup only hands `queued` down",
+    "frontend/src/renderer/components/chat/ChatWorkspace.tsx:6857: TimelineItem only hands `queued` down",
+    "frontend/src/renderer/components/chat/WorkerUpdates.tsx:654: FromAgent only hands `queued` down"
+   ],
+   "body": [
+    "TurnGroup ━▶ TimelineItem ━▶ FromAgent ━▶ SenderRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/renderer/components/chat/CloudSessionChatSurface.tsx#PlanLimitNotice.onDismiss",
+   "title": "`onDismiss` passes through 3 components that never use it",
+   "at": "frontend/src/renderer/components/chat/CloudSessionChatSurface.tsx:599",
+   "notes": [
+    "frontend/src/renderer/components/chat/CloudSessionChatSurface.tsx:599: PlanLimitNotice only hands `onDismiss` down",
+    "frontend/src/renderer/components/chat/AgentSwitchPicker.tsx:1064: ComposerErrorNotice only hands `onDismiss` down",
+    "frontend/src/renderer/components/chat/AgentSwitchPicker.tsx:1043: DismissButton only hands `onClick` down"
+   ],
+   "body": [
+    "PlanLimitNotice ━▶ ComposerErrorNotice ━▶ DismissButton ━▶ CloseButton"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/renderer/components/chat/FileAnnotationPreview.tsx#FileAnnotationPreview.index",
+   "title": "`index` passes through 3 components that never use it",
+   "at": "frontend/src/renderer/components/chat/FileAnnotationPreview.tsx:17",
+   "notes": [
+    "frontend/src/renderer/components/chat/FileAnnotationPreview.tsx:17: FileAnnotationPreview only hands `index` down",
+    "frontend/src/renderer/components/chat/FileAnnotationPreview.tsx:86: ResolvedPreview only hands `index` down",
+    "frontend/src/renderer/components/chat/FileAnnotationPreview.tsx:32: CapturedPreview only hands `index` down"
+   ],
+   "body": [
+    "FileAnnotationPreview ━▶ ResolvedPreview ━▶ CapturedPreview ━▶ CapturedFileAnnotation"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/renderer/components/chat/SubagentPanel.tsx#SubagentPanel.disclosureOverrides",
+   "title": "`disclosureOverrides` passes through 3 components that never use it",
+   "at": "frontend/src/renderer/components/chat/SubagentPanel.tsx:117",
+   "notes": [
+    "frontend/src/renderer/components/chat/SubagentPanel.tsx:117: SubagentPanel only hands `disclosureOverrides` down",
+    "frontend/src/renderer/components/chat/SubagentPanel.tsx:305: SubagentConversation only hands `disclosureOverrides` down",
+    "frontend/src/renderer/components/chat/SubagentTranscript.tsx:53: SubagentTranscript only hands `disclosureOverrides` down"
+   ],
+   "body": [
+    "SubagentPanel ━▶ SubagentConversation ━▶ SubagentTranscript ━▶ ActivityRun"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/renderer/components/chat/SubagentPanel.tsx#SubagentPanel.harness",
+   "title": "`harness` passes through 4 components that never use it",
+   "at": "frontend/src/renderer/components/chat/SubagentPanel.tsx:121",
+   "notes": [
+    "frontend/src/renderer/components/chat/SubagentPanel.tsx:121: SubagentPanel only hands `harness` down",
+    "frontend/src/renderer/components/chat/SubagentPanel.tsx:150: SubagentList only hands `harness` down",
+    "frontend/src/renderer/components/chat/SubagentPanel.tsx:184: SubagentGroup only hands `harness` down",
+    "frontend/src/renderer/components/chat/SubagentPanel.tsx:229: SubagentListRow only hands `harness` down"
+   ],
+   "body": [
+    "SubagentPanel ━▶ SubagentList ━▶ SubagentGroup ━▶ SubagentListRow ━▶ SubagentAvatar"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/renderer/components/chat/SubagentPanel.tsx#SubagentPanel.onDisclosureChange",
+   "title": "`onDisclosureChange` passes through 3 components that never use it",
+   "at": "frontend/src/renderer/components/chat/SubagentPanel.tsx:118",
+   "notes": [
+    "frontend/src/renderer/components/chat/SubagentPanel.tsx:118: SubagentPanel only hands `onDisclosureChange` down",
+    "frontend/src/renderer/components/chat/SubagentPanel.tsx:306: SubagentConversation only hands `onDisclosureChange` down",
+    "frontend/src/renderer/components/chat/SubagentTranscript.tsx:54: SubagentTranscript only hands `onDisclosureChange` down"
+   ],
+   "body": [
+    "SubagentPanel ━▶ SubagentConversation ━▶ SubagentTranscript ━▶ ActivityRun"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/renderer/components/chat/TurnSettingsBar.tsx#ClubbedConfigPicker.disabled",
+   "title": "`disabled` passes through 3 components that never use it",
+   "at": "frontend/src/renderer/components/chat/TurnSettingsBar.tsx:969",
+   "notes": [
+    "frontend/src/renderer/components/chat/TurnSettingsBar.tsx:969: ClubbedConfigPicker only hands `disabled` down",
+    "frontend/src/renderer/components/chat/TurnSettingsBar.tsx:1268: ConfigOptionPicker only hands `disabled` down",
+    "frontend/src/renderer/components/chat/TurnSettingsBar.tsx:1650: Picker only hands `disabled` down"
+   ],
+   "body": [
+    "ClubbedConfigPicker ━▶ ConfigOptionPicker ━▶ Picker ━▶ OptionMenuTrigger"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/renderer/components/CloudProjectSetup.tsx#CloudCoderSetupFields.disabled",
+   "title": "`disabled` passes through 4 components that never use it",
+   "at": "frontend/src/renderer/components/CloudProjectSetup.tsx:502",
+   "notes": [
+    "frontend/src/renderer/components/CloudProjectSetup.tsx:502: CloudCoderSetupFields only hands `disabled` down",
+    "frontend/src/renderer/components/CoderTemplateOptions.tsx:152: CoderTemplateOptions only hands `disabled` down",
+    "frontend/src/renderer/components/CoderTemplateOptions.tsx:281: TemplateParameterField only hands `disabled` down",
+    "frontend/src/renderer/components/CoderTemplateOptions.tsx:355: ListTextInput only hands `disabled` down"
+   ],
+   "body": [
+    "CloudCoderSetupFields ━▶ CoderTemplateOptions ━▶ TemplateParameterField ━▶ ListTextInput ━▶ Input"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/renderer/components/SessionArtifactsView.tsx#SessionArtifactsView.active",
+   "title": "`active` passes through 4 components that never use it",
+   "at": "frontend/src/renderer/components/SessionArtifactsView.tsx:994",
+   "notes": [
+    "frontend/src/renderer/components/SessionArtifactsView.tsx:994: SessionArtifactsView only hands `active` down",
+    "frontend/src/renderer/components/SessionArtifactsView.tsx:544: ArtifactViewerBody only hands `active` down",
+    "frontend/src/renderer/components/ArtifactHistory.tsx:241: ArtifactVersionPreview only hands `active` down",
+    "frontend/src/renderer/components/FileMediaPreview.tsx:68: FileMediaPreview only hands `active` down"
+   ],
+   "body": [
+    "SessionArtifactsView ━▶ ArtifactViewerBody ━▶ ArtifactVersionPreview ━▶ FileMediaPreview ━▶ VideoPlayer"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/renderer/components/SessionInspector.tsx#SessionInspector.onArtifactRequestConsumed",
+   "title": "`onArtifactRequestConsumed` passes through 3 components that never use it",
+   "at": "frontend/src/renderer/components/SessionInspector.tsx:382",
+   "notes": [
+    "frontend/src/renderer/components/SessionInspector.tsx:382: SessionInspector only hands `onArtifactRequestConsumed` down",
+    "frontend/src/renderer/components/SessionArtifactsView.tsx:985: SessionArtifactsView only hands `onRequestConsumed` down",
+    "frontend/src/renderer/components/SessionArtifactsView.tsx:656: CloudHtmlArtifactView only hands `onFeedbackRequestConsumed` down"
+   ],
+   "body": [
+    "SessionInspector ━▶ SessionArtifactsView ━▶ CloudHtmlArtifactView ━▶ ArtifactPageFeedback"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/renderer/components/SessionInspector.tsx#SessionInspector.onOpenArtifact",
+   "title": "`onOpenArtifact` passes through 3 components that never use it",
+   "at": "frontend/src/renderer/components/SessionInspector.tsx:434",
+   "notes": [
+    "frontend/src/renderer/components/SessionInspector.tsx:434: SessionInspector only hands `onOpenArtifact` down",
+    "frontend/src/renderer/components/SessionInspector.tsx:581: SummaryView only hands `onOpenArtifact` down",
+    "frontend/src/renderer/components/SessionInspector.tsx:1539: ArtifactSummaryList only hands `onOpenArtifact` down"
+   ],
+   "body": [
+    "SessionInspector ━▶ SummaryView ━▶ ArtifactSummaryList ━▶ ArtifactPreviewTile"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/renderer/components/SessionInspector.tsx#SessionInspector.onOpenReviewerChat",
+   "title": "`onOpenReviewerChat` passes through 3 components that never use it",
+   "at": "frontend/src/renderer/components/SessionInspector.tsx:425",
+   "notes": [
+    "frontend/src/renderer/components/SessionInspector.tsx:425: SessionInspector only hands `onOpenReviewerChat` down",
+    "frontend/src/renderer/components/SessionInspector.tsx:715: ReviewsView only hands `onOpenReviewerChat` down",
+    "frontend/src/renderer/components/SessionInspector.tsx:1943: ReviewsSection only hands `onOpenReviewerChat` down"
+   ],
+   "body": [
+    "SessionInspector ━▶ ReviewsView ━▶ ReviewsSection ━▶ LocalReviewsSection"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/renderer/components/SessionInspector.tsx#SessionInspector.onOpenReviewerTerminal",
+   "title": "`onOpenReviewerTerminal` passes through 3 components that never use it",
+   "at": "frontend/src/renderer/components/SessionInspector.tsx:425",
+   "notes": [
+    "frontend/src/renderer/components/SessionInspector.tsx:425: SessionInspector only hands `onOpenReviewerTerminal` down",
+    "frontend/src/renderer/components/SessionInspector.tsx:715: ReviewsView only hands `onOpenReviewerTerminal` down",
+    "frontend/src/renderer/components/SessionInspector.tsx:1942: ReviewsSection only hands `onOpenReviewerTerminal` down"
+   ],
+   "body": [
+    "SessionInspector ━▶ ReviewsView ━▶ ReviewsSection ━▶ LocalReviewsSection"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/renderer/components/SessionInspector.tsx#SessionInspector.onOpenReviewFile",
+   "title": "`onOpenReviewFile` passes through 4 components that never use it",
+   "at": "frontend/src/renderer/components/SessionInspector.tsx:425",
+   "notes": [
+    "frontend/src/renderer/components/SessionInspector.tsx:425: SessionInspector only hands `onOpenReviewFile` down",
+    "frontend/src/renderer/components/SessionInspector.tsx:715: ReviewsView only hands `onOpenReviewFile` down",
+    "frontend/src/renderer/components/SessionInspector.tsx:1932: ReviewsSection only hands `onOpenReviewFile` down",
+    "frontend/src/renderer/components/SessionInspector.tsx:2391: CloudReviewsSection only hands `onOpenReviewFile` down"
+   ],
+   "body": [
+    "SessionInspector ━▶ ReviewsView ━▶ ReviewsSection ━▶ CloudReviewsSection ━▶ MergedReviewsSection"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/renderer/components/SessionInspector.tsx#SessionInspector.onWorkerMessageSent",
+   "title": "`onWorkerMessageSent` passes through 4 components that never use it",
+   "at": "frontend/src/renderer/components/SessionInspector.tsx:425",
+   "notes": [
+    "frontend/src/renderer/components/SessionInspector.tsx:425: SessionInspector only hands `onWorkerMessageSent` down",
+    "frontend/src/renderer/components/SessionInspector.tsx:715: ReviewsView only hands `onWorkerMessageSent` down",
+    "frontend/src/renderer/components/SessionInspector.tsx:1933: ReviewsSection only hands `onWorkerMessageSent` down",
+    "frontend/src/renderer/components/SessionInspector.tsx:2392: CloudReviewsSection only hands `onWorkerMessageSent` down"
+   ],
+   "body": [
+    "SessionInspector ━▶ ReviewsView ━▶ ReviewsSection ━▶ CloudReviewsSection ━▶ MergedReviewsSection"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/renderer/components/SessionInspector.tsx#SummaryView.inspectorVisible",
+   "title": "`inspectorVisible` passes through 3 components that never use it",
+   "at": "frontend/src/renderer/components/SessionInspector.tsx:581",
+   "notes": [
+    "frontend/src/renderer/components/SessionInspector.tsx:581: SummaryView only hands `inspectorVisible` down",
+    "frontend/src/renderer/components/SessionInspector.tsx:1539: ArtifactSummaryList only hands `previewLive` down",
+    "frontend/src/renderer/components/SessionInspector.tsx:1588: ArtifactPreviewTile only hands `previewLive` down"
+   ],
+   "body": [
+    "SummaryView ━▶ ArtifactSummaryList ━▶ ArtifactPreviewTile ━▶ ArtifactThumbnail"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/renderer/components/SessionInspector.tsx#SummaryView.onOpenFiles",
+   "title": "`onOpenFiles` passes through 3 components that never use it",
+   "at": "frontend/src/renderer/components/SessionInspector.tsx:639",
+   "notes": [
+    "frontend/src/renderer/components/SessionInspector.tsx:639: SummaryView only hands `onOpenFiles` down",
+    "frontend/src/renderer/components/ClassicSessionBranchSummary.tsx:179: ClassicSessionBranchSummary only hands `onOpenFiles` down",
+    "frontend/src/renderer/components/ClassicSessionBranchSummary.tsx:236: GitStatusRow only hands `onClick` down"
+   ],
+   "body": [
+    "SummaryView ━▶ ClassicSessionBranchSummary ━▶ GitStatusRow ━▶ Pressable"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/renderer/components/SessionMemoryPanel.tsx#FixedRow.maxBytes",
+   "title": "`maxBytes` passes through 3 components that never use it",
+   "at": "frontend/src/renderer/components/SessionMemoryPanel.tsx:943",
+   "notes": [
+    "frontend/src/renderer/components/SessionMemoryPanel.tsx:943: FixedRow only hands `maxBytes` down",
+    "frontend/src/renderer/components/SessionMemoryPanel.tsx:998: ProcessRows only hands `maxBytes` down",
+    "frontend/src/renderer/components/SessionMemoryPanel.tsx:1052: ProcessRow only hands `maxBytes` down"
+   ],
+   "body": [
+    "FixedRow ━▶ ProcessRows ━▶ ProcessRow ━▶ ShareCell"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/renderer/components/SessionMemoryPanel.tsx#SessionRow.maxBytes",
+   "title": "`maxBytes` passes through 3 components that never use it",
+   "at": "frontend/src/renderer/components/SessionMemoryPanel.tsx:717",
+   "notes": [
+    "frontend/src/renderer/components/SessionMemoryPanel.tsx:717: SessionRow only hands `maxBytes` down",
+    "frontend/src/renderer/components/SessionMemoryPanel.tsx:998: ProcessRows only hands `maxBytes` down",
+    "frontend/src/renderer/components/SessionMemoryPanel.tsx:1052: ProcessRow only hands `maxBytes` down"
+   ],
+   "body": [
+    "SessionRow ━▶ ProcessRows ━▶ ProcessRow ━▶ ShareCell"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/renderer/components/settings/BillingSection.tsx#BillingSection.titleHidden",
+   "title": "`titleHidden` passes through 3 components that never use it",
+   "at": "frontend/src/renderer/components/settings/BillingSection.tsx:38",
+   "notes": [
+    "frontend/src/renderer/components/settings/BillingSection.tsx:38: BillingSection only hands `titleHidden` down",
+    "frontend/src/renderer/components/settings/BillingSection.tsx:68: BillingSectionInner only hands `titleHidden` down",
+    "frontend/src/renderer/components/settings/BillingSection.tsx:351: Notice only hands `titleHidden` down"
+   ],
+   "body": [
+    "BillingSection ━▶ BillingSectionInner ━▶ Notice ━▶ SettingsSection"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/renderer/components/settings/TeamsSection.tsx#TeamsSection.titleHidden",
+   "title": "`titleHidden` passes through 3 components that never use it",
+   "at": "frontend/src/renderer/components/settings/TeamsSection.tsx:102",
+   "notes": [
+    "frontend/src/renderer/components/settings/TeamsSection.tsx:102: TeamsSection only hands `titleHidden` down",
+    "frontend/src/renderer/components/settings/TeamsSection.tsx:178: TeamsList only hands `titleHidden` down",
+    "frontend/src/renderer/components/settings/TeamsSection.tsx:111: TeamsNotice only hands `titleHidden` down"
+   ],
+   "body": [
+    "TeamsSection ━▶ TeamsList ━▶ TeamsNotice ━▶ SettingsSection"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/renderer/components/Sidebar.tsx#SessionReorderList.onKilled",
+   "title": "`onKilled` passes through 3 components that never use it",
+   "at": "frontend/src/renderer/components/Sidebar.tsx:2727",
+   "notes": [
+    "frontend/src/renderer/components/Sidebar.tsx:2727: SessionReorderList only hands `onKilled` down",
+    "frontend/src/renderer/components/Sidebar.tsx:2602: SortableSessionRow only hands `onKilled` down",
+    "frontend/src/renderer/components/Sidebar.tsx:3022: SessionRow only hands `onKilled` down"
+   ],
+   "body": [
+    "SessionReorderList ━▶ SortableSessionRow ━▶ SessionRow ━▶ SessionActions"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/mobile/app/artifact/[sessionId].tsx#ArtifactFilmstrip.versionOf",
+   "title": "`versionOf` passes through 3 components that never use it",
+   "at": "packages/mobile/app/artifact/[sessionId].tsx:434",
+   "notes": [
+    "packages/mobile/app/artifact/[sessionId].tsx:434: ArtifactFilmstrip only hands `versionOf` down",
+    "packages/mobile/app/artifact/[sessionId].tsx:467: StripPreview only hands `versionOf` down",
+    "packages/mobile/lib/ArtifactThumbnail.tsx:56: ArtifactThumbnail only hands `versionOf` down"
+   ],
+   "body": [
+    "ArtifactFilmstrip ━▶ StripPreview ━▶ ArtifactThumbnail ━▶ TextThumbnail"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/mobile/app/artifacts/[sessionId].tsx#ArtifactCard.versionOf",
+   "title": "`versionOf` passes through 3 components that never use it",
+   "at": "packages/mobile/app/artifacts/[sessionId].tsx:156",
+   "notes": [
+    "packages/mobile/app/artifacts/[sessionId].tsx:156: ArtifactCard only hands `versionOf` down",
+    "packages/mobile/lib/ArtifactPoster.tsx:75: ArtifactPoster only hands `versionOf` down",
+    "packages/mobile/lib/ArtifactThumbnail.tsx:56: ArtifactThumbnail only hands `versionOf` down"
+   ],
+   "body": [
+    "ArtifactCard ━▶ ArtifactPoster ━▶ ArtifactThumbnail ━▶ TextThumbnail"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/mobile/lib/chat/ChatTimeline.tsx#Timeline.approvalPending",
+   "title": "`approvalPending` passes through 3 components that never use it",
+   "at": "packages/mobile/lib/chat/ChatTimeline.tsx:638",
+   "notes": [
+    "packages/mobile/lib/chat/ChatTimeline.tsx:638: Timeline only hands `approvalPending` down",
+    "packages/mobile/lib/chat/ChatTimeline.tsx:713: ConversationTurnGroup only hands `approvalPending` down",
+    "packages/mobile/lib/chat/ChatTimeline.tsx:828: TimelineItem only hands `approvalPending` down"
+   ],
+   "body": [
+    "Timeline ━▶ ConversationTurnGroup ━▶ TimelineItem ━▶ ApprovalCard"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/mobile/lib/chat/ChatTimeline.tsx#Timeline.inputPending",
+   "title": "`inputPending` passes through 3 components that never use it",
+   "at": "packages/mobile/lib/chat/ChatTimeline.tsx:639",
+   "notes": [
+    "packages/mobile/lib/chat/ChatTimeline.tsx:639: Timeline only hands `inputPending` down",
+    "packages/mobile/lib/chat/ChatTimeline.tsx:713: ConversationTurnGroup only hands `inputPending` down",
+    "packages/mobile/lib/chat/ChatTimeline.tsx:831: TimelineItem only hands `inputPending` down"
+   ],
+   "body": [
+    "Timeline ━▶ ConversationTurnGroup ━▶ TimelineItem ━▶ UserInputCard"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/product-ui/src/SessionInspectorView.tsx#InspectorReviewsView.externalLink",
+   "title": "`externalLink` passes through 6 components that never use it",
+   "at": "packages/product-ui/src/SessionInspectorView.tsx:732",
+   "notes": [
+    "packages/product-ui/src/SessionInspectorView.tsx:732: InspectorReviewsView only hands `externalLink` down",
+    "packages/product-ui/src/SessionInspectorView.tsx:920: ReviewRuns only hands `externalLink` down",
+    "packages/product-ui/src/SessionInspectorView.tsx:973: ReviewRunHistory only hands `externalLink` down",
+    "packages/product-ui/src/SessionInspectorView.tsx:1556: ReviewSummaryCard only hands `externalLink` down",
+    "packages/product-ui/src/SessionInspectorView.tsx:1203: GithubInlineComments only hands `externalLink` down",
+    "packages/product-ui/src/SessionInspectorView.tsx:1276: InlineCommentList only hands `externalLink` down"
+   ],
+   "body": [
+    "InspectorReviewsView ━▶ ReviewRuns ━▶ ReviewRunHistory ━▶ ReviewSummaryCard ━▶ GithubInlineComments ━▶ InlineCommentList ━▶ InlineCommentRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/product-ui/src/SessionInspectorView.tsx#InspectorReviewsView.onOpenInAOBrowser",
+   "title": "`onOpenInAOBrowser` passes through 4 components that never use it",
+   "at": "packages/product-ui/src/SessionInspectorView.tsx:733",
+   "notes": [
+    "packages/product-ui/src/SessionInspectorView.tsx:733: InspectorReviewsView only hands `onOpenInAOBrowser` down",
+    "packages/product-ui/src/SessionInspectorView.tsx:923: ReviewRuns only hands `onOpenInAOBrowser` down",
+    "packages/product-ui/src/SessionInspectorView.tsx:979: ReviewRunHistory only hands `onOpenInAOBrowser` down",
+    "packages/product-ui/src/SessionInspectorView.tsx:1537: ReviewSummaryCard only hands `onOpenInAOBrowser` down"
+   ],
+   "body": [
+    "InspectorReviewsView ━▶ ReviewRuns ━▶ ReviewRunHistory ━▶ ReviewSummaryCard ━▶ ReviewSummaryActions"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/product-ui/src/SessionInspectorView.tsx#InspectorReviewsView.onResolveInlineComment",
+   "title": "`onResolveInlineComment` passes through 5 components that never use it",
+   "at": "packages/product-ui/src/SessionInspectorView.tsx:734",
+   "notes": [
+    "packages/product-ui/src/SessionInspectorView.tsx:734: InspectorReviewsView only hands `onResolveInlineComment` down",
+    "packages/product-ui/src/SessionInspectorView.tsx:924: ReviewRuns only hands `onResolveInlineComment` down",
+    "packages/product-ui/src/SessionInspectorView.tsx:980: ReviewRunHistory only hands `onResolveInlineComment` down",
+    "packages/product-ui/src/SessionInspectorView.tsx:1558: ReviewSummaryCard only hands `onResolveInlineComment` down",
+    "packages/product-ui/src/SessionInspectorView.tsx:1203: GithubInlineComments only hands `onResolveInlineComment` down"
+   ],
+   "body": [
+    "InspectorReviewsView ━▶ ReviewRuns ━▶ ReviewRunHistory ━▶ ReviewSummaryCard ━▶ GithubInlineComments ━▶ InlineCommentList"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/product-ui/src/SessionInspectorView.tsx#InspectorReviewsView.onSendInlineComment",
+   "title": "`onSendInlineComment` passes through 5 components that never use it",
+   "at": "packages/product-ui/src/SessionInspectorView.tsx:735",
+   "notes": [
+    "packages/product-ui/src/SessionInspectorView.tsx:735: InspectorReviewsView only hands `onSendInlineComment` down",
+    "packages/product-ui/src/SessionInspectorView.tsx:925: ReviewRuns only hands `onSendInlineComment` down",
+    "packages/product-ui/src/SessionInspectorView.tsx:981: ReviewRunHistory only hands `onSendInlineComment` down",
+    "packages/product-ui/src/SessionInspectorView.tsx:1559: ReviewSummaryCard only hands `onSendInlineComment` down",
+    "packages/product-ui/src/SessionInspectorView.tsx:1203: GithubInlineComments only hands `onSendInlineComment` down"
+   ],
+   "body": [
+    "InspectorReviewsView ━▶ ReviewRuns ━▶ ReviewRunHistory ━▶ ReviewSummaryCard ━▶ GithubInlineComments ━▶ InlineCommentList"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/product-ui/src/SessionInspectorView.tsx#InspectorReviewsView.onSendReviewSummary",
+   "title": "`onSendReviewSummary` passes through 4 components that never use it",
+   "at": "packages/product-ui/src/SessionInspectorView.tsx:739",
+   "notes": [
+    "packages/product-ui/src/SessionInspectorView.tsx:739: InspectorReviewsView only hands `onSendReviewSummary` down",
+    "packages/product-ui/src/SessionInspectorView.tsx:926: ReviewRuns only hands `onSendReviewSummary` down",
+    "packages/product-ui/src/SessionInspectorView.tsx:982: ReviewRunHistory only hands `onSendReviewSummary` down",
+    "packages/product-ui/src/SessionInspectorView.tsx:1537: ReviewSummaryCard only hands `onSendReviewSummary` down"
+   ],
+   "body": [
+    "InspectorReviewsView ━▶ ReviewRuns ━▶ ReviewRunHistory ━▶ ReviewSummaryCard ━▶ ReviewSummaryActions"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/product-ui/src/SessionInspectorView.tsx#InspectorReviewsView.onViewInlineCommentInFile",
+   "title": "`onViewInlineCommentInFile` passes through 5 components that never use it",
+   "at": "packages/product-ui/src/SessionInspectorView.tsx:740",
+   "notes": [
+    "packages/product-ui/src/SessionInspectorView.tsx:740: InspectorReviewsView only hands `onViewInlineCommentInFile` down",
+    "packages/product-ui/src/SessionInspectorView.tsx:927: ReviewRuns only hands `onViewInlineCommentInFile` down",
+    "packages/product-ui/src/SessionInspectorView.tsx:983: ReviewRunHistory only hands `onViewInlineCommentInFile` down",
+    "packages/product-ui/src/SessionInspectorView.tsx:1560: ReviewSummaryCard only hands `onViewInlineCommentInFile` down",
+    "packages/product-ui/src/SessionInspectorView.tsx:1203: GithubInlineComments only hands `onViewInlineCommentInFile` down"
+   ],
+   "body": [
+    "InspectorReviewsView ━▶ ReviewRuns ━▶ ReviewRunHistory ━▶ ReviewSummaryCard ━▶ GithubInlineComments ━▶ InlineCommentList"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/product-ui/src/SessionInspectorView.tsx#InspectorReviewsView.renderAvatar",
+   "title": "`renderAvatar` passes through 3 components that never use it",
+   "at": "packages/product-ui/src/SessionInspectorView.tsx:736",
+   "notes": [
+    "packages/product-ui/src/SessionInspectorView.tsx:736: InspectorReviewsView only hands `renderAvatar` down",
+    "packages/product-ui/src/SessionInspectorView.tsx:928: ReviewRuns only hands `renderAvatar` down",
+    "packages/product-ui/src/SessionInspectorView.tsx:977: ReviewRunHistory only hands `renderAvatar` down"
+   ],
+   "body": [
+    "InspectorReviewsView ━▶ ReviewRuns ━▶ ReviewRunHistory ━▶ ReviewSummaryCard"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/product-ui/src/SessionInspectorView.tsx#InspectorReviewsView.renderMarkdown",
+   "title": "`renderMarkdown` passes through 6 components that never use it",
+   "at": "packages/product-ui/src/SessionInspectorView.tsx:737",
+   "notes": [
+    "packages/product-ui/src/SessionInspectorView.tsx:737: InspectorReviewsView only hands `renderMarkdown` down",
+    "packages/product-ui/src/SessionInspectorView.tsx:929: ReviewRuns only hands `renderMarkdown` down",
+    "packages/product-ui/src/SessionInspectorView.tsx:978: ReviewRunHistory only hands `renderMarkdown` down",
+    "packages/product-ui/src/SessionInspectorView.tsx:1561: ReviewSummaryCard only hands `renderMarkdown` down",
+    "packages/product-ui/src/SessionInspectorView.tsx:1203: GithubInlineComments only hands `renderMarkdown` down",
+    "packages/product-ui/src/SessionInspectorView.tsx:1320: InlineCommentList only hands `renderMarkdown` down"
+   ],
+   "body": [
+    "InspectorReviewsView ━▶ ReviewRuns ━▶ ReviewRunHistory ━▶ ReviewSummaryCard ━▶ GithubInlineComments ━▶ InlineCommentList ━▶ InlineCommentRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "frontend/src/main",
+   "title": "`frontend/src/main/` is wide: it holds 128 files and directories, more than 40",
+   "at": "frontend/src/main/agent-browser-cdp-bridge.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "frontend/src/renderer/components",
+   "title": "`frontend/src/renderer/components/` is wide: it holds 225 files and directories, more than 40",
+   "at": "frontend/src/renderer/components/AOMascot.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "frontend/src/renderer/components/chat",
+   "title": "`frontend/src/renderer/components/chat/` is wide: it holds 80 files and directories, more than 40",
+   "at": "frontend/src/renderer/components/chat/ActivityRun.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "frontend/src/renderer/components/settings",
+   "title": "`frontend/src/renderer/components/settings/` is wide: it holds 50 files and directories, more than 40",
+   "at": "frontend/src/renderer/components/settings/AgentAccountsSection.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "frontend/src/renderer/hooks",
+   "title": "`frontend/src/renderer/hooks/` is wide: it holds 159 files and directories, more than 40",
+   "at": "frontend/src/renderer/hooks/optimistic-project-removals.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "frontend/src/renderer/lib",
+   "title": "`frontend/src/renderer/lib/` is wide: it holds 270 files and directories, more than 40",
+   "at": "frontend/src/renderer/lib/account-remote-hosts.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "frontend/src/shared",
+   "title": "`frontend/src/shared/` is wide: it holds 53 files and directories, more than 40",
+   "at": "frontend/src/shared/agent-page-url.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/mobile/lib",
+   "title": "`packages/mobile/lib/` is wide: it holds 379 files and directories, more than 40",
+   "at": "packages/mobile/lib/AccountAvatar.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/mobile/lib/chat",
+   "title": "`packages/mobile/lib/chat/` is wide: it holds 134 files and directories, more than 40",
+   "at": "packages/mobile/lib/chat/AutomationMessage.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/mobile/lib/cloud",
+   "title": "`packages/mobile/lib/cloud/` is wide: it holds 55 files and directories, more than 40",
+   "at": "packages/mobile/lib/cloud/CloudPlanSheet.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

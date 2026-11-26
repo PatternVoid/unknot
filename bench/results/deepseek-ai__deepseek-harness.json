@@ -1,0 +1,678 @@
+{
+ "repo": "deepseek-ai/deepseek-harness",
+ "stars": 287226,
+ "sizeKb": 424393,
+ "created": "2026-08-13",
+ "pushed": "2026-11-22",
+ "desc": "DeepSeek Harness: Everything is a Plugin.",
+ "measuredAt": "2026-11-26T08:06:13.950Z",
+ "commit": "4b399c39a6d1479cd84ca591b4d7c88e24d38a96",
+ "seconds": 254.4,
+ "files": 3839,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "packages/ptc-runtime/ptc-runtime-node/src/output-ledger.ts#OutputLedger.truncated",
+   "title": "`OutputLedger.truncated` is changed outside `OutputLedger`: 1 file in 1 module",
+   "at": "packages/ptc-runtime/ptc-runtime-node/src/output-ledger.ts:15",
+   "notes": [
+    "packages/ptc-runtime/ptc-runtime-node/src/worker.ts:148"
+   ],
+   "body": [
+    "OutputLedger.truncated ◀━ packages/ptc-runtime/ptc-runtime-node/src"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/sdk/server/src/user-questions.ts#SdkUserQuestionBridge.enabled",
+   "title": "`SdkUserQuestionBridge.enabled` is changed outside `SdkUserQuestionBridge`: 1 file in 1 module",
+   "at": "packages/sdk/server/src/user-questions.ts:11",
+   "notes": [
+    "packages/sdk/server/src/server.ts:328"
+   ],
+   "body": [
+    "SdkUserQuestionBridge.enabled ◀━ packages/sdk/server/src"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/terminal/terminal-bash/src/session.ts#LocalPtySession.motd",
+   "title": "`LocalPtySession.motd` is changed outside `LocalPtySession`: 1 file in 1 module",
+   "at": "packages/terminal/terminal-bash/src/session.ts:238",
+   "notes": [
+    "packages/terminal/terminal-bash/src/index.ts:148"
+   ],
+   "body": [
+    "LocalPtySession.motd ◀━ packages/terminal/terminal-bash/src"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "vendor/loader/src/config/entry.ts#Entry.parent",
+   "title": "`Entry.parent` is changed outside `Entry`: 1 file in 1 module",
+   "at": "vendor/loader/src/config/entry.ts:50",
+   "notes": [
+    "vendor/loader/src/config/group.ts:33"
+   ],
+   "body": [
+    "Entry.parent ◀━ vendor/loader/src/config",
+    "also changed outside: subgroup",
+    "kept: ctx, fiber, moduleNamespace, options, subtree, _initTask, loader"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "vendor/loader/src/config/entry.ts#Entry.subgroup",
+   "title": "`Entry.subgroup` is changed outside `Entry`: 1 file in 1 module",
+   "at": "vendor/loader/src/config/entry.ts:53",
+   "notes": [
+    "vendor/loader/src/config/tree.ts:204"
+   ],
+   "body": [
+    "Entry.subgroup ◀━ vendor/loader/src/config",
+    "also changed outside: parent",
+    "kept: ctx, fiber, moduleNamespace, options, subtree, _initTask, loader"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "vendor/loader/src/config/group.ts#EntryGroup.tree",
+   "title": "`EntryGroup.tree` is changed outside `EntryGroup`: 1 file in 1 module",
+   "at": "vendor/loader/src/config/group.ts:13",
+   "notes": [
+    "vendor/loader/src/config/tree.ts:204"
+   ],
+   "body": [
+    "EntryGroup.tree ◀━ vendor/loader/src/config",
+    "kept: data, ctx"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "vendor/loader/src/config/tree.ts#EntryTree.store",
+   "title": "`EntryTree.store` is changed outside `EntryTree`: 1 file in 1 module",
+   "at": "vendor/loader/src/config/tree.ts:87",
+   "notes": [
+    "vendor/loader/src/config/group.ts:30"
+   ],
+   "body": [
+    "EntryTree.store ◀━ vendor/loader/src/config",
+    "kept: ctx, enableLogs, root"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/boot/app-boot/src/config-schema/index.ts <-> packages/boot/app-boot/src/index.ts <-> packages/boot/app-boot/src/profile-context.ts <-> packages/boot/app-boot/src/profile-plugins.ts <-> packages/boot/app-boot/src/profile-resolution/service.ts <-> packages/boot/app-boot/src/profile-sanitize.ts <-> packages/boot/app-boot/src/profile.ts",
+   "title": "7 files import each other",
+   "at": "packages/boot/app-boot/src/index.ts",
+   "notes": [
+    "packages/boot/app-boot/src/index.ts imports packages/boot/app-boot/src/profile-context.ts",
+    "packages/boot/app-boot/src/profile-context.ts imports packages/boot/app-boot/src/index.ts"
+   ],
+   "body": [
+    "in the cycle: packages/boot/app-boot/src/config-schema/index.ts, packages/boot/app-boot/src/index.ts, packages/boot/app-boot/src/profile-context.ts, packages/boot/app-boot/src/profile-plugins.ts, packages/boot/app-boot/src/profile-resolution/service.ts, packages/boot/app-boot/src/profile-sanitize.ts, packages/boot/app-boot/src/profile.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/client/ui-settings-models/src/client/DeepSeekModelsEditor.tsx <-> packages/client/ui-settings-models/src/client/ModelReasoningEfforts.tsx <-> packages/client/ui-settings-models/src/client/ModelRow.tsx",
+   "title": "3 files import each other",
+   "at": "packages/client/ui-settings-models/src/client/DeepSeekModelsEditor.tsx",
+   "notes": [
+    "packages/client/ui-settings-models/src/client/DeepSeekModelsEditor.tsx imports packages/client/ui-settings-models/src/client/ModelRow.tsx",
+    "packages/client/ui-settings-models/src/client/ModelRow.tsx imports packages/client/ui-settings-models/src/client/ModelReasoningEfforts.tsx",
+    "packages/client/ui-settings-models/src/client/ModelReasoningEfforts.tsx imports packages/client/ui-settings-models/src/client/DeepSeekModelsEditor.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/scope/src/index.ts <-> packages/core/scope/src/store.ts",
+   "title": "2 files import each other",
+   "at": "packages/core/scope/src/index.ts",
+   "notes": [
+    "packages/core/scope/src/index.ts imports packages/core/scope/src/store.ts",
+    "packages/core/scope/src/store.ts imports packages/core/scope/src/index.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/mcp/mcp-client/src/host.ts <-> packages/mcp/mcp-client/src/index.ts",
+   "title": "2 files import each other",
+   "at": "packages/mcp/mcp-client/src/host.ts",
+   "notes": [
+    "packages/mcp/mcp-client/src/host.ts imports packages/mcp/mcp-client/src/index.ts",
+    "packages/mcp/mcp-client/src/index.ts imports packages/mcp/mcp-client/src/host.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/util/values/src/index.ts <-> packages/util/values/src/partial-json.ts",
+   "title": "2 files import each other",
+   "at": "packages/util/values/src/index.ts",
+   "notes": [
+    "packages/util/values/src/index.ts imports packages/util/values/src/partial-json.ts",
+    "packages/util/values/src/partial-json.ts imports packages/util/values/src/index.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "vendor/cordis/src/context.ts <-> vendor/cordis/src/events.ts <-> vendor/cordis/src/logger.ts <-> vendor/cordis/src/service.ts",
+   "title": "4 files import each other",
+   "at": "vendor/cordis/src/context.ts",
+   "notes": [
+    "vendor/cordis/src/context.ts imports vendor/cordis/src/events.ts",
+    "vendor/cordis/src/events.ts imports vendor/cordis/src/context.ts"
+   ],
+   "body": [
+    "in the cycle: vendor/cordis/src/context.ts, vendor/cordis/src/events.ts, vendor/cordis/src/logger.ts, vendor/cordis/src/service.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "vendor/loader/src/config/entry.ts <-> vendor/loader/src/config/group.ts <-> vendor/loader/src/config/tree.ts",
+   "title": "3 files import each other",
+   "at": "vendor/loader/src/config/entry.ts",
+   "notes": [
+    "vendor/loader/src/config/entry.ts imports vendor/loader/src/config/tree.ts",
+    "vendor/loader/src/config/tree.ts imports vendor/loader/src/config/entry.ts"
+   ],
+   "body": [
+    "in the cycle: vendor/loader/src/config/entry.ts, vendor/loader/src/config/group.ts, vendor/loader/src/config/tree.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/desktop/src/main.ts",
+   "title": "`apps/desktop/src/main.ts` is long: it has 1503 lines, more than 1500",
+   "at": "apps/desktop/src/main.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/api/gateway/src/index.ts",
+   "title": "`packages/api/gateway/src/index.ts` is long: it has 1533 lines, more than 1500",
+   "at": "packages/api/gateway/src/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/client/ui-plugin-manager/src/client/PluginManagerPage.tsx",
+   "title": "`packages/client/ui-plugin-manager/src/client/PluginManagerPage.tsx` is long: it has 1668 lines, more than 1500",
+   "at": "packages/client/ui-plugin-manager/src/client/PluginManagerPage.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/client/ui-trajectory/src/client/TrajectoryTable.tsx",
+   "title": "`packages/client/ui-trajectory/src/client/TrajectoryTable.tsx` is long: it has 3427 lines, more than 1500",
+   "at": "packages/client/ui-trajectory/src/client/TrajectoryTable.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/experimental/client-ui-forge/src/index.ts",
+   "title": "`packages/experimental/client-ui-forge/src/index.ts` is long: it has 1828 lines, more than 1500",
+   "at": "packages/experimental/client-ui-forge/src/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/experimental/client-ui-stats/src/client/StatsTable.tsx",
+   "title": "`packages/experimental/client-ui-stats/src/client/StatsTable.tsx` is long: it has 1613 lines, more than 1500",
+   "at": "packages/experimental/client-ui-stats/src/client/StatsTable.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/session/session-persistence-jsonl/src/index.ts",
+   "title": "`packages/session/session-persistence-jsonl/src/index.ts` is long: it has 1787 lines, more than 1500",
+   "at": "packages/session/session-persistence-jsonl/src/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/typert/generator/src/analyzer.ts",
+   "title": "`packages/typert/generator/src/analyzer.ts` is long: it has 3242 lines, more than 1500",
+   "at": "packages/typert/generator/src/analyzer.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "snapshots/session/headless.snapshot.ts",
+   "title": "`snapshots/session/headless.snapshot.ts` is long: it has 1633 lines, more than 1500",
+   "at": "snapshots/session/headless.snapshot.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/desktop/scripts <-> scripts/cua-helper <-> scripts/release",
+   "title": "3 modules import each other; 6 imports go against the layers",
+   "at": "scripts/release/publish.ts",
+   "notes": [
+    "upward import: scripts/release/publish.ts -> scripts/cua-helper/build-inputs.ts",
+    "upward import: scripts/release/publish.ts -> scripts/cua-helper/verify-tarball.ts",
+    "upward import: apps/desktop/scripts/pack-local-packages.ts -> scripts/release/families.ts",
+    "upward import: apps/desktop/scripts/pack-local-packages.ts -> scripts/release/pack.ts",
+    "upward import: apps/desktop/scripts/prepare-package-set.ts -> scripts/release/process.ts",
+    "upward import: apps/desktop/scripts/prepare-package-set.ts -> scripts/release/tarball.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/desktop/scripts ◀ scripts/release ◀ scripts/cua-helper"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/web <-> scripts <-> website",
+   "title": "3 modules import each other; 2 imports go against the layers",
+   "at": "apps/web/product-isolation.ts",
+   "notes": [
+    "upward import: apps/web/product-isolation.ts -> scripts/web-product-bundle-isolation.ts",
+    "upward import: website/raw-markdown.ts -> scripts/project-doc-site.ts"
+   ],
+   "body": [
+    "layers, lowest first: website ◀ apps/web ◀ scripts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/experimental/liveshare/src/host <-> packages/experimental/liveshare/src/owner-gateway",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/experimental/liveshare/src/owner-gateway/registration-url.ts",
+   "notes": [
+    "upward import: packages/experimental/liveshare/src/owner-gateway/registration-url.ts -> packages/experimental/liveshare/src/host/relay-url.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/experimental/liveshare/src/owner-gateway ◀ packages/experimental/liveshare/src/host"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/experimental/webworker-runtime/src/module-system <-> packages/experimental/webworker-runtime/src/node/builtin_modules/implemented <-> packages/experimental/webworker-runtime/src/polyfill/async-context <-> packages/experimental/webworker-runtime/src/shell <-> packages/experimental/webworker-runtime/src/shell/process <-> packages/experimental/webworker-runtime/src/shell/programs <-> packages/experimental/webworker-runtime/src/storage",
+   "title": "7 modules import each other; 1 import goes against the layers",
+   "at": "packages/experimental/webworker-runtime/src/module-system/module-loader.ts",
+   "notes": [
+    "upward import: packages/experimental/webworker-runtime/src/module-system/module-loader.ts -> packages/experimental/webworker-runtime/src/polyfill/async-context/als-runtime.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/experimental/webworker-runtime/src/module-system ◀ packages/experimental/webworker-runtime/src/shell/programs ◀ packages/experimental/webworker-runtime/src/storage ◀ packages/experimental/webworker-runtime/src/shell ◀ packages/experimental/webworker-runtime/src/shell/process ◀ packages/experimental/webworker-runtime/src/node/builtin_modules/implemented ◀ packages/experimental/webworker-runtime/src/polyfill/async-context"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/client/ui-subagent/src/client/SubagentHeaderLineage.tsx#SubagentHeaderLineage.openChild",
+   "title": "`openChild` passes through 3 components that never use it",
+   "at": "packages/client/ui-subagent/src/client/SubagentHeaderLineage.tsx:238",
+   "notes": [
+    "packages/client/ui-subagent/src/client/SubagentHeaderLineage.tsx:238: SubagentHeaderLineage only hands `openChild` down",
+    "packages/client/ui-subagent/src/client/SubagentHeaderLineage.tsx:195: Switcher only hands `openChild` down",
+    "packages/client/ui-subagent/src/client/SubagentCatalog.tsx:592: CatalogTree only hands `openChild` down"
+   ],
+   "body": [
+    "SubagentHeaderLineage ━▶ Switcher ━▶ CatalogTree ━▶ CatalogRows"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/client/ui-subagent/src/client/SubagentHeaderLineage.tsx#SubagentHeaderLineage.openChildAside",
+   "title": "`openChildAside` passes through 3 components that never use it",
+   "at": "packages/client/ui-subagent/src/client/SubagentHeaderLineage.tsx:239",
+   "notes": [
+    "packages/client/ui-subagent/src/client/SubagentHeaderLineage.tsx:239: SubagentHeaderLineage only hands `openChildAside` down",
+    "packages/client/ui-subagent/src/client/SubagentHeaderLineage.tsx:196: Switcher only hands `openChildAside` down",
+    "packages/client/ui-subagent/src/client/SubagentCatalog.tsx:593: CatalogTree only hands `openChildAside` down"
+   ],
+   "body": [
+    "SubagentHeaderLineage ━▶ Switcher ━▶ CatalogTree ━▶ CatalogRows"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/client/ui-trajectory/src/client/TrajectoryView.tsx#TrajectoryView.loadImage",
+   "title": "`loadImage` passes through 3 components that never use it",
+   "at": "packages/client/ui-trajectory/src/client/TrajectoryView.tsx:589",
+   "notes": [
+    "packages/client/ui-trajectory/src/client/TrajectoryView.tsx:589: TrajectoryView only hands `loadImage` down",
+    "packages/client/ui-trajectory/src/client/TrajectoryTable.tsx:3362: TrajectoryTable only hands `loadImage` down",
+    "packages/client/ui-trajectory/src/client/TrajectoryTable.tsx:1625: MarkdownRecordContent only hands `loadImage` down"
+   ],
+   "body": [
+    "TrajectoryView ━▶ TrajectoryTable ━▶ MarkdownRecordContent ━▶ RecordAttachments"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/client/ui-trajectory/src/client/TrajectoryView.tsx#TrajectoryView.renderSlot",
+   "title": "`renderSlot` passes through 3 components that never use it",
+   "at": "packages/client/ui-trajectory/src/client/TrajectoryView.tsx:588",
+   "notes": [
+    "packages/client/ui-trajectory/src/client/TrajectoryView.tsx:588: TrajectoryView only hands `renderSlot` down",
+    "packages/client/ui-trajectory/src/client/TrajectoryTable.tsx:3361: TrajectoryTable only hands `renderSlot` down",
+    "packages/client/ui-trajectory/src/client/TrajectoryTable.tsx:1624: MarkdownRecordContent only hands `renderSlot` down"
+   ],
+   "body": [
+    "TrajectoryView ━▶ TrajectoryTable ━▶ MarkdownRecordContent ━▶ RecordAttachments"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/experimental/timeline/src/client/Panel.tsx#Panel.annotate",
+   "title": "`annotate` passes through 3 components that never use it",
+   "at": "packages/experimental/timeline/src/client/Panel.tsx:187",
+   "notes": [
+    "packages/experimental/timeline/src/client/Panel.tsx:187: Panel only hands `annotate` down",
+    "packages/experimental/timeline/src/client/Details.tsx:62: Details only hands `annotate` down",
+    "packages/experimental/timeline/src/client/ReportDetails.tsx:115: ReportDetails only hands `annotate` down"
+   ],
+   "body": [
+    "Panel ━▶ Details ━▶ ReportDetails ━▶ AnnotationEditor"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/experimental/timeline/src/client/Panel.tsx#Panel.requestTask",
+   "title": "`requestTask` passes through 3 components that never use it",
+   "at": "packages/experimental/timeline/src/client/Panel.tsx:184",
+   "notes": [
+    "packages/experimental/timeline/src/client/Panel.tsx:184: Panel only hands `requestTask` down",
+    "packages/experimental/timeline/src/client/Details.tsx:73: Details only hands `requestTask` down",
+    "packages/experimental/timeline/src/client/Details.tsx:171: TaskDetails only hands `requestTask` down"
+   ],
+   "body": [
+    "Panel ━▶ Details ━▶ TaskDetails ━▶ TaskActions"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "packages/experimental/inspector/src/worker/cdp/domains/runtime/session.ts",
+   "title": "`packages/experimental/inspector/src/worker/cdp/domains/runtime/session.ts` has 5 functions that only pass their arguments on",
+   "at": "packages/experimental/inspector/src/worker/cdp/domains/runtime/session.ts:102",
+   "notes": [
+    "packages/experimental/inspector/src/worker/cdp/domains/runtime/session.ts:102: RuntimeDomainSession.setObjectObserver ━▶ this.objects.setObserver (packages/experimental/inspector/src/worker/cdp/domains/runtime/object-table.ts)",
+    "packages/experimental/inspector/src/worker/cdp/domains/runtime/session.ts:111: RuntimeDomainSession.objectRoute ━▶ this.objects.resolve (packages/experimental/inspector/src/worker/cdp/domains/runtime/object-table.ts)",
+    "packages/experimental/inspector/src/worker/cdp/domains/runtime/session.ts:122: RuntimeDomainSession.projectCompletion ━▶ this.objects.completion (packages/experimental/inspector/src/worker/cdp/domains/runtime/object-table.ts)",
+    "packages/experimental/inspector/src/worker/cdp/domains/runtime/session.ts:137: RuntimeDomainSession.projectRemoteObject ━▶ this.objects.remote (packages/experimental/inspector/src/worker/cdp/domains/runtime/object-table.ts)",
+    "packages/experimental/inspector/src/worker/cdp/domains/runtime/session.ts:149: RuntimeDomainSession.releaseProjectedGroup ━▶ this.objects.releaseGroup (packages/experimental/inspector/src/worker/cdp/domains/runtime/object-table.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "vendor/cordis/src/context.ts#Context ~ vendor/cordis/src/events.ts#EventsService",
+   "title": "`EventsService` and `Context` know each other",
+   "at": "vendor/cordis/src/events.ts:168",
+   "notes": [
+    "vendor/cordis/src/events.ts:168: EventsService uses Context",
+    "vendor/cordis/src/context.ts:82: Context uses EventsService"
+   ],
+   "body": [
+    "EventsService (vendor/cordis/src/events.ts) ◀━━▶ Context (vendor/cordis/src/context.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "vendor/cordis/src/context.ts#Context ~ vendor/cordis/src/fiber.ts#Fiber",
+   "title": "`Fiber` and `Context` know each other",
+   "at": "vendor/cordis/src/fiber.ts:270",
+   "notes": [
+    "vendor/cordis/src/fiber.ts:270: Fiber uses Context",
+    "vendor/cordis/src/context.ts:79: Context uses Fiber"
+   ],
+   "body": [
+    "Fiber (vendor/cordis/src/fiber.ts) ◀━━▶ Context (vendor/cordis/src/context.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "vendor/cordis/src/context.ts#Context ~ vendor/cordis/src/reflect.ts#ReflectService",
+   "title": "`ReflectService` and `Context` know each other",
+   "at": "vendor/cordis/src/reflect.ts:335",
+   "notes": [
+    "vendor/cordis/src/reflect.ts:335: ReflectService uses Context",
+    "vendor/cordis/src/context.ts:76: Context uses ReflectService"
+   ],
+   "body": [
+    "ReflectService (vendor/cordis/src/reflect.ts) ◀━━▶ Context (vendor/cordis/src/context.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "vendor/cordis/src/events.ts#EventsService ~ vendor/cordis/src/reflect.ts#ReflectService",
+   "title": "`ReflectService` and `EventsService` know each other",
+   "at": "vendor/cordis/src/reflect.ts:196",
+   "notes": [
+    "vendor/cordis/src/reflect.ts:196: ReflectService uses EventsService",
+    "vendor/cordis/src/events.ts:305: EventsService uses ReflectService"
+   ],
+   "body": [
+    "ReflectService (vendor/cordis/src/reflect.ts) ◀━━▶ EventsService (vendor/cordis/src/events.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "vendor/cordis/src/fiber.ts#Fiber ~ vendor/cordis/src/reflect.ts#ReflectService",
+   "title": "`ReflectService` and `Fiber` know each other",
+   "at": "vendor/cordis/src/reflect.ts:195",
+   "notes": [
+    "vendor/cordis/src/reflect.ts:195: ReflectService uses Fiber",
+    "vendor/cordis/src/fiber.ts:618: Fiber uses ReflectService"
+   ],
+   "body": [
+    "ReflectService (vendor/cordis/src/reflect.ts) ◀━━▶ Fiber (vendor/cordis/src/fiber.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "vendor/cordis/src/fiber.ts#Fiber ~ vendor/cordis/src/registry.ts#RegistryService",
+   "title": "`RegistryService` and `Fiber` know each other",
+   "at": "vendor/cordis/src/registry.ts:264",
+   "notes": [
+    "vendor/cordis/src/registry.ts:264: RegistryService uses Fiber",
+    "vendor/cordis/src/fiber.ts:269: Fiber uses RegistryService"
+   ],
+   "body": [
+    "RegistryService (vendor/cordis/src/registry.ts) ◀━━▶ Fiber (vendor/cordis/src/fiber.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "vendor/loader/src/config/entry.ts#Entry ~ vendor/loader/src/config/group.ts#EntryGroup",
+   "title": "`EntryGroup` and `Entry` know each other",
+   "at": "vendor/loader/src/config/group.ts:30",
+   "notes": [
+    "vendor/loader/src/config/group.ts:30: EntryGroup uses Entry",
+    "vendor/loader/src/config/entry.ts:86: Entry uses EntryGroup"
+   ],
+   "body": [
+    "EntryGroup (vendor/loader/src/config/group.ts) ◀━━▶ Entry (vendor/loader/src/config/entry.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "vendor/loader/src/config/entry.ts#Entry ~ vendor/loader/src/config/tree.ts#EntryTree",
+   "title": "`EntryTree` and `Entry` know each other",
+   "at": "vendor/loader/src/config/tree.ts:112",
+   "notes": [
+    "vendor/loader/src/config/tree.ts:112: EntryTree uses Entry",
+    "vendor/loader/src/config/entry.ts:59: Entry uses EntryTree"
+   ],
+   "body": [
+    "EntryTree (vendor/loader/src/config/tree.ts) ◀━━▶ Entry (vendor/loader/src/config/entry.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "vendor/loader/src/config/entry.ts#Entry ~ vendor/loader/src/index.ts#Loader",
+   "title": "`Entry` and `Loader` know each other",
+   "at": "vendor/loader/src/config/entry.ts:271",
+   "notes": [
+    "vendor/loader/src/config/entry.ts:271: Entry uses Loader",
+    "vendor/loader/src/index.ts:151: Loader uses Entry"
+   ],
+   "body": [
+    "Entry (vendor/loader/src/config/entry.ts) ◀━━▶ Loader (vendor/loader/src/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "vendor/loader/src/config/group.ts#EntryGroup ~ vendor/loader/src/config/tree.ts#EntryTree",
+   "title": "`EntryTree` and `EntryGroup` know each other",
+   "at": "vendor/loader/src/config/tree.ts:91",
+   "notes": [
+    "vendor/loader/src/config/tree.ts:91: EntryTree uses EntryGroup",
+    "vendor/loader/src/config/group.ts:27: EntryGroup uses EntryTree"
+   ],
+   "body": [
+    "EntryTree (vendor/loader/src/config/tree.ts) ◀━━▶ EntryGroup (vendor/loader/src/config/group.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/desktop/scripts",
+   "title": "`apps/desktop/scripts/` is wide: it holds 98 files and directories, more than 40",
+   "at": "apps/desktop/scripts/archive-desktop-ci.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/desktop/src",
+   "title": "`apps/desktop/src/` is wide: it holds 82 files and directories, more than 40",
+   "at": "apps/desktop/src/account-backend.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages",
+   "title": "`packages/` is wide: it holds 55 files and directories, more than 40",
+   "at": "packages",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/client",
+   "title": "`packages/client/` is wide: it holds 80 files and directories, more than 40",
+   "at": "packages/client/tsdown.client.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/client/ui-chat/src/client/chat",
+   "title": "`packages/client/ui-chat/src/client/chat/` is wide: it holds 53 files and directories, more than 40",
+   "at": "packages/client/ui-chat/src/client/chat/ApprovalCommand.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/client/ui-primitives/src",
+   "title": "`packages/client/ui-primitives/src/` is wide: it holds 86 files and directories, more than 40",
+   "at": "packages/client/ui-primitives/src/AnimatedRows.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/client/ui-schedule/src/client",
+   "title": "`packages/client/ui-schedule/src/client/` is wide: it holds 46 files and directories, more than 40",
+   "at": "packages/client/ui-schedule/src/client/CalendarIcon.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/experimental",
+   "title": "`packages/experimental/` is wide: it holds 59 files and directories, more than 40",
+   "at": "packages/experimental",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/experimental/client-ui-forge/src/client",
+   "title": "`packages/experimental/client-ui-forge/src/client/` is wide: it holds 65 files and directories, more than 40",
+   "at": "packages/experimental/client-ui-forge/src/client/ActionToast.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "scripts",
+   "title": "`scripts/` is wide: it holds 201 files and directories, more than 40",
+   "at": "scripts/agent-note-tree.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

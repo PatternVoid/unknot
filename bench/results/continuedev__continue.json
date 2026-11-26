@@ -1,0 +1,443 @@
+{
+ "repo": "continuedev/continue",
+ "stars": 36568,
+ "sizeKb": 872778,
+ "created": "2023-05-24",
+ "pushed": "2026-11-25",
+ "desc": "open-source coding agent",
+ "measuredAt": "2026-11-26T08:23:18.570Z",
+ "commit": "5522c6f44ca0ac3528b37244818fbfa39b5af470",
+ "seconds": 6.2,
+ "files": 1265,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "core/context/mcp/MCPConnection.ts#MCPConnection.options",
+   "title": "`MCPConnection.options` is changed outside `MCPConnection`: 1 file in 1 module",
+   "at": "core/context/mcp/MCPConnection.ts:82",
+   "notes": [
+    "core/context/mcp/MCPManagerSingleton.ts:97"
+   ],
+   "body": [
+    "MCPConnection.options ◀━ core/context/mcp",
+    "also changed outside: status",
+    "kept: client, abortController, isProtectedResource, errors, infos, prompts, tools, resources, resourceTemplates, extras"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "core/context/mcp/MCPConnection.ts#MCPConnection.status",
+   "title": "`MCPConnection.status` is changed outside `MCPConnection`: 1 file in 1 module",
+   "at": "core/context/mcp/MCPConnection.ts:66",
+   "notes": [
+    "core/context/mcp/MCPManagerSingleton.ts:27"
+   ],
+   "body": [
+    "MCPConnection.status ◀━ core/context/mcp",
+    "also changed outside: options",
+    "kept: client, abortController, isProtectedResource, errors, infos, prompts, tools, resources, resourceTemplates, extras"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "core/data/log.ts#DataLogger.core",
+   "title": "`DataLogger.core` is changed outside `DataLogger`: 1 file in 1 module",
+   "at": "core/data/log.ts:23",
+   "notes": [
+    "core/core.ts:199"
+   ],
+   "body": [
+    "DataLogger.core ◀━ core",
+    "also changed outside: ideInfoPromise, ideSettingsPromise"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "core/data/log.ts#DataLogger.ideInfoPromise",
+   "title": "`DataLogger.ideInfoPromise` is changed outside `DataLogger`: 1 file in 1 module",
+   "at": "core/data/log.ts:25",
+   "notes": [
+    "core/core.ts:200"
+   ],
+   "body": [
+    "DataLogger.ideInfoPromise ◀━ core",
+    "also changed outside: core, ideSettingsPromise"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "core/data/log.ts#DataLogger.ideSettingsPromise",
+   "title": "`DataLogger.ideSettingsPromise` is changed outside `DataLogger`: 1 file in 1 module",
+   "at": "core/data/log.ts:24",
+   "notes": [
+    "core/core.ts:201"
+   ],
+   "body": [
+    "DataLogger.ideSettingsPromise ◀━ core",
+    "also changed outside: core, ideInfoPromise"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "core/autocomplete/filtering/streamTransforms/filterCodeBlock.ts <-> core/autocomplete/filtering/streamTransforms/lineStream.ts",
+   "title": "2 files import each other",
+   "at": "core/autocomplete/filtering/streamTransforms/filterCodeBlock.ts",
+   "notes": [
+    "core/autocomplete/filtering/streamTransforms/filterCodeBlock.ts imports core/autocomplete/filtering/streamTransforms/lineStream.ts",
+    "core/autocomplete/filtering/streamTransforms/lineStream.ts imports core/autocomplete/filtering/streamTransforms/filterCodeBlock.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "core/config/loadLocalAssistants.ts <-> core/config/markdown/index.ts <-> core/config/markdown/loadMarkdownRules.ts",
+   "title": "3 files import each other",
+   "at": "core/config/loadLocalAssistants.ts",
+   "notes": [
+    "core/config/loadLocalAssistants.ts imports core/config/markdown/index.ts",
+    "core/config/markdown/index.ts imports core/config/markdown/loadMarkdownRules.ts",
+    "core/config/markdown/loadMarkdownRules.ts imports core/config/loadLocalAssistants.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "core/context/retrieval/pipelines/BaseRetrievalPipeline.ts <-> core/context/retrieval/pipelines/NoRerankerRetrievalPipeline.ts <-> core/context/retrieval/pipelines/RerankerRetrievalPipeline.ts <-> core/context/retrieval/retrieval.ts <-> core/tools/callTool.ts <-> core/tools/implementations/codebaseTool.ts",
+   "title": "6 files import each other",
+   "at": "core/context/retrieval/pipelines/BaseRetrievalPipeline.ts",
+   "notes": [
+    "core/context/retrieval/pipelines/BaseRetrievalPipeline.ts imports core/tools/callTool.ts",
+    "core/tools/callTool.ts imports core/tools/implementations/codebaseTool.ts",
+    "core/tools/implementations/codebaseTool.ts imports core/context/retrieval/retrieval.ts",
+    "core/context/retrieval/retrieval.ts imports core/context/retrieval/pipelines/NoRerankerRetrievalPipeline.ts",
+    "core/context/retrieval/pipelines/NoRerankerRetrievalPipeline.ts imports core/context/retrieval/pipelines/BaseRetrievalPipeline.ts"
+   ],
+   "body": [
+    "in the cycle: core/context/retrieval/pipelines/BaseRetrievalPipeline.ts, core/context/retrieval/pipelines/NoRerankerRetrievalPipeline.ts, core/context/retrieval/pipelines/RerankerRetrievalPipeline.ts, core/context/retrieval/retrieval.ts, core/tools/callTool.ts, core/tools/implementations/codebaseTool.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "core/nextEdit/NextEditPrefetchQueue.ts <-> core/nextEdit/NextEditProvider.ts <-> core/nextEdit/NextEditProviderFactory.ts <-> core/nextEdit/providers/BaseNextEditProvider.ts <-> core/nextEdit/providers/InstinctNextEditProvider.ts <-> core/nextEdit/providers/MercuryCoderNextEditProvider.ts",
+   "title": "6 files import each other",
+   "at": "core/nextEdit/NextEditPrefetchQueue.ts",
+   "notes": [
+    "core/nextEdit/NextEditPrefetchQueue.ts imports core/nextEdit/NextEditProvider.ts",
+    "core/nextEdit/NextEditProvider.ts imports core/nextEdit/NextEditPrefetchQueue.ts"
+   ],
+   "body": [
+    "in the cycle: core/nextEdit/NextEditPrefetchQueue.ts, core/nextEdit/NextEditProvider.ts, core/nextEdit/NextEditProviderFactory.ts, core/nextEdit/providers/BaseNextEditProvider.ts, core/nextEdit/providers/InstinctNextEditProvider.ts, core/nextEdit/providers/MercuryCoderNextEditProvider.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "extensions/vscode/src/activation/JumpManager.ts <-> extensions/vscode/src/activation/NextEditWindowManager.ts <-> extensions/vscode/src/activation/SelectionChangeManager.ts",
+   "title": "3 files import each other",
+   "at": "extensions/vscode/src/activation/JumpManager.ts",
+   "notes": [
+    "extensions/vscode/src/activation/JumpManager.ts imports extensions/vscode/src/activation/SelectionChangeManager.ts",
+    "extensions/vscode/src/activation/SelectionChangeManager.ts imports extensions/vscode/src/activation/JumpManager.ts"
+   ],
+   "body": [
+    "in the cycle: extensions/vscode/src/activation/JumpManager.ts, extensions/vscode/src/activation/NextEditWindowManager.ts, extensions/vscode/src/activation/SelectionChangeManager.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "gui/src/components/OnboardingCard/OnboardingCard.tsx <-> gui/src/components/OnboardingCard/components/OnboardingLocalTab.tsx <-> gui/src/components/OnboardingCard/components/OnboardingProvidersTab.tsx <-> gui/src/components/OnboardingCard/hooks/useOnboardingCard.ts <-> gui/src/components/OnboardingCard/hooks/useSubmitOnboarding.ts <-> gui/src/components/OnboardingCard/index.ts <-> gui/src/redux/slices/uiSlice.ts",
+   "title": "7 files import each other",
+   "at": "gui/src/components/OnboardingCard/hooks/useOnboardingCard.ts",
+   "notes": [
+    "gui/src/components/OnboardingCard/hooks/useOnboardingCard.ts imports gui/src/redux/slices/uiSlice.ts",
+    "gui/src/redux/slices/uiSlice.ts imports gui/src/components/OnboardingCard/index.ts",
+    "gui/src/components/OnboardingCard/index.ts imports gui/src/components/OnboardingCard/hooks/useOnboardingCard.ts"
+   ],
+   "body": [
+    "in the cycle: gui/src/components/OnboardingCard/OnboardingCard.tsx, gui/src/components/OnboardingCard/components/OnboardingLocalTab.tsx, gui/src/components/OnboardingCard/components/OnboardingProvidersTab.tsx, gui/src/components/OnboardingCard/hooks/useOnboardingCard.ts, gui/src/components/OnboardingCard/hooks/useSubmitOnboarding.ts, gui/src/components/OnboardingCard/index.ts, gui/src/redux/slices/uiSlice.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "gui/src/pages/config/features/indexing/IndexingProgress.tsx <-> gui/src/pages/config/features/indexing/IndexingProgressBar.tsx <-> gui/src/pages/config/features/indexing/IndexingProgressIndicator.tsx",
+   "title": "3 files import each other",
+   "at": "gui/src/pages/config/features/indexing/IndexingProgress.tsx",
+   "notes": [
+    "gui/src/pages/config/features/indexing/IndexingProgress.tsx imports gui/src/pages/config/features/indexing/IndexingProgressBar.tsx",
+    "gui/src/pages/config/features/indexing/IndexingProgressBar.tsx imports gui/src/pages/config/features/indexing/IndexingProgress.tsx"
+   ],
+   "body": [
+    "in the cycle: gui/src/pages/config/features/indexing/IndexingProgress.tsx, gui/src/pages/config/features/indexing/IndexingProgressBar.tsx, gui/src/pages/config/features/indexing/IndexingProgressIndicator.tsx"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/config-yaml/src/browser.ts <-> packages/config-yaml/src/load/clientRender.ts <-> packages/config-yaml/src/load/merge.ts <-> packages/config-yaml/src/load/unroll.ts <-> packages/config-yaml/src/markdown/agentFiles.ts <-> packages/config-yaml/src/markdown/index.ts <-> packages/config-yaml/src/markdown/markdownToRule.ts",
+   "title": "7 files import each other",
+   "at": "packages/config-yaml/src/browser.ts",
+   "notes": [
+    "packages/config-yaml/src/browser.ts imports packages/config-yaml/src/load/merge.ts",
+    "packages/config-yaml/src/load/merge.ts imports packages/config-yaml/src/browser.ts"
+   ],
+   "body": [
+    "in the cycle: packages/config-yaml/src/browser.ts, packages/config-yaml/src/load/clientRender.ts, packages/config-yaml/src/load/merge.ts, packages/config-yaml/src/load/unroll.ts, packages/config-yaml/src/markdown/agentFiles.ts, packages/config-yaml/src/markdown/index.ts, packages/config-yaml/src/markdown/markdownToRule.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "core/autocomplete/constants <-> core/autocomplete/context <-> core/autocomplete/filtering/streamTransforms <-> core/autocomplete/generation <-> core/autocomplete/postprocessing <-> core/autocomplete/prefiltering <-> core/autocomplete/snippets <-> core/autocomplete/templating <-> core/autocomplete/util <-> core/commands/slash <-> core/commands/slash/built-in-legacy <-> core/config <-> core/config/yaml <-> core/context/mcp <-> core/context/mcp/json <-> core/context/providers <-> core/context/retrieval <-> core/continueServer/stubs <-> core/data <-> core/diff <-> core/edit <-> core/indexing <-> core/indexing/chunk <-> core/indexing/docs <-> core/llm <-> core/llm/llms <-> core/llm/rules <-> core/llm/templates <-> core/llm/templates/edit <-> core/llm/utils <-> core/nextEdit <-> core/promptFiles <-> core/tools <-> core/util",
+   "title": "34 modules import each other; 15 imports go against the layers",
+   "at": "core/autocomplete/snippets/getAllSnippets.ts",
+   "notes": [
+    "upward import: core/autocomplete/snippets/getAllSnippets.ts -> core/autocomplete/util/openedFilesLruCache.ts",
+    "upward import: core/config/yaml/loadYaml.ts -> core/context/mcp/json/loadJsonMcpConfigs.ts",
+    "upward import: core/context/providers/DocsContextProvider.ts -> core/indexing/docs/DocsService.ts",
+    "upward import: core/indexing/LanceDbIndex.ts -> core/config/util.ts",
+    "upward import: core/llm/index.ts -> core/tools/applyToolOverrides.ts",
+    "upward import: core/llm/llms/Inception.ts -> core/nextEdit/constants.ts",
+    "upward import: core/util/historyUtils.ts -> core/autocomplete/constants/AutocompleteLanguageInfo.ts",
+    "upward import: core/util/generateRepoMap.ts -> core/llm/countTokens.ts",
+    "upward import: core/context/providers/CodebaseContextProvider.ts -> core/context/retrieval/retrieval.ts",
+    "upward import: core/context/providers/FolderContextProvider.ts -> core/context/retrieval/retrieval.ts",
+    "upward import: core/util/generateRepoMap.ts -> core/indexing/CodeSnippetsIndex.ts",
+    "upward import: core/util/generateRepoMap.ts -> core/indexing/walkDir.ts"
+   ],
+   "body": [
+    "layers, lowest first: core/util ◀ core/autocomplete/constants ◀ core/context/mcp ◀ core/continueServer/stubs ◀ core/data ◀ core/diff ◀ core/autocomplete/filtering/streamTransforms ◀ core/autocomplete/generation ◀ core/autocomplete/postprocessing ◀ core/llm/templates ◀ core/llm/templates/edit ◀ core/llm/utils ◀ core/llm/rules ◀ core/llm ◀ core/edit ◀ core/indexing/chunk ◀ core/tools ◀ core/indexing ◀ core/autocomplete/prefiltering ◀ core/commands/slash/built-in-legacy ◀ core/promptFiles ◀ core/commands/slash ◀ core/context/providers ◀ core/autocomplete/snippets ◀ core/autocomplete/context ◀ core/autocomplete/templating ◀ core/autocomplete/util ◀ core/llm/llms ◀ core/nextEdit ◀ core/config/yaml ◀ core/context/mcp/json ◀ core/config ◀ core/indexing/docs ◀ core/context/retrieval"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "extensions/cli/src/auth <-> extensions/cli/src/hooks <-> extensions/cli/src/permissions <-> extensions/cli/src/services <-> extensions/cli/src/stream <-> extensions/cli/src/subagent <-> extensions/cli/src/telemetry <-> extensions/cli/src/tools <-> extensions/cli/src/util",
+   "title": "9 modules import each other; 9 imports go against the layers",
+   "at": "extensions/cli/src/services/index.ts",
+   "notes": [
+    "upward import: extensions/cli/src/services/index.ts -> extensions/cli/src/hooks/HookService.ts",
+    "upward import: extensions/cli/src/subagent/executor.ts -> extensions/cli/src/stream/streamChatResponse.ts",
+    "upward import: extensions/cli/src/util/exit.ts -> extensions/cli/src/services/BackgroundJobService.ts",
+    "upward import: extensions/cli/src/util/exit.ts -> extensions/cli/src/telemetry/telemetryService.ts",
+    "upward import: extensions/cli/src/services/ToolPermissionService.ts -> extensions/cli/src/tools/builtInToolNames.ts",
+    "upward import: extensions/cli/src/services/index.ts -> extensions/cli/src/tools/toolsConfig.ts",
+    "upward import: extensions/cli/src/services/ToolPermissionService.ts -> extensions/cli/src/permissions/permissionsYamlLoader.ts",
+    "upward import: extensions/cli/src/services/ToolPermissionService.ts -> extensions/cli/src/permissions/precedenceResolver.ts",
+    "upward import: extensions/cli/src/services/ToolPermissionService.ts -> extensions/cli/src/permissions/defaultPolicies.ts"
+   ],
+   "body": [
+    "layers, lowest first: extensions/cli/src/util ◀ extensions/cli/src/auth ◀ extensions/cli/src/telemetry ◀ extensions/cli/src/services ◀ extensions/cli/src/hooks ◀ extensions/cli/src/subagent ◀ extensions/cli/src/tools ◀ extensions/cli/src/permissions ◀ extensions/cli/src/stream"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "extensions/cli/src/commands <-> extensions/cli/src/ui",
+   "title": "2 modules import each other; 2 imports go against the layers",
+   "at": "extensions/cli/src/commands/chat.ts",
+   "notes": [
+    "upward import: extensions/cli/src/commands/chat.ts -> extensions/cli/src/ui/index.ts",
+    "upward import: extensions/cli/src/commands/ls.ts -> extensions/cli/src/ui/SessionSelector.tsx"
+   ],
+   "body": [
+    "layers, lowest first: extensions/cli/src/commands ◀ extensions/cli/src/ui"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "extensions/cli/src/ui/components <-> extensions/cli/src/ui/hooks",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "extensions/cli/src/ui/hooks/useMessageRenderer.tsx",
+   "notes": [
+    "upward import: extensions/cli/src/ui/hooks/useMessageRenderer.tsx -> extensions/cli/src/ui/components/MemoizedMessage.tsx"
+   ],
+   "body": [
+    "layers, lowest first: extensions/cli/src/ui/hooks ◀ extensions/cli/src/ui/components"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "extensions/vscode/src/activation <-> extensions/vscode/src/autocomplete <-> extensions/vscode/src/diff/vertical <-> extensions/vscode/src/extension <-> extensions/vscode/src/quickEdit <-> extensions/vscode/src/util",
+   "title": "6 modules import each other; 4 imports go against the layers",
+   "at": "extensions/vscode/src/activation/activate.ts",
+   "notes": [
+    "upward import: extensions/vscode/src/activation/activate.ts -> extensions/vscode/src/extension/VsCodeExtension.ts",
+    "upward import: extensions/vscode/src/diff/vertical/manager.ts -> extensions/vscode/src/extension/EditOutcomeTracker.ts",
+    "upward import: extensions/vscode/src/util/ideUtils.ts -> extensions/vscode/src/extension/VsCodeExtension.ts",
+    "upward import: extensions/vscode/src/util/expandSnippet.ts -> extensions/vscode/src/autocomplete/lsp.ts"
+   ],
+   "body": [
+    "layers, lowest first: extensions/vscode/src/util ◀ extensions/vscode/src/quickEdit ◀ extensions/vscode/src/activation ◀ extensions/vscode/src/autocomplete ◀ extensions/vscode/src/diff/vertical ◀ extensions/vscode/src/extension"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "gui/src/components <-> gui/src/components/ConversationStarters <-> gui/src/components/History <-> gui/src/components/ModeSelect <-> gui/src/components/OnboardingCard <-> gui/src/components/StepContainer <-> gui/src/components/StyledMarkdownPreview <-> gui/src/components/StyledMarkdownPreview/StepContainerPreToolbar <-> gui/src/components/TabBar <-> gui/src/components/UnifiedTerminal <-> gui/src/components/config <-> gui/src/components/dialogs <-> gui/src/components/find <-> gui/src/components/gui <-> gui/src/components/mainInput <-> gui/src/components/mainInput/AtMentionDropdown <-> gui/src/components/mainInput/Lump <-> gui/src/components/mainInput/TipTapEditor <-> gui/src/components/mainInput/TipTapEditor/utils <-> gui/src/components/mainInput/belowMainInput <-> gui/src/components/mainInput/util <-> gui/src/components/modelSelection <-> gui/src/components/ui <-> gui/src/context <-> gui/src/forms <-> gui/src/hooks <-> gui/src/pages/AddNewModel/configs <-> gui/src/pages/config/sections/docs <-> gui/src/pages/gui <-> gui/src/pages/gui/ToolCallDiv <-> gui/src/redux <-> gui/src/redux/selectors <-> gui/src/redux/slices <-> gui/src/redux/thunks <-> gui/src/redux/util <-> gui/src/styles <-> gui/src/util <-> gui/src/util/clientTools",
+   "title": "38 modules import each other; 41 imports go against the layers",
+   "at": "gui/src/components/StyledMarkdownPreview/StepContainerPreToolbar/index.tsx",
+   "notes": [
+    "upward import: gui/src/components/StyledMarkdownPreview/StepContainerPreToolbar/index.tsx -> gui/src/pages/gui/ToolCallDiv/utils.tsx",
+    "upward import: gui/src/components/StyledMarkdownPreview/StepContainerPreToolbar/index.tsx -> gui/src/redux/selectors/selectToolCalls.ts",
+    "upward import: gui/src/components/dialogs/AddDocsDialog.tsx -> gui/src/pages/config/sections/docs/DocsIndexingPeeks.tsx",
+    "upward import: gui/src/components/gui/CopyIconButton.tsx -> gui/src/hooks/useCopy.tsx",
+    "upward import: gui/src/components/modelSelection/ModelCard.tsx -> gui/src/pages/AddNewModel/configs/providers.ts",
+    "upward import: gui/src/components/modelSelection/ModelSelect.tsx -> gui/src/forms/AddModelForm.tsx",
+    "upward import: gui/src/context/SubmenuContextProviders.tsx -> gui/src/redux/selectors/index.ts",
+    "upward import: gui/src/context/VscTheme.tsx -> gui/src/styles/utils.ts",
+    "upward import: gui/src/hooks/ParallelListeners.tsx -> gui/src/styles/theme.ts",
+    "upward import: gui/src/pages/gui/ToolCallDiv/FindAndReplace.tsx -> gui/src/redux/selectors/selectToolCalls.ts",
+    "upward import: gui/src/redux/slices/uiSlice.ts -> gui/src/components/OnboardingCard/index.ts",
+    "upward import: gui/src/redux/slices/sessionSlice.ts -> gui/src/pages/gui/ToolCallDiv/utils.tsx"
+   ],
+   "body": [
+    "layers, lowest first: gui/src/redux/slices ◀ gui/src/util ◀ gui/src/components/mainInput/util ◀ gui/src/context ◀ gui/src/components/mainInput/Lump ◀ gui/src/redux ◀ gui/src/components/OnboardingCard ◀ gui/src/components/gui ◀ gui/src/components/config ◀ gui/src/components/find ◀ gui/src/components/ui ◀ gui/src/redux/thunks ◀ gui/src/util/clientTools ◀ gui/src/hooks ◀ gui/src/components/StyledMarkdownPreview ◀ gui/src/components/mainInput/TipTapEditor ◀ gui/src/components/StyledMarkdownPreview/StepContainerPreToolbar ◀ gui/src/components/UnifiedTerminal ◀ gui/src/components ◀ gui/src/styles ◀ gui/src/components/modelSelection ◀ gui/src/pages/AddNewModel/configs ◀ gui/src/forms ◀ gui/src/components/dialogs ◀ gui/src/components/mainInput/AtMentionDropdown ◀ gui/src/components/mainInput/belowMainInput ◀ gui/src/pages/config/sections/docs ◀ gui/src/pages/gui/ToolCallDiv ◀ gui/src/redux/util ◀ gui/src/redux/selectors ◀ gui/src/components/ModeSelect ◀ gui/src/components/mainInput ◀ gui/src/components/TabBar ◀ gui/src/components/StepContainer ◀ gui/src/components/History ◀ gui/src/components/ConversationStarters ◀ gui/src/pages/gui ◀ gui/src/components/mainInput/TipTapEditor/utils"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "gui/src/pages/gui/ToolCallDiv/index.tsx#ToolCallDiv.historyIndex",
+   "title": "`historyIndex` passes through 3 components that never use it",
+   "at": "gui/src/pages/gui/ToolCallDiv/index.tsx:87",
+   "notes": [
+    "gui/src/pages/gui/ToolCallDiv/index.tsx:87: ToolCallDiv only hands `historyIndex` down",
+    "gui/src/pages/gui/ToolCallDiv/FunctionSpecificToolCallDiv.tsx:26: FunctionSpecificToolCallDiv only hands `historyIndex` down",
+    "gui/src/pages/gui/ToolCallDiv/CreateFile.tsx:22: CreateFile only hands `historyIndex` down"
+   ],
+   "body": [
+    "ToolCallDiv ━▶ FunctionSpecificToolCallDiv ━▶ CreateFile ━▶ StyledMarkdownPreview"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "extensions/cli/src/services/index.ts",
+   "title": "`extensions/cli/src/services/index.ts` has 3 functions that only pass their arguments on",
+   "at": "extensions/cli/src/services/index.ts:327",
+   "notes": [
+    "extensions/cli/src/services/index.ts:327: getService ━▶ serviceContainer.get (extensions/cli/src/services/ServiceContainer.ts)",
+    "extensions/cli/src/services/index.ts:334: getServiceSync ━▶ serviceContainer.getSync (extensions/cli/src/services/ServiceContainer.ts)",
+    "extensions/cli/src/services/index.ts:341: reloadService ━▶ serviceContainer.reload (extensions/cli/src/services/ServiceContainer.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "core/context/providers/DocsContextProvider.ts#DocsContextProvider ~ core/indexing/docs/DocsService.ts#DocsService",
+   "title": "`DocsService` and `DocsContextProvider` know each other",
+   "at": "core/indexing/docs/DocsService.ts:1025",
+   "notes": [
+    "core/indexing/docs/DocsService.ts:1025: DocsService uses DocsContextProvider",
+    "core/context/providers/DocsContextProvider.ts:31: DocsContextProvider uses DocsService"
+   ],
+   "body": [
+    "DocsService (core/indexing/docs/DocsService.ts) ◀━━▶ DocsContextProvider (core/context/providers/DocsContextProvider.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "core/core.ts#Core ~ core/data/log.ts#DataLogger",
+   "title": "`DataLogger` and `Core` know each other",
+   "at": "core/data/log.ts:62",
+   "notes": [
+    "core/data/log.ts:62: DataLogger uses Core",
+    "core/core.ts:198: Core uses DataLogger"
+   ],
+   "body": [
+    "DataLogger (core/data/log.ts) ◀━━▶ Core (core/core.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "core/nextEdit/NextEditPrefetchQueue.ts#PrefetchQueue ~ core/nextEdit/NextEditProvider.ts#NextEditProvider",
+   "title": "`NextEditProvider` and `PrefetchQueue` know each other",
+   "at": "core/nextEdit/NextEditProvider.ts:223",
+   "notes": [
+    "core/nextEdit/NextEditProvider.ts:223: NextEditProvider uses PrefetchQueue",
+    "core/nextEdit/NextEditPrefetchQueue.ts:79: PrefetchQueue uses NextEditProvider"
+   ],
+   "body": [
+    "NextEditProvider (core/nextEdit/NextEditProvider.ts) ◀━━▶ PrefetchQueue (core/nextEdit/NextEditPrefetchQueue.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "extensions/vscode/src/activation/JumpManager.ts#JumpManager ~ extensions/vscode/src/activation/SelectionChangeManager.ts#SelectionChangeManager",
+   "title": "`SelectionChangeManager` and `JumpManager` know each other",
+   "at": "extensions/vscode/src/activation/SelectionChangeManager.ts:315",
+   "notes": [
+    "extensions/vscode/src/activation/SelectionChangeManager.ts:315: SelectionChangeManager uses JumpManager",
+    "extensions/vscode/src/activation/JumpManager.ts:444: JumpManager uses SelectionChangeManager"
+   ],
+   "body": [
+    "SelectionChangeManager (extensions/vscode/src/activation/SelectionChangeManager.ts) ◀━━▶ JumpManager (extensions/vscode/src/activation/JumpManager.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "extensions/vscode/src/activation/NextEditWindowManager.ts#NextEditWindowManager ~ extensions/vscode/src/activation/SelectionChangeManager.ts#SelectionChangeManager",
+   "title": "`NextEditWindowManager` and `SelectionChangeManager` know each other",
+   "at": "extensions/vscode/src/activation/NextEditWindowManager.ts:999",
+   "notes": [
+    "extensions/vscode/src/activation/NextEditWindowManager.ts:999: NextEditWindowManager uses SelectionChangeManager",
+    "extensions/vscode/src/activation/SelectionChangeManager.ts:313: SelectionChangeManager uses NextEditWindowManager"
+   ],
+   "body": [
+    "NextEditWindowManager (extensions/vscode/src/activation/NextEditWindowManager.ts) ◀━━▶ SelectionChangeManager (extensions/vscode/src/activation/SelectionChangeManager.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "extensions/vscode/src/extension/VsCodeExtension.ts#VsCodeExtension ~ extensions/vscode/src/util/ideUtils.ts#VsCodeIdeUtils",
+   "title": "`VsCodeExtension` and `VsCodeIdeUtils` know each other",
+   "at": "extensions/vscode/src/extension/VsCodeExtension.ts:182",
+   "notes": [
+    "extensions/vscode/src/extension/VsCodeExtension.ts:182: VsCodeExtension uses VsCodeIdeUtils",
+    "extensions/vscode/src/util/ideUtils.ts:236: VsCodeIdeUtils uses VsCodeExtension"
+   ],
+   "body": [
+    "VsCodeExtension (extensions/vscode/src/extension/VsCodeExtension.ts) ◀━━▶ VsCodeIdeUtils (extensions/vscode/src/util/ideUtils.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "core/llm/llms",
+   "title": "`core/llm/llms/` is wide: it holds 68 files and directories, more than 40",
+   "at": "core/llm/llms/Anthropic.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "core/util",
+   "title": "`core/util/` is wide: it holds 46 files and directories, more than 40",
+   "at": "core/util/GlobalContext.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

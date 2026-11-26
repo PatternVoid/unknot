@@ -1,0 +1,74 @@
+{
+ "repo": "winfunc/opcode",
+ "stars": 22467,
+ "sizeKb": 3349,
+ "created": "2025-06-19",
+ "pushed": "2026-11-06",
+ "desc": "A powerful GUI app and Toolkit for Claude Code - Create custom agents, manage interactive Claude Code sessions, run secure background agents",
+ "measuredAt": "2026-11-26T08:36:15.839Z",
+ "commit": "c24004d3bbc910bd30b49d402daec254dac26ab2",
+ "seconds": 2.1,
+ "files": 125,
+ "findings": [
+  {
+   "rule": "import-cycle",
+   "key": "src/components/AgentRunsList.tsx <-> src/components/CCAgents.tsx",
+   "title": "2 files import each other",
+   "at": "src/components/AgentRunsList.tsx",
+   "notes": [
+    "src/components/AgentRunsList.tsx imports src/components/CCAgents.tsx",
+    "src/components/CCAgents.tsx imports src/components/AgentRunsList.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/lib/analytics/index.ts <-> src/lib/analytics/resourceMonitor.ts",
+   "title": "2 files import each other",
+   "at": "src/lib/analytics/index.ts",
+   "notes": [
+    "src/lib/analytics/index.ts imports src/lib/analytics/resourceMonitor.ts",
+    "src/lib/analytics/resourceMonitor.ts imports src/lib/analytics/index.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/components/ClaudeCodeSession.tsx",
+   "title": "`src/components/ClaudeCodeSession.tsx` is long: it has 1634 lines, more than 1500",
+   "at": "src/components/ClaudeCodeSession.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/components/ToolWidgets.tsx",
+   "title": "`src/components/ToolWidgets.tsx` is long: it has 2651 lines, more than 1500",
+   "at": "src/components/ToolWidgets.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/lib/api.ts",
+   "title": "`src/lib/api.ts` is long: it has 1616 lines, more than 1500",
+   "at": "src/lib/api.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/components",
+   "title": "`src/components/` is wide: it holds 63 files and directories, more than 40",
+   "at": "src/components/AgentExecution.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

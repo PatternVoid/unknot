@@ -1,0 +1,182 @@
+{
+ "repo": "siteboon/claudecodeui",
+ "stars": 14774,
+ "sizeKb": 22333,
+ "created": "2025-06-25",
+ "pushed": "2026-11-25",
+ "desc": "Use Claude Code, OpenCode, Cursor CLI, and Codex on mobile and web with CloudCLI (aka Claude Code UI). CloudCLI is a free open source webui/",
+ "measuredAt": "2026-11-26T08:44:13.324Z",
+ "commit": "a2b485238f1dec58e82e339ce0b0f5eb2fbc169c",
+ "seconds": 3.6,
+ "files": 647,
+ "findings": [
+  {
+   "rule": "import-cycle",
+   "key": "server/modules/projects/index.ts <-> server/modules/projects/services/projects-with-sessions-fetch.service.ts <-> server/modules/providers/index.ts <-> server/modules/providers/services/provider-runtime.service.ts <-> server/modules/providers/services/sessions-watcher.service.ts <-> server/modules/providers/services/sessions.service.ts <-> server/modules/providers/services/side-questions.service.ts <-> server/modules/websocket/index.ts <-> server/modules/websocket/services/chat-run-registry.service.ts <-> server/modules/websocket/services/chat-websocket.service.ts <-> server/modules/websocket/services/session-upsert-broadcast.service.ts <-> server/modules/websocket/services/shell-websocket.service.ts <-> server/modules/websocket/services/websocket-server.service.ts",
+   "title": "13 files import each other",
+   "at": "server/modules/projects/index.ts",
+   "notes": [
+    "server/modules/projects/index.ts imports server/modules/projects/services/projects-with-sessions-fetch.service.ts",
+    "server/modules/projects/services/projects-with-sessions-fetch.service.ts imports server/modules/websocket/index.ts",
+    "server/modules/websocket/index.ts imports server/modules/websocket/services/session-upsert-broadcast.service.ts",
+    "server/modules/websocket/services/session-upsert-broadcast.service.ts imports server/modules/projects/index.ts"
+   ],
+   "body": [
+    "in the cycle: server/modules/projects/index.ts, server/modules/projects/services/projects-with-sessions-fetch.service.ts, server/modules/providers/index.ts, server/modules/providers/services/provider-runtime.service.ts, server/modules/providers/services/sessions-watcher.service.ts, server/modules/providers/services/sessions.service.ts, server/modules/providers/services/side-questions.service.ts, and 6 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/modules/git/git.routes.ts",
+   "title": "`server/modules/git/git.routes.ts` is long: it has 1677 lines, more than 1500",
+   "at": "server/modules/git/git.routes.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/modules/providers/list/codex/codex-sessions.provider.ts",
+   "title": "`server/modules/providers/list/codex/codex-sessions.provider.ts` is long: it has 1990 lines, more than 1500",
+   "at": "server/modules/providers/list/codex/codex-sessions.provider.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/modules/chat/hooks/useChatComposerState.ts",
+   "title": "`src/modules/chat/hooks/useChatComposerState.ts` is long: it has 1814 lines, more than 1500",
+   "at": "src/modules/chat/hooks/useChatComposerState.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/modules/auth <-> src/modules/chat <-> src/modules/code-editor <-> src/modules/command-palette <-> src/modules/onboarding <-> src/modules/prd-editor <-> src/modules/provider-auth <-> src/modules/shell <-> src/modules/standalone-shell <-> src/modules/task-master <-> src/shared/context <-> src/shared/ui",
+   "title": "12 modules import each other; 1 import goes against the layers",
+   "at": "src/shared/context/WebSocketContext.tsx",
+   "notes": [
+    "upward import: src/shared/context/WebSocketContext.tsx -> src/modules/auth/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/shared/context ◀ src/shared/ui ◀ src/modules/command-palette ◀ src/modules/code-editor ◀ src/modules/prd-editor ◀ src/modules/task-master ◀ src/modules/chat ◀ src/modules/shell ◀ src/modules/standalone-shell ◀ src/modules/provider-auth ◀ src/modules/onboarding ◀ src/modules/auth"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/modules/chat/composer <-> src/modules/chat/export <-> src/modules/chat/hooks <-> src/modules/chat/tools <-> src/modules/chat/transcript <-> src/modules/chat/utils",
+   "title": "6 modules import each other; 4 imports go against the layers",
+   "at": "src/modules/chat/composer/ComposerAttachment.tsx",
+   "notes": [
+    "upward import: src/modules/chat/composer/ComposerAttachment.tsx -> src/modules/chat/transcript/ChatMessageImages.tsx",
+    "upward import: src/modules/chat/tools/ToolErrorDisplay.tsx -> src/modules/chat/transcript/Markdown.tsx",
+    "upward import: src/modules/chat/utils/chatExport.ts -> src/modules/chat/export/buildTranscriptHtml.tsx",
+    "upward import: src/modules/chat/utils/chatExport.ts -> src/modules/chat/export/buildTranscriptMarkdown.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/modules/chat/utils ◀ src/modules/chat/hooks ◀ src/modules/chat/tools ◀ src/modules/chat/composer ◀ src/modules/chat/transcript ◀ src/modules/chat/export"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/modules/chat/tools/WorkflowPanel.tsx#WorkflowPanel.selectedProject",
+   "title": "`selectedProject` passes through 4 components that never use it",
+   "at": "src/modules/chat/tools/WorkflowPanel.tsx:517",
+   "notes": [
+    "src/modules/chat/tools/WorkflowPanel.tsx:517: WorkflowPanel only hands `selectedProject` down",
+    "src/modules/chat/tools/WorkflowPanel.tsx:361: WorkflowAgentRowView only hands `selectedProject` down",
+    "src/modules/chat/tools/WorkflowPanel.tsx:277: WorkflowAgentTimeline only hands `selectedProject` down",
+    "src/modules/chat/tools/SubagentTimeline.tsx:86: SubagentTimeline only hands `selectedProject` down"
+   ],
+   "body": [
+    "WorkflowPanel ━▶ WorkflowAgentRowView ━▶ WorkflowAgentTimeline ━▶ SubagentTimeline ━▶ ToolRenderer"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/modules/chat/transcript/MessageComponent.tsx#MessageComponent.createDiff",
+   "title": "`createDiff` passes through 5 components that never use it",
+   "at": "src/modules/chat/transcript/MessageComponent.tsx:339",
+   "notes": [
+    "src/modules/chat/transcript/MessageComponent.tsx:339: MessageComponent only hands `createDiff` down",
+    "src/modules/chat/tools/WorkflowPanel.tsx:516: WorkflowPanel only hands `createDiff` down",
+    "src/modules/chat/tools/WorkflowPanel.tsx:360: WorkflowAgentRowView only hands `createDiff` down",
+    "src/modules/chat/tools/WorkflowPanel.tsx:276: WorkflowAgentTimeline only hands `createDiff` down",
+    "src/modules/chat/tools/SubagentTimeline.tsx:85: SubagentTimeline only hands `createDiff` down"
+   ],
+   "body": [
+    "MessageComponent ━▶ WorkflowPanel ━▶ WorkflowAgentRowView ━▶ WorkflowAgentTimeline ━▶ SubagentTimeline ━▶ ToolRenderer"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/modules/chat/transcript/ToolGroupContainer.tsx#ToolGroupContainer.onFileOpen",
+   "title": "`onFileOpen` passes through 6 components that never use it",
+   "at": "src/modules/chat/transcript/ToolGroupContainer.tsx:152",
+   "notes": [
+    "src/modules/chat/transcript/ToolGroupContainer.tsx:152: ToolGroupContainer only hands `onFileOpen` down",
+    "src/modules/chat/transcript/MessageComponent.tsx:338: MessageComponent only hands `onFileOpen` down",
+    "src/modules/chat/tools/WorkflowPanel.tsx:515: WorkflowPanel only hands `onFileOpen` down",
+    "src/modules/chat/tools/WorkflowPanel.tsx:359: WorkflowAgentRowView only hands `onFileOpen` down",
+    "src/modules/chat/tools/WorkflowPanel.tsx:275: WorkflowAgentTimeline only hands `onFileOpen` down",
+    "src/modules/chat/tools/SubagentTimeline.tsx:84: SubagentTimeline only hands `onFileOpen` down"
+   ],
+   "body": [
+    "ToolGroupContainer ━▶ MessageComponent ━▶ WorkflowPanel ━▶ WorkflowAgentRowView ━▶ WorkflowAgentTimeline ━▶ SubagentTimeline ━▶ ToolRenderer"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/modules/file-tree/FileTreeBody.tsx#FileTreeBody.operationLoading",
+   "title": "`operationLoading` passes through 3 components that never use it",
+   "at": "src/modules/file-tree/FileTreeBody.tsx:118",
+   "notes": [
+    "src/modules/file-tree/FileTreeBody.tsx:118: FileTreeBody only hands `operationLoading` down",
+    "src/modules/file-tree/FileTreeList.tsx:91: FileTreeList only hands `operationLoading` down",
+    "src/modules/file-tree/FileTreeNode.tsx:154: FileTreeNode only hands `operationLoading` down"
+   ],
+   "body": [
+    "FileTreeBody ━▶ FileTreeList ━▶ FileTreeNode ━▶ Input"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/modules/file-tree/FileTreeBody.tsx#FileTreeBody.renameInputRef",
+   "title": "`renameInputRef` passes through 3 components that never use it",
+   "at": "src/modules/file-tree/FileTreeBody.tsx:117",
+   "notes": [
+    "src/modules/file-tree/FileTreeBody.tsx:117: FileTreeBody only hands `renameInputRef` down",
+    "src/modules/file-tree/FileTreeList.tsx:90: FileTreeList only hands `renameInputRef` down",
+    "src/modules/file-tree/FileTreeNode.tsx:139: FileTreeNode only hands `renameInputRef` down"
+   ],
+   "body": [
+    "FileTreeBody ━▶ FileTreeList ━▶ FileTreeNode ━▶ Input"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/modules/file-tree/FileTreeBody.tsx#FileTreeBody.renderFileIcon",
+   "title": "`renderFileIcon` passes through 3 components that never use it",
+   "at": "src/modules/file-tree/FileTreeBody.tsx:99",
+   "notes": [
+    "src/modules/file-tree/FileTreeBody.tsx:99: FileTreeBody only hands `renderFileIcon` down",
+    "src/modules/file-tree/FileTreeList.tsx:72: FileTreeList only hands `renderFileIcon` down",
+    "src/modules/file-tree/FileTreeNode.tsx:137: FileTreeNode only hands `renderFileIcon` down"
+   ],
+   "body": [
+    "FileTreeBody ━▶ FileTreeList ━▶ FileTreeNode ━▶ TreeItemIcon"
+   ],
+   "status": "new"
+  }
+ ]
+}

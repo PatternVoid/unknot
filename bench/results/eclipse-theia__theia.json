@@ -1,0 +1,1347 @@
+{
+ "repo": "eclipse-theia/theia",
+ "stars": 21793,
+ "sizeKb": 213807,
+ "created": "2017-02-24",
+ "pushed": "2026-11-26",
+ "desc": "Eclipse Theia is an open-source platform for building custom IDEs and tools for browser and desktop. It includes Theia AI, the vendor-neutra",
+ "measuredAt": "2026-11-26T08:36:46.756Z",
+ "commit": "4f8c4094892dabc1530d23ea94eb7b525acfa28a",
+ "seconds": 31.2,
+ "files": 2842,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "packages/ai-chat-ui/src/browser/chat-find/chat-find-widget.tsx#ChatFindWidget.fallbackFocusTarget",
+   "title": "`ChatFindWidget.fallbackFocusTarget` is changed outside `ChatFindWidget`: 1 file in 1 module",
+   "at": "packages/ai-chat-ui/src/browser/chat-find/chat-find-widget.tsx:57",
+   "notes": [
+    "packages/ai-chat-ui/src/browser/chat-tree-view/chat-view-tree-widget.tsx:236"
+   ],
+   "body": [
+    "ChatFindWidget.fallbackFocusTarget ◀━ packages/ai-chat-ui/src/browser/chat-tree-view"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/ai-chat/src/common/parsed-chat-request.ts#ParsedChatRequestVariablePart.resolution",
+   "title": "`ParsedChatRequestVariablePart.resolution` is changed outside `ParsedChatRequestVariablePart`: 2 files in 1 module",
+   "at": "packages/ai-chat/src/common/parsed-chat-request.ts:97",
+   "notes": [
+    "packages/ai-chat/src/common/chat-model.ts:2071",
+    "packages/ai-chat/src/common/chat-request-parser.ts:100"
+   ],
+   "body": [
+    "ParsedChatRequestVariablePart.resolution ◀━ packages/ai-chat/src/common"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/ai-ollama/src/node/ollama-language-model.ts#OllamaModel.status",
+   "title": "`OllamaModel.status` is changed outside `OllamaModel`: 1 file in 1 module",
+   "at": "packages/ai-ollama/src/node/ollama-language-model.ts:77",
+   "notes": [
+    "packages/ai-ollama/src/node/ollama-language-models-manager-impl.ts:103"
+   ],
+   "body": [
+    "OllamaModel.status ◀━ packages/ai-ollama/src/node",
+    "kept: id, proxy, reasoningSupport"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/core/src/browser/shell/tab-bars.ts#TabBarRenderer.contextMenuPath",
+   "title": "`TabBarRenderer.contextMenuPath` is changed outside `TabBarRenderer`: 2 files in 1 module",
+   "at": "packages/core/src/browser/shell/tab-bars.ts:97",
+   "notes": [
+    "packages/core/src/browser/shell/side-panel-handler.ts:175",
+    "packages/core/src/browser/shell/application-shell.ts:157"
+   ],
+   "body": [
+    "TabBarRenderer.contextMenuPath ◀━ packages/core/src/browser/shell"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/core/src/browser/shell/tab-bars.ts#ToolbarAwareTabBar.nativeTabDragService",
+   "title": "`ToolbarAwareTabBar.nativeTabDragService` is changed outside `ToolbarAwareTabBar`: 1 file in 1 module",
+   "at": "packages/core/src/browser/shell/tab-bars.ts:1311",
+   "notes": [
+    "packages/core/src/browser/shell/application-shell.ts:156"
+   ],
+   "body": [
+    "ToolbarAwareTabBar.nativeTabDragService ◀━ packages/core/src/browser/shell"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/core/src/browser/window/secondary-window-service.ts#SecondaryWindowRootWidget.defaultRestoreArea",
+   "title": "`SecondaryWindowRootWidget.defaultRestoreArea` is changed outside `SecondaryWindowRootWidget`: 1 file in 1 module",
+   "at": "packages/core/src/browser/window/secondary-window-service.ts:24",
+   "notes": [
+    "packages/core/src/browser/secondary-window-handler.ts:275"
+   ],
+   "body": [
+    "SecondaryWindowRootWidget.defaultRestoreArea ◀━ packages/core/src/browser",
+    "kept: secondaryWindow, widgets"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/core/src/electron-browser/menu/electron-main-menu-factory.ts#ElectronMainMenuFactory.titleBarStyle",
+   "title": "`ElectronMainMenuFactory.titleBarStyle` is changed outside `ElectronMainMenuFactory`: 1 file in 1 module",
+   "at": "packages/core/src/electron-browser/menu/electron-main-menu-factory.ts:98",
+   "notes": [
+    "packages/core/src/electron-browser/menu/electron-menu-contribution.ts:161"
+   ],
+   "body": [
+    "ElectronMainMenuFactory.titleBarStyle ◀━ packages/core/src/electron-browser/menu",
+    "kept: setMenuBar"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/dev-container/src/electron-node/remote-docker-container-connection.ts#RemoteDockerContainerConnection.localPort",
+   "title": "`RemoteDockerContainerConnection.localPort` is changed outside `RemoteDockerContainerConnection`: 1 file in 1 module",
+   "at": "packages/dev-container/src/electron-node/remote-docker-container-connection.ts:44",
+   "notes": [
+    "packages/dev-container/src/electron-node/remote-container-connection-provider.ts:430"
+   ],
+   "body": [
+    "RemoteDockerContainerConnection.localPort ◀━ packages/dev-container/src/electron-node",
+    "also changed outside: remoteSetupResult",
+    "kept: id, name, type, remotePort, docker, container, onDidDisconnect"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/dev-container/src/electron-node/remote-docker-container-connection.ts#RemoteDockerContainerConnection.remoteSetupResult",
+   "title": "`RemoteDockerContainerConnection.remoteSetupResult` is changed outside `RemoteDockerContainerConnection`: 1 file in 1 module",
+   "at": "packages/dev-container/src/electron-node/remote-docker-container-connection.ts:50",
+   "notes": [
+    "packages/dev-container/src/electron-node/remote-container-connection-provider.ts:409"
+   ],
+   "body": [
+    "RemoteDockerContainerConnection.remoteSetupResult ◀━ packages/dev-container/src/electron-node",
+    "also changed outside: localPort",
+    "kept: id, name, type, remotePort, docker, container, onDidDisconnect"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/monaco/src/browser/monaco-editor-model.ts#MonacoEditorModel.suppressOpenEditorWhenDirty",
+   "title": "`MonacoEditorModel.suppressOpenEditorWhenDirty` is changed outside `MonacoEditorModel`: 1 file in 1 module",
+   "at": "packages/monaco/src/browser/monaco-editor-model.ts:64",
+   "notes": [
+    "packages/monaco/src/browser/monaco-editor-provider.ts:366"
+   ],
+   "body": [
+    "MonacoEditorModel.suppressOpenEditorWhenDirty ◀━ packages/monaco/src/browser",
+    "kept: lineNumbersMinChars"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/notebook/src/browser/view-model/notebook-view-model.ts#NotebookViewModel.selectedCell",
+   "title": "`NotebookViewModel.selectedCell` is changed outside `NotebookViewModel`: 1 file in 1 module",
+   "at": "packages/notebook/src/browser/view-model/notebook-view-model.ts:38",
+   "notes": [
+    "packages/notebook/src/browser/notebook-editor-widget.tsx:246"
+   ],
+   "body": [
+    "NotebookViewModel.selectedCell ◀━ packages/notebook/src/browser"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/plugin-ext/src/main/browser/plugin-terminal-registry.ts#PluginTerminalRegistry.startCallback",
+   "title": "`PluginTerminalRegistry.startCallback` is changed outside `PluginTerminalRegistry`: 1 file in 1 module",
+   "at": "packages/plugin-ext/src/main/browser/plugin-terminal-registry.ts:23",
+   "notes": [
+    "packages/plugin-ext/src/main/browser/terminal-main.ts:78"
+   ],
+   "body": [
+    "PluginTerminalRegistry.startCallback ◀━ packages/plugin-ext/src/main/browser"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/plugin-ext/src/main/browser/view/plugin-view-widget.ts#PluginViewWidget.currentViewContainerId",
+   "title": "`PluginViewWidget.currentViewContainerId` is changed outside `PluginViewWidget`: 1 file in 1 module",
+   "at": "packages/plugin-ext/src/main/browser/view/plugin-view-widget.ts:37",
+   "notes": [
+    "packages/plugin-ext/src/main/browser/view/plugin-view-registry.ts:908"
+   ],
+   "body": [
+    "PluginViewWidget.currentViewContainerId ◀━ packages/plugin-ext/src/main/browser/view"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/plugin-ext/src/main/browser/webview/webview.ts#WebviewWidget.options",
+   "title": "`WebviewWidget.options` is changed outside `WebviewWidget`: 2 files in 2 modules",
+   "at": "packages/plugin-ext/src/main/browser/webview/webview.ts:193",
+   "notes": [
+    "packages/plugin-ext/src/main/browser/webview-views/webview-views-main.ts:86",
+    "packages/plugin-ext/src/main/browser/custom-editors/custom-editors-main.ts:115"
+   ],
+   "body": [
+    "WebviewWidget.options ◀━ packages/plugin-ext/src/main/browser/webview-views, packages/plugin-ext/src/main/browser/custom-editors",
+    "also changed outside: viewState",
+    "kept: viewType, isExtractable"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/plugin-ext/src/main/browser/webview/webview.ts#WebviewWidget.viewState",
+   "title": "`WebviewWidget.viewState` is changed outside `WebviewWidget`: 1 file in 1 module",
+   "at": "packages/plugin-ext/src/main/browser/webview/webview.ts:174",
+   "notes": [
+    "packages/plugin-ext/src/main/browser/webviews-main.ts:259"
+   ],
+   "body": [
+    "WebviewWidget.viewState ◀━ packages/plugin-ext/src/main/browser",
+    "also changed outside: options",
+    "kept: viewType, isExtractable"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/plugin-ext/src/plugin/types-impl.ts#CallHierarchyItem._itemId",
+   "title": "`CallHierarchyItem._itemId` is changed outside `CallHierarchyItem`: 1 file in 1 module",
+   "at": "packages/plugin-ext/src/plugin/types-impl.ts:3238",
+   "notes": [
+    "packages/plugin-ext/src/plugin/type-converters.ts:874"
+   ],
+   "body": [
+    "CallHierarchyItem._itemId ◀━ packages/plugin-ext/src/plugin",
+    "also changed outside: tags, _sessionId",
+    "kept: kind, name, detail, uri, range, selectionRange"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/plugin-ext/src/plugin/types-impl.ts#CallHierarchyItem._sessionId",
+   "title": "`CallHierarchyItem._sessionId` is changed outside `CallHierarchyItem`: 1 file in 1 module",
+   "at": "packages/plugin-ext/src/plugin/types-impl.ts:3237",
+   "notes": [
+    "packages/plugin-ext/src/plugin/type-converters.ts:875"
+   ],
+   "body": [
+    "CallHierarchyItem._sessionId ◀━ packages/plugin-ext/src/plugin",
+    "also changed outside: tags, _itemId",
+    "kept: kind, name, detail, uri, range, selectionRange"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/plugin-ext/src/plugin/types-impl.ts#CallHierarchyItem.tags",
+   "title": "`CallHierarchyItem.tags` is changed outside `CallHierarchyItem`: 1 file in 1 module",
+   "at": "packages/plugin-ext/src/plugin/types-impl.ts:3246",
+   "notes": [
+    "packages/plugin-ext/src/plugin/type-converters.ts:873"
+   ],
+   "body": [
+    "CallHierarchyItem.tags ◀━ packages/plugin-ext/src/plugin",
+    "also changed outside: _itemId, _sessionId",
+    "kept: kind, name, detail, uri, range, selectionRange"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/plugin-ext/src/plugin/types-impl.ts#TypeHierarchyItem._itemId",
+   "title": "`TypeHierarchyItem._itemId` is changed outside `TypeHierarchyItem`: 1 file in 1 module",
+   "at": "packages/plugin-ext/src/plugin/types-impl.ts:3299",
+   "notes": [
+    "packages/plugin-ext/src/plugin/type-converters.ts:914"
+   ],
+   "body": [
+    "TypeHierarchyItem._itemId ◀━ packages/plugin-ext/src/plugin",
+    "also changed outside: tags, _sessionId",
+    "kept: kind, name, detail, uri, range, selectionRange"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/plugin-ext/src/plugin/types-impl.ts#TypeHierarchyItem._sessionId",
+   "title": "`TypeHierarchyItem._sessionId` is changed outside `TypeHierarchyItem`: 1 file in 1 module",
+   "at": "packages/plugin-ext/src/plugin/types-impl.ts:3298",
+   "notes": [
+    "packages/plugin-ext/src/plugin/type-converters.ts:915"
+   ],
+   "body": [
+    "TypeHierarchyItem._sessionId ◀━ packages/plugin-ext/src/plugin",
+    "also changed outside: tags, _itemId",
+    "kept: kind, name, detail, uri, range, selectionRange"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/plugin-ext/src/plugin/types-impl.ts#TypeHierarchyItem.tags",
+   "title": "`TypeHierarchyItem.tags` is changed outside `TypeHierarchyItem`: 1 file in 1 module",
+   "at": "packages/plugin-ext/src/plugin/types-impl.ts:3302",
+   "notes": [
+    "packages/plugin-ext/src/plugin/type-converters.ts:913"
+   ],
+   "body": [
+    "TypeHierarchyItem.tags ◀━ packages/plugin-ext/src/plugin",
+    "also changed outside: _itemId, _sessionId",
+    "kept: kind, name, detail, uri, range, selectionRange"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/typehierarchy/src/browser/tree/typehierarchy-tree.ts#TypeHierarchyTree.provider",
+   "title": "`TypeHierarchyTree.provider` is changed outside `TypeHierarchyTree`: 1 file in 1 module",
+   "at": "packages/typehierarchy/src/browser/tree/typehierarchy-tree.ts:30",
+   "notes": [
+    "packages/typehierarchy/src/browser/tree/typehierarchy-tree-model.ts:38"
+   ],
+   "body": [
+    "TypeHierarchyTree.provider ◀━ packages/typehierarchy/src/browser/tree"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/ai-chat-ui/src/browser/chat-node-toolbar-action-contribution.ts <-> packages/ai-chat-ui/src/browser/chat-tree-view/chat-view-tree-container.ts <-> packages/ai-chat-ui/src/browser/chat-tree-view/chat-view-tree-widget.tsx <-> packages/ai-chat-ui/src/browser/chat-tree-view/index.ts",
+   "title": "4 files import each other",
+   "at": "packages/ai-chat-ui/src/browser/chat-node-toolbar-action-contribution.ts",
+   "notes": [
+    "packages/ai-chat-ui/src/browser/chat-node-toolbar-action-contribution.ts imports packages/ai-chat-ui/src/browser/chat-tree-view/index.ts",
+    "packages/ai-chat-ui/src/browser/chat-tree-view/index.ts imports packages/ai-chat-ui/src/browser/chat-tree-view/chat-view-tree-widget.tsx",
+    "packages/ai-chat-ui/src/browser/chat-tree-view/chat-view-tree-widget.tsx imports packages/ai-chat-ui/src/browser/chat-node-toolbar-action-contribution.ts"
+   ],
+   "body": [
+    "in the cycle: packages/ai-chat-ui/src/browser/chat-node-toolbar-action-contribution.ts, packages/ai-chat-ui/src/browser/chat-tree-view/chat-view-tree-container.ts, packages/ai-chat-ui/src/browser/chat-tree-view/chat-view-tree-widget.tsx, packages/ai-chat-ui/src/browser/chat-tree-view/index.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/ai-chat/src/common/chat-agents.ts <-> packages/ai-chat/src/common/chat-model.ts <-> packages/ai-chat/src/common/parse-contents.ts <-> packages/ai-chat/src/common/response-content-matcher.ts",
+   "title": "4 files import each other",
+   "at": "packages/ai-chat/src/common/chat-agents.ts",
+   "notes": [
+    "packages/ai-chat/src/common/chat-agents.ts imports packages/ai-chat/src/common/chat-model.ts",
+    "packages/ai-chat/src/common/chat-model.ts imports packages/ai-chat/src/common/chat-agents.ts"
+   ],
+   "body": [
+    "in the cycle: packages/ai-chat/src/common/chat-agents.ts, packages/ai-chat/src/common/chat-model.ts, packages/ai-chat/src/common/parse-contents.ts, packages/ai-chat/src/common/response-content-matcher.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/ai-claude-code/src/browser/claude-code-chat-agent.ts <-> packages/ai-claude-code/src/browser/claude-code-edit-tool-service.ts <-> packages/ai-claude-code/src/browser/claude-code-file-edit-backup-service.ts",
+   "title": "3 files import each other",
+   "at": "packages/ai-claude-code/src/browser/claude-code-chat-agent.ts",
+   "notes": [
+    "packages/ai-claude-code/src/browser/claude-code-chat-agent.ts imports packages/ai-claude-code/src/browser/claude-code-file-edit-backup-service.ts",
+    "packages/ai-claude-code/src/browser/claude-code-file-edit-backup-service.ts imports packages/ai-claude-code/src/browser/claude-code-chat-agent.ts"
+   ],
+   "body": [
+    "in the cycle: packages/ai-claude-code/src/browser/claude-code-chat-agent.ts, packages/ai-claude-code/src/browser/claude-code-edit-tool-service.ts, packages/ai-claude-code/src/browser/claude-code-file-edit-backup-service.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/src/browser/browser.ts <-> packages/core/src/browser/dialogs.ts <-> packages/core/src/browser/hover-service.ts <-> packages/core/src/browser/keybinding.ts <-> packages/core/src/browser/label-parser.ts <-> packages/core/src/browser/markdown-rendering/markdown-link-handler.ts <-> packages/core/src/browser/markdown-rendering/markdown-renderer.ts <-> packages/core/src/browser/menu/action-menu-node.ts <-> packages/core/src/browser/opener-service.ts <-> packages/core/src/browser/saveable.ts <-> packages/core/src/browser/status-bar/status-bar-view-model.ts <-> packages/core/src/browser/status-bar/status-bar.tsx <-> packages/core/src/browser/widgets/extractable-widget.ts <-> packages/core/src/browser/widgets/index.ts <-> packages/core/src/browser/widgets/react-renderer.tsx <-> packages/core/src/browser/widgets/react-widget.tsx <-> packages/core/src/browser/widgets/split-widget.ts <-> packages/core/src/browser/widgets/tab-bar-tracker.ts <-> packages/core/src/browser/widgets/widget.ts <-> packages/core/src/common/index.ts <-> packages/core/src/common/menu/index.ts",
+   "title": "21 files import each other",
+   "at": "packages/core/src/browser/menu/action-menu-node.ts",
+   "notes": [
+    "packages/core/src/browser/menu/action-menu-node.ts imports packages/core/src/common/index.ts",
+    "packages/core/src/common/index.ts imports packages/core/src/common/menu/index.ts",
+    "packages/core/src/common/menu/index.ts imports packages/core/src/browser/menu/action-menu-node.ts"
+   ],
+   "body": [
+    "in the cycle: packages/core/src/browser/browser.ts, packages/core/src/browser/dialogs.ts, packages/core/src/browser/hover-service.ts, packages/core/src/browser/keybinding.ts, packages/core/src/browser/label-parser.ts, packages/core/src/browser/markdown-rendering/markdown-link-handler.ts, packages/core/src/browser/markdown-rendering/markdown-renderer.ts, and 14 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/src/browser/preferences/frontend-config-preference-contributions.ts <-> packages/core/src/browser/preferences/preference-contribution.ts",
+   "title": "2 files import each other",
+   "at": "packages/core/src/browser/preferences/frontend-config-preference-contributions.ts",
+   "notes": [
+    "packages/core/src/browser/preferences/frontend-config-preference-contributions.ts imports packages/core/src/browser/preferences/preference-contribution.ts",
+    "packages/core/src/browser/preferences/preference-contribution.ts imports packages/core/src/browser/preferences/frontend-config-preference-contributions.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/src/browser/secondary-window-handler.ts <-> packages/core/src/browser/shell/application-shell.ts",
+   "title": "2 files import each other",
+   "at": "packages/core/src/browser/secondary-window-handler.ts",
+   "notes": [
+    "packages/core/src/browser/secondary-window-handler.ts imports packages/core/src/browser/shell/application-shell.ts",
+    "packages/core/src/browser/shell/application-shell.ts imports packages/core/src/browser/secondary-window-handler.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/src/browser/shell/tab-bar-toolbar/tab-bar-toolbar-menu-adapters.tsx <-> packages/core/src/browser/shell/tab-bar-toolbar/tab-bar-toolbar-registry.ts <-> packages/core/src/browser/shell/tab-bar-toolbar/tab-bar-toolbar.tsx <-> packages/core/src/browser/shell/tab-bar-toolbar/tab-toolbar-item.tsx",
+   "title": "4 files import each other",
+   "at": "packages/core/src/browser/shell/tab-bar-toolbar/tab-bar-toolbar-menu-adapters.tsx",
+   "notes": [
+    "packages/core/src/browser/shell/tab-bar-toolbar/tab-bar-toolbar-menu-adapters.tsx imports packages/core/src/browser/shell/tab-bar-toolbar/tab-bar-toolbar.tsx",
+    "packages/core/src/browser/shell/tab-bar-toolbar/tab-bar-toolbar.tsx imports packages/core/src/browser/shell/tab-bar-toolbar/tab-bar-toolbar-registry.ts",
+    "packages/core/src/browser/shell/tab-bar-toolbar/tab-bar-toolbar-registry.ts imports packages/core/src/browser/shell/tab-bar-toolbar/tab-bar-toolbar-menu-adapters.tsx"
+   ],
+   "body": [
+    "in the cycle: packages/core/src/browser/shell/tab-bar-toolbar/tab-bar-toolbar-menu-adapters.tsx, packages/core/src/browser/shell/tab-bar-toolbar/tab-bar-toolbar-registry.ts, packages/core/src/browser/shell/tab-bar-toolbar/tab-bar-toolbar.tsx, packages/core/src/browser/shell/tab-bar-toolbar/tab-toolbar-item.tsx"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/src/browser/shell/tab-bars.ts <-> packages/core/src/browser/shell/theia-dock-panel.ts",
+   "title": "2 files import each other",
+   "at": "packages/core/src/browser/shell/tab-bars.ts",
+   "notes": [
+    "packages/core/src/browser/shell/tab-bars.ts imports packages/core/src/browser/shell/theia-dock-panel.ts",
+    "packages/core/src/browser/shell/theia-dock-panel.ts imports packages/core/src/browser/shell/tab-bars.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/src/browser/tree/tree-widget-selection.ts <-> packages/core/src/browser/tree/tree-widget.tsx",
+   "title": "2 files import each other",
+   "at": "packages/core/src/browser/tree/tree-widget-selection.ts",
+   "notes": [
+    "packages/core/src/browser/tree/tree-widget-selection.ts imports packages/core/src/browser/tree/tree-widget.tsx",
+    "packages/core/src/browser/tree/tree-widget.tsx imports packages/core/src/browser/tree/tree-widget-selection.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/src/common/buffer.ts <-> packages/core/src/common/stream.ts",
+   "title": "2 files import each other",
+   "at": "packages/core/src/common/buffer.ts",
+   "notes": [
+    "packages/core/src/common/buffer.ts imports packages/core/src/common/stream.ts",
+    "packages/core/src/common/stream.ts imports packages/core/src/common/buffer.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/src/common/cancellation.ts <-> packages/core/src/common/disposable.ts <-> packages/core/src/common/event.ts",
+   "title": "3 files import each other",
+   "at": "packages/core/src/common/cancellation.ts",
+   "notes": [
+    "packages/core/src/common/cancellation.ts imports packages/core/src/common/event.ts",
+    "packages/core/src/common/event.ts imports packages/core/src/common/cancellation.ts"
+   ],
+   "body": [
+    "in the cycle: packages/core/src/common/cancellation.ts, packages/core/src/common/disposable.ts, packages/core/src/common/event.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/debug/src/browser/console/debug-console-items.tsx <-> packages/debug/src/browser/debug-session-contribution.ts <-> packages/debug/src/browser/debug-session-manager.ts <-> packages/debug/src/browser/debug-session.tsx <-> packages/debug/src/browser/model/debug-stack-frame.tsx <-> packages/debug/src/browser/model/debug-thread.tsx",
+   "title": "6 files import each other",
+   "at": "packages/debug/src/browser/debug-session-manager.ts",
+   "notes": [
+    "packages/debug/src/browser/debug-session-manager.ts imports packages/debug/src/browser/debug-session.tsx",
+    "packages/debug/src/browser/debug-session.tsx imports packages/debug/src/browser/debug-session-manager.ts"
+   ],
+   "body": [
+    "in the cycle: packages/debug/src/browser/console/debug-console-items.tsx, packages/debug/src/browser/debug-session-contribution.ts, packages/debug/src/browser/debug-session-manager.ts, packages/debug/src/browser/debug-session.tsx, packages/debug/src/browser/model/debug-stack-frame.tsx, packages/debug/src/browser/model/debug-thread.tsx"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/filesystem/src/browser/breadcrumbs/filepath-breadcrumb.ts <-> packages/filesystem/src/browser/breadcrumbs/filepath-breadcrumbs-contribution.ts",
+   "title": "2 files import each other",
+   "at": "packages/filesystem/src/browser/breadcrumbs/filepath-breadcrumb.ts",
+   "notes": [
+    "packages/filesystem/src/browser/breadcrumbs/filepath-breadcrumb.ts imports packages/filesystem/src/browser/breadcrumbs/filepath-breadcrumbs-contribution.ts",
+    "packages/filesystem/src/browser/breadcrumbs/filepath-breadcrumbs-contribution.ts imports packages/filesystem/src/browser/breadcrumbs/filepath-breadcrumb.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/monaco/src/browser/default-content-hover-widget-patcher.ts <-> packages/monaco/src/browser/monaco-frontend-module.ts <-> packages/monaco/src/browser/monaco-init.ts",
+   "title": "3 files import each other",
+   "at": "packages/monaco/src/browser/default-content-hover-widget-patcher.ts",
+   "notes": [
+    "packages/monaco/src/browser/default-content-hover-widget-patcher.ts imports packages/monaco/src/browser/monaco-init.ts",
+    "packages/monaco/src/browser/monaco-init.ts imports packages/monaco/src/browser/monaco-frontend-module.ts",
+    "packages/monaco/src/browser/monaco-frontend-module.ts imports packages/monaco/src/browser/default-content-hover-widget-patcher.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/plugin-ext/src/plugin/file-system-ext-impl.ts <-> packages/plugin-ext/src/plugin/plugin-context.ts <-> packages/plugin-ext/src/plugin/scm.ts",
+   "title": "3 files import each other",
+   "at": "packages/plugin-ext/src/plugin/file-system-ext-impl.ts",
+   "notes": [
+    "packages/plugin-ext/src/plugin/file-system-ext-impl.ts imports packages/plugin-ext/src/plugin/plugin-context.ts",
+    "packages/plugin-ext/src/plugin/plugin-context.ts imports packages/plugin-ext/src/plugin/file-system-ext-impl.ts"
+   ],
+   "body": [
+    "in the cycle: packages/plugin-ext/src/plugin/file-system-ext-impl.ts, packages/plugin-ext/src/plugin/plugin-context.ts, packages/plugin-ext/src/plugin/scm.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/plugin-ext/src/plugin/test-item.ts <-> packages/plugin-ext/src/plugin/tests.ts",
+   "title": "2 files import each other",
+   "at": "packages/plugin-ext/src/plugin/test-item.ts",
+   "notes": [
+    "packages/plugin-ext/src/plugin/test-item.ts imports packages/plugin-ext/src/plugin/tests.ts",
+    "packages/plugin-ext/src/plugin/tests.ts imports packages/plugin-ext/src/plugin/test-item.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/terminal/src/browser/terminal-frontend-contribution.ts <-> packages/terminal/src/browser/terminal-widget-impl.ts",
+   "title": "2 files import each other",
+   "at": "packages/terminal/src/browser/terminal-frontend-contribution.ts",
+   "notes": [
+    "packages/terminal/src/browser/terminal-frontend-contribution.ts imports packages/terminal/src/browser/terminal-widget-impl.ts",
+    "packages/terminal/src/browser/terminal-widget-impl.ts imports packages/terminal/src/browser/terminal-frontend-contribution.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ai-chat-ui/src/browser/chat-input-widget.tsx",
+   "title": "`packages/ai-chat-ui/src/browser/chat-input-widget.tsx` is long: it has 3052 lines, more than 1500",
+   "at": "packages/ai-chat-ui/src/browser/chat-input-widget.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ai-chat/src/common/chat-model.ts",
+   "title": "`packages/ai-chat/src/common/chat-model.ts` is long: it has 3002 lines, more than 1500",
+   "at": "packages/ai-chat/src/common/chat-model.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ai-core/src/browser/frontend-prompt-customization-service.ts",
+   "title": "`packages/ai-core/src/browser/frontend-prompt-customization-service.ts` is long: it has 1844 lines, more than 1500",
+   "at": "packages/ai-core/src/browser/frontend-prompt-customization-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/core/src/browser/common-frontend-contribution.ts",
+   "title": "`packages/core/src/browser/common-frontend-contribution.ts` is long: it has 2578 lines, more than 1500",
+   "at": "packages/core/src/browser/common-frontend-contribution.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/core/src/browser/shell/application-shell.ts",
+   "title": "`packages/core/src/browser/shell/application-shell.ts` is long: it has 2199 lines, more than 1500",
+   "at": "packages/core/src/browser/shell/application-shell.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/core/src/browser/shell/tab-bars.ts",
+   "title": "`packages/core/src/browser/shell/tab-bars.ts` is long: it has 1647 lines, more than 1500",
+   "at": "packages/core/src/browser/shell/tab-bars.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/core/src/browser/view-container.ts",
+   "title": "`packages/core/src/browser/view-container.ts` is long: it has 1544 lines, more than 1500",
+   "at": "packages/core/src/browser/view-container.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/filesystem/src/browser/file-service.ts",
+   "title": "`packages/filesystem/src/browser/file-service.ts` is long: it has 1934 lines, more than 1500",
+   "at": "packages/filesystem/src/browser/file-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plugin-ext/src/common/plugin-api-rpc.ts",
+   "title": "`packages/plugin-ext/src/common/plugin-api-rpc.ts` is long: it has 2115 lines, more than 1500",
+   "at": "packages/plugin-ext/src/common/plugin-api-rpc.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plugin-ext/src/plugin/plugin-context.ts",
+   "title": "`packages/plugin-ext/src/plugin/plugin-context.ts` is long: it has 1671 lines, more than 1500",
+   "at": "packages/plugin-ext/src/plugin/plugin-context.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plugin-ext/src/plugin/type-converters.ts",
+   "title": "`packages/plugin-ext/src/plugin/type-converters.ts` is long: it has 1591 lines, more than 1500",
+   "at": "packages/plugin-ext/src/plugin/type-converters.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plugin-ext/src/plugin/types-impl.ts",
+   "title": "`packages/plugin-ext/src/plugin/types-impl.ts` is long: it has 3226 lines, more than 1500",
+   "at": "packages/plugin-ext/src/plugin/types-impl.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/ai-chat-ui/src/browser/chat-find <-> packages/ai-chat-ui/src/browser/chat-response-renderer <-> packages/ai-chat-ui/src/browser/chat-tree-view",
+   "title": "3 modules import each other; 4 imports go against the layers",
+   "at": "packages/ai-chat-ui/src/browser/chat-tree-view/chat-view-tree-widget.tsx",
+   "notes": [
+    "upward import: packages/ai-chat-ui/src/browser/chat-tree-view/chat-view-tree-widget.tsx -> packages/ai-chat-ui/src/browser/chat-response-renderer/markdown-part-renderer.tsx",
+    "upward import: packages/ai-chat-ui/src/browser/chat-find/chat-find-text.ts -> packages/ai-chat-ui/src/browser/chat-response-renderer/block-external-resources.ts",
+    "upward import: packages/ai-chat-ui/src/browser/chat-find/chat-find-matcher.ts -> packages/ai-chat-ui/src/browser/chat-response-renderer/markdown-part-renderer.tsx",
+    "upward import: packages/ai-chat-ui/src/browser/chat-find/chat-find-highlighter.ts -> packages/ai-chat-ui/src/browser/chat-response-renderer/code-wrapper-editors.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/ai-chat-ui/src/browser/chat-find ◀ packages/ai-chat-ui/src/browser/chat-tree-view ◀ packages/ai-chat-ui/src/browser/chat-response-renderer"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/ai-registry/src/browser/auto-update <-> packages/ai-registry/src/browser/mcp <-> packages/ai-registry/src/browser/plugin <-> packages/ai-registry/src/browser/skill",
+   "title": "4 modules import each other; 3 imports go against the layers",
+   "at": "packages/ai-registry/src/browser/auto-update/registry-auto-update-service.ts",
+   "notes": [
+    "upward import: packages/ai-registry/src/browser/auto-update/registry-auto-update-service.ts -> packages/ai-registry/src/browser/mcp/mcp-install-service.ts",
+    "upward import: packages/ai-registry/src/browser/auto-update/registry-auto-update-service.ts -> packages/ai-registry/src/browser/skill/skill-install-service.ts",
+    "upward import: packages/ai-registry/src/browser/plugin/plugin-install-service.ts -> packages/ai-registry/src/browser/auto-update/registry-auto-update-policy.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/ai-registry/src/browser/plugin ◀ packages/ai-registry/src/browser/auto-update ◀ packages/ai-registry/src/browser/mcp ◀ packages/ai-registry/src/browser/skill"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/core/src/browser/keyboard <-> packages/core/src/browser/quick-input <-> packages/core/src/browser/widgets <-> packages/core/src/browser/window",
+   "title": "4 modules import each other; 1 import goes against the layers",
+   "at": "packages/core/src/browser/widgets/widget.ts",
+   "notes": [
+    "upward import: packages/core/src/browser/widgets/widget.ts -> packages/core/src/browser/keyboard/keys.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/core/src/browser/widgets ◀ packages/core/src/browser/window ◀ packages/core/src/browser/quick-input ◀ packages/core/src/browser/keyboard"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/core/src/browser/menu <-> packages/core/src/browser/shell <-> packages/core/src/common/menu",
+   "title": "3 modules import each other; 2 imports go against the layers",
+   "at": "packages/core/src/common/menu/index.ts",
+   "notes": [
+    "upward import: packages/core/src/common/menu/index.ts -> packages/core/src/browser/menu/action-menu-node.ts",
+    "upward import: packages/core/src/common/menu/index.ts -> packages/core/src/browser/menu/composite-menu-node.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/core/src/common/menu ◀ packages/core/src/browser/shell ◀ packages/core/src/browser/menu"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/debug/src/browser/breakpoint <-> packages/debug/src/browser/model <-> packages/debug/src/browser/view",
+   "title": "3 modules import each other; 8 imports go against the layers",
+   "at": "packages/debug/src/browser/breakpoint/breakpoint-manager.ts",
+   "notes": [
+    "upward import: packages/debug/src/browser/breakpoint/breakpoint-manager.ts -> packages/debug/src/browser/view/debug-exception-breakpoint.tsx",
+    "upward import: packages/debug/src/browser/breakpoint/debug-data-breakpoint-actions.ts -> packages/debug/src/browser/view/debug-view-model.ts",
+    "upward import: packages/debug/src/browser/breakpoint/debug-data-breakpoint-actions.ts -> packages/debug/src/browser/view/debug-breakpoints-widget.ts",
+    "upward import: packages/debug/src/browser/breakpoint/breakpoint-manager.ts -> packages/debug/src/browser/model/debug-source-breakpoint.tsx",
+    "upward import: packages/debug/src/browser/breakpoint/breakpoint-manager.ts -> packages/debug/src/browser/model/debug-function-breakpoint.tsx",
+    "upward import: packages/debug/src/browser/breakpoint/breakpoint-manager.ts -> packages/debug/src/browser/model/debug-instruction-breakpoint.tsx",
+    "upward import: packages/debug/src/browser/breakpoint/breakpoint-manager.ts -> packages/debug/src/browser/model/debug-data-breakpoint.tsx",
+    "upward import: packages/debug/src/browser/breakpoint/debug-data-breakpoint-actions.ts -> packages/debug/src/browser/model/debug-data-breakpoint.tsx"
+   ],
+   "body": [
+    "layers, lowest first: packages/debug/src/browser/breakpoint ◀ packages/debug/src/browser/model ◀ packages/debug/src/browser/view"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/memory-inspector/src/browser/diff-widget <-> packages/memory-inspector/src/browser/editable-widget <-> packages/memory-inspector/src/browser/memory-widget <-> packages/memory-inspector/src/browser/register-widget <-> packages/memory-inspector/src/browser/utils",
+   "title": "5 modules import each other; 4 imports go against the layers",
+   "at": "packages/memory-inspector/src/browser/utils/memory-widget-manager.ts",
+   "notes": [
+    "upward import: packages/memory-inspector/src/browser/utils/memory-widget-manager.ts -> packages/memory-inspector/src/browser/diff-widget/memory-diff-table-widget.tsx",
+    "upward import: packages/memory-inspector/src/browser/utils/memory-widget-manager.ts -> packages/memory-inspector/src/browser/memory-widget/memory-widget.ts",
+    "upward import: packages/memory-inspector/src/browser/utils/memory-widget-manager.ts -> packages/memory-inspector/src/browser/register-widget/register-widget-types.ts",
+    "upward import: packages/memory-inspector/src/browser/utils/memory-widget-manager.ts -> packages/memory-inspector/src/browser/editable-widget/memory-editable-table-widget.tsx"
+   ],
+   "body": [
+    "layers, lowest first: packages/memory-inspector/src/browser/utils ◀ packages/memory-inspector/src/browser/memory-widget ◀ packages/memory-inspector/src/browser/editable-widget ◀ packages/memory-inspector/src/browser/register-widget ◀ packages/memory-inspector/src/browser/diff-widget"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/notebook/src/browser/contributions <-> packages/notebook/src/browser/service <-> packages/notebook/src/browser/view-model",
+   "title": "3 modules import each other; 5 imports go against the layers",
+   "at": "packages/notebook/src/browser/service/notebook-service.ts",
+   "notes": [
+    "upward import: packages/notebook/src/browser/service/notebook-service.ts -> packages/notebook/src/browser/view-model/notebook-model.ts",
+    "upward import: packages/notebook/src/browser/service/notebook-service.ts -> packages/notebook/src/browser/view-model/notebook-cell-model.ts",
+    "upward import: packages/notebook/src/browser/service/notebook-context-manager.ts -> packages/notebook/src/browser/contributions/notebook-context-keys.ts",
+    "upward import: packages/notebook/src/browser/service/notebook-kernel-history-service.ts -> packages/notebook/src/browser/contributions/notebook-actions-contribution.ts",
+    "upward import: packages/notebook/src/browser/service/notebook-editor-widget-service.ts -> packages/notebook/src/browser/contributions/notebook-context-keys.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/notebook/src/browser/service ◀ packages/notebook/src/browser/contributions ◀ packages/notebook/src/browser/view-model"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/plugin-dev/src/common <-> packages/plugin-dev/src/node",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/plugin-dev/src/common/index.ts",
+   "notes": [
+    "upward import: packages/plugin-dev/src/common/index.ts -> packages/plugin-dev/src/node/hosted-plugin-uri-postprocessor.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/plugin-dev/src/common ◀ packages/plugin-dev/src/node"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/plugin-ext/src/common <-> packages/plugin-ext/src/plugin",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/plugin-ext/src/common/rpc-protocol.ts",
+   "notes": [
+    "upward import: packages/plugin-ext/src/common/rpc-protocol.ts -> packages/plugin-ext/src/plugin/types-impl.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/plugin-ext/src/common ◀ packages/plugin-ext/src/plugin"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/plugin-ext/src/hosted/browser <-> packages/plugin-ext/src/main/browser <-> packages/plugin-ext/src/main/browser/custom-editors <-> packages/plugin-ext/src/main/browser/menus <-> packages/plugin-ext/src/main/browser/view <-> packages/plugin-ext/src/main/browser/webview",
+   "title": "6 modules import each other; 9 imports go against the layers",
+   "at": "packages/plugin-ext/src/main/browser/webview/webview.ts",
+   "notes": [
+    "upward import: packages/plugin-ext/src/main/browser/webview/webview.ts -> packages/plugin-ext/src/main/browser/view/plugin-view-widget.ts",
+    "upward import: packages/plugin-ext/src/main/browser/webview/webview-context-keys.ts -> packages/plugin-ext/src/main/browser/custom-editors/custom-editor-widget.ts",
+    "upward import: packages/plugin-ext/src/main/browser/webview/webview-context-keys.ts -> packages/plugin-ext/src/main/browser/menus/vscode-theia-menu-mappings.ts",
+    "upward import: packages/plugin-ext/src/hosted/browser/hosted-plugin.ts -> packages/plugin-ext/src/main/browser/custom-editors/plugin-custom-editor-registry.ts",
+    "upward import: packages/plugin-ext/src/hosted/browser/hosted-plugin.ts -> packages/plugin-ext/src/main/browser/custom-editors/custom-editor-widget.ts",
+    "upward import: packages/plugin-ext/src/hosted/browser/hosted-plugin.ts -> packages/plugin-ext/src/main/browser/main-context.ts",
+    "upward import: packages/plugin-ext/src/hosted/browser/hosted-plugin.ts -> packages/plugin-ext/src/main/browser/plugin-contribution-handler.ts",
+    "upward import: packages/plugin-ext/src/hosted/browser/hosted-plugin.ts -> packages/plugin-ext/src/main/browser/env-main.ts",
+    "upward import: packages/plugin-ext/src/hosted/browser/hosted-plugin.ts -> packages/plugin-ext/src/main/browser/preference-registry-main.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/plugin-ext/src/main/browser/webview ◀ packages/plugin-ext/src/main/browser/view ◀ packages/plugin-ext/src/main/browser/menus ◀ packages/plugin-ext/src/hosted/browser ◀ packages/plugin-ext/src/main/browser ◀ packages/plugin-ext/src/main/browser/custom-editors"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/plugin-ext/src/hosted/node <-> packages/plugin-ext/src/main/node",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/plugin-ext/src/main/node/plugin-mgmt-cli-contribution.ts",
+   "notes": [
+    "upward import: packages/plugin-ext/src/main/node/plugin-mgmt-cli-contribution.ts -> packages/plugin-ext/src/hosted/node/plugin-deployer-handler-impl.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/plugin-ext/src/main/node ◀ packages/plugin-ext/src/hosted/node"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/plugin-ext/src/plugin/debug <-> packages/plugin-ext/src/plugin/node/debug",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/plugin-ext/src/plugin/debug/debug-ext.ts",
+   "notes": [
+    "upward import: packages/plugin-ext/src/plugin/debug/debug-ext.ts -> packages/plugin-ext/src/plugin/node/debug/plugin-node-debug-adapter-creator.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/plugin-ext/src/plugin/debug ◀ packages/plugin-ext/src/plugin/node/debug"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/ai-chat-ui/src/browser/chat-response-renderer/toolcall-part-renderer.tsx#ToolCallContent.openerService",
+   "title": "`openerService` passes through 3 components that never use it",
+   "at": "packages/ai-chat-ui/src/browser/chat-response-renderer/toolcall-part-renderer.tsx:296",
+   "notes": [
+    "packages/ai-chat-ui/src/browser/chat-response-renderer/toolcall-part-renderer.tsx:296: ToolCallContent only hands `openerService` down",
+    "packages/ai-chat-ui/src/browser/chat-response-renderer/tool-confirmation.tsx:630: ToolConfirmation only hands `openerService` down",
+    "packages/ai-chat-ui/src/browser/chat-response-renderer/tool-confirmation.tsx:667: ToolArgsDisplay only hands `openerService` down"
+   ],
+   "body": [
+    "ToolCallContent ━▶ ToolConfirmation ━▶ ToolArgsDisplay ━▶ MarkdownRender"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "examples/playwright/src/theia-app.ts#TheiaApp ~ examples/playwright/src/theia-explorer-view.ts#TheiaExplorerView",
+   "title": "`TheiaExplorerView` and `TheiaApp` know each other",
+   "at": "examples/playwright/src/theia-explorer-view.ts:198",
+   "notes": [
+    "examples/playwright/src/theia-explorer-view.ts:198: TheiaExplorerView uses TheiaApp",
+    "examples/playwright/src/theia-app.ts:106: TheiaApp uses TheiaExplorerView"
+   ],
+   "body": [
+    "TheiaExplorerView (examples/playwright/src/theia-explorer-view.ts) ◀━━▶ TheiaApp (examples/playwright/src/theia-app.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "examples/playwright/src/theia-app.ts#TheiaApp ~ examples/playwright/src/theia-preference-view.ts#TheiaPreferenceView",
+   "title": "`TheiaPreferenceView` and `TheiaApp` know each other",
+   "at": "examples/playwright/src/theia-preference-view.ts:100",
+   "notes": [
+    "examples/playwright/src/theia-preference-view.ts:100: TheiaPreferenceView uses TheiaApp",
+    "examples/playwright/src/theia-app.ts:89: TheiaApp uses TheiaPreferenceView"
+   ],
+   "body": [
+    "TheiaPreferenceView (examples/playwright/src/theia-preference-view.ts) ◀━━▶ TheiaApp (examples/playwright/src/theia-app.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "examples/playwright/src/theia-app.ts#TheiaApp ~ examples/playwright/src/theia-view.ts#TheiaView",
+   "title": "`TheiaView` and `TheiaApp` know each other",
+   "at": "examples/playwright/src/theia-view.ts:53",
+   "notes": [
+    "examples/playwright/src/theia-view.ts:53: TheiaView uses TheiaApp",
+    "examples/playwright/src/theia-app.ts:85: TheiaApp uses TheiaView"
+   ],
+   "body": [
+    "TheiaView (examples/playwright/src/theia-view.ts) ◀━━▶ TheiaApp (examples/playwright/src/theia-app.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/ai-chat/src/browser/change-set-file-element.ts#ChangeSetFileElement ~ packages/ai-chat/src/browser/change-set-file-service.ts#ChangeSetFileService",
+   "title": "`ChangeSetFileService` and `ChangeSetFileElement` know each other",
+   "at": "packages/ai-chat/src/browser/change-set-file-service.ts:98",
+   "notes": [
+    "packages/ai-chat/src/browser/change-set-file-service.ts:98: ChangeSetFileService uses ChangeSetFileElement",
+    "packages/ai-chat/src/browser/change-set-file-element.ts:84: ChangeSetFileElement uses ChangeSetFileService"
+   ],
+   "body": [
+    "ChangeSetFileService (packages/ai-chat/src/browser/change-set-file-service.ts) ◀━━▶ ChangeSetFileElement (packages/ai-chat/src/browser/change-set-file-element.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/core/src/browser/frontend-application.ts#FrontendApplication ~ packages/core/src/browser/shell/shell-layout-restorer.ts#ShellLayoutRestorer",
+   "title": "`ShellLayoutRestorer` and `FrontendApplication` know each other",
+   "at": "packages/core/src/browser/shell/shell-layout-restorer.ts:208",
+   "notes": [
+    "packages/core/src/browser/shell/shell-layout-restorer.ts:208: ShellLayoutRestorer uses FrontendApplication",
+    "packages/core/src/browser/frontend-application.ts:61: FrontendApplication uses ShellLayoutRestorer"
+   ],
+   "body": [
+    "ShellLayoutRestorer (packages/core/src/browser/shell/shell-layout-restorer.ts) ◀━━▶ FrontendApplication (packages/core/src/browser/frontend-application.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/core/src/browser/saveable-service.ts#SaveableService ~ packages/core/src/browser/shell/application-shell.ts#ApplicationShell",
+   "title": "`SaveableService` and `ApplicationShell` know each other",
+   "at": "packages/core/src/browser/saveable-service.ts:122",
+   "notes": [
+    "packages/core/src/browser/saveable-service.ts:122: SaveableService uses ApplicationShell",
+    "packages/core/src/browser/shell/application-shell.ts:318: ApplicationShell uses SaveableService"
+   ],
+   "body": [
+    "SaveableService (packages/core/src/browser/saveable-service.ts) ◀━━▶ ApplicationShell (packages/core/src/browser/shell/application-shell.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/core/src/browser/secondary-window-handler.ts#SecondaryWindowHandler ~ packages/core/src/browser/shell/application-shell.ts#ApplicationShell",
+   "title": "`SecondaryWindowHandler` and `ApplicationShell` know each other",
+   "at": "packages/core/src/browser/secondary-window-handler.ts:245",
+   "notes": [
+    "packages/core/src/browser/secondary-window-handler.ts:245: SecondaryWindowHandler uses ApplicationShell",
+    "packages/core/src/browser/shell/application-shell.ts:319: ApplicationShell uses SecondaryWindowHandler"
+   ],
+   "body": [
+    "SecondaryWindowHandler (packages/core/src/browser/secondary-window-handler.ts) ◀━━▶ ApplicationShell (packages/core/src/browser/shell/application-shell.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/debug/src/browser/breakpoint/breakpoint-manager.ts#BreakpointManager ~ packages/debug/src/browser/model/debug-breakpoint.tsx#DebugBreakpoint",
+   "title": "`DebugBreakpoint` and `BreakpointManager` know each other",
+   "at": "packages/debug/src/browser/model/debug-breakpoint.tsx:143",
+   "notes": [
+    "packages/debug/src/browser/model/debug-breakpoint.tsx:143: DebugBreakpoint uses BreakpointManager",
+    "packages/debug/src/browser/breakpoint/breakpoint-manager.ts:148: BreakpointManager uses DebugBreakpoint"
+   ],
+   "body": [
+    "DebugBreakpoint (packages/debug/src/browser/model/debug-breakpoint.tsx) ◀━━▶ BreakpointManager (packages/debug/src/browser/breakpoint/breakpoint-manager.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/debug/src/browser/breakpoint/breakpoint-manager.ts#BreakpointManager ~ packages/debug/src/browser/model/debug-data-breakpoint.tsx#DebugDataBreakpoint",
+   "title": "`DebugDataBreakpoint` and `BreakpointManager` know each other",
+   "at": "packages/debug/src/browser/model/debug-data-breakpoint.tsx:31",
+   "notes": [
+    "packages/debug/src/browser/model/debug-data-breakpoint.tsx:31: DebugDataBreakpoint uses BreakpointManager",
+    "packages/debug/src/browser/breakpoint/breakpoint-manager.ts:390: BreakpointManager uses DebugDataBreakpoint"
+   ],
+   "body": [
+    "DebugDataBreakpoint (packages/debug/src/browser/model/debug-data-breakpoint.tsx) ◀━━▶ BreakpointManager (packages/debug/src/browser/breakpoint/breakpoint-manager.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/debug/src/browser/breakpoint/breakpoint-manager.ts#BreakpointManager ~ packages/debug/src/browser/model/debug-function-breakpoint.tsx#DebugFunctionBreakpoint",
+   "title": "`DebugFunctionBreakpoint` and `BreakpointManager` know each other",
+   "at": "packages/debug/src/browser/model/debug-function-breakpoint.tsx:33",
+   "notes": [
+    "packages/debug/src/browser/model/debug-function-breakpoint.tsx:33: DebugFunctionBreakpoint uses BreakpointManager",
+    "packages/debug/src/browser/breakpoint/breakpoint-manager.ts:364: BreakpointManager uses DebugFunctionBreakpoint"
+   ],
+   "body": [
+    "DebugFunctionBreakpoint (packages/debug/src/browser/model/debug-function-breakpoint.tsx) ◀━━▶ BreakpointManager (packages/debug/src/browser/breakpoint/breakpoint-manager.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/debug/src/browser/breakpoint/breakpoint-manager.ts#BreakpointManager ~ packages/debug/src/browser/model/debug-instruction-breakpoint.tsx#DebugInstructionBreakpoint",
+   "title": "`DebugInstructionBreakpoint` and `BreakpointManager` know each other",
+   "at": "packages/debug/src/browser/model/debug-instruction-breakpoint.tsx:30",
+   "notes": [
+    "packages/debug/src/browser/model/debug-instruction-breakpoint.tsx:30: DebugInstructionBreakpoint uses BreakpointManager",
+    "packages/debug/src/browser/breakpoint/breakpoint-manager.ts:377: BreakpointManager uses DebugInstructionBreakpoint"
+   ],
+   "body": [
+    "DebugInstructionBreakpoint (packages/debug/src/browser/model/debug-instruction-breakpoint.tsx) ◀━━▶ BreakpointManager (packages/debug/src/browser/breakpoint/breakpoint-manager.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/debug/src/browser/breakpoint/breakpoint-manager.ts#BreakpointManager ~ packages/debug/src/browser/model/debug-source-breakpoint.tsx#DebugSourceBreakpoint",
+   "title": "`DebugSourceBreakpoint` and `BreakpointManager` know each other",
+   "at": "packages/debug/src/browser/model/debug-source-breakpoint.tsx:39",
+   "notes": [
+    "packages/debug/src/browser/model/debug-source-breakpoint.tsx:39: DebugSourceBreakpoint uses BreakpointManager",
+    "packages/debug/src/browser/breakpoint/breakpoint-manager.ts:164: BreakpointManager uses DebugSourceBreakpoint"
+   ],
+   "body": [
+    "DebugSourceBreakpoint (packages/debug/src/browser/model/debug-source-breakpoint.tsx) ◀━━▶ BreakpointManager (packages/debug/src/browser/breakpoint/breakpoint-manager.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/debug/src/browser/breakpoint/breakpoint-manager.ts#BreakpointManager ~ packages/debug/src/browser/view/debug-exception-breakpoint.tsx#DebugExceptionBreakpoint",
+   "title": "`DebugExceptionBreakpoint` and `BreakpointManager` know each other",
+   "at": "packages/debug/src/browser/view/debug-exception-breakpoint.tsx:42",
+   "notes": [
+    "packages/debug/src/browser/view/debug-exception-breakpoint.tsx:42: DebugExceptionBreakpoint uses BreakpointManager",
+    "packages/debug/src/browser/breakpoint/breakpoint-manager.ts:514: BreakpointManager uses DebugExceptionBreakpoint"
+   ],
+   "body": [
+    "DebugExceptionBreakpoint (packages/debug/src/browser/view/debug-exception-breakpoint.tsx) ◀━━▶ BreakpointManager (packages/debug/src/browser/breakpoint/breakpoint-manager.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/debug/src/browser/debug-session-manager.ts#DebugSessionManager ~ packages/debug/src/browser/debug-session.tsx#DebugSession",
+   "title": "`DebugSession` and `DebugSessionManager` know each other",
+   "at": "packages/debug/src/browser/debug-session.tsx:120",
+   "notes": [
+    "packages/debug/src/browser/debug-session.tsx:120: DebugSession uses DebugSessionManager",
+    "packages/debug/src/browser/debug-session-manager.ts:109: DebugSessionManager uses DebugSession"
+   ],
+   "body": [
+    "DebugSession (packages/debug/src/browser/debug-session.tsx) ◀━━▶ DebugSessionManager (packages/debug/src/browser/debug-session-manager.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/debug/src/browser/debug-session.tsx#DebugSession ~ packages/debug/src/browser/model/debug-source.ts#DebugSource",
+   "title": "`DebugSource` and `DebugSession` know each other",
+   "at": "packages/debug/src/browser/model/debug-source.ts:54",
+   "notes": [
+    "packages/debug/src/browser/model/debug-source.ts:54: DebugSource uses DebugSession",
+    "packages/debug/src/browser/debug-session.tsx:274: DebugSession uses DebugSource"
+   ],
+   "body": [
+    "DebugSource (packages/debug/src/browser/model/debug-source.ts) ◀━━▶ DebugSession (packages/debug/src/browser/debug-session.tsx)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/debug/src/browser/debug-session.tsx#DebugSession ~ packages/debug/src/browser/model/debug-stack-frame.tsx#DebugStackFrame",
+   "title": "`DebugStackFrame` and `DebugSession` know each other",
+   "at": "packages/debug/src/browser/model/debug-stack-frame.tsx:64",
+   "notes": [
+    "packages/debug/src/browser/model/debug-stack-frame.tsx:64: DebugStackFrame uses DebugSession",
+    "packages/debug/src/browser/debug-session.tsx:407: DebugSession uses DebugStackFrame"
+   ],
+   "body": [
+    "DebugStackFrame (packages/debug/src/browser/model/debug-stack-frame.tsx) ◀━━▶ DebugSession (packages/debug/src/browser/debug-session.tsx)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/debug/src/browser/debug-session.tsx#DebugSession ~ packages/debug/src/browser/model/debug-thread.tsx#DebugThread",
+   "title": "`DebugThread` and `DebugSession` know each other",
+   "at": "packages/debug/src/browser/model/debug-thread.tsx:58",
+   "notes": [
+    "packages/debug/src/browser/model/debug-thread.tsx:58: DebugThread uses DebugSession",
+    "packages/debug/src/browser/debug-session.tsx:330: DebugSession uses DebugThread"
+   ],
+   "body": [
+    "DebugThread (packages/debug/src/browser/model/debug-thread.tsx) ◀━━▶ DebugSession (packages/debug/src/browser/debug-session.tsx)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/debug/src/browser/editor/debug-editor-model.ts#DebugEditorModel ~ packages/debug/src/browser/editor/debug-inline-value-decorator.ts#DebugInlineValueDecorator",
+   "title": "`DebugInlineValueDecorator` and `DebugEditorModel` know each other",
+   "at": "packages/debug/src/browser/editor/debug-inline-value-decorator.ts:83",
+   "notes": [
+    "packages/debug/src/browser/editor/debug-inline-value-decorator.ts:83: DebugInlineValueDecorator uses DebugEditorModel",
+    "packages/debug/src/browser/editor/debug-editor-model.ts:102: DebugEditorModel uses DebugInlineValueDecorator"
+   ],
+   "body": [
+    "DebugInlineValueDecorator (packages/debug/src/browser/editor/debug-inline-value-decorator.ts) ◀━━▶ DebugEditorModel (packages/debug/src/browser/editor/debug-editor-model.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/debug/src/browser/model/debug-stack-frame.tsx#DebugStackFrame ~ packages/debug/src/browser/model/debug-thread.tsx#DebugThread",
+   "title": "`DebugStackFrame` and `DebugThread` know each other",
+   "at": "packages/debug/src/browser/model/debug-stack-frame.tsx:90",
+   "notes": [
+    "packages/debug/src/browser/model/debug-stack-frame.tsx:90: DebugStackFrame uses DebugThread",
+    "packages/debug/src/browser/model/debug-thread.tsx:70: DebugThread uses DebugStackFrame"
+   ],
+   "body": [
+    "DebugStackFrame (packages/debug/src/browser/model/debug-stack-frame.tsx) ◀━━▶ DebugThread (packages/debug/src/browser/model/debug-thread.tsx)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/notebook/src/browser/notebook-editor-widget.tsx#NotebookEditorWidget ~ packages/notebook/src/browser/service/notebook-context-manager.ts#NotebookContextManager",
+   "title": "`NotebookContextManager` and `NotebookEditorWidget` know each other",
+   "at": "packages/notebook/src/browser/service/notebook-context-manager.ts:65",
+   "notes": [
+    "packages/notebook/src/browser/service/notebook-context-manager.ts:65: NotebookContextManager uses NotebookEditorWidget",
+    "packages/notebook/src/browser/notebook-editor-widget.tsx:107: NotebookEditorWidget uses NotebookContextManager"
+   ],
+   "body": [
+    "NotebookContextManager (packages/notebook/src/browser/service/notebook-context-manager.ts) ◀━━▶ NotebookEditorWidget (packages/notebook/src/browser/notebook-editor-widget.tsx)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/notebook/src/browser/notebook-editor-widget.tsx#NotebookEditorWidget ~ packages/notebook/src/browser/service/notebook-editor-widget-service.ts#NotebookEditorWidgetService",
+   "title": "`NotebookEditorWidgetService` and `NotebookEditorWidget` know each other",
+   "at": "packages/notebook/src/browser/service/notebook-editor-widget-service.ts:61",
+   "notes": [
+    "packages/notebook/src/browser/service/notebook-editor-widget-service.ts:61: NotebookEditorWidgetService uses NotebookEditorWidget",
+    "packages/notebook/src/browser/notebook-editor-widget.tsx:101: NotebookEditorWidget uses NotebookEditorWidgetService"
+   ],
+   "body": [
+    "NotebookEditorWidgetService (packages/notebook/src/browser/service/notebook-editor-widget-service.ts) ◀━━▶ NotebookEditorWidget (packages/notebook/src/browser/notebook-editor-widget.tsx)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/notebook/src/browser/service/notebook-model-resolver-service.ts#NotebookModelResolverService ~ packages/notebook/src/browser/view-model/notebook-model.ts#NotebookModel",
+   "title": "`NotebookModelResolverService` and `NotebookModel` know each other",
+   "at": "packages/notebook/src/browser/service/notebook-model-resolver-service.ts:63",
+   "notes": [
+    "packages/notebook/src/browser/service/notebook-model-resolver-service.ts:63: NotebookModelResolverService uses NotebookModel",
+    "packages/notebook/src/browser/view-model/notebook-model.ts:213: NotebookModel uses NotebookModelResolverService"
+   ],
+   "body": [
+    "NotebookModelResolverService (packages/notebook/src/browser/service/notebook-model-resolver-service.ts) ◀━━▶ NotebookModel (packages/notebook/src/browser/view-model/notebook-model.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/notebook/src/browser/service/notebook-monaco-text-model-service.ts#NotebookMonacoTextModelService ~ packages/notebook/src/browser/view-model/notebook-cell-model.ts#NotebookCellModel",
+   "title": "`NotebookMonacoTextModelService` and `NotebookCellModel` know each other",
+   "at": "packages/notebook/src/browser/service/notebook-monaco-text-model-service.ts:63",
+   "notes": [
+    "packages/notebook/src/browser/service/notebook-monaco-text-model-service.ts:63: NotebookMonacoTextModelService uses NotebookCellModel",
+    "packages/notebook/src/browser/view-model/notebook-cell-model.ts:131: NotebookCellModel uses NotebookMonacoTextModelService"
+   ],
+   "body": [
+    "NotebookMonacoTextModelService (packages/notebook/src/browser/service/notebook-monaco-text-model-service.ts) ◀━━▶ NotebookCellModel (packages/notebook/src/browser/view-model/notebook-cell-model.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/plugin-ext/src/main/browser/custom-editors/custom-editor-opener.tsx#CustomEditorOpener ~ packages/plugin-ext/src/main/browser/custom-editors/plugin-custom-editor-registry.ts#PluginCustomEditorRegistry",
+   "title": "`CustomEditorOpener` and `PluginCustomEditorRegistry` know each other",
+   "at": "packages/plugin-ext/src/main/browser/custom-editors/custom-editor-opener.tsx:130",
+   "notes": [
+    "packages/plugin-ext/src/main/browser/custom-editors/custom-editor-opener.tsx:130: CustomEditorOpener uses PluginCustomEditorRegistry",
+    "packages/plugin-ext/src/main/browser/custom-editors/plugin-custom-editor-registry.ts:81: PluginCustomEditorRegistry uses CustomEditorOpener"
+   ],
+   "body": [
+    "CustomEditorOpener (packages/plugin-ext/src/main/browser/custom-editors/custom-editor-opener.tsx) ◀━━▶ PluginCustomEditorRegistry (packages/plugin-ext/src/main/browser/custom-editors/plugin-custom-editor-registry.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/plugin-ext/src/plugin/test-item.ts#TestItemImpl ~ packages/plugin-ext/src/plugin/tests.ts#TestControllerImpl",
+   "title": "`TestItemImpl` and `TestControllerImpl` know each other",
+   "at": "packages/plugin-ext/src/plugin/test-item.ts:82",
+   "notes": [
+    "packages/plugin-ext/src/plugin/test-item.ts:82: TestItemImpl uses TestControllerImpl",
+    "packages/plugin-ext/src/plugin/tests.ts:77: TestControllerImpl uses TestItemImpl"
+   ],
+   "body": [
+    "TestItemImpl (packages/plugin-ext/src/plugin/test-item.ts) ◀━━▶ TestControllerImpl (packages/plugin-ext/src/plugin/tests.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/scm/src/browser/merge-editor/merge-editor.ts#MergeEditor ~ packages/scm/src/browser/merge-editor/view/merge-editor-panes/merge-editor-pane.ts#MergeEditorPane",
+   "title": "`MergeEditor` and `MergeEditorPane` know each other",
+   "at": "packages/scm/src/browser/merge-editor/merge-editor.ts:167",
+   "notes": [
+    "packages/scm/src/browser/merge-editor/merge-editor.ts:167: MergeEditor uses MergeEditorPane",
+    "packages/scm/src/browser/merge-editor/view/merge-editor-panes/merge-editor-pane.ts:110: MergeEditorPane uses MergeEditor"
+   ],
+   "body": [
+    "MergeEditor (packages/scm/src/browser/merge-editor/merge-editor.ts) ◀━━▶ MergeEditorPane (packages/scm/src/browser/merge-editor/view/merge-editor-panes/merge-editor-pane.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/scm/src/browser/merge-editor/merge-editor.ts#MergeEditor ~ packages/scm/src/browser/merge-editor/view/merge-editor-panes/merge-editor-result-pane.ts#MergeEditorResultPane",
+   "title": "`MergeEditor` and `MergeEditorResultPane` know each other",
+   "at": "packages/scm/src/browser/merge-editor/merge-editor.ts:131",
+   "notes": [
+    "packages/scm/src/browser/merge-editor/merge-editor.ts:131: MergeEditor uses MergeEditorResultPane",
+    "packages/scm/src/browser/merge-editor/view/merge-editor-panes/merge-editor-result-pane.ts:59: MergeEditorResultPane uses MergeEditor"
+   ],
+   "body": [
+    "MergeEditor (packages/scm/src/browser/merge-editor/merge-editor.ts) ◀━━▶ MergeEditorResultPane (packages/scm/src/browser/merge-editor/view/merge-editor-panes/merge-editor-result-pane.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/scm/src/browser/merge-editor/merge-editor.ts#MergeEditor ~ packages/scm/src/browser/merge-editor/view/merge-editor-scroll-sync.ts#MergeEditorScrollSync",
+   "title": "`MergeEditorScrollSync` and `MergeEditor` know each other",
+   "at": "packages/scm/src/browser/merge-editor/view/merge-editor-scroll-sync.ts:97",
+   "notes": [
+    "packages/scm/src/browser/merge-editor/view/merge-editor-scroll-sync.ts:97: MergeEditorScrollSync uses MergeEditor",
+    "packages/scm/src/browser/merge-editor/merge-editor.ts:207: MergeEditor uses MergeEditorScrollSync"
+   ],
+   "body": [
+    "MergeEditorScrollSync (packages/scm/src/browser/merge-editor/view/merge-editor-scroll-sync.ts) ◀━━▶ MergeEditor (packages/scm/src/browser/merge-editor/merge-editor.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/vsx-registry/src/browser/vsx-extension.tsx#VSXExtension ~ packages/vsx-registry/src/browser/vsx-extensions-model.ts#VSXExtensionsModel",
+   "title": "`VSXExtensionsModel` and `VSXExtension` know each other",
+   "at": "packages/vsx-registry/src/browser/vsx-extensions-model.ts:191",
+   "notes": [
+    "packages/vsx-registry/src/browser/vsx-extensions-model.ts:191: VSXExtensionsModel uses VSXExtension",
+    "packages/vsx-registry/src/browser/vsx-extension.tsx:185: VSXExtension uses VSXExtensionsModel"
+   ],
+   "body": [
+    "VSXExtensionsModel (packages/vsx-registry/src/browser/vsx-extensions-model.ts) ◀━━▶ VSXExtension (packages/vsx-registry/src/browser/vsx-extension.tsx)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages",
+   "title": "`packages/` is wide: it holds 77 files and directories, more than 40",
+   "at": "packages",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/ai-core/src/browser",
+   "title": "`packages/ai-core/src/browser/` is wide: it holds 45 files and directories, more than 40",
+   "at": "packages/ai-core/src/browser/agent-notification-service.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/ai-ide/src/browser",
+   "title": "`packages/ai-ide/src/browser/` is wide: it holds 74 files and directories, more than 40",
+   "at": "packages/ai-ide/src/browser/address-pr-review-command-contribution.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/core/src/browser",
+   "title": "`packages/core/src/browser/` is wide: it holds 93 files and directories, more than 40",
+   "at": "packages/core/src/browser/about-dialog.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/core/src/common",
+   "title": "`packages/core/src/common/` is wide: it holds 88 files and directories, more than 40",
+   "at": "packages/core/src/common/accessibility.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/monaco/src/browser",
+   "title": "`packages/monaco/src/browser/` is wide: it holds 60 files and directories, more than 40",
+   "at": "packages/monaco/src/browser/content-hover-widget-patcher.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/plugin-ext/src/main/browser",
+   "title": "`packages/plugin-ext/src/main/browser/` is wide: it holds 67 files and directories, more than 40",
+   "at": "packages/plugin-ext/src/main/browser/authentication-main.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/plugin-ext/src/plugin",
+   "title": "`packages/plugin-ext/src/plugin/` is wide: it holds 61 files and directories, more than 40",
+   "at": "packages/plugin-ext/src/plugin/authentication-ext.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "packages/monaco/src/browser/monaco-editor.ts#EmbeddedCodeEditor",
+   "title": "`EmbeddedCodeEditor` depends on 14 collaborators, more than 9",
+   "at": "packages/monaco/src/browser/monaco-editor.ts:826",
+   "notes": [],
+   "body": [
+    "EmbeddedCodeEditor ━▶ Readonly<IStandaloneEditorConstructionOptions>, ICodeEditor, IInstantiationService, ICodeEditorService, ICommandService, IContextKeyService, IKeybindingService, IThemeService, INotificationService, IAccessibilityService, ILanguageConfigurationService, ILanguageFeaturesService, IHoverService, IMarkdownRendererService"
+   ],
+   "status": "new"
+  }
+ ]
+}

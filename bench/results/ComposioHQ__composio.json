@@ -1,0 +1,134 @@
+{
+ "repo": "ComposioHQ/composio",
+ "stars": 31301,
+ "sizeKb": 520988,
+ "created": "2024-02-23",
+ "pushed": "2026-11-26",
+ "desc": "Composio powers 1000+ toolkits, tool search, context management, authentication, and a sandboxed workbench to help you build AI agents that ",
+ "measuredAt": "2026-11-26T08:23:58.714Z",
+ "commit": "915440f3acce9831d13a5a712161df5a3ea8d84a",
+ "seconds": 15.8,
+ "files": 1172,
+ "findings": [
+  {
+   "rule": "import-cycle",
+   "key": "ts/packages/json-schema-to-zod/src/parsers/parse-all-of.ts <-> ts/packages/json-schema-to-zod/src/parsers/parse-any-of.ts <-> ts/packages/json-schema-to-zod/src/parsers/parse-array.ts <-> ts/packages/json-schema-to-zod/src/parsers/parse-const.ts <-> ts/packages/json-schema-to-zod/src/parsers/parse-enum.ts <-> ts/packages/json-schema-to-zod/src/parsers/parse-if-then-else.ts <-> ts/packages/json-schema-to-zod/src/parsers/parse-multiple-type.ts <-> ts/packages/json-schema-to-zod/src/parsers/parse-not.ts <-> ts/packages/json-schema-to-zod/src/parsers/parse-nullable.ts <-> ts/packages/json-schema-to-zod/src/parsers/parse-object.ts <-> ts/packages/json-schema-to-zod/src/parsers/parse-one-of.ts <-> ts/packages/json-schema-to-zod/src/parsers/parse-schema.ts",
+   "title": "12 files import each other",
+   "at": "ts/packages/json-schema-to-zod/src/parsers/parse-all-of.ts",
+   "notes": [
+    "ts/packages/json-schema-to-zod/src/parsers/parse-all-of.ts imports ts/packages/json-schema-to-zod/src/parsers/parse-schema.ts",
+    "ts/packages/json-schema-to-zod/src/parsers/parse-schema.ts imports ts/packages/json-schema-to-zod/src/parsers/parse-all-of.ts"
+   ],
+   "body": [
+    "in the cycle: ts/packages/json-schema-to-zod/src/parsers/parse-all-of.ts, ts/packages/json-schema-to-zod/src/parsers/parse-any-of.ts, ts/packages/json-schema-to-zod/src/parsers/parse-array.ts, ts/packages/json-schema-to-zod/src/parsers/parse-const.ts, ts/packages/json-schema-to-zod/src/parsers/parse-enum.ts, ts/packages/json-schema-to-zod/src/parsers/parse-if-then-else.ts, ts/packages/json-schema-to-zod/src/parsers/parse-multiple-type.ts, and 5 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "docs/components <-> docs/lib",
+   "title": "2 modules import each other; 7 imports go against the layers",
+   "at": "docs/lib/deprecated-api-sidebar.tsx",
+   "notes": [
+    "upward import: docs/lib/deprecated-api-sidebar.tsx -> docs/components/legacy-badge.tsx",
+    "upward import: docs/lib/layout.shared.tsx -> docs/components/ask-ai-button.tsx",
+    "upward import: docs/lib/layout.shared.tsx -> docs/components/version-selector.tsx",
+    "upward import: docs/lib/layout.shared.tsx -> docs/components/product-switcher.tsx",
+    "upward import: docs/lib/create-docs-layout.tsx -> docs/components/sidebar-analytics.tsx",
+    "upward import: docs/lib/create-docs-page.tsx -> docs/components/page-actions.tsx",
+    "upward import: docs/lib/create-docs-page.tsx -> docs/components/edit-on-github.tsx"
+   ],
+   "body": [
+    "layers, lowest first: docs/lib ◀ docs/components"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "ts/packages/cli/src/analytics <-> ts/packages/cli/src/commands <-> ts/packages/cli/src/commands/login <-> ts/packages/cli/src/effects <-> ts/packages/cli/src/invocation <-> ts/packages/cli/src/services <-> ts/packages/cli/src/utils",
+   "title": "7 modules import each other; 57 imports go against the layers",
+   "at": "ts/packages/cli/src/effects/link-analytics-identity.ts",
+   "notes": [
+    "upward import: ts/packages/cli/src/effects/link-analytics-identity.ts -> ts/packages/cli/src/analytics/dispatch.ts",
+    "upward import: ts/packages/cli/src/effects/browser-login.ts -> ts/packages/cli/src/commands/login/login.format.ts",
+    "upward import: ts/packages/cli/src/invocation/invocation.ts -> ts/packages/cli/src/commands/index.ts",
+    "upward import: ts/packages/cli/src/services/generation-runtime.ts -> ts/packages/cli/src/commands/run-source-transforms.ts",
+    "upward import: ts/packages/cli/src/services/plugin-hint.ts -> ts/packages/cli/src/invocation/command-identity.ts",
+    "upward import: ts/packages/cli/src/utils/api-error-extraction.ts -> ts/packages/cli/src/services/composio-errors.ts",
+    "upward import: ts/packages/cli/src/effects/require-auth.ts -> ts/packages/cli/src/commands/errors.ts",
+    "upward import: ts/packages/cli/src/effects/resolve-optional-text-input.ts -> ts/packages/cli/src/commands/errors.ts",
+    "upward import: ts/packages/cli/src/analytics/dispatch.ts -> ts/packages/cli/src/invocation/command-identity.ts",
+    "upward import: ts/packages/cli/src/analytics/events.ts -> ts/packages/cli/src/invocation/command-identity.ts",
+    "upward import: ts/packages/cli/src/analytics/command-input.ts -> ts/packages/cli/src/invocation/command-identity.ts",
+    "upward import: ts/packages/cli/src/services/composio-clients.ts -> ts/packages/cli/src/analytics/dispatch.ts"
+   ],
+   "body": [
+    "layers, lowest first: ts/packages/cli/src/utils ◀ ts/packages/cli/src/services ◀ ts/packages/cli/src/effects ◀ ts/packages/cli/src/analytics ◀ ts/packages/cli/src/invocation ◀ ts/packages/cli/src/commands ◀ ts/packages/cli/src/commands/login"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "ts/packages/core/src/errors <-> ts/packages/core/src/lib <-> ts/packages/core/src/services/telemetry <-> ts/packages/core/src/telemetry <-> ts/packages/core/src/types <-> ts/packages/core/src/utils",
+   "title": "6 modules import each other; 6 imports go against the layers",
+   "at": "ts/packages/core/src/utils/logger.ts",
+   "notes": [
+    "upward import: ts/packages/core/src/utils/logger.ts -> ts/packages/core/src/telemetry/redact.ts",
+    "upward import: ts/packages/core/src/lib/toolRouterParams.ts -> ts/packages/core/src/types/toolRouter.types.ts",
+    "upward import: ts/packages/core/src/lib/toolRouterSessionDelete.ts -> ts/packages/core/src/types/toolRouter.types.ts",
+    "upward import: ts/packages/core/src/errors/ComposioError.ts -> ts/packages/core/src/utils/userCallback.ts",
+    "upward import: ts/packages/core/src/errors/ComposioError.ts -> ts/packages/core/src/utils/logger.ts",
+    "upward import: ts/packages/core/src/errors/ToolErrors.ts -> ts/packages/core/src/utils/rateLimit.ts"
+   ],
+   "body": [
+    "layers, lowest first: ts/packages/core/src/errors ◀ ts/packages/core/src/utils ◀ ts/packages/core/src/services/telemetry ◀ ts/packages/core/src/lib ◀ ts/packages/core/src/types ◀ ts/packages/core/src/telemetry"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "docs/components",
+   "title": "`docs/components/` is wide: it holds 89 files and directories, more than 40",
+   "at": "docs/components/agent-first-prompt.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "docs/lib",
+   "title": "`docs/lib/` is wide: it holds 66 files and directories, more than 40",
+   "at": "docs/lib/agent-prompts.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "ts/packages/cli/src/effects",
+   "title": "`ts/packages/cli/src/effects/` is wide: it holds 41 files and directories, more than 40",
+   "at": "ts/packages/cli/src/effects/agent-signup.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "ts/packages/cli/src/services",
+   "title": "`ts/packages/cli/src/services/` is wide: it holds 63 files and directories, more than 40",
+   "at": "ts/packages/cli/src/services/agent-host-env.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "ts/packages/ts-builders/src",
+   "title": "`ts/packages/ts-builders/src/` is wide: it holds 44 files and directories, more than 40",
+   "at": "ts/packages/ts-builders/src/AnyDeclarationBuilder.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

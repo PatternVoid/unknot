@@ -1,0 +1,115 @@
+{
+ "repo": "czlonkowski/n8n-mcp",
+ "stars": 23312,
+ "sizeKb": 1112263,
+ "created": "2025-06-07",
+ "pushed": "2026-11-25",
+ "desc": "MCP server that lets Claude, ChatGPT, Cursor and other AI assistants operate n8n: debug, edit, validate, test and build workflows on any n8n",
+ "measuredAt": "2026-11-26T08:34:53.800Z",
+ "commit": "cad5283d50154c58b2ad6ad6120e7dfb5713dc79",
+ "seconds": 4.7,
+ "files": 277,
+ "findings": [
+  {
+   "rule": "import-cycle",
+   "key": "src/mcp/handlers-n8n-manager.ts <-> src/mcp/handlers-official-tools.ts <-> src/mcp/handlers-workflow-diff.ts",
+   "title": "3 files import each other",
+   "at": "src/mcp/handlers-n8n-manager.ts",
+   "notes": [
+    "src/mcp/handlers-n8n-manager.ts imports src/mcp/handlers-workflow-diff.ts",
+    "src/mcp/handlers-workflow-diff.ts imports src/mcp/handlers-n8n-manager.ts"
+   ],
+   "body": [
+    "in the cycle: src/mcp/handlers-n8n-manager.ts, src/mcp/handlers-official-tools.ts, src/mcp/handlers-workflow-diff.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/http-server-single-session.ts",
+   "title": "`src/http-server-single-session.ts` is long: it has 1978 lines, more than 1500",
+   "at": "src/http-server-single-session.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/mcp/handlers-n8n-manager.ts",
+   "title": "`src/mcp/handlers-n8n-manager.ts` is long: it has 4202 lines, more than 1500",
+   "at": "src/mcp/handlers-n8n-manager.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/mcp/server.ts",
+   "title": "`src/mcp/server.ts` is long: it has 4912 lines, more than 1500",
+   "at": "src/mcp/server.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/services/n8n-api-client.ts",
+   "title": "`src/services/n8n-api-client.ts` is long: it has 1822 lines, more than 1500",
+   "at": "src/services/n8n-api-client.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/services/node-specific-validators.ts",
+   "title": "`src/services/node-specific-validators.ts` is long: it has 2815 lines, more than 1500",
+   "at": "src/services/node-specific-validators.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/services/workflow-diff-engine.ts",
+   "title": "`src/services/workflow-diff-engine.ts` is long: it has 2235 lines, more than 1500",
+   "at": "src/services/workflow-diff-engine.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/services/workflow-validator.ts",
+   "title": "`src/services/workflow-validator.ts` is long: it has 2888 lines, more than 1500",
+   "at": "src/services/workflow-validator.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/database <-> src/mcp <-> src/services",
+   "title": "3 modules import each other; 3 imports go against the layers",
+   "at": "src/services/mcp-exposure.ts",
+   "notes": [
+    "upward import: src/services/mcp-exposure.ts -> src/mcp/tool-policy.ts",
+    "upward import: src/services/node-documentation-service.ts -> src/database/database-adapter.ts",
+    "upward import: src/services/node-documentation-service.ts -> src/database/compressed-column.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/services ◀ src/database ◀ src/mcp"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/services",
+   "title": "`src/services/` is wide: it holds 43 files and directories, more than 40",
+   "at": "src/services/ai-node-validator.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

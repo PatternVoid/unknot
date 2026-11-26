@@ -1,0 +1,214 @@
+{
+ "repo": "linshenkx/prompt-optimizer",
+ "stars": 42541,
+ "sizeKb": 54973,
+ "created": "2025-02-12",
+ "pushed": "2026-11-26",
+ "desc": "An AI prompt optimizer for writing better prompts and getting better AI results.",
+ "measuredAt": "2026-11-26T08:20:18.777Z",
+ "commit": "0c099232d77aaf6fa9c4b4afceed94dbae9c78fc",
+ "seconds": 17.7,
+ "files": 822,
+ "findings": [
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/src/index.ts <-> packages/core/src/services/browser-bridge/session.ts <-> packages/core/src/services/mcp-business/runs.ts <-> packages/core/src/services/mcp-business/services.ts <-> packages/core/src/services/mcp-business/session.ts",
+   "title": "5 files import each other",
+   "at": "packages/core/src/index.ts",
+   "notes": [
+    "packages/core/src/index.ts imports packages/core/src/services/browser-bridge/session.ts",
+    "packages/core/src/services/browser-bridge/session.ts imports packages/core/src/services/mcp-business/session.ts",
+    "packages/core/src/services/mcp-business/session.ts imports packages/core/src/services/mcp-business/runs.ts",
+    "packages/core/src/services/mcp-business/runs.ts imports packages/core/src/index.ts"
+   ],
+   "body": [
+    "in the cycle: packages/core/src/index.ts, packages/core/src/services/browser-bridge/session.ts, packages/core/src/services/mcp-business/runs.ts, packages/core/src/services/mcp-business/services.ts, packages/core/src/services/mcp-business/session.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/src/services/model/defaults.ts <-> packages/core/src/services/model/model-utils.ts",
+   "title": "2 files import each other",
+   "at": "packages/core/src/services/model/defaults.ts",
+   "notes": [
+    "packages/core/src/services/model/defaults.ts imports packages/core/src/services/model/model-utils.ts",
+    "packages/core/src/services/model/model-utils.ts imports packages/core/src/services/model/defaults.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/ui/src/components/FavoriteDetailPanel.vue <-> packages/ui/src/components/OutputDisplay.vue <-> packages/ui/src/components/OutputDisplayCore.vue <-> packages/ui/src/components/OutputDisplayFullscreen.vue <-> packages/ui/src/components/PromptPanel.vue <-> packages/ui/src/components/common/MobileTestResultHeader.vue <-> packages/ui/src/components/common/TestSourcePreview.vue <-> packages/ui/src/components/common/WorkspaceUtilityMenu.vue <-> packages/ui/src/components/context-mode/ContextSystemWorkspace.vue <-> packages/ui/src/components/context-mode/ContextUserWorkspace.vue <-> packages/ui/src/components/source/SourceAssetBadge.vue <-> packages/ui/src/router/index.ts",
+   "title": "12 files import each other",
+   "at": "packages/ui/src/components/OutputDisplay.vue",
+   "notes": [
+    "packages/ui/src/components/OutputDisplay.vue imports packages/ui/src/components/OutputDisplayCore.vue",
+    "packages/ui/src/components/OutputDisplayCore.vue imports packages/ui/src/router/index.ts",
+    "packages/ui/src/router/index.ts imports packages/ui/src/components/context-mode/ContextSystemWorkspace.vue",
+    "packages/ui/src/components/context-mode/ContextSystemWorkspace.vue imports packages/ui/src/components/OutputDisplay.vue"
+   ],
+   "body": [
+    "in the cycle: packages/ui/src/components/FavoriteDetailPanel.vue, packages/ui/src/components/OutputDisplay.vue, packages/ui/src/components/OutputDisplayCore.vue, packages/ui/src/components/OutputDisplayFullscreen.vue, packages/ui/src/components/PromptPanel.vue, packages/ui/src/components/common/MobileTestResultHeader.vue, packages/ui/src/components/common/TestSourcePreview.vue, and 5 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/core/src/services/evaluation/service.ts",
+   "title": "`packages/core/src/services/evaluation/service.ts` is long: it has 3410 lines, more than 1500",
+   "at": "packages/core/src/services/evaluation/service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/core/src/services/llm/adapters/openai-adapter.ts",
+   "title": "`packages/core/src/services/llm/adapters/openai-adapter.ts` is long: it has 1551 lines, more than 1500",
+   "at": "packages/core/src/services/llm/adapters/openai-adapter.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ui/src/components/app-layout/PromptOptimizerApp.vue",
+   "title": "`packages/ui/src/components/app-layout/PromptOptimizerApp.vue` is long: it has 1532 lines, more than 1500",
+   "at": "packages/ui/src/components/app-layout/PromptOptimizerApp.vue:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ui/src/components/data-manager/useDataManager.ts",
+   "title": "`packages/ui/src/components/data-manager/useDataManager.ts` is long: it has 1837 lines, more than 1500",
+   "at": "packages/ui/src/components/data-manager/useDataManager.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ui/src/components/image-mode/ImageText2ImageWorkspace.vue",
+   "title": "`packages/ui/src/components/image-mode/ImageText2ImageWorkspace.vue` is long: it has 1650 lines, more than 1500",
+   "at": "packages/ui/src/components/image-mode/ImageText2ImageWorkspace.vue:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ui/src/i18n/locales/_legacy/en-US.ts",
+   "title": "`packages/ui/src/i18n/locales/_legacy/en-US.ts` is long: it has 2817 lines, more than 1500",
+   "at": "packages/ui/src/i18n/locales/_legacy/en-US.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ui/src/i18n/locales/_legacy/zh-CN.ts",
+   "title": "`packages/ui/src/i18n/locales/_legacy/zh-CN.ts` is long: it has 2739 lines, more than 1500",
+   "at": "packages/ui/src/i18n/locales/_legacy/zh-CN.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ui/src/i18n/locales/_legacy/zh-TW.ts",
+   "title": "`packages/ui/src/i18n/locales/_legacy/zh-TW.ts` is long: it has 2719 lines, more than 1500",
+   "at": "packages/ui/src/i18n/locales/_legacy/zh-TW.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ui/src/utils/remote-backup.ts",
+   "title": "`packages/ui/src/utils/remote-backup.ts` is long: it has 1578 lines, more than 1500",
+   "at": "packages/ui/src/utils/remote-backup.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/core/src/services/llm <-> packages/core/src/services/model",
+   "title": "2 modules import each other; 2 imports go against the layers",
+   "at": "packages/core/src/services/model/defaults.ts",
+   "notes": [
+    "upward import: packages/core/src/services/model/defaults.ts -> packages/core/src/services/llm/chrome-built-in.ts",
+    "upward import: packages/core/src/services/model/manager.ts -> packages/core/src/services/llm/errors.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/core/src/services/model ◀ packages/core/src/services/llm"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/ui/src/components <-> packages/ui/src/integrations",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/ui/src/components/FavoritePreviewExtensionHost.vue",
+   "notes": [
+    "upward import: packages/ui/src/components/FavoritePreviewExtensionHost.vue -> packages/ui/src/integrations/favoritePreviewPlugins.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/ui/src/components ◀ packages/ui/src/integrations"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/ui/src/components/common <-> packages/ui/src/components/context-mode <-> packages/ui/src/components/evaluation <-> packages/ui/src/components/favorites <-> packages/ui/src/components/media <-> packages/ui/src/components/source <-> packages/ui/src/components/variable <-> packages/ui/src/components/variable-extraction <-> packages/ui/src/router",
+   "title": "9 modules import each other; 3 imports go against the layers",
+   "at": "packages/ui/src/components/common/WorkspaceUtilityMenu.vue",
+   "notes": [
+    "upward import: packages/ui/src/components/common/WorkspaceUtilityMenu.vue -> packages/ui/src/components/source/SourceAssetBadge.vue",
+    "upward import: packages/ui/src/components/common/PromptGardenInspirationPopover.vue -> packages/ui/src/components/media/AppPreviewImage.vue",
+    "upward import: packages/ui/src/components/common/PromptGardenInspirationPopover.vue -> packages/ui/src/components/media/AppPreviewImageGroup.vue"
+   ],
+   "body": [
+    "layers, lowest first: packages/ui/src/components/common ◀ packages/ui/src/components/evaluation ◀ packages/ui/src/components/media ◀ packages/ui/src/components/variable ◀ packages/ui/src/components/variable-extraction ◀ packages/ui/src/components/context-mode ◀ packages/ui/src/router ◀ packages/ui/src/components/favorites ◀ packages/ui/src/components/source"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/ui/src/stores/session <-> packages/ui/src/utils",
+   "title": "2 modules import each other; 3 imports go against the layers",
+   "at": "packages/ui/src/utils/image-asset-storage.ts",
+   "notes": [
+    "upward import: packages/ui/src/utils/image-asset-storage.ts -> packages/ui/src/stores/session/imageStorageMaintenance.ts",
+    "upward import: packages/ui/src/utils/desktop-resource-worker.ts -> packages/ui/src/stores/session/sessionConcurrency.ts",
+    "upward import: packages/ui/src/utils/desktop-resource-worker.ts -> packages/ui/src/stores/session/imageStorageMaintenance.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/ui/src/utils ◀ packages/ui/src/stores/session"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/ui/src/components",
+   "title": "`packages/ui/src/components/` is wide: it holds 104 files and directories, more than 40",
+   "at": "packages/ui/src/components/ActionButton.vue",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/ui/src/utils",
+   "title": "`packages/ui/src/utils/` is wide: it holds 59 files and directories, more than 40",
+   "at": "packages/ui/src/utils/copy-open-action.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

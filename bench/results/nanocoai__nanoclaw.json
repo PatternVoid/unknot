@@ -1,0 +1,89 @@
+{
+ "repo": "nanocoai/nanoclaw",
+ "stars": 31165,
+ "sizeKb": 38475,
+ "created": "2026-01-31",
+ "pushed": "2026-11-26",
+ "desc": "Your own always-on AI assistant: self-hosted, open source, lightweight. Each agent runs in its own container on your machine, on the harness",
+ "measuredAt": "2026-11-26T08:24:26.567Z",
+ "commit": "9774cb596a32039d9464d78174ec5ed9531a9898",
+ "seconds": 2.1,
+ "files": 303,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "src/community-portal/device-client.ts#DeviceClient.local",
+   "title": "`DeviceClient.local` is changed outside `DeviceClient`: 2 files in 2 modules",
+   "at": "src/community-portal/device-client.ts:127",
+   "notes": [
+    "src/community-portal/slack-job.ts:220",
+    "src/modules/community-portal/runtime.ts:118"
+   ],
+   "body": [
+    "DeviceClient.local ◀━ src/community-portal, src/modules/community-portal",
+    "kept: identity, deviceKey"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/cli/guard.ts <-> src/cli/registry.ts",
+   "title": "2 files import each other",
+   "at": "src/cli/guard.ts",
+   "notes": [
+    "src/cli/guard.ts imports src/cli/registry.ts",
+    "src/cli/registry.ts imports src/cli/guard.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "container/agent-runner/src/provider-contracts <-> container/agent-runner/src/providers",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "container/agent-runner/src/providers/factory.ts",
+   "notes": [
+    "upward import: container/agent-runner/src/providers/factory.ts -> container/agent-runner/src/provider-contracts/realize.ts"
+   ],
+   "body": [
+    "layers, lowest first: container/agent-runner/src/providers ◀ container/agent-runner/src/provider-contracts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/db <-> src/modules/agent-to-agent/db",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "src/db/messaging-groups.ts",
+   "notes": [
+    "upward import: src/db/messaging-groups.ts -> src/modules/agent-to-agent/db/agent-destinations.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/db ◀ src/modules/agent-to-agent/db"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/modules/approvals <-> src/modules/permissions",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "src/modules/approvals/primitive.ts",
+   "notes": [
+    "upward import: src/modules/approvals/primitive.ts -> src/modules/permissions/user-dm.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/modules/approvals ◀ src/modules/permissions"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src",
+   "title": "`src/` is wide: it holds 68 files and directories, more than 40",
+   "at": "src/anchored-dir.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

@@ -1,0 +1,1275 @@
+{
+ "repo": "getpaseo/paseo",
+ "stars": 25534,
+ "sizeKb": 220345,
+ "created": "2025-10-13",
+ "pushed": "2026-11-26",
+ "desc": "Orchestrate multiple coding agents from desktop and mobile",
+ "measuredAt": "2026-11-26T08:33:37.747Z",
+ "commit": "2636c4384f92666b4cb2f52c37e7e3b452efa012",
+ "seconds": 19.4,
+ "files": 3426,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "packages/server/src/server/agent/providers/omp/test-utils/fake-omp.ts#FakeOmpSession.branchResponse",
+   "title": "`FakeOmpSession.branchResponse` is changed outside `FakeOmpSession`: 1 file in 1 module",
+   "at": "packages/server/src/server/agent/providers/omp/test-utils/fake-omp.ts:178",
+   "notes": [
+    "packages/server/src/server/agent/providers/omp/test-utils/omp-harness.ts:563"
+   ],
+   "body": [
+    "FakeOmpSession.branchResponse ◀━ packages/server/src/server/agent/providers/omp/test-utils",
+    "also changed outside: stats, compactError, state, getStateError, promptAck, fastModeResult",
+    "kept: steerError, getStateRequestCount, abortRequested, abortError, onAbort, setModelResult, models, messages, commands, subagents, branchMessages, closed"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/server/src/server/agent/providers/omp/test-utils/fake-omp.ts#FakeOmpSession.compactError",
+   "title": "`FakeOmpSession.compactError` is changed outside `FakeOmpSession`: 1 file in 1 module",
+   "at": "packages/server/src/server/agent/providers/omp/test-utils/fake-omp.ts:175",
+   "notes": [
+    "packages/server/src/server/agent/providers/omp/test-utils/omp-harness.ts:184"
+   ],
+   "body": [
+    "FakeOmpSession.compactError ◀━ packages/server/src/server/agent/providers/omp/test-utils",
+    "also changed outside: stats, state, getStateError, promptAck, fastModeResult, branchResponse",
+    "kept: steerError, getStateRequestCount, abortRequested, abortError, onAbort, setModelResult, models, messages, commands, subagents, branchMessages, closed"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/server/src/server/agent/providers/omp/test-utils/fake-omp.ts#FakeOmpSession.fastModeResult",
+   "title": "`FakeOmpSession.fastModeResult` is changed outside `FakeOmpSession`: 1 file in 1 module",
+   "at": "packages/server/src/server/agent/providers/omp/test-utils/fake-omp.ts:136",
+   "notes": [
+    "packages/server/src/server/agent/providers/omp/test-utils/omp-harness.ts:472"
+   ],
+   "body": [
+    "FakeOmpSession.fastModeResult ◀━ packages/server/src/server/agent/providers/omp/test-utils",
+    "also changed outside: stats, compactError, state, getStateError, promptAck, branchResponse",
+    "kept: steerError, getStateRequestCount, abortRequested, abortError, onAbort, setModelResult, models, messages, commands, subagents, branchMessages, closed"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/server/src/server/agent/providers/omp/test-utils/fake-omp.ts#FakeOmpSession.getStateError",
+   "title": "`FakeOmpSession.getStateError` is changed outside `FakeOmpSession`: 1 file in 1 module",
+   "at": "packages/server/src/server/agent/providers/omp/test-utils/fake-omp.ts:176",
+   "notes": [
+    "packages/server/src/server/agent/providers/omp/test-utils/omp-harness.ts:296"
+   ],
+   "body": [
+    "FakeOmpSession.getStateError ◀━ packages/server/src/server/agent/providers/omp/test-utils",
+    "also changed outside: stats, compactError, state, promptAck, fastModeResult, branchResponse",
+    "kept: steerError, getStateRequestCount, abortRequested, abortError, onAbort, setModelResult, models, messages, commands, subagents, branchMessages, closed"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/server/src/server/agent/providers/omp/test-utils/fake-omp.ts#FakeOmpSession.promptAck",
+   "title": "`FakeOmpSession.promptAck` is changed outside `FakeOmpSession`: 1 file in 1 module",
+   "at": "packages/server/src/server/agent/providers/omp/test-utils/fake-omp.ts:177",
+   "notes": [
+    "packages/server/src/server/agent/providers/omp/test-utils/omp-harness.ts:302"
+   ],
+   "body": [
+    "FakeOmpSession.promptAck ◀━ packages/server/src/server/agent/providers/omp/test-utils",
+    "also changed outside: stats, compactError, state, getStateError, fastModeResult, branchResponse",
+    "kept: steerError, getStateRequestCount, abortRequested, abortError, onAbort, setModelResult, models, messages, commands, subagents, branchMessages, closed"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/server/src/server/agent/providers/omp/test-utils/fake-omp.ts#FakeOmpSession.state",
+   "title": "`FakeOmpSession.state` is changed outside `FakeOmpSession`: 1 file in 1 module",
+   "at": "packages/server/src/server/agent/providers/omp/test-utils/fake-omp.ts:183",
+   "notes": [
+    "packages/server/src/server/agent/providers/omp/test-utils/omp-harness.ts:281"
+   ],
+   "body": [
+    "FakeOmpSession.state ◀━ packages/server/src/server/agent/providers/omp/test-utils",
+    "also changed outside: stats, compactError, getStateError, promptAck, fastModeResult, branchResponse",
+    "kept: steerError, getStateRequestCount, abortRequested, abortError, onAbort, setModelResult, models, messages, commands, subagents, branchMessages, closed"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/server/src/server/agent/providers/omp/test-utils/fake-omp.ts#FakeOmpSession.stats",
+   "title": "`FakeOmpSession.stats` is changed outside `FakeOmpSession`: 1 file in 1 module",
+   "at": "packages/server/src/server/agent/providers/omp/test-utils/fake-omp.ts:168",
+   "notes": [
+    "packages/server/src/server/agent/providers/omp/test-utils/omp-harness.ts:183"
+   ],
+   "body": [
+    "FakeOmpSession.stats ◀━ packages/server/src/server/agent/providers/omp/test-utils",
+    "also changed outside: compactError, state, getStateError, promptAck, fastModeResult, branchResponse",
+    "kept: steerError, getStateRequestCount, abortRequested, abortError, onAbort, setModelResult, models, messages, commands, subagents, branchMessages, closed"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/app/src/plugins/actions.ts <-> packages/app/src/plugins/client-runtime.ts <-> packages/app/src/plugins/evaluate.ts <-> packages/app/src/plugins/registry.ts <-> packages/app/src/plugins/themes/index.ts <-> packages/app/src/plugins/workspace-panels/locations.ts",
+   "title": "6 files import each other",
+   "at": "packages/app/src/plugins/evaluate.ts",
+   "notes": [
+    "packages/app/src/plugins/evaluate.ts imports packages/app/src/plugins/themes/index.ts",
+    "packages/app/src/plugins/themes/index.ts imports packages/app/src/plugins/registry.ts",
+    "packages/app/src/plugins/registry.ts imports packages/app/src/plugins/evaluate.ts"
+   ],
+   "body": [
+    "in the cycle: packages/app/src/plugins/actions.ts, packages/app/src/plugins/client-runtime.ts, packages/app/src/plugins/evaluate.ts, packages/app/src/plugins/registry.ts, packages/app/src/plugins/themes/index.ts, packages/app/src/plugins/workspace-panels/locations.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/server/src/server/agent/agent-messages/delivery.ts <-> packages/server/src/server/agent/agent-messages/index.ts <-> packages/server/src/server/agent/agent-prompt.ts",
+   "title": "3 files import each other",
+   "at": "packages/server/src/server/agent/agent-messages/delivery.ts",
+   "notes": [
+    "packages/server/src/server/agent/agent-messages/delivery.ts imports packages/server/src/server/agent/agent-prompt.ts",
+    "packages/server/src/server/agent/agent-prompt.ts imports packages/server/src/server/agent/agent-messages/index.ts",
+    "packages/server/src/server/agent/agent-messages/index.ts imports packages/server/src/server/agent/agent-messages/delivery.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/server/src/server/agent/providers/pi/extensions/child-session.ts <-> packages/server/src/server/agent/providers/pi/extensions/gotgenes-pi-subagents/index.ts <-> packages/server/src/server/agent/providers/pi/extensions/host.ts <-> packages/server/src/server/agent/providers/pi/extensions/index.ts <-> packages/server/src/server/agent/providers/pi/extensions/registry.ts <-> packages/server/src/server/agent/providers/pi/extensions/tintinweb-pi-subagents/index.ts <-> packages/server/src/server/agent/providers/pi/history-mapper.ts",
+   "title": "7 files import each other",
+   "at": "packages/server/src/server/agent/providers/pi/extensions/child-session.ts",
+   "notes": [
+    "packages/server/src/server/agent/providers/pi/extensions/child-session.ts imports packages/server/src/server/agent/providers/pi/history-mapper.ts",
+    "packages/server/src/server/agent/providers/pi/history-mapper.ts imports packages/server/src/server/agent/providers/pi/extensions/index.ts",
+    "packages/server/src/server/agent/providers/pi/extensions/index.ts imports packages/server/src/server/agent/providers/pi/extensions/host.ts",
+    "packages/server/src/server/agent/providers/pi/extensions/host.ts imports packages/server/src/server/agent/providers/pi/extensions/child-session.ts"
+   ],
+   "body": [
+    "in the cycle: packages/server/src/server/agent/providers/pi/extensions/child-session.ts, packages/server/src/server/agent/providers/pi/extensions/gotgenes-pi-subagents/index.ts, packages/server/src/server/agent/providers/pi/extensions/host.ts, packages/server/src/server/agent/providers/pi/extensions/index.ts, packages/server/src/server/agent/providers/pi/extensions/registry.ts, packages/server/src/server/agent/providers/pi/extensions/tintinweb-pi-subagents/index.ts, packages/server/src/server/agent/providers/pi/history-mapper.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/server/src/server/connected-hosts/index.ts <-> packages/server/src/server/connected-hosts/session.ts",
+   "title": "2 files import each other",
+   "at": "packages/server/src/server/connected-hosts/index.ts",
+   "notes": [
+    "packages/server/src/server/connected-hosts/index.ts imports packages/server/src/server/connected-hosts/session.ts",
+    "packages/server/src/server/connected-hosts/session.ts imports packages/server/src/server/connected-hosts/index.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/app/src/agent-stream/view.tsx",
+   "title": "`packages/app/src/agent-stream/view.tsx` is long: it has 1813 lines, more than 1500",
+   "at": "packages/app/src/agent-stream/view.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/app/src/components/file-explorer-pane.tsx",
+   "title": "`packages/app/src/components/file-explorer-pane.tsx` is long: it has 1744 lines, more than 1500",
+   "at": "packages/app/src/components/file-explorer-pane.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/app/src/components/message.tsx",
+   "title": "`packages/app/src/components/message.tsx` is long: it has 2286 lines, more than 1500",
+   "at": "packages/app/src/components/message.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/app/src/components/model-browser.tsx",
+   "title": "`packages/app/src/components/model-browser.tsx` is long: it has 1747 lines, more than 1500",
+   "at": "packages/app/src/components/model-browser.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/app/src/components/sidebar-workspace-list.tsx",
+   "title": "`packages/app/src/components/sidebar-workspace-list.tsx` is long: it has 2812 lines, more than 1500",
+   "at": "packages/app/src/components/sidebar-workspace-list.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/app/src/components/ui/combobox.tsx",
+   "title": "`packages/app/src/components/ui/combobox.tsx` is long: it has 1828 lines, more than 1500",
+   "at": "packages/app/src/components/ui/combobox.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/app/src/composer/index.tsx",
+   "title": "`packages/app/src/composer/index.tsx` is long: it has 2734 lines, more than 1500",
+   "at": "packages/app/src/composer/index.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/app/src/composer/input/input.tsx",
+   "title": "`packages/app/src/composer/input/input.tsx` is long: it has 2420 lines, more than 1500",
+   "at": "packages/app/src/composer/input/input.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/app/src/desktop/browser/pane/index.electron.tsx",
+   "title": "`packages/app/src/desktop/browser/pane/index.electron.tsx` is long: it has 1748 lines, more than 1500",
+   "at": "packages/app/src/desktop/browser/pane/index.electron.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/app/src/git/diff-pane.tsx",
+   "title": "`packages/app/src/git/diff-pane.tsx` is long: it has 2031 lines, more than 1500",
+   "at": "packages/app/src/git/diff-pane.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/app/src/panels/agent-panel.tsx",
+   "title": "`packages/app/src/panels/agent-panel.tsx` is long: it has 1841 lines, more than 1500",
+   "at": "packages/app/src/panels/agent-panel.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/app/src/runtime/host-runtime.ts",
+   "title": "`packages/app/src/runtime/host-runtime.ts` is long: it has 3197 lines, more than 1500",
+   "at": "packages/app/src/runtime/host-runtime.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/app/src/screens/new-workspace-screen.tsx",
+   "title": "`packages/app/src/screens/new-workspace-screen.tsx` is long: it has 1791 lines, more than 1500",
+   "at": "packages/app/src/screens/new-workspace-screen.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/app/src/screens/settings-screen.tsx",
+   "title": "`packages/app/src/screens/settings-screen.tsx` is long: it has 1625 lines, more than 1500",
+   "at": "packages/app/src/screens/settings-screen.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/app/src/screens/settings/host-page.tsx",
+   "title": "`packages/app/src/screens/settings/host-page.tsx` is long: it has 1624 lines, more than 1500",
+   "at": "packages/app/src/screens/settings/host-page.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/app/src/screens/workspace/workspace-desktop-tabs-row.tsx",
+   "title": "`packages/app/src/screens/workspace/workspace-desktop-tabs-row.tsx` is long: it has 1747 lines, more than 1500",
+   "at": "packages/app/src/screens/workspace/workspace-desktop-tabs-row.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/app/src/screens/workspace/workspace-screen.tsx",
+   "title": "`packages/app/src/screens/workspace/workspace-screen.tsx` is long: it has 3919 lines, more than 1500",
+   "at": "packages/app/src/screens/workspace/workspace-screen.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/app/src/stores/session-store.ts",
+   "title": "`packages/app/src/stores/session-store.ts` is long: it has 1870 lines, more than 1500",
+   "at": "packages/app/src/stores/session-store.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/app/src/stores/workspace-layout-actions.ts",
+   "title": "`packages/app/src/stores/workspace-layout-actions.ts` is long: it has 2323 lines, more than 1500",
+   "at": "packages/app/src/stores/workspace-layout-actions.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/app/src/stores/workspace-layout-store.ts",
+   "title": "`packages/app/src/stores/workspace-layout-store.ts` is long: it has 2260 lines, more than 1500",
+   "at": "packages/app/src/stores/workspace-layout-store.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/app/src/timeline/session-stream-reducers.ts",
+   "title": "`packages/app/src/timeline/session-stream-reducers.ts` is long: it has 1792 lines, more than 1500",
+   "at": "packages/app/src/timeline/session-stream-reducers.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/app/src/types/stream.ts",
+   "title": "`packages/app/src/types/stream.ts` is long: it has 1847 lines, more than 1500",
+   "at": "packages/app/src/types/stream.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/client/src/daemon-client.ts",
+   "title": "`packages/client/src/daemon-client.ts` is long: it has 8173 lines, more than 1500",
+   "at": "packages/client/src/daemon-client.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/desktop/src/features/browser-automation/service.ts",
+   "title": "`packages/desktop/src/features/browser-automation/service.ts` is long: it has 1601 lines, more than 1500",
+   "at": "packages/desktop/src/features/browser-automation/service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plugin/src/server/acp-internal/connection.ts",
+   "title": "`packages/plugin/src/server/acp-internal/connection.ts` is long: it has 2460 lines, more than 1500",
+   "at": "packages/plugin/src/server/acp-internal/connection.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/server/src/server/agent/agent-manager.ts",
+   "title": "`packages/server/src/server/agent/agent-manager.ts` is long: it has 6681 lines, more than 1500",
+   "at": "packages/server/src/server/agent/agent-manager.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/server/src/server/agent/plugin-provider.ts",
+   "title": "`packages/server/src/server/agent/plugin-provider.ts` is long: it has 2228 lines, more than 1500",
+   "at": "packages/server/src/server/agent/plugin-provider.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/server/src/server/agent/providers/acp-agent.ts",
+   "title": "`packages/server/src/server/agent/providers/acp-agent.ts` is long: it has 4314 lines, more than 1500",
+   "at": "packages/server/src/server/agent/providers/acp-agent.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/server/src/server/agent/providers/claude/agent.ts",
+   "title": "`packages/server/src/server/agent/providers/claude/agent.ts` is long: it has 6938 lines, more than 1500",
+   "at": "packages/server/src/server/agent/providers/claude/agent.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/server/src/server/agent/providers/codex-app-server-agent.ts",
+   "title": "`packages/server/src/server/agent/providers/codex-app-server-agent.ts` is long: it has 7492 lines, more than 1500",
+   "at": "packages/server/src/server/agent/providers/codex-app-server-agent.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/server/src/server/agent/providers/mock-load-test-agent.ts",
+   "title": "`packages/server/src/server/agent/providers/mock-load-test-agent.ts` is long: it has 1529 lines, more than 1500",
+   "at": "packages/server/src/server/agent/providers/mock-load-test-agent.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/server/src/server/agent/providers/omp/agent.ts",
+   "title": "`packages/server/src/server/agent/providers/omp/agent.ts` is long: it has 2623 lines, more than 1500",
+   "at": "packages/server/src/server/agent/providers/omp/agent.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/server/src/server/agent/providers/opencode-agent.ts",
+   "title": "`packages/server/src/server/agent/providers/opencode-agent.ts` is long: it has 5200 lines, more than 1500",
+   "at": "packages/server/src/server/agent/providers/opencode-agent.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/server/src/server/agent/providers/pi/agent.ts",
+   "title": "`packages/server/src/server/agent/providers/pi/agent.ts` is long: it has 2802 lines, more than 1500",
+   "at": "packages/server/src/server/agent/providers/pi/agent.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/server/src/server/agent/tools/paseo-tools.ts",
+   "title": "`packages/server/src/server/agent/tools/paseo-tools.ts` is long: it has 3418 lines, more than 1500",
+   "at": "packages/server/src/server/agent/tools/paseo-tools.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/server/src/server/bootstrap.ts",
+   "title": "`packages/server/src/server/bootstrap.ts` is long: it has 2071 lines, more than 1500",
+   "at": "packages/server/src/server/bootstrap.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/server/src/server/hub/test-utils/relationship-harness.ts",
+   "title": "`packages/server/src/server/hub/test-utils/relationship-harness.ts` is long: it has 1574 lines, more than 1500",
+   "at": "packages/server/src/server/hub/test-utils/relationship-harness.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/server/src/server/plugins/runtime.ts",
+   "title": "`packages/server/src/server/plugins/runtime.ts` is long: it has 1678 lines, more than 1500",
+   "at": "packages/server/src/server/plugins/runtime.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/server/src/server/session.ts",
+   "title": "`packages/server/src/server/session.ts` is long: it has 9682 lines, more than 1500",
+   "at": "packages/server/src/server/session.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/server/src/server/websocket-server.ts",
+   "title": "`packages/server/src/server/websocket-server.ts` is long: it has 3416 lines, more than 1500",
+   "at": "packages/server/src/server/websocket-server.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/server/src/server/workspace-git-service.ts",
+   "title": "`packages/server/src/server/workspace-git-service.ts` is long: it has 4410 lines, more than 1500",
+   "at": "packages/server/src/server/workspace-git-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/server/src/services/gitea-service.ts",
+   "title": "`packages/server/src/services/gitea-service.ts` is long: it has 1942 lines, more than 1500",
+   "at": "packages/server/src/services/gitea-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/server/src/services/github-service.ts",
+   "title": "`packages/server/src/services/github-service.ts` is long: it has 3706 lines, more than 1500",
+   "at": "packages/server/src/services/github-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/server/src/utils/checkout-git.ts",
+   "title": "`packages/server/src/utils/checkout-git.ts` is long: it has 4404 lines, more than 1500",
+   "at": "packages/server/src/utils/checkout-git.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/server/src/utils/worktree.ts",
+   "title": "`packages/server/src/utils/worktree.ts` is long: it has 2706 lines, more than 1500",
+   "at": "packages/server/src/utils/worktree.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/website/src/routeTree.gen.ts",
+   "title": "`packages/website/src/routeTree.gen.ts` is long: it has 1552 lines, more than 1500",
+   "at": "packages/website/src/routeTree.gen.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/app/src/terminal/drop <-> packages/app/src/terminal/file-paste",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/app/src/terminal/drop/terminal-file-drop.ts",
+   "notes": [
+    "upward import: packages/app/src/terminal/drop/terminal-file-drop.ts -> packages/app/src/terminal/file-paste/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/app/src/terminal/drop ◀ packages/app/src/terminal/file-paste"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/server/src/executable-resolution <-> packages/server/src/server <-> packages/server/src/server/managed-processes <-> packages/server/src/server/utils <-> packages/server/src/services <-> packages/server/src/terminal <-> packages/server/src/terminal/agent-hooks <-> packages/server/src/utils",
+   "title": "8 modules import each other; 15 imports go against the layers",
+   "at": "packages/server/src/server/bootstrap.ts",
+   "notes": [
+    "upward import: packages/server/src/server/bootstrap.ts -> packages/server/src/terminal/agent-hooks/terminal-agent-hook-setting.ts",
+    "upward import: packages/server/src/utils/ssh-hostname.ts -> packages/server/src/executable-resolution/executable-resolution.ts",
+    "upward import: packages/server/src/utils/checkout-git.ts -> packages/server/src/server/utils/diff-highlighter.ts",
+    "upward import: packages/server/src/utils/checkout-git.ts -> packages/server/src/services/github-service.ts",
+    "upward import: packages/server/src/utils/checkout-git.ts -> packages/server/src/services/forge-cli-command.ts",
+    "upward import: packages/server/src/server/session.ts -> packages/server/src/terminal/terminal-session-controller.ts",
+    "upward import: packages/server/src/server/bootstrap.ts -> packages/server/src/terminal/worker-terminal-manager.ts",
+    "upward import: packages/server/src/server/bootstrap.ts -> packages/server/src/terminal/terminal-create-hook.ts",
+    "upward import: packages/server/src/server/daemon-instance.ts -> packages/server/src/terminal/terminal-worker-reaper.ts",
+    "upward import: packages/server/src/utils/spawn.ts -> packages/server/src/server/paseo-env.ts",
+    "upward import: packages/server/src/utils/checkout-git.ts -> packages/server/src/server/workspace-git-metadata.ts",
+    "upward import: packages/server/src/utils/worktree.ts -> packages/server/src/server/paseo-home.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/server/src/utils ◀ packages/server/src/executable-resolution ◀ packages/server/src/server/managed-processes ◀ packages/server/src/server/utils ◀ packages/server/src/services ◀ packages/server/src/server ◀ packages/server/src/terminal ◀ packages/server/src/terminal/agent-hooks"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/agent-profiles/settings/agent-profiles-section.tsx#RosterCardContent.serverId",
+   "title": "`serverId` passes through 4 components that never use it",
+   "at": "packages/app/src/agent-profiles/settings/agent-profiles-section.tsx:189",
+   "notes": [
+    "packages/app/src/agent-profiles/settings/agent-profiles-section.tsx:189: RosterCardContent only hands `serverId` down",
+    "packages/app/src/agent-profiles/settings/agent-profile-row.tsx:406: AgentProfileRow only hands `serverId` down",
+    "packages/app/src/agent-profiles/settings/agent-profile-row.tsx:230: AgentProfileRowContent only hands `serverId` down",
+    "packages/app/src/agent-profiles/internal/agent-profile-glyph.tsx:158: AgentProfileGlyph only hands `serverId` down"
+   ],
+   "body": [
+    "RosterCardContent ━▶ AgentProfileRow ━▶ AgentProfileRowContent ━▶ AgentProfileGlyph ━▶ ThemedProviderFallbackIcon"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/command-center/command-center.tsx#ResultRow.query",
+   "title": "`query` passes through 3 components that never use it",
+   "at": "packages/app/src/command-center/command-center.tsx:600",
+   "notes": [
+    "packages/app/src/command-center/command-center.tsx:600: ResultRow only hands `query` down",
+    "packages/app/src/command-center/command-center.tsx:784: ResultContent only hands `query` down",
+    "packages/app/src/command-center/command-center.tsx:647: SubtitleWithTimestamp only hands `query` down"
+   ],
+   "body": [
+    "ResultRow ━▶ ResultContent ━▶ SubtitleWithTimestamp ━▶ QueryHighlightedText"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/components/model-browser.tsx#ModelBrowser.isRetryingProvider",
+   "title": "`isRetryingProvider` passes through 3 components that never use it",
+   "at": "packages/app/src/components/model-browser.tsx:1670",
+   "notes": [
+    "packages/app/src/components/model-browser.tsx:1670: ModelBrowser only hands `isRetryingProvider` down",
+    "packages/app/src/components/model-browser.tsx:1555: ModelBrowserContent only hands `isRetryingProvider` down",
+    "packages/app/src/components/model-browser.tsx:1448: ProviderModelBrowserContent only hands `isRetryingProvider` down"
+   ],
+   "body": [
+    "ModelBrowser ━▶ ModelBrowserContent ━▶ ProviderModelBrowserContent ━▶ ProviderErrorEmptyState"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/components/model-browser.tsx#ModelBrowser.onCreateProfile",
+   "title": "`onCreateProfile` passes through 3 components that never use it",
+   "at": "packages/app/src/components/model-browser.tsx:1666",
+   "notes": [
+    "packages/app/src/components/model-browser.tsx:1666: ModelBrowser only hands `onCreateProfile` down",
+    "packages/app/src/components/model-browser.tsx:1550: ModelBrowserContent only hands `onCreateProfile` down",
+    "packages/app/src/components/model-browser.tsx:1466: ProviderModelBrowserContent only hands `onCreateProfile` down"
+   ],
+   "body": [
+    "ModelBrowser ━▶ ModelBrowserContent ━▶ ProviderModelBrowserContent ━▶ ModelRowList"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/components/model-browser.tsx#ModelBrowser.onEditProfile",
+   "title": "`onEditProfile` passes through 3 components that never use it",
+   "at": "packages/app/src/components/model-browser.tsx:1667",
+   "notes": [
+    "packages/app/src/components/model-browser.tsx:1667: ModelBrowser only hands `onEditProfile` down",
+    "packages/app/src/components/model-browser.tsx:1551: ModelBrowserContent only hands `onEditProfile` down",
+    "packages/app/src/components/model-browser.tsx:1467: ProviderModelBrowserContent only hands `onEditProfile` down"
+   ],
+   "body": [
+    "ModelBrowser ━▶ ModelBrowserContent ━▶ ProviderModelBrowserContent ━▶ ModelRowList"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/components/model-browser.tsx#ModelBrowser.onRetryProvider",
+   "title": "`onRetryProvider` passes through 3 components that never use it",
+   "at": "packages/app/src/components/model-browser.tsx:1669",
+   "notes": [
+    "packages/app/src/components/model-browser.tsx:1669: ModelBrowser only hands `onRetryProvider` down",
+    "packages/app/src/components/model-browser.tsx:1554: ModelBrowserContent only hands `onRetryProvider` down",
+    "packages/app/src/components/model-browser.tsx:1447: ProviderModelBrowserContent only hands `onRetryProvider` down"
+   ],
+   "body": [
+    "ModelBrowser ━▶ ModelBrowserContent ━▶ ProviderModelBrowserContent ━▶ ProviderErrorEmptyState"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/components/model-browser.tsx#ModelBrowser.onSelect",
+   "title": "`onSelect` passes through 3 components that never use it",
+   "at": "packages/app/src/components/model-browser.tsx:1663",
+   "notes": [
+    "packages/app/src/components/model-browser.tsx:1663: ModelBrowser only hands `onSelect` down",
+    "packages/app/src/components/model-browser.tsx:1547: ModelBrowserContent only hands `onSelect` down",
+    "packages/app/src/components/model-browser.tsx:1462: ProviderModelBrowserContent only hands `onSelect` down"
+   ],
+   "body": [
+    "ModelBrowser ━▶ ModelBrowserContent ━▶ ProviderModelBrowserContent ━▶ ModelRowList"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/components/sidebar-workspace-list.tsx#ProjectHeaderRow.removeProjectStatus",
+   "title": "`removeProjectStatus` passes through 4 components that never use it",
+   "at": "packages/app/src/components/sidebar-workspace-list.tsx:989",
+   "notes": [
+    "packages/app/src/components/sidebar-workspace-list.tsx:989: ProjectHeaderRow only hands `removeProjectStatus` down",
+    "packages/app/src/components/sidebar-workspace-list.tsx:464: ProjectRowTrailingActions only hands `removeProjectStatus` down",
+    "packages/app/src/components/sidebar-workspace-list.tsx:519: ProjectKebabMenu only hands `removeProjectStatus` down",
+    "packages/app/src/components/sidebar-workspace-list.tsx:605: ProjectMenuItems only hands `removeProjectStatus` down"
+   ],
+   "body": [
+    "ProjectHeaderRow ━▶ ProjectRowTrailingActions ━▶ ProjectKebabMenu ━▶ ProjectMenuItems ━▶ ProjectMenuItem"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/components/sidebar-workspace-list.tsx#WorkspaceRowItem.drag",
+   "title": "`drag` passes through 3 components that never use it",
+   "at": "packages/app/src/components/sidebar-workspace-list.tsx:1456",
+   "notes": [
+    "packages/app/src/components/sidebar-workspace-list.tsx:1456: WorkspaceRowItem only hands `drag` down",
+    "packages/app/src/components/sidebar-workspace-list.tsx:1551: WorkspaceRow only hands `drag` down",
+    "packages/app/src/components/sidebar-workspace-list.tsx:1362: WorkspaceRowWithMenu only hands `drag` down"
+   ],
+   "body": [
+    "WorkspaceRowItem ━▶ WorkspaceRow ━▶ WorkspaceRowWithMenu ━▶ WorkspaceRowInner"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/components/sidebar-workspace-list.tsx#WorkspaceRowItem.dragHandleProps",
+   "title": "`dragHandleProps` passes through 3 components that never use it",
+   "at": "packages/app/src/components/sidebar-workspace-list.tsx:1458",
+   "notes": [
+    "packages/app/src/components/sidebar-workspace-list.tsx:1458: WorkspaceRowItem only hands `dragHandleProps` down",
+    "packages/app/src/components/sidebar-workspace-list.tsx:1553: WorkspaceRow only hands `dragHandleProps` down",
+    "packages/app/src/components/sidebar-workspace-list.tsx:1366: WorkspaceRowWithMenu only hands `dragHandleProps` down"
+   ],
+   "body": [
+    "WorkspaceRowItem ━▶ WorkspaceRow ━▶ WorkspaceRowWithMenu ━▶ WorkspaceRowInner"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/components/sidebar-workspace-list.tsx#WorkspaceRowItem.hostBadge",
+   "title": "`hostBadge` passes through 3 components that never use it",
+   "at": "packages/app/src/components/sidebar-workspace-list.tsx:1439",
+   "notes": [
+    "packages/app/src/components/sidebar-workspace-list.tsx:1439: WorkspaceRowItem only hands `hostBadge` down",
+    "packages/app/src/components/sidebar-workspace-list.tsx:1544: WorkspaceRow only hands `hostBadge` down",
+    "packages/app/src/components/sidebar-workspace-list.tsx:1355: WorkspaceRowWithMenu only hands `hostBadge` down"
+   ],
+   "body": [
+    "WorkspaceRowItem ━▶ WorkspaceRow ━▶ WorkspaceRowWithMenu ━▶ WorkspaceRowInner"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/components/sidebar-workspace-list.tsx#WorkspaceRowItem.isCreating",
+   "title": "`isCreating` passes through 3 components that never use it",
+   "at": "packages/app/src/components/sidebar-workspace-list.tsx:1448",
+   "notes": [
+    "packages/app/src/components/sidebar-workspace-list.tsx:1448: WorkspaceRowItem only hands `isCreating` down",
+    "packages/app/src/components/sidebar-workspace-list.tsx:1558: WorkspaceRow only hands `isCreating` down",
+    "packages/app/src/components/sidebar-workspace-list.tsx:1365: WorkspaceRowWithMenu only hands `isCreating` down"
+   ],
+   "body": [
+    "WorkspaceRowItem ━▶ WorkspaceRow ━▶ WorkspaceRowWithMenu ━▶ WorkspaceRowInner"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/components/sidebar-workspace-list.tsx#WorkspaceRowItem.isDragging",
+   "title": "`isDragging` passes through 3 components that never use it",
+   "at": "packages/app/src/components/sidebar-workspace-list.tsx:1457",
+   "notes": [
+    "packages/app/src/components/sidebar-workspace-list.tsx:1457: WorkspaceRowItem only hands `isDragging` down",
+    "packages/app/src/components/sidebar-workspace-list.tsx:1552: WorkspaceRow only hands `isDragging` down",
+    "packages/app/src/components/sidebar-workspace-list.tsx:1363: WorkspaceRowWithMenu only hands `isDragging` down"
+   ],
+   "body": [
+    "WorkspaceRowItem ━▶ WorkspaceRow ━▶ WorkspaceRowWithMenu ━▶ WorkspaceRowInner"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/components/sidebar-workspace-list.tsx#WorkspaceRowItem.leadingProjectIconDataUri",
+   "title": "`leadingProjectIconDataUri` passes through 3 components that never use it",
+   "at": "packages/app/src/components/sidebar-workspace-list.tsx:1441",
+   "notes": [
+    "packages/app/src/components/sidebar-workspace-list.tsx:1441: WorkspaceRowItem only hands `leadingProjectIconDataUri` down",
+    "packages/app/src/components/sidebar-workspace-list.tsx:1546: WorkspaceRow only hands `leadingProjectIconDataUri` down",
+    "packages/app/src/components/sidebar-workspace-list.tsx:1357: WorkspaceRowWithMenu only hands `leadingProjectIconDataUri` down"
+   ],
+   "body": [
+    "WorkspaceRowItem ━▶ WorkspaceRow ━▶ WorkspaceRowWithMenu ━▶ WorkspaceRowInner"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/components/sidebar-workspace-list.tsx#WorkspaceRowItem.leadingProjectName",
+   "title": "`leadingProjectName` passes through 3 components that never use it",
+   "at": "packages/app/src/components/sidebar-workspace-list.tsx:1440",
+   "notes": [
+    "packages/app/src/components/sidebar-workspace-list.tsx:1440: WorkspaceRowItem only hands `leadingProjectName` down",
+    "packages/app/src/components/sidebar-workspace-list.tsx:1545: WorkspaceRow only hands `leadingProjectName` down",
+    "packages/app/src/components/sidebar-workspace-list.tsx:1356: WorkspaceRowWithMenu only hands `leadingProjectName` down"
+   ],
+   "body": [
+    "WorkspaceRowItem ━▶ WorkspaceRow ━▶ WorkspaceRowWithMenu ━▶ WorkspaceRowInner"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/components/sidebar-workspace-list.tsx#WorkspaceRowItem.reserveIdleStatusIndicatorSpace",
+   "title": "`reserveIdleStatusIndicatorSpace` passes through 3 components that never use it",
+   "at": "packages/app/src/components/sidebar-workspace-list.tsx:1447",
+   "notes": [
+    "packages/app/src/components/sidebar-workspace-list.tsx:1447: WorkspaceRowItem only hands `reserveIdleStatusIndicatorSpace` down",
+    "packages/app/src/components/sidebar-workspace-list.tsx:1557: WorkspaceRow only hands `reserveIdleStatusIndicatorSpace` down",
+    "packages/app/src/components/sidebar-workspace-list.tsx:1382: WorkspaceRowWithMenu only hands `reserveIdleStatusIndicatorSpace` down"
+   ],
+   "body": [
+    "WorkspaceRowItem ━▶ WorkspaceRow ━▶ WorkspaceRowWithMenu ━▶ WorkspaceRowInner"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/components/sidebar-workspace-list.tsx#WorkspaceRowItem.shortcutNumber",
+   "title": "`shortcutNumber` passes through 3 components that never use it",
+   "at": "packages/app/src/components/sidebar-workspace-list.tsx:1442",
+   "notes": [
+    "packages/app/src/components/sidebar-workspace-list.tsx:1442: WorkspaceRowItem only hands `shortcutNumber` down",
+    "packages/app/src/components/sidebar-workspace-list.tsx:1548: WorkspaceRow only hands `shortcutNumber` down",
+    "packages/app/src/components/sidebar-workspace-list.tsx:1359: WorkspaceRowWithMenu only hands `shortcutNumber` down"
+   ],
+   "body": [
+    "WorkspaceRowItem ━▶ WorkspaceRow ━▶ WorkspaceRowWithMenu ━▶ WorkspaceRowInner"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/components/sidebar-workspace-list.tsx#WorkspaceRowItem.showShortcutBadge",
+   "title": "`showShortcutBadge` passes through 3 components that never use it",
+   "at": "packages/app/src/components/sidebar-workspace-list.tsx:1443",
+   "notes": [
+    "packages/app/src/components/sidebar-workspace-list.tsx:1443: WorkspaceRowItem only hands `showShortcutBadge` down",
+    "packages/app/src/components/sidebar-workspace-list.tsx:1549: WorkspaceRow only hands `showShortcutBadge` down",
+    "packages/app/src/components/sidebar-workspace-list.tsx:1360: WorkspaceRowWithMenu only hands `showShortcutBadge` down"
+   ],
+   "body": [
+    "WorkspaceRowItem ━▶ WorkspaceRow ━▶ WorkspaceRowWithMenu ━▶ WorkspaceRowInner"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/components/sidebar/project-leading-visual.tsx#ProjectLeadingVisual.iconDataUri",
+   "title": "`iconDataUri` passes through 3 components that never use it",
+   "at": "packages/app/src/components/sidebar/project-leading-visual.tsx:99",
+   "notes": [
+    "packages/app/src/components/sidebar/project-leading-visual.tsx:99: ProjectLeadingVisual only hands `iconDataUri` down",
+    "packages/app/src/components/sidebar/project-leading-visual.tsx:152: ProjectStatusIndicator only hands `iconDataUri` down",
+    "packages/app/src/components/sidebar/project-leading-visual.tsx:237: ProjectIcon only hands `iconDataUri` down"
+   ],
+   "body": [
+    "ProjectLeadingVisual ━▶ ProjectStatusIndicator ━▶ ProjectIcon ━▶ DensityProjectIconView"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/components/sidebar/project-leading-visual.tsx#ProjectLeadingVisual.projectViewKey",
+   "title": "`projectViewKey` passes through 3 components that never use it",
+   "at": "packages/app/src/components/sidebar/project-leading-visual.tsx:101",
+   "notes": [
+    "packages/app/src/components/sidebar/project-leading-visual.tsx:101: ProjectLeadingVisual only hands `projectViewKey` down",
+    "packages/app/src/components/sidebar/project-leading-visual.tsx:154: ProjectStatusIndicator only hands `projectViewKey` down",
+    "packages/app/src/components/sidebar/project-leading-visual.tsx:239: ProjectIcon only hands `projectViewKey` down"
+   ],
+   "body": [
+    "ProjectLeadingVisual ━▶ ProjectStatusIndicator ━▶ ProjectIcon ━▶ DensityProjectIconView"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/components/sidebar/sidebar-status-list.tsx#StatusGroupList.onToggleWorkspacePin",
+   "title": "`onToggleWorkspacePin` passes through 3 components that never use it",
+   "at": "packages/app/src/components/sidebar/sidebar-status-list.tsx:413",
+   "notes": [
+    "packages/app/src/components/sidebar/sidebar-status-list.tsx:413: StatusGroupList only hands `onToggleWorkspacePin` down",
+    "packages/app/src/components/sidebar/sidebar-status-list.tsx:479: StatusGroupRows only hands `onToggleWorkspacePin` down",
+    "packages/app/src/components/sidebar/sidebar-status-list.tsx:671: StatusWorkspaceRow only hands `onToggleWorkspacePin` down"
+   ],
+   "body": [
+    "StatusGroupList ━▶ StatusGroupRows ━▶ StatusWorkspaceRow ━▶ StatusWorkspaceRowWithMenu"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/components/sidebar/sidebar-status-list.tsx#StatusGroupList.showShortcutBadges",
+   "title": "`showShortcutBadges` passes through 4 components that never use it",
+   "at": "packages/app/src/components/sidebar/sidebar-status-list.tsx:409",
+   "notes": [
+    "packages/app/src/components/sidebar/sidebar-status-list.tsx:409: StatusGroupList only hands `showShortcutBadges` down",
+    "packages/app/src/components/sidebar/sidebar-status-list.tsx:477: StatusGroupRows only hands `showShortcutBadges` down",
+    "packages/app/src/components/sidebar/sidebar-status-list.tsx:669: StatusWorkspaceRow only hands `showShortcutBadge` down",
+    "packages/app/src/components/sidebar/sidebar-status-list.tsx:796: StatusWorkspaceRowWithMenu only hands `showShortcutBadge` down"
+   ],
+   "body": [
+    "StatusGroupList ━▶ StatusGroupRows ━▶ StatusWorkspaceRow ━▶ StatusWorkspaceRowWithMenu ━▶ StatusWorkspaceRowInner"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/components/turn-metrics.tsx#TurnMetricsButton.metrics",
+   "title": "`metrics` passes through 3 components that never use it",
+   "at": "packages/app/src/components/turn-metrics.tsx:36",
+   "notes": [
+    "packages/app/src/components/turn-metrics.tsx:36: TurnMetricsButton only hands `metrics` down",
+    "packages/app/src/components/turn-metrics.tsx:79: TurnMetricsTooltipButton only hands `metrics` down",
+    "packages/app/src/components/turn-metrics.tsx:127: TurnMetricsDetails only hands `metrics` down"
+   ],
+   "body": [
+    "TurnMetricsButton ━▶ TurnMetricsTooltipButton ━▶ TurnMetricsDetails ━▶ MetricsList"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/components/ui/combobox.tsx#Combobox.renderOption",
+   "title": "`renderOption` passes through 4 components that never use it",
+   "at": "packages/app/src/components/ui/combobox.tsx:1797",
+   "notes": [
+    "packages/app/src/components/ui/combobox.tsx:1797: Combobox only hands `renderOption` down",
+    "packages/app/src/components/ui/combobox.tsx:1363: DesktopComboboxBody only hands `renderOption` down",
+    "packages/app/src/components/ui/combobox.tsx:1253: DesktopComboboxOptionsBody only hands `renderOption` down",
+    "packages/app/src/components/ui/combobox.tsx:476: OptionsList only hands `renderOption` down"
+   ],
+   "body": [
+    "Combobox ━▶ DesktopComboboxBody ━▶ DesktopComboboxOptionsBody ━▶ OptionsList ━▶ OptionRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/components/ui/combobox.tsx#DesktopComboboxBody.handleSelect",
+   "title": "`handleSelect` passes through 3 components that never use it",
+   "at": "packages/app/src/components/ui/combobox.tsx:1362",
+   "notes": [
+    "packages/app/src/components/ui/combobox.tsx:1362: DesktopComboboxBody only hands `handleSelect` down",
+    "packages/app/src/components/ui/combobox.tsx:1252: DesktopComboboxOptionsBody only hands `handleSelect` down",
+    "packages/app/src/components/ui/combobox.tsx:475: OptionsList only hands `onSelect` down"
+   ],
+   "body": [
+    "DesktopComboboxBody ━▶ DesktopComboboxOptionsBody ━▶ OptionsList ━▶ OptionRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/git/diff-pane.tsx#ChangesHeader.compact",
+   "title": "`compact` passes through 3 components that never use it",
+   "at": "packages/app/src/git/diff-pane.tsx:559",
+   "notes": [
+    "packages/app/src/git/diff-pane.tsx:559: ChangesHeader only hands `compact` down",
+    "packages/app/src/git/diff-pane.tsx:599: ChangesDiffOnlyToolbar only hands `compact` down",
+    "packages/app/src/git/diff-pane.tsx:800: ChangesToolbarActions only hands `compact` down"
+   ],
+   "body": [
+    "ChangesHeader ━▶ ChangesDiffOnlyToolbar ━▶ ChangesToolbarActions ━▶ ChangesRefreshButton"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/git/pull-request-panel/pane.tsx#ThreadCard.onAddToChat",
+   "title": "`onAddToChat` passes through 3 components that never use it",
+   "at": "packages/app/src/git/pull-request-panel/pane.tsx:919",
+   "notes": [
+    "packages/app/src/git/pull-request-panel/pane.tsx:919: ThreadCard only hands `onAddToChat` down",
+    "packages/app/src/git/pull-request-panel/pane.tsx:1110: ThreadBlock only hands `onAddToChat` down",
+    "packages/app/src/git/pull-request-panel/pane.tsx:1182: ThreadComment only hands `onAddToChat` down"
+   ],
+   "body": [
+    "ThreadCard ━▶ ThreadBlock ━▶ ThreadComment ━▶ ActivityKebab"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/panels/agent-panel.tsx#AgentPanelContent.onOpenWorkspaceFile",
+   "title": "`onOpenWorkspaceFile` passes through 4 components that never use it",
+   "at": "packages/app/src/panels/agent-panel.tsx:509",
+   "notes": [
+    "packages/app/src/panels/agent-panel.tsx:509: AgentPanelContent only hands `onOpenWorkspaceFile` down",
+    "packages/app/src/panels/agent-panel.tsx:666: AgentPanelBody only hands `onOpenWorkspaceFile` down",
+    "packages/app/src/panels/agent-panel.tsx:1039: ChatAgentContent only hands `onOpenWorkspaceFile` down",
+    "packages/app/src/panels/agent-panel.tsx:1234: ChatAgentReadyContent only hands `onOpenWorkspaceFile` down"
+   ],
+   "body": [
+    "AgentPanelContent ━▶ AgentPanelBody ━▶ ChatAgentContent ━▶ ChatAgentReadyContent ━▶ AgentStreamSection"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/plugins/gallery/browse-tab.tsx#BrowseTab.onInstall",
+   "title": "`onInstall` passes through 4 components that never use it",
+   "at": "packages/app/src/plugins/gallery/browse-tab.tsx:404",
+   "notes": [
+    "packages/app/src/plugins/gallery/browse-tab.tsx:404: BrowseTab only hands `onInstall` down",
+    "packages/app/src/plugins/gallery/browse-tab.tsx:358: Directory only hands `onInstall` down",
+    "packages/app/src/plugins/gallery/browse-tab.tsx:282: ListingList only hands `onInstall` down",
+    "packages/app/src/plugins/gallery/browse-tab.tsx:98: ListingRow only hands `onInstall` down"
+   ],
+   "body": [
+    "BrowseTab ━▶ Directory ━▶ ListingList ━▶ ListingRow ━▶ ListingInstallControl"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/screens/settings/keyboard-shortcuts-section.tsx#ShortcutRowContainer.heldModifiers",
+   "title": "`heldModifiers` passes through 3 components that never use it",
+   "at": "packages/app/src/screens/settings/keyboard-shortcuts-section.tsx:132",
+   "notes": [
+    "packages/app/src/screens/settings/keyboard-shortcuts-section.tsx:132: ShortcutRowContainer only hands `heldModifiers` down",
+    "packages/app/src/screens/settings/keyboard-shortcuts-section.tsx:295: ShortcutRow only hands `heldModifiers` down",
+    "packages/app/src/screens/settings/keyboard-shortcuts-section.tsx:156: ShortcutRowKeys only hands `heldModifiers` down"
+   ],
+   "body": [
+    "ShortcutRowContainer ━▶ ShortcutRow ━▶ ShortcutRowKeys ━▶ ShortcutSequence"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/usage/list.tsx#UsageListCard.display",
+   "title": "`display` passes through 3 components that never use it",
+   "at": "packages/app/src/usage/list.tsx:110",
+   "notes": [
+    "packages/app/src/usage/list.tsx:110: UsageListCard only hands `display` down",
+    "packages/app/src/usage/card.tsx:126: UsageCard only hands `display` down",
+    "packages/app/src/usage/card.tsx:171: UsageCardBody only hands `display` down"
+   ],
+   "body": [
+    "UsageListCard ━▶ UsageCard ━▶ UsageCardBody ━▶ CardWindowBar"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/usage/list.tsx#UsageListCard.pinnable",
+   "title": "`pinnable` passes through 4 components that never use it",
+   "at": "packages/app/src/usage/list.tsx:111",
+   "notes": [
+    "packages/app/src/usage/list.tsx:111: UsageListCard only hands `pinnable` down",
+    "packages/app/src/usage/card.tsx:127: UsageCard only hands `pinnable` down",
+    "packages/app/src/usage/card.tsx:172: UsageCardBody only hands `pinnable` down",
+    "packages/app/src/usage/card.tsx:266: CardWindowBar only hands `pinnable` down"
+   ],
+   "body": [
+    "UsageListCard ━▶ UsageCard ━▶ UsageCardBody ━▶ CardWindowBar ━▶ UsageWindowBar"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/website/src/components/docs-nav.tsx#DocsNav.onNavigate",
+   "title": "`onNavigate` passes through 3 components that never use it",
+   "at": "packages/website/src/components/docs-nav.tsx:211",
+   "notes": [
+    "packages/website/src/components/docs-nav.tsx:211: DocsNav only hands `onNavigate` down",
+    "packages/website/src/components/docs-nav.tsx:186: NavTree only hands `onNavigate` down",
+    "packages/website/src/components/docs-nav.tsx:171: CategoryNode only hands `onNavigate` down"
+   ],
+   "body": [
+    "DocsNav ━▶ NavTree ━▶ CategoryNode ━▶ NavTree"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "plugin-examples/sidebar-views/client/nested.tsx#Project.view",
+   "title": "`view` passes through 5 components that never use it",
+   "at": "plugin-examples/sidebar-views/client/nested.tsx:95",
+   "notes": [
+    "plugin-examples/sidebar-views/client/nested.tsx:95: Project only hands `view` down",
+    "plugin-examples/sidebar-views/client/nested.tsx:80: Workspace only hands `view` down",
+    "plugin-examples/sidebar-views/client/nested.tsx:64: Root only hands `view` down",
+    "plugin-examples/sidebar-views/client/nested.tsx:46: RootWithParent only hands `view` down",
+    "plugin-examples/sidebar-views/client/nested.tsx:23: AgentTree only hands `view` down"
+   ],
+   "body": [
+    "Project ━▶ Workspace ━▶ Root ━▶ RootWithParent ━▶ AgentTree ━▶ AgentRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "packages/server/src/server/test-utils/session-stubs.ts",
+   "title": "`packages/server/src/server/test-utils/session-stubs.ts` has 8 functions that only pass their arguments on",
+   "at": "packages/server/src/server/test-utils/session-stubs.ts:28",
+   "notes": [
+    "packages/server/src/server/test-utils/session-stubs.ts:28: asSessionLogger ━▶ createStub (packages/server/src/server/test-utils/class-mocks.ts)",
+    "packages/server/src/server/test-utils/session-stubs.ts:73: asPushNotifications ━▶ createStub (packages/server/src/server/test-utils/class-mocks.ts)",
+    "packages/server/src/server/test-utils/session-stubs.ts:85: asCheckoutDiffManager ━▶ createStub (packages/server/src/server/test-utils/class-mocks.ts)",
+    "packages/server/src/server/test-utils/session-stubs.ts:91: asDaemonConfigStore ━▶ createStub (packages/server/src/server/test-utils/class-mocks.ts)",
+    "packages/server/src/server/test-utils/session-stubs.ts:106: asGitHubService ━▶ createStub (packages/server/src/server/test-utils/class-mocks.ts)",
+    "packages/server/src/server/test-utils/session-stubs.ts:112: asWorkspaceGitService ━▶ createStub (packages/server/src/server/test-utils/class-mocks.ts)",
+    "packages/server/src/server/test-utils/session-stubs.ts:118: asServiceProxy ━▶ createStub (packages/server/src/server/test-utils/class-mocks.ts)",
+    "packages/server/src/server/test-utils/session-stubs.ts:124: asWorkspaceScriptRuntimeStore ━▶ createStub (packages/server/src/server/test-utils/class-mocks.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/app/src",
+   "title": "`packages/app/src/` is wide: it holds 84 files and directories, more than 40",
+   "at": "packages/app/src/root-app.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/app/src/agent-stream",
+   "title": "`packages/app/src/agent-stream/` is wide: it holds 41 files and directories, more than 40",
+   "at": "packages/app/src/agent-stream/bottom-anchor-controller.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/app/src/components",
+   "title": "`packages/app/src/components/` is wide: it holds 156 files and directories, more than 40",
+   "at": "packages/app/src/components/adaptive-modal-sheet.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/app/src/git",
+   "title": "`packages/app/src/git/` is wide: it holds 51 files and directories, more than 40",
+   "at": "packages/app/src/git/action-icons.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/app/src/hooks",
+   "title": "`packages/app/src/hooks/` is wide: it holds 82 files and directories, more than 40",
+   "at": "packages/app/src/hooks/agent-history-query-key.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/app/src/plugins",
+   "title": "`packages/app/src/plugins/` is wide: it holds 45 files and directories, more than 40",
+   "at": "packages/app/src/plugins/actions.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/app/src/utils",
+   "title": "`packages/app/src/utils/` is wide: it holds 110 files and directories, more than 40",
+   "at": "packages/app/src/utils/agent-attention.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/protocol/src",
+   "title": "`packages/protocol/src/` is wide: it holds 62 files and directories, more than 40",
+   "at": "packages/protocol/src/addresses.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/server/src/server",
+   "title": "`packages/server/src/server/` is wide: it holds 126 files and directories, more than 40",
+   "at": "packages/server/src/server/agent-attention-policy.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/server/src/server/agent",
+   "title": "`packages/server/src/server/agent/` is wide: it holds 73 files and directories, more than 40",
+   "at": "packages/server/src/server/agent/activity-curator.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/website/src/routes/{-$locale}",
+   "title": "`packages/website/src/routes/{-$locale}/` is wide: it holds 59 files and directories, more than 40",
+   "at": "packages/website/src/routes/{-$locale}/agents.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "packages/server/src/server/websocket-server.ts#VoiceAssistantWebSocketServer",
+   "title": "`VoiceAssistantWebSocketServer` depends on 11 collaborators, more than 9",
+   "at": "packages/server/src/server/websocket-server.ts:681",
+   "notes": [],
+   "body": [
+    "VoiceAssistantWebSocketServer ━▶ AgentManager, AgentStorage, DownloadTokenStore, DaemonConfigStore, WorkspaceAutoName, ScheduleService, CheckoutDiffManager, ProviderSnapshotManager, WorkspaceSetupRuntime, WorkspaceLabelService, WorkspaceArchiveOperations"
+   ],
+   "status": "new"
+  }
+ ]
+}

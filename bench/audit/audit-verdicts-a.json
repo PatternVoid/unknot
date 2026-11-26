@@ -1,0 +1,317 @@
+[
+  {
+    "repo": "firecrawl/firecrawl",
+    "rule": "field-leak",
+    "at": "apps/api/src/lib/error.ts:451",
+    "verdict": "debatable",
+    "reason": "Factually correct: apps/api/src/scraper/scrapeURL/index.ts:1860 assigns timeoutCandidate.processing (and .message). But the class is an error carrier whose only methods are serialize/deserialize and `processing` is a public constructor param; enriching a caught error before rethrow is a common idiom."
+  },
+  {
+    "repo": "firecrawl/firecrawl",
+    "rule": "import-cycle",
+    "at": "apps/api/src/lib/admin-auth.ts",
+    "verdict": "true",
+    "reason": "admin-auth.ts:5 imports logAuthDenied (called), auth-denied-log.ts:3 imports redactAdminKey and :4 getRoutePattern from http-metrics, http-metrics.ts:3 imports redactAdminKey from admin-auth. All value imports of functions."
+  },
+  {
+    "repo": "firecrawl/firecrawl",
+    "rule": "long-file",
+    "at": "apps/js-sdk/firecrawl/src/v2/types.ts:1",
+    "verdict": "debatable",
+    "reason": "File is 2637 physical lines (~1976 non-blank, non-comment), hand-written, not generated. But it is the SDK's public type-declaration file: almost only `export type/interface`, with 1 function and 2 small error classes at lines 2187-2231. Long, yet not 'code' in the sense the rule's fix assumes."
+  },
+  {
+    "repo": "firecrawl/firecrawl",
+    "rule": "long-file",
+    "at": "apps/api/src/services/worker/nuq.ts:1",
+    "verdict": "true",
+    "reason": "1785 physical lines, 1577 non-blank non-comment lines of hand-written queue logic (reported 1749 includes blank lines inside statements). Over the limit either way."
+  },
+  {
+    "repo": "firecrawl/firecrawl",
+    "rule": "module-cycle",
+    "at": "apps/api/src/lib/crawl-redis.ts",
+    "verdict": "true",
+    "reason": "Cycle is real: lib imports scraper/services/controllers at runtime (crawl-redis.ts:5 `new WebCrawler` at :1045, :19; validateUrl.ts:2-3; robots-txt.ts:3-7 value imports) and those import lib back. Caveat: 3 of the 12 listed upward edges are deliberately lazy in-function require() calls (service/request.ts:308, service/core-parts.ts:44 and :110; request.ts's static import at :12-21 is `import type`), which the authors wrote precisely to avoid a load-time cycle."
+  },
+  {
+    "repo": "firecrawl/firecrawl",
+    "rule": "wide-directory",
+    "at": "apps/api/src/lib/admin-auth.ts",
+    "verdict": "true",
+    "reason": "80 entries in apps/api/src/lib; 60 source files + __tests__ dir after excluding *.test.ts. Count matches."
+  },
+  {
+    "repo": "browserbase/stagehand",
+    "rule": "field-leak",
+    "at": "packages/extension/clients/chromeRuntimeClient.ts:12",
+    "verdict": "debatable",
+    "reason": "Factually correct: rpcClient.ts:64 assigns runtime.onmessage. But onmessage/onclose/onerror are DOM/WebSocket-style handler slots (chromeRuntimeClient.ts:12-17) that exist to be assigned by the owner of the transport; this is the intended public API, same shape as MCP Transport."
+  },
+  {
+    "repo": "browserbase/stagehand",
+    "rule": "field-leak",
+    "at": "packages/extension/clients/chromeRuntimeClient.ts:16",
+    "verdict": "debatable",
+    "reason": "Same as onmessage: rpcClient.ts:66 assigns the onclose handler slot of a transport object. Also a duplicate of the previous finding (one class, one call site, reported once per field)."
+  },
+  {
+    "repo": "browserbase/stagehand",
+    "rule": "import-cycle",
+    "at": "packages/integrations/pi-sdk/src/mcp.ts",
+    "verdict": "true",
+    "reason": "mcp.ts:10 imports isRecord and safeJson (values) from session.js; session.ts:15 imports connectPiMcpServers from mcp.js."
+  },
+  {
+    "repo": "browserbase/stagehand",
+    "rule": "long-file",
+    "at": "packages/extension/understudy/page.ts:1",
+    "verdict": "true",
+    "reason": "2543 physical lines, 2275 non-blank non-comment; hand-written Page class, not generated."
+  },
+  {
+    "repo": "browserbase/stagehand",
+    "rule": "long-file",
+    "at": "packages/integrations/core/src/facade/runtime.ts:1",
+    "verdict": "true",
+    "reason": "3513 physical lines, 3310 non-blank non-comment; hand-written, essentially one exported function createPlaywrightCompatRuntime (line 164) plus local types. No generated-file markers."
+  },
+  {
+    "repo": "browserbase/stagehand",
+    "rule": "module-cycle",
+    "at": "packages/evals/core/targets/browserbase.ts",
+    "verdict": "true",
+    "reason": "core/targets/browserbase.ts:3-4 import registerActiveRunCleanup and reportRowPhase (values) from framework; framework/runner.ts:40, context.ts:5, agentToolRuntime.ts:3-4 import core/targets and core/tools; core/tools/stagehand_facade.ts:25 imports targets. Note: packages/evals is an eval harness package, not product code."
+  },
+  {
+    "repo": "browserbase/stagehand",
+    "rule": "module-cycle",
+    "at": "packages/extension/types/private/screenshot.ts",
+    "verdict": "true",
+    "reason": "types/private/screenshot.ts:2-3 import Locator and DeepLocatorDelegate and use them at runtime in z.instanceof() (:20); understudy imports values back (lifecycleWatcher.ts:8-12 DEFAULT_IDLE_WAIT, fileUploadUtils.ts:1-4 SetInputFilePayloadSchema)."
+  },
+  {
+    "repo": "browserbase/stagehand",
+    "rule": "shallow-module",
+    "at": "packages/extension/understudy/page.ts:515",
+    "verdict": "debatable",
+    "reason": "The 5 methods do only forward (page.ts:515, 519, 527, 1170, 1576), but they forward to the Page's own collaborators (networkManager, registry, mainSession, mainFrameWrapper) as part of a Playwright-style facade; Page.locator is public API. 5 delegating methods in a 2500-line class do not make the file a 'shallow module', and 'hides nothing' is wrong for delegation to a member."
+  },
+  {
+    "repo": "browserbase/stagehand",
+    "rule": "shallow-module",
+    "at": "packages/sdk-ts/src/browser/factories.ts:242",
+    "verdict": "true",
+    "reason": "factories.ts:242-252: three exported functions whose whole body is a call to the *Handle function from ./index.js with the same argument (first one only adds a generic type argument)."
+  },
+  {
+    "repo": "browserbase/stagehand",
+    "rule": "tangle",
+    "at": "packages/extension/understudy/lifecycleWatcher.ts:71",
+    "verdict": "true",
+    "reason": "page.ts:1214 does `new LifecycleWatcher({page: this,...})`; lifecycleWatcher.ts:71 calls this.page.mainFrameId() and reaches into this.page.registry.frames. Import of Page is `import type` (lifecycleWatcher.ts:5) but the runtime use of the instance is real."
+  },
+  {
+    "repo": "browserbase/stagehand",
+    "rule": "tangle",
+    "at": "packages/extension/understudy/frame.ts:377",
+    "verdict": "debatable",
+    "reason": "Factually correct: frame.ts:377 `new Locator(this, ...)`, locator.ts:57 reads this.frame.session (Frame imported as type only, locator.ts:19). This is the standard Playwright factory/handle pair (frame.locator() returns a Locator bound to its frame); the mutual knowledge is inherent to that API design."
+  },
+  {
+    "repo": "browserbase/stagehand",
+    "rule": "wide-directory",
+    "at": "packages/evals/framework/activeRunCleanup.ts",
+    "verdict": "true",
+    "reason": "67 entries in packages/evals/framework (66 .ts files + harnesses/), none are tests."
+  },
+  {
+    "repo": "google-gemini/gemini-cli",
+    "rule": "field-leak",
+    "at": "packages/a2a-server/src/agent/task.ts:84",
+    "verdict": "true",
+    "reason": "executor.ts:600 `initializedWrapper.task.eventBus = eventBus`; Task (task.ts:84) is a class with behaviour and many methods."
+  },
+  {
+    "repo": "google-gemini/gemini-cli",
+    "rule": "field-leak",
+    "at": "packages/a2a-server/src/agent/task.ts:83",
+    "verdict": "true",
+    "reason": "executor.ts:229 `runtimeTask.taskState = persistedState._taskState`; Task is a class with behaviour. Same class as the previous finding (reported once per field)."
+  },
+  {
+    "repo": "google-gemini/gemini-cli",
+    "rule": "import-cycle",
+    "at": "packages/vscode-ide-companion/src/diff-manager.ts",
+    "verdict": "true",
+    "reason": "diff-manager.ts:14 imports the constant DIFF_SCHEME from extension.js; extension.ts:10 imports DiffContentProvider and DiffManager."
+  },
+  {
+    "repo": "google-gemini/gemini-cli",
+    "rule": "import-cycle",
+    "at": "packages/cli/src/ui/components/shared/text-buffer.ts",
+    "verdict": "true",
+    "reason": "text-buffer.ts:31 imports handleVimAction (value); vim-buffer-actions.ts:8-21 imports ~12 helper functions from text-buffer.js."
+  },
+  {
+    "repo": "google-gemini/gemini-cli",
+    "rule": "long-file",
+    "at": "packages/cli/src/acp/acpSession.ts:1",
+    "verdict": "false",
+    "reason": "File is 1587 physical lines but only 1379 non-blank, non-comment lines, i.e. under the rule's own limit of 1500 'lines of code'. The reported 1574 is the span of top-level statements, which counts blank and comment lines inside the class body."
+  },
+  {
+    "repo": "google-gemini/gemini-cli",
+    "rule": "long-file",
+    "at": "packages/cli/src/config/settings.ts:1",
+    "verdict": "true",
+    "reason": "2412 physical lines, 2019 non-blank non-comment; hand-written settings loading/migration logic."
+  },
+  {
+    "repo": "google-gemini/gemini-cli",
+    "rule": "module-cycle",
+    "at": "packages/a2a-server/src/agent/executor.ts",
+    "verdict": "true",
+    "reason": "agent/executor.ts:47 imports requestStorage (value) from http; http/app.ts:22 imports CoderAgentExecutor from agent."
+  },
+  {
+    "repo": "google-gemini/gemini-cli",
+    "rule": "module-cycle",
+    "at": "packages/core/src/context/graph/render.ts",
+    "verdict": "true",
+    "reason": "graph/render.ts:17 imports ContextWorkingBufferImpl and calls it at :209; pipeline/environmentImpl.ts:14 imports graph/mapper; utils/snapshotGenerator.ts:7 imports enum NodeType from graph/types; graph/toGraph.ts:13 and render.ts:14 import utils."
+  },
+  {
+    "repo": "google-gemini/gemini-cli",
+    "rule": "shallow-module",
+    "at": "packages/core/src/core/prompts.ts:16",
+    "verdict": "true",
+    "reason": "core/prompts.ts consists only of these three pass-through functions (lines 16, 23, 40). Caveat: resolvePathFromEnv is an explicitly @deprecated backward-compatibility shim, and the other two hide `new PromptProvider()`."
+  },
+  {
+    "repo": "google-gemini/gemini-cli",
+    "rule": "shallow-module",
+    "at": "packages/core/src/hooks/hookSystem.ts:197",
+    "verdict": "debatable",
+    "reason": "The 4 methods do only forward (hookSystem.ts:197, 211, 229, 235) to private hookRegistry/hookEventHandler. HookSystem is the facade over those private members and its other methods do real work (e.g. fireSessionStartEvent unwraps the result), so delegation here is encapsulation. Somewhat weakened by getRegistry() at :190 exposing the registry anyway."
+  },
+  {
+    "repo": "google-gemini/gemini-cli",
+    "rule": "tangle",
+    "at": "packages/core/src/tools/glob.ts:355",
+    "verdict": "true",
+    "reason": "config.ts:4084 `new GlobTool(this, this.messageBus)`; glob.ts:355 calls this.config.getTargetDir() (Config imported as type at glob.ts:27, but the instance is used at runtime). Real two-way knowledge between the Config god-object and a tool."
+  },
+  {
+    "repo": "google-gemini/gemini-cli",
+    "rule": "tangle",
+    "at": "packages/core/src/services/loopDetectionService.ts:569",
+    "verdict": "true",
+    "reason": "client.ts:121 `new LoopDetectionService(this.config)`; loopDetectionService.ts:568 calls this.context.geminiClient.getHistory(). Reached through the AgentLoopContext object, but it is a runtime call on GeminiClient."
+  },
+  {
+    "repo": "google-gemini/gemini-cli",
+    "rule": "wide-directory",
+    "at": "packages/cli/src/ui/hooks/atCommandProcessor.ts",
+    "verdict": "true",
+    "reason": "152 entries in packages/cli/src/ui/hooks, 84 after excluding *.test.* files. Count matches."
+  },
+  {
+    "repo": "google-gemini/gemini-cli",
+    "rule": "wide-directory",
+    "at": "packages/core/src/utils/agent-sanitization-utils.ts",
+    "verdict": "true",
+    "reason": "196 entries in packages/core/src/utils, 101 after excluding tests (linter says 100). Far over 40 either way."
+  },
+  {
+    "repo": "continuedev/continue",
+    "rule": "field-leak",
+    "at": "core/context/mcp/MCPConnection.ts:66",
+    "verdict": "true",
+    "reason": "MCPManagerSingleton.ts:27 and :185 assign conn.status from outside MCPConnection, a class with behaviour. Caveat: the '2 files' count is inflated, the second file (MCPConnection.vitest.ts:288) is a vitest test."
+  },
+  {
+    "repo": "continuedev/continue",
+    "rule": "field-leak",
+    "at": "core/core.ts:90",
+    "verdict": "false",
+    "reason": "The only site is core/data/log.vitest.ts:221, a vitest test file, and it does `dataLogger.core!.configHandler.loadConfig = vi.fn()`: it mocks a method on the ConfigHandler object, it does not assign Core.configHandler. The only real assignment is inside Core itself (core/core.ts:138)."
+  },
+  {
+    "repo": "continuedev/continue",
+    "rule": "import-cycle",
+    "at": "gui/src/components/OnboardingCard/hooks/useOnboardingCard.ts",
+    "verdict": "true",
+    "reason": "redux/slices/uiSlice.ts:5-8 imports the value defaultOnboardingCardState (used at :39) from the OnboardingCard barrel; OnboardingCard/index.ts re-exports hooks/useOnboardingCard, which imports setOnboardingCard etc. from uiSlice (useOnboardingCard.ts:5-9). Real cycle through the barrel file."
+  },
+  {
+    "repo": "continuedev/continue",
+    "rule": "import-cycle",
+    "at": "extensions/vscode/src/activation/JumpManager.ts",
+    "verdict": "true",
+    "reason": "JumpManager.ts:7-10 imports SelectionChangeManager and calls getInstance() at :444; SelectionChangeManager.ts:10-11 imports JumpManager and NextEditWindowManager and calls both (:314-316); NextEditWindowManager.ts:13-16 imports SelectionChangeManager (:999)."
+  },
+  {
+    "repo": "continuedev/continue",
+    "rule": "module-cycle",
+    "at": "extensions/vscode/src/activation/activate.ts",
+    "verdict": "true",
+    "reason": "All four upward imports are value imports: activate.ts:4 (`new VsCodeExtension` :34), diff/vertical/manager.ts:18 (editOutcomeTracker used :616), util/ideUtils.ts:8 (static VsCodeExtension.continueVirtualDocumentScheme :236), util/expandSnippet.ts:8 (getDefinitionsForNode)."
+  },
+  {
+    "repo": "continuedev/continue",
+    "rule": "module-cycle",
+    "at": "extensions/cli/src/services/index.ts",
+    "verdict": "true",
+    "reason": "Checked upward imports are value imports: services/index.ts:1 (`new HookService()` :56) and :6, subagent/executor.ts:7 (called :141), util/exit.ts:3 and :5 (telemetryService.shutdown() :209), services/ToolPermissionService.ts:4, 6, 7, 13."
+  },
+  {
+    "repo": "continuedev/continue",
+    "rule": "prop-drilling",
+    "at": "gui/src/pages/gui/ToolCallDiv/index.tsx:87",
+    "verdict": "true",
+    "reason": "historyIndex appears in ToolCallDiv/index.tsx only in the destructure and as a JSX attribute (:56-102), in FunctionSpecificToolCallDiv.tsx only as a passed attribute (:26-66), in CreateFile.tsx only as itemIndex={props.historyIndex} (:22); StyledMarkdownPreview is the first real user (index.tsx:201)."
+  },
+  {
+    "repo": "continuedev/continue",
+    "rule": "shallow-module",
+    "at": "extensions/cli/src/services/index.ts:327",
+    "verdict": "true",
+    "reason": "services/index.ts:327-343: getService, getServiceSync, reloadService each just call the same-named method on serviceContainer, which the file also exports directly (:388)."
+  },
+  {
+    "repo": "continuedev/continue",
+    "rule": "shallow-module",
+    "at": "extensions/vscode/src/VsCodeIde.ts:261",
+    "verdict": "false",
+    "reason": "VsCodeIde is declared `class VsCodeIde implements IDE` (VsCodeIde.ts:38) and all four methods (getDiff, getDebugLocals, getTopLevelCallStackSources, showVirtualFile) are required by the IDE interface (core/index.d.ts:831 onward). The rule's own definition excludes methods an implemented interface requires; the exemption did not fire, most likely because `IDE` is imported from the `core` package, which does not resolve without installed dependencies."
+  },
+  {
+    "repo": "continuedev/continue",
+    "rule": "tangle",
+    "at": "extensions/vscode/src/extension/VsCodeExtension.ts:182",
+    "verdict": "true",
+    "reason": "VsCodeExtension.ts:182 `new VsCodeIdeUtils()`; util/ideUtils.ts:236 reads the static VsCodeExtension.continueVirtualDocumentScheme (value import at ideUtils.ts:8). Real, though the back edge is one constant."
+  },
+  {
+    "repo": "continuedev/continue",
+    "rule": "tangle",
+    "at": "core/data/log.ts:62",
+    "verdict": "true",
+    "reason": "core/core.ts:197-198 `DataLogger.getInstance(); dataLogger.core = this`; core/data/log.ts:62 reads this.core?.configHandler.currentProfile. Both directions are runtime uses."
+  },
+  {
+    "repo": "continuedev/continue",
+    "rule": "wide-directory",
+    "at": "core/llm/llms/Anthropic.ts",
+    "verdict": "true",
+    "reason": "81 entries in core/llm/llms; 69 after excluding *.test.ts and *.vitest.ts. Reported 77 is inflated because 9 *.vitest.ts test files are counted as source, but the directory is over 40 regardless."
+  },
+  {
+    "repo": "continuedev/continue",
+    "rule": "wide-directory",
+    "at": "core/util/GlobalContext.ts",
+    "verdict": "true",
+    "reason": "69 entries in core/util; 46 after excluding tests and the .sh file. Reported 52 includes 6 *.vitest.ts test files; still over 40, but only just."
+  }
+]

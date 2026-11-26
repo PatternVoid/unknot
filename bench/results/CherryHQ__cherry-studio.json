@@ -1,0 +1,1770 @@
+{
+ "repo": "CherryHQ/cherry-studio",
+ "stars": 53892,
+ "sizeKb": 931551,
+ "created": "2024-05-24",
+ "pushed": "2026-11-26",
+ "desc": "Your AI workspace for models, agents, and productivity.",
+ "measuredAt": "2026-11-26T08:18:27.800Z",
+ "commit": "ed40bb22327298a2baf81238e771b79a82a11ffa",
+ "seconds": 51,
+ "files": 6604,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "packages/agent-runtime-pi/src/sessionEvents.ts#SessionEvents.summaryFailure",
+   "title": "`SessionEvents.summaryFailure` is changed outside `SessionEvents`: 1 file in 1 module",
+   "at": "packages/agent-runtime-pi/src/sessionEvents.ts:33",
+   "notes": [
+    "packages/agent-runtime-pi/src/session.ts:103"
+   ],
+   "body": [
+    "SessionEvents.summaryFailure ◀━ packages/agent-runtime-pi/src",
+    "kept: activatedTools"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/main/ai/channels/ChannelAdapter.ts#ChannelAdapter.notifyChatIds",
+   "title": "`ChannelAdapter.notifyChatIds` is changed outside `ChannelAdapter`: 1 file in 1 module",
+   "at": "src/main/ai/channels/ChannelAdapter.ts:100",
+   "notes": [
+    "src/main/ai/channels/ChannelRuntime.ts:160"
+   ],
+   "body": [
+    "ChannelAdapter.notifyChatIds ◀━ src/main/ai/channels"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/main/ai/mcp/oauth/provider.ts#McpOAuthClientProvider.beginAuthorization",
+   "title": "`McpOAuthClientProvider.beginAuthorization` is changed outside `McpOAuthClientProvider`: 1 file in 1 module",
+   "at": "src/main/ai/mcp/oauth/provider.ts:28",
+   "notes": [
+    "src/main/ai/mcp/connections/ExternalMcpConnection.ts:141"
+   ],
+   "body": [
+    "McpOAuthClientProvider.beginAuthorization ◀━ src/main/ai/mcp/connections",
+    "also changed outside: prepareAuthorization"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/main/ai/mcp/oauth/provider.ts#McpOAuthClientProvider.prepareAuthorization",
+   "title": "`McpOAuthClientProvider.prepareAuthorization` is changed outside `McpOAuthClientProvider`: 1 file in 1 module",
+   "at": "src/main/ai/mcp/oauth/provider.ts:27",
+   "notes": [
+    "src/main/ai/mcp/connections/ExternalMcpConnection.ts:233"
+   ],
+   "body": [
+    "McpOAuthClientProvider.prepareAuthorization ◀━ src/main/ai/mcp/connections",
+    "also changed outside: beginAuthorization"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/main/features/browser/session/GuestSession.ts#GuestSession.lastActive",
+   "title": "`GuestSession.lastActive` is changed outside `GuestSession`: 2 files in 2 modules",
+   "at": "src/main/features/browser/session/GuestSession.ts:37",
+   "notes": [
+    "src/main/features/browser/mcp/controller.ts:113",
+    "src/main/features/browser/BrowserSessionService.ts:266"
+   ],
+   "body": [
+    "GuestSession.lastActive ◀━ src/main/features/browser/mcp, src/main/features/browser",
+    "also changed outside: retention",
+    "kept: pendingDialog"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/main/features/browser/session/GuestSession.ts#GuestSession.retention",
+   "title": "`GuestSession.retention` is changed outside `GuestSession`: 1 file in 1 module",
+   "at": "src/main/features/browser/session/GuestSession.ts:36",
+   "notes": [
+    "src/main/features/browser/BrowserSessionService.ts:296"
+   ],
+   "body": [
+    "GuestSession.retention ◀━ src/main/features/browser",
+    "also changed outside: lastActive",
+    "kept: pendingDialog"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/shared/data/api/errors.ts#DataApiError.reportingHandled",
+   "title": "`DataApiError.reportingHandled` is changed outside `DataApiError`: 2 files in 1 module",
+   "at": "src/shared/data/api/errors.ts:400",
+   "notes": [
+    "src/main/data/api/core/MiddlewareEngine.ts:91",
+    "src/main/data/api/core/ApiServer.ts:131"
+   ],
+   "body": [
+    "DataApiError.reportingHandled ◀━ src/main/data/api/core"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/shared/ipc/errors/IpcError.ts#IpcError.reportingHandled",
+   "title": "`IpcError.reportingHandled` is changed outside `IpcError`: 2 files in 2 modules",
+   "at": "src/shared/ipc/errors/IpcError.ts:57",
+   "notes": [
+    "src/main/ipc/handlers/exposeAiError.ts:18",
+    "src/main/ipc/IpcApiService.ts:87"
+   ],
+   "body": [
+    "IpcError.reportingHandled ◀━ src/main/ipc/handlers, src/main/ipc"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/main/ai/channels/ChannelManager.ts <-> src/main/ai/channels/ChannelMessageHandler.ts <-> src/main/ai/channels/index.ts <-> src/main/ai/mcp/servers/cherryAutonomyTools.ts <-> src/main/ai/mcp/servers/cherryBuiltinTools.ts <-> src/main/ai/mcp/servers/cherryDocumentTools.ts <-> src/main/ai/runtime/agentMcpServers.ts <-> src/main/ai/runtime/claudeCode/ClaudeCodeSessionStateService.ts <-> src/main/ai/runtime/claudeCode/index.ts <-> src/main/ai/runtime/claudeCode/mcpCatalog.ts <-> src/main/ai/runtime/claudeCode/settingsBuilder.ts <-> src/main/ai/streamManager/AiStreamManager.ts <-> src/main/ai/streamManager/api/startAgentSessionRun.ts <-> src/main/ai/streamManager/context/AgentChatContextProvider.ts <-> src/main/ai/streamManager/context/dispatch.ts <-> src/main/ai/streamManager/index.ts <-> src/main/ai/streamManager/listeners/ChannelAdapterListener.ts",
+   "title": "17 files import each other",
+   "at": "src/main/ai/channels/ChannelMessageHandler.ts",
+   "notes": [
+    "src/main/ai/channels/ChannelMessageHandler.ts imports src/main/ai/streamManager/index.ts",
+    "src/main/ai/streamManager/index.ts imports src/main/ai/streamManager/listeners/ChannelAdapterListener.ts",
+    "src/main/ai/streamManager/listeners/ChannelAdapterListener.ts imports src/main/ai/channels/index.ts",
+    "src/main/ai/channels/index.ts imports src/main/ai/channels/ChannelMessageHandler.ts"
+   ],
+   "body": [
+    "in the cycle: src/main/ai/channels/ChannelManager.ts, src/main/ai/channels/ChannelMessageHandler.ts, src/main/ai/channels/index.ts, src/main/ai/mcp/servers/cherryAutonomyTools.ts, src/main/ai/mcp/servers/cherryBuiltinTools.ts, src/main/ai/mcp/servers/cherryDocumentTools.ts, src/main/ai/runtime/agentMcpServers.ts, and 10 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/main/features/miniApp/runtime/MiniAppRuntimeService.ts <-> src/main/features/miniApp/runtime/bridge.ts",
+   "title": "2 files import each other",
+   "at": "src/main/features/miniApp/runtime/MiniAppRuntimeService.ts",
+   "notes": [
+    "src/main/features/miniApp/runtime/MiniAppRuntimeService.ts imports src/main/features/miniApp/runtime/bridge.ts",
+    "src/main/features/miniApp/runtime/bridge.ts imports src/main/features/miniApp/runtime/MiniAppRuntimeService.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/main/services/file/FileManager.ts <-> src/main/services/file/internal/content/write.ts",
+   "title": "2 files import each other",
+   "at": "src/main/services/file/FileManager.ts",
+   "notes": [
+    "src/main/services/file/FileManager.ts imports src/main/services/file/internal/content/write.ts",
+    "src/main/services/file/internal/content/write.ts imports src/main/services/file/FileManager.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/renderer/components/chat/messages/tools/ToolHeader.tsx <-> src/renderer/components/chat/messages/tools/shared/GenericTools.tsx",
+   "title": "2 files import each other",
+   "at": "src/renderer/components/chat/messages/tools/ToolHeader.tsx",
+   "notes": [
+    "src/renderer/components/chat/messages/tools/ToolHeader.tsx imports src/renderer/components/chat/messages/tools/shared/GenericTools.tsx",
+    "src/renderer/components/chat/messages/tools/shared/GenericTools.tsx imports src/renderer/components/chat/messages/tools/ToolHeader.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/shared/data/types/file.ts <-> src/shared/data/types/message.ts",
+   "title": "2 files import each other",
+   "at": "src/shared/data/types/file.ts",
+   "notes": [
+    "src/shared/data/types/file.ts imports src/shared/data/types/message.ts",
+    "src/shared/data/types/message.ts imports src/shared/data/types/file.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/main/ai/agentSession/AgentSessionRuntimeService.ts",
+   "title": "`src/main/ai/agentSession/AgentSessionRuntimeService.ts` is long: it has 4239 lines, more than 1500",
+   "at": "src/main/ai/agentSession/AgentSessionRuntimeService.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/main/ai/AiService.ts",
+   "title": "`src/main/ai/AiService.ts` is long: it has 1637 lines, more than 1500",
+   "at": "src/main/ai/AiService.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/main/ai/skills/SkillService.ts",
+   "title": "`src/main/ai/skills/SkillService.ts` is long: it has 1722 lines, more than 1500",
+   "at": "src/main/ai/skills/SkillService.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/main/ai/streamManager/AiStreamManager.ts",
+   "title": "`src/main/ai/streamManager/AiStreamManager.ts` is long: it has 2515 lines, more than 1500",
+   "at": "src/main/ai/streamManager/AiStreamManager.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/main/core/job/JobManager.ts",
+   "title": "`src/main/core/job/JobManager.ts` is long: it has 1900 lines, more than 1500",
+   "at": "src/main/core/job/JobManager.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/main/data/services/AgentSessionMessageService.ts",
+   "title": "`src/main/data/services/AgentSessionMessageService.ts` is long: it has 3964 lines, more than 1500",
+   "at": "src/main/data/services/AgentSessionMessageService.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/main/data/services/AgentSessionService.ts",
+   "title": "`src/main/data/services/AgentSessionService.ts` is long: it has 1724 lines, more than 1500",
+   "at": "src/main/data/services/AgentSessionService.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/main/data/services/MessageService.ts",
+   "title": "`src/main/data/services/MessageService.ts` is long: it has 2287 lines, more than 1500",
+   "at": "src/main/data/services/MessageService.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/main/services/binaryManager/BinaryManager.ts",
+   "title": "`src/main/services/binaryManager/BinaryManager.ts` is long: it has 2370 lines, more than 1500",
+   "at": "src/main/services/binaryManager/BinaryManager.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/main/services/cherryCloud/CherryCloudService.ts",
+   "title": "`src/main/services/cherryCloud/CherryCloudService.ts` is long: it has 1749 lines, more than 1500",
+   "at": "src/main/services/cherryCloud/CherryCloudService.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/main/services/LegacyBackupManager.ts",
+   "title": "`src/main/services/LegacyBackupManager.ts` is long: it has 2035 lines, more than 1500",
+   "at": "src/main/services/LegacyBackupManager.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/main/services/OpenClawService.ts",
+   "title": "`src/main/services/OpenClawService.ts` is long: it has 1674 lines, more than 1500",
+   "at": "src/main/services/OpenClawService.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/renderer/components/chat/messages/blocks/MessagePartsRenderer.tsx",
+   "title": "`src/renderer/components/chat/messages/blocks/MessagePartsRenderer.tsx` is long: it has 2141 lines, more than 1500",
+   "at": "src/renderer/components/chat/messages/blocks/MessagePartsRenderer.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/renderer/components/composer/ComposerSurfaceRuntime.tsx",
+   "title": "`src/renderer/components/composer/ComposerSurfaceRuntime.tsx` is long: it has 2428 lines, more than 1500",
+   "at": "src/renderer/components/composer/ComposerSurfaceRuntime.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/renderer/components/composer/variants/AgentComposer.tsx",
+   "title": "`src/renderer/components/composer/variants/AgentComposer.tsx` is long: it has 1859 lines, more than 1500",
+   "at": "src/renderer/components/composer/variants/AgentComposer.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/renderer/components/composer/variants/ChatComposer.tsx",
+   "title": "`src/renderer/components/composer/variants/ChatComposer.tsx` is long: it has 2004 lines, more than 1500",
+   "at": "src/renderer/components/composer/variants/ChatComposer.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/renderer/pages/agents/components/AgentRightPane/AgentRightPane.tsx",
+   "title": "`src/renderer/pages/agents/components/AgentRightPane/AgentRightPane.tsx` is long: it has 1838 lines, more than 1500",
+   "at": "src/renderer/pages/agents/components/AgentRightPane/AgentRightPane.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/renderer/pages/agents/components/sessions/Sessions.tsx",
+   "title": "`src/renderer/pages/agents/components/sessions/Sessions.tsx` is long: it has 1776 lines, more than 1500",
+   "at": "src/renderer/pages/agents/components/sessions/Sessions.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/renderer/pages/home/Tabs/components/topics/Topics.tsx",
+   "title": "`src/renderer/pages/home/Tabs/components/topics/Topics.tsx` is long: it has 1675 lines, more than 1500",
+   "at": "src/renderer/pages/home/Tabs/components/topics/Topics.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/agent-behavior/src/core/approval <-> packages/agent-behavior/src/core/driver <-> packages/agent-behavior/src/core/goal <-> packages/agent-behavior/src/core/subagents",
+   "title": "4 modules import each other; 5 imports go against the layers",
+   "at": "packages/agent-behavior/src/core/goal/goalHistory.ts",
+   "notes": [
+    "upward import: packages/agent-behavior/src/core/goal/goalHistory.ts -> packages/agent-behavior/src/core/approval/approval.ts",
+    "upward import: packages/agent-behavior/src/core/goal/goalCommand.ts -> packages/agent-behavior/src/core/subagents/subagentLedger.ts",
+    "upward import: packages/agent-behavior/src/core/subagents/subagentDecisions.ts -> packages/agent-behavior/src/core/driver/jobs.ts",
+    "upward import: packages/agent-behavior/src/core/goal/goalTools.ts -> packages/agent-behavior/src/core/driver/jobs.ts",
+    "upward import: packages/agent-behavior/src/core/goal/goalCommand.ts -> packages/agent-behavior/src/core/driver/jobs.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/agent-behavior/src/core/goal ◀ packages/agent-behavior/src/core/approval ◀ packages/agent-behavior/src/core/subagents ◀ packages/agent-behavior/src/core/driver"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/aiCore/src/core/agents <-> packages/aiCore/src/core/runtime",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/aiCore/src/core/agents/createAgent.ts",
+   "notes": [
+    "upward import: packages/aiCore/src/core/agents/createAgent.ts -> packages/aiCore/src/core/runtime/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/aiCore/src/core/agents ◀ packages/aiCore/src/core/runtime"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/provider-registry/src/patterns <-> packages/provider-registry/src/schemas <-> packages/provider-registry/src/utils",
+   "title": "3 modules import each other; 1 import goes against the layers",
+   "at": "packages/provider-registry/src/utils/buildParamsSchema.ts",
+   "notes": [
+    "upward import: packages/provider-registry/src/utils/buildParamsSchema.ts -> packages/provider-registry/src/schemas/imageParamCatalog.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/provider-registry/src/utils ◀ packages/provider-registry/src/patterns ◀ packages/provider-registry/src/schemas"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/main/ai <-> src/main/ai/agentSession <-> src/main/ai/agentSession/import <-> src/main/ai/agents <-> src/main/ai/agents/builtin <-> src/main/ai/agents/doctor <-> src/main/ai/agents/prompt <-> src/main/ai/channels <-> src/main/ai/contextBuild <-> src/main/ai/localModel <-> src/main/ai/mcp <-> src/main/ai/mcp/servers <-> src/main/ai/mcp/servers/filesystem <-> src/main/ai/messages <-> src/main/ai/observability <-> src/main/ai/provider <-> src/main/ai/runtime <-> src/main/ai/runtime/aiSdk <-> src/main/ai/runtime/claudeCode <-> src/main/ai/runtime/fork <-> src/main/ai/runtime/pi <-> src/main/ai/runtime/piDurable <-> src/main/ai/skills <-> src/main/ai/streamManager <-> src/main/ai/tokens <-> src/main/ai/toolApproval <-> src/main/ai/toolApproval/commandPolicy <-> src/main/ai/tools <-> src/main/ai/tools/adapters/aiSdk/builtin <-> src/main/ai/tools/adapters/aiSdk/mcp <-> src/main/ai/tools/adapters/claudeCode <-> src/main/ai/types <-> src/main/ai/utils <-> src/main/ai/voice <-> src/main/core/application <-> src/main/core/job <-> src/main/core/job/runtime <-> src/main/core/power <-> src/main/core/preboot <-> src/main/core/security <-> src/main/core/utilityProcess <-> src/main/core/window <-> src/main/data <-> src/main/data/db <-> src/main/data/db/restore <-> src/main/data/migration <-> src/main/data/services <-> src/main/data/services/utils <-> src/main/features/apiGateway <-> src/main/features/apiGateway/utils <-> src/main/features/browser <-> src/main/features/fileProcessing <-> src/main/features/knowledge <-> src/main/features/miniApp/capabilities <-> src/main/features/miniApp/install <-> src/main/features/miniApp/runtime <-> src/main/i18n <-> src/main/ipc <-> src/main/services <-> src/main/services/automation <-> src/main/services/binaryManager <-> src/main/services/cherryCloud <-> src/main/services/codeCli <-> src/main/services/deepSeekHarness <-> src/main/services/diagnostics <-> src/main/services/errorReporting <-> src/main/services/file <-> src/main/services/mediaProtocol <-> src/main/services/network <-> src/main/services/oauth/runtime <-> src/main/services/protocol <-> src/main/services/proxy <-> src/main/services/remoteAccess <-> src/main/services/screenshot <-> src/main/services/selection <-> src/main/services/trash <-> src/main/services/webSearch <-> src/main/services/webview <-> src/main/utils",
+   "title": "79 modules import each other; 141 imports go against the layers",
+   "at": "src/main/ai/agentSession/AgentSessionRuntimeService.ts",
+   "notes": [
+    "upward import: src/main/ai/agentSession/AgentSessionRuntimeService.ts -> src/main/services/TopicNamingService.ts",
+    "upward import: src/main/ai/agentSession/AgentSessionRuntimeService.ts -> src/main/ai/runtime/piDurable/recoverDurableReplies.ts",
+    "upward import: src/main/ai/agents/createAgent.ts -> src/main/services/entityImageBinding.ts",
+    "upward import: src/main/ai/agents/runAgentTask.ts -> src/main/ai/streamManager/index.ts",
+    "upward import: src/main/ai/mcp/mcpAppLaunch.ts -> src/main/ai/tools/adapters/aiSdk/mcp/resolveAssistantMcpTools.ts",
+    "upward import: src/main/ai/mcp/servers/AssistantFileToolsServer.ts -> src/main/ai/tools/adapters/aiSdk/builtin/ReadFileTool.ts",
+    "upward import: src/main/ai/mcp/servers/cherryAutonomyTools.ts -> src/main/ai/runtime/registry.ts",
+    "upward import: src/main/ai/mcp/servers/doctor.ts -> src/main/ai/agents/doctor/doctorTools.ts",
+    "upward import: src/main/ai/messages/persistedToolOutput.ts -> src/main/ai/agentSession/childTimelines.ts",
+    "upward import: src/main/ai/runtime/agentMcpServers.ts -> src/main/ai/mcp/createMcpBridgeServer.ts",
+    "upward import: src/main/ai/toolApproval/browserToolPolicy.ts -> src/main/ai/mcp/browserTools.ts",
+    "upward import: src/main/ai/toolApproval/builtinToolPolicyRegistry.ts -> src/main/ai/mcp/servers/cherryCliTools.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/main/core/application ◀ src/main/ai/localModel ◀ src/main/core/power ◀ src/main/core/security ◀ src/main/core/utilityProcess ◀ src/main/core/window ◀ src/main/data ◀ src/main/data/db ◀ src/main/data/db/restore ◀ src/main/features/fileProcessing ◀ src/main/i18n ◀ src/main/ai/toolApproval/commandPolicy ◀ src/main/ipc ◀ src/main/services/automation ◀ src/main/services/mediaProtocol ◀ src/main/ai/voice ◀ src/main/services/proxy ◀ src/main/data/services ◀ src/main/ai/runtime/fork ◀ src/main/core/job/runtime ◀ src/main/services/file ◀ src/main/utils ◀ src/main/ai/mcp/servers/filesystem ◀ src/main/ai/skills ◀ src/main/data/services/utils ◀ src/main/ai/utils ◀ src/main/ai/observability ◀ src/main/services/webSearch ◀ src/main/ai/tools ◀ src/main/ai/toolApproval ◀ src/main/ai/agents/builtin ◀ src/main/ai/agents/prompt ◀ src/main/ai/agents ◀ src/main/ai/messages ◀ src/main/ai/runtime/aiSdk ◀ src/main/features/miniApp/capabilities ◀ src/main/ai/provider ◀ src/main/ai/contextBuild ◀ src/main/ai/types ◀ src/main/features/apiGateway/utils ◀ src/main/ai/runtime/pi ◀ src/main/ai/mcp/servers ◀ src/main/ai/runtime ◀ src/main/ai/agentSession ◀ src/main/data/migration ◀ src/main/core/preboot ◀ src/main/ai/mcp ◀ src/main/ai/tools/adapters/aiSdk/mcp ◀ src/main/services ◀ src/main/features/miniApp/install ◀ src/main/features/miniApp/runtime ◀ src/main/ai/streamManager ◀ src/main/ai/runtime/piDurable ◀ src/main/ai/tools/adapters/aiSdk/builtin ◀ src/main/ai/channels ◀ src/main/ai/agents/doctor ◀ src/main/ai/tokens ◀ src/main/features/browser ◀ src/main/services/webview ◀ src/main/services/trash ◀ src/main/services/selection ◀ src/main/services/screenshot ◀ src/main/ai ◀ src/main/features/apiGateway ◀ src/main/services/remoteAccess ◀ src/main/services/protocol ◀ src/main/services/oauth/runtime ◀ src/main/services/diagnostics ◀ src/main/services/cherryCloud ◀ src/main/services/network ◀ src/main/services/errorReporting ◀ src/main/services/deepSeekHarness ◀ src/main/services/codeCli ◀ src/main/services/binaryManager ◀ src/main/features/knowledge ◀ src/main/core/job ◀ src/main/ai/tools/adapters/claudeCode ◀ src/main/ai/runtime/claudeCode ◀ src/main/ai/agentSession/import"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/main/ai/observability/core <-> src/main/ai/observability/sinks <-> src/main/ai/observability/storage",
+   "title": "3 modules import each other; 1 import goes against the layers",
+   "at": "src/main/ai/observability/core/AiTurnTrace.ts",
+   "notes": [
+    "upward import: src/main/ai/observability/core/AiTurnTrace.ts -> src/main/ai/observability/sinks/ObservabilitySinkRegistry.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/main/ai/observability/core ◀ src/main/ai/observability/storage ◀ src/main/ai/observability/sinks"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/main/core/logger <-> src/main/core/paths",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "src/main/core/logger/LoggerService.ts",
+   "notes": [
+    "upward import: src/main/core/logger/LoggerService.ts -> src/main/core/paths/constants.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/main/core/logger ◀ src/main/core/paths"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/main/features/knowledge/ingestion <-> src/main/features/knowledge/tasks",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "src/main/features/knowledge/ingestion/KnowledgeIngestionService.ts",
+   "notes": [
+    "upward import: src/main/features/knowledge/ingestion/KnowledgeIngestionService.ts -> src/main/features/knowledge/tasks/jobTypes.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/main/features/knowledge/ingestion ◀ src/main/features/knowledge/tasks"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/renderer/components/app <-> src/renderer/components/layout",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "src/renderer/components/layout/AppShell.tsx",
+   "notes": [
+    "upward import: src/renderer/components/layout/AppShell.tsx -> src/renderer/components/app/Sidebar.tsx"
+   ],
+   "body": [
+    "layers, lowest first: src/renderer/components/layout ◀ src/renderer/components/app"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/renderer/components/chat/panes/Shell <-> src/renderer/components/chat/shell",
+   "title": "2 modules import each other; 2 imports go against the layers",
+   "at": "src/renderer/components/chat/panes/Shell/RightPanel.tsx",
+   "notes": [
+    "upward import: src/renderer/components/chat/panes/Shell/RightPanel.tsx -> src/renderer/components/chat/shell/paneLayout.ts",
+    "upward import: src/renderer/components/chat/panes/Shell/RightPanel.tsx -> src/renderer/components/chat/shell/RightPaneHost.tsx"
+   ],
+   "body": [
+    "layers, lowest first: src/renderer/components/chat/panes/Shell ◀ src/renderer/components/chat/shell"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/renderer/components/CodeBlockView <-> src/renderer/components/chat/actions <-> src/renderer/components/chat/citations <-> src/renderer/components/chat/messages/blocks <-> src/renderer/components/chat/messages/frame <-> src/renderer/components/chat/messages/hooks <-> src/renderer/components/chat/messages/list <-> src/renderer/components/chat/messages/markdown <-> src/renderer/components/chat/messages/tools <-> src/renderer/components/chat/messages/tools/agent <-> src/renderer/components/chat/messages/tools/hooks <-> src/renderer/components/chat/messages/tools/mcp <-> src/renderer/components/chat/messages/tools/painting <-> src/renderer/components/chat/messages/tools/shared <-> src/renderer/components/chat/resourceList <-> src/renderer/components/markdown <-> src/renderer/components/resourceCatalog/dialogs/edit",
+   "title": "17 modules import each other; 20 imports go against the layers",
+   "at": "src/renderer/components/chat/actions/ResourceListActionContextMenu.tsx",
+   "notes": [
+    "upward import: src/renderer/components/chat/actions/ResourceListActionContextMenu.tsx -> src/renderer/components/chat/resourceList/SessionHoverPreview.tsx",
+    "upward import: src/renderer/components/chat/messages/blocks/messagePartLayouts.ts -> src/renderer/components/chat/messages/tools/painting/generateImageTool.ts",
+    "upward import: src/renderer/components/chat/messages/blocks/MessagePartsRenderer.tsx -> src/renderer/components/chat/messages/frame/MessageAttachments.tsx",
+    "upward import: src/renderer/components/chat/messages/blocks/MessagePartsRenderer.tsx -> src/renderer/components/chat/messages/tools/mcp/McpAppResultCards.tsx",
+    "upward import: src/renderer/components/chat/messages/hooks/useMessageDisclosureState.ts -> src/renderer/components/chat/messages/blocks/MessagePartsContext.tsx",
+    "upward import: src/renderer/components/chat/messages/list/MessageGroup.tsx -> src/renderer/components/chat/messages/frame/MessageFrame.tsx",
+    "upward import: src/renderer/components/chat/messages/tools/shared/ToolDisclosure.tsx -> src/renderer/components/chat/messages/blocks/useScrollAnchor.ts",
+    "upward import: src/renderer/components/markdown/MarkdownRenderers.tsx -> src/renderer/components/CodeBlockView/CodeBlockView.tsx",
+    "upward import: src/renderer/components/chat/messages/blocks/messagePartLayouts.ts -> src/renderer/components/chat/messages/tools/agent/index.ts",
+    "upward import: src/renderer/components/chat/messages/blocks/MessagePartsRenderer.tsx -> src/renderer/components/chat/messages/tools/agent/index.ts",
+    "upward import: src/renderer/components/chat/messages/tools/ToolHeader.tsx -> src/renderer/components/chat/messages/blocks/PlaceholderShimmerText.tsx",
+    "upward import: src/renderer/components/chat/messages/tools/useToolResponsePreview.ts -> src/renderer/components/chat/messages/blocks/MessagePartsContext.tsx"
+   ],
+   "body": [
+    "layers, lowest first: src/renderer/components/chat/messages/tools/shared ◀ src/renderer/components/markdown ◀ src/renderer/components/resourceCatalog/dialogs/edit ◀ src/renderer/components/chat/messages/tools ◀ src/renderer/components/chat/messages/hooks ◀ src/renderer/components/chat/citations ◀ src/renderer/components/chat/messages/blocks ◀ src/renderer/components/chat/messages/tools/agent ◀ src/renderer/components/chat/messages/tools/hooks ◀ src/renderer/components/chat/messages/tools/painting ◀ src/renderer/components/chat/actions ◀ src/renderer/components/chat/resourceList ◀ src/renderer/components/chat/messages/list ◀ src/renderer/components/chat/messages/frame ◀ src/renderer/components/chat/messages/tools/mcp ◀ src/renderer/components/CodeBlockView ◀ src/renderer/components/chat/messages/markdown"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/renderer/components/doctor <-> src/renderer/components/feedback",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "src/renderer/components/feedback/FeedbackDialog.tsx",
+   "notes": [
+    "upward import: src/renderer/components/feedback/FeedbackDialog.tsx -> src/renderer/components/doctor/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/renderer/components/feedback ◀ src/renderer/components/doctor"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/renderer/components/RichEditor/components <-> src/renderer/components/RichEditor/extensions",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "src/renderer/components/RichEditor/components/PlusButton.tsx",
+   "notes": [
+    "upward import: src/renderer/components/RichEditor/components/PlusButton.tsx -> src/renderer/components/RichEditor/extensions/plusButton.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/renderer/components/RichEditor/components ◀ src/renderer/components/RichEditor/extensions"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/renderer/data <-> src/renderer/data/hooks <-> src/renderer/data/utils <-> src/renderer/hooks <-> src/renderer/i18n <-> src/renderer/services <-> src/renderer/services/aiTransport <-> src/renderer/services/voice <-> src/renderer/types <-> src/renderer/utils <-> src/renderer/utils/message <-> src/renderer/utils/model",
+   "title": "12 modules import each other; 55 imports go against the layers",
+   "at": "src/renderer/data/CacheService.ts",
+   "notes": [
+    "upward import: src/renderer/data/CacheService.ts -> src/renderer/utils/file.ts",
+    "upward import: src/renderer/data/hooks/useDataApi.ts -> src/renderer/utils/platform.ts",
+    "upward import: src/renderer/services/ExportService.ts -> src/renderer/hooks/useTopic.ts",
+    "upward import: src/renderer/services/knowledgeContent.ts -> src/renderer/hooks/useTopic.ts",
+    "upward import: src/renderer/data/DataApiService.ts -> src/renderer/services/LoggerService.ts",
+    "upward import: src/renderer/data/PreferenceService.ts -> src/renderer/services/LoggerService.ts",
+    "upward import: src/renderer/data/CacheService.ts -> src/renderer/services/LoggerService.ts",
+    "upward import: src/renderer/data/hooks/useDataApi.ts -> src/renderer/data/utils/dataApiPath.ts",
+    "upward import: src/renderer/data/hooks/useReorder.ts -> src/renderer/data/utils/dataApiPath.ts",
+    "upward import: src/renderer/data/hooks/useReorder.ts -> src/renderer/data/utils/reorder.ts",
+    "upward import: src/renderer/data/hooks/usePreference.ts -> src/renderer/services/LoggerService.ts",
+    "upward import: src/renderer/data/hooks/useDataApi.ts -> src/renderer/services/LoggerService.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/renderer/data/hooks ◀ src/renderer/data ◀ src/renderer/utils/model ◀ src/renderer/utils ◀ src/renderer/data/utils ◀ src/renderer/types ◀ src/renderer/services ◀ src/renderer/i18n ◀ src/renderer/services/aiTransport ◀ src/renderer/utils/message ◀ src/renderer/services/voice ◀ src/renderer/hooks"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/renderer/pages/settings/SelectionAssistantSettings/components <-> src/renderer/pages/settings/SelectionAssistantSettings/hooks",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "src/renderer/pages/settings/SelectionAssistantSettings/components/SelectionActionsList.tsx",
+   "notes": [
+    "upward import: src/renderer/pages/settings/SelectionAssistantSettings/components/SelectionActionsList.tsx -> src/renderer/pages/settings/SelectionAssistantSettings/hooks/useSettingsActionsList.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/renderer/pages/settings/SelectionAssistantSettings/components ◀ src/renderer/pages/settings/SelectionAssistantSettings/hooks"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/shared/ai <-> src/shared/data/api/schemas <-> src/shared/data/preference <-> src/shared/data/presets <-> src/shared/data/types <-> src/shared/types <-> src/shared/utils",
+   "title": "7 modules import each other; 15 imports go against the layers",
+   "at": "src/shared/ai/agentRuntimeCapabilities.ts",
+   "notes": [
+    "upward import: src/shared/ai/agentRuntimeCapabilities.ts -> src/shared/data/presets/cherryai.ts",
+    "upward import: src/shared/data/types/entityType.ts -> src/shared/ai/builtinAgent.ts",
+    "upward import: src/shared/types/selection.ts -> src/shared/data/api/schemas/agentWorkspaces.ts",
+    "upward import: src/shared/types/selection.ts -> src/shared/data/preference/preferenceTypes.ts",
+    "upward import: src/shared/ai/agentPermissionMode.ts -> src/shared/data/api/schemas/agents.ts",
+    "upward import: src/shared/ai/agentForm.ts -> src/shared/data/api/schemas/agents.ts",
+    "upward import: src/shared/data/types/translate.ts -> src/shared/data/preference/preferenceTypes.ts",
+    "upward import: src/shared/data/types/fileProcessing.ts -> src/shared/data/preference/preferenceTypes.ts",
+    "upward import: src/shared/data/types/assistant.ts -> src/shared/types/aiSdk.ts",
+    "upward import: src/shared/data/types/miniApp.ts -> src/shared/types/miniAppManifest.ts",
+    "upward import: src/shared/data/types/message.ts -> src/shared/types/aiSdk.ts",
+    "upward import: src/shared/utils/model.ts -> src/shared/data/presets/cherryai.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/shared/data/types ◀ src/shared/types ◀ src/shared/utils ◀ src/shared/ai ◀ src/shared/data/api/schemas ◀ src/shared/data/preference ◀ src/shared/data/presets"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/components/chat/actions/ActionMenu.tsx#ActionMenu.confirmDialogContentClassName",
+   "title": "`confirmDialogContentClassName` passes through 3 components that never use it",
+   "at": "src/renderer/components/chat/actions/ActionMenu.tsx:102",
+   "notes": [
+    "src/renderer/components/chat/actions/ActionMenu.tsx:102: ActionMenu only hands `confirmDialogContentClassName` down",
+    "src/renderer/components/chat/actions/ActionConfirmDialog.tsx:30: ActionConfirmDialog only hands `contentClassName` down",
+    "packages/ui/src/components/composites/confirm-dialog/index.tsx:85: ConfirmDialog only hands `contentClassName` down"
+   ],
+   "body": [
+    "ActionMenu ━▶ ActionConfirmDialog ━▶ ConfirmDialog ━▶ DialogContent"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/components/chat/actions/ActionMenu.tsx#ActionMenu.confirmDialogOverlayClassName",
+   "title": "`confirmDialogOverlayClassName` passes through 3 components that never use it",
+   "at": "src/renderer/components/chat/actions/ActionMenu.tsx:103",
+   "notes": [
+    "src/renderer/components/chat/actions/ActionMenu.tsx:103: ActionMenu only hands `confirmDialogOverlayClassName` down",
+    "src/renderer/components/chat/actions/ActionConfirmDialog.tsx:31: ActionConfirmDialog only hands `overlayClassName` down",
+    "packages/ui/src/components/composites/confirm-dialog/index.tsx:86: ConfirmDialog only hands `overlayClassName` down"
+   ],
+   "body": [
+    "ActionMenu ━▶ ActionConfirmDialog ━▶ ConfirmDialog ━▶ DialogContent"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/components/doctor/DoctorCheckAccordionItems.tsx#DoctorCheckAccordionItems.controller",
+   "title": "`controller` passes through 3 components that never use it",
+   "at": "src/renderer/components/doctor/DoctorCheckAccordionItems.tsx:67",
+   "notes": [
+    "src/renderer/components/doctor/DoctorCheckAccordionItems.tsx:67: DoctorCheckAccordionItems only hands `controller` down",
+    "src/renderer/components/doctor/DoctorCheckAccordionItems.tsx:103: DoctorCheckListItems only hands `controller` down",
+    "src/renderer/components/doctor/DoctorCheckAccordionItems.tsx:161: DoctorCheckListItem only hands `controller` down"
+   ],
+   "body": [
+    "DoctorCheckAccordionItems ━▶ DoctorCheckListItems ━▶ DoctorCheckListItem ━▶ DoctorCheckEvidence"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/components/doctor/DoctorCheckAccordionItems.tsx#DoctorCheckAccordionItems.defaultLocalDetailsExpanded",
+   "title": "`defaultLocalDetailsExpanded` passes through 3 components that never use it",
+   "at": "src/renderer/components/doctor/DoctorCheckAccordionItems.tsx:68",
+   "notes": [
+    "src/renderer/components/doctor/DoctorCheckAccordionItems.tsx:68: DoctorCheckAccordionItems only hands `defaultLocalDetailsExpanded` down",
+    "src/renderer/components/doctor/DoctorCheckAccordionItems.tsx:104: DoctorCheckListItems only hands `defaultLocalDetailsExpanded` down",
+    "src/renderer/components/doctor/DoctorCheckAccordionItems.tsx:162: DoctorCheckListItem only hands `defaultLocalDetailsExpanded` down"
+   ],
+   "body": [
+    "DoctorCheckAccordionItems ━▶ DoctorCheckListItems ━▶ DoctorCheckListItem ━▶ DoctorCheckEvidence"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/components/history/components/HistoryTableParts.tsx#HistoryRecordRow.deleteLabel",
+   "title": "`deleteLabel` passes through 3 components that never use it",
+   "at": "src/renderer/components/history/components/HistoryTableParts.tsx:515",
+   "notes": [
+    "src/renderer/components/history/components/HistoryTableParts.tsx:515: HistoryRecordRow only hands `deleteLabel` down",
+    "src/renderer/components/history/components/HistoryTableParts.tsx:340: HistoryActionsCell only hands `deleteLabel` down",
+    "src/renderer/components/history/components/HistoryTableParts.tsx:388: DeleteActionButton only hands `label` down"
+   ],
+   "body": [
+    "HistoryRecordRow ━▶ HistoryActionsCell ━▶ DeleteActionButton ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/components/resourceCatalog/catalog/ResourceGrid.tsx#ResourceGrid.onDuplicate",
+   "title": "`onDuplicate` passes through 3 components that never use it",
+   "at": "src/renderer/components/resourceCatalog/catalog/ResourceGrid.tsx:593",
+   "notes": [
+    "src/renderer/components/resourceCatalog/catalog/ResourceGrid.tsx:593: ResourceGrid only hands `onDuplicate` down",
+    "src/renderer/components/resourceCatalog/catalog/ResourceGrid.tsx:705: VirtualizedResourceGrid only hands `onDuplicate` down",
+    "src/renderer/components/resourceCatalog/catalog/ResourceCards.tsx:191: ResourceCard only hands `onDuplicate` down"
+   ],
+   "body": [
+    "ResourceGrid ━▶ VirtualizedResourceGrid ━▶ ResourceCard ━▶ ResourceCardMenu"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/components/resourceCatalog/catalog/ResourceGrid.tsx#ResourceGrid.onExport",
+   "title": "`onExport` passes through 3 components that never use it",
+   "at": "src/renderer/components/resourceCatalog/catalog/ResourceGrid.tsx:595",
+   "notes": [
+    "src/renderer/components/resourceCatalog/catalog/ResourceGrid.tsx:595: ResourceGrid only hands `onExport` down",
+    "src/renderer/components/resourceCatalog/catalog/ResourceGrid.tsx:707: VirtualizedResourceGrid only hands `onExport` down",
+    "src/renderer/components/resourceCatalog/catalog/ResourceCards.tsx:193: ResourceCard only hands `onExport` down"
+   ],
+   "body": [
+    "ResourceGrid ━▶ VirtualizedResourceGrid ━▶ ResourceCard ━▶ ResourceCardMenu"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/components/resourceCatalog/dialogs/create/steps/AdvancedStep.tsx#AdvancedStep.portalContainer",
+   "title": "`portalContainer` passes through 4 components that never use it",
+   "at": "src/renderer/components/resourceCatalog/dialogs/create/steps/AdvancedStep.tsx:71",
+   "notes": [
+    "src/renderer/components/resourceCatalog/dialogs/create/steps/AdvancedStep.tsx:71: AdvancedStep only hands `portalContainer` down",
+    "src/renderer/components/resourceCatalog/dialogs/components/AgentPromptField.tsx:283: AgentPromptField only hands `portalContainer` down",
+    "src/renderer/components/resourceCatalog/dialogs/components/AgentPromptField.tsx:526: InstructionsEditor only hands `portalContainer` down",
+    "src/renderer/components/resourceCatalog/dialogs/components/EditDialogShared.tsx:477: PromptVariablesPopover only hands `portalContainer` down"
+   ],
+   "body": [
+    "AdvancedStep ━▶ AgentPromptField ━▶ InstructionsEditor ━▶ PromptVariablesPopover ━▶ PopoverContent"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/components/resourceCatalog/dialogs/create/steps/AutoCreateEntry.tsx#AutoCreateEntry.includeAgentOnlyModels",
+   "title": "`includeAgentOnlyModels` passes through 3 components that never use it",
+   "at": "src/renderer/components/resourceCatalog/dialogs/create/steps/AutoCreateEntry.tsx:85",
+   "notes": [
+    "src/renderer/components/resourceCatalog/dialogs/create/steps/AutoCreateEntry.tsx:85: AutoCreateEntry only hands `includeAgentOnlyModels` down",
+    "src/renderer/components/resourceCatalog/dialogs/create/steps/BasicInfoStep.tsx:58: CreateModelField only hands `includeAgentOnlyModels` down",
+    "src/renderer/components/resourceCatalog/dialogs/components/EditDialogShared.tsx:382: CompactModelField only hands `includeAgentOnlyModels` down"
+   ],
+   "body": [
+    "AutoCreateEntry ━▶ CreateModelField ━▶ CompactModelField ━▶ CherryCloudModelSelector"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/components/resourceCatalog/dialogs/create/steps/AutoCreateEntry.tsx#AutoCreateEntry.modelFilter",
+   "title": "`modelFilter` passes through 3 components that never use it",
+   "at": "src/renderer/components/resourceCatalog/dialogs/create/steps/AutoCreateEntry.tsx:84",
+   "notes": [
+    "src/renderer/components/resourceCatalog/dialogs/create/steps/AutoCreateEntry.tsx:84: AutoCreateEntry only hands `modelFilter` down",
+    "src/renderer/components/resourceCatalog/dialogs/create/steps/BasicInfoStep.tsx:61: CreateModelField only hands `modelFilter` down",
+    "src/renderer/components/resourceCatalog/dialogs/components/EditDialogShared.tsx:385: CompactModelField only hands `filter` down"
+   ],
+   "body": [
+    "AutoCreateEntry ━▶ CreateModelField ━▶ CompactModelField ━▶ CherryCloudModelSelector"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/components/resourceCatalog/dialogs/create/steps/AutoCreateEntry.tsx#AutoCreateEntry.onSettingsNavigate",
+   "title": "`onSettingsNavigate` passes through 3 components that never use it",
+   "at": "src/renderer/components/resourceCatalog/dialogs/create/steps/AutoCreateEntry.tsx:86",
+   "notes": [
+    "src/renderer/components/resourceCatalog/dialogs/create/steps/AutoCreateEntry.tsx:86: AutoCreateEntry only hands `onSettingsNavigate` down",
+    "src/renderer/components/resourceCatalog/dialogs/create/steps/BasicInfoStep.tsx:66: CreateModelField only hands `onSettingsNavigate` down",
+    "src/renderer/components/resourceCatalog/dialogs/components/EditDialogShared.tsx:388: CompactModelField only hands `onSettingsNavigate` down"
+   ],
+   "body": [
+    "AutoCreateEntry ━▶ CreateModelField ━▶ CompactModelField ━▶ CherryCloudModelSelector"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/components/resourceCatalog/dialogs/create/steps/AutoCreateEntry.tsx#AutoCreateEntry.portalContainer",
+   "title": "`portalContainer` passes through 3 components that never use it",
+   "at": "src/renderer/components/resourceCatalog/dialogs/create/steps/AutoCreateEntry.tsx:83",
+   "notes": [
+    "src/renderer/components/resourceCatalog/dialogs/create/steps/AutoCreateEntry.tsx:83: AutoCreateEntry only hands `portalContainer` down",
+    "src/renderer/components/resourceCatalog/dialogs/create/steps/BasicInfoStep.tsx:63: CreateModelField only hands `portalContainer` down",
+    "src/renderer/components/resourceCatalog/dialogs/components/EditDialogShared.tsx:387: CompactModelField only hands `portalContainer` down"
+   ],
+   "body": [
+    "AutoCreateEntry ━▶ CreateModelField ━▶ CompactModelField ━▶ CherryCloudModelSelector"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/components/resourceCatalog/dialogs/create/steps/BasicInfoStep.tsx#BasicInfoStep.isModelDisabled",
+   "title": "`isModelDisabled` passes through 4 components that never use it",
+   "at": "src/renderer/components/resourceCatalog/dialogs/create/steps/BasicInfoStep.tsx:222",
+   "notes": [
+    "src/renderer/components/resourceCatalog/dialogs/create/steps/BasicInfoStep.tsx:222: BasicInfoStep only hands `isModelDisabled` down",
+    "src/renderer/components/resourceCatalog/dialogs/create/steps/BasicInfoStep.tsx:121: AgentRuntimeModelFields only hands `isModelDisabled` down",
+    "src/renderer/components/resourceCatalog/dialogs/create/steps/BasicInfoStep.tsx:62: CreateModelField only hands `isModelDisabled` down",
+    "src/renderer/components/resourceCatalog/dialogs/components/EditDialogShared.tsx:386: CompactModelField only hands `isModelDisabled` down"
+   ],
+   "body": [
+    "BasicInfoStep ━▶ AgentRuntimeModelFields ━▶ CreateModelField ━▶ CompactModelField ━▶ CherryCloudModelSelector"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/components/resourceCatalog/dialogs/create/steps/BasicInfoStep.tsx#BasicInfoStep.modelFilter",
+   "title": "`modelFilter` passes through 4 components that never use it",
+   "at": "src/renderer/components/resourceCatalog/dialogs/create/steps/BasicInfoStep.tsx:221",
+   "notes": [
+    "src/renderer/components/resourceCatalog/dialogs/create/steps/BasicInfoStep.tsx:221: BasicInfoStep only hands `modelFilter` down",
+    "src/renderer/components/resourceCatalog/dialogs/create/steps/BasicInfoStep.tsx:120: AgentRuntimeModelFields only hands `modelFilter` down",
+    "src/renderer/components/resourceCatalog/dialogs/create/steps/BasicInfoStep.tsx:61: CreateModelField only hands `modelFilter` down",
+    "src/renderer/components/resourceCatalog/dialogs/components/EditDialogShared.tsx:385: CompactModelField only hands `filter` down"
+   ],
+   "body": [
+    "BasicInfoStep ━▶ AgentRuntimeModelFields ━▶ CreateModelField ━▶ CompactModelField ━▶ CherryCloudModelSelector"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/components/resourceCatalog/dialogs/create/steps/BasicInfoStep.tsx#BasicInfoStep.onSettingsNavigate",
+   "title": "`onSettingsNavigate` passes through 4 components that never use it",
+   "at": "src/renderer/components/resourceCatalog/dialogs/create/steps/BasicInfoStep.tsx:223",
+   "notes": [
+    "src/renderer/components/resourceCatalog/dialogs/create/steps/BasicInfoStep.tsx:223: BasicInfoStep only hands `onSettingsNavigate` down",
+    "src/renderer/components/resourceCatalog/dialogs/create/steps/BasicInfoStep.tsx:122: AgentRuntimeModelFields only hands `onSettingsNavigate` down",
+    "src/renderer/components/resourceCatalog/dialogs/create/steps/BasicInfoStep.tsx:66: CreateModelField only hands `onSettingsNavigate` down",
+    "src/renderer/components/resourceCatalog/dialogs/components/EditDialogShared.tsx:388: CompactModelField only hands `onSettingsNavigate` down"
+   ],
+   "body": [
+    "BasicInfoStep ━▶ AgentRuntimeModelFields ━▶ CreateModelField ━▶ CompactModelField ━▶ CherryCloudModelSelector"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/components/resourceCatalog/dialogs/create/steps/BasicInfoStep.tsx#BasicInfoStep.portalContainer",
+   "title": "`portalContainer` passes through 4 components that never use it",
+   "at": "src/renderer/components/resourceCatalog/dialogs/create/steps/BasicInfoStep.tsx:220",
+   "notes": [
+    "src/renderer/components/resourceCatalog/dialogs/create/steps/BasicInfoStep.tsx:220: BasicInfoStep only hands `portalContainer` down",
+    "src/renderer/components/resourceCatalog/dialogs/create/steps/BasicInfoStep.tsx:119: AgentRuntimeModelFields only hands `portalContainer` down",
+    "src/renderer/components/resourceCatalog/dialogs/create/steps/BasicInfoStep.tsx:63: CreateModelField only hands `portalContainer` down",
+    "src/renderer/components/resourceCatalog/dialogs/components/EditDialogShared.tsx:387: CompactModelField only hands `portalContainer` down"
+   ],
+   "body": [
+    "BasicInfoStep ━▶ AgentRuntimeModelFields ━▶ CreateModelField ━▶ CompactModelField ━▶ CherryCloudModelSelector"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/components/resourceCatalog/dialogs/create/steps/CapabilityStep.tsx#CapabilityStep.portalContainer",
+   "title": "`portalContainer` passes through 3 components that never use it",
+   "at": "src/renderer/components/resourceCatalog/dialogs/create/steps/CapabilityStep.tsx:39",
+   "notes": [
+    "src/renderer/components/resourceCatalog/dialogs/create/steps/CapabilityStep.tsx:39: CapabilityStep only hands `portalContainer` down",
+    "src/renderer/components/resourceCatalog/dialogs/skill/SkillCatalogPicker.tsx:99: SkillCatalogPicker only hands `portalContainer` down",
+    "src/renderer/components/resourceCatalog/dialogs/components/CapabilityList.tsx:181: CapabilityList only hands `portalContainer` down"
+   ],
+   "body": [
+    "CapabilityStep ━▶ SkillCatalogPicker ━▶ CapabilityList ━▶ DropdownMenuContent"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/components/resourceCatalog/dialogs/create/steps/KnowledgeStep.tsx#KnowledgeStep.portalContainer",
+   "title": "`portalContainer` passes through 3 components that never use it",
+   "at": "src/renderer/components/resourceCatalog/dialogs/create/steps/KnowledgeStep.tsx:21",
+   "notes": [
+    "src/renderer/components/resourceCatalog/dialogs/create/steps/KnowledgeStep.tsx:21: KnowledgeStep only hands `portalContainer` down",
+    "src/renderer/components/resourceCatalog/dialogs/components/KnowledgeCapabilityList.tsx:55: KnowledgeCapabilityList only hands `portalContainer` down",
+    "src/renderer/components/resourceCatalog/dialogs/components/CapabilityList.tsx:181: CapabilityList only hands `portalContainer` down"
+   ],
+   "body": [
+    "KnowledgeStep ━▶ KnowledgeCapabilityList ━▶ CapabilityList ━▶ DropdownMenuContent"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/components/resourceCatalog/dialogs/create/steps/McpStep.tsx#McpStep.portalContainer",
+   "title": "`portalContainer` passes through 3 components that never use it",
+   "at": "src/renderer/components/resourceCatalog/dialogs/create/steps/McpStep.tsx:27",
+   "notes": [
+    "src/renderer/components/resourceCatalog/dialogs/create/steps/McpStep.tsx:27: McpStep only hands `portalContainer` down",
+    "src/renderer/components/resourceCatalog/dialogs/components/McpCapabilityList.tsx:135: McpCapabilityList only hands `portalContainer` down",
+    "src/renderer/components/resourceCatalog/dialogs/components/CapabilityList.tsx:181: CapabilityList only hands `portalContainer` down"
+   ],
+   "body": [
+    "McpStep ━▶ McpCapabilityList ━▶ CapabilityList ━▶ DropdownMenuContent"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/components/resourceCatalog/dialogs/delete/ResourceDeleteConfirmDialog.tsx#DeleteDialogBody.open",
+   "title": "`open` passes through 3 components that never use it",
+   "at": "src/renderer/components/resourceCatalog/dialogs/delete/ResourceDeleteConfirmDialog.tsx:54",
+   "notes": [
+    "src/renderer/components/resourceCatalog/dialogs/delete/ResourceDeleteConfirmDialog.tsx:54: DeleteDialogBody only hands `open` down",
+    "src/renderer/components/resourceCatalog/dialogs/delete/ResourceDeleteConfirmDialog.tsx:130: AssistantDeleteDialog only hands `open` down",
+    "src/renderer/components/resourceCatalog/dialogs/delete/ResourceDeleteConfirmDialog.tsx:289: ConversationOwnerDeleteDialogContent only hands `open` down"
+   ],
+   "body": [
+    "DeleteDialogBody ━▶ AssistantDeleteDialog ━▶ ConversationOwnerDeleteDialogContent ━▶ DeleteConversationOwnerConfirmDialog"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/components/resourceCatalog/dialogs/delete/ResourceDeleteConfirmDialog.tsx#ResourceDeleteConfirmDialog.onClose",
+   "title": "`onClose` passes through 3 components that never use it",
+   "at": "src/renderer/components/resourceCatalog/dialogs/delete/ResourceDeleteConfirmDialog.tsx:44",
+   "notes": [
+    "src/renderer/components/resourceCatalog/dialogs/delete/ResourceDeleteConfirmDialog.tsx:44: ResourceDeleteConfirmDialog only hands `onClose` down",
+    "src/renderer/components/resourceCatalog/dialogs/delete/ResourceDeleteConfirmDialog.tsx:54: DeleteDialogBody only hands `onClose` down",
+    "src/renderer/components/resourceCatalog/dialogs/delete/ResourceDeleteConfirmDialog.tsx:130: AssistantDeleteDialog only hands `onClose` down"
+   ],
+   "body": [
+    "ResourceDeleteConfirmDialog ━▶ DeleteDialogBody ━▶ AssistantDeleteDialog ━▶ ConversationOwnerDeleteDialogContent"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/components/resourceCatalog/dialogs/edit/AgentEditDialog.tsx#AgentEditDialog.isModelDisabled",
+   "title": "`isModelDisabled` passes through 3 components that never use it",
+   "at": "src/renderer/components/resourceCatalog/dialogs/edit/AgentEditDialog.tsx:257",
+   "notes": [
+    "src/renderer/components/resourceCatalog/dialogs/edit/AgentEditDialog.tsx:257: AgentEditDialog only hands `isModelDisabled` down",
+    "src/renderer/components/resourceCatalog/dialogs/edit/AgentEditDialog.tsx:623: AgentEditDialogContent only hands `isModelDisabled` down",
+    "src/renderer/components/resourceCatalog/dialogs/components/EditDialogShared.tsx:386: CompactModelField only hands `isModelDisabled` down"
+   ],
+   "body": [
+    "AgentEditDialog ━▶ AgentEditDialogContent ━▶ CompactModelField ━▶ CherryCloudModelSelector"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/components/resourceCatalog/dialogs/edit/AgentEditDialog.tsx#AgentEditDialog.modelFilter",
+   "title": "`modelFilter` passes through 3 components that never use it",
+   "at": "src/renderer/components/resourceCatalog/dialogs/edit/AgentEditDialog.tsx:256",
+   "notes": [
+    "src/renderer/components/resourceCatalog/dialogs/edit/AgentEditDialog.tsx:256: AgentEditDialog only hands `modelFilter` down",
+    "src/renderer/components/resourceCatalog/dialogs/edit/AgentEditDialog.tsx:622: AgentEditDialogContent only hands `modelFilter` down",
+    "src/renderer/components/resourceCatalog/dialogs/components/EditDialogShared.tsx:385: CompactModelField only hands `filter` down"
+   ],
+   "body": [
+    "AgentEditDialog ━▶ AgentEditDialogContent ━▶ CompactModelField ━▶ CherryCloudModelSelector"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/components/resourceCatalog/dialogs/edit/AgentEditDialog.tsx#AgentMcpPage.portalContainer",
+   "title": "`portalContainer` passes through 3 components that never use it",
+   "at": "src/renderer/components/resourceCatalog/dialogs/edit/AgentEditDialog.tsx:1084",
+   "notes": [
+    "src/renderer/components/resourceCatalog/dialogs/edit/AgentEditDialog.tsx:1084: AgentMcpPage only hands `portalContainer` down",
+    "src/renderer/components/resourceCatalog/dialogs/components/McpCapabilityList.tsx:135: McpCapabilityList only hands `portalContainer` down",
+    "src/renderer/components/resourceCatalog/dialogs/components/CapabilityList.tsx:181: CapabilityList only hands `portalContainer` down"
+   ],
+   "body": [
+    "AgentMcpPage ━▶ McpCapabilityList ━▶ CapabilityList ━▶ DropdownMenuContent"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/components/resourceCatalog/dialogs/edit/AgentEditDialog.tsx#AgentSettingsCards.portalContainer",
+   "title": "`portalContainer` passes through 3 components that never use it",
+   "at": "src/renderer/components/resourceCatalog/dialogs/edit/AgentEditDialog.tsx:843",
+   "notes": [
+    "src/renderer/components/resourceCatalog/dialogs/edit/AgentEditDialog.tsx:843: AgentSettingsCards only hands `portalContainer` down",
+    "src/renderer/components/resourceCatalog/dialogs/edit/AgentEditDialog.tsx:910: PermissionModeRow only hands `portalContainer` down",
+    "src/renderer/components/PermissionModeOption.tsx:258: PermissionModeSelect only hands `portalContainer` down"
+   ],
+   "body": [
+    "AgentSettingsCards ━▶ PermissionModeRow ━▶ PermissionModeSelect ━▶ SelectContent"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/components/resourceCatalog/dialogs/edit/AssistantEditDialog.tsx#AssistantContextPage.portalContainer",
+   "title": "`portalContainer` passes through 3 components that never use it",
+   "at": "src/renderer/components/resourceCatalog/dialogs/edit/AssistantEditDialog.tsx:893",
+   "notes": [
+    "src/renderer/components/resourceCatalog/dialogs/edit/AssistantEditDialog.tsx:893: AssistantContextPage only hands `portalContainer` down",
+    "src/renderer/components/resourceCatalog/dialogs/edit/AssistantEditDialog.tsx:1117: ContextManagementFields only hands `portalContainer` down",
+    "src/renderer/components/resourceCatalog/dialogs/components/EditDialogShared.tsx:387: CompactModelField only hands `portalContainer` down"
+   ],
+   "body": [
+    "AssistantContextPage ━▶ ContextManagementFields ━▶ CompactModelField ━▶ CherryCloudModelSelector"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/components/resourceCatalog/dialogs/edit/AssistantEditDialog.tsx#AssistantEditDialog.isModelDisabled",
+   "title": "`isModelDisabled` passes through 5 components that never use it",
+   "at": "src/renderer/components/resourceCatalog/dialogs/edit/AssistantEditDialog.tsx:223",
+   "notes": [
+    "src/renderer/components/resourceCatalog/dialogs/edit/AssistantEditDialog.tsx:223: AssistantEditDialog only hands `isModelDisabled` down",
+    "src/renderer/components/resourceCatalog/dialogs/edit/AssistantEditDialog.tsx:503: AssistantEditDialogContent only hands `isModelDisabled` down",
+    "src/renderer/components/resourceCatalog/dialogs/edit/AssistantEditDialog.tsx:892: AssistantContextPage only hands `isModelDisabled` down",
+    "src/renderer/components/resourceCatalog/dialogs/edit/AssistantEditDialog.tsx:1116: ContextManagementFields only hands `isModelDisabled` down",
+    "src/renderer/components/resourceCatalog/dialogs/components/EditDialogShared.tsx:386: CompactModelField only hands `isModelDisabled` down"
+   ],
+   "body": [
+    "AssistantEditDialog ━▶ AssistantEditDialogContent ━▶ AssistantContextPage ━▶ ContextManagementFields ━▶ CompactModelField ━▶ CherryCloudModelSelector"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/components/resourceCatalog/dialogs/edit/AssistantEditDialog.tsx#AssistantEditDialog.modelFilter",
+   "title": "`modelFilter` passes through 3 components that never use it",
+   "at": "src/renderer/components/resourceCatalog/dialogs/edit/AssistantEditDialog.tsx:222",
+   "notes": [
+    "src/renderer/components/resourceCatalog/dialogs/edit/AssistantEditDialog.tsx:222: AssistantEditDialog only hands `modelFilter` down",
+    "src/renderer/components/resourceCatalog/dialogs/edit/AssistantEditDialog.tsx:451: AssistantEditDialogContent only hands `modelFilter` down",
+    "src/renderer/components/resourceCatalog/dialogs/components/EditDialogShared.tsx:385: CompactModelField only hands `filter` down"
+   ],
+   "body": [
+    "AssistantEditDialog ━▶ AssistantEditDialogContent ━▶ CompactModelField ━▶ CherryCloudModelSelector"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/pages/agents/AgentChat.tsx#AgentChat.onSidebarToggle",
+   "title": "`onSidebarToggle` passes through 3 components that never use it",
+   "at": "src/renderer/pages/agents/AgentChat.tsx:456",
+   "notes": [
+    "src/renderer/pages/agents/AgentChat.tsx:456: AgentChat only hands `onSidebarToggle` down",
+    "src/renderer/pages/agents/components/AgentChatNavbar/AgentChatNavbar.tsx:37: AgentChatNavbar only hands `onSidebarToggle` down",
+    "src/renderer/pages/agents/components/AgentChatNavbar/AgentContent.tsx:36: AgentContent only hands `onSidebarToggle` down"
+   ],
+   "body": [
+    "AgentChat ━▶ AgentChatNavbar ━▶ AgentContent ━▶ ConversationSidebarToggleButton"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/pages/agents/AgentChat.tsx#AgentChatLayout.onPaneCollapse",
+   "title": "`onPaneCollapse` passes through 3 components that never use it",
+   "at": "src/renderer/pages/agents/AgentChat.tsx:819",
+   "notes": [
+    "src/renderer/pages/agents/AgentChat.tsx:819: AgentChatLayout only hands `onPaneCollapse` down",
+    "src/renderer/components/chat/shell/ConversationShell.tsx:94: ConversationShell only hands `onPaneCollapse` down",
+    "src/renderer/components/chat/shell/ChatAppShell.tsx:322: ChatAppShell only hands `onPaneCollapse` down"
+   ],
+   "body": [
+    "AgentChatLayout ━▶ ConversationShell ━▶ ChatAppShell ━▶ PageSidebar"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/pages/agents/components/AgentRightPane/AgentSessionDetailsSections.tsx#AgentSessionDetailsSections.sessionId",
+   "title": "`sessionId` passes through 3 components that never use it",
+   "at": "src/renderer/pages/agents/components/AgentRightPane/AgentSessionDetailsSections.tsx:425",
+   "notes": [
+    "src/renderer/pages/agents/components/AgentRightPane/AgentSessionDetailsSections.tsx:425: AgentSessionDetailsSections only hands `sessionId` down",
+    "src/renderer/pages/agents/components/AgentRightPane/AgentSessionDetailsSections.tsx:581: RunSection only hands `sessionId` down",
+    "src/renderer/pages/agents/components/AgentRightPane/AgentSessionDetailsSections.tsx:195: WorkflowRunTaskList only hands `sessionId` down"
+   ],
+   "body": [
+    "AgentSessionDetailsSections ━▶ RunSection ━▶ WorkflowRunTaskList ━▶ RunTaskStopButton"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/pages/files/FileGrid.tsx#FileGrid.deleteDisabled",
+   "title": "`deleteDisabled` passes through 3 components that never use it",
+   "at": "src/renderer/pages/files/FileGrid.tsx:114",
+   "notes": [
+    "src/renderer/pages/files/FileGrid.tsx:114: FileGrid only hands `deleteDisabled` down",
+    "src/renderer/pages/files/FileContextMenu.tsx:59: FileContextMenu only hands `deleteDisabled` down",
+    "src/renderer/pages/files/FileContextMenu.tsx:123: FileContextMenuContent only hands `deleteDisabled` down"
+   ],
+   "body": [
+    "FileGrid ━▶ FileContextMenu ━▶ FileContextMenuContent ━▶ ContextMenuItem"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/pages/files/FileList.tsx#FileList.deleteDisabled",
+   "title": "`deleteDisabled` passes through 3 components that never use it",
+   "at": "src/renderer/pages/files/FileList.tsx:162",
+   "notes": [
+    "src/renderer/pages/files/FileList.tsx:162: FileList only hands `deleteDisabled` down",
+    "src/renderer/pages/files/FileContextMenu.tsx:59: FileContextMenu only hands `deleteDisabled` down",
+    "src/renderer/pages/files/FileContextMenu.tsx:123: FileContextMenuContent only hands `deleteDisabled` down"
+   ],
+   "body": [
+    "FileList ━▶ FileContextMenu ━▶ FileContextMenuContent ━▶ ContextMenuItem"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/pages/home/Chat.tsx#Chat.onPaneCollapse",
+   "title": "`onPaneCollapse` passes through 3 components that never use it",
+   "at": "src/renderer/pages/home/Chat.tsx:277",
+   "notes": [
+    "src/renderer/pages/home/Chat.tsx:277: Chat only hands `onPaneCollapse` down",
+    "src/renderer/components/chat/shell/ConversationShell.tsx:94: ConversationShell only hands `onPaneCollapse` down",
+    "src/renderer/components/chat/shell/ChatAppShell.tsx:322: ChatAppShell only hands `onPaneCollapse` down"
+   ],
+   "body": [
+    "Chat ━▶ ConversationShell ━▶ ChatAppShell ━▶ PageSidebar"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/pages/knowledge/components/addKnowledgeItemDialog/AddKnowledgeItemDialogSourceTabs.tsx#AddKnowledgeItemDialogSourceTabs.onNoteDraftContentChange",
+   "title": "`onNoteDraftContentChange` passes through 3 components that never use it",
+   "at": "src/renderer/pages/knowledge/components/addKnowledgeItemDialog/AddKnowledgeItemDialogSourceTabs.tsx:54",
+   "notes": [
+    "src/renderer/pages/knowledge/components/addKnowledgeItemDialog/AddKnowledgeItemDialogSourceTabs.tsx:54: AddKnowledgeItemDialogSourceTabs only hands `onNoteDraftContentChange` down",
+    "src/renderer/pages/knowledge/components/addKnowledgeItemDialog/sources/NoteSourceContent.tsx:52: NoteSourceContent only hands `onDraftContentChange` down",
+    "src/renderer/pages/knowledge/components/addKnowledgeItemDialog/sources/NoteCreateContent.tsx:51: NoteCreateContent only hands `onContentChange` down"
+   ],
+   "body": [
+    "AddKnowledgeItemDialogSourceTabs ━▶ NoteSourceContent ━▶ NoteCreateContent ━▶ RichEditor"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/pages/knowledge/components/navigator/BaseNavigator.tsx#BaseNavigator.onCreateGroup",
+   "title": "`onCreateGroup` passes through 3 components that never use it",
+   "at": "src/renderer/pages/knowledge/components/navigator/BaseNavigator.tsx:107",
+   "notes": [
+    "src/renderer/pages/knowledge/components/navigator/BaseNavigator.tsx:107: BaseNavigator only hands `onCreateGroup` down",
+    "src/renderer/pages/knowledge/components/navigator/BaseNavigatorContent.tsx:199: BaseNavigatorContent only hands `onCreateGroup` down",
+    "src/renderer/pages/knowledge/components/navigator/BaseNavigatorGroupSection.tsx:90: BaseNavigatorGroupSection only hands `onCreateGroup` down"
+   ],
+   "body": [
+    "BaseNavigator ━▶ BaseNavigatorContent ━▶ BaseNavigatorGroupSection ━▶ SortableKnowledgeBaseRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/pages/knowledge/components/navigator/BaseNavigator.tsx#BaseNavigator.onDeleteBase",
+   "title": "`onDeleteBase` passes through 3 components that never use it",
+   "at": "src/renderer/pages/knowledge/components/navigator/BaseNavigator.tsx:109",
+   "notes": [
+    "src/renderer/pages/knowledge/components/navigator/BaseNavigator.tsx:109: BaseNavigator only hands `onDeleteBase` down",
+    "src/renderer/pages/knowledge/components/navigator/BaseNavigatorContent.tsx:201: BaseNavigatorContent only hands `onDeleteBase` down",
+    "src/renderer/pages/knowledge/components/navigator/BaseNavigatorGroupSection.tsx:91: BaseNavigatorGroupSection only hands `onDeleteBase` down"
+   ],
+   "body": [
+    "BaseNavigator ━▶ BaseNavigatorContent ━▶ BaseNavigatorGroupSection ━▶ SortableKnowledgeBaseRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/pages/knowledge/components/navigator/BaseNavigator.tsx#BaseNavigator.onDeleteGroup",
+   "title": "`onDeleteGroup` passes through 3 components that never use it",
+   "at": "src/renderer/pages/knowledge/components/navigator/BaseNavigator.tsx:108",
+   "notes": [
+    "src/renderer/pages/knowledge/components/navigator/BaseNavigator.tsx:108: BaseNavigator only hands `onDeleteGroup` down",
+    "src/renderer/pages/knowledge/components/navigator/BaseNavigatorContent.tsx:200: BaseNavigatorContent only hands `onDeleteGroup` down",
+    "src/renderer/pages/knowledge/components/navigator/BaseNavigatorGroupSection.tsx:68: BaseNavigatorGroupSection only hands `onDeleteGroup` down"
+   ],
+   "body": [
+    "BaseNavigator ━▶ BaseNavigatorContent ━▶ BaseNavigatorGroupSection ━▶ KnowledgeGroupRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/pages/knowledge/components/navigator/BaseNavigator.tsx#BaseNavigator.onMoveBase",
+   "title": "`onMoveBase` passes through 3 components that never use it",
+   "at": "src/renderer/pages/knowledge/components/navigator/BaseNavigator.tsx:103",
+   "notes": [
+    "src/renderer/pages/knowledge/components/navigator/BaseNavigator.tsx:103: BaseNavigator only hands `onMoveBase` down",
+    "src/renderer/pages/knowledge/components/navigator/BaseNavigatorContent.tsx:195: BaseNavigatorContent only hands `onMoveBase` down",
+    "src/renderer/pages/knowledge/components/navigator/BaseNavigatorGroupSection.tsx:88: BaseNavigatorGroupSection only hands `onMoveBase` down"
+   ],
+   "body": [
+    "BaseNavigator ━▶ BaseNavigatorContent ━▶ BaseNavigatorGroupSection ━▶ SortableKnowledgeBaseRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/pages/knowledge/components/navigator/BaseNavigator.tsx#BaseNavigator.onRenameBase",
+   "title": "`onRenameBase` passes through 3 components that never use it",
+   "at": "src/renderer/pages/knowledge/components/navigator/BaseNavigator.tsx:104",
+   "notes": [
+    "src/renderer/pages/knowledge/components/navigator/BaseNavigator.tsx:104: BaseNavigator only hands `onRenameBase` down",
+    "src/renderer/pages/knowledge/components/navigator/BaseNavigatorContent.tsx:196: BaseNavigatorContent only hands `onRenameBase` down",
+    "src/renderer/pages/knowledge/components/navigator/BaseNavigatorGroupSection.tsx:89: BaseNavigatorGroupSection only hands `onRenameBase` down"
+   ],
+   "body": [
+    "BaseNavigator ━▶ BaseNavigatorContent ━▶ BaseNavigatorGroupSection ━▶ SortableKnowledgeBaseRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/pages/knowledge/components/navigator/BaseNavigator.tsx#BaseNavigator.onRenameGroup",
+   "title": "`onRenameGroup` passes through 3 components that never use it",
+   "at": "src/renderer/pages/knowledge/components/navigator/BaseNavigator.tsx:105",
+   "notes": [
+    "src/renderer/pages/knowledge/components/navigator/BaseNavigator.tsx:105: BaseNavigator only hands `onRenameGroup` down",
+    "src/renderer/pages/knowledge/components/navigator/BaseNavigatorContent.tsx:197: BaseNavigatorContent only hands `onRenameGroup` down",
+    "src/renderer/pages/knowledge/components/navigator/BaseNavigatorGroupSection.tsx:66: BaseNavigatorGroupSection only hands `onRenameGroup` down"
+   ],
+   "body": [
+    "BaseNavigator ━▶ BaseNavigatorContent ━▶ BaseNavigatorGroupSection ━▶ KnowledgeGroupRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/pages/knowledge/components/navigator/BaseNavigator.tsx#BaseNavigator.onSelectBase",
+   "title": "`onSelectBase` passes through 3 components that never use it",
+   "at": "src/renderer/pages/knowledge/components/navigator/BaseNavigator.tsx:102",
+   "notes": [
+    "src/renderer/pages/knowledge/components/navigator/BaseNavigator.tsx:102: BaseNavigator only hands `onSelectBase` down",
+    "src/renderer/pages/knowledge/components/navigator/BaseNavigatorContent.tsx:194: BaseNavigatorContent only hands `onSelectBase` down",
+    "src/renderer/pages/knowledge/components/navigator/BaseNavigatorGroupSection.tsx:87: BaseNavigatorGroupSection only hands `onSelectBase` down"
+   ],
+   "body": [
+    "BaseNavigator ━▶ BaseNavigatorContent ━▶ BaseNavigatorGroupSection ━▶ SortableKnowledgeBaseRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/pages/paintings/components/PaintingComposer.tsx#PaintingComposerInner.onGenerateRandomSeed",
+   "title": "`onGenerateRandomSeed` passes through 3 components that never use it",
+   "at": "src/renderer/pages/paintings/components/PaintingComposer.tsx:367",
+   "notes": [
+    "src/renderer/pages/paintings/components/PaintingComposer.tsx:367: PaintingComposerInner only hands `onGenerateRandomSeed` down",
+    "src/renderer/pages/paintings/components/PaintingComposer.tsx:203: PaintingParamsButton only hands `onGenerateRandomSeed` down",
+    "src/renderer/pages/paintings/components/PaintingSettings.tsx:133: PaintingSettings only hands `onGenerateRandomSeed` down"
+   ],
+   "body": [
+    "PaintingComposerInner ━▶ PaintingParamsButton ━▶ PaintingSettings ━▶ PaintingFieldRenderer"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/pages/settings/ProviderSettings/ConnectionSettings/AuthenticationSection.tsx#AuthenticationSection.onContinueApiSetup",
+   "title": "`onContinueApiSetup` passes through 3 components that never use it",
+   "at": "src/renderer/pages/settings/ProviderSettings/ConnectionSettings/AuthenticationSection.tsx:23",
+   "notes": [
+    "src/renderer/pages/settings/ProviderSettings/ConnectionSettings/AuthenticationSection.tsx:23: AuthenticationSection only hands `onContinueApiSetup` down",
+    "src/renderer/pages/settings/ProviderSettings/ConnectionSettings/AuthenticationSectionContent.tsx:35: AuthenticationSectionContent only hands `onContinueApiSetup` down",
+    "src/renderer/pages/settings/ProviderSettings/ConnectionSettings/ApiKey.tsx:191: ApiKey only hands `onContinueApiSetup` down"
+   ],
+   "body": [
+    "AuthenticationSection ━▶ AuthenticationSectionContent ━▶ ApiKey ━▶ ProviderModelCheck"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/pages/settings/ProviderSettings/ModelList/ModelList.tsx#ModelList.scrollElement",
+   "title": "`scrollElement` passes through 4 components that never use it",
+   "at": "src/renderer/pages/settings/ProviderSettings/ModelList/ModelList.tsx:69",
+   "notes": [
+    "src/renderer/pages/settings/ProviderSettings/ModelList/ModelList.tsx:69: ModelList only hands `scrollElement` down",
+    "src/renderer/pages/settings/ProviderSettings/ModelList/ModelList.tsx:36: ModelListContent only hands `scrollElement` down",
+    "src/renderer/pages/settings/ProviderSettings/ModelList/ProviderModelList.tsx:83: ProviderModelList only hands `scrollElement` down",
+    "src/renderer/pages/settings/ProviderSettings/ModelList/ModelListSections.tsx:172: ModelListSections only hands `scrollElement` down"
+   ],
+   "body": [
+    "ModelList ━▶ ModelListContent ━▶ ProviderModelList ━▶ ModelListSections ━▶ MemoizedDynamicVirtualList"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/pages/settings/ProviderSettings/ModelList/ProviderModelAdd.tsx#ProviderModelAdd.providerId",
+   "title": "`providerId` passes through 3 components that never use it",
+   "at": "src/renderer/pages/settings/ProviderSettings/ModelList/ProviderModelAdd.tsx:71",
+   "notes": [
+    "src/renderer/pages/settings/ProviderSettings/ModelList/ProviderModelAdd.tsx:71: ProviderModelAdd only hands `providerId` down",
+    "src/renderer/pages/settings/ProviderSettings/ModelList/ProviderModelAdd.tsx:34: ProviderModelAddDialog only hands `providerId` down",
+    "src/renderer/pages/settings/ProviderSettings/ModelList/ModelDrawer/AddModelDrawer.tsx:60: AddModelDrawer only hands `providerId` down"
+   ],
+   "body": [
+    "ProviderModelAdd ━▶ ProviderModelAddDialog ━▶ AddModelDrawer ━▶ AddModelFormPanel"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/windows/screenshot/CaptureOverlay.tsx#OverlayContent.onCancel",
+   "title": "`onCancel` passes through 3 components that never use it",
+   "at": "src/renderer/windows/screenshot/CaptureOverlay.tsx:504",
+   "notes": [
+    "src/renderer/windows/screenshot/CaptureOverlay.tsx:504: OverlayContent only hands `onCancel` down",
+    "src/renderer/windows/screenshot/components/Toolbar.tsx:198: Toolbar only hands `onCancel` down",
+    "src/renderer/windows/screenshot/components/Toolbar.tsx:340: ToolbarButton only hands `onClick` down"
+   ],
+   "body": [
+    "OverlayContent ━▶ Toolbar ━▶ ToolbarButton ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/windows/screenshot/CaptureOverlay.tsx#OverlayContent.onCopy",
+   "title": "`onCopy` passes through 3 components that never use it",
+   "at": "src/renderer/windows/screenshot/CaptureOverlay.tsx:502",
+   "notes": [
+    "src/renderer/windows/screenshot/CaptureOverlay.tsx:502: OverlayContent only hands `onCopy` down",
+    "src/renderer/windows/screenshot/components/Toolbar.tsx:193: Toolbar only hands `onCopy` down",
+    "src/renderer/windows/screenshot/components/Toolbar.tsx:340: ToolbarButton only hands `onClick` down"
+   ],
+   "body": [
+    "OverlayContent ━▶ Toolbar ━▶ ToolbarButton ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/windows/screenshot/CaptureOverlay.tsx#OverlayContent.onOk",
+   "title": "`onOk` passes through 3 components that never use it",
+   "at": "src/renderer/windows/screenshot/CaptureOverlay.tsx:500",
+   "notes": [
+    "src/renderer/windows/screenshot/CaptureOverlay.tsx:500: OverlayContent only hands `onOk` down",
+    "src/renderer/windows/screenshot/components/Toolbar.tsx:204: Toolbar only hands `onOk` down",
+    "src/renderer/windows/screenshot/components/Toolbar.tsx:340: ToolbarButton only hands `onClick` down"
+   ],
+   "body": [
+    "OverlayContent ━▶ Toolbar ━▶ ToolbarButton ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/windows/screenshot/CaptureOverlay.tsx#OverlayContent.onSave",
+   "title": "`onSave` passes through 3 components that never use it",
+   "at": "src/renderer/windows/screenshot/CaptureOverlay.tsx:501",
+   "notes": [
+    "src/renderer/windows/screenshot/CaptureOverlay.tsx:501: OverlayContent only hands `onSave` down",
+    "src/renderer/windows/screenshot/components/Toolbar.tsx:192: Toolbar only hands `onSave` down",
+    "src/renderer/windows/screenshot/components/Toolbar.tsx:340: ToolbarButton only hands `onClick` down"
+   ],
+   "body": [
+    "OverlayContent ━▶ Toolbar ━▶ ToolbarButton ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "src/main/features/knowledge/KnowledgeService.ts",
+   "title": "`src/main/features/knowledge/KnowledgeService.ts` has 18 functions that only pass their arguments on",
+   "at": "src/main/features/knowledge/KnowledgeService.ts:93",
+   "notes": [
+    "src/main/features/knowledge/KnowledgeService.ts:93: KnowledgeService.createBase ━▶ this.baseAdmin.createBase (src/main/features/knowledge/base/KnowledgeBaseAdminService.ts)",
+    "src/main/features/knowledge/KnowledgeService.ts:97: KnowledgeService.deleteBase ━▶ this.baseAdmin.deleteBase (src/main/features/knowledge/base/KnowledgeBaseAdminService.ts)",
+    "src/main/features/knowledge/KnowledgeService.ts:101: KnowledgeService.removeOrphanBaseArtifacts ━▶ this.baseAdmin.removeOrphanBaseArtifacts (src/main/features/knowledge/base/KnowledgeBaseAdminService.ts)",
+    "src/main/features/knowledge/KnowledgeService.ts:109: KnowledgeService.restoreBase ━▶ this.baseAdmin.restoreBase (src/main/features/knowledge/base/KnowledgeBaseAdminService.ts)",
+    "src/main/features/knowledge/KnowledgeService.ts:113: KnowledgeService.listBasesForDiscovery ━▶ this.queryService.listBasesForDiscovery (src/main/features/knowledge/query/KnowledgeQueryService.ts)",
+    "src/main/features/knowledge/KnowledgeService.ts:122: KnowledgeService.addItems ━▶ this.ingestionService.addItems (src/main/features/knowledge/ingestion/KnowledgeIngestionService.ts)",
+    "src/main/features/knowledge/KnowledgeService.ts:130: KnowledgeService.deleteItems ━▶ this.ingestionService.deleteItems (src/main/features/knowledge/ingestion/KnowledgeIngestionService.ts)",
+    "src/main/features/knowledge/KnowledgeService.ts:134: KnowledgeService.reindexItems ━▶ this.ingestionService.reindexItems (src/main/features/knowledge/ingestion/KnowledgeIngestionService.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "src/renderer/utils/chat/sessionListHelpers.ts",
+   "title": "`src/renderer/utils/chat/sessionListHelpers.ts` has 4 functions that only pass their arguments on",
+   "at": "src/renderer/utils/chat/sessionListHelpers.ts:441",
+   "notes": [
+    "src/renderer/utils/chat/sessionListHelpers.ts:441: buildSessionDropAnchor ━▶ buildResourceListItemDropAnchor (src/renderer/utils/chat/resourceListBase.ts)",
+    "src/renderer/utils/chat/sessionListHelpers.ts:445: buildSessionWorkdirGroupDropAnchor ━▶ buildResourceListGroupDropAnchor (src/renderer/utils/chat/resourceListBase.ts)",
+    "src/renderer/utils/chat/sessionListHelpers.ts:452: buildSessionAgentGroupDropAnchor ━▶ buildResourceListGroupDropAnchor (src/renderer/utils/chat/resourceListBase.ts)",
+    "src/renderer/utils/chat/sessionListHelpers.ts:517: moveSessionAgentGroupAfterDrop ━▶ moveResourceListStringGroupAfterDrop (src/renderer/utils/chat/resourceListBase.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "src/renderer/utils/chat/topicsHelpers.ts",
+   "title": "`src/renderer/utils/chat/topicsHelpers.ts` has 4 functions that only pass their arguments on",
+   "at": "src/renderer/utils/chat/topicsHelpers.ts:136",
+   "notes": [
+    "src/renderer/utils/chat/topicsHelpers.ts:136: buildTopicDropAnchor ━▶ buildResourceListItemDropAnchor (src/renderer/utils/chat/resourceListBase.ts)",
+    "src/renderer/utils/chat/topicsHelpers.ts:140: buildAssistantGroupDropAnchor ━▶ buildResourceListGroupDropAnchor (src/renderer/utils/chat/resourceListBase.ts)",
+    "src/renderer/utils/chat/topicsHelpers.ts:147: moveAssistantGroupAfterDrop ━▶ moveResourceListStringGroupAfterDrop (src/renderer/utils/chat/resourceListBase.ts)",
+    "src/renderer/utils/chat/topicsHelpers.ts:160: getTopicTimeBucket ━▶ getResourceTimeBucket (src/renderer/utils/chat/resourceListBase.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "src/main/ai/agentSession/AgentSessionRuntimeService.ts#AgentSessionRuntimeService ~ src/main/ai/streamManager/AiStreamManager.ts#AiStreamManager",
+   "title": "`AiStreamManager` and `AgentSessionRuntimeService` know each other",
+   "at": "src/main/ai/streamManager/AiStreamManager.ts:1444",
+   "notes": [
+    "src/main/ai/streamManager/AiStreamManager.ts:1444: AiStreamManager uses AgentSessionRuntimeService",
+    "src/main/ai/agentSession/AgentSessionRuntimeService.ts:604: AgentSessionRuntimeService uses AiStreamManager"
+   ],
+   "body": [
+    "AiStreamManager (src/main/ai/streamManager/AiStreamManager.ts) ◀━━▶ AgentSessionRuntimeService (src/main/ai/agentSession/AgentSessionRuntimeService.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "src/main/ai/AiService.ts#AiService ~ src/main/ai/streamManager/AiStreamManager.ts#AiStreamManager",
+   "title": "`AiService` and `AiStreamManager` know each other",
+   "at": "src/main/ai/AiService.ts:542",
+   "notes": [
+    "src/main/ai/AiService.ts:542: AiService uses AiStreamManager",
+    "src/main/ai/streamManager/AiStreamManager.ts:2319: AiStreamManager uses AiService"
+   ],
+   "body": [
+    "AiService (src/main/ai/AiService.ts) ◀━━▶ AiStreamManager (src/main/ai/streamManager/AiStreamManager.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "src/main/ai/mcp/McpCatalogService.ts#McpCatalogService ~ src/main/ai/mcp/McpRuntimeService.ts#McpRuntimeService",
+   "title": "`McpCatalogService` and `McpRuntimeService` know each other",
+   "at": "src/main/ai/mcp/McpCatalogService.ts:59",
+   "notes": [
+    "src/main/ai/mcp/McpCatalogService.ts:59: McpCatalogService uses McpRuntimeService",
+    "src/main/ai/mcp/McpRuntimeService.ts:911: McpRuntimeService uses McpCatalogService"
+   ],
+   "body": [
+    "McpCatalogService (src/main/ai/mcp/McpCatalogService.ts) ◀━━▶ McpRuntimeService (src/main/ai/mcp/McpRuntimeService.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "src/main/core/application/Application.ts#Application ~ src/main/core/lifecycle/LifecycleManager.ts#LifecycleManager",
+   "title": "`LifecycleManager` and `Application` know each other",
+   "at": "src/main/core/lifecycle/LifecycleManager.ts:216",
+   "notes": [
+    "src/main/core/lifecycle/LifecycleManager.ts:216: LifecycleManager uses Application",
+    "src/main/core/application/Application.ts:71: Application uses LifecycleManager"
+   ],
+   "body": [
+    "LifecycleManager (src/main/core/lifecycle/LifecycleManager.ts) ◀━━▶ Application (src/main/core/application/Application.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "src/main/core/window/WindowManager.ts#WindowManager ~ src/main/ipc/IpcApiService.ts#IpcApiService",
+   "title": "`WindowManager` and `IpcApiService` know each other",
+   "at": "src/main/core/window/WindowManager.ts:492",
+   "notes": [
+    "src/main/core/window/WindowManager.ts:492: WindowManager uses IpcApiService",
+    "src/main/ipc/IpcApiService.ts:103: IpcApiService uses WindowManager"
+   ],
+   "body": [
+    "WindowManager (src/main/core/window/WindowManager.ts) ◀━━▶ IpcApiService (src/main/ipc/IpcApiService.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "src/main/data/services/AgentGlobalSkillService.ts#AgentGlobalSkillService ~ src/main/data/services/AgentService.ts#AgentService",
+   "title": "`AgentGlobalSkillService` and `AgentService` know each other",
+   "at": "src/main/data/services/AgentGlobalSkillService.ts:71",
+   "notes": [
+    "src/main/data/services/AgentGlobalSkillService.ts:71: AgentGlobalSkillService uses AgentService",
+    "src/main/data/services/AgentService.ts:427: AgentService uses AgentGlobalSkillService"
+   ],
+   "body": [
+    "AgentGlobalSkillService (src/main/data/services/AgentGlobalSkillService.ts) ◀━━▶ AgentService (src/main/data/services/AgentService.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "src/main/data/services/AgentSessionMessageService.ts#AgentSessionMessageService ~ src/main/data/services/AgentSessionService.ts#AgentSessionService",
+   "title": "`AgentSessionMessageService` and `AgentSessionService` know each other",
+   "at": "src/main/data/services/AgentSessionMessageService.ts:2268",
+   "notes": [
+    "src/main/data/services/AgentSessionMessageService.ts:2268: AgentSessionMessageService uses AgentSessionService",
+    "src/main/data/services/AgentSessionService.ts:629: AgentSessionService uses AgentSessionMessageService"
+   ],
+   "body": [
+    "AgentSessionMessageService (src/main/data/services/AgentSessionMessageService.ts) ◀━━▶ AgentSessionService (src/main/data/services/AgentSessionService.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "src/main/data/services/AgentSessionService.ts#AgentSessionService ~ src/main/data/services/AgentTaskService.ts#AgentTaskService",
+   "title": "`AgentTaskService` and `AgentSessionService` know each other",
+   "at": "src/main/data/services/AgentTaskService.ts:242",
+   "notes": [
+    "src/main/data/services/AgentTaskService.ts:242: AgentTaskService uses AgentSessionService",
+    "src/main/data/services/AgentSessionService.ts:1478: AgentSessionService uses AgentTaskService"
+   ],
+   "body": [
+    "AgentTaskService (src/main/data/services/AgentTaskService.ts) ◀━━▶ AgentSessionService (src/main/data/services/AgentSessionService.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "src/main/data/services/MessageService.ts#MessageService ~ src/main/data/services/TopicService.ts#TopicService",
+   "title": "`MessageService` and `TopicService` know each other",
+   "at": "src/main/data/services/MessageService.ts:937",
+   "notes": [
+    "src/main/data/services/MessageService.ts:937: MessageService uses TopicService",
+    "src/main/data/services/TopicService.ts:322: TopicService uses MessageService"
+   ],
+   "body": [
+    "MessageService (src/main/data/services/MessageService.ts) ◀━━▶ TopicService (src/main/data/services/TopicService.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "src/main/data/services/ProviderRegistryService.ts#ProviderRegistryService ~ src/main/data/services/ProviderService.ts#ProviderService",
+   "title": "`ProviderRegistryService` and `ProviderService` know each other",
+   "at": "src/main/data/services/ProviderRegistryService.ts:929",
+   "notes": [
+    "src/main/data/services/ProviderRegistryService.ts:929: ProviderRegistryService uses ProviderService",
+    "src/main/data/services/ProviderService.ts:507: ProviderService uses ProviderRegistryService"
+   ],
+   "body": [
+    "ProviderRegistryService (src/main/data/services/ProviderRegistryService.ts) ◀━━▶ ProviderService (src/main/data/services/ProviderService.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "src/main/features/apiGateway/ApiGatewayService.ts#ApiGatewayService ~ src/main/services/remoteAccess/RemoteAccessService.ts#RemoteAccessService",
+   "title": "`ApiGatewayService` and `RemoteAccessService` know each other",
+   "at": "src/main/features/apiGateway/ApiGatewayService.ts:98",
+   "notes": [
+    "src/main/features/apiGateway/ApiGatewayService.ts:98: ApiGatewayService uses RemoteAccessService",
+    "src/main/services/remoteAccess/RemoteAccessService.ts:127: RemoteAccessService uses ApiGatewayService"
+   ],
+   "body": [
+    "ApiGatewayService (src/main/features/apiGateway/ApiGatewayService.ts) ◀━━▶ RemoteAccessService (src/main/services/remoteAccess/RemoteAccessService.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "src/main/features/browser/BrowserSessionService.ts#BrowserSessionService ~ src/main/features/browser/mcp/SessionBrowserController.ts#SessionBrowserController",
+   "title": "`SessionBrowserController` and `BrowserSessionService` know each other",
+   "at": "src/main/features/browser/mcp/SessionBrowserController.ts:82",
+   "notes": [
+    "src/main/features/browser/mcp/SessionBrowserController.ts:82: SessionBrowserController uses BrowserSessionService",
+    "src/main/features/browser/BrowserSessionService.ts:144: BrowserSessionService uses SessionBrowserController"
+   ],
+   "body": [
+    "SessionBrowserController (src/main/features/browser/mcp/SessionBrowserController.ts) ◀━━▶ BrowserSessionService (src/main/features/browser/BrowserSessionService.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "src/main/features/browser/session/GuestSession.ts#GuestSession ~ src/main/features/browser/session/WebMcpTools.ts#WebMcpTools",
+   "title": "`WebMcpTools` and `GuestSession` know each other",
+   "at": "src/main/features/browser/session/WebMcpTools.ts:56",
+   "notes": [
+    "src/main/features/browser/session/WebMcpTools.ts:56: WebMcpTools uses GuestSession",
+    "src/main/features/browser/session/GuestSession.ts:58: GuestSession uses WebMcpTools"
+   ],
+   "body": [
+    "WebMcpTools (src/main/features/browser/session/WebMcpTools.ts) ◀━━▶ GuestSession (src/main/features/browser/session/GuestSession.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/provider-registry/src/creators",
+   "title": "`packages/provider-registry/src/creators/` is wide: it holds 61 files and directories, more than 40",
+   "at": "packages/provider-registry/src/creators/01ai.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/provider-registry/src/providers",
+   "title": "`packages/provider-registry/src/providers/` is wide: it holds 73 files and directories, more than 40",
+   "at": "packages/provider-registry/src/providers/302ai.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/ui/src/components/icons/models",
+   "title": "`packages/ui/src/components/icons/models/` is wide: it holds 190 files and directories, more than 40",
+   "at": "packages/ui/src/components/icons/models/index.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/ui/src/components/icons/providers",
+   "title": "`packages/ui/src/components/icons/providers/` is wide: it holds 179 files and directories, more than 40",
+   "at": "packages/ui/src/components/icons/providers/catalog.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/ui/src/components/primitives",
+   "title": "`packages/ui/src/components/primitives/` is wide: it holds 54 files and directories, more than 40",
+   "at": "packages/ui/src/components/primitives/accordion.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/main/data/services",
+   "title": "`src/main/data/services/` is wide: it holds 50 files and directories, more than 40",
+   "at": "src/main/data/services/AgentChannelService.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/main/ipc/handlers",
+   "title": "`src/main/ipc/handlers/` is wide: it holds 55 files and directories, more than 40",
+   "at": "src/main/ipc/handlers/agent.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/main/services",
+   "title": "`src/main/services/` is wide: it holds 89 files and directories, more than 40",
+   "at": "src/main/services/AgentAvatarService.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/main/utils",
+   "title": "`src/main/utils/` is wide: it holds 51 files and directories, more than 40",
+   "at": "src/main/utils/IdleTimeoutController.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/renderer/components",
+   "title": "`src/renderer/components/` is wide: it holds 136 files and directories, more than 40",
+   "at": "src/renderer/components/AccountSignOutButton.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/renderer/components/chat/messages/tools/agent",
+   "title": "`src/renderer/components/chat/messages/tools/agent/` is wide: it holds 52 files and directories, more than 40",
+   "at": "src/renderer/components/chat/messages/tools/agent/AgentExecutionTimeline.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/renderer/components/composer",
+   "title": "`src/renderer/components/composer/` is wide: it holds 47 files and directories, more than 40",
+   "at": "src/renderer/components/composer/CherryCloudQuotaNotice.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/renderer/hooks",
+   "title": "`src/renderer/hooks/` is wide: it holds 135 files and directories, more than 40",
+   "at": "src/renderer/hooks/SiblingsContext.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/renderer/services",
+   "title": "`src/renderer/services/` is wide: it holds 52 files and directories, more than 40",
+   "at": "src/renderer/services/AgentBrowserRuntimeService.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/renderer/utils",
+   "title": "`src/renderer/utils/` is wide: it holds 102 files and directories, more than 40",
+   "at": "src/renderer/utils/agent.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/shared/ai",
+   "title": "`src/shared/ai/` is wide: it holds 53 files and directories, more than 40",
+   "at": "src/shared/ai/agentChildProjection.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/shared/ipc/schemas",
+   "title": "`src/shared/ipc/schemas/` is wide: it holds 58 files and directories, more than 40",
+   "at": "src/shared/ipc/schemas/agent.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/shared/types",
+   "title": "`src/shared/types/` is wide: it holds 41 files and directories, more than 40",
+   "at": "src/shared/types/aiSdk.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/shared/utils",
+   "title": "`src/shared/utils/` is wide: it holds 53 files and directories, more than 40",
+   "at": "src/shared/utils/apiGateway.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

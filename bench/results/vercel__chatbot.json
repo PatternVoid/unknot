@@ -1,0 +1,73 @@
+{
+ "repo": "vercel/chatbot",
+ "stars": 21077,
+ "sizeKb": 6375,
+ "created": "2023-05-19",
+ "pushed": "2026-11-03",
+ "desc": "A full-featured, hackable Next.js AI chatbot built by Vercel",
+ "measuredAt": "2026-11-26T08:37:46.188Z",
+ "commit": "a8989b522fa3672a2ae52f053105e40993b36ca1",
+ "seconds": 1.3,
+ "files": 146,
+ "findings": [
+  {
+   "rule": "import-cycle",
+   "key": "components/chat/artifact-actions.tsx <-> components/chat/artifact.tsx <-> components/chat/toolbar.tsx",
+   "title": "3 files import each other",
+   "at": "components/chat/artifact-actions.tsx",
+   "notes": [
+    "components/chat/artifact-actions.tsx imports components/chat/artifact.tsx",
+    "components/chat/artifact.tsx imports components/chat/artifact-actions.tsx"
+   ],
+   "body": [
+    "in the cycle: components/chat/artifact-actions.tsx, components/chat/artifact.tsx, components/chat/toolbar.tsx"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "lib/editor/config.ts <-> lib/editor/functions.tsx",
+   "title": "2 files import each other",
+   "at": "lib/editor/config.ts",
+   "notes": [
+    "lib/editor/config.ts imports lib/editor/functions.tsx",
+    "lib/editor/functions.tsx imports lib/editor/config.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "app/(auth) <-> app/(chat) <-> artifacts/code <-> artifacts/image <-> artifacts/sheet <-> artifacts/text <-> components/ai-elements <-> components/chat <-> components/ui <-> hooks <-> lib/artifacts <-> lib/editor",
+   "title": "12 modules import each other; 16 imports go against the layers",
+   "at": "artifacts/code/server.ts",
+   "notes": [
+    "upward import: artifacts/code/server.ts -> lib/artifacts/server.ts",
+    "upward import: artifacts/sheet/server.ts -> lib/artifacts/server.ts",
+    "upward import: artifacts/text/server.ts -> lib/artifacts/server.ts",
+    "upward import: components/chat/artifact.tsx -> artifacts/code/client.tsx",
+    "upward import: components/chat/artifact.tsx -> artifacts/image/client.tsx",
+    "upward import: components/chat/artifact.tsx -> artifacts/sheet/client.tsx",
+    "upward import: components/chat/artifact.tsx -> artifacts/text/client.tsx",
+    "upward import: components/chat/message-editor.tsx -> app/(chat)/actions.ts",
+    "upward import: components/chat/sign-out-form.tsx -> app/(auth)/auth.ts",
+    "upward import: components/ui/sidebar.tsx -> hooks/use-mobile.ts",
+    "upward import: hooks/use-chat-visibility.ts -> app/(chat)/actions.ts",
+    "upward import: hooks/use-chat-visibility.ts -> components/chat/sidebar-history.tsx"
+   ],
+   "body": [
+    "layers, lowest first: components/ui ◀ components/ai-elements ◀ lib/editor ◀ hooks ◀ components/chat ◀ app/(auth) ◀ app/(chat) ◀ artifacts/image ◀ artifacts/code ◀ artifacts/sheet ◀ artifacts/text ◀ lib/artifacts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "components/chat",
+   "title": "`components/chat/` is wide: it holds 44 files and directories, more than 40",
+   "at": "components/chat/app-sidebar.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

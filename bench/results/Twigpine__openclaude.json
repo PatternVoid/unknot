@@ -1,0 +1,716 @@
+{
+ "repo": "Twigpine/openclaude",
+ "stars": 34546,
+ "sizeKb": 40661,
+ "created": "2026-04-01",
+ "pushed": "2026-11-24",
+ "desc": "runs anywhere. uses anything",
+ "measuredAt": "2026-11-26T08:23:22.757Z",
+ "commit": "9b92b89ccbaf7fc070b5ee0c01a2126bb7930643",
+ "seconds": 11.8,
+ "files": 2597,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "src/ink/events/dispatcher.ts#Dispatcher.discreteUpdates",
+   "title": "`Dispatcher.discreteUpdates` is changed outside `Dispatcher`: 1 file in 1 module",
+   "at": "src/ink/events/dispatcher.ts:165",
+   "notes": [
+    "src/ink/reconciler.ts:545"
+   ],
+   "body": [
+    "Dispatcher.discreteUpdates ◀━ src/ink",
+    "kept: currentEvent"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/components/MessageRow.tsx <-> src/components/Messages.tsx",
+   "title": "2 files import each other",
+   "at": "src/components/MessageRow.tsx",
+   "notes": [
+    "src/components/MessageRow.tsx imports src/components/Messages.tsx",
+    "src/components/Messages.tsx imports src/components/MessageRow.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/dialogLaunchers.tsx <-> src/interactiveHelpers.tsx <-> src/main.tsx",
+   "title": "3 files import each other",
+   "at": "src/interactiveHelpers.tsx",
+   "notes": [
+    "src/interactiveHelpers.tsx imports src/main.tsx",
+    "src/main.tsx imports src/interactiveHelpers.tsx"
+   ],
+   "body": [
+    "in the cycle: src/dialogLaunchers.tsx, src/interactiveHelpers.tsx, src/main.tsx"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/integrations/index.ts <-> src/integrations/providerUiMetadata.ts <-> src/integrations/routeMetadata.ts",
+   "title": "3 files import each other",
+   "at": "src/integrations/index.ts",
+   "notes": [
+    "src/integrations/index.ts imports src/integrations/routeMetadata.ts",
+    "src/integrations/routeMetadata.ts imports src/integrations/index.ts"
+   ],
+   "body": [
+    "in the cycle: src/integrations/index.ts, src/integrations/providerUiMetadata.ts, src/integrations/routeMetadata.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/utils/debug.ts <-> src/utils/fsOperations.ts <-> src/utils/slowOperations.ts",
+   "title": "3 files import each other",
+   "at": "src/utils/debug.ts",
+   "notes": [
+    "src/utils/debug.ts imports src/utils/slowOperations.ts",
+    "src/utils/slowOperations.ts imports src/utils/debug.ts"
+   ],
+   "body": [
+    "in the cycle: src/utils/debug.ts, src/utils/fsOperations.ts, src/utils/slowOperations.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/utils/file.ts <-> src/utils/fileReadCache.ts",
+   "title": "2 files import each other",
+   "at": "src/utils/file.ts",
+   "notes": [
+    "src/utils/file.ts imports src/utils/fileReadCache.ts",
+    "src/utils/fileReadCache.ts imports src/utils/file.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/utils/git.ts <-> src/utils/git/gitFilesystem.ts",
+   "title": "2 files import each other",
+   "at": "src/utils/git.ts",
+   "notes": [
+    "src/utils/git.ts imports src/utils/git/gitFilesystem.ts",
+    "src/utils/git/gitFilesystem.ts imports src/utils/git.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/bridge/bridgeMain.ts",
+   "title": "`src/bridge/bridgeMain.ts` is long: it has 2774 lines, more than 1500",
+   "at": "src/bridge/bridgeMain.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/bridge/replBridge.ts",
+   "title": "`src/bridge/replBridge.ts` is long: it has 2257 lines, more than 1500",
+   "at": "src/bridge/replBridge.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/cli/bgRegistry.ts",
+   "title": "`src/cli/bgRegistry.ts` is long: it has 4195 lines, more than 1500",
+   "at": "src/cli/bgRegistry.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/cli/print.ts",
+   "title": "`src/cli/print.ts` is long: it has 5464 lines, more than 1500",
+   "at": "src/cli/print.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/commands/insights.ts",
+   "title": "`src/commands/insights.ts` is long: it has 2267 lines, more than 1500",
+   "at": "src/commands/insights.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/commands/plugin/ManagePlugins.tsx",
+   "title": "`src/commands/plugin/ManagePlugins.tsx` is long: it has 2126 lines, more than 1500",
+   "at": "src/commands/plugin/ManagePlugins.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/commands/provider/provider.tsx",
+   "title": "`src/commands/provider/provider.tsx` is long: it has 1732 lines, more than 1500",
+   "at": "src/commands/provider/provider.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/components/LogSelector.tsx",
+   "title": "`src/components/LogSelector.tsx` is long: it has 1578 lines, more than 1500",
+   "at": "src/components/LogSelector.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/components/PromptInput/PromptInput.tsx",
+   "title": "`src/components/PromptInput/PromptInput.tsx` is long: it has 2208 lines, more than 1500",
+   "at": "src/components/PromptInput/PromptInput.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/components/ProviderManager.tsx",
+   "title": "`src/components/ProviderManager.tsx` is long: it has 4329 lines, more than 1500",
+   "at": "src/components/ProviderManager.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/components/Settings/Config.tsx",
+   "title": "`src/components/Settings/Config.tsx` is long: it has 2076 lines, more than 1500",
+   "at": "src/components/Settings/Config.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/entrypoints/sdk/coreSchemas.ts",
+   "title": "`src/entrypoints/sdk/coreSchemas.ts` is long: it has 1686 lines, more than 1500",
+   "at": "src/entrypoints/sdk/coreSchemas.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/entrypoints/sdk/coreTypes.generated.ts",
+   "title": "`src/entrypoints/sdk/coreTypes.generated.ts` is long: it has 2220 lines, more than 1500",
+   "at": "src/entrypoints/sdk/coreTypes.generated.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/ink/ink.tsx",
+   "title": "`src/ink/ink.tsx` is long: it has 1752 lines, more than 1500",
+   "at": "src/ink/ink.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/integrations/models/fireworks-merged.ts",
+   "title": "`src/integrations/models/fireworks-merged.ts` is long: it has 4345 lines, more than 1500",
+   "at": "src/integrations/models/fireworks-merged.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/integrations/vendors/fireworks.ts",
+   "title": "`src/integrations/vendors/fireworks.ts` is long: it has 1700 lines, more than 1500",
+   "at": "src/integrations/vendors/fireworks.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/main.tsx",
+   "title": "`src/main.tsx` is long: it has 4197 lines, more than 1500",
+   "at": "src/main.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/native-ts/yoga-layout/index.ts",
+   "title": "`src/native-ts/yoga-layout/index.ts` is long: it has 2059 lines, more than 1500",
+   "at": "src/native-ts/yoga-layout/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/query.ts",
+   "title": "`src/query.ts` is long: it has 2954 lines, more than 1500",
+   "at": "src/query.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/screens/REPL.tsx",
+   "title": "`src/screens/REPL.tsx` is long: it has 5569 lines, more than 1500",
+   "at": "src/screens/REPL.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/services/api/claude.ts",
+   "title": "`src/services/api/claude.ts` is long: it has 3690 lines, more than 1500",
+   "at": "src/services/api/claude.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/services/compact/compact.ts",
+   "title": "`src/services/compact/compact.ts` is long: it has 1587 lines, more than 1500",
+   "at": "src/services/compact/compact.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/services/mcp/auth.ts",
+   "title": "`src/services/mcp/auth.ts` is long: it has 2703 lines, more than 1500",
+   "at": "src/services/mcp/auth.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/services/mcp/client.ts",
+   "title": "`src/services/mcp/client.ts` is long: it has 4105 lines, more than 1500",
+   "at": "src/services/mcp/client.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/services/tools/toolExecution.ts",
+   "title": "`src/services/tools/toolExecution.ts` is long: it has 1845 lines, more than 1500",
+   "at": "src/services/tools/toolExecution.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/tools/BashTool/bashPermissions.ts",
+   "title": "`src/tools/BashTool/bashPermissions.ts` is long: it has 1985 lines, more than 1500",
+   "at": "src/tools/BashTool/bashPermissions.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/tools/BashTool/bashSecurity.ts",
+   "title": "`src/tools/BashTool/bashSecurity.ts` is long: it has 1903 lines, more than 1500",
+   "at": "src/tools/BashTool/bashSecurity.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/tools/PowerShellTool/pathValidation.ts",
+   "title": "`src/tools/PowerShellTool/pathValidation.ts` is long: it has 1638 lines, more than 1500",
+   "at": "src/tools/PowerShellTool/pathValidation.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/utils/attachments.ts",
+   "title": "`src/utils/attachments.ts` is long: it has 3436 lines, more than 1500",
+   "at": "src/utils/attachments.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/utils/bash/bashParser.ts",
+   "title": "`src/utils/bash/bashParser.ts` is long: it has 3773 lines, more than 1500",
+   "at": "src/utils/bash/bashParser.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/utils/config.ts",
+   "title": "`src/utils/config.ts` is long: it has 1537 lines, more than 1500",
+   "at": "src/utils/config.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/utils/hooks.ts",
+   "title": "`src/utils/hooks.ts` is long: it has 4512 lines, more than 1500",
+   "at": "src/utils/hooks.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/utils/messages.ts",
+   "title": "`src/utils/messages.ts` is long: it has 3350 lines, more than 1500",
+   "at": "src/utils/messages.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/utils/nativeInstaller/installer.ts",
+   "title": "`src/utils/nativeInstaller/installer.ts` is long: it has 1525 lines, more than 1500",
+   "at": "src/utils/nativeInstaller/installer.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/utils/permissions/filesystem.ts",
+   "title": "`src/utils/permissions/filesystem.ts` is long: it has 1598 lines, more than 1500",
+   "at": "src/utils/permissions/filesystem.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/utils/permissions/permissions.ts",
+   "title": "`src/utils/permissions/permissions.ts` is long: it has 1926 lines, more than 1500",
+   "at": "src/utils/permissions/permissions.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/utils/plugins/marketplaceManager.ts",
+   "title": "`src/utils/plugins/marketplaceManager.ts` is long: it has 2075 lines, more than 1500",
+   "at": "src/utils/plugins/marketplaceManager.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/utils/plugins/pluginLoader.ts",
+   "title": "`src/utils/plugins/pluginLoader.ts` is long: it has 2955 lines, more than 1500",
+   "at": "src/utils/plugins/pluginLoader.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/utils/providerProfile.ts",
+   "title": "`src/utils/providerProfile.ts` is long: it has 2571 lines, more than 1500",
+   "at": "src/utils/providerProfile.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/utils/providerProfiles.ts",
+   "title": "`src/utils/providerProfiles.ts` is long: it has 2197 lines, more than 1500",
+   "at": "src/utils/providerProfiles.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/utils/sessionStorage.ts",
+   "title": "`src/utils/sessionStorage.ts` is long: it has 6145 lines, more than 1500",
+   "at": "src/utils/sessionStorage.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/utils/swarm/inProcessRunner.ts",
+   "title": "`src/utils/swarm/inProcessRunner.ts` is long: it has 1572 lines, more than 1500",
+   "at": "src/utils/swarm/inProcessRunner.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/assistant <-> src/bootstrap <-> src/bridge <-> src/buddy <-> src/cli <-> src/cli/handlers <-> src/cli/transports <-> src/commands <-> src/commands/add-dir <-> src/commands/context <-> src/commands/extra-usage <-> src/commands/fast <-> src/commands/login <-> src/commands/logout <-> src/commands/review <-> src/commands/terminalSetup <-> src/components <-> src/components/CustomSelect <-> src/components/LogoV2 <-> src/components/ManagedSettingsSecurityDialog <-> src/components/PromptInput <-> src/components/Spinner <-> src/components/design-system <-> src/components/messages <-> src/components/messages/UserToolResultMessage <-> src/components/permissions <-> src/components/permissions/ComputerUseApproval <-> src/components/permissions/rules <-> src/components/shell <-> src/components/tasks <-> src/components/teams <-> src/constants <-> src/context <-> src/coordinator <-> src/entrypoints <-> src/entrypoints/sdk <-> src/hooks <-> src/hooks/toolPermission <-> src/i18n <-> src/ink <-> src/ink/components <-> src/ink/events <-> src/ink/hooks <-> src/ink/termio <-> src/integrations <-> src/integrations/aimlapi <-> src/integrations/gateways <-> src/integrations/generated <-> src/keybindings <-> src/memdir <-> src/outputStyles <-> src/plugins <-> src/remote <-> src/schemas <-> src/server <-> src/services <-> src/services/AgentSummary <-> src/services/MagicDocs <-> src/services/PromptSuggestion <-> src/services/SessionMemory <-> src/services/analytics <-> src/services/api <-> src/services/autoDream <-> src/services/compact <-> src/services/extractMemories <-> src/services/github <-> src/services/goal <-> src/services/lsp <-> src/services/mcp <-> src/services/oauth <-> src/services/plugins <-> src/services/policyLimits <-> src/services/remoteManagedSettings <-> src/services/settingsSync <-> src/services/teamMemorySync <-> src/services/tools <-> src/services/usage <-> src/skills <-> src/state <-> src/tasks <-> src/tasks/DreamTask <-> src/tasks/InProcessTeammateTask <-> src/tasks/LocalAgentTask <-> src/tasks/LocalShellTask <-> src/tasks/LocalWorkflowTask <-> src/tasks/McpServerTask <-> src/tasks/MonitorMcpTask <-> src/tasks/RemoteAgentTask <-> src/tools/AgentTool <-> src/tools/AgentTool/built-in <-> src/tools/AskUserQuestionTool <-> src/tools/BashTool <-> src/tools/BriefTool <-> src/tools/EnterPlanModeTool <-> src/tools/EnterWorktreeTool <-> src/tools/ExitPlanModeTool <-> src/tools/ExitWorktreeTool <-> src/tools/FileEditTool <-> src/tools/FileReadTool <-> src/tools/FileWriteTool <-> src/tools/GlobTool <-> src/tools/GrepTool <-> src/tools/LSPTool <-> src/tools/ListMcpResourcesTool <-> src/tools/MCPTool <-> src/tools/McpAuthTool <-> src/tools/MonitorTool <-> src/tools/NotebookEditTool <-> src/tools/OverflowTestTool <-> src/tools/PowerShellTool <-> src/tools/REPLTool <-> src/tools/ReadMcpResourceTool <-> src/tools/ReviewArtifactTool <-> src/tools/ScheduleCronTool <-> src/tools/SendMessageTool <-> src/tools/SkillTool <-> src/tools/SleepTool <-> src/tools/SnipTool <-> src/tools/SyntheticOutputTool <-> src/tools/TaskCreateTool <-> src/tools/TaskGetTool <-> src/tools/TaskListTool <-> src/tools/TaskOutputTool <-> src/tools/TaskStopTool <-> src/tools/TaskUpdateTool <-> src/tools/TeamCreateTool <-> src/tools/TeamDeleteTool <-> src/tools/TodoWriteTool <-> src/tools/ToolSearchTool <-> src/tools/WebFetchTool <-> src/tools/WebSearchTool <-> src/tools/WorkflowTool <-> src/tools/firecrawl <-> src/tools/shared <-> src/types <-> src/utils <-> src/utils/background/remote <-> src/utils/bash <-> src/utils/claudeInChrome <-> src/utils/computerUse <-> src/utils/diagnostics <-> src/utils/filePersistence <-> src/utils/git <-> src/utils/hooks <-> src/utils/messages <-> src/utils/model <-> src/utils/nativeInstaller <-> src/utils/permissions <-> src/utils/plugins <-> src/utils/powershell <-> src/utils/sandbox <-> src/utils/secureStorage <-> src/utils/settings <-> src/utils/shell <-> src/utils/skills <-> src/utils/swarm <-> src/utils/swarm/backends <-> src/utils/task <-> src/utils/telemetry <-> src/utils/teleport <-> src/utils/ultraplan <-> src/vim <-> src/voice",
+   "title": "163 modules import each other; 830 imports go against the layers",
+   "at": "src/bootstrap/state.ts",
+   "notes": [
+    "upward import: src/bootstrap/state.ts -> src/utils/settings/settingsCache.ts",
+    "upward import: src/bridge/initReplBridge.ts -> src/utils/messages/mappers.ts",
+    "upward import: src/commands/add-dir/add-dir.tsx -> src/components/permissions/rules/AddWorkspaceDirectory.tsx",
+    "upward import: src/components/Messages.tsx -> src/tools/BriefTool/prompt.ts",
+    "upward import: src/components/BashModeProgress.tsx -> src/tools/BashTool/BashTool.tsx",
+    "upward import: src/components/CoordinatorAgentStatus.tsx -> src/tasks/LocalAgentTask/LocalAgentTask.tsx",
+    "upward import: src/components/SessionBackgroundHint.tsx -> src/tasks/LocalShellTask/LocalShellTask.tsx",
+    "upward import: src/components/Message.tsx -> src/types/connectorText.ts",
+    "upward import: src/components/TaskListV2.tsx -> src/tools/AgentTool/agentColorManager.ts",
+    "upward import: src/components/Spinner.tsx -> src/tasks/types.ts",
+    "upward import: src/components/ConsoleOAuthFlow.tsx -> src/cli/handlers/auth.ts",
+    "upward import: src/components/FileEditToolDiff.tsx -> src/tools/FileEditTool/utils.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/utils ◀ src/ink/events ◀ src/ink/termio ◀ src/server ◀ src/services/github ◀ src/tools/OverflowTestTool ◀ src/tools/ReviewArtifactTool ◀ src/tools/SnipTool ◀ src/tools/SyntheticOutputTool ◀ src/tools/TaskCreateTool ◀ src/tools/TaskGetTool ◀ src/tools/TaskListTool ◀ src/tools/WorkflowTool ◀ src/tools/firecrawl ◀ src/vim ◀ src/services/analytics ◀ src/utils/nativeInstaller ◀ src/voice ◀ src/bootstrap ◀ src/ink ◀ src/commands/terminalSetup ◀ src/utils/git ◀ src/utils/settings ◀ src/i18n ◀ src/plugins ◀ src/constants ◀ src/services/oauth ◀ src/tools/SleepTool ◀ src/utils/secureStorage ◀ src/state ◀ src/context ◀ src/keybindings ◀ src/utils/model ◀ src/utils/permissions ◀ src/components/design-system ◀ src/utils/task ◀ src/tasks/LocalWorkflowTask ◀ src/tasks/McpServerTask ◀ src/utils/plugins ◀ src/services/lsp ◀ src/hooks ◀ src/components/messages/UserToolResultMessage ◀ src/components/shell ◀ src/utils/bash ◀ src/services/api ◀ src/components/LogoV2 ◀ src/integrations ◀ src/integrations/aimlapi ◀ src/integrations/gateways ◀ src/services/policyLimits ◀ src/services/settingsSync ◀ src/utils/filePersistence ◀ src/utils/teleport ◀ src/utils/background/remote ◀ src/components ◀ src/commands/fast ◀ src/services ◀ src/tools/MCPTool ◀ src/tools/NotebookEditTool ◀ src/tools/ScheduleCronTool ◀ src/tools/WebSearchTool ◀ src/services/mcp ◀ src/tools/ListMcpResourcesTool ◀ src/tools/McpAuthTool ◀ src/tools/ReadMcpResourceTool ◀ src/utils/claudeInChrome ◀ src/tools/FileEditTool ◀ src/tools/FileReadTool ◀ src/ink/components ◀ src/ink/hooks ◀ src/buddy ◀ src/components/CustomSelect ◀ src/memdir ◀ src/services/teamMemorySync ◀ src/tools/BashTool ◀ src/services/PromptSuggestion ◀ src/tools/FileWriteTool ◀ src/tools/GlobTool ◀ src/types ◀ src/skills ◀ src/tasks ◀ src/tasks/LocalAgentTask ◀ src/tasks/LocalShellTask ◀ src/tasks/MonitorMcpTask ◀ src/tools/MonitorTool ◀ src/tools/TaskStopTool ◀ src/utils/skills ◀ src/tools/AgentTool ◀ src/entrypoints/sdk ◀ src/services/AgentSummary ◀ src/tools/GrepTool ◀ src/tools/REPLTool ◀ src/services/extractMemories ◀ src/tools/TaskUpdateTool ◀ src/tools/TodoWriteTool ◀ src/tasks/RemoteAgentTask ◀ src/commands/review ◀ src/utils/swarm ◀ src/tasks/InProcessTeammateTask ◀ src/components/Spinner ◀ src/tools/TeamDeleteTool ◀ src/utils/swarm/backends ◀ src/tools/TeamCreateTool ◀ src/tools/ExitPlanModeTool ◀ src/tools/AskUserQuestionTool ◀ src/tools/EnterPlanModeTool ◀ src/tools/shared ◀ src/utils/ultraplan ◀ src/utils/shell ◀ src/utils/powershell ◀ src/bridge ◀ src/cli/transports ◀ src/tools/BriefTool ◀ src/commands ◀ src/tools/SendMessageTool ◀ src/tools/ToolSearchTool ◀ src/utils/sandbox ◀ src/tools/PowerShellTool ◀ src/tools/WebFetchTool ◀ src/tools/AgentTool/built-in ◀ src/coordinator ◀ src/utils/messages ◀ src/components/permissions ◀ src/components/ManagedSettingsSecurityDialog ◀ src/components/teams ◀ src/services/remoteManagedSettings ◀ src/commands/login ◀ src/commands/extra-usage ◀ src/components/tasks ◀ src/entrypoints ◀ src/utils/hooks ◀ src/services/SessionMemory ◀ src/services/compact ◀ src/components/PromptInput ◀ src/commands/add-dir ◀ src/components/permissions/rules ◀ src/services/autoDream ◀ src/tasks/DreamTask ◀ src/tools/SkillTool ◀ src/utils/telemetry ◀ src/commands/context ◀ src/cli ◀ src/components/messages ◀ src/hooks/toolPermission ◀ src/components/permissions/ComputerUseApproval ◀ src/utils/computerUse ◀ src/utils/diagnostics ◀ src/services/plugins ◀ src/commands/logout ◀ src/cli/handlers ◀ src/remote ◀ src/assistant ◀ src/schemas ◀ src/tools/TaskOutputTool ◀ src/tools/LSPTool ◀ src/tools/ExitWorktreeTool ◀ src/tools/EnterWorktreeTool ◀ src/outputStyles ◀ src/services/usage ◀ src/services/tools ◀ src/services/goal ◀ src/services/MagicDocs ◀ src/integrations/generated"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/commands/usage <-> src/components/Settings <-> src/components/Usage",
+   "title": "3 modules import each other; 1 import goes against the layers",
+   "at": "src/commands/usage/usage.tsx",
+   "notes": [
+    "upward import: src/commands/usage/usage.tsx -> src/components/Usage/UsageDialog.tsx"
+   ],
+   "body": [
+    "layers, lowest first: src/commands/usage ◀ src/components/Settings ◀ src/components/Usage"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/components/permissions/BashPermissionRequest/BashPermissionRequest.tsx#BashPermissionRequestInner.workerBadge",
+   "title": "`workerBadge` passes through 3 components that never use it",
+   "at": "src/components/permissions/BashPermissionRequest/BashPermissionRequest.tsx:356",
+   "notes": [
+    "src/components/permissions/BashPermissionRequest/BashPermissionRequest.tsx:356: BashPermissionRequestInner only hands `workerBadge` down",
+    "src/components/permissions/SharedShellPermissionRequest.tsx:89: SharedShellPermissionRequest only hands `workerBadge` down",
+    "src/components/permissions/PermissionScaffold.tsx:42: PermissionScaffold only hands `workerBadge` down"
+   ],
+   "body": [
+    "BashPermissionRequestInner ━▶ SharedShellPermissionRequest ━▶ PermissionScaffold ━▶ PermissionDialog"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/components/permissions/FallbackPermissionRequest.tsx#FallbackPermissionRequest.workerBadge",
+   "title": "`workerBadge` passes through 3 components that never use it",
+   "at": "src/components/permissions/FallbackPermissionRequest.tsx:136",
+   "notes": [
+    "src/components/permissions/FallbackPermissionRequest.tsx:136: FallbackPermissionRequest only hands `workerBadge` down",
+    "src/components/permissions/PermissionPrompt.tsx:262: PermissionPrompt only hands `workerBadge` down",
+    "src/components/permissions/PermissionScaffold.tsx:42: PermissionScaffold only hands `workerBadge` down"
+   ],
+   "body": [
+    "FallbackPermissionRequest ━▶ PermissionPrompt ━▶ PermissionScaffold ━▶ PermissionDialog"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/components/permissions/MonitorPermissionRequest/MonitorPermissionRequest.tsx#MonitorPermissionRequest.workerBadge",
+   "title": "`workerBadge` passes through 3 components that never use it",
+   "at": "src/components/permissions/MonitorPermissionRequest/MonitorPermissionRequest.tsx:119",
+   "notes": [
+    "src/components/permissions/MonitorPermissionRequest/MonitorPermissionRequest.tsx:119: MonitorPermissionRequest only hands `workerBadge` down",
+    "src/components/permissions/PermissionPrompt.tsx:262: PermissionPrompt only hands `workerBadge` down",
+    "src/components/permissions/PermissionScaffold.tsx:42: PermissionScaffold only hands `workerBadge` down"
+   ],
+   "body": [
+    "MonitorPermissionRequest ━▶ PermissionPrompt ━▶ PermissionScaffold ━▶ PermissionDialog"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/components/permissions/SkillPermissionRequest/SkillPermissionRequest.tsx#SkillPermissionRequest.workerBadge",
+   "title": "`workerBadge` passes through 3 components that never use it",
+   "at": "src/components/permissions/SkillPermissionRequest/SkillPermissionRequest.tsx:159",
+   "notes": [
+    "src/components/permissions/SkillPermissionRequest/SkillPermissionRequest.tsx:159: SkillPermissionRequest only hands `workerBadge` down",
+    "src/components/permissions/PermissionPrompt.tsx:262: PermissionPrompt only hands `workerBadge` down",
+    "src/components/permissions/PermissionScaffold.tsx:42: PermissionScaffold only hands `workerBadge` down"
+   ],
+   "body": [
+    "SkillPermissionRequest ━▶ PermissionPrompt ━▶ PermissionScaffold ━▶ PermissionDialog"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/components/permissions/WebFetchPermissionRequest/WebFetchPermissionRequest.tsx#WebFetchPermissionRequest.workerBadge",
+   "title": "`workerBadge` passes through 3 components that never use it",
+   "at": "src/components/permissions/WebFetchPermissionRequest/WebFetchPermissionRequest.tsx:121",
+   "notes": [
+    "src/components/permissions/WebFetchPermissionRequest/WebFetchPermissionRequest.tsx:121: WebFetchPermissionRequest only hands `workerBadge` down",
+    "src/components/permissions/PermissionPrompt.tsx:262: PermissionPrompt only hands `workerBadge` down",
+    "src/components/permissions/PermissionScaffold.tsx:42: PermissionScaffold only hands `workerBadge` down"
+   ],
+   "body": [
+    "WebFetchPermissionRequest ━▶ PermissionPrompt ━▶ PermissionScaffold ━▶ PermissionDialog"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "src/services/api/openaiShim.ts",
+   "title": "`src/services/api/openaiShim.ts` has 3 functions that only pass their arguments on",
+   "at": "src/services/api/openaiShim.ts:217",
+   "notes": [
+    "src/services/api/openaiShim.ts:217: convertSystemPrompt ━▶ convertSystemPromptImpl (src/services/api/openaiShim/messageConversion.ts)",
+    "src/services/api/openaiShim.ts:327: normalizeSchemaForOpenAI ━▶ normalizeSchemaForOpenAIModule (src/services/api/openaiShim/toolConversion.ts)",
+    "src/services/api/openaiShim.ts:352: headersWithRequestUrl ━▶ buildHeadersWithRequestUrl (src/services/api/openaiShim/clientDispatch.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "src/services/api/openaiShim/responseAdapters.ts",
+   "title": "`src/services/api/openaiShim/responseAdapters.ts` has 3 functions that only pass their arguments on",
+   "at": "src/services/api/openaiShim/responseAdapters.ts:62",
+   "notes": [
+    "src/services/api/openaiShim/responseAdapters.ts:62: findXmlToolCallOpener ━▶ findXmlToolCallOpenerModule (src/services/api/openaiShim/xmlToolCallParsing.ts)",
+    "src/services/api/openaiShim/responseAdapters.ts:66: isHy3Model ━▶ isHy3ModelModule (src/services/api/openaiShim/xmlToolCallParsing.ts)",
+    "src/services/api/openaiShim/responseAdapters.ts:74: trailingXmlOpenerPrefixLen ━▶ trailingXmlOpenerPrefixLenModule (src/services/api/openaiShim/xmlToolCallParsing.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src",
+   "title": "`src/` is wide: it holds 62 files and directories, more than 40",
+   "at": "src/QueryEngine.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/commands",
+   "title": "`src/commands/` is wide: it holds 122 files and directories, more than 40",
+   "at": "src/commands/ads.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/components",
+   "title": "`src/components/` is wide: it holds 156 files and directories, more than 40",
+   "at": "src/components/AgentProgressLine.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/hooks",
+   "title": "`src/hooks/` is wide: it holds 84 files and directories, more than 40",
+   "at": "src/hooks/fileSuggestions.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/ink",
+   "title": "`src/ink/` is wide: it holds 50 files and directories, more than 40",
+   "at": "src/ink/Ansi.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/services",
+   "title": "`src/services/` is wide: it holds 45 files and directories, more than 40",
+   "at": "src/services/ads.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/services/api",
+   "title": "`src/services/api/` is wide: it holds 49 files and directories, more than 40",
+   "at": "src/services/api/adminRequests.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/tools",
+   "title": "`src/tools/` is wide: it holds 56 files and directories, more than 40",
+   "at": "src/tools/utils.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/utils",
+   "title": "`src/utils/` is wide: it holds 434 files and directories, more than 40",
+   "at": "src/utils/CircularBuffer.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/utils/plugins",
+   "title": "`src/utils/plugins/` is wide: it holds 45 files and directories, more than 40",
+   "at": "src/utils/plugins/addDirPluginSettings.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

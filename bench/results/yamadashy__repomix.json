@@ -1,0 +1,29 @@
+{
+ "repo": "yamadashy/repomix",
+ "stars": 29440,
+ "sizeKb": 31330,
+ "created": "2024-07-13",
+ "pushed": "2026-11-25",
+ "desc": "📦 Repomix is a powerful tool that packs your entire repository into a single, AI-friendly file. Perfect for when you need to feed your code",
+ "measuredAt": "2026-11-26T08:30:10.975Z",
+ "commit": "7bde93e34dee399488f0fa0a1f5b2c56deb9e510",
+ "seconds": 3.2,
+ "files": 245,
+ "findings": [
+  {
+   "rule": "module-cycle",
+   "key": "src/config <-> src/core/file <-> src/core/metrics <-> src/core/output <-> src/core/packager",
+   "title": "5 modules import each other; 3 imports go against the layers",
+   "at": "src/core/file/fileSearch.ts",
+   "notes": [
+    "upward import: src/core/file/fileSearch.ts -> src/config/defaultIgnore.ts",
+    "upward import: src/core/output/outputGenerate.ts -> src/core/packager/rootDisplayPath.ts",
+    "upward import: src/core/output/outputSplit.ts -> src/core/packager/rootDisplayPath.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/core/file ◀ src/core/output ◀ src/core/packager ◀ src/core/metrics ◀ src/config"
+   ],
+   "status": "new"
+  }
+ ]
+}

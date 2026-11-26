@@ -1,0 +1,128 @@
+{
+ "repo": "firecrawl/firecrawl",
+ "stars": 210320,
+ "sizeKb": 195477,
+ "created": "2024-04-15",
+ "pushed": "2026-11-26",
+ "desc": "Knowledge infrastructure to make your agents smarter. Search, scrape and access 550+ data providers through one API.",
+ "measuredAt": "2026-11-26T08:07:48.076Z",
+ "commit": "68291b7a8c27d60b848a58f26e271be808912735",
+ "seconds": 5.6,
+ "files": 271,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "apps/api/src/lib/error.ts#ScrapeJobTimeoutError.processing",
+   "title": "`ScrapeJobTimeoutError.processing` is changed outside `ScrapeJobTimeoutError`: 1 file in 1 module",
+   "at": "apps/api/src/lib/error.ts:451",
+   "notes": [
+    "apps/api/src/scraper/scrapeURL/index.ts:1860"
+   ],
+   "body": [
+    "ScrapeJobTimeoutError.processing ◀━ apps/api/src/scraper/scrapeURL"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/api/src/lib/admin-auth.ts <-> apps/api/src/lib/auth-denied-log.ts <-> apps/api/src/lib/http-metrics.ts",
+   "title": "3 files import each other",
+   "at": "apps/api/src/lib/admin-auth.ts",
+   "notes": [
+    "apps/api/src/lib/admin-auth.ts imports apps/api/src/lib/auth-denied-log.ts",
+    "apps/api/src/lib/auth-denied-log.ts imports apps/api/src/lib/admin-auth.ts"
+   ],
+   "body": [
+    "in the cycle: apps/api/src/lib/admin-auth.ts, apps/api/src/lib/auth-denied-log.ts, apps/api/src/lib/http-metrics.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/api/src/controllers/v2/types.ts",
+   "title": "`apps/api/src/controllers/v2/types.ts` is long: it has 1779 lines, more than 1500",
+   "at": "apps/api/src/controllers/v2/types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/api/src/scraper/scrapeURL/index.ts",
+   "title": "`apps/api/src/scraper/scrapeURL/index.ts` is long: it has 1814 lines, more than 1500",
+   "at": "apps/api/src/scraper/scrapeURL/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/api/src/services/worker/nuq.ts",
+   "title": "`apps/api/src/services/worker/nuq.ts` is long: it has 1675 lines, more than 1500",
+   "at": "apps/api/src/services/worker/nuq.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/api/src/services/worker/scrape-worker.ts",
+   "title": "`apps/api/src/services/worker/scrape-worker.ts` is long: it has 1645 lines, more than 1500",
+   "at": "apps/api/src/services/worker/scrape-worker.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/js-sdk/firecrawl/src/v1/index.ts",
+   "title": "`apps/js-sdk/firecrawl/src/v1/index.ts` is long: it has 1982 lines, more than 1500",
+   "at": "apps/js-sdk/firecrawl/src/v1/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/js-sdk/firecrawl/src/v2/types.ts",
+   "title": "`apps/js-sdk/firecrawl/src/v2/types.ts` is long: it has 1976 lines, more than 1500",
+   "at": "apps/js-sdk/firecrawl/src/v2/types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/api/src/controllers/v2 <-> apps/api/src/lib <-> apps/api/src/main <-> apps/api/src/scraper/WebScraper <-> apps/api/src/scraper/WebScraper/utils <-> apps/api/src/scraper/crawler <-> apps/api/src/scraper/scrapeURL <-> apps/api/src/scraper/scrapeURL/engines <-> apps/api/src/scraper/scrapeURL/engines/utils <-> apps/api/src/scraper/scrapeURL/lib <-> apps/api/src/scraper/scrapeURL/transformers <-> apps/api/src/search <-> apps/api/src/service <-> apps/api/src/services <-> apps/api/src/services/webhook <-> apps/api/src/services/worker <-> apps/api/src/services/worker/nuq-fdb",
+   "title": "17 modules import each other; 38 imports go against the layers",
+   "at": "apps/api/src/lib/crawl-redis.ts",
+   "notes": [
+    "upward import: apps/api/src/lib/crawl-redis.ts -> apps/api/src/scraper/WebScraper/crawler.ts",
+    "upward import: apps/api/src/lib/crawl-redis.ts -> apps/api/src/services/webhook/log.ts",
+    "upward import: apps/api/src/lib/validateUrl.ts -> apps/api/src/scraper/scrapeURL/engines/utils/safeFetch.ts",
+    "upward import: apps/api/src/lib/validateUrl.ts -> apps/api/src/scraper/scrapeURL/lib/mock.ts",
+    "upward import: apps/api/src/service/core-parts.ts -> apps/api/src/scraper/scrapeURL/engines/metadata.ts",
+    "upward import: apps/api/src/services/worker/scrape-worker.ts -> apps/api/src/main/runWebScraper.ts",
+    "upward import: apps/api/src/services/worker/scrape-worker.ts -> apps/api/src/scraper/WebScraper/crawler.ts",
+    "upward import: apps/api/src/services/worker/scrape-worker.ts -> apps/api/src/scraper/crawler/sitemap.ts",
+    "upward import: apps/api/src/services/worker/scrape-worker.ts -> apps/api/src/scraper/scrapeURL/hooks.ts",
+    "upward import: apps/api/src/lib/robots-txt.ts -> apps/api/src/controllers/v2/types.ts",
+    "upward import: apps/api/src/lib/map-utils.ts -> apps/api/src/controllers/v2/types.ts",
+    "upward import: apps/api/src/lib/crawl-redis.ts -> apps/api/src/scraper/WebScraper/utils/maxDepthUtils.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/api/src/lib ◀ apps/api/src/scraper/WebScraper/utils ◀ apps/api/src/service ◀ apps/api/src/scraper/scrapeURL/engines/utils ◀ apps/api/src/services/webhook ◀ apps/api/src/services/worker/nuq-fdb ◀ apps/api/src/scraper/scrapeURL/lib ◀ apps/api/src/scraper/scrapeURL/transformers ◀ apps/api/src/services ◀ apps/api/src/services/worker ◀ apps/api/src/search ◀ apps/api/src/controllers/v2 ◀ apps/api/src/scraper/scrapeURL ◀ apps/api/src/main ◀ apps/api/src/scraper/WebScraper ◀ apps/api/src/scraper/crawler ◀ apps/api/src/scraper/scrapeURL/engines"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/api/src/lib",
+   "title": "`apps/api/src/lib/` is wide: it holds 60 files and directories, more than 40",
+   "at": "apps/api/src/lib/admin-auth.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

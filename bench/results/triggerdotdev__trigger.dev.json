@@ -1,0 +1,1290 @@
+{
+ "repo": "triggerdotdev/trigger.dev",
+ "stars": 16824,
+ "sizeKb": 221531,
+ "created": "2022-11-30",
+ "pushed": "2026-11-25",
+ "desc": "Trigger.dev – build and deploy durable AI agents and workflows",
+ "measuredAt": "2026-11-26T08:39:51.532Z",
+ "commit": "e0e60ff6ca5e4214f91fef2b231dc14d937bdba3",
+ "seconds": 31.6,
+ "files": 3978,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "packages/cli-v3/src/dev/backgroundWorker.ts#BackgroundWorker.serverWorker",
+   "title": "`BackgroundWorker.serverWorker` is changed outside `BackgroundWorker`: 1 file in 1 module",
+   "at": "packages/cli-v3/src/dev/backgroundWorker.ts:26",
+   "notes": [
+    "packages/cli-v3/src/dev/devSupervisor.ts:432"
+   ],
+   "body": [
+    "BackgroundWorker.serverWorker ◀━ packages/cli-v3/src/dev",
+    "also changed outside: warnings",
+    "kept: deprecated, manifest, build, metafile, params"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/cli-v3/src/dev/backgroundWorker.ts#BackgroundWorker.warnings",
+   "title": "`BackgroundWorker.warnings` is changed outside `BackgroundWorker`: 1 file in 1 module",
+   "at": "packages/cli-v3/src/dev/backgroundWorker.ts:27",
+   "notes": [
+    "packages/cli-v3/src/dev/devSupervisor.ts:433"
+   ],
+   "body": [
+    "BackgroundWorker.warnings ◀━ packages/cli-v3/src/dev",
+    "also changed outside: serverWorker",
+    "kept: deprecated, manifest, build, metafile, params"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/cli-v3/src/utilities/logger.ts#Logger.loggerLevel",
+   "title": "`Logger.loggerLevel` is changed outside `Logger`: 5 files in 3 modules",
+   "at": "packages/cli-v3/src/utilities/logger.ts:50",
+   "notes": [
+    "packages/cli-v3/src/cli/common.ts:57",
+    "packages/cli-v3/src/commands/skills.ts:91",
+    "packages/cli-v3/src/commands/dev.ts:253",
+    "packages/cli-v3/src/commands/mcp.ts:84",
+    "packages/cli-v3/src/entryPoints/managed-run-controller.ts:7"
+   ],
+   "body": [
+    "Logger.loggerLevel ◀━ packages/cli-v3/src/cli, packages/cli-v3/src/commands, packages/cli-v3/src/entryPoints",
+    "kept: columns"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/webapp/app/components/primitives/charts/ChartLegendCompound.tsx <-> apps/webapp/app/components/primitives/charts/ChartRoot.tsx",
+   "title": "2 files import each other",
+   "at": "apps/webapp/app/components/primitives/charts/ChartLegendCompound.tsx",
+   "notes": [
+    "apps/webapp/app/components/primitives/charts/ChartLegendCompound.tsx imports apps/webapp/app/components/primitives/charts/ChartRoot.tsx",
+    "apps/webapp/app/components/primitives/charts/ChartRoot.tsx imports apps/webapp/app/components/primitives/charts/ChartLegendCompound.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/webapp/app/components/runs/v3/RunFilters.tsx <-> apps/webapp/app/components/runs/v3/SharedFilters.tsx",
+   "title": "2 files import each other",
+   "at": "apps/webapp/app/components/runs/v3/RunFilters.tsx",
+   "notes": [
+    "apps/webapp/app/components/runs/v3/RunFilters.tsx imports apps/webapp/app/components/runs/v3/SharedFilters.tsx",
+    "apps/webapp/app/components/runs/v3/SharedFilters.tsx imports apps/webapp/app/components/runs/v3/RunFilters.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/webapp/app/services/auditLogs/auditContext.server.ts <-> apps/webapp/app/services/auditLogs/auditLogs.server.ts",
+   "title": "2 files import each other",
+   "at": "apps/webapp/app/services/auditLogs/auditContext.server.ts",
+   "notes": [
+    "apps/webapp/app/services/auditLogs/auditContext.server.ts imports apps/webapp/app/services/auditLogs/auditLogs.server.ts",
+    "apps/webapp/app/services/auditLogs/auditLogs.server.ts imports apps/webapp/app/services/auditLogs/auditContext.server.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/webapp/app/services/runsRepository/clickhouseRunsRepository.server.ts <-> apps/webapp/app/services/runsRepository/runsRepository.server.ts",
+   "title": "2 files import each other",
+   "at": "apps/webapp/app/services/runsRepository/clickhouseRunsRepository.server.ts",
+   "notes": [
+    "apps/webapp/app/services/runsRepository/clickhouseRunsRepository.server.ts imports apps/webapp/app/services/runsRepository/runsRepository.server.ts",
+    "apps/webapp/app/services/runsRepository/runsRepository.server.ts imports apps/webapp/app/services/runsRepository/clickhouseRunsRepository.server.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/webapp/app/services/sessionsRepository/clickhouseSessionsRepository.server.ts <-> apps/webapp/app/services/sessionsRepository/sessionsRepository.server.ts",
+   "title": "2 files import each other",
+   "at": "apps/webapp/app/services/sessionsRepository/clickhouseSessionsRepository.server.ts",
+   "notes": [
+    "apps/webapp/app/services/sessionsRepository/clickhouseSessionsRepository.server.ts imports apps/webapp/app/services/sessionsRepository/sessionsRepository.server.ts",
+    "apps/webapp/app/services/sessionsRepository/sessionsRepository.server.ts imports apps/webapp/app/services/sessionsRepository/clickhouseSessionsRepository.server.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/webapp/app/v3/alertsWorker.server.ts <-> apps/webapp/app/v3/services/alerts/deliverAlert.server.ts <-> apps/webapp/app/v3/services/alerts/delivery/enqueueAlertEventDelivery.server.ts <-> apps/webapp/app/v3/services/alerts/errorAlertEvaluator.server.ts <-> apps/webapp/app/v3/services/alerts/performDeploymentAlerts.server.ts <-> apps/webapp/app/v3/services/alerts/performTaskRunAlerts.server.ts",
+   "title": "6 files import each other",
+   "at": "apps/webapp/app/v3/alertsWorker.server.ts",
+   "notes": [
+    "apps/webapp/app/v3/alertsWorker.server.ts imports apps/webapp/app/v3/services/alerts/deliverAlert.server.ts",
+    "apps/webapp/app/v3/services/alerts/deliverAlert.server.ts imports apps/webapp/app/v3/alertsWorker.server.ts"
+   ],
+   "body": [
+    "in the cycle: apps/webapp/app/v3/alertsWorker.server.ts, apps/webapp/app/v3/services/alerts/deliverAlert.server.ts, apps/webapp/app/v3/services/alerts/delivery/enqueueAlertEventDelivery.server.ts, apps/webapp/app/v3/services/alerts/errorAlertEvaluator.server.ts, apps/webapp/app/v3/services/alerts/performDeploymentAlerts.server.ts, apps/webapp/app/v3/services/alerts/performTaskRunAlerts.server.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/webapp/app/v3/commonWorker.server.ts <-> apps/webapp/app/v3/services/bulk/BulkActionV2.server.ts <-> apps/webapp/app/v3/services/deployment.server.ts <-> apps/webapp/app/v3/services/failDeployment.server.ts <-> apps/webapp/app/v3/services/timeoutDeployment.server.ts",
+   "title": "5 files import each other",
+   "at": "apps/webapp/app/v3/commonWorker.server.ts",
+   "notes": [
+    "apps/webapp/app/v3/commonWorker.server.ts imports apps/webapp/app/v3/services/timeoutDeployment.server.ts",
+    "apps/webapp/app/v3/services/timeoutDeployment.server.ts imports apps/webapp/app/v3/commonWorker.server.ts"
+   ],
+   "body": [
+    "in the cycle: apps/webapp/app/v3/commonWorker.server.ts, apps/webapp/app/v3/services/bulk/BulkActionV2.server.ts, apps/webapp/app/v3/services/deployment.server.ts, apps/webapp/app/v3/services/failDeployment.server.ts, apps/webapp/app/v3/services/timeoutDeployment.server.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "internal-packages/emails/src/transports/aws-ses.ts <-> internal-packages/emails/src/transports/index.ts <-> internal-packages/emails/src/transports/resend.ts <-> internal-packages/emails/src/transports/smtp.ts",
+   "title": "4 files import each other",
+   "at": "internal-packages/emails/src/transports/aws-ses.ts",
+   "notes": [
+    "internal-packages/emails/src/transports/aws-ses.ts imports internal-packages/emails/src/transports/index.ts",
+    "internal-packages/emails/src/transports/index.ts imports internal-packages/emails/src/transports/aws-ses.ts"
+   ],
+   "body": [
+    "in the cycle: internal-packages/emails/src/transports/aws-ses.ts, internal-packages/emails/src/transports/index.ts, internal-packages/emails/src/transports/resend.ts, internal-packages/emails/src/transports/smtp.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/src/v3/apiClient/index.ts <-> packages/core/src/v3/apiClient/runStream.ts <-> packages/core/src/v3/apiClientManager-api.ts <-> packages/core/src/v3/apiClientManager/index.ts <-> packages/core/src/v3/utils/ioSerialization.ts",
+   "title": "5 files import each other",
+   "at": "packages/core/src/v3/apiClient/index.ts",
+   "notes": [
+    "packages/core/src/v3/apiClient/index.ts imports packages/core/src/v3/apiClient/runStream.ts",
+    "packages/core/src/v3/apiClient/runStream.ts imports packages/core/src/v3/utils/ioSerialization.ts",
+    "packages/core/src/v3/utils/ioSerialization.ts imports packages/core/src/v3/apiClientManager-api.ts",
+    "packages/core/src/v3/apiClientManager-api.ts imports packages/core/src/v3/apiClientManager/index.ts",
+    "packages/core/src/v3/apiClientManager/index.ts imports packages/core/src/v3/apiClient/index.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/supervisor/src/workloadManager/runCrd.ts",
+   "title": "`apps/supervisor/src/workloadManager/runCrd.ts` is long: it has 1570 lines, more than 1500",
+   "at": "apps/supervisor/src/workloadManager/runCrd.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/webapp/app/components/navigation/SideMenu.tsx",
+   "title": "`apps/webapp/app/components/navigation/SideMenu.tsx` is long: it has 2089 lines, more than 1500",
+   "at": "apps/webapp/app/components/navigation/SideMenu.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/webapp/app/components/runs/v3/RunFilters.tsx",
+   "title": "`apps/webapp/app/components/runs/v3/RunFilters.tsx` is long: it has 1914 lines, more than 1500",
+   "at": "apps/webapp/app/components/runs/v3/RunFilters.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/webapp/app/components/sessions/v1/trace/SessionTraceTab.tsx",
+   "title": "`apps/webapp/app/components/sessions/v1/trace/SessionTraceTab.tsx` is long: it has 1899 lines, more than 1500",
+   "at": "apps/webapp/app/components/sessions/v1/trace/SessionTraceTab.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/webapp/app/env.server.ts",
+   "title": "`apps/webapp/app/env.server.ts` is long: it has 2327 lines, more than 1500",
+   "at": "apps/webapp/app/env.server.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/webapp/app/models/vercelIntegration.server.ts",
+   "title": "`apps/webapp/app/models/vercelIntegration.server.ts` is long: it has 2026 lines, more than 1500",
+   "at": "apps/webapp/app/models/vercelIntegration.server.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.concurrency/route.tsx",
+   "title": "`apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.concurrency/route.tsx` is long: it has 2264 lines, more than 1500",
+   "at": "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.concurrency/route.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.environment-variables/route.tsx",
+   "title": "`apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.environment-variables/route.tsx` is long: it has 1605 lines, more than 1500",
+   "at": "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.environment-variables/route.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.models._index/route.tsx",
+   "title": "`apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.models._index/route.tsx` is long: it has 1522 lines, more than 1500",
+   "at": "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.models._index/route.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.prompts.$promptSlug/route.tsx",
+   "title": "`apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.prompts.$promptSlug/route.tsx` is long: it has 2106 lines, more than 1500",
+   "at": "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.prompts.$promptSlug/route.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.test.tasks.$taskParam/route.tsx",
+   "title": "`apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.test.tasks.$taskParam/route.tsx` is long: it has 1925 lines, more than 1500",
+   "at": "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.test.tasks.$taskParam/route.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/webapp/app/routes/admin.notifications.tsx",
+   "title": "`apps/webapp/app/routes/admin.notifications.tsx` is long: it has 1603 lines, more than 1500",
+   "at": "apps/webapp/app/routes/admin.notifications.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/webapp/app/routes/resources.orgs.$organizationSlug.projects.$projectParam.env.$envParam.github.tsx",
+   "title": "`apps/webapp/app/routes/resources.orgs.$organizationSlug.projects.$projectParam.env.$envParam.github.tsx` is long: it has 1767 lines, more than 1500",
+   "at": "apps/webapp/app/routes/resources.orgs.$organizationSlug.projects.$projectParam.env.$envParam.github.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/webapp/app/routes/resources.orgs.$organizationSlug.projects.$projectParam.env.$envParam.runs.$runParam.spans.$spanParam/route.tsx",
+   "title": "`apps/webapp/app/routes/resources.orgs.$organizationSlug.projects.$projectParam.env.$envParam.runs.$runParam.spans.$spanParam/route.tsx` is long: it has 1810 lines, more than 1500",
+   "at": "apps/webapp/app/routes/resources.orgs.$organizationSlug.projects.$projectParam.env.$envParam.runs.$runParam.spans.$spanParam/route.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/webapp/app/routes/storybook.detail-pages/route.tsx",
+   "title": "`apps/webapp/app/routes/storybook.detail-pages/route.tsx` is long: it has 1616 lines, more than 1500",
+   "at": "apps/webapp/app/routes/storybook.detail-pages/route.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/webapp/app/services/routeBuilders/apiBuilder.server.ts",
+   "title": "`apps/webapp/app/services/routeBuilders/apiBuilder.server.ts` is long: it has 1838 lines, more than 1500",
+   "at": "apps/webapp/app/services/routeBuilders/apiBuilder.server.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/webapp/app/services/runsReplicationService.server.ts",
+   "title": "`apps/webapp/app/services/runsReplicationService.server.ts` is long: it has 1521 lines, more than 1500",
+   "at": "apps/webapp/app/services/runsReplicationService.server.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/webapp/app/v3/environmentVariables/environmentVariablesRepository.server.ts",
+   "title": "`apps/webapp/app/v3/environmentVariables/environmentVariablesRepository.server.ts` is long: it has 2115 lines, more than 1500",
+   "at": "apps/webapp/app/v3/environmentVariables/environmentVariablesRepository.server.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/webapp/app/v3/eventRepository/clickhouseEventRepository.server.ts",
+   "title": "`apps/webapp/app/v3/eventRepository/clickhouseEventRepository.server.ts` is long: it has 3609 lines, more than 1500",
+   "at": "apps/webapp/app/v3/eventRepository/clickhouseEventRepository.server.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/webapp/app/v3/eventRepository/eventRepository.server.ts",
+   "title": "`apps/webapp/app/v3/eventRepository/eventRepository.server.ts` is long: it has 1881 lines, more than 1500",
+   "at": "apps/webapp/app/v3/eventRepository/eventRepository.server.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/webapp/app/v3/services/createBackgroundWorker.server.ts",
+   "title": "`apps/webapp/app/v3/services/createBackgroundWorker.server.ts` is long: it has 1671 lines, more than 1500",
+   "at": "apps/webapp/app/v3/services/createBackgroundWorker.server.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/webapp/scripts/runOpsLegacyGuard.ts",
+   "title": "`apps/webapp/scripts/runOpsLegacyGuard.ts` is long: it has 1835 lines, more than 1500",
+   "at": "apps/webapp/scripts/runOpsLegacyGuard.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "internal-packages/otlp-importer/src/generated/opentelemetry/proto/metrics/v1/metrics.ts",
+   "title": "`internal-packages/otlp-importer/src/generated/opentelemetry/proto/metrics/v1/metrics.ts` is long: it has 2165 lines, more than 1500",
+   "at": "internal-packages/otlp-importer/src/generated/opentelemetry/proto/metrics/v1/metrics.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "internal-packages/run-engine/src/engine/index.ts",
+   "title": "`internal-packages/run-engine/src/engine/index.ts` is long: it has 4335 lines, more than 1500",
+   "at": "internal-packages/run-engine/src/engine/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "internal-packages/run-engine/src/engine/systems/runAttemptSystem.ts",
+   "title": "`internal-packages/run-engine/src/engine/systems/runAttemptSystem.ts` is long: it has 3337 lines, more than 1500",
+   "at": "internal-packages/run-engine/src/engine/systems/runAttemptSystem.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "internal-packages/run-engine/src/engine/systems/waitpointSystem.ts",
+   "title": "`internal-packages/run-engine/src/engine/systems/waitpointSystem.ts` is long: it has 3142 lines, more than 1500",
+   "at": "internal-packages/run-engine/src/engine/systems/waitpointSystem.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "internal-packages/run-engine/src/engine/waitpointCoordinator/scripts.ts",
+   "title": "`internal-packages/run-engine/src/engine/waitpointCoordinator/scripts.ts` is long: it has 1862 lines, more than 1500",
+   "at": "internal-packages/run-engine/src/engine/waitpointCoordinator/scripts.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "internal-packages/run-engine/src/engine/waitpointCoordinator/storeCoordinator.ts",
+   "title": "`internal-packages/run-engine/src/engine/waitpointCoordinator/storeCoordinator.ts` is long: it has 3071 lines, more than 1500",
+   "at": "internal-packages/run-engine/src/engine/waitpointCoordinator/storeCoordinator.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "internal-packages/run-engine/src/run-queue/index.ts",
+   "title": "`internal-packages/run-engine/src/run-queue/index.ts` is long: it has 6820 lines, more than 1500",
+   "at": "internal-packages/run-engine/src/run-queue/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "internal-packages/run-store/src/PostgresRunStore.ts",
+   "title": "`internal-packages/run-store/src/PostgresRunStore.ts` is long: it has 2586 lines, more than 1500",
+   "at": "internal-packages/run-store/src/PostgresRunStore.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "internal-packages/run-store/src/redisSnapshotStore.ts",
+   "title": "`internal-packages/run-store/src/redisSnapshotStore.ts` is long: it has 1780 lines, more than 1500",
+   "at": "internal-packages/run-store/src/redisSnapshotStore.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "internal-packages/run-store/src/runOpsStore.ts",
+   "title": "`internal-packages/run-store/src/runOpsStore.ts` is long: it has 2260 lines, more than 1500",
+   "at": "internal-packages/run-store/src/runOpsStore.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "internal-packages/run-store/src/taskRunExecutionSnapshotStore.ts",
+   "title": "`internal-packages/run-store/src/taskRunExecutionSnapshotStore.ts` is long: it has 1855 lines, more than 1500",
+   "at": "internal-packages/run-store/src/taskRunExecutionSnapshotStore.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "internal-packages/tsql/src/grammar/TSQLLexer.ts",
+   "title": "`internal-packages/tsql/src/grammar/TSQLLexer.ts` is long: it has 1676 lines, more than 1500",
+   "at": "internal-packages/tsql/src/grammar/TSQLLexer.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "internal-packages/tsql/src/grammar/TSQLParser.ts",
+   "title": "`internal-packages/tsql/src/grammar/TSQLParser.ts` is long: it has 10961 lines, more than 1500",
+   "at": "internal-packages/tsql/src/grammar/TSQLParser.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "internal-packages/tsql/src/query/parser.ts",
+   "title": "`internal-packages/tsql/src/query/parser.ts` is long: it has 1714 lines, more than 1500",
+   "at": "internal-packages/tsql/src/query/parser.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "internal-packages/tsql/src/query/printer.ts",
+   "title": "`internal-packages/tsql/src/query/printer.ts` is long: it has 3848 lines, more than 1500",
+   "at": "internal-packages/tsql/src/query/printer.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "internal-packages/webhook-engine/src/engine/index.ts",
+   "title": "`internal-packages/webhook-engine/src/engine/index.ts` is long: it has 2543 lines, more than 1500",
+   "at": "internal-packages/webhook-engine/src/engine/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/cli-v3/src/commands/deploy.ts",
+   "title": "`packages/cli-v3/src/commands/deploy.ts` is long: it has 2501 lines, more than 1500",
+   "at": "packages/cli-v3/src/commands/deploy.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/core/src/v3/apiClient/index.ts",
+   "title": "`packages/core/src/v3/apiClient/index.ts` is long: it has 3197 lines, more than 1500",
+   "at": "packages/core/src/v3/apiClient/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/redis-worker/src/fair-queue/index.ts",
+   "title": "`packages/redis-worker/src/fair-queue/index.ts` is long: it has 2199 lines, more than 1500",
+   "at": "packages/redis-worker/src/fair-queue/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/trigger-sdk/src/v3/ai.ts",
+   "title": "`packages/trigger-sdk/src/v3/ai.ts` is long: it has 11018 lines, more than 1500",
+   "at": "packages/trigger-sdk/src/v3/ai.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/trigger-sdk/src/v3/chat.ts",
+   "title": "`packages/trigger-sdk/src/v3/chat.ts` is long: it has 1983 lines, more than 1500",
+   "at": "packages/trigger-sdk/src/v3/chat.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/trigger-sdk/src/v3/shared.ts",
+   "title": "`packages/trigger-sdk/src/v3/shared.ts` is long: it has 2530 lines, more than 1500",
+   "at": "packages/trigger-sdk/src/v3/shared.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/supervisor/src/services <-> apps/supervisor/src/workloadManager",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/supervisor/src/workloadManager/runCrd.ts",
+   "notes": [
+    "upward import: apps/supervisor/src/workloadManager/runCrd.ts -> apps/supervisor/src/services/runnerKills.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/supervisor/src/workloadManager ◀ apps/supervisor/src/services"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/webapp/app/assets/icons <-> apps/webapp/app/components <-> apps/webapp/app/components/admin <-> apps/webapp/app/components/admin/backOffice <-> apps/webapp/app/components/alerts <-> apps/webapp/app/components/auditLogs <-> apps/webapp/app/components/billing <-> apps/webapp/app/components/code <-> apps/webapp/app/components/dashboard-agent <-> apps/webapp/app/components/dashboard-agent/alert-creation <-> apps/webapp/app/components/dashboard-agent/suggested-prompts <-> apps/webapp/app/components/deployments <-> apps/webapp/app/components/environments <-> apps/webapp/app/components/integrations <-> apps/webapp/app/components/layout <-> apps/webapp/app/components/logs <-> apps/webapp/app/components/metrics <-> apps/webapp/app/components/navigation <-> apps/webapp/app/components/primitives <-> apps/webapp/app/components/primitives/TreeView <-> apps/webapp/app/components/primitives/charts <-> apps/webapp/app/components/primitives/detail <-> apps/webapp/app/components/queues <-> apps/webapp/app/components/run <-> apps/webapp/app/components/runs/v3 <-> apps/webapp/app/components/runs/v3/agent <-> apps/webapp/app/components/runs/v3/ai <-> apps/webapp/app/components/scheduled <-> apps/webapp/app/components/schedules <-> apps/webapp/app/components/securityNotices <-> apps/webapp/app/components/sessions/v1 <-> apps/webapp/app/components/versions <-> apps/webapp/app/components/webhookDeliveries/v1 <-> apps/webapp/app/components/webhookEndpoints/v1 <-> apps/webapp/app/hooks <-> apps/webapp/app/models <-> apps/webapp/app/presenters <-> apps/webapp/app/presenters/v3 <-> apps/webapp/app/presenters/v3/reports <-> apps/webapp/app/presenters/v3/reports/health <-> apps/webapp/app/routes <-> apps/webapp/app/routes/_app.orgs.$organizationSlug <-> apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.alerts_.$alertId <-> apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.concurrency <-> apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.runs._index <-> apps/webapp/app/routes/_app.orgs.$organizationSlug.settings.billing-limits <-> apps/webapp/app/routes/resources.orgs.$organizationSlug.projects.$projectParam.env.$envParam.schedules.new <-> apps/webapp/app/routes/resources.orgs.$organizationSlug.projects.$projectParam.env.$envParam.waitpoints.$waitpointFriendlyId.complete <-> apps/webapp/app/runEngine/concerns <-> apps/webapp/app/runEngine/services <-> apps/webapp/app/runEngine/validators <-> apps/webapp/app/services <-> apps/webapp/app/services/admin <-> apps/webapp/app/services/adminAudit <-> apps/webapp/app/services/auditLogs <-> apps/webapp/app/services/clickhouse <-> apps/webapp/app/services/dataStores <-> apps/webapp/app/services/environmentEncryption <-> apps/webapp/app/services/metadata <-> apps/webapp/app/services/oauth <-> apps/webapp/app/services/oidc <-> apps/webapp/app/services/realtime <-> apps/webapp/app/services/routeBuilders <-> apps/webapp/app/services/runsRepository <-> apps/webapp/app/services/secretProxy <-> apps/webapp/app/services/secrets <-> apps/webapp/app/services/sessionsRepository <-> apps/webapp/app/services/trustedDeploys <-> apps/webapp/app/services/webhookDeliveriesRepository <-> apps/webapp/app/utils <-> apps/webapp/app/v3 <-> apps/webapp/app/v3/environmentVariables <-> apps/webapp/app/v3/eventRepository <-> apps/webapp/app/v3/mollifier <-> apps/webapp/app/v3/runOpsMigration <-> apps/webapp/app/v3/services <-> apps/webapp/app/v3/services/alerts <-> apps/webapp/app/v3/services/alerts/engine <-> apps/webapp/app/v3/services/alerts/queryAlerts <-> apps/webapp/app/v3/services/billingLimit <-> apps/webapp/app/v3/services/bulk <-> apps/webapp/app/v3/services/worker <-> apps/webapp/app/v3/utils",
+   "title": "83 modules import each other; 492 imports go against the layers",
+   "at": "apps/webapp/app/components/BlankStatePanels.tsx",
+   "notes": [
+    "upward import: apps/webapp/app/components/BlankStatePanels.tsx -> apps/webapp/app/routes/resources.orgs.$organizationSlug.projects.$projectParam.env.$envParam.deploy-now.ts",
+    "upward import: apps/webapp/app/components/alerts/AlertsBlankStates.tsx -> apps/webapp/app/components/navigation/EnvironmentSelector.tsx",
+    "upward import: apps/webapp/app/components/alerts/AlertActivityTable.tsx -> apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.alerts_.$alertId/eventEpisodes.ts",
+    "upward import: apps/webapp/app/components/alerts/LegacyAlertsBanner.tsx -> apps/webapp/app/components/billing/AnimatedOrgBannerBar.tsx",
+    "upward import: apps/webapp/app/components/billing/OrgBanner.tsx -> apps/webapp/app/routes/_app.orgs.$organizationSlug/route.tsx",
+    "upward import: apps/webapp/app/components/dashboard-agent/report-sparkline.tsx -> apps/webapp/app/components/metrics/ActivityBarChart.tsx",
+    "upward import: apps/webapp/app/components/dashboard-agent/useAgentMessageQuota.ts -> apps/webapp/app/routes/_app.orgs.$organizationSlug/route.tsx",
+    "upward import: apps/webapp/app/components/deployments/GitHubDeploymentOnboardingPanel.tsx -> apps/webapp/app/routes/resources.orgs.$organizationSlug.projects.$projectParam.env.$envParam.deploy-now.ts",
+    "upward import: apps/webapp/app/components/environments/RegenerateApiKeyModal.tsx -> apps/webapp/app/components/code/InlineCode.tsx",
+    "upward import: apps/webapp/app/components/integrations/VercelOnboardingModal.tsx -> apps/webapp/app/routes/resources.orgs.$organizationSlug.projects.$projectParam.env.$envParam.github.tsx",
+    "upward import: apps/webapp/app/components/primitives/PageHeader.tsx -> apps/webapp/app/components/billing/OrgBanner.tsx",
+    "upward import: apps/webapp/app/components/primitives/PageHeader.tsx -> apps/webapp/app/components/securityNotices/SecurityNoticeBanner.tsx"
+   ],
+   "body": [
+    "layers, lowest first: apps/webapp/app/components/primitives ◀ apps/webapp/app/components/scheduled ◀ apps/webapp/app/services ◀ apps/webapp/app/utils ◀ apps/webapp/app/assets/icons ◀ apps/webapp/app/components/layout ◀ apps/webapp/app/components/primitives/TreeView ◀ apps/webapp/app/services/adminAudit ◀ apps/webapp/app/services/oauth ◀ apps/webapp/app/services/secrets ◀ apps/webapp/app/v3/utils ◀ apps/webapp/app/v3 ◀ apps/webapp/app/presenters/v3/reports/health ◀ apps/webapp/app/services/sessionsRepository ◀ apps/webapp/app/hooks ◀ apps/webapp/app/components/admin ◀ apps/webapp/app/components/primitives/detail ◀ apps/webapp/app/models ◀ apps/webapp/app/services/oidc ◀ apps/webapp/app/services/routeBuilders ◀ apps/webapp/app/presenters/v3/reports ◀ apps/webapp/app/v3/services ◀ apps/webapp/app/runEngine/validators ◀ apps/webapp/app/services/trustedDeploys ◀ apps/webapp/app/services/realtime ◀ apps/webapp/app/services/auditLogs ◀ apps/webapp/app/services/metadata ◀ apps/webapp/app/v3/runOpsMigration ◀ apps/webapp/app/components/runs/v3 ◀ apps/webapp/app/components/logs ◀ apps/webapp/app/components/run ◀ apps/webapp/app/components/sessions/v1 ◀ apps/webapp/app/components/versions ◀ apps/webapp/app/presenters ◀ apps/webapp/app/services/runsRepository ◀ apps/webapp/app/services/webhookDeliveriesRepository ◀ apps/webapp/app/components/primitives/charts ◀ apps/webapp/app/components/queues ◀ apps/webapp/app/components/dashboard-agent/suggested-prompts ◀ apps/webapp/app/v3/services/alerts ◀ apps/webapp/app/services/clickhouse ◀ apps/webapp/app/services/admin ◀ apps/webapp/app/services/dataStores ◀ apps/webapp/app/v3/eventRepository ◀ apps/webapp/app/v3/mollifier ◀ apps/webapp/app/v3/services/billingLimit ◀ apps/webapp/app/presenters/v3 ◀ apps/webapp/app/components/environments ◀ apps/webapp/app/components/code ◀ apps/webapp/app/components/admin/backOffice ◀ apps/webapp/app/components/auditLogs ◀ apps/webapp/app/components/runs/v3/ai ◀ apps/webapp/app/components/runs/v3/agent ◀ apps/webapp/app/routes/resources.orgs.$organizationSlug.projects.$projectParam.env.$envParam.schedules.new ◀ apps/webapp/app/runEngine/concerns ◀ apps/webapp/app/runEngine/services ◀ apps/webapp/app/components/dashboard-agent ◀ apps/webapp/app/components ◀ apps/webapp/app/components/alerts ◀ apps/webapp/app/components/dashboard-agent/alert-creation ◀ apps/webapp/app/components/metrics ◀ apps/webapp/app/v3/services/alerts/queryAlerts ◀ apps/webapp/app/v3/services/alerts/engine ◀ apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.alerts_.$alertId ◀ apps/webapp/app/components/billing ◀ apps/webapp/app/routes/_app.orgs.$organizationSlug.settings.billing-limits ◀ apps/webapp/app/components/integrations ◀ apps/webapp/app/services/environmentEncryption ◀ apps/webapp/app/v3/environmentVariables ◀ apps/webapp/app/components/deployments ◀ apps/webapp/app/routes/_app.orgs.$organizationSlug ◀ apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.concurrency ◀ apps/webapp/app/services/secretProxy ◀ apps/webapp/app/v3/services/worker ◀ apps/webapp/app/v3/services/bulk ◀ apps/webapp/app/components/webhookDeliveries/v1 ◀ apps/webapp/app/components/webhookEndpoints/v1 ◀ apps/webapp/app/routes ◀ apps/webapp/app/components/navigation ◀ apps/webapp/app/components/schedules ◀ apps/webapp/app/routes/resources.orgs.$organizationSlug.projects.$projectParam.env.$envParam.waitpoints.$waitpointFriendlyId.complete ◀ apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.runs._index ◀ apps/webapp/app/components/securityNotices"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/webapp/app/components/query <-> apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.query",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.query/route.tsx",
+   "notes": [
+    "upward import: apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.query/route.tsx -> apps/webapp/app/components/query/QueryEditor.tsx"
+   ],
+   "body": [
+    "layers, lowest first: apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.query ◀ apps/webapp/app/components/query"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/webapp/app/components/sessions/v1/trace <-> apps/webapp/app/routes/resources.orgs.$organizationSlug.projects.$projectParam.env.$envParam.runs.$runParam.spans.$spanParam",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/webapp/app/components/sessions/v1/trace/SessionRunInspector.tsx",
+   "notes": [
+    "upward import: apps/webapp/app/components/sessions/v1/trace/SessionRunInspector.tsx -> apps/webapp/app/routes/resources.orgs.$organizationSlug.projects.$projectParam.env.$envParam.runs.$runParam.spans.$spanParam/route.tsx"
+   ],
+   "body": [
+    "layers, lowest first: apps/webapp/app/components/sessions/v1/trace ◀ apps/webapp/app/routes/resources.orgs.$organizationSlug.projects.$projectParam.env.$envParam.runs.$runParam.spans.$spanParam"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "internal-packages/emails/emails <-> internal-packages/emails/src",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "internal-packages/emails/emails/alert-raised.tsx",
+   "notes": [
+    "upward import: internal-packages/emails/emails/alert-raised.tsx -> internal-packages/emails/src/alertRaisedContent.ts"
+   ],
+   "body": [
+    "layers, lowest first: internal-packages/emails/emails ◀ internal-packages/emails/src"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/cli-v3/src/build <-> packages/cli-v3/src/cli <-> packages/cli-v3/src/commands <-> packages/cli-v3/src/commands/orgs <-> packages/cli-v3/src/commands/projects <-> packages/cli-v3/src/commands/runs <-> packages/cli-v3/src/commands/tasks <-> packages/cli-v3/src/commands/webhooks <-> packages/cli-v3/src/dev <-> packages/cli-v3/src/mcp",
+   "title": "10 modules import each other; 25 imports go against the layers",
+   "at": "packages/cli-v3/src/build/bundle.ts",
+   "notes": [
+    "upward import: packages/cli-v3/src/build/bundle.ts -> packages/cli-v3/src/cli/common.ts",
+    "upward import: packages/cli-v3/src/cli/index.ts -> packages/cli-v3/src/commands/projects/index.ts",
+    "upward import: packages/cli-v3/src/cli/index.ts -> packages/cli-v3/src/commands/runs/index.ts",
+    "upward import: packages/cli-v3/src/cli/index.ts -> packages/cli-v3/src/commands/tasks/index.ts",
+    "upward import: packages/cli-v3/src/cli/index.ts -> packages/cli-v3/src/commands/webhooks/index.ts",
+    "upward import: packages/cli-v3/src/cli/index.ts -> packages/cli-v3/src/commands/orgs/index.ts",
+    "upward import: packages/cli-v3/src/mcp/auth.ts -> packages/cli-v3/src/commands/login.ts",
+    "upward import: packages/cli-v3/src/cli/index.ts -> packages/cli-v3/src/commands/analyze.ts",
+    "upward import: packages/cli-v3/src/cli/index.ts -> packages/cli-v3/src/commands/deploy.ts",
+    "upward import: packages/cli-v3/src/cli/index.ts -> packages/cli-v3/src/commands/dev.ts",
+    "upward import: packages/cli-v3/src/cli/index.ts -> packages/cli-v3/src/commands/env.ts",
+    "upward import: packages/cli-v3/src/cli/index.ts -> packages/cli-v3/src/commands/init.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/cli-v3/src/build ◀ packages/cli-v3/src/dev ◀ packages/cli-v3/src/cli ◀ packages/cli-v3/src/commands/projects ◀ packages/cli-v3/src/commands/orgs ◀ packages/cli-v3/src/commands/runs ◀ packages/cli-v3/src/commands/tasks ◀ packages/cli-v3/src/commands/webhooks ◀ packages/cli-v3/src/mcp ◀ packages/cli-v3/src/commands"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/core/src/v3/runEngineWorker/supervisor <-> packages/core/src/v3/schemas",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/core/src/v3/schemas/messages.ts",
+   "notes": [
+    "upward import: packages/core/src/v3/schemas/messages.ts -> packages/core/src/v3/runEngineWorker/supervisor/schemas.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/core/src/v3/schemas ◀ packages/core/src/v3/runEngineWorker/supervisor"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/webapp/app/components/alerts/AlertDetailChart.tsx#AlertDetailChartBody.accessory",
+   "title": "`accessory` passes through 3 components that never use it",
+   "at": "apps/webapp/app/components/alerts/AlertDetailChart.tsx:316",
+   "notes": [
+    "apps/webapp/app/components/alerts/AlertDetailChart.tsx:316: AlertDetailChartBody only hands `accessory` down",
+    "apps/webapp/app/components/alerts/AlertDetailChart.tsx:620: OccurrenceBarsCard only hands `accessory` down",
+    "apps/webapp/app/components/alerts/PreviewChartCard.tsx:67: PreviewChartCard only hands `accessory` down"
+   ],
+   "body": [
+    "AlertDetailChartBody ━▶ OccurrenceBarsCard ━▶ PreviewChartCard ━▶ ChartCard"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/webapp/app/components/alerts/AlertsList.tsx#AlertGroupRow.canWrite",
+   "title": "`canWrite` passes through 3 components that never use it",
+   "at": "apps/webapp/app/components/alerts/AlertsList.tsx:797",
+   "notes": [
+    "apps/webapp/app/components/alerts/AlertsList.tsx:797: AlertGroupRow only hands `canWrite` down",
+    "apps/webapp/app/components/alerts/AlertsList.tsx:591: AlertActionsCell only hands `canWrite` down",
+    "apps/webapp/app/components/alerts/AlertsList.tsx:472: AlertActionsPopoverContent only hands `canWrite` down"
+   ],
+   "body": [
+    "AlertGroupRow ━▶ AlertActionsCell ━▶ AlertActionsPopoverContent ━▶ GatedMenuItem"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/webapp/app/components/alerts/AlertsList.tsx#AlertsList.channelsTo",
+   "title": "`channelsTo` passes through 3 components that never use it",
+   "at": "apps/webapp/app/components/alerts/AlertsList.tsx:951",
+   "notes": [
+    "apps/webapp/app/components/alerts/AlertsList.tsx:951: AlertsList only hands `channelsTo` down",
+    "apps/webapp/app/components/alerts/AlertsList.tsx:284: AlertsListMenu only hands `channelsTo` down",
+    "apps/webapp/app/components/alerts/AlertsList.tsx:255: AlertsListMenuContent only hands `channelsTo` down"
+   ],
+   "body": [
+    "AlertsList ━▶ AlertsListMenu ━▶ AlertsListMenuContent ━▶ PopoverMenuItem"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/webapp/app/components/alerts/AlertsList.tsx#AlertsList.legacyTo",
+   "title": "`legacyTo` passes through 3 components that never use it",
+   "at": "apps/webapp/app/components/alerts/AlertsList.tsx:952",
+   "notes": [
+    "apps/webapp/app/components/alerts/AlertsList.tsx:952: AlertsList only hands `legacyTo` down",
+    "apps/webapp/app/components/alerts/AlertsList.tsx:285: AlertsListMenu only hands `legacyTo` down",
+    "apps/webapp/app/components/alerts/AlertsList.tsx:258: AlertsListMenuContent only hands `legacyTo` down"
+   ],
+   "body": [
+    "AlertsList ━▶ AlertsListMenu ━▶ AlertsListMenuContent ━▶ PopoverMenuItem"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/webapp/app/components/alerts/ManualAlertCreation.tsx#ManualAlertCreationDock.onCreated",
+   "title": "`onCreated` passes through 3 components that never use it",
+   "at": "apps/webapp/app/components/alerts/ManualAlertCreation.tsx:281",
+   "notes": [
+    "apps/webapp/app/components/alerts/ManualAlertCreation.tsx:281: ManualAlertCreationDock only hands `onCreated` down",
+    "apps/webapp/app/components/alerts/ManualAlertCreation.tsx:201: ManualAlertCreationPanel only hands `onCreated` down",
+    "apps/webapp/app/components/alerts/QueryAlertForm.tsx:129: QueryAlertForm only hands `onCreated` down"
+   ],
+   "body": [
+    "ManualAlertCreationDock ━▶ ManualAlertCreationPanel ━▶ QueryAlertForm ━▶ QueryAlertFields"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/webapp/app/components/dashboard-agent/DashboardAgentMessages.tsx#DashboardAgentTurns.onIntent",
+   "title": "`onIntent` passes through 4 components that never use it",
+   "at": "apps/webapp/app/components/dashboard-agent/DashboardAgentMessages.tsx:378",
+   "notes": [
+    "apps/webapp/app/components/dashboard-agent/DashboardAgentMessages.tsx:378: DashboardAgentTurns only hands `onIntent` down",
+    "apps/webapp/app/components/dashboard-agent/DashboardAgentMessages.tsx:308: DashboardAgentTurn only hands `onIntent` down",
+    "apps/webapp/app/components/dashboard-agent/view-catalog.tsx:40: ViewBlocks only hands `onIntent` down",
+    "apps/webapp/app/components/dashboard-agent/AgentChart.tsx:235: AgentChart only hands `onIntent` down"
+   ],
+   "body": [
+    "DashboardAgentTurns ━▶ DashboardAgentTurn ━▶ ViewBlocks ━▶ AgentChart ━▶ ChartActions"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/webapp/app/components/dashboard-agent/DashboardAgentMessages.tsx#DashboardAgentTurns.pagePaths",
+   "title": "`pagePaths` passes through 3 components that never use it",
+   "at": "apps/webapp/app/components/dashboard-agent/DashboardAgentMessages.tsx:380",
+   "notes": [
+    "apps/webapp/app/components/dashboard-agent/DashboardAgentMessages.tsx:380: DashboardAgentTurns only hands `pagePaths` down",
+    "apps/webapp/app/components/dashboard-agent/DashboardAgentMessages.tsx:310: DashboardAgentTurn only hands `pagePaths` down",
+    "apps/webapp/app/components/dashboard-agent/view-catalog.tsx:71: ViewBlocks only hands `pagePaths` down"
+   ],
+   "body": [
+    "DashboardAgentTurns ━▶ DashboardAgentTurn ━▶ ViewBlocks ━▶ ReportView"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/webapp/app/components/dashboard-agent/DashboardAgentPanel.tsx#DashboardAgentPanel.promotedPrompt",
+   "title": "`promotedPrompt` passes through 3 components that never use it",
+   "at": "apps/webapp/app/components/dashboard-agent/DashboardAgentPanel.tsx:1250",
+   "notes": [
+    "apps/webapp/app/components/dashboard-agent/DashboardAgentPanel.tsx:1250: DashboardAgentPanel only hands `promotedPrompt` down",
+    "apps/webapp/app/components/dashboard-agent/DashboardAgentChat.tsx:620: DashboardAgentChat only hands `promotedPrompt` down",
+    "apps/webapp/app/components/dashboard-agent/DashboardAgentHero.tsx:44: DashboardAgentHero only hands `promoted` down"
+   ],
+   "body": [
+    "DashboardAgentPanel ━▶ DashboardAgentChat ━▶ DashboardAgentHero ━▶ DashboardAgentSuggestedPrompts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/webapp/app/components/dashboard-agent/ReportView.tsx#FindingBody.seriesEndMs",
+   "title": "`seriesEndMs` passes through 3 components that never use it",
+   "at": "apps/webapp/app/components/dashboard-agent/ReportView.tsx:273",
+   "notes": [
+    "apps/webapp/app/components/dashboard-agent/ReportView.tsx:273: FindingBody only hands `seriesEndMs` down",
+    "apps/webapp/app/components/dashboard-agent/ReportView.tsx:246: MetricRow only hands `seriesEndMs` down",
+    "apps/webapp/app/components/dashboard-agent/report-sparkline.tsx:647: ReportMetricRow only hands `seriesEndMs` down"
+   ],
+   "body": [
+    "FindingBody ━▶ MetricRow ━▶ ReportMetricRow ━▶ ReportSparkline"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/webapp/app/components/dashboard-agent/ReportView.tsx#FindingBody.windowMinutes",
+   "title": "`windowMinutes` passes through 3 components that never use it",
+   "at": "apps/webapp/app/components/dashboard-agent/ReportView.tsx:272",
+   "notes": [
+    "apps/webapp/app/components/dashboard-agent/ReportView.tsx:272: FindingBody only hands `windowMinutes` down",
+    "apps/webapp/app/components/dashboard-agent/ReportView.tsx:244: MetricRow only hands `windowMinutes` down",
+    "apps/webapp/app/components/dashboard-agent/report-sparkline.tsx:645: ReportMetricRow only hands `windowMinutes` down"
+   ],
+   "body": [
+    "FindingBody ━▶ MetricRow ━▶ ReportMetricRow ━▶ ReportSparkline"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/webapp/app/components/dashboard-agent/view-catalog.tsx#ViewBlocks.resolveUri",
+   "title": "`resolveUri` passes through 4 components that never use it",
+   "at": "apps/webapp/app/components/dashboard-agent/view-catalog.tsx:56",
+   "notes": [
+    "apps/webapp/app/components/dashboard-agent/view-catalog.tsx:56: ViewBlocks only hands `resolveUri` down",
+    "apps/webapp/app/components/dashboard-agent/InvestigationCard.tsx:489: InvestigationCard only hands `resolveUri` down",
+    "apps/webapp/app/components/dashboard-agent/InvestigationCard.tsx:116: HypothesisRow only hands `resolveUri` down",
+    "apps/webapp/app/components/dashboard-agent/AgentText.tsx:51: AgentText only hands `resolveUri` down"
+   ],
+   "body": [
+    "ViewBlocks ━▶ InvestigationCard ━▶ HypothesisRow ━▶ AgentText ━▶ StreamdownRenderer"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/webapp/app/components/environments/EnvironmentLabel.tsx#EnvironmentCombo.tooltipSide",
+   "title": "`tooltipSide` passes through 3 components that never use it",
+   "at": "apps/webapp/app/components/environments/EnvironmentLabel.tsx:73",
+   "notes": [
+    "apps/webapp/app/components/environments/EnvironmentLabel.tsx:73: EnvironmentCombo only hands `tooltipSide` down",
+    "apps/webapp/app/components/environments/EnvironmentLabel.tsx:146: EnvironmentLabel only hands `tooltipSide` down",
+    "apps/webapp/app/components/primitives/Tooltip.tsx:103: SimpleTooltip only hands `side` down"
+   ],
+   "body": [
+    "EnvironmentCombo ━▶ EnvironmentLabel ━▶ SimpleTooltip ━▶ TooltipContent"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/webapp/app/components/environments/EnvironmentLabel.tsx#EnvironmentCombo.tooltipSideOffset",
+   "title": "`tooltipSideOffset` passes through 3 components that never use it",
+   "at": "apps/webapp/app/components/environments/EnvironmentLabel.tsx:72",
+   "notes": [
+    "apps/webapp/app/components/environments/EnvironmentLabel.tsx:72: EnvironmentCombo only hands `tooltipSideOffset` down",
+    "apps/webapp/app/components/environments/EnvironmentLabel.tsx:148: EnvironmentLabel only hands `tooltipSideOffset` down",
+    "apps/webapp/app/components/primitives/Tooltip.tsx:105: SimpleTooltip only hands `sideOffset` down"
+   ],
+   "body": [
+    "EnvironmentCombo ━▶ EnvironmentLabel ━▶ SimpleTooltip ━▶ TooltipContent"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/webapp/app/components/logs/LogDetailView.tsx#LogDetailView.searchTerm",
+   "title": "`searchTerm` passes through 3 components that never use it",
+   "at": "apps/webapp/app/components/logs/LogDetailView.tsx:147",
+   "notes": [
+    "apps/webapp/app/components/logs/LogDetailView.tsx:147: LogDetailView only hands `searchTerm` down",
+    "apps/webapp/app/components/logs/LogDetailView.tsx:237: DetailsTab only hands `searchTerm` down",
+    "apps/webapp/app/components/runs/v3/PacketDisplay.tsx:58: PacketDisplay only hands `searchTerm` down"
+   ],
+   "body": [
+    "LogDetailView ━▶ DetailsTab ━▶ PacketDisplay ━▶ CodeBlock"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/webapp/app/components/primitives/charts/ChartRoot.tsx#ChartRoot.onViewAllLegendItems",
+   "title": "`onViewAllLegendItems` passes through 3 components that never use it",
+   "at": "apps/webapp/app/components/primitives/charts/ChartRoot.tsx:121",
+   "notes": [
+    "apps/webapp/app/components/primitives/charts/ChartRoot.tsx:121: ChartRoot only hands `onViewAllLegendItems` down",
+    "apps/webapp/app/components/primitives/charts/ChartRoot.tsx:200: ChartRootInner only hands `onViewAllLegendItems` down",
+    "apps/webapp/app/components/primitives/charts/ChartLegendCompound.tsx:297: ChartLegendCompound only hands `onViewAllLegendItems` down"
+   ],
+   "body": [
+    "ChartRoot ━▶ ChartRootInner ━▶ ChartLegendCompound ━▶ ViewAllDataRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/webapp/app/components/primitives/Table.tsx#TableHeaderCell.disableTooltipHoverableContent",
+   "title": "`disableTooltipHoverableContent` passes through 3 components that never use it",
+   "at": "apps/webapp/app/components/primitives/Table.tsx:252",
+   "notes": [
+    "apps/webapp/app/components/primitives/Table.tsx:252: TableHeaderCell only hands `disableTooltipHoverableContent` down",
+    "apps/webapp/app/components/primitives/Tooltip.tsx:144: InfoIconTooltip only hands `disableHoverableContent` down",
+    "apps/webapp/app/components/primitives/Tooltip.tsx:91: SimpleTooltip only hands `disableHoverableContent` down"
+   ],
+   "body": [
+    "TableHeaderCell ━▶ InfoIconTooltip ━▶ SimpleTooltip ━▶ TooltipProvider"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/webapp/app/components/query/QueryEditor.tsx#QueryEditor.maxPeriodDays",
+   "title": "`maxPeriodDays` passes through 3 components that never use it",
+   "at": "apps/webapp/app/components/query/QueryEditor.tsx:668",
+   "notes": [
+    "apps/webapp/app/components/query/QueryEditor.tsx:668: QueryEditor only hands `maxPeriodDays` down",
+    "apps/webapp/app/components/query/QueryEditor.tsx:335: QueryEditorForm only hands `maxPeriodDays` down",
+    "apps/webapp/app/components/runs/v3/SharedFilters.tsx:451: TimeFilter only hands `maxPeriodDays` down"
+   ],
+   "body": [
+    "QueryEditor ━▶ QueryEditorForm ━▶ TimeFilter ━▶ TimeDropdown"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/webapp/app/components/sessions/v1/trace/SessionTraceTab.tsx#SessionTreeRowView.isSelected",
+   "title": "`isSelected` passes through 3 components that never use it",
+   "at": "apps/webapp/app/components/sessions/v1/trace/SessionTraceTab.tsx:1656",
+   "notes": [
+    "apps/webapp/app/components/sessions/v1/trace/SessionTraceTab.tsx:1656: SessionTreeRowView only hands `isSelected` down",
+    "apps/webapp/app/components/sessions/v1/trace/SessionTraceTab.tsx:1714: RunRowContent only hands `isSelected` down",
+    "apps/webapp/app/components/sessions/v1/trace/SessionTraceTab.tsx:1858: RunFallback only hands `isSelected` down"
+   ],
+   "body": [
+    "SessionTreeRowView ━▶ RunRowContent ━▶ RunFallback ━▶ RunPageIconLink"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.alerts/route.tsx#NewAlertsPage.hasLegacyAlerts",
+   "title": "`hasLegacyAlerts` passes through 3 components that never use it",
+   "at": "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.alerts/route.tsx:555",
+   "notes": [
+    "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.alerts/route.tsx:555: NewAlertsPage only hands `hasLegacyAlerts` down",
+    "apps/webapp/app/components/alerts/AlertsList.tsx:950: AlertsList only hands `hasLegacyAlerts` down",
+    "apps/webapp/app/components/alerts/AlertsList.tsx:283: AlertsListMenu only hands `hasLegacyAlerts` down"
+   ],
+   "body": [
+    "NewAlertsPage ━▶ AlertsList ━▶ AlertsListMenu ━▶ AlertsListMenuContent"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.apikeys/EditApiKeyAccessDialog.tsx#EditApiKeyAccessDialog.availableTasks",
+   "title": "`availableTasks` passes through 3 components that never use it",
+   "at": "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.apikeys/EditApiKeyAccessDialog.tsx:258",
+   "notes": [
+    "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.apikeys/EditApiKeyAccessDialog.tsx:258: EditApiKeyAccessDialog only hands `availableTasks` down",
+    "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.apikeys/ApiKeyAccessPicker.tsx:98: ApiKeyAccessFields only hands `availableTasks` down",
+    "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.apikeys/ApiKeyAccessPicker.tsx:516: TaskAccessPanel only hands `availableTasks` down"
+   ],
+   "body": [
+    "EditApiKeyAccessDialog ━▶ ApiKeyAccessFields ━▶ TaskAccessPanel ━▶ TaskScopeControl"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.apikeys/NewApiKeyDialog.tsx#NewApiKeyDialog.availableTasks",
+   "title": "`availableTasks` passes through 3 components that never use it",
+   "at": "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.apikeys/NewApiKeyDialog.tsx:243",
+   "notes": [
+    "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.apikeys/NewApiKeyDialog.tsx:243: NewApiKeyDialog only hands `availableTasks` down",
+    "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.apikeys/ApiKeyAccessPicker.tsx:98: ApiKeyAccessFields only hands `availableTasks` down",
+    "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.apikeys/ApiKeyAccessPicker.tsx:516: TaskAccessPanel only hands `availableTasks` down"
+   ],
+   "body": [
+    "NewApiKeyDialog ━▶ ApiKeyAccessFields ━▶ TaskAccessPanel ━▶ TaskScopeControl"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/webapp/app/routes/resources.orgs.$organizationSlug.projects.$projectParam.env.$envParam.github.tsx#GitHubSettingsPanel.billingPath",
+   "title": "`billingPath` passes through 3 components that never use it",
+   "at": "apps/webapp/app/routes/resources.orgs.$organizationSlug.projects.$projectParam.env.$envParam.github.tsx:1860",
+   "notes": [
+    "apps/webapp/app/routes/resources.orgs.$organizationSlug.projects.$projectParam.env.$envParam.github.tsx:1860: GitHubSettingsPanel only hands `billingPath` down",
+    "apps/webapp/app/routes/resources.orgs.$organizationSlug.projects.$projectParam.env.$envParam.github.tsx:1645: OnboardingConnectedGitHubRepoForm only hands `billingPath` down",
+    "apps/webapp/app/components/deployments/GitHubBranchTracking.tsx:45: GitHubBranchTracking only hands `billingPath` down"
+   ],
+   "body": [
+    "GitHubSettingsPanel ━▶ OnboardingConnectedGitHubRepoForm ━▶ GitHubBranchTracking ━▶ LinkButton"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/webapp/app/routes/storybook.agent-composer/route.tsx#NewChatHero.pageContext",
+   "title": "`pageContext` passes through 3 components that never use it",
+   "at": "apps/webapp/app/routes/storybook.agent-composer/route.tsx:189",
+   "notes": [
+    "apps/webapp/app/routes/storybook.agent-composer/route.tsx:189: NewChatHero only hands `pageContext` down",
+    "apps/webapp/app/components/dashboard-agent/DashboardAgentDraft.tsx:61: DashboardAgentDraft only hands `pageContext` down",
+    "apps/webapp/app/components/dashboard-agent/DashboardAgentHero.tsx:43: DashboardAgentHero only hands `pageContext` down"
+   ],
+   "body": [
+    "NewChatHero ━▶ DashboardAgentDraft ━▶ DashboardAgentHero ━▶ DashboardAgentSuggestedPrompts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/webapp/app/routes/storybook.design-engineer-test.$scenario/SpanInspector.tsx#SpanInspector.closePanel",
+   "title": "`closePanel` passes through 3 components that never use it",
+   "at": "apps/webapp/app/routes/storybook.design-engineer-test.$scenario/SpanInspector.tsx:106",
+   "notes": [
+    "apps/webapp/app/routes/storybook.design-engineer-test.$scenario/SpanInspector.tsx:106: SpanInspector only hands `closePanel` down",
+    "apps/webapp/app/routes/storybook.design-engineer-test.$scenario/SpanInspector.tsx:185: RunBody only hands `closePanel` down",
+    "apps/webapp/app/routes/storybook.design-engineer-test.$scenario/SpanInspector.tsx:119: ClosePanelButton only hands `onClick` down"
+   ],
+   "body": [
+    "SpanInspector ━▶ RunBody ━▶ ClosePanelButton ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "apps/webapp/app/v3/alertEngineWorker.server.ts",
+   "title": "`apps/webapp/app/v3/alertEngineWorker.server.ts` has 3 functions that only pass their arguments on",
+   "at": "apps/webapp/app/v3/alertEngineWorker.server.ts:191",
+   "notes": [
+    "apps/webapp/app/v3/alertEngineWorker.server.ts:191: enqueueAlertEvaluation ━▶ alertEvaluationJobs(alertEngineWorker).enqueue (apps/webapp/app/v3/services/alerts/engine/evaluateAlertJob.server.ts)",
+    "apps/webapp/app/v3/alertEngineWorker.server.ts:196: enqueueAlertEvaluationOnce ━▶ alertEvaluationJobs(alertEngineWorker).enqueueOnce (apps/webapp/app/v3/services/alerts/engine/evaluateAlertJob.server.ts)",
+    "apps/webapp/app/v3/alertEngineWorker.server.ts:200: ackAlertEvaluation ━▶ alertEvaluationJobs(alertEngineWorker).ack (apps/webapp/app/v3/services/alerts/engine/evaluateAlertJob.server.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "packages/core/src/v3/lifecycleHooks/index.ts",
+   "title": "`packages/core/src/v3/lifecycleHooks/index.ts` has 41 functions that only pass their arguments on",
+   "at": "packages/core/src/v3/lifecycleHooks/index.ts:47",
+   "notes": [
+    "packages/core/src/v3/lifecycleHooks/index.ts:47: LifecycleHooksAPI.registerGlobalInitHook ━▶ this.#getManager().registerGlobalInitHook (packages/core/src/v3/lifecycleHooks/types.ts)",
+    "packages/core/src/v3/lifecycleHooks/index.ts:51: LifecycleHooksAPI.registerTaskInitHook ━▶ this.#getManager().registerTaskInitHook (packages/core/src/v3/lifecycleHooks/types.ts)",
+    "packages/core/src/v3/lifecycleHooks/index.ts:58: LifecycleHooksAPI.getTaskInitHook ━▶ this.#getManager().getTaskInitHook (packages/core/src/v3/lifecycleHooks/types.ts)",
+    "packages/core/src/v3/lifecycleHooks/index.ts:66: LifecycleHooksAPI.registerTaskStartHook ━▶ this.#getManager().registerTaskStartHook (packages/core/src/v3/lifecycleHooks/types.ts)",
+    "packages/core/src/v3/lifecycleHooks/index.ts:73: LifecycleHooksAPI.registerGlobalStartHook ━▶ this.#getManager().registerGlobalStartHook (packages/core/src/v3/lifecycleHooks/types.ts)",
+    "packages/core/src/v3/lifecycleHooks/index.ts:77: LifecycleHooksAPI.getTaskStartHook ━▶ this.#getManager().getTaskStartHook (packages/core/src/v3/lifecycleHooks/types.ts)",
+    "packages/core/src/v3/lifecycleHooks/index.ts:85: LifecycleHooksAPI.registerTaskStartAttemptHook ━▶ this.#getManager().registerTaskStartAttemptHook (packages/core/src/v3/lifecycleHooks/types.ts)",
+    "packages/core/src/v3/lifecycleHooks/index.ts:92: LifecycleHooksAPI.registerGlobalStartAttemptHook ━▶ this.#getManager().registerGlobalStartAttemptHook (packages/core/src/v3/lifecycleHooks/types.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "packages/core/src/v3/resource-catalog/index.ts",
+   "title": "`packages/core/src/v3/resource-catalog/index.ts` has 20 functions that only pass their arguments on",
+   "at": "packages/core/src/v3/resource-catalog/index.ts:47",
+   "notes": [
+    "packages/core/src/v3/resource-catalog/index.ts:47: ResourceCatalogAPI.registerQueueMetadata ━▶ this.#getCatalog().registerQueueMetadata (packages/core/src/v3/resource-catalog/catalog.ts)",
+    "packages/core/src/v3/resource-catalog/index.ts:51: ResourceCatalogAPI.registerTaskMetadata ━▶ this.#getCatalog().registerTaskMetadata (packages/core/src/v3/resource-catalog/catalog.ts)",
+    "packages/core/src/v3/resource-catalog/index.ts:55: ResourceCatalogAPI.updateTaskMetadata ━▶ this.#getCatalog().updateTaskMetadata (packages/core/src/v3/resource-catalog/catalog.ts)",
+    "packages/core/src/v3/resource-catalog/index.ts:59: ResourceCatalogAPI.setCurrentFileContext ━▶ this.#getCatalog().setCurrentFileContext (packages/core/src/v3/resource-catalog/catalog.ts)",
+    "packages/core/src/v3/resource-catalog/index.ts:67: ResourceCatalogAPI.registerWorkerManifest ━▶ this.#getCatalog().registerWorkerManifest (packages/core/src/v3/resource-catalog/catalog.ts)",
+    "packages/core/src/v3/resource-catalog/index.ts:79: ResourceCatalogAPI.getTaskManifest ━▶ this.#getCatalog().getTaskManifest (packages/core/src/v3/resource-catalog/catalog.ts)",
+    "packages/core/src/v3/resource-catalog/index.ts:83: ResourceCatalogAPI.getTask ━▶ this.#getCatalog().getTask (packages/core/src/v3/resource-catalog/catalog.ts)",
+    "packages/core/src/v3/resource-catalog/index.ts:87: ResourceCatalogAPI.getTaskSchema ━▶ this.#getCatalog().getTaskSchema (packages/core/src/v3/resource-catalog/catalog.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "apps/webapp/app/v3/services/deployment.server.ts#DeploymentService ~ apps/webapp/app/v3/services/timeoutDeployment.server.ts#TimeoutDeploymentService",
+   "title": "`DeploymentService` and `TimeoutDeploymentService` know each other",
+   "at": "apps/webapp/app/v3/services/deployment.server.ts:203",
+   "notes": [
+    "apps/webapp/app/v3/services/deployment.server.ts:203: DeploymentService uses TimeoutDeploymentService",
+    "apps/webapp/app/v3/services/timeoutDeployment.server.ts:89: TimeoutDeploymentService uses DeploymentService"
+   ],
+   "body": [
+    "DeploymentService (apps/webapp/app/v3/services/deployment.server.ts) ◀━━▶ TimeoutDeploymentService (apps/webapp/app/v3/services/timeoutDeployment.server.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/webapp/app/assets/icons",
+   "title": "`apps/webapp/app/assets/icons/` is wide: it holds 146 files and directories, more than 40",
+   "at": "apps/webapp/app/assets/icons/AIChatIcon.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/webapp/app/components",
+   "title": "`apps/webapp/app/components/` is wide: it holds 63 files and directories, more than 40",
+   "at": "apps/webapp/app/components/BackgroundWrapper.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/webapp/app/components/alerts",
+   "title": "`apps/webapp/app/components/alerts/` is wide: it holds 72 files and directories, more than 40",
+   "at": "apps/webapp/app/components/alerts/ActivityBars.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/webapp/app/components/dashboard-agent",
+   "title": "`apps/webapp/app/components/dashboard-agent/` is wide: it holds 98 files and directories, more than 40",
+   "at": "apps/webapp/app/components/dashboard-agent/ActionsBlock.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/webapp/app/components/primitives",
+   "title": "`apps/webapp/app/components/primitives/` is wide: it holds 90 files and directories, more than 40",
+   "at": "apps/webapp/app/components/primitives/Accordion.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/webapp/app/components/runs/v3",
+   "title": "`apps/webapp/app/components/runs/v3/` is wide: it holds 54 files and directories, more than 40",
+   "at": "apps/webapp/app/components/runs/v3/AIFilterInput.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/webapp/app/hooks",
+   "title": "`apps/webapp/app/hooks/` is wide: it holds 55 files and directories, more than 40",
+   "at": "apps/webapp/app/hooks/deploymentLogFilter.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/webapp/app/mcp/tools",
+   "title": "`apps/webapp/app/mcp/tools/` is wide: it holds 44 files and directories, more than 40",
+   "at": "apps/webapp/app/mcp/tools/agentChat.server.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/webapp/app/presenters/v3",
+   "title": "`apps/webapp/app/presenters/v3/` is wide: it holds 117 files and directories, more than 40",
+   "at": "apps/webapp/app/presenters/v3/AgentDetailPresenter.server.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/webapp/app/routes",
+   "title": "`apps/webapp/app/routes/` is wide: it holds 647 files and directories, more than 40",
+   "at": "apps/webapp/app/routes/$organizationSlug.[.well-known].jwks[.]json.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/webapp/app/services",
+   "title": "`apps/webapp/app/services/` is wide: it holds 212 files and directories, more than 40",
+   "at": "apps/webapp/app/services/accessPolicy.server.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/webapp/app/utils",
+   "title": "`apps/webapp/app/utils/` is wide: it holds 137 files and directories, more than 40",
+   "at": "apps/webapp/app/utils/adminOrigin.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/webapp/app/v3",
+   "title": "`apps/webapp/app/v3/` is wide: it holds 138 files and directories, more than 40",
+   "at": "apps/webapp/app/v3/GCRARateLimiter.server.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/webapp/app/v3/services",
+   "title": "`apps/webapp/app/v3/services/` is wide: it holds 87 files and directories, more than 40",
+   "at": "apps/webapp/app/v3/services/adminTemplateBuilds.server.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/webapp/app/v3/services/alerts",
+   "title": "`apps/webapp/app/v3/services/alerts/` is wide: it holds 47 files and directories, more than 40",
+   "at": "apps/webapp/app/v3/services/alerts/agentAlertScope.server.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "internal-packages/webhook-sources/src/handAuthored",
+   "title": "`internal-packages/webhook-sources/src/handAuthored/` is wide: it holds 53 files and directories, more than 40",
+   "at": "internal-packages/webhook-sources/src/handAuthored/anthropic.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "internal-packages/webhook-sources/src/registry",
+   "title": "`internal-packages/webhook-sources/src/registry/` is wide: it holds 70 files and directories, more than 40",
+   "at": "internal-packages/webhook-sources/src/registry/adyen.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/core/src/v3",
+   "title": "`packages/core/src/v3/` is wide: it holds 82 files and directories, more than 40",
+   "at": "packages/core/src/v3/apiClientManager-api.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/trigger-sdk/src/v3",
+   "title": "`packages/trigger-sdk/src/v3/` is wide: it holds 63 files and directories, more than 40",
+   "at": "packages/trigger-sdk/src/v3/agentSkillsRuntime.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

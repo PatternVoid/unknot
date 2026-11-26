@@ -1,0 +1,352 @@
+{
+ "repo": "thedotmack/claude-mem",
+ "stars": 119830,
+ "sizeKb": 964482,
+ "created": "2025-08-31",
+ "pushed": "2026-11-26",
+ "desc": "Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and inject",
+ "measuredAt": "2026-11-26T08:10:08.547Z",
+ "commit": "9b3b78dfa53f80e7c9c447b9269ceda255ee99d9",
+ "seconds": 15.9,
+ "files": 1132,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "src/services/work-view/data-source.d.mts#WorkStateSource.agentRevision",
+   "title": "`WorkStateSource.agentRevision` is changed outside `WorkStateSource`: 1 file in 1 module",
+   "at": "src/services/work-view/data-source.d.mts:21",
+   "notes": [
+    "src/services/worker/http/routes/WorkViewRoutes.ts:1235"
+   ],
+   "body": [
+    "WorkStateSource.agentRevision ◀━ src/services/worker/http/routes",
+    "also changed outside: localDeviceId"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/services/work-view/data-source.d.mts#WorkStateSource.localDeviceId",
+   "title": "`WorkStateSource.localDeviceId` is changed outside `WorkStateSource`: 1 file in 1 module",
+   "at": "src/services/work-view/data-source.d.mts:20",
+   "notes": [
+    "src/services/work-view/work-view-read-worker.ts:76"
+   ],
+   "body": [
+    "WorkStateSource.localDeviceId ◀━ src/services/work-view",
+    "also changed outside: agentRevision"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/services/telemetry/buffer.ts <-> src/services/telemetry/telemetry.ts",
+   "title": "2 files import each other",
+   "at": "src/services/telemetry/buffer.ts",
+   "notes": [
+    "src/services/telemetry/buffer.ts imports src/services/telemetry/telemetry.ts",
+    "src/services/telemetry/telemetry.ts imports src/services/telemetry/buffer.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/npx-cli/commands/install.ts",
+   "title": "`src/npx-cli/commands/install.ts` is long: it has 3434 lines, more than 1500",
+   "at": "src/npx-cli/commands/install.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/server/routes/v1/ServerV1PostgresRoutes.ts",
+   "title": "`src/server/routes/v1/ServerV1PostgresRoutes.ts` is long: it has 2371 lines, more than 1500",
+   "at": "src/server/routes/v1/ServerV1PostgresRoutes.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/services/sqlite/SessionStore.ts",
+   "title": "`src/services/sqlite/SessionStore.ts` is long: it has 5523 lines, more than 1500",
+   "at": "src/services/sqlite/SessionStore.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/services/sync/ChromaMcpManager.ts",
+   "title": "`src/services/sync/ChromaMcpManager.ts` is long: it has 2597 lines, more than 1500",
+   "at": "src/services/sync/ChromaMcpManager.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/services/sync/ChromaSync.ts",
+   "title": "`src/services/sync/ChromaSync.ts` is long: it has 2604 lines, more than 1500",
+   "at": "src/services/sync/ChromaSync.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/services/sync/CloudSync.ts",
+   "title": "`src/services/sync/CloudSync.ts` is long: it has 2194 lines, more than 1500",
+   "at": "src/services/sync/CloudSync.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/services/sync/SyncApply.ts",
+   "title": "`src/services/sync/SyncApply.ts` is long: it has 1669 lines, more than 1500",
+   "at": "src/services/sync/SyncApply.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/services/worker-service.ts",
+   "title": "`src/services/worker-service.ts` is long: it has 2571 lines, more than 1500",
+   "at": "src/services/worker-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/services/worker/http/routes/WorkViewRoutes.ts",
+   "title": "`src/services/worker/http/routes/WorkViewRoutes.ts` is long: it has 1768 lines, more than 1500",
+   "at": "src/services/worker/http/routes/WorkViewRoutes.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/shared/worker-utils.ts",
+   "title": "`src/shared/worker-utils.ts` is long: it has 1738 lines, more than 1500",
+   "at": "src/shared/worker-utils.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "integrations/eve/template/apps/web/app/actions <-> integrations/eve/template/apps/web/lib/chat <-> integrations/eve/template/apps/web/lib/db",
+   "title": "3 modules import each other; 1 import goes against the layers",
+   "at": "integrations/eve/template/apps/web/lib/chat/persistence-client.ts",
+   "notes": [
+    "upward import: integrations/eve/template/apps/web/lib/chat/persistence-client.ts -> integrations/eve/template/apps/web/app/actions/chat.ts"
+   ],
+   "body": [
+    "layers, lowest first: integrations/eve/template/apps/web/lib/chat ◀ integrations/eve/template/apps/web/lib/db ◀ integrations/eve/template/apps/web/app/actions"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/cli <-> src/cli/adapters <-> src/cli/handlers <-> src/launcher <-> src/mods/session-start-card <-> src/npx-cli/install <-> src/npx-cli/utils <-> src/sdk <-> src/server/auth <-> src/server/compat <-> src/server/generation <-> src/server/generation/providers <-> src/server/generation/providers/shared <-> src/server/jobs <-> src/server/mcp <-> src/server/middleware <-> src/server/queue <-> src/server/routes/v1 <-> src/server/runtime <-> src/server/services <-> src/servers <-> src/services <-> src/services/agent-runner <-> src/services/auto-update <-> src/services/backup <-> src/services/context <-> src/services/context/formatters <-> src/services/context/sections <-> src/services/domain <-> src/services/hooks <-> src/services/infrastructure <-> src/services/integrations <-> src/services/media <-> src/services/memory <-> src/services/prompt-import <-> src/services/server <-> src/services/smart-file-read <-> src/services/sqlite <-> src/services/sqlite/observations <-> src/services/sync <-> src/services/telemetry <-> src/services/transcripts <-> src/services/work-view <-> src/services/worker <-> src/services/worker/http <-> src/services/worker/search <-> src/services/worker/validation <-> src/shared <-> src/storage/postgres <-> src/storage/sqlite <-> src/supervisor <-> src/ui/my-work/src/components <-> src/ui/my-work/src/components/aceternity <-> src/ui/my-work/src/components/ui <-> src/ui/my-work/src/lib <-> src/ui/my-work/src/live <-> src/ui/my-work/src/setup <-> src/ui/my-work/src/setup/screens <-> src/ui/my-work/src/spec <-> src/ui/my-work/src/store <-> src/ui/my-work/src/store/slices <-> src/utils",
+   "title": "62 modules import each other; 88 imports go against the layers",
+   "at": "src/server/mcp/recall-mcp-server.ts",
+   "notes": [
+    "upward import: src/server/mcp/recall-mcp-server.ts -> src/servers/mcp-text-format.ts",
+    "upward import: src/server/services/EndSessionService.ts -> src/server/runtime/SessionGenerationPolicy.ts",
+    "upward import: src/services/integrations/GrokBotInstaller.ts -> src/services/transcripts/config.ts",
+    "upward import: src/services/integrations/NotionExporter.ts -> src/services/worker/retry.ts",
+    "upward import: src/services/media/inference.ts -> src/services/worker/media-capability.ts",
+    "upward import: src/services/server/Server.ts -> src/services/worker/RateLimitStore.ts",
+    "upward import: src/services/sqlite/work-state.ts -> src/services/work-view/shared-records.d.mts",
+    "upward import: src/services/sync/SyncApply.ts -> src/services/media/replica.ts",
+    "upward import: src/services/work-view/refresh-task.ts -> src/services/prompt-import/owner-prompts-file.ts",
+    "upward import: src/services/worker/http/BaseRouteHandler.ts -> src/services/server/ErrorHandler.ts",
+    "upward import: src/shared/local-api-token.ts -> src/server/middleware/request-auth-helpers.ts",
+    "upward import: src/shared/worker-utils.ts -> src/services/telemetry/cli-telemetry.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/shared ◀ src/mods/session-start-card ◀ src/server/queue ◀ src/utils ◀ src/server/jobs ◀ src/services/domain ◀ src/sdk ◀ src/cli/adapters ◀ src/server/generation/providers/shared ◀ src/services/context/formatters ◀ src/services/smart-file-read ◀ src/services/sqlite/observations ◀ src/services/worker/validation ◀ src/storage/postgres ◀ src/storage/sqlite ◀ src/server/auth ◀ src/server/middleware ◀ src/server/compat ◀ src/services/hooks ◀ src/supervisor ◀ src/npx-cli/utils ◀ src/npx-cli/install ◀ src/ui/my-work/src/lib ◀ src/ui/my-work/src/live ◀ src/ui/my-work/src/components/ui ◀ src/ui/my-work/src/components/aceternity ◀ src/ui/my-work/src/store ◀ src/ui/my-work/src/spec ◀ src/ui/my-work/src/store/slices ◀ src/services/sqlite ◀ src/services/context ◀ src/services/telemetry ◀ src/services/work-view ◀ src/cli ◀ src/services/context/sections ◀ src/services/sync ◀ src/services/backup ◀ src/services/infrastructure ◀ src/services/auto-update ◀ src/launcher ◀ src/services/media ◀ src/server/services ◀ src/server/generation ◀ src/services/integrations ◀ src/services/worker/http ◀ src/ui/my-work/src/components ◀ src/ui/my-work/src/setup ◀ src/ui/my-work/src/setup/screens ◀ src/services/server ◀ src/services/worker ◀ src/server/mcp ◀ src/server/routes/v1 ◀ src/services ◀ src/servers ◀ src/services/worker/search ◀ src/services/memory ◀ src/cli/handlers ◀ src/services/transcripts ◀ src/server/generation/providers ◀ src/server/runtime ◀ src/services/prompt-import ◀ src/services/agent-runner"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "integrations/eve/template/apps/web/components/chat/message.tsx#AgentMessage.canRespond",
+   "title": "`canRespond` passes through 5 components that never use it",
+   "at": "integrations/eve/template/apps/web/components/chat/message.tsx:50",
+   "notes": [
+    "integrations/eve/template/apps/web/components/chat/message.tsx:50: AgentMessage only hands `canRespond` down",
+    "integrations/eve/template/apps/web/components/chat/message.tsx:86: AgentMessageParts only hands `canRespond` down",
+    "integrations/eve/template/apps/web/components/chat/message.tsx:379: ToolGroup only hands `canRespond` down",
+    "integrations/eve/template/apps/web/components/chat/message.tsx:442: ToolCallItem only hands `canRespond` down",
+    "integrations/eve/template/apps/web/components/chat/message.tsx:463: ToolDetails only hands `canRespond` down"
+   ],
+   "body": [
+    "AgentMessage ━▶ AgentMessageParts ━▶ ToolGroup ━▶ ToolCallItem ━▶ ToolDetails ━▶ InteractionActions"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "integrations/eve/template/apps/web/components/chat/message.tsx#AgentMessage.onAnswers",
+   "title": "`onAnswers` passes through 5 components that never use it",
+   "at": "integrations/eve/template/apps/web/components/chat/message.tsx:53",
+   "notes": [
+    "integrations/eve/template/apps/web/components/chat/message.tsx:53: AgentMessage only hands `onAnswers` down",
+    "integrations/eve/template/apps/web/components/chat/message.tsx:88: AgentMessageParts only hands `onAnswers` down",
+    "integrations/eve/template/apps/web/components/chat/message.tsx:381: ToolGroup only hands `onAnswers` down",
+    "integrations/eve/template/apps/web/components/chat/message.tsx:442: ToolCallItem only hands `onAnswers` down",
+    "integrations/eve/template/apps/web/components/chat/message.tsx:463: ToolDetails only hands `onAnswers` down"
+   ],
+   "body": [
+    "AgentMessage ━▶ AgentMessageParts ━▶ ToolGroup ━▶ ToolCallItem ━▶ ToolDetails ━▶ InteractionActions"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/ui/my-work/src/components/request-detail.tsx#RequestDetail.onOpenFocus",
+   "title": "`onOpenFocus` passes through 3 components that never use it",
+   "at": "src/ui/my-work/src/components/request-detail.tsx:537",
+   "notes": [
+    "src/ui/my-work/src/components/request-detail.tsx:537: RequestDetail only hands `onOpenFocus` down",
+    "src/ui/my-work/src/components/request-detail.tsx:663: LoadedRequestDetail only hands `onOpenFocus` down",
+    "src/ui/my-work/src/components/request-detail.tsx:510: FocusAreaRow only hands `onOpenFocus` down"
+   ],
+   "body": [
+    "RequestDetail ━▶ LoadedRequestDetail ━▶ FocusAreaRow ━▶ FocusAreaChip"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/ui/my-work/src/pages/my-work.tsx#ByAgentView.onOpen",
+   "title": "`onOpen` passes through 4 components that never use it",
+   "at": "src/ui/my-work/src/pages/my-work.tsx:852",
+   "notes": [
+    "src/ui/my-work/src/pages/my-work.tsx:852: ByAgentView only hands `onOpen` down",
+    "src/ui/my-work/src/pages/my-work.tsx:808: IdleAgentCards only hands `onOpen` down",
+    "src/ui/my-work/src/pages/my-work.tsx:780: AgentCard only hands `onOpen` down",
+    "src/ui/my-work/src/pages/my-work.tsx:742: SubagentsFold only hands `onOpen` down"
+   ],
+   "body": [
+    "ByAgentView ━▶ IdleAgentCards ━▶ AgentCard ━▶ SubagentsFold ━▶ RequestRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/ui/my-work/src/pages/my-work.tsx#MyWork.onOpenFocus",
+   "title": "`onOpenFocus` passes through 4 components that never use it",
+   "at": "src/ui/my-work/src/pages/my-work.tsx:1086",
+   "notes": [
+    "src/ui/my-work/src/pages/my-work.tsx:1086: MyWork only hands `onOpenFocus` down",
+    "src/ui/my-work/src/pages/my-work.tsx:420: CardsView only hands `onOpenFocus` down",
+    "src/ui/my-work/src/pages/my-work.tsx:386: CardCell only hands `onOpenFocus` down",
+    "src/ui/my-work/src/components/request-card.tsx:389: RequestCard only hands `onOpenFocus` down"
+   ],
+   "body": [
+    "MyWork ━▶ CardsView ━▶ CardCell ━▶ RequestCard ━▶ FocusAreaChip"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/ui/my-work/src/pages/my-work.tsx#MyWork.onReply",
+   "title": "`onReply` passes through 3 components that never use it",
+   "at": "src/ui/my-work/src/pages/my-work.tsx:1044",
+   "notes": [
+    "src/ui/my-work/src/pages/my-work.tsx:1044: MyWork only hands `onReply` down",
+    "src/ui/my-work/src/components/focus-main-card.tsx:182: FocusMainCard only hands `onReply` down",
+    "src/ui/my-work/src/components/focus-main-card.tsx:104: MainRequest only hands `onReply` down"
+   ],
+   "body": [
+    "MyWork ━▶ FocusMainCard ━▶ MainRequest ━▶ ReplyActions"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "src/services/worker-service.ts#WorkerService ~ src/services/worker/events/SessionEventBroadcaster.ts#SessionEventBroadcaster",
+   "title": "`SessionEventBroadcaster` and `WorkerService` know each other",
+   "at": "src/services/worker/events/SessionEventBroadcaster.ts:50",
+   "notes": [
+    "src/services/worker/events/SessionEventBroadcaster.ts:50: SessionEventBroadcaster uses WorkerService",
+    "src/services/worker-service.ts:429: WorkerService uses SessionEventBroadcaster"
+   ],
+   "body": [
+    "SessionEventBroadcaster (src/services/worker/events/SessionEventBroadcaster.ts) ◀━━▶ WorkerService (src/services/worker-service.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "src/services/worker-service.ts#WorkerService ~ src/services/worker/http/routes/SessionRoutes.ts#SessionRoutes",
+   "title": "`SessionRoutes` and `WorkerService` know each other",
+   "at": "src/services/worker/http/routes/SessionRoutes.ts:159",
+   "notes": [
+    "src/services/worker/http/routes/SessionRoutes.ts:159: SessionRoutes uses WorkerService",
+    "src/services/worker-service.ts:607: WorkerService uses SessionRoutes"
+   ],
+   "body": [
+    "SessionRoutes (src/services/worker/http/routes/SessionRoutes.ts) ◀━━▶ WorkerService (src/services/worker-service.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/services/work-view",
+   "title": "`src/services/work-view/` is wide: it holds 44 files and directories, more than 40",
+   "at": "src/services/work-view/SharedWorkSync.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/services/worker",
+   "title": "`src/services/worker/` is wide: it holds 50 files and directories, more than 40",
+   "at": "src/services/worker/ClaudeProvider.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/shared",
+   "title": "`src/shared/` is wide: it holds 134 files and directories, more than 40",
+   "at": "src/shared/EnvManager.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/ui/my-work/src/live",
+   "title": "`src/ui/my-work/src/live/` is wide: it holds 43 files and directories, more than 40",
+   "at": "src/ui/my-work/src/live/agent-board.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "src/services/worker/http/routes/SessionRoutes.ts#SessionRoutes",
+   "title": "`SessionRoutes` depends on 10 collaborators, more than 9",
+   "at": "src/services/worker/http/routes/SessionRoutes.ts:100",
+   "notes": [],
+   "body": [
+    "SessionRoutes ━▶ SessionManager, DatabaseManager, ClaudeProvider, GeminiProvider, OpenRouterProvider, SessionEventBroadcaster, WorkerService, SessionCompletionHandler, CodexProvider, OpenAICompatProvider"
+   ],
+   "status": "new"
+  }
+ ]
+}

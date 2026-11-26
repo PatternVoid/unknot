@@ -1,0 +1,135 @@
+{
+ "repo": "waooAI/waoowaoo",
+ "stars": 14988,
+ "sizeKb": 12630,
+ "created": "2026-01-22",
+ "pushed": "2026-09-21",
+ "desc": "首家工业级全流程 AI 影视生产平台。Industry-first professional AI Agent platform for controllable film & video production. From shorts to live-action with H",
+ "measuredAt": "2026-11-26T08:44:05.169Z",
+ "commit": "dfec20e32298ed675050329e4a41477024148399",
+ "seconds": 3.8,
+ "files": 917,
+ "findings": [
+  {
+   "rule": "import-cycle",
+   "key": "src/lib/operations/domains/voice/voice-ops.ts <-> src/lib/operations/domains/workspace-resource/generation-ops.ts <-> src/lib/operations/planning.ts <-> src/lib/operations/project-agent.ts <-> src/lib/operations/registry.ts",
+   "title": "5 files import each other",
+   "at": "src/lib/operations/domains/voice/voice-ops.ts",
+   "notes": [
+    "src/lib/operations/domains/voice/voice-ops.ts imports src/lib/operations/planning.ts",
+    "src/lib/operations/planning.ts imports src/lib/operations/registry.ts",
+    "src/lib/operations/registry.ts imports src/lib/operations/project-agent.ts",
+    "src/lib/operations/project-agent.ts imports src/lib/operations/domains/voice/voice-ops.ts"
+   ],
+   "body": [
+    "in the cycle: src/lib/operations/domains/voice/voice-ops.ts, src/lib/operations/domains/workspace-resource/generation-ops.ts, src/lib/operations/planning.ts, src/lib/operations/project-agent.ts, src/lib/operations/registry.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/lib/storage/index.ts <-> src/lib/storage/signed-urls.ts",
+   "title": "2 files import each other",
+   "at": "src/lib/storage/index.ts",
+   "notes": [
+    "src/lib/storage/index.ts imports src/lib/storage/signed-urls.ts",
+    "src/lib/storage/signed-urls.ts imports src/lib/storage/index.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/lib/assistant-runtime/persistence.ts",
+   "title": "`src/lib/assistant-runtime/persistence.ts` is long: it has 1841 lines, more than 1500",
+   "at": "src/lib/assistant-runtime/persistence.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/lib/operations/domains/workspace-resource/generation-ops.ts",
+   "title": "`src/lib/operations/domains/workspace-resource/generation-ops.ts` is long: it has 1654 lines, more than 1500",
+   "at": "src/lib/operations/domains/workspace-resource/generation-ops.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/components <-> src/editions/self-hosted <-> src/lib/agent-turn <-> src/lib/ai-exec <-> src/lib/ai-providers <-> src/lib/ai-providers/fal <-> src/lib/ai-providers/openai <-> src/lib/ai-providers/openrouter <-> src/lib/ai-providers/shared <-> src/lib/ai-registry <-> src/lib/asset-generation <-> src/lib/auth <-> src/lib/billing <-> src/lib/deployment <-> src/lib/edition/current <-> src/lib/errors <-> src/lib/home <-> src/lib/llm-observe <-> src/lib/media <-> src/lib/operations <-> src/lib/platform-models <-> src/lib/project-agent/media-attachments <-> src/lib/project-agent/text-attachments <-> src/lib/retry <-> src/lib/sse <-> src/lib/storage <-> src/lib/task <-> src/lib/temporal <-> src/lib/temporal/operation-execution <-> src/lib/user-api <-> src/lib/video-compose <-> src/lib/web-search <-> src/lib/workspace-resource",
+   "title": "33 modules import each other; 41 imports go against the layers",
+   "at": "src/editions/self-hosted/server.ts",
+   "notes": [
+    "upward import: src/editions/self-hosted/server.ts -> src/lib/billing/credits.ts",
+    "upward import: src/editions/self-hosted/AuthEntryCard.tsx -> src/components/Navbar.tsx",
+    "upward import: src/editions/self-hosted/AuthEntryCard.tsx -> src/lib/home/default-route.ts",
+    "upward import: src/lib/ai-exec/llm-runtime.ts -> src/lib/billing/runtime-usage.ts",
+    "upward import: src/lib/ai-exec/hosted-web-search.ts -> src/lib/ai-providers/openai/hosted-web-search.ts",
+    "upward import: src/lib/ai-exec/media-result.ts -> src/lib/ai-providers/fal/queue.ts",
+    "upward import: src/lib/ai-exec/session.ts -> src/lib/ai-providers/openrouter/session.ts",
+    "upward import: src/lib/ai-providers/manifests.ts -> src/lib/edition/current/ai.ts",
+    "upward import: src/lib/ai-providers/shared/google-image-helpers.ts -> src/lib/media/outbound-image.ts",
+    "upward import: src/lib/ai-registry/pricing-retail.ts -> src/lib/billing/credits.ts",
+    "upward import: src/lib/ai-registry/pricing-retail.ts -> src/lib/edition/current/server.ts",
+    "upward import: src/lib/asset-generation/asset-image-format.ts -> src/lib/workspace-resource/schema-registry.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/lib/ai-registry ◀ src/lib/platform-models ◀ src/lib/errors ◀ src/lib/project-agent/text-attachments ◀ src/lib/retry ◀ src/lib/sse ◀ src/lib/ai-providers/shared ◀ src/lib/deployment ◀ src/lib/storage ◀ src/lib/task ◀ src/lib/llm-observe ◀ src/lib/temporal ◀ src/lib/temporal/operation-execution ◀ src/lib/agent-turn ◀ src/lib/ai-providers ◀ src/editions/self-hosted ◀ src/lib/edition/current ◀ src/lib/auth ◀ src/lib/ai-exec ◀ src/lib/ai-providers/fal ◀ src/lib/video-compose ◀ src/lib/media ◀ src/lib/web-search ◀ src/lib/ai-providers/openai ◀ src/lib/asset-generation ◀ src/lib/project-agent/media-attachments ◀ src/lib/workspace-resource ◀ src/lib/billing ◀ src/lib/user-api ◀ src/lib/ai-providers/openrouter ◀ src/lib/home ◀ src/components ◀ src/lib/operations"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/components/media <-> src/components/ui",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "src/components/media/MediaGenerationLoading.tsx",
+   "notes": [
+    "upward import: src/components/media/MediaGenerationLoading.tsx -> src/components/ui/BrandLoading.tsx"
+   ],
+   "body": [
+    "layers, lowest first: src/components/media ◀ src/components/ui"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/lib/assistant-runtime <-> src/lib/codex-model-gateway <-> src/lib/wao-mcp",
+   "title": "3 modules import each other; 2 imports go against the layers",
+   "at": "src/lib/assistant-runtime/runtime-access.ts",
+   "notes": [
+    "upward import: src/lib/assistant-runtime/runtime-access.ts -> src/lib/codex-model-gateway/index.ts",
+    "upward import: src/lib/wao-mcp/http-transport.ts -> src/lib/assistant-runtime/capability-turn.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/lib/wao-mcp ◀ src/lib/assistant-runtime ◀ src/lib/codex-model-gateway"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "src/app/api/user/security/route.ts",
+   "title": "`src/app/api/user/security/route.ts` has 3 functions that only pass their arguments on",
+   "at": "src/app/api/user/security/route.ts:5",
+   "notes": [
+    "src/app/api/user/security/route.ts:5: GET ━▶ editionRouteHandlers.userSecurityGet (src/lib/edition/contracts/routes.ts)",
+    "src/app/api/user/security/route.ts:9: POST ━▶ editionRouteHandlers.userSecurityPost (src/lib/edition/contracts/routes.ts)",
+    "src/app/api/user/security/route.ts:13: PATCH ━▶ editionRouteHandlers.userSecurityPatch (src/lib/edition/contracts/routes.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/lib",
+   "title": "`src/lib/` is wide: it holds 83 files and directories, more than 40",
+   "at": "src/lib/api-auth.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

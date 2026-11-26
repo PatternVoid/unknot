@@ -1,0 +1,767 @@
+{
+ "repo": "Kilo-Org/kilocode",
+ "stars": 28132,
+ "sizeKb": 844848,
+ "created": "2025-03-10",
+ "pushed": "2026-11-26",
+ "desc": "Kilo is the all-in-one agentic engineering platform. Build, ship, and iterate faster with the most popular open source coding agent.",
+ "measuredAt": "2026-11-26T08:31:10.351Z",
+ "commit": "b12e612bd3ad9c4073ea57caaf0197fad7f98d63",
+ "seconds": 34.2,
+ "files": 4125,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "packages/effect-drizzle-sqlite/src/sqlite-core/effect/db.ts#SQLiteEffectDatabase.$cache",
+   "title": "`SQLiteEffectDatabase.$cache` is changed outside `SQLiteEffectDatabase`: 1 file in 1 module",
+   "at": "packages/effect-drizzle-sqlite/src/sqlite-core/effect/db.ts:107",
+   "notes": [
+    "packages/effect-drizzle-sqlite/src/effect-sqlite/driver.ts:67"
+   ],
+   "body": [
+    "SQLiteEffectDatabase.$cache ◀━ packages/effect-drizzle-sqlite/src/effect-sqlite",
+    "kept: query"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/effect-drizzle-sqlite/src/sqlite-core/effect/session.ts#SQLiteEffectPreparedQuery.joinsNotNullableMap",
+   "title": "`SQLiteEffectPreparedQuery.joinsNotNullableMap` is changed outside `SQLiteEffectPreparedQuery`: 1 file in 1 module",
+   "at": "packages/effect-drizzle-sqlite/src/sqlite-core/effect/session.ts:45",
+   "notes": [
+    "packages/effect-drizzle-sqlite/src/sqlite-core/effect/select.ts:238"
+   ],
+   "body": [
+    "SQLiteEffectPreparedQuery.joinsNotNullableMap ◀━ packages/effect-drizzle-sqlite/src/sqlite-core/effect"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/kilo-vscode/src/agent-manager/project/context.ts#ProjectContext.report",
+   "title": "`ProjectContext.report` is changed outside `ProjectContext`: 1 file in 1 module",
+   "at": "packages/kilo-vscode/src/agent-manager/project/context.ts:78",
+   "notes": [
+    "packages/kilo-vscode/src/agent-manager/project/init.ts:148"
+   ],
+   "body": [
+    "ProjectContext.report ◀━ packages/kilo-vscode/src/agent-manager/project"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/src/event.ts <-> packages/core/src/kilocode/event-batch.ts",
+   "title": "2 files import each other",
+   "at": "packages/core/src/event.ts",
+   "notes": [
+    "packages/core/src/event.ts imports packages/core/src/kilocode/event-batch.ts",
+    "packages/core/src/kilocode/event-batch.ts imports packages/core/src/event.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/src/filesystem.ts <-> packages/core/src/filesystem/search.ts",
+   "title": "2 files import each other",
+   "at": "packages/core/src/filesystem.ts",
+   "notes": [
+    "packages/core/src/filesystem.ts imports packages/core/src/filesystem/search.ts",
+    "packages/core/src/filesystem/search.ts imports packages/core/src/filesystem.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/src/plugin.ts <-> packages/core/src/plugin/host.ts",
+   "title": "2 files import each other",
+   "at": "packages/core/src/plugin.ts",
+   "notes": [
+    "packages/core/src/plugin.ts imports packages/core/src/plugin/host.ts",
+    "packages/core/src/plugin/host.ts imports packages/core/src/plugin.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/src/project/copy-strategies.ts <-> packages/core/src/project/copy.ts",
+   "title": "2 files import each other",
+   "at": "packages/core/src/project/copy-strategies.ts",
+   "notes": [
+    "packages/core/src/project/copy-strategies.ts imports packages/core/src/project/copy.ts",
+    "packages/core/src/project/copy.ts imports packages/core/src/project/copy-strategies.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/tui/src/component/dialog-model.tsx <-> packages/tui/src/component/dialog-provider.tsx",
+   "title": "2 files import each other",
+   "at": "packages/tui/src/component/dialog-model.tsx",
+   "notes": [
+    "packages/tui/src/component/dialog-model.tsx imports packages/tui/src/component/dialog-provider.tsx",
+    "packages/tui/src/component/dialog-provider.tsx imports packages/tui/src/component/dialog-model.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/client/src/generated/types.ts",
+   "title": "`packages/client/src/generated/types.ts` is long: it has 2775 lines, more than 1500",
+   "at": "packages/client/src/generated/types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/codemode/src/interpreter/runtime.ts",
+   "title": "`packages/codemode/src/interpreter/runtime.ts` is long: it has 3356 lines, more than 1500",
+   "at": "packages/codemode/src/interpreter/runtime.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/kilo-ui/src/components/message-part.tsx",
+   "title": "`packages/kilo-ui/src/components/message-part.tsx` is long: it has 3266 lines, more than 1500",
+   "at": "packages/kilo-ui/src/components/message-part.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/kilo-vscode/src/agent-manager/AgentManagerProvider.ts",
+   "title": "`packages/kilo-vscode/src/agent-manager/AgentManagerProvider.ts` is long: it has 1877 lines, more than 1500",
+   "at": "packages/kilo-vscode/src/agent-manager/AgentManagerProvider.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/kilo-vscode/src/agent-manager/WorktreeManager.ts",
+   "title": "`packages/kilo-vscode/src/agent-manager/WorktreeManager.ts` is long: it has 1532 lines, more than 1500",
+   "at": "packages/kilo-vscode/src/agent-manager/WorktreeManager.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/kilo-vscode/src/KiloProvider.ts",
+   "title": "`packages/kilo-vscode/src/KiloProvider.ts` is long: it has 6408 lines, more than 1500",
+   "at": "packages/kilo-vscode/src/KiloProvider.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/kilo-vscode/webview-ui/agent-manager/AgentManagerApp.tsx",
+   "title": "`packages/kilo-vscode/webview-ui/agent-manager/AgentManagerApp.tsx` is long: it has 2546 lines, more than 1500",
+   "at": "packages/kilo-vscode/webview-ui/agent-manager/AgentManagerApp.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/kilo-vscode/webview-ui/src/components/chat/PromptInput.tsx",
+   "title": "`packages/kilo-vscode/webview-ui/src/components/chat/PromptInput.tsx` is long: it has 2480 lines, more than 1500",
+   "at": "packages/kilo-vscode/webview-ui/src/components/chat/PromptInput.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/kilo-vscode/webview-ui/src/context/session.tsx",
+   "title": "`packages/kilo-vscode/webview-ui/src/context/session.tsx` is long: it has 3100 lines, more than 1500",
+   "at": "packages/kilo-vscode/webview-ui/src/context/session.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/kilo-vscode/webview-ui/src/types/messages/extension-messages.ts",
+   "title": "`packages/kilo-vscode/webview-ui/src/types/messages/extension-messages.ts` is long: it has 1718 lines, more than 1500",
+   "at": "packages/kilo-vscode/webview-ui/src/types/messages/extension-messages.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/kilo-vscode/webview-ui/src/types/messages/webview-messages.ts",
+   "title": "`packages/kilo-vscode/webview-ui/src/types/messages/webview-messages.ts` is long: it has 1665 lines, more than 1500",
+   "at": "packages/kilo-vscode/webview-ui/src/types/messages/webview-messages.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/opencode/src/cli/cmd/github.handler.ts",
+   "title": "`packages/opencode/src/cli/cmd/github.handler.ts` is long: it has 1567 lines, more than 1500",
+   "at": "packages/opencode/src/cli/cmd/github.handler.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/opencode/src/kilo-sessions/kilo-sessions.ts",
+   "title": "`packages/opencode/src/kilo-sessions/kilo-sessions.ts` is long: it has 1999 lines, more than 1500",
+   "at": "packages/opencode/src/kilo-sessions/kilo-sessions.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/opencode/src/lsp/server.ts",
+   "title": "`packages/opencode/src/lsp/server.ts` is long: it has 1778 lines, more than 1500",
+   "at": "packages/opencode/src/lsp/server.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/opencode/src/provider/provider.ts",
+   "title": "`packages/opencode/src/provider/provider.ts` is long: it has 1914 lines, more than 1500",
+   "at": "packages/opencode/src/provider/provider.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/opencode/src/provider/transform.ts",
+   "title": "`packages/opencode/src/provider/transform.ts` is long: it has 1681 lines, more than 1500",
+   "at": "packages/opencode/src/provider/transform.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/opencode/src/session/prompt.ts",
+   "title": "`packages/opencode/src/session/prompt.ts` is long: it has 2528 lines, more than 1500",
+   "at": "packages/opencode/src/session/prompt.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/sdk/js/src/gen/types.gen.ts",
+   "title": "`packages/sdk/js/src/gen/types.gen.ts` is long: it has 2671 lines, more than 1500",
+   "at": "packages/sdk/js/src/gen/types.gen.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/sdk/js/src/v2/gen/sdk.gen.ts",
+   "title": "`packages/sdk/js/src/v2/gen/sdk.gen.ts` is long: it has 11248 lines, more than 1500",
+   "at": "packages/sdk/js/src/v2/gen/sdk.gen.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/sdk/js/src/v2/gen/types.gen.ts",
+   "title": "`packages/sdk/js/src/v2/gen/types.gen.ts` is long: it has 18435 lines, more than 1500",
+   "at": "packages/sdk/js/src/v2/gen/types.gen.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/session-ui/src/components/message-part.tsx",
+   "title": "`packages/session-ui/src/components/message-part.tsx` is long: it has 2414 lines, more than 1500",
+   "at": "packages/session-ui/src/components/message-part.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/tui/src/component/prompt/index.tsx",
+   "title": "`packages/tui/src/component/prompt/index.tsx` is long: it has 1908 lines, more than 1500",
+   "at": "packages/tui/src/component/prompt/index.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/tui/src/routes/session/index.tsx",
+   "title": "`packages/tui/src/routes/session/index.tsx` is long: it has 2891 lines, more than 1500",
+   "at": "packages/tui/src/routes/session/index.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ui/src/components/message-part.tsx",
+   "title": "`packages/ui/src/components/message-part.tsx` is long: it has 2265 lines, more than 1500",
+   "at": "packages/ui/src/components/message-part.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/codemode/src/interpreter <-> packages/codemode/src/stdlib",
+   "title": "2 modules import each other; 9 imports go against the layers",
+   "at": "packages/codemode/src/stdlib/value.ts",
+   "notes": [
+    "upward import: packages/codemode/src/stdlib/value.ts -> packages/codemode/src/interpreter/model.ts",
+    "upward import: packages/codemode/src/stdlib/date.ts -> packages/codemode/src/interpreter/model.ts",
+    "upward import: packages/codemode/src/stdlib/json.ts -> packages/codemode/src/interpreter/model.ts",
+    "upward import: packages/codemode/src/stdlib/math.ts -> packages/codemode/src/interpreter/model.ts",
+    "upward import: packages/codemode/src/stdlib/number.ts -> packages/codemode/src/interpreter/model.ts",
+    "upward import: packages/codemode/src/stdlib/object.ts -> packages/codemode/src/interpreter/model.ts",
+    "upward import: packages/codemode/src/stdlib/regexp.ts -> packages/codemode/src/interpreter/model.ts",
+    "upward import: packages/codemode/src/stdlib/string.ts -> packages/codemode/src/interpreter/model.ts",
+    "upward import: packages/codemode/src/stdlib/url.ts -> packages/codemode/src/interpreter/model.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/codemode/src/stdlib ◀ packages/codemode/src/interpreter"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/core/src/config/plugin <-> packages/core/src/plugin",
+   "title": "2 modules import each other; 6 imports go against the layers",
+   "at": "packages/core/src/plugin/internal.ts",
+   "notes": [
+    "upward import: packages/core/src/plugin/internal.ts -> packages/core/src/config/plugin/agent.ts",
+    "upward import: packages/core/src/plugin/internal.ts -> packages/core/src/config/plugin/command.ts",
+    "upward import: packages/core/src/plugin/internal.ts -> packages/core/src/config/plugin/external.ts",
+    "upward import: packages/core/src/plugin/internal.ts -> packages/core/src/config/plugin/provider.ts",
+    "upward import: packages/core/src/plugin/internal.ts -> packages/core/src/config/plugin/reference.ts",
+    "upward import: packages/core/src/plugin/internal.ts -> packages/core/src/config/plugin/skill.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/core/src/plugin ◀ packages/core/src/config/plugin"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/core/src/control-plane <-> packages/core/src/kilocode/session <-> packages/core/src/session",
+   "title": "3 modules import each other; 3 imports go against the layers",
+   "at": "packages/core/src/session/projector.ts",
+   "notes": [
+    "upward import: packages/core/src/session/projector.ts -> packages/core/src/control-plane/workspace.sql.ts",
+    "upward import: packages/core/src/kilocode/session/prompt-promoted.ts -> packages/core/src/session/event.ts",
+    "upward import: packages/core/src/kilocode/session/prompt-promoted.ts -> packages/core/src/session/input.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/core/src/kilocode/session ◀ packages/core/src/session ◀ packages/core/src/control-plane"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/kilo-gateway/src/api <-> packages/kilo-gateway/src/auth",
+   "title": "2 modules import each other; 2 imports go against the layers",
+   "at": "packages/kilo-gateway/src/api/url.ts",
+   "notes": [
+    "upward import: packages/kilo-gateway/src/api/url.ts -> packages/kilo-gateway/src/auth/token.ts",
+    "upward import: packages/kilo-gateway/src/api/models.ts -> packages/kilo-gateway/src/auth/token.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/kilo-gateway/src/api ◀ packages/kilo-gateway/src/auth"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/kilo-memory/src/capture <-> packages/kilo-memory/src/recall <-> packages/kilo-memory/src/storage",
+   "title": "3 modules import each other; 6 imports go against the layers",
+   "at": "packages/kilo-memory/src/storage/sessions.ts",
+   "notes": [
+    "upward import: packages/kilo-memory/src/storage/sessions.ts -> packages/kilo-memory/src/capture/redact.ts",
+    "upward import: packages/kilo-memory/src/storage/sources.ts -> packages/kilo-memory/src/recall/topics.ts",
+    "upward import: packages/kilo-memory/src/storage/state.ts -> packages/kilo-memory/src/recall/topics.ts",
+    "upward import: packages/kilo-memory/src/recall/shared.ts -> packages/kilo-memory/src/capture/redact.ts",
+    "upward import: packages/kilo-memory/src/recall/indexer.ts -> packages/kilo-memory/src/capture/digest.ts",
+    "upward import: packages/kilo-memory/src/recall/recall.ts -> packages/kilo-memory/src/capture/digest.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/kilo-memory/src/storage ◀ packages/kilo-memory/src/recall ◀ packages/kilo-memory/src/capture"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/kilo-vscode/src/agent-manager <-> packages/kilo-vscode/src/agent-manager/pr <-> packages/kilo-vscode/src/diff <-> packages/kilo-vscode/src/diff/shared <-> packages/kilo-vscode/src/diff/sources <-> packages/kilo-vscode/src/kilo-provider <-> packages/kilo-vscode/webview-ui/agent-manager <-> packages/kilo-vscode/webview-ui/agent-manager/pr <-> packages/kilo-vscode/webview-ui/diff-viewer <-> packages/kilo-vscode/webview-ui/documents <-> packages/kilo-vscode/webview-ui/src/components/chat <-> packages/kilo-vscode/webview-ui/src/components/chat/goal <-> packages/kilo-vscode/webview-ui/src/components/history <-> packages/kilo-vscode/webview-ui/src/components/settings <-> packages/kilo-vscode/webview-ui/src/components/shared <-> packages/kilo-vscode/webview-ui/src/components/speech-to-text <-> packages/kilo-vscode/webview-ui/src/context <-> packages/kilo-vscode/webview-ui/src/hooks <-> packages/kilo-vscode/webview-ui/src/utils",
+   "title": "19 modules import each other; 37 imports go against the layers",
+   "at": "packages/kilo-vscode/src/agent-manager/worktree-diff-controller.ts",
+   "notes": [
+    "upward import: packages/kilo-vscode/src/agent-manager/worktree-diff-controller.ts -> packages/kilo-vscode/src/diff/SourceController.ts",
+    "upward import: packages/kilo-vscode/src/agent-manager/AgentManagerProvider.ts -> packages/kilo-vscode/src/diff/sources/catalog.ts",
+    "upward import: packages/kilo-vscode/src/diff/shared/target.ts -> packages/kilo-vscode/src/agent-manager/local-diff.ts",
+    "upward import: packages/kilo-vscode/webview-ui/agent-manager/AgentManagerApp.tsx -> packages/kilo-vscode/webview-ui/documents/state.ts",
+    "upward import: packages/kilo-vscode/webview-ui/diff-viewer/VirtualDiffView.tsx -> packages/kilo-vscode/webview-ui/agent-manager/edit-preview.ts",
+    "upward import: packages/kilo-vscode/webview-ui/diff-viewer/review-annotation-speech.tsx -> packages/kilo-vscode/webview-ui/src/components/chat/prompt-input-utils.ts",
+    "upward import: packages/kilo-vscode/webview-ui/src/components/chat/ErrorDisplay.tsx -> packages/kilo-vscode/webview-ui/src/components/settings/ProviderConnectDialog.tsx",
+    "upward import: packages/kilo-vscode/webview-ui/src/hooks/usePasteCollapse.ts -> packages/kilo-vscode/webview-ui/src/components/chat/prompt-input-utils.ts",
+    "upward import: packages/kilo-vscode/webview-ui/src/context/session-utils.ts -> packages/kilo-vscode/src/kilo-provider/task-session.ts",
+    "upward import: packages/kilo-vscode/webview-ui/src/context/session.tsx -> packages/kilo-vscode/src/kilo-provider/command-completion.ts",
+    "upward import: packages/kilo-vscode/webview-ui/src/context/provider-base.tsx -> packages/kilo-vscode/webview-ui/src/components/speech-to-text/SpeechToTextPrewarm.tsx",
+    "upward import: packages/kilo-vscode/webview-ui/src/context/speech-to-text-models.tsx -> packages/kilo-vscode/webview-ui/src/components/speech-to-text/availability.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/kilo-vscode/webview-ui/src/context ◀ packages/kilo-vscode/webview-ui/src/components/speech-to-text ◀ packages/kilo-vscode/webview-ui/src/utils ◀ packages/kilo-vscode/webview-ui/src/components/chat/goal ◀ packages/kilo-vscode/webview-ui/src/components/shared ◀ packages/kilo-vscode/src/diff/shared ◀ packages/kilo-vscode/webview-ui/diff-viewer ◀ packages/kilo-vscode/webview-ui/agent-manager/pr ◀ packages/kilo-vscode/src/agent-manager/pr ◀ packages/kilo-vscode/webview-ui/src/hooks ◀ packages/kilo-vscode/webview-ui/src/components/chat ◀ packages/kilo-vscode/webview-ui/src/components/history ◀ packages/kilo-vscode/src/agent-manager ◀ packages/kilo-vscode/src/diff/sources ◀ packages/kilo-vscode/src/kilo-provider ◀ packages/kilo-vscode/src/diff ◀ packages/kilo-vscode/webview-ui/agent-manager ◀ packages/kilo-vscode/webview-ui/documents ◀ packages/kilo-vscode/webview-ui/src/components/settings"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/kilo-vscode/src/agent-manager/pool <-> packages/kilo-vscode/src/agent-manager/project",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/kilo-vscode/src/agent-manager/pool/home.ts",
+   "notes": [
+    "upward import: packages/kilo-vscode/src/agent-manager/pool/home.ts -> packages/kilo-vscode/src/agent-manager/project/paths.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/kilo-vscode/src/agent-manager/pool ◀ packages/kilo-vscode/src/agent-manager/project"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/llm/src/protocols <-> packages/llm/src/route <-> packages/llm/src/route/transport",
+   "title": "3 modules import each other; 4 imports go against the layers",
+   "at": "packages/llm/src/route/transport/http.ts",
+   "notes": [
+    "upward import: packages/llm/src/route/transport/http.ts -> packages/llm/src/protocols/shared.ts",
+    "upward import: packages/llm/src/route/endpoint.ts -> packages/llm/src/protocols/shared.ts",
+    "upward import: packages/llm/src/route/framing.ts -> packages/llm/src/protocols/shared.ts",
+    "upward import: packages/llm/src/route/client.ts -> packages/llm/src/protocols/shared.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/llm/src/route ◀ packages/llm/src/route/transport ◀ packages/llm/src/protocols"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/opencode/src/agent <-> packages/opencode/src/cli/cmd <-> packages/opencode/src/cli/cmd/debug <-> packages/opencode/src/command <-> packages/opencode/src/kilocode <-> packages/opencode/src/mcp <-> packages/opencode/src/session <-> packages/opencode/src/skill",
+   "title": "8 modules import each other; 8 imports go against the layers",
+   "at": "packages/opencode/src/kilocode/commands.ts",
+   "notes": [
+    "upward import: packages/opencode/src/kilocode/commands.ts -> packages/opencode/src/cli/cmd/debug/index.ts",
+    "upward import: packages/opencode/src/cli/cmd/mcp.ts -> packages/opencode/src/mcp/index.ts",
+    "upward import: packages/opencode/src/cli/cmd/mcp.ts -> packages/opencode/src/mcp/auth.ts",
+    "upward import: packages/opencode/src/cli/cmd/mcp.ts -> packages/opencode/src/mcp/oauth-provider.ts",
+    "upward import: packages/opencode/src/cli/cmd/export.ts -> packages/opencode/src/session/schema.ts",
+    "upward import: packages/opencode/src/cli/cmd/github.handler.ts -> packages/opencode/src/session/schema.ts",
+    "upward import: packages/opencode/src/cli/cmd/github.handler.ts -> packages/opencode/src/session/message-v2.ts",
+    "upward import: packages/opencode/src/cli/cmd/session.ts -> packages/opencode/src/session/schema.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/opencode/src/cli/cmd ◀ packages/opencode/src/kilocode ◀ packages/opencode/src/mcp ◀ packages/opencode/src/skill ◀ packages/opencode/src/agent ◀ packages/opencode/src/command ◀ packages/opencode/src/session ◀ packages/opencode/src/cli/cmd/debug"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/opencode/src/kilocode/agent <-> packages/opencode/src/kilocode/suggestion <-> packages/opencode/src/kilocode/tool <-> packages/opencode/src/tool",
+   "title": "4 modules import each other; 7 imports go against the layers",
+   "at": "packages/opencode/src/kilocode/suggestion/tool.ts",
+   "notes": [
+    "upward import: packages/opencode/src/kilocode/suggestion/tool.ts -> packages/opencode/src/tool/tool.ts",
+    "upward import: packages/opencode/src/kilocode/tool/task.ts -> packages/opencode/src/kilocode/agent/index.ts",
+    "upward import: packages/opencode/src/kilocode/tool/chart.ts -> packages/opencode/src/tool/tool.ts",
+    "upward import: packages/opencode/src/kilocode/tool/generate-image.ts -> packages/opencode/src/tool/tool.ts",
+    "upward import: packages/opencode/src/kilocode/tool/generate-image.ts -> packages/opencode/src/tool/external-directory.ts",
+    "upward import: packages/opencode/src/kilocode/tool/registry.ts -> packages/opencode/src/tool/recall.ts",
+    "upward import: packages/opencode/src/kilocode/tool/registry.ts -> packages/opencode/src/tool/tool.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/opencode/src/kilocode/tool ◀ packages/opencode/src/kilocode/suggestion ◀ packages/opencode/src/tool ◀ packages/opencode/src/kilocode/agent"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/session-ui/src/components <-> packages/session-ui/src/pierre <-> packages/session-ui/src/v2/components",
+   "title": "3 modules import each other; 3 imports go against the layers",
+   "at": "packages/session-ui/src/pierre/index.ts",
+   "notes": [
+    "upward import: packages/session-ui/src/pierre/index.ts -> packages/session-ui/src/components/line-comment-styles.ts",
+    "upward import: packages/session-ui/src/v2/components/line-comment-annotations-v2.tsx -> packages/session-ui/src/components/line-comment-annotations.tsx",
+    "upward import: packages/session-ui/src/v2/components/session-review-file-preview-v2.tsx -> packages/session-ui/src/components/session-diff.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/session-ui/src/pierre ◀ packages/session-ui/src/v2/components ◀ packages/session-ui/src/components"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/tui/src/component <-> packages/tui/src/context <-> packages/tui/src/kilocode <-> packages/tui/src/ui",
+   "title": "4 modules import each other; 6 imports go against the layers",
+   "at": "packages/tui/src/ui/dialog-prompt.tsx",
+   "notes": [
+    "upward import: packages/tui/src/ui/dialog-prompt.tsx -> packages/tui/src/component/spinner.tsx",
+    "upward import: packages/tui/src/context/local.tsx -> packages/tui/src/ui/toast.tsx",
+    "upward import: packages/tui/src/context/sync.tsx -> packages/tui/src/ui/toast.tsx",
+    "upward import: packages/tui/src/context/data.tsx -> packages/tui/src/kilocode/hydration.ts",
+    "upward import: packages/tui/src/context/sync.tsx -> packages/tui/src/kilocode/message-order.ts",
+    "upward import: packages/tui/src/context/sync.tsx -> packages/tui/src/kilocode/notices.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/tui/src/context ◀ packages/tui/src/ui ◀ packages/tui/src/kilocode ◀ packages/tui/src/component"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/ui/src/components <-> packages/ui/src/context <-> packages/ui/src/kilocode <-> packages/ui/src/kilocode/mermaid <-> packages/ui/src/pierre",
+   "title": "5 modules import each other; 3 imports go against the layers",
+   "at": "packages/ui/src/components/markdown.tsx",
+   "notes": [
+    "upward import: packages/ui/src/components/markdown.tsx -> packages/ui/src/kilocode/mermaid/markdown-mermaid.ts",
+    "upward import: packages/ui/src/context/marked.tsx -> packages/ui/src/pierre/kilo-diff-theme.ts",
+    "upward import: packages/ui/src/pierre/index.ts -> packages/ui/src/components/line-comment-styles.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/ui/src/context ◀ packages/ui/src/kilocode ◀ packages/ui/src/pierre ◀ packages/ui/src/components ◀ packages/ui/src/kilocode/mermaid"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "script/upstream/transforms <-> script/upstream/utils",
+   "title": "2 modules import each other; 7 imports go against the layers",
+   "at": "script/upstream/utils/upstream.ts",
+   "notes": [
+    "upward import: script/upstream/utils/upstream.ts -> script/upstream/transforms/package-names.ts",
+    "upward import: script/upstream/utils/upstream.ts -> script/upstream/transforms/transform-extensions.ts",
+    "upward import: script/upstream/utils/upstream.ts -> script/upstream/transforms/transform-i18n.ts",
+    "upward import: script/upstream/utils/upstream.ts -> script/upstream/transforms/transform-scripts.ts",
+    "upward import: script/upstream/utils/upstream.ts -> script/upstream/transforms/transform-take-theirs.ts",
+    "upward import: script/upstream/utils/upstream.ts -> script/upstream/transforms/transform-web.ts",
+    "upward import: script/upstream/utils/upstream.ts -> script/upstream/transforms/remove-kilo-web.ts"
+   ],
+   "body": [
+    "layers, lowest first: script/upstream/utils ◀ script/upstream/transforms"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/kilo-vscode/webview-ui/src/components/chat/ChatView.tsx#ChatView.isSessionOpen",
+   "title": "`isSessionOpen` passes through 3 components that never use it",
+   "at": "packages/kilo-vscode/webview-ui/src/components/chat/ChatView.tsx:430",
+   "notes": [
+    "packages/kilo-vscode/webview-ui/src/components/chat/ChatView.tsx:430: ChatView only hands `isSessionOpen` down",
+    "packages/kilo-vscode/webview-ui/src/components/chat/MessageList.tsx:847: MessageList only hands `isSessionOpen` down",
+    "packages/kilo-vscode/webview-ui/src/components/chat/TranscriptRow.tsx:68: TranscriptRowView only hands `isSessionOpen` down"
+   ],
+   "body": [
+    "ChatView ━▶ MessageList ━▶ TranscriptRowView ━▶ VscodeUserMessage"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/kilo-vscode/webview-ui/src/components/chat/ChatView.tsx#ChatView.onSelectSession",
+   "title": "`onSelectSession` passes through 3 components that never use it",
+   "at": "packages/kilo-vscode/webview-ui/src/components/chat/ChatView.tsx:429",
+   "notes": [
+    "packages/kilo-vscode/webview-ui/src/components/chat/ChatView.tsx:429: ChatView only hands `onSelectSession` down",
+    "packages/kilo-vscode/webview-ui/src/components/chat/MessageList.tsx:846: MessageList only hands `onSelectSession` down",
+    "packages/kilo-vscode/webview-ui/src/components/chat/TranscriptRow.tsx:67: TranscriptRowView only hands `onSelectSession` down"
+   ],
+   "body": [
+    "ChatView ━▶ MessageList ━▶ TranscriptRowView ━▶ VscodeUserMessage"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/core/src",
+   "title": "`packages/core/src/` is wide: it holds 84 files and directories, more than 40",
+   "at": "packages/core/src/account.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/core/src/database/migration",
+   "title": "`packages/core/src/database/migration/` is wide: it holds 44 files and directories, more than 40",
+   "at": "packages/core/src/database/migration/20260127222353_familiar_lady_ursula.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/kilo-ui/src/components",
+   "title": "`packages/kilo-ui/src/components/` is wide: it holds 83 files and directories, more than 40",
+   "at": "packages/kilo-ui/src/components/accordion.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/kilo-vscode/src/agent-manager",
+   "title": "`packages/kilo-vscode/src/agent-manager/` is wide: it holds 96 files and directories, more than 40",
+   "at": "packages/kilo-vscode/src/agent-manager/AgentManagerProvider.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/kilo-vscode/src/kilo-provider",
+   "title": "`packages/kilo-vscode/src/kilo-provider/` is wide: it holds 61 files and directories, more than 40",
+   "at": "packages/kilo-vscode/src/kilo-provider/abort.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/kilo-vscode/webview-ui/agent-manager",
+   "title": "`packages/kilo-vscode/webview-ui/agent-manager/` is wide: it holds 107 files and directories, more than 40",
+   "at": "packages/kilo-vscode/webview-ui/agent-manager/AgentManagerApp.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/kilo-vscode/webview-ui/src/components/chat",
+   "title": "`packages/kilo-vscode/webview-ui/src/components/chat/` is wide: it holds 68 files and directories, more than 40",
+   "at": "packages/kilo-vscode/webview-ui/src/components/chat/AgentStack.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/kilo-vscode/webview-ui/src/components/settings",
+   "title": "`packages/kilo-vscode/webview-ui/src/components/settings/` is wide: it holds 48 files and directories, more than 40",
+   "at": "packages/kilo-vscode/webview-ui/src/components/settings/AboutKiloCodeTab.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/kilo-vscode/webview-ui/src/context",
+   "title": "`packages/kilo-vscode/webview-ui/src/context/` is wide: it holds 63 files and directories, more than 40",
+   "at": "packages/kilo-vscode/webview-ui/src/context/abort-state.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/kilo-vscode/webview-ui/src/utils",
+   "title": "`packages/kilo-vscode/webview-ui/src/utils/` is wide: it holds 44 files and directories, more than 40",
+   "at": "packages/kilo-vscode/webview-ui/src/utils/agent-manager-events.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/kilo-web-ui/src/components",
+   "title": "`packages/kilo-web-ui/src/components/` is wide: it holds 89 files and directories, more than 40",
+   "at": "packages/kilo-web-ui/src/components/accordion.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/opencode/src",
+   "title": "`packages/opencode/src/` is wide: it holds 44 files and directories, more than 40",
+   "at": "packages/opencode/src/event-manifest.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/opencode/src/kilocode",
+   "title": "`packages/opencode/src/kilocode/` is wide: it holds 122 files and directories, more than 40",
+   "at": "packages/opencode/src/kilocode/atomic-chat-feature.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/opencode/src/kilocode/session",
+   "title": "`packages/opencode/src/kilocode/session/` is wide: it holds 43 files and directories, more than 40",
+   "at": "packages/opencode/src/kilocode/session/attachment.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/opencode/src/kilocode/tool",
+   "title": "`packages/opencode/src/kilocode/tool/` is wide: it holds 46 files and directories, more than 40",
+   "at": "packages/opencode/src/kilocode/tool/agent-manager-models.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/schema/src",
+   "title": "`packages/schema/src/` is wide: it holds 62 files and directories, more than 40",
+   "at": "packages/schema/src/agent.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/ui/src/components",
+   "title": "`packages/ui/src/components/` is wide: it holds 78 files and directories, more than 40",
+   "at": "packages/ui/src/components/accordion.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/ui/src/i18n",
+   "title": "`packages/ui/src/i18n/` is wide: it holds 62 files and directories, more than 40",
+   "at": "packages/ui/src/i18n/am.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

@@ -1,0 +1,558 @@
+{
+ "repo": "ruvnet/ruflo",
+ "stars": 82436,
+ "sizeKb": 753389,
+ "created": "2025-06-02",
+ "pushed": "2026-11-25",
+ "desc": "🌊 The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conversational AI systems.",
+ "measuredAt": "2026-11-26T08:15:32.067Z",
+ "commit": "48b04dce286a1df4af0411923821cf63399d7c8b",
+ "seconds": 25.2,
+ "files": 2512,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "plugins/ruflo-protector/hooks/engine.ts#Engine.degraded",
+   "title": "`Engine.degraded` is changed outside `Engine`: 1 file in 1 module",
+   "at": "plugins/ruflo-protector/hooks/engine.ts:23",
+   "notes": [
+    "plugins/ruflo-protector/hooks/register.ts:29"
+   ],
+   "body": [
+    "Engine.degraded ◀━ plugins/ruflo-protector/hooks",
+    "also changed outside: root, tainted",
+    "kept: mode, baseline, overrides, allow, alerts, ring, calls, blocked, suppressed, startedAt, session, credRead, promptWords"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "plugins/ruflo-protector/hooks/engine.ts#Engine.root",
+   "title": "`Engine.root` is changed outside `Engine`: 1 file in 1 module",
+   "at": "plugins/ruflo-protector/hooks/engine.ts:29",
+   "notes": [
+    "plugins/ruflo-protector/hooks/register.ts:72"
+   ],
+   "body": [
+    "Engine.root ◀━ plugins/ruflo-protector/hooks",
+    "also changed outside: degraded, tainted",
+    "kept: mode, baseline, overrides, allow, alerts, ring, calls, blocked, suppressed, startedAt, session, credRead, promptWords"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "plugins/ruflo-protector/hooks/engine.ts#Engine.tainted",
+   "title": "`Engine.tainted` is changed outside `Engine`: 1 file in 1 module",
+   "at": "plugins/ruflo-protector/hooks/engine.ts:32",
+   "notes": [
+    "plugins/ruflo-protector/hooks/register.ts:141"
+   ],
+   "body": [
+    "Engine.tainted ◀━ plugins/ruflo-protector/hooks",
+    "also changed outside: degraded, root",
+    "kept: mode, baseline, overrides, allow, alerts, ring, calls, blocked, suppressed, startedAt, session, credRead, promptWords"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "v3/@claude-flow/codex/src/activity/viewer.ts#ActivityViewer.detail",
+   "title": "`ActivityViewer.detail` is changed outside `ActivityViewer`: 1 file in 1 module",
+   "at": "v3/@claude-flow/codex/src/activity/viewer.ts:9",
+   "notes": [
+    "v3/@claude-flow/codex/src/activity/cli.ts:27"
+   ],
+   "body": [
+    "ActivityViewer.detail ◀━ v3/@claude-flow/codex/src/activity",
+    "also changed outside: selected",
+    "kept: list, offset, follow, activity"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "v3/@claude-flow/codex/src/activity/viewer.ts#ActivityViewer.selected",
+   "title": "`ActivityViewer.selected` is changed outside `ActivityViewer`: 1 file in 1 module",
+   "at": "v3/@claude-flow/codex/src/activity/viewer.ts:8",
+   "notes": [
+    "v3/@claude-flow/codex/src/activity/cli.ts:26"
+   ],
+   "body": [
+    "ActivityViewer.selected ◀━ v3/@claude-flow/codex/src/activity",
+    "also changed outside: detail",
+    "kept: list, offset, follow, activity"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "plugins/ruflo-console/hooks/adr-mission.ts <-> plugins/ruflo-console/hooks/mission-advisor-live.ts <-> plugins/ruflo-console/hooks/mission-control.ts <-> plugins/ruflo-console/hooks/mission-create.ts <-> plugins/ruflo-console/hooks/mission-guidance.ts <-> plugins/ruflo-console/hooks/mission-specs.ts <-> plugins/ruflo-console/hooks/mission-text.ts",
+   "title": "7 files import each other",
+   "at": "plugins/ruflo-console/hooks/mission-advisor-live.ts",
+   "notes": [
+    "plugins/ruflo-console/hooks/mission-advisor-live.ts imports plugins/ruflo-console/hooks/mission-control.ts",
+    "plugins/ruflo-console/hooks/mission-control.ts imports plugins/ruflo-console/hooks/mission-advisor-live.ts"
+   ],
+   "body": [
+    "in the cycle: plugins/ruflo-console/hooks/adr-mission.ts, plugins/ruflo-console/hooks/mission-advisor-live.ts, plugins/ruflo-console/hooks/mission-control.ts, plugins/ruflo-console/hooks/mission-create.ts, plugins/ruflo-console/hooks/mission-guidance.ts, plugins/ruflo-console/hooks/mission-specs.ts, plugins/ruflo-console/hooks/mission-text.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "plugins/ruflo-console/hooks/ask-claude.ts <-> plugins/ruflo-console/hooks/ask-palette.ts <-> plugins/ruflo-console/hooks/mission-claude.ts <-> plugins/ruflo-console/hooks/model-tools.ts <-> plugins/ruflo-console/hooks/palette.ts <-> plugins/ruflo-console/hooks/runner.ts <-> plugins/ruflo-console/hooks/views/control.ts <-> plugins/ruflo-console/hooks/views/launch.ts <-> plugins/ruflo-console/hooks/views/menu.ts <-> plugins/ruflo-console/hooks/views/mission-claude.ts <-> plugins/ruflo-console/hooks/views/mission-control.ts <-> plugins/ruflo-console/hooks/views/overview.ts <-> plugins/ruflo-console/hooks/views/palette.ts <-> plugins/ruflo-console/hooks/views/pane.ts <-> plugins/ruflo-console/hooks/views/room.ts",
+   "title": "15 files import each other",
+   "at": "plugins/ruflo-console/hooks/ask-claude.ts",
+   "notes": [
+    "plugins/ruflo-console/hooks/ask-claude.ts imports plugins/ruflo-console/hooks/views/pane.ts",
+    "plugins/ruflo-console/hooks/views/pane.ts imports plugins/ruflo-console/hooks/ask-claude.ts"
+   ],
+   "body": [
+    "in the cycle: plugins/ruflo-console/hooks/ask-claude.ts, plugins/ruflo-console/hooks/ask-palette.ts, plugins/ruflo-console/hooks/mission-claude.ts, plugins/ruflo-console/hooks/model-tools.ts, plugins/ruflo-console/hooks/palette.ts, plugins/ruflo-console/hooks/runner.ts, plugins/ruflo-console/hooks/views/control.ts, and 8 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "plugins/ruflo-console/hooks/data/cli.ts <-> plugins/ruflo-console/hooks/data/cost-ledger.ts <-> plugins/ruflo-console/hooks/data/devtools.ts <-> plugins/ruflo-console/hooks/data/evolve.ts <-> plugins/ruflo-console/hooks/data/failure.ts <-> plugins/ruflo-console/hooks/data/research.ts <-> plugins/ruflo-console/hooks/data/skills.ts <-> plugins/ruflo-console/hooks/memory-lab.ts <-> plugins/ruflo-console/hooks/memory-lines.ts <-> plugins/ruflo-console/hooks/mh-lab.ts <-> plugins/ruflo-console/hooks/state.ts <-> plugins/ruflo-console/hooks/whatsnew.ts",
+   "title": "12 files import each other",
+   "at": "plugins/ruflo-console/hooks/data/cli.ts",
+   "notes": [
+    "plugins/ruflo-console/hooks/data/cli.ts imports plugins/ruflo-console/hooks/data/failure.ts",
+    "plugins/ruflo-console/hooks/data/failure.ts imports plugins/ruflo-console/hooks/data/cli.ts"
+   ],
+   "body": [
+    "in the cycle: plugins/ruflo-console/hooks/data/cli.ts, plugins/ruflo-console/hooks/data/cost-ledger.ts, plugins/ruflo-console/hooks/data/devtools.ts, plugins/ruflo-console/hooks/data/evolve.ts, plugins/ruflo-console/hooks/data/failure.ts, plugins/ruflo-console/hooks/data/research.ts, plugins/ruflo-console/hooks/data/skills.ts, and 5 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "plugins/ruflo-swarm/hooks/reader/parse.ts <-> plugins/ruflo-swarm/hooks/reader/ruos.ts",
+   "title": "2 files import each other",
+   "at": "plugins/ruflo-swarm/hooks/reader/parse.ts",
+   "notes": [
+    "plugins/ruflo-swarm/hooks/reader/parse.ts imports plugins/ruflo-swarm/hooks/reader/ruos.ts",
+    "plugins/ruflo-swarm/hooks/reader/ruos.ts imports plugins/ruflo-swarm/hooks/reader/parse.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "ruflo/src/ruvocal/src/lib/server/mcp/registry.ts <-> ruflo/src/ruvocal/src/lib/server/mcp/serverTrust.ts <-> ruflo/src/ruvocal/src/lib/server/mcp/tools.ts",
+   "title": "3 files import each other",
+   "at": "ruflo/src/ruvocal/src/lib/server/mcp/registry.ts",
+   "notes": [
+    "ruflo/src/ruvocal/src/lib/server/mcp/registry.ts imports ruflo/src/ruvocal/src/lib/server/mcp/tools.ts",
+    "ruflo/src/ruvocal/src/lib/server/mcp/tools.ts imports ruflo/src/ruvocal/src/lib/server/mcp/serverTrust.ts",
+    "ruflo/src/ruvocal/src/lib/server/mcp/serverTrust.ts imports ruflo/src/ruvocal/src/lib/server/mcp/registry.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "ruflo/src/ruvocal/src/lib/utils/marked.ts <-> ruflo/src/ruvocal/src/lib/utils/parseBlocks.ts",
+   "title": "2 files import each other",
+   "at": "ruflo/src/ruvocal/src/lib/utils/marked.ts",
+   "notes": [
+    "ruflo/src/ruvocal/src/lib/utils/marked.ts imports ruflo/src/ruvocal/src/lib/utils/parseBlocks.ts",
+    "ruflo/src/ruvocal/src/lib/utils/parseBlocks.ts imports ruflo/src/ruvocal/src/lib/utils/marked.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ruflo/src/ruvocal/mcp-bridge/index.js",
+   "title": "`ruflo/src/ruvocal/mcp-bridge/index.js` is long: it has 1587 lines, more than 1500",
+   "at": "ruflo/src/ruvocal/mcp-bridge/index.js:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "v3/@claude-flow/cli/src/commands/analyze.ts",
+   "title": "`v3/@claude-flow/cli/src/commands/analyze.ts` is long: it has 2206 lines, more than 1500",
+   "at": "v3/@claude-flow/cli/src/commands/analyze.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "v3/@claude-flow/cli/src/commands/daemon.ts",
+   "title": "`v3/@claude-flow/cli/src/commands/daemon.ts` is long: it has 1600 lines, more than 1500",
+   "at": "v3/@claude-flow/cli/src/commands/daemon.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "v3/@claude-flow/cli/src/commands/doctor.ts",
+   "title": "`v3/@claude-flow/cli/src/commands/doctor.ts` is long: it has 2452 lines, more than 1500",
+   "at": "v3/@claude-flow/cli/src/commands/doctor.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "v3/@claude-flow/cli/src/commands/embeddings.ts",
+   "title": "`v3/@claude-flow/cli/src/commands/embeddings.ts` is long: it has 1691 lines, more than 1500",
+   "at": "v3/@claude-flow/cli/src/commands/embeddings.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "v3/@claude-flow/cli/src/commands/hooks.ts",
+   "title": "`v3/@claude-flow/cli/src/commands/hooks.ts` is long: it has 5284 lines, more than 1500",
+   "at": "v3/@claude-flow/cli/src/commands/hooks.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "v3/@claude-flow/cli/src/commands/init.ts",
+   "title": "`v3/@claude-flow/cli/src/commands/init.ts` is long: it has 1588 lines, more than 1500",
+   "at": "v3/@claude-flow/cli/src/commands/init.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "v3/@claude-flow/cli/src/commands/memory.ts",
+   "title": "`v3/@claude-flow/cli/src/commands/memory.ts` is long: it has 2166 lines, more than 1500",
+   "at": "v3/@claude-flow/cli/src/commands/memory.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "v3/@claude-flow/cli/src/commands/neural.ts",
+   "title": "`v3/@claude-flow/cli/src/commands/neural.ts` is long: it has 4404 lines, more than 1500",
+   "at": "v3/@claude-flow/cli/src/commands/neural.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "v3/@claude-flow/cli/src/init/executor.ts",
+   "title": "`v3/@claude-flow/cli/src/init/executor.ts` is long: it has 1969 lines, more than 1500",
+   "at": "v3/@claude-flow/cli/src/init/executor.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "v3/@claude-flow/cli/src/init/helpers-generator.ts",
+   "title": "`v3/@claude-flow/cli/src/init/helpers-generator.ts` is long: it has 1976 lines, more than 1500",
+   "at": "v3/@claude-flow/cli/src/init/helpers-generator.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "v3/@claude-flow/cli/src/mcp-tools/hooks-tools.ts",
+   "title": "`v3/@claude-flow/cli/src/mcp-tools/hooks-tools.ts` is long: it has 4916 lines, more than 1500",
+   "at": "v3/@claude-flow/cli/src/mcp-tools/hooks-tools.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "v3/@claude-flow/cli/src/mcp-tools/memory-tools.ts",
+   "title": "`v3/@claude-flow/cli/src/mcp-tools/memory-tools.ts` is long: it has 1918 lines, more than 1500",
+   "at": "v3/@claude-flow/cli/src/mcp-tools/memory-tools.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "v3/@claude-flow/cli/src/memory/memory-bridge.ts",
+   "title": "`v3/@claude-flow/cli/src/memory/memory-bridge.ts` is long: it has 3396 lines, more than 1500",
+   "at": "v3/@claude-flow/cli/src/memory/memory-bridge.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "v3/@claude-flow/cli/src/memory/memory-initializer.ts",
+   "title": "`v3/@claude-flow/cli/src/memory/memory-initializer.ts` is long: it has 3184 lines, more than 1500",
+   "at": "v3/@claude-flow/cli/src/memory/memory-initializer.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "v3/@claude-flow/cli/src/services/worker-daemon.ts",
+   "title": "`v3/@claude-flow/cli/src/services/worker-daemon.ts` is long: it has 2052 lines, more than 1500",
+   "at": "v3/@claude-flow/cli/src/services/worker-daemon.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "v3/@claude-flow/guidance/src/analyzer.ts",
+   "title": "`v3/@claude-flow/guidance/src/analyzer.ts` is long: it has 2411 lines, more than 1500",
+   "at": "v3/@claude-flow/guidance/src/analyzer.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "v3/@claude-flow/hooks/src/workers/index.ts",
+   "title": "`v3/@claude-flow/hooks/src/workers/index.ts` is long: it has 1603 lines, more than 1500",
+   "at": "v3/@claude-flow/hooks/src/workers/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "v3/@claude-flow/plugins/src/integrations/ruvector/gnn.ts",
+   "title": "`v3/@claude-flow/plugins/src/integrations/ruvector/gnn.ts` is long: it has 2392 lines, more than 1500",
+   "at": "v3/@claude-flow/plugins/src/integrations/ruvector/gnn.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "v3/@claude-flow/plugins/src/integrations/ruvector/hyperbolic.ts",
+   "title": "`v3/@claude-flow/plugins/src/integrations/ruvector/hyperbolic.ts` is long: it has 1507 lines, more than 1500",
+   "at": "v3/@claude-flow/plugins/src/integrations/ruvector/hyperbolic.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "v3/@claude-flow/plugins/src/integrations/ruvector/ruvector-bridge.ts",
+   "title": "`v3/@claude-flow/plugins/src/integrations/ruvector/ruvector-bridge.ts` is long: it has 1814 lines, more than 1500",
+   "at": "v3/@claude-flow/plugins/src/integrations/ruvector/ruvector-bridge.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "v3/@claude-flow/plugins/src/integrations/ruvector/self-learning.ts",
+   "title": "`v3/@claude-flow/plugins/src/integrations/ruvector/self-learning.ts` is long: it has 1788 lines, more than 1500",
+   "at": "v3/@claude-flow/plugins/src/integrations/ruvector/self-learning.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "v3/@claude-flow/swarm/src/queen-coordinator.ts",
+   "title": "`v3/@claude-flow/swarm/src/queen-coordinator.ts` is long: it has 1769 lines, more than 1500",
+   "at": "v3/@claude-flow/swarm/src/queen-coordinator.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "v3/@claude-flow/swarm/src/unified-coordinator.ts",
+   "title": "`v3/@claude-flow/swarm/src/unified-coordinator.ts` is long: it has 2000 lines, more than 1500",
+   "at": "v3/@claude-flow/swarm/src/unified-coordinator.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "v3/goal_ui/src/pages/Index.tsx",
+   "title": "`v3/goal_ui/src/pages/Index.tsx` is long: it has 1588 lines, more than 1500",
+   "at": "v3/goal_ui/src/pages/Index.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "v3/plugins/teammate-plugin/src/teammate-bridge.ts",
+   "title": "`v3/plugins/teammate-plugin/src/teammate-bridge.ts` is long: it has 2258 lines, more than 1500",
+   "at": "v3/plugins/teammate-plugin/src/teammate-bridge.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "plugins/ruflo-arena/src/domain <-> plugins/ruflo-arena/src/engine",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "plugins/ruflo-arena/src/domain/strategies.ts",
+   "notes": [
+    "upward import: plugins/ruflo-arena/src/domain/strategies.ts -> plugins/ruflo-arena/src/engine/rng.ts"
+   ],
+   "body": [
+    "layers, lowest first: plugins/ruflo-arena/src/domain ◀ plugins/ruflo-arena/src/engine"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "v3/@claude-flow/cli/src/agenticow <-> v3/@claude-flow/cli/src/funnel <-> v3/@claude-flow/cli/src/mcp-tools <-> v3/@claude-flow/cli/src/memory <-> v3/@claude-flow/cli/src/missions <-> v3/@claude-flow/cli/src/runtime <-> v3/@claude-flow/cli/src/ruvector <-> v3/@claude-flow/cli/src/services",
+   "title": "8 modules import each other; 16 imports go against the layers",
+   "at": "v3/@claude-flow/cli/src/agenticow/speculative-exploration.ts",
+   "notes": [
+    "upward import: v3/@claude-flow/cli/src/agenticow/speculative-exploration.ts -> v3/@claude-flow/cli/src/mcp-tools/agenticow-loader.ts",
+    "upward import: v3/@claude-flow/cli/src/memory/intelligence.ts -> v3/@claude-flow/cli/src/ruvector/lora-adapter.ts",
+    "upward import: v3/@claude-flow/cli/src/services/distill-oracle.ts -> v3/@claude-flow/cli/src/ruvector/output-verifier.ts",
+    "upward import: v3/@claude-flow/cli/src/memory/intelligence.ts -> v3/@claude-flow/cli/src/mcp-tools/types.ts",
+    "upward import: v3/@claude-flow/cli/src/memory/memory-initializer.ts -> v3/@claude-flow/cli/src/mcp-tools/validate-input.ts",
+    "upward import: v3/@claude-flow/cli/src/services/swarm-memory-branches.ts -> v3/@claude-flow/cli/src/mcp-tools/types.ts",
+    "upward import: v3/@claude-flow/cli/src/services/swarm-memory-branches.ts -> v3/@claude-flow/cli/src/mcp-tools/agenticow-loader.ts",
+    "upward import: v3/@claude-flow/cli/src/services/checkpoint-gate.ts -> v3/@claude-flow/cli/src/mcp-tools/agenticow-loader.ts",
+    "upward import: v3/@claude-flow/cli/src/services/memory-backup.ts -> v3/@claude-flow/cli/src/memory/shared-sqlite.ts",
+    "upward import: v3/@claude-flow/cli/src/services/memory-backup.ts -> v3/@claude-flow/cli/src/memory/memory-root.ts",
+    "upward import: v3/@claude-flow/cli/src/services/memory-distillation.ts -> v3/@claude-flow/cli/src/memory/structured-distill.ts",
+    "upward import: v3/@claude-flow/cli/src/services/memory-distillation.ts -> v3/@claude-flow/cli/src/memory/shared-sqlite.ts"
+   ],
+   "body": [
+    "layers, lowest first: v3/@claude-flow/cli/src/services ◀ v3/@claude-flow/cli/src/funnel ◀ v3/@claude-flow/cli/src/missions ◀ v3/@claude-flow/cli/src/memory ◀ v3/@claude-flow/cli/src/runtime ◀ v3/@claude-flow/cli/src/ruvector ◀ v3/@claude-flow/cli/src/agenticow ◀ v3/@claude-flow/cli/src/mcp-tools"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "v3/@claude-flow/cli/src/init <-> v3/@claude-flow/cli/src/mods <-> v3/@claude-flow/cli/src/plugins/marketplace-trust",
+   "title": "3 modules import each other; 1 import goes against the layers",
+   "at": "v3/@claude-flow/cli/src/init/plugin-dedup.ts",
+   "notes": [
+    "upward import: v3/@claude-flow/cli/src/init/plugin-dedup.ts -> v3/@claude-flow/cli/src/mods/plugin-resolve.ts"
+   ],
+   "body": [
+    "layers, lowest first: v3/@claude-flow/cli/src/init ◀ v3/@claude-flow/cli/src/plugins/marketplace-trust ◀ v3/@claude-flow/cli/src/mods"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "v3/@claude-flow/neural/src/application/services/neural-application-service.ts",
+   "title": "`v3/@claude-flow/neural/src/application/services/neural-application-service.ts` has 5 functions that only pass their arguments on",
+   "at": "v3/@claude-flow/neural/src/application/services/neural-application-service.ts:52",
+   "notes": [
+    "v3/@claude-flow/neural/src/application/services/neural-application-service.ts:52: NeuralApplicationService.learn ━▶ this.learningService.updatePatterns (v3/@claude-flow/neural/src/domain/services/learning-service.ts)",
+    "v3/@claude-flow/neural/src/application/services/neural-application-service.ts:88: NeuralApplicationService.route ━▶ this.learningService.getRouteRecommendation (v3/@claude-flow/neural/src/domain/services/learning-service.ts)",
+    "v3/@claude-flow/neural/src/application/services/neural-application-service.ts:137: NeuralApplicationService.getPatternsByType ━▶ this.learningService.getPatternsByType (v3/@claude-flow/neural/src/domain/services/learning-service.ts)",
+    "v3/@claude-flow/neural/src/application/services/neural-application-service.ts:167: NeuralApplicationService.removePattern ━▶ this.learningService.removePattern (v3/@claude-flow/neural/src/domain/services/learning-service.ts)",
+    "v3/@claude-flow/neural/src/application/services/neural-application-service.ts:174: NeuralApplicationService.consolidate ━▶ this.learningService.consolidate (v3/@claude-flow/neural/src/domain/services/learning-service.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "v3/plugins/gastown-bridge/src/memory/index.ts",
+   "title": "`v3/plugins/gastown-bridge/src/memory/index.ts` has 5 functions that only pass their arguments on",
+   "at": "v3/plugins/gastown-bridge/src/memory/index.ts:327",
+   "notes": [
+    "v3/plugins/gastown-bridge/src/memory/index.ts:327: releaseBead ━▶ beadPool.release (v3/plugins/gastown-bridge/src/memory/pool.ts)",
+    "v3/plugins/gastown-bridge/src/memory/index.ts:341: releaseStep ━▶ stepPool.release (v3/plugins/gastown-bridge/src/memory/pool.ts)",
+    "v3/plugins/gastown-bridge/src/memory/index.ts:355: releaseFormula ━▶ formulaPool.release (v3/plugins/gastown-bridge/src/memory/pool.ts)",
+    "v3/plugins/gastown-bridge/src/memory/index.ts:369: releaseConvoy ━▶ convoyPool.release (v3/plugins/gastown-bridge/src/memory/pool.ts)",
+    "v3/plugins/gastown-bridge/src/memory/index.ts:383: releaseMolecule ━▶ moleculePool.release (v3/plugins/gastown-bridge/src/memory/pool.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "plugins",
+   "title": "`plugins/` is wide: it holds 45 files and directories, more than 40",
+   "at": "plugins",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "plugins/ruflo-console/hooks",
+   "title": "`plugins/ruflo-console/hooks/` is wide: it holds 133 files and directories, more than 40",
+   "at": "plugins/ruflo-console/hooks/actions.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "plugins/ruflo-console/hooks/data",
+   "title": "`plugins/ruflo-console/hooks/data/` is wide: it holds 111 files and directories, more than 40",
+   "at": "plugins/ruflo-console/hooks/data/activity-store.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "plugins/ruflo-console/hooks/views",
+   "title": "`plugins/ruflo-console/hooks/views/` is wide: it holds 108 files and directories, more than 40",
+   "at": "plugins/ruflo-console/hooks/views/adr.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "v3/@claude-flow/cli/src",
+   "title": "`v3/@claude-flow/cli/src/` is wide: it holds 45 files and directories, more than 40",
+   "at": "v3/@claude-flow/cli/src/autopilot-state.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "v3/@claude-flow/cli/src/commands",
+   "title": "`v3/@claude-flow/cli/src/commands/` is wide: it holds 81 files and directories, more than 40",
+   "at": "v3/@claude-flow/cli/src/commands/advisor.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "v3/@claude-flow/cli/src/mcp-tools",
+   "title": "`v3/@claude-flow/cli/src/mcp-tools/` is wide: it holds 73 files and directories, more than 40",
+   "at": "v3/@claude-flow/cli/src/mcp-tools/agent-execute-core.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "v3/@claude-flow/cli/src/services",
+   "title": "`v3/@claude-flow/cli/src/services/` is wide: it holds 72 files and directories, more than 40",
+   "at": "v3/@claude-flow/cli/src/services/agentic-flow-bridge.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

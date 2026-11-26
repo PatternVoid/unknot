@@ -1,0 +1,196 @@
+{
+ "repo": "every-app/open-seo",
+ "stars": 28929,
+ "sizeKb": 41301,
+ "created": "2026-02-27",
+ "pushed": "2026-11-23",
+ "desc": "Open source alternative to Semrush and Ahrefs",
+ "measuredAt": "2026-11-26T08:30:18.586Z",
+ "commit": "6f68494e92a695db17f4b22da25e84b9bf1e582c",
+ "seconds": 9.2,
+ "files": 1372,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "src/server/features/sam/samTurnTelemetry.ts#SamTurnStats.credits",
+   "title": "`SamTurnStats.credits` is changed outside `SamTurnStats`: 1 file in 1 module",
+   "at": "src/server/features/sam/samTurnTelemetry.ts:52",
+   "notes": [
+    "src/server/features/sam/SamChatAgent.ts:474"
+   ],
+   "body": [
+    "SamTurnStats.credits ◀━ src/server/features/sam",
+    "also changed outside: refusal",
+    "kept: continuation, reported, model, steps, inputTokens, outputTokens, reasoningTokens, cachedInputTokens, costUsd, compactions, toolCalls, toolFailures, toolMs"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/server/features/sam/samTurnTelemetry.ts#SamTurnStats.refusal",
+   "title": "`SamTurnStats.refusal` is changed outside `SamTurnStats`: 1 file in 1 module",
+   "at": "src/server/features/sam/samTurnTelemetry.ts:43",
+   "notes": [
+    "src/server/features/sam/SamChatAgent.ts:338"
+   ],
+   "body": [
+    "SamTurnStats.refusal ◀━ src/server/features/sam",
+    "also changed outside: credits",
+    "kept: continuation, reported, model, steps, inputTokens, outputTokens, reasoningTokens, cachedInputTokens, costUsd, compactions, toolCalls, toolFailures, toolMs"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/routeTree.gen.ts",
+   "title": "`src/routeTree.gen.ts` is long: it has 1598 lines, more than 1500",
+   "at": "src/routeTree.gen.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "web/src/routeTree.gen.ts",
+   "title": "`web/src/routeTree.gen.ts` is long: it has 2095 lines, more than 1500",
+   "at": "web/src/routeTree.gen.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/client/components <-> src/client/components/chat <-> src/client/components/form <-> src/client/components/table <-> src/client/components/ui <-> src/client/features/ai-mcp <-> src/client/features/ai-search <-> src/client/features/ai-visibility <-> src/client/features/billing <-> src/client/features/every-app <-> src/client/features/gsc <-> src/client/features/help <-> src/client/features/integrations <-> src/client/features/keywords <-> src/client/features/keywords/components <-> src/client/features/keywords/hooks <-> src/client/features/keywords/page <-> src/client/features/keywords/state <-> src/client/features/onboarding <-> src/client/features/projects <-> src/client/features/rank-tracking <-> src/client/features/sam <-> src/client/features/search-tabs <-> src/client/features/team <-> src/client/hooks <-> src/client/layout <-> src/client/lib <-> src/client/navigation <-> src/client/tanstack-db <-> src/db <-> src/db/pg <-> src/lib <-> src/middleware <-> src/middleware/ensure-user <-> src/server/account-deletion <-> src/server/auth <-> src/server/auth/repositories <-> src/server/billing <-> src/server/email <-> src/server/features/activation <-> src/server/features/activation/repositories <-> src/server/features/ai-search/services <-> src/server/features/ai-visibility/providers <-> src/server/features/ai-visibility/repositories <-> src/server/features/ai-visibility/services <-> src/server/features/audit/repositories <-> src/server/features/audit/services <-> src/server/features/backlinks/services <-> src/server/features/dashboard/repositories <-> src/server/features/dashboard/services <-> src/server/features/domain/services <-> src/server/features/embeds <-> src/server/features/every-app-transfer <-> src/server/features/ga4/repositories <-> src/server/features/ga4/services <-> src/server/features/google <-> src/server/features/gsc/repositories <-> src/server/features/gsc/services <-> src/server/features/indexnow/services <-> src/server/features/keywords/repositories <-> src/server/features/keywords/services <-> src/server/features/keywords/services/research <-> src/server/features/local-seo/repositories <-> src/server/features/local-seo/services <-> src/server/features/project-context/repositories <-> src/server/features/project-context/services <-> src/server/features/projects/repositories <-> src/server/features/projects/services <-> src/server/features/rank-tracking/repositories <-> src/server/features/rank-tracking/services <-> src/server/features/reports <-> src/server/features/reports/repositories <-> src/server/features/reports/services <-> src/server/features/sam <-> src/server/lib <-> src/server/lib/audit <-> src/server/lib/dataforseo <-> src/server/mcp <-> src/server/mcp/tools <-> src/server/referrals <-> src/server/standalone <-> src/server/stripe-projects <-> src/server/trustpilot <-> src/serverFunctions <-> src/shared <-> src/types/schemas",
+   "title": "86 modules import each other; 139 imports go against the layers",
+   "at": "src/client/components/QueryState.tsx",
+   "notes": [
+    "upward import: src/client/components/QueryState.tsx -> src/client/features/billing/InsufficientCreditsError.tsx",
+    "upward import: src/client/components/Sidebar.tsx -> src/client/features/team/organizationQueries.ts",
+    "upward import: src/client/components/Sidebar.tsx -> src/client/navigation/items.ts",
+    "upward import: src/client/components/Sidebar.tsx -> src/client/features/projects/ProjectSwitcher.tsx",
+    "upward import: src/client/components/Sidebar.tsx -> src/client/features/sam/SamSidebarPanel.tsx",
+    "upward import: src/client/components/Sidebar.tsx -> src/client/features/every-app/everyAppAccountQueries.ts",
+    "upward import: src/client/features/ai-mcp/AgentSetup.tsx -> src/client/features/onboarding/WizardFooter.tsx",
+    "upward import: src/client/features/billing/FreePlanBanner.tsx -> src/client/layout/AppBanner.tsx",
+    "upward import: src/client/features/gsc/GscReEngagementModal.tsx -> src/client/features/onboarding/onboardingModel.ts",
+    "upward import: src/client/features/integrations/GoogleProjectEmptyState.tsx -> src/client/features/gsc/GoogleGlyph.tsx",
+    "upward import: src/client/features/search-tabs/SearchTabStrip.tsx -> src/client/features/ai-search/promptExplorerQuery.ts",
+    "upward import: src/client/lib/theme.ts -> src/client/features/every-app/everyAppAccountQueries.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/shared ◀ src/client/features/keywords ◀ src/db ◀ src/db/pg ◀ src/server/auth/repositories ◀ src/server/features/activation/repositories ◀ src/server/features/ai-visibility/providers ◀ src/server/features/ai-visibility/repositories ◀ src/server/features/dashboard/repositories ◀ src/server/features/keywords/repositories ◀ src/server/features/local-seo/repositories ◀ src/server/features/project-context/repositories ◀ src/server/features/rank-tracking/repositories ◀ src/server/features/reports/repositories ◀ src/types/schemas ◀ src/client/hooks ◀ src/client/components/ui ◀ src/client/components/chat ◀ src/server/lib ◀ src/server/email ◀ src/server/features/project-context/services ◀ src/server/features/projects/repositories ◀ src/server/features/reports/services ◀ src/client/components ◀ src/client/lib ◀ src/client/components/form ◀ src/client/components/table ◀ src/client/tanstack-db ◀ src/server/features/reports ◀ src/lib ◀ src/middleware ◀ src/server/lib/dataforseo ◀ src/server/features/backlinks/services ◀ src/server/features/domain/services ◀ src/server/features/keywords/services/research ◀ src/server/auth ◀ src/middleware/ensure-user ◀ src/server/billing ◀ src/server/features/ai-search/services ◀ src/server/features/local-seo/services ◀ src/server/features/rank-tracking/services ◀ src/server/lib/audit ◀ src/server/features/audit/repositories ◀ src/server/features/audit/services ◀ src/server/features/indexnow/services ◀ src/server/trustpilot ◀ src/server/features/activation ◀ src/serverFunctions ◀ src/client/features/sam ◀ src/client/features/team ◀ src/client/features/billing ◀ src/client/features/keywords/components ◀ src/server/referrals ◀ src/server/mcp/tools ◀ src/client/features/projects ◀ src/client/features/rank-tracking ◀ src/client/features/keywords/hooks ◀ src/client/features/keywords/state ◀ src/client/features/integrations ◀ src/client/features/search-tabs ◀ src/client/features/keywords/page ◀ src/server/features/google ◀ src/server/features/ga4/repositories ◀ src/server/features/gsc/repositories ◀ src/server/features/dashboard/services ◀ src/server/features/gsc/services ◀ src/server/features/ai-visibility/services ◀ src/server/features/projects/services ◀ src/server/mcp ◀ src/server/features/sam ◀ src/server/standalone ◀ src/server/stripe-projects ◀ src/client/features/ai-mcp ◀ src/client/features/gsc ◀ src/client/features/onboarding ◀ src/client/features/ai-visibility ◀ src/client/features/ai-search ◀ src/server/features/keywords/services ◀ src/server/features/ga4/services ◀ src/client/navigation ◀ src/client/layout ◀ src/server/features/every-app-transfer ◀ src/server/features/embeds ◀ src/server/account-deletion ◀ src/client/features/help ◀ src/client/features/every-app"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/client/features/dashboard <-> src/client/features/search-performance",
+   "title": "2 modules import each other; 2 imports go against the layers",
+   "at": "src/client/features/search-performance/SearchPerformanceChanges.tsx",
+   "notes": [
+    "upward import: src/client/features/search-performance/SearchPerformanceChanges.tsx -> src/client/features/dashboard/cardParts.tsx",
+    "upward import: src/client/features/search-performance/SearchPerformanceDetailSheet.tsx -> src/client/features/dashboard/cardParts.tsx"
+   ],
+   "body": [
+    "layers, lowest first: src/client/features/search-performance ◀ src/client/features/dashboard"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/client/features/audit/results/IssuesView.tsx#IssuesView.auditRef",
+   "title": "`auditRef` passes through 3 components that never use it",
+   "at": "src/client/features/audit/results/IssuesView.tsx:111",
+   "notes": [
+    "src/client/features/audit/results/IssuesView.tsx:111: IssuesView only hands `auditRef` down",
+    "src/client/features/audit/results/IssuesView.tsx:143: IssueSection only hands `auditRef` down",
+    "src/client/features/audit/results/IssuesView.tsx:199: IssueRow only hands `auditRef` down"
+   ],
+   "body": [
+    "IssuesView ━▶ IssueSection ━▶ IssueRow ━▶ AffectedUrlList"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/client/features/backlinks/BacklinksPageSections.tsx#BacklinksResultsCard.isTabRetrying",
+   "title": "`isTabRetrying` passes through 3 components that never use it",
+   "at": "src/client/features/backlinks/BacklinksPageSections.tsx:145",
+   "notes": [
+    "src/client/features/backlinks/BacklinksPageSections.tsx:145: BacklinksResultsCard only hands `isTabRetrying` down",
+    "src/client/components/QueryState.tsx:48: QueryError only hands `isRetrying` down",
+    "src/client/components/ErrorState.tsx:41: ErrorState only hands `isRetrying` down"
+   ],
+   "body": [
+    "BacklinksResultsCard ━▶ QueryError ━▶ ErrorState ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/client/features/onboarding/PostSignupOnboarding.tsx#PostSignupOnboarding.onSkip",
+   "title": "`onSkip` passes through 3 components that never use it",
+   "at": "src/client/features/onboarding/PostSignupOnboarding.tsx:51",
+   "notes": [
+    "src/client/features/onboarding/PostSignupOnboarding.tsx:51: PostSignupOnboarding only hands `onSkip` down",
+    "src/client/features/onboarding/WebsiteOnboardingStep.tsx:61: WebsiteOnboardingStep only hands `onSkip` down",
+    "src/client/features/onboarding/WebsiteOnboardingStep.tsx:175: WebsiteForm only hands `onSkip` down"
+   ],
+   "body": [
+    "PostSignupOnboarding ━▶ WebsiteOnboardingStep ━▶ WebsiteForm ━▶ WizardFooter"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/client/features/saved-keywords/SavedKeywordsFilters.tsx#SavedKeywordsFilters.onResetFilters",
+   "title": "`onResetFilters` passes through 3 components that never use it",
+   "at": "src/client/features/saved-keywords/SavedKeywordsFilters.tsx:65",
+   "notes": [
+    "src/client/features/saved-keywords/SavedKeywordsFilters.tsx:65: SavedKeywordsFilters only hands `onResetFilters` down",
+    "src/client/features/saved-keywords/SavedKeywordsFilterPanel.tsx:21: SavedKeywordsFilterPanel only hands `onReset` down",
+    "src/client/components/table/DataTableToolbar.tsx:110: DataTableFilterPanel only hands `onReset` down"
+   ],
+   "body": [
+    "SavedKeywordsFilters ━▶ SavedKeywordsFilterPanel ━▶ DataTableFilterPanel ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/client/components",
+   "title": "`src/client/components/` is wide: it holds 45 files and directories, more than 40",
+   "at": "src/client/components/AuthErrorCard.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/server/mcp/tools",
+   "title": "`src/server/mcp/tools/` is wide: it holds 42 files and directories, more than 40",
+   "at": "src/server/mcp/tools/add-rank-tracking-keywords.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/serverFunctions",
+   "title": "`src/serverFunctions/` is wide: it holds 41 files and directories, more than 40",
+   "at": "src/serverFunctions/account-deletion.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/shared",
+   "title": "`src/shared/` is wide: it holds 48 files and directories, more than 40",
+   "at": "src/shared/account-deletion.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

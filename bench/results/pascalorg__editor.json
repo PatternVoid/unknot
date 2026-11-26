@@ -1,0 +1,896 @@
+{
+ "repo": "pascalorg/editor",
+ "stars": 25769,
+ "sizeKb": 191612,
+ "created": "2025-10-16",
+ "pushed": "2026-11-26",
+ "desc": "Open-source 3D architecture software for AECO, scan-to-BIM. Agent-friendly, browser-first, MCP, CLI.",
+ "measuredAt": "2026-11-26T08:33:27.477Z",
+ "commit": "48df8b301c47e7e6424fae72fa110e0fdfc64feb",
+ "seconds": 27.4,
+ "files": 3168,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "packages/ifc-converter/src/export/ifc-model.ts#IfcModel.axisContext",
+   "title": "`IfcModel.axisContext` is changed outside `IfcModel`: 1 file in 1 module",
+   "at": "packages/ifc-converter/src/export/ifc-model.ts:92",
+   "notes": [
+    "packages/ifc-converter/src/export/scene-to-ifc.ts:436"
+   ],
+   "body": [
+    "IfcModel.axisContext ◀━ packages/ifc-converter/src/export",
+    "also changed outside: ownerHistory, bodyContext"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/ifc-converter/src/export/ifc-model.ts#IfcModel.bodyContext",
+   "title": "`IfcModel.bodyContext` is changed outside `IfcModel`: 1 file in 1 module",
+   "at": "packages/ifc-converter/src/export/ifc-model.ts:91",
+   "notes": [
+    "packages/ifc-converter/src/export/scene-to-ifc.ts:423"
+   ],
+   "body": [
+    "IfcModel.bodyContext ◀━ packages/ifc-converter/src/export",
+    "also changed outside: ownerHistory, axisContext"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/ifc-converter/src/export/ifc-model.ts#IfcModel.ownerHistory",
+   "title": "`IfcModel.ownerHistory` is changed outside `IfcModel`: 1 file in 1 module",
+   "at": "packages/ifc-converter/src/export/ifc-model.ts:90",
+   "notes": [
+    "packages/ifc-converter/src/export/scene-to-ifc.ts:395"
+   ],
+   "body": [
+    "IfcModel.ownerHistory ◀━ packages/ifc-converter/src/export",
+    "also changed outside: bodyContext, axisContext"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/viewer/src/lib/post-processing-resources.ts#PostProcessingResources.layerIndex",
+   "title": "`PostProcessingResources.layerIndex` is changed outside `PostProcessingResources`: 1 file in 1 module",
+   "at": "packages/viewer/src/lib/post-processing-resources.ts:7",
+   "notes": [
+    "packages/viewer/src/components/viewer/post-processing.tsx:517"
+   ],
+   "body": [
+    "PostProcessingResources.layerIndex ◀━ packages/viewer/src/components/viewer",
+    "also changed outside: outline, pipeline"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/viewer/src/lib/post-processing-resources.ts#PostProcessingResources.outline",
+   "title": "`PostProcessingResources.outline` is changed outside `PostProcessingResources`: 1 file in 1 module",
+   "at": "packages/viewer/src/lib/post-processing-resources.ts:11",
+   "notes": [
+    "packages/viewer/src/components/viewer/post-processing.tsx:666"
+   ],
+   "body": [
+    "PostProcessingResources.outline ◀━ packages/viewer/src/components/viewer",
+    "also changed outside: layerIndex, pipeline"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/viewer/src/lib/post-processing-resources.ts#PostProcessingResources.pipeline",
+   "title": "`PostProcessingResources.pipeline` is changed outside `PostProcessingResources`: 1 file in 1 module",
+   "at": "packages/viewer/src/lib/post-processing-resources.ts:12",
+   "notes": [
+    "packages/viewer/src/components/viewer/post-processing.tsx:826"
+   ],
+   "body": [
+    "PostProcessingResources.pipeline ◀━ packages/viewer/src/components/viewer",
+    "also changed outside: layerIndex, outline"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/src/agent-operations/door-clearance.ts <-> packages/core/src/agent-operations/item-space.ts",
+   "title": "2 files import each other",
+   "at": "packages/core/src/agent-operations/door-clearance.ts",
+   "notes": [
+    "packages/core/src/agent-operations/door-clearance.ts imports packages/core/src/agent-operations/item-space.ts",
+    "packages/core/src/agent-operations/item-space.ts imports packages/core/src/agent-operations/door-clearance.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/src/commands/structure/delete-zone.ts <-> packages/core/src/commands/structure/mezzanine-content.ts <-> packages/core/src/commands/structure/plan-wall-deletion.ts <-> packages/core/src/hooks/spatial-grid/floor-placed-elevation.ts <-> packages/core/src/hooks/spatial-grid/spatial-grid-manager.ts <-> packages/core/src/lib/space-detection.ts <-> packages/core/src/lib/structure-commit.ts <-> packages/core/src/registry/index.ts <-> packages/core/src/registry/scene-api.ts <-> packages/core/src/schema/index.ts <-> packages/core/src/schema/nodes/automatic-downspout.ts <-> packages/core/src/store/actions/node-actions.ts <-> packages/core/src/store/derived-node-guard.ts <-> packages/core/src/store/use-scene.ts <-> packages/core/src/systems/wall/wall-merge.ts",
+   "title": "15 files import each other",
+   "at": "packages/core/src/hooks/spatial-grid/floor-placed-elevation.ts",
+   "notes": [
+    "packages/core/src/hooks/spatial-grid/floor-placed-elevation.ts imports packages/core/src/hooks/spatial-grid/spatial-grid-manager.ts",
+    "packages/core/src/hooks/spatial-grid/spatial-grid-manager.ts imports packages/core/src/hooks/spatial-grid/floor-placed-elevation.ts"
+   ],
+   "body": [
+    "in the cycle: packages/core/src/commands/structure/delete-zone.ts, packages/core/src/commands/structure/mezzanine-content.ts, packages/core/src/commands/structure/plan-wall-deletion.ts, packages/core/src/hooks/spatial-grid/floor-placed-elevation.ts, packages/core/src/hooks/spatial-grid/spatial-grid-manager.ts, packages/core/src/lib/space-detection.ts, packages/core/src/lib/structure-commit.ts, and 8 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/src/lib/door-opening.ts <-> packages/core/src/lib/opening-casing.ts",
+   "title": "2 files import each other",
+   "at": "packages/core/src/lib/door-opening.ts",
+   "notes": [
+    "packages/core/src/lib/door-opening.ts imports packages/core/src/lib/opening-casing.ts",
+    "packages/core/src/lib/opening-casing.ts imports packages/core/src/lib/door-opening.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/src/schema/nodes/roof-glazing.ts <-> packages/core/src/schema/nodes/roof-segment-shape.ts <-> packages/core/src/schema/nodes/roof-segment.ts",
+   "title": "3 files import each other",
+   "at": "packages/core/src/schema/nodes/roof-glazing.ts",
+   "notes": [
+    "packages/core/src/schema/nodes/roof-glazing.ts imports packages/core/src/schema/nodes/roof-segment.ts",
+    "packages/core/src/schema/nodes/roof-segment.ts imports packages/core/src/schema/nodes/roof-glazing.ts"
+   ],
+   "body": [
+    "in the cycle: packages/core/src/schema/nodes/roof-glazing.ts, packages/core/src/schema/nodes/roof-segment-shape.ts, packages/core/src/schema/nodes/roof-segment.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/src/spatial/usage-field/blocked.ts <-> packages/core/src/spatial/usage-field/door-stairs.ts <-> packages/core/src/spatial/usage-field/entry-way.ts <-> packages/core/src/spatial/usage-field/findings.ts <-> packages/core/src/spatial/usage-field/swings.ts <-> packages/core/src/spatial/usage-field/way-in.ts",
+   "title": "6 files import each other",
+   "at": "packages/core/src/spatial/usage-field/blocked.ts",
+   "notes": [
+    "packages/core/src/spatial/usage-field/blocked.ts imports packages/core/src/spatial/usage-field/findings.ts",
+    "packages/core/src/spatial/usage-field/findings.ts imports packages/core/src/spatial/usage-field/blocked.ts"
+   ],
+   "body": [
+    "in the cycle: packages/core/src/spatial/usage-field/blocked.ts, packages/core/src/spatial/usage-field/door-stairs.ts, packages/core/src/spatial/usage-field/entry-way.ts, packages/core/src/spatial/usage-field/findings.ts, packages/core/src/spatial/usage-field/swings.ts, packages/core/src/spatial/usage-field/way-in.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/src/systems/stair/stair-construction.ts <-> packages/core/src/systems/stair/stair-detail-budget.ts <-> packages/core/src/systems/stair/stair-layout.ts <-> packages/core/src/systems/stair/stair-rail-budget.ts",
+   "title": "4 files import each other",
+   "at": "packages/core/src/systems/stair/stair-construction.ts",
+   "notes": [
+    "packages/core/src/systems/stair/stair-construction.ts imports packages/core/src/systems/stair/stair-detail-budget.ts",
+    "packages/core/src/systems/stair/stair-detail-budget.ts imports packages/core/src/systems/stair/stair-construction.ts"
+   ],
+   "body": [
+    "in the cycle: packages/core/src/systems/stair/stair-construction.ts, packages/core/src/systems/stair/stair-detail-budget.ts, packages/core/src/systems/stair/stair-layout.ts, packages/core/src/systems/stair/stair-rail-budget.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/src/systems/wall/wall-curve.ts <-> packages/core/src/systems/wall/wall-frame.ts",
+   "title": "2 files import each other",
+   "at": "packages/core/src/systems/wall/wall-curve.ts",
+   "notes": [
+    "packages/core/src/systems/wall/wall-curve.ts imports packages/core/src/systems/wall/wall-frame.ts",
+    "packages/core/src/systems/wall/wall-frame.ts imports packages/core/src/systems/wall/wall-curve.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/editor/src/components/ui/panels/room-construction-rows.tsx <-> packages/editor/src/components/ui/panels/room-openings-field.tsx",
+   "title": "2 files import each other",
+   "at": "packages/editor/src/components/ui/panels/room-construction-rows.tsx",
+   "notes": [
+    "packages/editor/src/components/ui/panels/room-construction-rows.tsx imports packages/editor/src/components/ui/panels/room-openings-field.tsx",
+    "packages/editor/src/components/ui/panels/room-openings-field.tsx imports packages/editor/src/components/ui/panels/room-construction-rows.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/editor/src/components/ui/sidebar/panels/site-panel/building-tree-node.tsx <-> packages/editor/src/components/ui/sidebar/panels/site-panel/ceiling-tree-node.tsx <-> packages/editor/src/components/ui/sidebar/panels/site-panel/chimney-tree-node.tsx <-> packages/editor/src/components/ui/sidebar/panels/site-panel/column-tree-node.tsx <-> packages/editor/src/components/ui/sidebar/panels/site-panel/door-tree-node.tsx <-> packages/editor/src/components/ui/sidebar/panels/site-panel/dormer-tree-node.tsx <-> packages/editor/src/components/ui/sidebar/panels/site-panel/elevator-tree-node.tsx <-> packages/editor/src/components/ui/sidebar/panels/site-panel/fence-tree-node.tsx <-> packages/editor/src/components/ui/sidebar/panels/site-panel/gutter-tree-node.tsx <-> packages/editor/src/components/ui/sidebar/panels/site-panel/item-tree-node.tsx <-> packages/editor/src/components/ui/sidebar/panels/site-panel/level-tree-node.tsx <-> packages/editor/src/components/ui/sidebar/panels/site-panel/registry-tree-node.tsx <-> packages/editor/src/components/ui/sidebar/panels/site-panel/roof-tree-node.tsx <-> packages/editor/src/components/ui/sidebar/panels/site-panel/shelf-tree-node.tsx <-> packages/editor/src/components/ui/sidebar/panels/site-panel/slab-tree-node.tsx <-> packages/editor/src/components/ui/sidebar/panels/site-panel/solar-panel-tree-node.tsx <-> packages/editor/src/components/ui/sidebar/panels/site-panel/spawn-tree-node.tsx <-> packages/editor/src/components/ui/sidebar/panels/site-panel/stair-tree-node.tsx <-> packages/editor/src/components/ui/sidebar/panels/site-panel/tree-node.tsx <-> packages/editor/src/components/ui/sidebar/panels/site-panel/unit-tree-node.tsx <-> packages/editor/src/components/ui/sidebar/panels/site-panel/wall-tree-node.tsx <-> packages/editor/src/components/ui/sidebar/panels/site-panel/window-tree-node.tsx <-> packages/editor/src/components/ui/sidebar/panels/site-panel/zone-tree-node.tsx",
+   "title": "23 files import each other",
+   "at": "packages/editor/src/components/ui/sidebar/panels/site-panel/building-tree-node.tsx",
+   "notes": [
+    "packages/editor/src/components/ui/sidebar/panels/site-panel/building-tree-node.tsx imports packages/editor/src/components/ui/sidebar/panels/site-panel/tree-node.tsx",
+    "packages/editor/src/components/ui/sidebar/panels/site-panel/tree-node.tsx imports packages/editor/src/components/ui/sidebar/panels/site-panel/building-tree-node.tsx"
+   ],
+   "body": [
+    "in the cycle: packages/editor/src/components/ui/sidebar/panels/site-panel/building-tree-node.tsx, packages/editor/src/components/ui/sidebar/panels/site-panel/ceiling-tree-node.tsx, packages/editor/src/components/ui/sidebar/panels/site-panel/chimney-tree-node.tsx, packages/editor/src/components/ui/sidebar/panels/site-panel/column-tree-node.tsx, packages/editor/src/components/ui/sidebar/panels/site-panel/door-tree-node.tsx, packages/editor/src/components/ui/sidebar/panels/site-panel/dormer-tree-node.tsx, packages/editor/src/components/ui/sidebar/panels/site-panel/elevator-tree-node.tsx, and 16 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/ifc-converter/src/cleanup.ts <-> packages/ifc-converter/src/wall-joins.ts",
+   "title": "2 files import each other",
+   "at": "packages/ifc-converter/src/cleanup.ts",
+   "notes": [
+    "packages/ifc-converter/src/cleanup.ts imports packages/ifc-converter/src/wall-joins.ts",
+    "packages/ifc-converter/src/wall-joins.ts imports packages/ifc-converter/src/cleanup.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/viewer/src/components/renderers/node-renderer.tsx <-> packages/viewer/src/components/renderers/parametric-node-renderer.tsx",
+   "title": "2 files import each other",
+   "at": "packages/viewer/src/components/renderers/node-renderer.tsx",
+   "notes": [
+    "packages/viewer/src/components/renderers/node-renderer.tsx imports packages/viewer/src/components/renderers/parametric-node-renderer.tsx",
+    "packages/viewer/src/components/renderers/parametric-node-renderer.tsx imports packages/viewer/src/components/renderers/node-renderer.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/core/src/agent-operations/author-scene.ts",
+   "title": "`packages/core/src/agent-operations/author-scene.ts` is long: it has 2457 lines, more than 1500",
+   "at": "packages/core/src/agent-operations/author-scene.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/core/src/index.ts",
+   "title": "`packages/core/src/index.ts` is long: it has 1539 lines, more than 1500",
+   "at": "packages/core/src/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/core/src/store/actions/node-actions.ts",
+   "title": "`packages/core/src/store/actions/node-actions.ts` is long: it has 1884 lines, more than 1500",
+   "at": "packages/core/src/store/actions/node-actions.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/core/src/store/use-scene.ts",
+   "title": "`packages/core/src/store/use-scene.ts` is long: it has 2317 lines, more than 1500",
+   "at": "packages/core/src/store/use-scene.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/core/src/utils/floor-plate-migration.ts",
+   "title": "`packages/core/src/utils/floor-plate-migration.ts` is long: it has 1597 lines, more than 1500",
+   "at": "packages/core/src/utils/floor-plate-migration.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/editor/src/components/editor-2d/floorplan-measurement-tool-layer.tsx",
+   "title": "`packages/editor/src/components/editor-2d/floorplan-measurement-tool-layer.tsx` is long: it has 1633 lines, more than 1500",
+   "at": "packages/editor/src/components/editor-2d/floorplan-measurement-tool-layer.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/editor/src/components/editor-2d/renderers/floorplan-registry-layer.tsx",
+   "title": "`packages/editor/src/components/editor-2d/renderers/floorplan-registry-layer.tsx` is long: it has 3604 lines, more than 1500",
+   "at": "packages/editor/src/components/editor-2d/renderers/floorplan-registry-layer.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/editor/src/components/editor/floorplan-panel.tsx",
+   "title": "`packages/editor/src/components/editor/floorplan-panel.tsx` is long: it has 11495 lines, more than 1500",
+   "at": "packages/editor/src/components/editor/floorplan-panel.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/editor/src/components/editor/index.tsx",
+   "title": "`packages/editor/src/components/editor/index.tsx` is long: it has 1895 lines, more than 1500",
+   "at": "packages/editor/src/components/editor/index.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/editor/src/components/editor/selection-manager.tsx",
+   "title": "`packages/editor/src/components/editor/selection-manager.tsx` is long: it has 2236 lines, more than 1500",
+   "at": "packages/editor/src/components/editor/selection-manager.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/editor/src/components/tools/item/use-placement-coordinator.tsx",
+   "title": "`packages/editor/src/components/tools/item/use-placement-coordinator.tsx` is long: it has 3124 lines, more than 1500",
+   "at": "packages/editor/src/components/tools/item/use-placement-coordinator.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/editor/src/components/ui/sidebar/panels/site-panel/index.tsx",
+   "title": "`packages/editor/src/components/ui/sidebar/panels/site-panel/index.tsx` is long: it has 1795 lines, more than 1500",
+   "at": "packages/editor/src/components/ui/sidebar/panels/site-panel/index.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/editor/src/lib/glb-export.ts",
+   "title": "`packages/editor/src/lib/glb-export.ts` is long: it has 1581 lines, more than 1500",
+   "at": "packages/editor/src/lib/glb-export.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/editor/src/lib/point-ask/session.ts",
+   "title": "`packages/editor/src/lib/point-ask/session.ts` is long: it has 1513 lines, more than 1500",
+   "at": "packages/editor/src/lib/point-ask/session.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ifc-converter/src/export/scene-to-ifc.ts",
+   "title": "`packages/ifc-converter/src/export/scene-to-ifc.ts` is long: it has 1629 lines, more than 1500",
+   "at": "packages/ifc-converter/src/export/scene-to-ifc.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ifc-converter/src/index.ts",
+   "title": "`packages/ifc-converter/src/index.ts` is long: it has 2802 lines, more than 1500",
+   "at": "packages/ifc-converter/src/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/nodes/src/block/selection.tsx",
+   "title": "`packages/nodes/src/block/selection.tsx` is long: it has 3973 lines, more than 1500",
+   "at": "packages/nodes/src/block/selection.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/nodes/src/cabinet/definition.edit.ts",
+   "title": "`packages/nodes/src/cabinet/definition.edit.ts` is long: it has 1684 lines, more than 1500",
+   "at": "packages/nodes/src/cabinet/definition.edit.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/nodes/src/cabinet/run-ops.ts",
+   "title": "`packages/nodes/src/cabinet/run-ops.ts` is long: it has 3185 lines, more than 1500",
+   "at": "packages/nodes/src/cabinet/run-ops.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/nodes/src/cabinet/tool.tsx",
+   "title": "`packages/nodes/src/cabinet/tool.tsx` is long: it has 2312 lines, more than 1500",
+   "at": "packages/nodes/src/cabinet/tool.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/nodes/src/column/renderer.tsx",
+   "title": "`packages/nodes/src/column/renderer.tsx` is long: it has 1933 lines, more than 1500",
+   "at": "packages/nodes/src/column/renderer.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/nodes/src/elevator/renderer.tsx",
+   "title": "`packages/nodes/src/elevator/renderer.tsx` is long: it has 1711 lines, more than 1500",
+   "at": "packages/nodes/src/elevator/renderer.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/nodes/src/lean-to-extension/corner-joint.ts",
+   "title": "`packages/nodes/src/lean-to-extension/corner-joint.ts` is long: it has 1626 lines, more than 1500",
+   "at": "packages/nodes/src/lean-to-extension/corner-joint.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/nodes/src/measurement/tool.tsx",
+   "title": "`packages/nodes/src/measurement/tool.tsx` is long: it has 2070 lines, more than 1500",
+   "at": "packages/nodes/src/measurement/tool.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/nodes/src/window/panel.tsx",
+   "title": "`packages/nodes/src/window/panel.tsx` is long: it has 1522 lines, more than 1500",
+   "at": "packages/nodes/src/window/panel.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/viewer/src/components/viewer/live-walkthrough-controller.tsx",
+   "title": "`packages/viewer/src/components/viewer/live-walkthrough-controller.tsx` is long: it has 1819 lines, more than 1500",
+   "at": "packages/viewer/src/components/viewer/live-walkthrough-controller.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/viewer/src/systems/construction-reveal/construction-reveal.tsx",
+   "title": "`packages/viewer/src/systems/construction-reveal/construction-reveal.tsx` is long: it has 2207 lines, more than 1500",
+   "at": "packages/viewer/src/systems/construction-reveal/construction-reveal.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/viewer/src/systems/door/door-system.tsx",
+   "title": "`packages/viewer/src/systems/door/door-system.tsx` is long: it has 2964 lines, more than 1500",
+   "at": "packages/viewer/src/systems/door/door-system.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/viewer/src/systems/roof/roof-system.tsx",
+   "title": "`packages/viewer/src/systems/roof/roof-system.tsx` is long: it has 4206 lines, more than 1500",
+   "at": "packages/viewer/src/systems/roof/roof-system.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/viewer/src/systems/wall/wall-system.tsx",
+   "title": "`packages/viewer/src/systems/wall/wall-system.tsx` is long: it has 1876 lines, more than 1500",
+   "at": "packages/viewer/src/systems/wall/wall-system.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/viewer/src/systems/window/window-system.tsx",
+   "title": "`packages/viewer/src/systems/window/window-system.tsx` is long: it has 3358 lines, more than 1500",
+   "at": "packages/viewer/src/systems/window/window-system.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/viewer/src/ui/components/rooms/room-labels.tsx",
+   "title": "`packages/viewer/src/ui/components/rooms/room-labels.tsx` is long: it has 1558 lines, more than 1500",
+   "at": "packages/viewer/src/ui/components/rooms/room-labels.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/core/src/agent-operations <-> packages/core/src/agent-tools <-> packages/core/src/building <-> packages/core/src/commands/structure <-> packages/core/src/contracts <-> packages/core/src/hooks/spatial-grid <-> packages/core/src/lib <-> packages/core/src/node-slots <-> packages/core/src/procedural-items <-> packages/core/src/registry <-> packages/core/src/runtime <-> packages/core/src/schema <-> packages/core/src/schema/nodes <-> packages/core/src/services <-> packages/core/src/spatial/usage-field <-> packages/core/src/store <-> packages/core/src/store/actions <-> packages/core/src/systems <-> packages/core/src/systems/elevator <-> packages/core/src/systems/fence <-> packages/core/src/systems/roof <-> packages/core/src/systems/slab <-> packages/core/src/systems/stair <-> packages/core/src/systems/wall <-> packages/core/src/utils <-> packages/core/src/validation",
+   "title": "26 modules import each other; 244 imports go against the layers",
+   "at": "packages/core/src/building/level-duplication.ts",
+   "notes": [
+    "upward import: packages/core/src/building/level-duplication.ts -> packages/core/src/utils/clone-scene-graph.ts",
+    "upward import: packages/core/src/building/floor-item-fit.ts -> packages/core/src/runtime/node-queries.ts",
+    "upward import: packages/core/src/hooks/spatial-grid/built-in-floor-placed.ts -> packages/core/src/procedural-items/query.ts",
+    "upward import: packages/core/src/lib/floor-foundation-datum.ts -> packages/core/src/registry/roofs.ts",
+    "upward import: packages/core/src/lib/elevator-support.ts -> packages/core/src/hooks/spatial-grid/spatial-grid-manager.ts",
+    "upward import: packages/core/src/runtime/scene-runtime.ts -> packages/core/src/store/actions/node-actions.ts",
+    "upward import: packages/core/src/schema/nodes/roof.ts -> packages/core/src/registry/roofs.ts",
+    "upward import: packages/core/src/schema/nodes/automatic-downspout.ts -> packages/core/src/hooks/spatial-grid/spatial-grid-manager.ts",
+    "upward import: packages/core/src/schema/nodes/automatic-downspout.ts -> packages/core/src/services/storey.ts",
+    "upward import: packages/core/src/systems/stair/stair-opening-system.tsx -> packages/core/src/commands/structure/shared.ts",
+    "upward import: packages/core/src/systems/stair/stair-opening-system.tsx -> packages/core/src/utils/ensure-scene-openings.ts",
+    "upward import: packages/core/src/systems/wall/wall-topology.ts -> packages/core/src/services/storey.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/core/src/lib ◀ packages/core/src/systems/wall ◀ packages/core/src/systems/fence ◀ packages/core/src/systems/slab ◀ packages/core/src/schema ◀ packages/core/src/contracts ◀ packages/core/src/schema/nodes ◀ packages/core/src/agent-tools ◀ packages/core/src/services ◀ packages/core/src/store ◀ packages/core/src/registry ◀ packages/core/src/systems/stair ◀ packages/core/src/building ◀ packages/core/src/hooks/spatial-grid ◀ packages/core/src/procedural-items ◀ packages/core/src/commands/structure ◀ packages/core/src/systems/elevator ◀ packages/core/src/node-slots ◀ packages/core/src/runtime ◀ packages/core/src/systems ◀ packages/core/src/systems/roof ◀ packages/core/src/utils ◀ packages/core/src/store/actions ◀ packages/core/src/validation ◀ packages/core/src/agent-operations ◀ packages/core/src/spatial/usage-field"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/editor/src/components/editor <-> packages/editor/src/components/editor-2d <-> packages/editor/src/components/editor-2d/renderers <-> packages/editor/src/components/editor/handles <-> packages/editor/src/components/editor/views <-> packages/editor/src/components/point-ask <-> packages/editor/src/components/systems <-> packages/editor/src/components/systems/ceiling <-> packages/editor/src/components/systems/roof <-> packages/editor/src/components/systems/zone <-> packages/editor/src/components/tools <-> packages/editor/src/components/tools/item <-> packages/editor/src/components/tools/paint-region <-> packages/editor/src/components/tools/registry <-> packages/editor/src/components/tools/select <-> packages/editor/src/components/tools/shared <-> packages/editor/src/components/tools/wall <-> packages/editor/src/components/ui <-> packages/editor/src/components/ui/action-menu <-> packages/editor/src/components/ui/command-palette <-> packages/editor/src/components/ui/controls <-> packages/editor/src/components/ui/helpers <-> packages/editor/src/components/ui/item-catalog <-> packages/editor/src/components/ui/panels <-> packages/editor/src/components/ui/primitives <-> packages/editor/src/components/ui/sidebar <-> packages/editor/src/components/ui/sidebar/panels/settings-panel <-> packages/editor/src/components/ui/sidebar/panels/site-panel <-> packages/editor/src/hooks <-> packages/editor/src/i18n <-> packages/editor/src/lib <-> packages/editor/src/lib/enriched-capture <-> packages/editor/src/lib/floorplan <-> packages/editor/src/lib/floorplan/site-plan <-> packages/editor/src/lib/point-ask <-> packages/editor/src/store",
+   "title": "36 modules import each other; 143 imports go against the layers",
+   "at": "packages/editor/src/components/editor/floorplan-panel.tsx",
+   "notes": [
+    "upward import: packages/editor/src/components/editor/floorplan-panel.tsx -> packages/editor/src/components/tools/item/placement-math.ts",
+    "upward import: packages/editor/src/components/editor/index.tsx -> packages/editor/src/components/tools/tool-manager.tsx",
+    "upward import: packages/editor/src/components/editor/index.tsx -> packages/editor/src/components/ui/sidebar/panels/settings-panel/index.tsx",
+    "upward import: packages/editor/src/components/editor/index.tsx -> packages/editor/src/components/ui/sidebar/panels/site-panel/index.tsx",
+    "upward import: packages/editor/src/components/tools/registry/item-surface-move.ts -> packages/editor/src/components/tools/item/placement-math.ts",
+    "upward import: packages/editor/src/components/tools/select/plane-box-select-tool.tsx -> packages/editor/src/components/tools/shared/cursor-sphere.tsx",
+    "upward import: packages/editor/src/components/tools/shared/cursor-sphere.tsx -> packages/editor/src/components/ui/icon-ref.tsx",
+    "upward import: packages/editor/src/components/tools/shared/polygon-editor.tsx -> packages/editor/src/components/tools/item/placement-math.ts",
+    "upward import: packages/editor/src/components/ui/floating-level-selector.tsx -> packages/editor/src/components/editor/group-actions.ts",
+    "upward import: packages/editor/src/hooks/use-keyboard.ts -> packages/editor/src/components/tools/item/placement-math.ts",
+    "upward import: packages/editor/src/i18n/node-messages.ts -> packages/editor/src/components/ui/panels/parametric-field-utils.ts",
+    "upward import: packages/editor/src/lib/sidebar-panel.ts -> packages/editor/src/components/ui/primitives/sidebar.tsx"
+   ],
+   "body": [
+    "layers, lowest first: packages/editor/src/lib ◀ packages/editor/src/store ◀ packages/editor/src/components/systems/zone ◀ packages/editor/src/components/tools/wall ◀ packages/editor/src/lib/floorplan/site-plan ◀ packages/editor/src/i18n ◀ packages/editor/src/components/ui/primitives ◀ packages/editor/src/components/ui/command-palette ◀ packages/editor/src/components/ui/controls ◀ packages/editor/src/hooks ◀ packages/editor/src/components/ui/helpers ◀ packages/editor/src/lib/point-ask ◀ packages/editor/src/components/point-ask ◀ packages/editor/src/lib/enriched-capture ◀ packages/editor/src/lib/floorplan ◀ packages/editor/src/components/tools/select ◀ packages/editor/src/components/editor/handles ◀ packages/editor/src/components/systems/ceiling ◀ packages/editor/src/components/systems/roof ◀ packages/editor/src/components/tools/shared ◀ packages/editor/src/components/systems ◀ packages/editor/src/components/tools/paint-region ◀ packages/editor/src/components/editor-2d ◀ packages/editor/src/components/ui/action-menu ◀ packages/editor/src/components/ui ◀ packages/editor/src/components/editor/views ◀ packages/editor/src/components/ui/sidebar ◀ packages/editor/src/components/editor ◀ packages/editor/src/components/editor-2d/renderers ◀ packages/editor/src/components/tools ◀ packages/editor/src/components/ui/panels ◀ packages/editor/src/components/ui/sidebar/panels/settings-panel ◀ packages/editor/src/components/ui/sidebar/panels/site-panel ◀ packages/editor/src/components/tools/registry ◀ packages/editor/src/components/tools/item ◀ packages/editor/src/components/ui/item-catalog"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/nodes/src/box-vent <-> packages/nodes/src/chimney <-> packages/nodes/src/cupola <-> packages/nodes/src/dormer <-> packages/nodes/src/duct-fitting <-> packages/nodes/src/duct-segment <-> packages/nodes/src/eyebrow-vent <-> packages/nodes/src/fence <-> packages/nodes/src/fence-feature <-> packages/nodes/src/gutter <-> packages/nodes/src/item <-> packages/nodes/src/lawn <-> packages/nodes/src/lean-to-extension <-> packages/nodes/src/pipe-fitting <-> packages/nodes/src/pipe-segment <-> packages/nodes/src/ridge-vent <-> packages/nodes/src/roof <-> packages/nodes/src/roof-segment <-> packages/nodes/src/shared <-> packages/nodes/src/skylight <-> packages/nodes/src/solar-panel <-> packages/nodes/src/stair <-> packages/nodes/src/turbine-vent",
+   "title": "23 modules import each other; 56 imports go against the layers",
+   "at": "packages/nodes/src/pipe-fitting/geometry.ts",
+   "notes": [
+    "upward import: packages/nodes/src/pipe-fitting/geometry.ts -> packages/nodes/src/pipe-segment/geometry.ts",
+    "upward import: packages/nodes/src/shared/lean-to-post-omissions.ts -> packages/nodes/src/lean-to-extension/layout.ts",
+    "upward import: packages/nodes/src/shared/roof-surface-placement-guides.ts -> packages/nodes/src/box-vent/geometry.ts",
+    "upward import: packages/nodes/src/shared/roof-surface-placement-guides.ts -> packages/nodes/src/chimney/geometry.ts",
+    "upward import: packages/nodes/src/shared/roof-surface-placement-guides.ts -> packages/nodes/src/cupola/geometry.ts",
+    "upward import: packages/nodes/src/shared/roof-surface-placement-guides.ts -> packages/nodes/src/dormer/geometry.ts",
+    "upward import: packages/nodes/src/shared/roof-surface-placement-guides.ts -> packages/nodes/src/eyebrow-vent/geometry.ts",
+    "upward import: packages/nodes/src/shared/roof-surface-placement-guides.ts -> packages/nodes/src/gutter/geometry.ts",
+    "upward import: packages/nodes/src/shared/roof-surface-placement-guides.ts -> packages/nodes/src/ridge-vent/geometry.ts",
+    "upward import: packages/nodes/src/shared/roof-surface-placement-guides.ts -> packages/nodes/src/skylight/frame-csg.ts",
+    "upward import: packages/nodes/src/shared/roof-surface-placement-guides.ts -> packages/nodes/src/solar-panel/geometry.ts",
+    "upward import: packages/nodes/src/shared/roof-surface-placement-guides.ts -> packages/nodes/src/turbine-vent/geometry.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/nodes/src/shared ◀ packages/nodes/src/box-vent ◀ packages/nodes/src/chimney ◀ packages/nodes/src/cupola ◀ packages/nodes/src/dormer ◀ packages/nodes/src/eyebrow-vent ◀ packages/nodes/src/gutter ◀ packages/nodes/src/item ◀ packages/nodes/src/lawn ◀ packages/nodes/src/lean-to-extension ◀ packages/nodes/src/ridge-vent ◀ packages/nodes/src/skylight ◀ packages/nodes/src/solar-panel ◀ packages/nodes/src/stair ◀ packages/nodes/src/turbine-vent ◀ packages/nodes/src/roof ◀ packages/nodes/src/roof-segment ◀ packages/nodes/src/duct-segment ◀ packages/nodes/src/duct-fitting ◀ packages/nodes/src/fence ◀ packages/nodes/src/fence-feature ◀ packages/nodes/src/pipe-fitting ◀ packages/nodes/src/pipe-segment"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/viewer/src/components/renderers <-> packages/viewer/src/components/viewer <-> packages/viewer/src/hooks <-> packages/viewer/src/lib <-> packages/viewer/src/lib/daylight <-> packages/viewer/src/store <-> packages/viewer/src/systems/construction-reveal <-> packages/viewer/src/systems/geometry <-> packages/viewer/src/systems/interactive <-> packages/viewer/src/systems/item-light <-> packages/viewer/src/systems/level <-> packages/viewer/src/systems/perf-action-settle <-> packages/viewer/src/systems/roof <-> packages/viewer/src/systems/wall <-> packages/viewer/src/systems/window",
+   "title": "15 modules import each other; 9 imports go against the layers",
+   "at": "packages/viewer/src/components/viewer/glb-interactive.tsx",
+   "notes": [
+    "upward import: packages/viewer/src/components/viewer/glb-interactive.tsx -> packages/viewer/src/systems/item-light/pooled-lights.tsx",
+    "upward import: packages/viewer/src/systems/interactive/interactive-system.tsx -> packages/viewer/src/components/viewer/selection-callout.tsx",
+    "upward import: packages/viewer/src/systems/wall/wall-system.tsx -> packages/viewer/src/systems/window/corner-frame.ts",
+    "upward import: packages/viewer/src/components/renderers/scene-renderer.tsx -> packages/viewer/src/components/viewer/family-visibility.tsx",
+    "upward import: packages/viewer/src/components/renderers/scene-renderer.tsx -> packages/viewer/src/components/viewer/section-group.tsx",
+    "upward import: packages/viewer/src/lib/node-top-surface-height.ts -> packages/viewer/src/store/use-viewer.ts",
+    "upward import: packages/viewer/src/lib/pointer-events.ts -> packages/viewer/src/store/use-viewer.ts",
+    "upward import: packages/viewer/src/lib/pointer-events.ts -> packages/viewer/src/components/viewer/section-group.tsx",
+    "upward import: packages/viewer/src/lib/snapshot-pipeline.ts -> packages/viewer/src/components/viewer/post-processing.tsx"
+   ],
+   "body": [
+    "layers, lowest first: packages/viewer/src/lib ◀ packages/viewer/src/store ◀ packages/viewer/src/hooks ◀ packages/viewer/src/systems/geometry ◀ packages/viewer/src/systems/level ◀ packages/viewer/src/lib/daylight ◀ packages/viewer/src/systems/interactive ◀ packages/viewer/src/systems/wall ◀ packages/viewer/src/systems/construction-reveal ◀ packages/viewer/src/systems/perf-action-settle ◀ packages/viewer/src/systems/roof ◀ packages/viewer/src/systems/window ◀ packages/viewer/src/components/renderers ◀ packages/viewer/src/components/viewer ◀ packages/viewer/src/systems/item-light"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/viewer/src/ui/components <-> packages/viewer/src/ui/floorplan",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/viewer/src/ui/components/viewer-stage.tsx",
+   "notes": [
+    "upward import: packages/viewer/src/ui/components/viewer-stage.tsx -> packages/viewer/src/ui/floorplan/floorplan-preview.tsx"
+   ],
+   "body": [
+    "layers, lowest first: packages/viewer/src/ui/components ◀ packages/viewer/src/ui/floorplan"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/editor/src/components/editor/index.tsx#EditorContent.multiSelectionFooter",
+   "title": "`multiSelectionFooter` passes through 3 components that never use it",
+   "at": "packages/editor/src/components/editor/index.tsx:2112",
+   "notes": [
+    "packages/editor/src/components/editor/index.tsx:2112: EditorContent only hands `multiSelectionFooter` down",
+    "packages/editor/src/components/ui/panels/panel-manager.tsx:322: PanelManager only hands `multiSelectionFooter` down",
+    "packages/editor/src/components/ui/panels/multi-parametric-inspector.tsx:73: MultiParametricInspector only hands `footer` down"
+   ],
+   "body": [
+    "EditorContent ━▶ PanelManager ━▶ MultiParametricInspector ━▶ PanelWrapper"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/editor/src/components/editor/index.tsx#EditorContent.onThumbnailCapture",
+   "title": "`onThumbnailCapture` passes through 3 components that never use it",
+   "at": "packages/editor/src/components/editor/index.tsx:1970",
+   "notes": [
+    "packages/editor/src/components/editor/index.tsx:1970: EditorContent only hands `onThumbnailCapture` down",
+    "packages/editor/src/components/editor/index.tsx:1440: ViewerCanvas only hands `onThumbnailCapture` down",
+    "packages/editor/src/components/editor/index.tsx:1005: ViewerSceneContent only hands `onThumbnailCapture` down"
+   ],
+   "body": [
+    "EditorContent ━▶ ViewerCanvas ━▶ ViewerSceneContent ━▶ ThumbnailGenerator"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/editor/src/components/editor/index.tsx#EditorContent.pointAskIcon",
+   "title": "`pointAskIcon` passes through 3 components that never use it",
+   "at": "packages/editor/src/components/editor/index.tsx:2093",
+   "notes": [
+    "packages/editor/src/components/editor/index.tsx:2093: EditorContent only hands `pointAskIcon` down",
+    "packages/editor/src/components/ui/action-menu/index.tsx:94: ActionMenu only hands `pointAskIcon` down",
+    "packages/editor/src/components/ui/action-menu/control-modes.tsx:85: ControlModes only hands `pointAskIcon` down"
+   ],
+   "body": [
+    "EditorContent ━▶ ActionMenu ━▶ ControlModes ━▶ PointAskButton"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/editor/src/components/editor/index.tsx#EditorContent.sideMenuFooter",
+   "title": "`sideMenuFooter` passes through 3 components that never use it",
+   "at": "packages/editor/src/components/editor/index.tsx:2132",
+   "notes": [
+    "packages/editor/src/components/editor/index.tsx:2132: EditorContent only hands `sideMenuFooter` down",
+    "packages/editor/src/components/editor/editor-layout-v2.tsx:549: EditorLayoutV2 only hands `sideMenuFooter` down",
+    "packages/editor/src/components/editor/editor-layout-v2.tsx:108: MenuColumn only hands `footer` down"
+   ],
+   "body": [
+    "EditorContent ━▶ EditorLayoutV2 ━▶ MenuColumn ━▶ SideMenu"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/editor/src/components/ui/sidebar/panels/site-panel/index.tsx#SitePanel.onDeleteAsset",
+   "title": "`onDeleteAsset` passes through 4 components that never use it",
+   "at": "packages/editor/src/components/ui/sidebar/panels/site-panel/index.tsx:1895",
+   "notes": [
+    "packages/editor/src/components/ui/sidebar/panels/site-panel/index.tsx:1895: SitePanel only hands `onDeleteAsset` down",
+    "packages/editor/src/components/ui/sidebar/panels/site-panel/index.tsx:1751: BuildingItem only hands `onDeleteAsset` down",
+    "packages/editor/src/components/ui/sidebar/panels/site-panel/index.tsx:1102: LevelsSection only hands `onDeleteAsset` down",
+    "packages/editor/src/components/ui/sidebar/panels/site-panel/index.tsx:1015: LevelItem only hands `onDeleteAsset` down"
+   ],
+   "body": [
+    "SitePanel ━▶ BuildingItem ━▶ LevelsSection ━▶ LevelItem ━▶ LevelReferences"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/editor/src/components/ui/sidebar/panels/site-panel/index.tsx#SitePanel.onUploadAsset",
+   "title": "`onUploadAsset` passes through 4 components that never use it",
+   "at": "packages/editor/src/components/ui/sidebar/panels/site-panel/index.tsx:1896",
+   "notes": [
+    "packages/editor/src/components/ui/sidebar/panels/site-panel/index.tsx:1896: SitePanel only hands `onUploadAsset` down",
+    "packages/editor/src/components/ui/sidebar/panels/site-panel/index.tsx:1752: BuildingItem only hands `onUploadAsset` down",
+    "packages/editor/src/components/ui/sidebar/panels/site-panel/index.tsx:1103: LevelsSection only hands `onUploadAsset` down",
+    "packages/editor/src/components/ui/sidebar/panels/site-panel/index.tsx:1016: LevelItem only hands `onUploadAsset` down"
+   ],
+   "body": [
+    "SitePanel ━▶ BuildingItem ━▶ LevelsSection ━▶ LevelItem ━▶ LevelReferences"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/editor/src/components/ui/sidebar/panels/site-panel/index.tsx#SitePanel.projectId",
+   "title": "`projectId` passes through 4 components that never use it",
+   "at": "packages/editor/src/components/ui/sidebar/panels/site-panel/index.tsx:1897",
+   "notes": [
+    "packages/editor/src/components/ui/sidebar/panels/site-panel/index.tsx:1897: SitePanel only hands `projectId` down",
+    "packages/editor/src/components/ui/sidebar/panels/site-panel/index.tsx:1753: BuildingItem only hands `projectId` down",
+    "packages/editor/src/components/ui/sidebar/panels/site-panel/index.tsx:1104: LevelsSection only hands `projectId` down",
+    "packages/editor/src/components/ui/sidebar/panels/site-panel/index.tsx:1017: LevelItem only hands `projectId` down"
+   ],
+   "body": [
+    "SitePanel ━▶ BuildingItem ━▶ LevelsSection ━▶ LevelItem ━▶ LevelReferences"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/nodes/src/item/renderer.tsx#ModelWithRetry.events",
+   "title": "`events` passes through 3 components that never use it",
+   "at": "packages/nodes/src/item/renderer.tsx:444",
+   "notes": [
+    "packages/nodes/src/item/renderer.tsx:444: ModelWithRetry only hands `events` down",
+    "packages/nodes/src/item/renderer.tsx:610: ModelRenderer only hands `events` down",
+    "packages/nodes/src/item/renderer.tsx:400: UnavailableItemModel only hands `events` down"
+   ],
+   "body": [
+    "ModelWithRetry ━▶ ModelRenderer ━▶ UnavailableItemModel ━▶ BrokenItemFallback"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/viewer/src/capture/layers/point-cloud-layer.tsx#CapturePointCloudLayer.pointSize",
+   "title": "`pointSize` passes through 3 components that never use it",
+   "at": "packages/viewer/src/capture/layers/point-cloud-layer.tsx:44",
+   "notes": [
+    "packages/viewer/src/capture/layers/point-cloud-layer.tsx:44: CapturePointCloudLayer only hands `pointSize` down",
+    "packages/viewer/src/capture/layers/point-cloud-layer.tsx:59: PlyPointCloud only hands `pointSize` down",
+    "packages/viewer/src/capture/layers/point-cloud-layer.tsx:72: PointCloudDataLayer only hands `pointSize` down"
+   ],
+   "body": [
+    "CapturePointCloudLayer ━▶ PlyPointCloud ━▶ PointCloudDataLayer ━▶ PointDiscCloud"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "packages/editor/src/lib/point-ask/host-api.ts",
+   "title": "`packages/editor/src/lib/point-ask/host-api.ts` has 4 functions that only pass their arguments on",
+   "at": "packages/editor/src/lib/point-ask/host-api.ts:7",
+   "notes": [
+    "packages/editor/src/lib/point-ask/host-api.ts:7: sendPointAskBubble ━▶ sendBubble (packages/editor/src/lib/point-ask/session.ts)",
+    "packages/editor/src/lib/point-ask/host-api.ts:15: closePointAskBubble ━▶ closeBubble (packages/editor/src/lib/point-ask/session.ts)",
+    "packages/editor/src/lib/point-ask/host-api.ts:20: lookAtPointAsk ━▶ lookAtAsk (packages/editor/src/lib/point-ask/session.ts)",
+    "packages/editor/src/lib/point-ask/host-api.ts:48: retryPointAsk ━▶ retryAsk (packages/editor/src/lib/point-ask/session.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/core/src/agent-operations",
+   "title": "`packages/core/src/agent-operations/` is wide: it holds 111 files and directories, more than 40",
+   "at": "packages/core/src/agent-operations/achieved.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/core/src/agent-tools",
+   "title": "`packages/core/src/agent-tools/` is wide: it holds 52 files and directories, more than 40",
+   "at": "packages/core/src/agent-tools/achieved.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/core/src/lib",
+   "title": "`packages/core/src/lib/` is wide: it holds 165 files and directories, more than 40",
+   "at": "packages/core/src/lib/absorb-wall-separators.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/core/src/schema/nodes",
+   "title": "`packages/core/src/schema/nodes/` is wide: it holds 84 files and directories, more than 40",
+   "at": "packages/core/src/schema/nodes/automatic-downspout.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/editor/src/components/editor",
+   "title": "`packages/editor/src/components/editor/` is wide: it holds 81 files and directories, more than 40",
+   "at": "packages/editor/src/components/editor/action-menu-button.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/editor/src/lib",
+   "title": "`packages/editor/src/lib/` is wide: it holds 184 files and directories, more than 40",
+   "at": "packages/editor/src/lib/active-placement-surface.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/mcp/src/tools",
+   "title": "`packages/mcp/src/tools/` is wide: it holds 44 files and directories, more than 40",
+   "at": "packages/mcp/src/tools/add-column.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/nodes/src",
+   "title": "`packages/nodes/src/` is wide: it holds 69 files and directories, more than 40",
+   "at": "packages/nodes/src/builtin-definitions.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/nodes/src/cabinet",
+   "title": "`packages/nodes/src/cabinet/` is wide: it holds 64 files and directories, more than 40",
+   "at": "packages/nodes/src/cabinet/animation.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/nodes/src/shared",
+   "title": "`packages/nodes/src/shared/` is wide: it holds 128 files and directories, more than 40",
+   "at": "packages/nodes/src/shared/accessory-cursor.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/nodes/src/wall",
+   "title": "`packages/nodes/src/wall/` is wide: it holds 63 files and directories, more than 40",
+   "at": "packages/nodes/src/wall/actions.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/viewer/src/lib",
+   "title": "`packages/viewer/src/lib/` is wide: it holds 81 files and directories, more than 40",
+   "at": "packages/viewer/src/lib/asset-url.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

@@ -1,0 +1,1330 @@
+{
+ "repo": "Infisical/infisical",
+ "stars": 30783,
+ "sizeKb": 2111454,
+ "created": "2022-08-05",
+ "pushed": "2026-11-26",
+ "desc": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",
+ "measuredAt": "2026-11-26T08:25:00.426Z",
+ "commit": "264bafd356b58fd08571b925c7352192f5120947",
+ "seconds": 107.5,
+ "files": 9060,
+ "findings": [
+  {
+   "rule": "import-cycle",
+   "key": "backend/src/services/app-connection/app-connection-fns.ts <-> backend/src/services/app-connection/auth0/auth0-connection-fns.ts <-> backend/src/services/app-connection/azure-adcs/azure-adcs-connection-fns.ts <-> backend/src/services/app-connection/azure-adcs/azure-adcs-connection-service.ts <-> backend/src/services/app-connection/azure-adcs/index.ts <-> backend/src/services/app-connection/azure-app-configuration/azure-app-configuration-connection-fns.ts <-> backend/src/services/app-connection/azure-app-configuration/index.ts <-> backend/src/services/app-connection/azure-client-secrets/azure-client-secrets-connection-fns.ts <-> backend/src/services/app-connection/azure-devops/azure-devops-fns.ts <-> backend/src/services/app-connection/azure-entra-id/azure-entra-id-connection-fns.ts <-> backend/src/services/app-connection/azure-entra-id/index.ts <-> backend/src/services/app-connection/azure-key-vault/azure-key-vault-connection-fns.ts <-> backend/src/services/app-connection/camunda/camunda-connection-fns.ts <-> backend/src/services/app-connection/databricks/databricks-connection-fns.ts <-> backend/src/services/app-connection/gcp/gcp-connection-fns.ts <-> backend/src/services/app-connection/gcp/index.ts <-> backend/src/services/app-connection/github-radar/github-radar-connection-fns.ts <-> backend/src/services/app-connection/github-radar/index.ts <-> backend/src/services/app-connection/github/github-connection-fns.ts <-> backend/src/services/app-connection/github/index.ts <-> backend/src/services/app-connection/gitlab/gitlab-connection-fns.ts <-> backend/src/services/app-connection/heroku/heroku-connection-fns.ts <-> backend/src/services/app-connection/stripe/stripe-connection-fns.ts",
+   "title": "23 files import each other",
+   "at": "backend/src/services/app-connection/app-connection-fns.ts",
+   "notes": [
+    "backend/src/services/app-connection/app-connection-fns.ts imports backend/src/services/app-connection/auth0/auth0-connection-fns.ts",
+    "backend/src/services/app-connection/auth0/auth0-connection-fns.ts imports backend/src/services/app-connection/app-connection-fns.ts"
+   ],
+   "body": [
+    "in the cycle: backend/src/services/app-connection/app-connection-fns.ts, backend/src/services/app-connection/auth0/auth0-connection-fns.ts, backend/src/services/app-connection/azure-adcs/azure-adcs-connection-fns.ts, backend/src/services/app-connection/azure-adcs/azure-adcs-connection-service.ts, backend/src/services/app-connection/azure-adcs/index.ts, backend/src/services/app-connection/azure-app-configuration/azure-app-configuration-connection-fns.ts, backend/src/services/app-connection/azure-app-configuration/index.ts, and 16 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "backend/src/services/pki-sync/aws-secrets-manager/aws-secrets-manager-pki-sync-fns.ts <-> backend/src/services/pki-sync/azure-key-vault/azure-key-vault-pki-sync-fns.ts <-> backend/src/services/pki-sync/chef/chef-pki-sync-fns.ts <-> backend/src/services/pki-sync/pki-sync-fns.ts",
+   "title": "4 files import each other",
+   "at": "backend/src/services/pki-sync/aws-secrets-manager/aws-secrets-manager-pki-sync-fns.ts",
+   "notes": [
+    "backend/src/services/pki-sync/aws-secrets-manager/aws-secrets-manager-pki-sync-fns.ts imports backend/src/services/pki-sync/pki-sync-fns.ts",
+    "backend/src/services/pki-sync/pki-sync-fns.ts imports backend/src/services/pki-sync/aws-secrets-manager/aws-secrets-manager-pki-sync-fns.ts"
+   ],
+   "body": [
+    "in the cycle: backend/src/services/pki-sync/aws-secrets-manager/aws-secrets-manager-pki-sync-fns.ts, backend/src/services/pki-sync/azure-key-vault/azure-key-vault-pki-sync-fns.ts, backend/src/services/pki-sync/chef/chef-pki-sync-fns.ts, backend/src/services/pki-sync/pki-sync-fns.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "frontend/src/components/agent-vault/OAuthVariableFields.tsx <-> frontend/src/components/agent-vault/VariableFormSheet.tsx <-> frontend/src/components/agent-vault/service-sheet/CredentialFields.tsx <-> frontend/src/components/agent-vault/service-sheet/OAuthAuthorizeCard.tsx <-> frontend/src/components/agent-vault/service-sheet/OAuthVariableField.tsx <-> frontend/src/components/agent-vault/useOAuthVariableCreation.tsx",
+   "title": "6 files import each other",
+   "at": "frontend/src/components/agent-vault/service-sheet/CredentialFields.tsx",
+   "notes": [
+    "frontend/src/components/agent-vault/service-sheet/CredentialFields.tsx imports frontend/src/components/agent-vault/service-sheet/OAuthVariableField.tsx",
+    "frontend/src/components/agent-vault/service-sheet/OAuthVariableField.tsx imports frontend/src/components/agent-vault/service-sheet/OAuthAuthorizeCard.tsx",
+    "frontend/src/components/agent-vault/service-sheet/OAuthAuthorizeCard.tsx imports frontend/src/components/agent-vault/service-sheet/CredentialFields.tsx"
+   ],
+   "body": [
+    "in the cycle: frontend/src/components/agent-vault/OAuthVariableFields.tsx, frontend/src/components/agent-vault/VariableFormSheet.tsx, frontend/src/components/agent-vault/service-sheet/CredentialFields.tsx, frontend/src/components/agent-vault/service-sheet/OAuthAuthorizeCard.tsx, frontend/src/components/agent-vault/service-sheet/OAuthVariableField.tsx, frontend/src/components/agent-vault/useOAuthVariableCreation.tsx"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "frontend/src/components/v3/index.ts <-> frontend/src/components/v3/platform/GatewayPicker/GatewayPicker.tsx <-> frontend/src/components/v3/platform/GatewayPicker/index.ts <-> frontend/src/components/v3/platform/index.ts <-> frontend/src/pages/organization/NetworkingPage/components/GatewayTab/components/PoolHealthBadge.tsx",
+   "title": "5 files import each other",
+   "at": "frontend/src/components/v3/index.ts",
+   "notes": [
+    "frontend/src/components/v3/index.ts imports frontend/src/components/v3/platform/index.ts",
+    "frontend/src/components/v3/platform/index.ts imports frontend/src/components/v3/platform/GatewayPicker/index.ts",
+    "frontend/src/components/v3/platform/GatewayPicker/index.ts imports frontend/src/components/v3/platform/GatewayPicker/GatewayPicker.tsx",
+    "frontend/src/components/v3/platform/GatewayPicker/GatewayPicker.tsx imports frontend/src/pages/organization/NetworkingPage/components/GatewayTab/components/PoolHealthBadge.tsx",
+    "frontend/src/pages/organization/NetworkingPage/components/GatewayTab/components/PoolHealthBadge.tsx imports frontend/src/components/v3/index.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "frontend/src/pages/organization/IdentityDetailsByIDPage/components/IdentityAuthenticationSection/IdentityAuthenticationSection.tsx <-> frontend/src/pages/organization/IdentityDetailsByIDPage/components/index.tsx <-> frontend/src/views/IdentityAuthMethods/IdentityAuthMethodSheet.tsx <-> frontend/src/views/IdentityAuthMethods/IdentityAuthMethodsCell.tsx <-> frontend/src/views/IdentityAuthMethods/IdentityAuthMethodsTable.tsx <-> frontend/src/views/IdentityAuthMethods/content/IdentityAliCloudAuthContent.tsx <-> frontend/src/views/IdentityAuthMethods/content/IdentityAwsAuthContent.tsx <-> frontend/src/views/IdentityAuthMethods/content/IdentityAzureAuthContent.tsx <-> frontend/src/views/IdentityAuthMethods/content/IdentityGcpAuthContent.tsx <-> frontend/src/views/IdentityAuthMethods/content/IdentityJwtAuthContent.tsx <-> frontend/src/views/IdentityAuthMethods/content/IdentityKubernetesAuthContent.tsx <-> frontend/src/views/IdentityAuthMethods/content/IdentityLdapAuthContent.tsx <-> frontend/src/views/IdentityAuthMethods/content/IdentityOciAuthContent.tsx <-> frontend/src/views/IdentityAuthMethods/content/IdentityOidcAuthContent.tsx <-> frontend/src/views/IdentityAuthMethods/content/IdentitySpiffeAuthContent.tsx <-> frontend/src/views/IdentityAuthMethods/content/IdentityTlsCertAuthContent.tsx <-> frontend/src/views/IdentityAuthMethods/content/IdentityTokenAuthContent.tsx <-> frontend/src/views/IdentityAuthMethods/content/IdentityUniversalAuthContent.tsx <-> frontend/src/views/IdentityAuthMethods/content/index.ts <-> frontend/src/views/IdentityAuthMethods/helpers/IdentityTokenAuthTokensTable.tsx <-> frontend/src/views/IdentityAuthMethods/helpers/IdentityUniversalAuthClientSecretsTable.tsx <-> frontend/src/views/IdentityAuthMethods/helpers/index.ts <-> frontend/src/views/IdentityAuthMethods/index.ts",
+   "title": "23 files import each other",
+   "at": "frontend/src/pages/organization/IdentityDetailsByIDPage/components/IdentityAuthenticationSection/IdentityAuthenticationSection.tsx",
+   "notes": [
+    "frontend/src/pages/organization/IdentityDetailsByIDPage/components/IdentityAuthenticationSection/IdentityAuthenticationSection.tsx imports frontend/src/views/IdentityAuthMethods/index.ts",
+    "frontend/src/views/IdentityAuthMethods/index.ts imports frontend/src/views/IdentityAuthMethods/IdentityAuthMethodsTable.tsx",
+    "frontend/src/views/IdentityAuthMethods/IdentityAuthMethodsTable.tsx imports frontend/src/views/IdentityAuthMethods/helpers/index.ts",
+    "frontend/src/views/IdentityAuthMethods/helpers/index.ts imports frontend/src/views/IdentityAuthMethods/helpers/IdentityTokenAuthTokensTable.tsx",
+    "frontend/src/views/IdentityAuthMethods/helpers/IdentityTokenAuthTokensTable.tsx imports frontend/src/pages/organization/IdentityDetailsByIDPage/components/index.tsx",
+    "frontend/src/pages/organization/IdentityDetailsByIDPage/components/index.tsx imports frontend/src/pages/organization/IdentityDetailsByIDPage/components/IdentityAuthenticationSection/IdentityAuthenticationSection.tsx"
+   ],
+   "body": [
+    "in the cycle: frontend/src/pages/organization/IdentityDetailsByIDPage/components/IdentityAuthenticationSection/IdentityAuthenticationSection.tsx, frontend/src/pages/organization/IdentityDetailsByIDPage/components/index.tsx, frontend/src/views/IdentityAuthMethods/IdentityAuthMethodSheet.tsx, frontend/src/views/IdentityAuthMethods/IdentityAuthMethodsCell.tsx, frontend/src/views/IdentityAuthMethods/IdentityAuthMethodsTable.tsx, frontend/src/views/IdentityAuthMethods/content/IdentityAliCloudAuthContent.tsx, frontend/src/views/IdentityAuthMethods/content/IdentityAwsAuthContent.tsx, and 16 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/ee/services/agent-vault-access-bundle/agent-vault-access-bundle-service.ts",
+   "title": "`backend/src/ee/services/agent-vault-access-bundle/agent-vault-access-bundle-service.ts` is long: it has 2872 lines, more than 1500",
+   "at": "backend/src/ee/services/agent-vault-access-bundle/agent-vault-access-bundle-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/ee/services/agent-vault-oauth/agent-vault-oauth-service.ts",
+   "title": "`backend/src/ee/services/agent-vault-oauth/agent-vault-oauth-service.ts` is long: it has 1971 lines, more than 1500",
+   "at": "backend/src/ee/services/agent-vault-oauth/agent-vault-oauth-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/ee/services/agent-vault-proxy/agent-vault-proxy-service.ts",
+   "title": "`backend/src/ee/services/agent-vault-proxy/agent-vault-proxy-service.ts` is long: it has 1797 lines, more than 1500",
+   "at": "backend/src/ee/services/agent-vault-proxy/agent-vault-proxy-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/ee/services/audit-log/audit-log-types.ts",
+   "title": "`backend/src/ee/services/audit-log/audit-log-types.ts` is long: it has 8742 lines, more than 1500",
+   "at": "backend/src/ee/services/audit-log/audit-log-types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/ee/services/gateway-v2/gateway-v2-service.ts",
+   "title": "`backend/src/ee/services/gateway-v2/gateway-v2-service.ts` is long: it has 1609 lines, more than 1500",
+   "at": "backend/src/ee/services/gateway-v2/gateway-v2-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/ee/services/permission/permission-service.ts",
+   "title": "`backend/src/ee/services/permission/permission-service.ts` is long: it has 1757 lines, more than 1500",
+   "at": "backend/src/ee/services/permission/permission-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/ee/services/pki-acme/pki-acme-service.ts",
+   "title": "`backend/src/ee/services/pki-acme/pki-acme-service.ts` is long: it has 1820 lines, more than 1500",
+   "at": "backend/src/ee/services/pki-acme/pki-acme-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/ee/services/scim/scim-service.ts",
+   "title": "`backend/src/ee/services/scim/scim-service.ts` is long: it has 1961 lines, more than 1500",
+   "at": "backend/src/ee/services/scim/scim-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/ee/services/secret-rotation-v2/secret-rotation-v2-service.ts",
+   "title": "`backend/src/ee/services/secret-rotation-v2/secret-rotation-v2-service.ts` is long: it has 2221 lines, more than 1500",
+   "at": "backend/src/ee/services/secret-rotation-v2/secret-rotation-v2-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/ee/services/secret-scanning-v2/secret-scanning-v2-service.ts",
+   "title": "`backend/src/ee/services/secret-scanning-v2/secret-scanning-v2-service.ts` is long: it has 1589 lines, more than 1500",
+   "at": "backend/src/ee/services/secret-scanning-v2/secret-scanning-v2-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/server/routes/index.ts",
+   "title": "`backend/src/server/routes/index.ts` is long: it has 5033 lines, more than 1500",
+   "at": "backend/src/server/routes/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/server/routes/v1/certificate-router.ts",
+   "title": "`backend/src/server/routes/v1/certificate-router.ts` is long: it has 2197 lines, more than 1500",
+   "at": "backend/src/server/routes/v1/certificate-router.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/server/routes/v1/dashboard-router.ts",
+   "title": "`backend/src/server/routes/v1/dashboard-router.ts` is long: it has 2255 lines, more than 1500",
+   "at": "backend/src/server/routes/v1/dashboard-router.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/server/routes/v1/project-router.ts",
+   "title": "`backend/src/server/routes/v1/project-router.ts` is long: it has 1891 lines, more than 1500",
+   "at": "backend/src/server/routes/v1/project-router.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/server/routes/v3/deprecated-secret-router.ts",
+   "title": "`backend/src/server/routes/v3/deprecated-secret-router.ts` is long: it has 2461 lines, more than 1500",
+   "at": "backend/src/server/routes/v3/deprecated-secret-router.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/server/routes/v4/secret-router.ts",
+   "title": "`backend/src/server/routes/v4/secret-router.ts` is long: it has 1639 lines, more than 1500",
+   "at": "backend/src/server/routes/v4/secret-router.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/services/app-connection/app-connection-service.ts",
+   "title": "`backend/src/services/app-connection/app-connection-service.ts` is long: it has 1521 lines, more than 1500",
+   "at": "backend/src/services/app-connection/app-connection-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/services/app-connection/hc-vault/hc-vault-connection-fns.ts",
+   "title": "`backend/src/services/app-connection/hc-vault/hc-vault-connection-fns.ts` is long: it has 1513 lines, more than 1500",
+   "at": "backend/src/services/app-connection/hc-vault/hc-vault-connection-fns.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/services/approval-policy/approval-policy-service.ts",
+   "title": "`backend/src/services/approval-policy/approval-policy-service.ts` is long: it has 3032 lines, more than 1500",
+   "at": "backend/src/services/approval-policy/approval-policy-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/services/auth/auth-login-service.ts",
+   "title": "`backend/src/services/auth/auth-login-service.ts` is long: it has 1532 lines, more than 1500",
+   "at": "backend/src/services/auth/auth-login-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/services/certificate-authority/azure-ad-cs/azure-ad-cs-certificate-authority-fns.ts",
+   "title": "`backend/src/services/certificate-authority/azure-ad-cs/azure-ad-cs-certificate-authority-fns.ts` is long: it has 1575 lines, more than 1500",
+   "at": "backend/src/services/certificate-authority/azure-ad-cs/azure-ad-cs-certificate-authority-fns.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/services/certificate-authority/certificate-authority-service.ts",
+   "title": "`backend/src/services/certificate-authority/certificate-authority-service.ts` is long: it has 1577 lines, more than 1500",
+   "at": "backend/src/services/certificate-authority/certificate-authority-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/services/certificate-authority/internal/internal-certificate-authority-service.ts",
+   "title": "`backend/src/services/certificate-authority/internal/internal-certificate-authority-service.ts` is long: it has 2982 lines, more than 1500",
+   "at": "backend/src/services/certificate-authority/internal/internal-certificate-authority-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/services/certificate-profile/certificate-profile-service.ts",
+   "title": "`backend/src/services/certificate-profile/certificate-profile-service.ts` is long: it has 1836 lines, more than 1500",
+   "at": "backend/src/services/certificate-profile/certificate-profile-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/services/certificate-v3/certificate-renewal-service.ts",
+   "title": "`backend/src/services/certificate-v3/certificate-renewal-service.ts` is long: it has 2280 lines, more than 1500",
+   "at": "backend/src/services/certificate-v3/certificate-renewal-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/services/certificate-v3/certificate-v3-service.ts",
+   "title": "`backend/src/services/certificate-v3/certificate-v3-service.ts` is long: it has 2547 lines, more than 1500",
+   "at": "backend/src/services/certificate-v3/certificate-v3-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/services/certificate/certificate-dal.ts",
+   "title": "`backend/src/services/certificate/certificate-dal.ts` is long: it has 1730 lines, more than 1500",
+   "at": "backend/src/services/certificate/certificate-dal.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/services/certificate/certificate-service.ts",
+   "title": "`backend/src/services/certificate/certificate-service.ts` is long: it has 2626 lines, more than 1500",
+   "at": "backend/src/services/certificate/certificate-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/services/folder-commit/folder-commit-service.ts",
+   "title": "`backend/src/services/folder-commit/folder-commit-service.ts` is long: it has 2437 lines, more than 1500",
+   "at": "backend/src/services/folder-commit/folder-commit-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/services/identity-kubernetes-auth/identity-kubernetes-auth-service.ts",
+   "title": "`backend/src/services/identity-kubernetes-auth/identity-kubernetes-auth-service.ts` is long: it has 1749 lines, more than 1500",
+   "at": "backend/src/services/identity-kubernetes-auth/identity-kubernetes-auth-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/services/integration-auth/integration-auth-service.ts",
+   "title": "`backend/src/services/integration-auth/integration-auth-service.ts` is long: it has 2033 lines, more than 1500",
+   "at": "backend/src/services/integration-auth/integration-auth-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/services/integration-auth/integration-sync-secret.ts",
+   "title": "`backend/src/services/integration-auth/integration-sync-secret.ts` is long: it has 4637 lines, more than 1500",
+   "at": "backend/src/services/integration-auth/integration-sync-secret.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/services/org/org-dal.ts",
+   "title": "`backend/src/services/org/org-dal.ts` is long: it has 1571 lines, more than 1500",
+   "at": "backend/src/services/org/org-dal.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/services/org/org-service.ts",
+   "title": "`backend/src/services/org/org-service.ts` is long: it has 1721 lines, more than 1500",
+   "at": "backend/src/services/org/org-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/services/pki-sync/pki-sync-service.ts",
+   "title": "`backend/src/services/pki-sync/pki-sync-service.ts` is long: it has 2001 lines, more than 1500",
+   "at": "backend/src/services/pki-sync/pki-sync-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/services/project/project-service.ts",
+   "title": "`backend/src/services/project/project-service.ts` is long: it has 2673 lines, more than 1500",
+   "at": "backend/src/services/project/project-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/services/secret-folder/secret-folder-service.ts",
+   "title": "`backend/src/services/secret-folder/secret-folder-service.ts` is long: it has 2320 lines, more than 1500",
+   "at": "backend/src/services/secret-folder/secret-folder-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/services/secret-v2-bridge/secret-v2-bridge-dal.ts",
+   "title": "`backend/src/services/secret-v2-bridge/secret-v2-bridge-dal.ts` is long: it has 1896 lines, more than 1500",
+   "at": "backend/src/services/secret-v2-bridge/secret-v2-bridge-dal.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/services/secret-v2-bridge/secret-v2-bridge-fns.ts",
+   "title": "`backend/src/services/secret-v2-bridge/secret-v2-bridge-fns.ts` is long: it has 2095 lines, more than 1500",
+   "at": "backend/src/services/secret-v2-bridge/secret-v2-bridge-fns.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/services/secret-v2-bridge/secret-v2-bridge-service.ts",
+   "title": "`backend/src/services/secret-v2-bridge/secret-v2-bridge-service.ts` is long: it has 4021 lines, more than 1500",
+   "at": "backend/src/services/secret-v2-bridge/secret-v2-bridge-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/services/secret/secret-queue.ts",
+   "title": "`backend/src/services/secret/secret-queue.ts` is long: it has 1593 lines, more than 1500",
+   "at": "backend/src/services/secret/secret-queue.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/services/secret/secret-service.ts",
+   "title": "`backend/src/services/secret/secret-service.ts` is long: it has 3750 lines, more than 1500",
+   "at": "backend/src/services/secret/secret-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/services/signer/signer-service.ts",
+   "title": "`backend/src/services/signer/signer-service.ts` is long: it has 3192 lines, more than 1500",
+   "at": "backend/src/services/signer/signer-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "backend/src/services/telemetry/telemetry-types.ts",
+   "title": "`backend/src/services/telemetry/telemetry-types.ts` is long: it has 2663 lines, more than 1500",
+   "at": "backend/src/services/telemetry/telemetry-types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/src/components/v3/generic/Combobox/Combobox.tsx",
+   "title": "`frontend/src/components/v3/generic/Combobox/Combobox.tsx` is long: it has 1649 lines, more than 1500",
+   "at": "frontend/src/components/v3/generic/Combobox/Combobox.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/src/components/v3/generic/DataGrid/data-grid-cell-variants.tsx",
+   "title": "`frontend/src/components/v3/generic/DataGrid/data-grid-cell-variants.tsx` is long: it has 1882 lines, more than 1500",
+   "at": "frontend/src/components/v3/generic/DataGrid/data-grid-cell-variants.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/src/components/v3/generic/DataGrid/use-data-grid.ts",
+   "title": "`frontend/src/components/v3/generic/DataGrid/use-data-grid.ts` is long: it has 2990 lines, more than 1500",
+   "at": "frontend/src/components/v3/generic/DataGrid/use-data-grid.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/src/hooks/api/identities/mutations.tsx",
+   "title": "`frontend/src/hooks/api/identities/mutations.tsx` is long: it has 1991 lines, more than 1500",
+   "at": "frontend/src/hooks/api/identities/mutations.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/src/pages/cert-manager/ApplicationDetailsByIDPage/components/ConfigureEnrollmentModal.tsx",
+   "title": "`frontend/src/pages/cert-manager/ApplicationDetailsByIDPage/components/ConfigureEnrollmentModal.tsx` is long: it has 2484 lines, more than 1500",
+   "at": "frontend/src/pages/cert-manager/ApplicationDetailsByIDPage/components/ConfigureEnrollmentModal.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/src/pages/cert-manager/PoliciesPage/components/CertificatePoliciesTab/CreatePolicyModal.tsx",
+   "title": "`frontend/src/pages/cert-manager/PoliciesPage/components/CertificatePoliciesTab/CreatePolicyModal.tsx` is long: it has 1824 lines, more than 1500",
+   "at": "frontend/src/pages/cert-manager/PoliciesPage/components/CertificatePoliciesTab/CreatePolicyModal.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/src/pages/project/RoleDetailsBySlugPage/components/ProjectRoleModifySection.utils.tsx",
+   "title": "`frontend/src/pages/project/RoleDetailsBySlugPage/components/ProjectRoleModifySection.utils.tsx` is long: it has 1663 lines, more than 1500",
+   "at": "frontend/src/pages/project/RoleDetailsBySlugPage/components/ProjectRoleModifySection.utils.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/src/pages/secret-manager/OverviewPage/components/SecretDropzone/ImportSecretsModal.tsx",
+   "title": "`frontend/src/pages/secret-manager/OverviewPage/components/SecretDropzone/ImportSecretsModal.tsx` is long: it has 1567 lines, more than 1500",
+   "at": "frontend/src/pages/secret-manager/OverviewPage/components/SecretDropzone/ImportSecretsModal.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/src/pages/secret-manager/OverviewPage/components/SecretTableRow/SecretEditTableRow.tsx",
+   "title": "`frontend/src/pages/secret-manager/OverviewPage/components/SecretTableRow/SecretEditTableRow.tsx` is long: it has 2516 lines, more than 1500",
+   "at": "frontend/src/pages/secret-manager/OverviewPage/components/SecretTableRow/SecretEditTableRow.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/src/pages/secret-manager/OverviewPage/components/SelectionPanel/components/MoveSecretsDialog/MoveSecretsDialog.tsx",
+   "title": "`frontend/src/pages/secret-manager/OverviewPage/components/SelectionPanel/components/MoveSecretsDialog/MoveSecretsDialog.tsx` is long: it has 1750 lines, more than 1500",
+   "at": "frontend/src/pages/secret-manager/OverviewPage/components/SelectionPanel/components/MoveSecretsDialog/MoveSecretsDialog.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/src/pages/secret-manager/OverviewPage/OverviewPage.tsx",
+   "title": "`frontend/src/pages/secret-manager/OverviewPage/OverviewPage.tsx` is long: it has 5614 lines, more than 1500",
+   "at": "frontend/src/pages/secret-manager/OverviewPage/OverviewPage.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/src/routeTree.gen.ts",
+   "title": "`frontend/src/routeTree.gen.ts` is long: it has 6988 lines, more than 1500",
+   "at": "frontend/src/routeTree.gen.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "backend/src/domains/platform/instance-config-core/ce <-> backend/src/domains/platform/kms-core/ce <-> backend/src/ee/routes/est <-> backend/src/ee/routes/microsoft-autoenrollment <-> backend/src/ee/routes/scep <-> backend/src/ee/routes/v1 <-> backend/src/ee/routes/v1/honey-token-routers <-> backend/src/ee/routes/v2 <-> backend/src/ee/routes/v3 <-> backend/src/ee/services/access-approval-policy <-> backend/src/ee/services/access-approval-request <-> backend/src/ee/services/agent-proxy-ca <-> backend/src/ee/services/agent-vault <-> backend/src/ee/services/agent-vault-access-bundle <-> backend/src/ee/services/agent-vault-delegation <-> backend/src/ee/services/agent-vault-free-usage-notice <-> backend/src/ee/services/agent-vault-hook <-> backend/src/ee/services/agent-vault-member <-> backend/src/ee/services/agent-vault-oauth <-> backend/src/ee/services/agent-vault-personal-value <-> backend/src/ee/services/agent-vault-project <-> backend/src/ee/services/agent-vault-proxy <-> backend/src/ee/services/agent-vault-session <-> backend/src/ee/services/agent-vault-session-log <-> backend/src/ee/services/agent-vault-skill <-> backend/src/ee/services/agent-vault-variable <-> backend/src/ee/services/app-connections/chef <-> backend/src/ee/services/app-connections/oci <-> backend/src/ee/services/app-connections/oracledb <-> backend/src/ee/services/assume-privilege <-> backend/src/ee/services/audit-log <-> backend/src/ee/services/audit-log-stream <-> backend/src/ee/services/audit-log-stream-outbox <-> backend/src/ee/services/audit-report <-> backend/src/ee/services/certificate-authority-crl <-> backend/src/ee/services/certificate-authority-cross-signed-cert <-> backend/src/ee/services/certificate-authority-ocsp <-> backend/src/ee/services/certificate-est <-> backend/src/ee/services/dynamic-secret <-> backend/src/ee/services/dynamic-secret-lease <-> backend/src/ee/services/dynamic-secret/providers <-> backend/src/ee/services/email-domain <-> backend/src/ee/services/event-bus <-> backend/src/ee/services/external-kms <-> backend/src/ee/services/gateway-pool <-> backend/src/ee/services/gateway-v2 <-> backend/src/ee/services/github-org-sync <-> backend/src/ee/services/group <-> backend/src/ee/services/honey-token <-> backend/src/ee/services/honey-token-config <-> backend/src/ee/services/honey-token/aws <-> backend/src/ee/services/identity-auth-template <-> backend/src/ee/services/insights <-> backend/src/ee/services/kmip <-> backend/src/ee/services/kmip-server <-> backend/src/ee/services/ldap-config <-> backend/src/ee/services/license-v2 <-> backend/src/ee/services/microsoft-autoenrollment <-> backend/src/ee/services/oidc <-> backend/src/ee/services/pam <-> backend/src/ee/services/pam-access-request <-> backend/src/ee/services/pam-account <-> backend/src/ee/services/pam-account-heartbeat <-> backend/src/ee/services/pam-account-rotation <-> backend/src/ee/services/pam-account-template <-> backend/src/ee/services/pam-discovery <-> backend/src/ee/services/pam-folder <-> backend/src/ee/services/pam-membership <-> backend/src/ee/services/pam-project <-> backend/src/ee/services/pam-session <-> backend/src/ee/services/pam-session-activity <-> backend/src/ee/services/pam-session-recording <-> backend/src/ee/services/pam-session-recording/aws-s3 <-> backend/src/ee/services/pam-session/aws-iam <-> backend/src/ee/services/pam-session/azure <-> backend/src/ee/services/pam-session/gcp <-> backend/src/ee/services/pam-web-access <-> backend/src/ee/services/permission <-> backend/src/ee/services/pit <-> backend/src/ee/services/pki-acme <-> backend/src/ee/services/pki-discovery <-> backend/src/ee/services/pki-scep <-> backend/src/ee/services/pki-scep/challenge <-> backend/src/ee/services/project-events <-> backend/src/ee/services/project-template <-> backend/src/ee/services/proxied-service <-> backend/src/ee/services/relay <-> backend/src/ee/services/resource-auth-method <-> backend/src/ee/services/saml-config <-> backend/src/ee/services/scim <-> backend/src/ee/services/secret-change-policy <-> backend/src/ee/services/secret-change-request <-> backend/src/ee/services/secret-read-activity <-> backend/src/ee/services/secret-replication <-> backend/src/ee/services/secret-rotation-v2 <-> backend/src/ee/services/secret-rotation-v2/shared/general <-> backend/src/ee/services/secret-rotation-v2/shared/utils <-> backend/src/ee/services/secret-scanning <-> backend/src/ee/services/secret-scanning-v2 <-> backend/src/ee/services/secret-scanning-v2/gitlab <-> backend/src/ee/services/secret-scanning/secret-scanning-queue <-> backend/src/ee/services/secret-sync/chef <-> backend/src/ee/services/secret-sync/oci-vault <-> backend/src/ee/services/sub-org <-> backend/src/ee/services/trusted-ip <-> backend/src/keystore <-> backend/src/lib/api-docs <-> backend/src/lib/aws <-> backend/src/lib/axios <-> backend/src/lib/cache <-> backend/src/lib/casl <-> backend/src/lib/certificates <-> backend/src/lib/config <-> backend/src/lib/cron <-> backend/src/lib/crypto <-> backend/src/lib/crypto/cipher <-> backend/src/lib/crypto/cryptography <-> backend/src/lib/crypto/hmac <-> backend/src/lib/crypto/pqc <-> backend/src/lib/crypto/sign <-> backend/src/lib/csr <-> backend/src/lib/errors <-> backend/src/lib/files <-> backend/src/lib/gateway-v2 <-> backend/src/lib/ip <-> backend/src/lib/kerberos <-> backend/src/lib/knex <-> backend/src/lib/ms <-> backend/src/lib/red-lock <-> backend/src/lib/requests <-> backend/src/lib/ssh <-> backend/src/lib/telemetry <-> backend/src/lib/template <-> backend/src/lib/validator <-> backend/src/lib/worker-heartbeat <-> backend/src/queue <-> backend/src/server/config <-> backend/src/server/lib <-> backend/src/server/plugins <-> backend/src/server/plugins/auth <-> backend/src/server/routes <-> backend/src/server/routes/v1 <-> backend/src/server/routes/v2 <-> backend/src/services/access-token-queue <-> backend/src/services/account-recovery <-> backend/src/services/additional-privilege <-> backend/src/services/ai <-> backend/src/services/alert <-> backend/src/services/alert/channels <-> backend/src/services/alert/providers <-> backend/src/services/announcement <-> backend/src/services/app-connection <-> backend/src/services/app-connection/adcs <-> backend/src/services/app-connection/anthropic <-> backend/src/services/app-connection/aws <-> backend/src/services/app-connection/azure-adcs <-> backend/src/services/app-connection/azure-app-configuration <-> backend/src/services/app-connection/azure-client-secrets <-> backend/src/services/app-connection/azure-devops <-> backend/src/services/app-connection/azure-dns <-> backend/src/services/app-connection/azure-entra-id <-> backend/src/services/app-connection/azure-key-vault <-> backend/src/services/app-connection/credential-rotation <-> backend/src/services/app-connection/digicert <-> backend/src/services/app-connection/gcp <-> backend/src/services/app-connection/github <-> backend/src/services/app-connection/gitlab <-> backend/src/services/app-connection/godaddy <-> backend/src/services/app-connection/hc-vault <-> backend/src/services/app-connection/jenkins <-> backend/src/services/app-connection/ldap <-> backend/src/services/app-connection/microsoft-intune <-> backend/src/services/app-connection/open-router <-> backend/src/services/app-connection/portainer <-> backend/src/services/app-connection/s3-compatible <-> backend/src/services/app-connection/shared/azure <-> backend/src/services/app-connection/shared/sql <-> backend/src/services/app-connection/ssh <-> backend/src/services/app-connection/venafi <-> backend/src/services/app-connection/venafi-tpp <-> backend/src/services/approval-policy <-> backend/src/services/approval-policy/auto-approval <-> backend/src/services/approval-policy/cert-request <-> backend/src/services/approval-policy/cert-revocation <-> backend/src/services/approval-policy/code-signing <-> backend/src/services/approval-policy/pam-access <-> backend/src/services/approval-policy/secret-access <-> backend/src/services/auth <-> backend/src/services/auth-token <-> backend/src/services/cert-manager-export <-> backend/src/services/cert-manager-instance <-> backend/src/services/certificate <-> backend/src/services/certificate-authority <-> backend/src/services/certificate-authority/acme <-> backend/src/services/certificate-authority/adcs <-> backend/src/services/certificate-authority/aws-acm-public-ca <-> backend/src/services/certificate-authority/aws-pca <-> backend/src/services/certificate-authority/azure-ad-cs <-> backend/src/services/certificate-authority/ca-key-source <-> backend/src/services/certificate-authority/ca-signing-config <-> backend/src/services/certificate-authority/digicert <-> backend/src/services/certificate-authority/dns-providers <-> backend/src/services/certificate-authority/godaddy <-> backend/src/services/certificate-authority/internal <-> backend/src/services/certificate-authority/venafi-tpp <-> backend/src/services/certificate-cleanup <-> backend/src/services/certificate-common <-> backend/src/services/certificate-est-v3 <-> backend/src/services/certificate-inventory-view <-> backend/src/services/certificate-policy <-> backend/src/services/certificate-profile <-> backend/src/services/certificate-request <-> backend/src/services/certificate-sync <-> backend/src/services/certificate-template <-> backend/src/services/certificate-v3 <-> backend/src/services/cmek <-> backend/src/services/convertor <-> backend/src/services/delegated-approval <-> backend/src/services/delegated-approval-callback <-> backend/src/services/delegated-approval-decision <-> backend/src/services/delegated-approval/dispatch <-> backend/src/services/delegated-approval/providers/servicenow <-> backend/src/services/enrollment-config <-> backend/src/services/external-group-org-role-mapping <-> backend/src/services/external-migration <-> backend/src/services/folder-checkpoint <-> backend/src/services/folder-checkpoint-resources <-> backend/src/services/folder-commit <-> backend/src/services/folder-commit-changes <-> backend/src/services/folder-permission <-> backend/src/services/folder-tree-checkpoint <-> backend/src/services/folder-tree-checkpoint-resources <-> backend/src/services/github-app <-> backend/src/services/group-project <-> backend/src/services/health-alert <-> backend/src/services/hsm-connector <-> backend/src/services/identity <-> backend/src/services/identity-access-token <-> backend/src/services/identity-alicloud-auth <-> backend/src/services/identity-aws-auth <-> backend/src/services/identity-azure-auth <-> backend/src/services/identity-gcp-auth <-> backend/src/services/identity-jwt-auth <-> backend/src/services/identity-kubernetes-auth <-> backend/src/services/identity-ldap-auth <-> backend/src/services/identity-oci-auth <-> backend/src/services/identity-oidc-auth <-> backend/src/services/identity-project <-> backend/src/services/identity-spiffe-auth <-> backend/src/services/identity-tls-cert-auth <-> backend/src/services/identity-token-auth <-> backend/src/services/identity-ua <-> backend/src/services/identity-v2 <-> backend/src/services/integration <-> backend/src/services/integration-auth <-> backend/src/services/legacy-pki-deprecation <-> backend/src/services/membership <-> backend/src/services/membership-group <-> backend/src/services/membership-identity <-> backend/src/services/membership-user <-> backend/src/services/mfa-recovery-code <-> backend/src/services/mfa-session <-> backend/src/services/microsoft-teams <-> backend/src/services/notification <-> backend/src/services/oauth-client <-> backend/src/services/object-storage <-> backend/src/services/offline-usage-report <-> backend/src/services/oidc-issuer <-> backend/src/services/org <-> backend/src/services/org-admin <-> backend/src/services/org-asset <-> backend/src/services/org-membership <-> backend/src/services/org-product-stats <-> backend/src/services/pki-alert <-> backend/src/services/pki-alert-v2 <-> backend/src/services/pki-application <-> backend/src/services/pki-collection <-> backend/src/services/pki-subscriber <-> backend/src/services/pki-sync <-> backend/src/services/pki-templates <-> backend/src/services/project <-> backend/src/services/project-bot <-> backend/src/services/project-env <-> backend/src/services/project-folder-grant <-> backend/src/services/project-key <-> backend/src/services/project-membership <-> backend/src/services/project-role <-> backend/src/services/reminder <-> backend/src/services/resource-cleanup <-> backend/src/services/resource-metadata <-> backend/src/services/role <-> backend/src/services/secret <-> backend/src/services/secret-blind-index <-> backend/src/services/secret-folder <-> backend/src/services/secret-import <-> backend/src/services/secret-reminder-recipients <-> backend/src/services/secret-sharing <-> backend/src/services/secret-sync <-> backend/src/services/secret-tag <-> backend/src/services/secret-v2-bridge <-> backend/src/services/secret-validation-rule <-> backend/src/services/secret-validation-rule/static-secrets <-> backend/src/services/secret-value-tracking <-> backend/src/services/service-token <-> backend/src/services/signer <-> backend/src/services/signer-membership <-> backend/src/services/slack <-> backend/src/services/smtp <-> backend/src/services/super-admin <-> backend/src/services/telemetry <-> backend/src/services/totp <-> backend/src/services/update-check <-> backend/src/services/user <-> backend/src/services/user-activation <-> backend/src/services/user-alias <-> backend/src/services/user-engagement <-> backend/src/services/webauthn <-> backend/src/services/webhook <-> backend/src/services/workflow-integration",
+   "title": "319 modules import each other; 309 imports go against the layers",
+   "at": "backend/src/ee/routes/v1/honey-token-routers/aws-honey-token-router.ts",
+   "notes": [
+    "upward import: backend/src/ee/routes/v1/honey-token-routers/aws-honey-token-router.ts -> backend/src/ee/services/honey-token/aws/honey-token-aws-enums.ts",
+    "upward import: backend/src/ee/services/agent-vault-oauth/agent-vault-oauth-service.ts -> backend/src/ee/services/agent-vault-variable/agent-vault-oauth-variable-fns.ts",
+    "upward import: backend/src/ee/services/agent-vault-session/agent-vault-session-service.ts -> backend/src/ee/services/agent-vault-session-log/agent-vault-session-log-secrets.ts",
+    "upward import: backend/src/ee/services/audit-log/audit-log-queue.ts -> backend/src/lib/telemetry/metrics.ts",
+    "upward import: backend/src/ee/services/audit-log/audit-log-queue.ts -> backend/src/lib/validator/log-safe-text.ts",
+    "upward import: backend/src/ee/services/audit-log/audit-log-service.ts -> backend/src/lib/crypto/cache.ts",
+    "upward import: backend/src/ee/services/audit-log/audit-log-service.ts -> backend/src/services/notification/notification-types.ts",
+    "upward import: backend/src/ee/services/audit-report/audit-report-org-generators.ts -> backend/src/ee/services/insights/insights-fns.ts",
+    "upward import: backend/src/ee/services/dynamic-secret/dynamic-secret-service.ts -> backend/src/ee/services/gateway-pool/gateway-pool-policy-fns.ts",
+    "upward import: backend/src/ee/services/honey-token-config/honey-token-config-service.ts -> backend/src/ee/services/honey-token/aws/honey-token-aws-config-service.ts",
+    "upward import: backend/src/ee/services/identity-auth-template/identity-auth-template-schemas.ts -> backend/src/services/identity-oidc-auth/identity-oidc-auth-validators.ts",
+    "upward import: backend/src/ee/services/insights/insights-schemas.ts -> backend/src/ee/services/secret-read-activity/secret-read-activity-types.ts"
+   ],
+   "body": [
+    "layers, lowest first: backend/src/lib/errors ◀ backend/src/ee/services/pam-session/azure ◀ backend/src/lib/certificates ◀ backend/src/lib/ip ◀ backend/src/lib/ms ◀ backend/src/lib/template ◀ backend/src/services/convertor ◀ backend/src/services/offline-usage-report ◀ backend/src/services/auth ◀ backend/src/ee/services/permission ◀ backend/src/ee/services/external-kms ◀ backend/src/lib/casl ◀ backend/src/services/approval-policy/secret-access ◀ backend/src/services/project-role ◀ backend/src/lib/config ◀ backend/src/ee/services/event-bus ◀ backend/src/ee/services/secret-scanning/secret-scanning-queue ◀ backend/src/lib/crypto/cryptography ◀ backend/src/domains/platform/instance-config-core/ce ◀ backend/src/ee/services/assume-privilege ◀ backend/src/ee/services/secret-rotation-v2/shared/utils ◀ backend/src/lib/axios ◀ backend/src/lib/crypto/hmac ◀ backend/src/lib/files ◀ backend/src/lib/kerberos ◀ backend/src/lib/red-lock ◀ backend/src/lib/requests ◀ backend/src/server/config ◀ backend/src/ee/routes/est ◀ backend/src/ee/routes/microsoft-autoenrollment ◀ backend/src/services/smtp ◀ backend/src/services/user-engagement ◀ backend/src/lib/knex ◀ backend/src/ee/services/kmip-server ◀ backend/src/ee/services/license-v2 ◀ backend/src/ee/services/secret-scanning ◀ backend/src/ee/services/trusted-ip ◀ backend/src/services/enrollment-config ◀ backend/src/services/folder-checkpoint ◀ backend/src/services/folder-tree-checkpoint ◀ backend/src/services/folder-tree-checkpoint-resources ◀ backend/src/services/group-project ◀ backend/src/services/mfa-recovery-code ◀ backend/src/services/org-asset ◀ backend/src/services/org-membership ◀ backend/src/services/project-folder-grant ◀ backend/src/services/project-key ◀ backend/src/services/role ◀ backend/src/services/secret-reminder-recipients ◀ backend/src/services/secret-tag ◀ backend/src/services/service-token ◀ backend/src/services/user-activation ◀ backend/src/services/workflow-integration ◀ backend/src/server/lib ◀ backend/src/services/approval-policy/pam-access ◀ backend/src/lib/api-docs ◀ backend/src/ee/services/agent-vault ◀ backend/src/ee/services/agent-vault-delegation ◀ backend/src/ee/services/secret-rotation-v2/shared/general ◀ backend/src/services/app-connection/anthropic ◀ backend/src/services/app-connection/azure-dns ◀ backend/src/services/app-connection/open-router ◀ backend/src/services/app-connection/venafi ◀ backend/src/services/secret-validation-rule/static-secrets ◀ backend/src/ee/services/audit-log ◀ backend/src/server/plugins/auth ◀ backend/src/services/certificate-common ◀ backend/src/services/cert-manager-instance ◀ backend/src/services/certificate ◀ backend/src/lib/crypto/pqc ◀ backend/src/lib/crypto/sign ◀ backend/src/lib/crypto/cipher ◀ backend/src/services/certificate-inventory-view ◀ backend/src/services/pki-collection ◀ backend/src/lib/validator ◀ backend/src/ee/services/project-template ◀ backend/src/lib/ssh ◀ backend/src/lib/telemetry ◀ backend/src/lib/cache ◀ backend/src/lib/cron ◀ backend/src/domains/platform/kms-core/ce ◀ backend/src/services/alert/channels ◀ backend/src/services/app-connection/azure-adcs ◀ backend/src/services/certificate-template ◀ backend/src/services/health-alert ◀ backend/src/services/pki-alert ◀ backend/src/services/project-bot ◀ backend/src/services/resource-cleanup ◀ backend/src/services/resource-metadata ◀ backend/src/services/slack ◀ backend/src/services/approval-policy ◀ backend/src/services/additional-privilege ◀ backend/src/keystore ◀ backend/src/ee/services/agent-vault-hook ◀ backend/src/ee/services/agent-vault-project ◀ backend/src/ee/services/agent-vault-skill ◀ backend/src/ee/services/project-events ◀ backend/src/lib/worker-heartbeat ◀ backend/src/services/announcement ◀ backend/src/services/auth-token ◀ backend/src/services/account-recovery ◀ backend/src/services/cmek ◀ backend/src/services/folder-permission ◀ backend/src/services/oidc-issuer ◀ backend/src/services/org-product-stats ◀ backend/src/services/secret-sharing ◀ backend/src/services/totp ◀ backend/src/services/update-check ◀ backend/src/services/webauthn ◀ backend/src/services/app-connection ◀ backend/src/ee/services/app-connections/oci ◀ backend/src/services/ai ◀ backend/src/services/approval-policy/auto-approval ◀ backend/src/services/delegated-approval ◀ backend/src/ee/services/access-approval-policy ◀ backend/src/services/delegated-approval-callback ◀ backend/src/services/telemetry ◀ backend/src/ee/services/agent-vault-free-usage-notice ◀ backend/src/lib/gateway-v2 ◀ backend/src/services/app-connection/adcs ◀ backend/src/services/app-connection/ldap ◀ backend/src/services/app-connection/ssh ◀ backend/src/services/certificate-authority/adcs ◀ backend/src/services/certificate-authority/ca-signing-config ◀ backend/src/services/certificate-authority ◀ backend/src/ee/services/certificate-authority-crl ◀ backend/src/ee/services/certificate-authority-cross-signed-cert ◀ backend/src/ee/services/certificate-authority-ocsp ◀ backend/src/ee/services/certificate-est ◀ backend/src/ee/services/kmip ◀ backend/src/services/pki-templates ◀ backend/src/ee/services/pam ◀ backend/src/ee/services/audit-log-stream ◀ backend/src/lib/crypto ◀ backend/src/ee/services/agent-proxy-ca ◀ backend/src/ee/services/email-domain ◀ backend/src/lib/aws ◀ backend/src/ee/services/pam-session/aws-iam ◀ backend/src/queue ◀ backend/src/ee/services/pam-session-activity ◀ backend/src/ee/services/audit-log-stream-outbox ◀ backend/src/services/access-token-queue ◀ backend/src/services/alert ◀ backend/src/services/app-connection/s3-compatible ◀ backend/src/services/app-connection/shared/azure ◀ backend/src/services/certificate-cleanup ◀ backend/src/services/certificate-request ◀ backend/src/services/identity-access-token ◀ backend/src/services/mfa-session ◀ backend/src/services/microsoft-teams ◀ backend/src/services/notification ◀ backend/src/services/approval-policy/cert-revocation ◀ backend/src/services/approval-policy/code-signing ◀ backend/src/services/pki-alert-v2 ◀ backend/src/services/reminder ◀ backend/src/services/user-alias ◀ backend/src/services/identity ◀ backend/src/services/identity-project ◀ backend/src/services/super-admin ◀ backend/src/services/secret-v2-bridge ◀ backend/src/services/folder-checkpoint-resources ◀ backend/src/services/folder-commit-changes ◀ backend/src/services/project-env ◀ backend/src/services/secret-value-tracking ◀ backend/src/services/org ◀ backend/src/services/org-admin ◀ backend/src/services/signer-membership ◀ backend/src/services/integration-auth ◀ backend/src/ee/services/app-connections/chef ◀ backend/src/services/app-connection/azure-app-configuration ◀ backend/src/services/app-connection/azure-client-secrets ◀ backend/src/services/app-connection/azure-devops ◀ backend/src/services/app-connection/azure-entra-id ◀ backend/src/services/app-connection/digicert ◀ backend/src/services/app-connection/gcp ◀ backend/src/ee/services/pam-session/gcp ◀ backend/src/services/app-connection/gitlab ◀ backend/src/ee/services/secret-scanning-v2/gitlab ◀ backend/src/services/app-connection/godaddy ◀ backend/src/services/app-connection/microsoft-intune ◀ backend/src/ee/services/pki-scep/challenge ◀ backend/src/services/integration ◀ backend/src/services/legacy-pki-deprecation ◀ backend/src/ee/services/resource-auth-method ◀ backend/src/services/secret ◀ backend/src/services/secret-blind-index ◀ backend/src/ee/services/agent-vault-oauth ◀ backend/src/ee/services/agent-vault-personal-value ◀ backend/src/ee/services/agent-vault-access-bundle ◀ backend/src/services/membership ◀ backend/src/ee/services/agent-vault-member ◀ backend/src/services/external-group-org-role-mapping ◀ backend/src/ee/services/dynamic-secret ◀ backend/src/ee/services/gateway-v2 ◀ backend/src/ee/routes/v3 ◀ backend/src/ee/services/gateway-pool ◀ backend/src/ee/services/relay ◀ backend/src/services/app-connection/azure-key-vault ◀ backend/src/services/app-connection/credential-rotation ◀ backend/src/services/app-connection/github ◀ backend/src/services/app-connection/jenkins ◀ backend/src/services/app-connection/portainer ◀ backend/src/services/app-connection/shared/sql ◀ backend/src/services/app-connection/venafi-tpp ◀ backend/src/services/certificate-authority/venafi-tpp ◀ backend/src/services/github-app ◀ backend/src/ee/services/pki-discovery ◀ backend/src/services/secret-sync ◀ backend/src/ee/services/secret-sync/chef ◀ backend/src/ee/services/secret-sync/oci-vault ◀ backend/src/services/app-connection/aws ◀ backend/src/services/certificate-authority/aws-pca ◀ backend/src/services/certificate-authority/dns-providers ◀ backend/src/services/certificate-authority/aws-acm-public-ca ◀ backend/src/services/object-storage ◀ backend/src/ee/services/honey-token ◀ backend/src/services/alert/providers ◀ backend/src/services/identity-v2 ◀ backend/src/services/membership-identity ◀ backend/src/services/identity-alicloud-auth ◀ backend/src/services/identity-aws-auth ◀ backend/src/services/identity-azure-auth ◀ backend/src/services/identity-gcp-auth ◀ backend/src/services/identity-jwt-auth ◀ backend/src/services/identity-oci-auth ◀ backend/src/services/identity-spiffe-auth ◀ backend/src/services/identity-tls-cert-auth ◀ backend/src/services/identity-token-auth ◀ backend/src/services/identity-ua ◀ backend/src/services/certificate-profile ◀ backend/src/services/certificate-authority/digicert ◀ backend/src/services/certificate-authority/godaddy ◀ backend/src/ee/services/group ◀ backend/src/ee/services/ldap-config ◀ backend/src/ee/services/oidc ◀ backend/src/ee/services/saml-config ◀ backend/src/services/pki-sync ◀ backend/src/services/certificate-authority/acme ◀ backend/src/services/certificate-authority/azure-ad-cs ◀ backend/src/services/certificate-sync ◀ backend/src/services/pki-subscriber ◀ backend/src/ee/services/pki-acme ◀ backend/src/server/plugins ◀ backend/src/services/oauth-client ◀ backend/src/ee/services/agent-vault-variable ◀ backend/src/ee/services/agent-vault-session ◀ backend/src/ee/services/agent-vault-session-log ◀ backend/src/ee/services/agent-vault-proxy ◀ backend/src/services/secret-folder ◀ backend/src/services/folder-commit ◀ backend/src/services/secret-validation-rule ◀ backend/src/ee/services/dynamic-secret/providers ◀ backend/src/ee/services/dynamic-secret-lease ◀ backend/src/ee/services/proxied-service ◀ backend/src/services/project ◀ backend/src/services/signer ◀ backend/src/lib/csr ◀ backend/src/services/hsm-connector ◀ backend/src/services/certificate-authority/ca-key-source ◀ backend/src/services/cert-manager-export ◀ backend/src/services/certificate-authority/internal ◀ backend/src/server/routes/v2 ◀ backend/src/ee/services/pam-session ◀ backend/src/ee/services/github-org-sync ◀ backend/src/ee/services/pam-membership ◀ backend/src/services/user ◀ backend/src/ee/services/pki-scep ◀ backend/src/ee/routes/scep ◀ backend/src/ee/services/microsoft-autoenrollment ◀ backend/src/services/certificate-policy ◀ backend/src/services/certificate-v3 ◀ backend/src/services/approval-policy/cert-request ◀ backend/src/services/certificate-est-v3 ◀ backend/src/services/pki-application ◀ backend/src/services/membership-group ◀ backend/src/services/membership-user ◀ backend/src/ee/services/scim ◀ backend/src/services/project-membership ◀ backend/src/ee/services/secret-scanning-v2 ◀ backend/src/ee/services/pam-account ◀ backend/src/ee/services/pam-access-request ◀ backend/src/ee/services/pam-folder ◀ backend/src/ee/services/pam-web-access ◀ backend/src/ee/services/pam-discovery ◀ backend/src/ee/services/audit-report ◀ backend/src/ee/services/identity-auth-template ◀ backend/src/services/identity-kubernetes-auth ◀ backend/src/services/identity-ldap-auth ◀ backend/src/services/identity-oidc-auth ◀ backend/src/services/webhook ◀ backend/src/ee/services/access-approval-request ◀ backend/src/ee/services/secret-rotation-v2 ◀ backend/src/ee/services/honey-token-config ◀ backend/src/ee/services/pam-account-rotation ◀ backend/src/ee/services/pam-session-recording ◀ backend/src/ee/services/pam-account-template ◀ backend/src/ee/services/pam-account-heartbeat ◀ backend/src/ee/services/pam-project ◀ backend/src/ee/services/sub-org ◀ backend/src/ee/services/secret-change-policy ◀ backend/src/ee/services/pit ◀ backend/src/ee/services/secret-change-request ◀ backend/src/ee/services/insights ◀ backend/src/services/delegated-approval-decision ◀ backend/src/server/routes ◀ backend/src/ee/routes/v1 ◀ backend/src/ee/routes/v2 ◀ backend/src/ee/routes/v1/honey-token-routers ◀ backend/src/ee/services/honey-token/aws ◀ backend/src/ee/services/secret-replication ◀ backend/src/services/secret-import ◀ backend/src/services/app-connection/hc-vault ◀ backend/src/services/external-migration ◀ backend/src/services/delegated-approval/dispatch ◀ backend/src/services/delegated-approval/providers/servicenow ◀ backend/src/ee/services/secret-read-activity ◀ backend/src/server/routes/v1 ◀ backend/src/ee/services/pam-session-recording/aws-s3 ◀ backend/src/ee/services/app-connections/oracledb"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "backend/src/ee/routes/v1/app-connection-routers <-> backend/src/server/routes/v1/app-connection-routers",
+   "title": "2 modules import each other; 3 imports go against the layers",
+   "at": "backend/src/ee/routes/v1/app-connection-routers/chef-connection-router.ts",
+   "notes": [
+    "upward import: backend/src/ee/routes/v1/app-connection-routers/chef-connection-router.ts -> backend/src/server/routes/v1/app-connection-routers/app-connection-endpoints.ts",
+    "upward import: backend/src/ee/routes/v1/app-connection-routers/oci-connection-router.ts -> backend/src/server/routes/v1/app-connection-routers/app-connection-endpoints.ts",
+    "upward import: backend/src/ee/routes/v1/app-connection-routers/oracledb-connection-router.ts -> backend/src/server/routes/v1/app-connection-routers/app-connection-endpoints.ts"
+   ],
+   "body": [
+    "layers, lowest first: backend/src/ee/routes/v1/app-connection-routers ◀ backend/src/server/routes/v1/app-connection-routers"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "backend/src/ee/routes/v1/secret-sync-routers <-> backend/src/server/routes/v1/secret-sync-routers",
+   "title": "2 modules import each other; 2 imports go against the layers",
+   "at": "backend/src/ee/routes/v1/secret-sync-routers/chef-sync-router.ts",
+   "notes": [
+    "upward import: backend/src/ee/routes/v1/secret-sync-routers/chef-sync-router.ts -> backend/src/server/routes/v1/secret-sync-routers/secret-sync-endpoints.ts",
+    "upward import: backend/src/ee/routes/v1/secret-sync-routers/oci-vault-sync-router.ts -> backend/src/server/routes/v1/secret-sync-routers/secret-sync-endpoints.ts"
+   ],
+   "body": [
+    "layers, lowest first: backend/src/ee/routes/v1/secret-sync-routers ◀ backend/src/server/routes/v1/secret-sync-routers"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/src/components/agent-vault/AgentVaultIntro <-> frontend/src/layouts/AgentVaultLayout <-> frontend/src/pages/agent-vault",
+   "title": "3 modules import each other; 1 import goes against the layers",
+   "at": "frontend/src/components/agent-vault/AgentVaultIntro/AgentVaultIntroModal.tsx",
+   "notes": [
+    "upward import: frontend/src/components/agent-vault/AgentVaultIntro/AgentVaultIntroModal.tsx -> frontend/src/pages/agent-vault/agent-vault-docs-urls.ts"
+   ],
+   "body": [
+    "layers, lowest first: frontend/src/components/agent-vault/AgentVaultIntro ◀ frontend/src/layouts/AgentVaultLayout ◀ frontend/src/pages/agent-vault"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/src/components/agent-vault/FreeUsage <-> frontend/src/components/analytics <-> frontend/src/components/analytics/experiments/signupFlow <-> frontend/src/components/auth <-> frontend/src/components/license/UpgradeGate <-> frontend/src/components/mfa <-> frontend/src/components/mfa/setup <-> frontend/src/components/navigation <-> frontend/src/components/notifications <-> frontend/src/components/secret-syncs/forms/schemas <-> frontend/src/components/utilities <-> frontend/src/components/utilities/telemetry <-> frontend/src/components/v3/platform/ThemeProvider <-> frontend/src/config <-> frontend/src/context/OrgPermissionContext <-> frontend/src/context/ProjectPermissionContext <-> frontend/src/helpers <-> frontend/src/hooks <-> frontend/src/hooks/api <-> frontend/src/hooks/api/admin <-> frontend/src/hooks/api/agentVault <-> frontend/src/hooks/api/alerts <-> frontend/src/hooks/api/announcement <-> frontend/src/hooks/api/appConnections <-> frontend/src/hooks/api/appConnections/coolify <-> frontend/src/hooks/api/appConnections/terraform-cloud <-> frontend/src/hooks/api/appConnections/zabbix <-> frontend/src/hooks/api/approvalGrants <-> frontend/src/hooks/api/approvalPolicies <-> frontend/src/hooks/api/approvalRequests <-> frontend/src/hooks/api/auditLogStreams <-> frontend/src/hooks/api/auth <-> frontend/src/hooks/api/certManagerAccess <-> frontend/src/hooks/api/certificateProfiles <-> frontend/src/hooks/api/certificates <-> frontend/src/hooks/api/cmeks <-> frontend/src/hooks/api/dashboard <-> frontend/src/hooks/api/delegatedApprovals <-> frontend/src/hooks/api/folderCommits <-> frontend/src/hooks/api/gateway-pools <-> frontend/src/hooks/api/gateways <-> frontend/src/hooks/api/gitHubApps <-> frontend/src/hooks/api/groups <-> frontend/src/hooks/api/honeyTokens <-> frontend/src/hooks/api/identities <-> frontend/src/hooks/api/mfaSession <-> frontend/src/hooks/api/organization <-> frontend/src/hooks/api/pkiApplications <-> frontend/src/hooks/api/pkiDiscovery <-> frontend/src/hooks/api/pkiSubscriber <-> frontend/src/hooks/api/pkiSyncs <-> frontend/src/hooks/api/projects <-> frontend/src/hooks/api/roles <-> frontend/src/hooks/api/secretApprovalRequest <-> frontend/src/hooks/api/secretFolders <-> frontend/src/hooks/api/secretInsights <-> frontend/src/hooks/api/secretRotationsV2 <-> frontend/src/hooks/api/secretScanningV2 <-> frontend/src/hooks/api/secretSyncs <-> frontend/src/hooks/api/secrets <-> frontend/src/hooks/api/serverDetails <-> frontend/src/hooks/api/signers <-> frontend/src/hooks/api/subscriptions <-> frontend/src/hooks/api/users <-> frontend/src/hooks/api/webauthn <-> frontend/src/lib/analytics <-> frontend/src/lib/fn <-> frontend/src/pages/organization/BillingPage/components <-> frontend/src/pages/secret-manager/SecretDashboardPage",
+   "title": "69 modules import each other; 53 imports go against the layers",
+   "at": "frontend/src/components/license/UpgradeGate/UpgradeDialogLayout.tsx",
+   "notes": [
+    "upward import: frontend/src/components/license/UpgradeGate/UpgradeDialogLayout.tsx -> frontend/src/components/auth/AuthPageBackground.tsx",
+    "upward import: frontend/src/components/notifications/Notifications.tsx -> frontend/src/hooks/index.ts",
+    "upward import: frontend/src/config/request.ts -> frontend/src/components/notifications/index.tsx",
+    "upward import: frontend/src/config/request.ts -> frontend/src/components/utilities/SecurityClient.ts",
+    "upward import: frontend/src/config/request.ts -> frontend/src/helpers/certManagerActiveProject.ts",
+    "upward import: frontend/src/config/request.ts -> frontend/src/hooks/api/auth/refresh.ts",
+    "upward import: frontend/src/config/request.ts -> frontend/src/hooks/api/reactQuery.tsx",
+    "upward import: frontend/src/context/ProjectPermissionContext/ProjectPermissionContext.tsx -> frontend/src/hooks/useImplicitProjectId.ts",
+    "upward import: frontend/src/helpers/project.ts -> frontend/src/hooks/api/secrets/queries.tsx",
+    "upward import: frontend/src/helpers/agentVaultPermissions.ts -> frontend/src/context/ProjectPermissionContext/index.tsx",
+    "upward import: frontend/src/helpers/secretRotationsV2.ts -> frontend/src/hooks/api/secretRotationsV2/index.ts",
+    "upward import: frontend/src/helpers/identityAuthSchemas.ts -> frontend/src/hooks/api/identities/types.ts"
+   ],
+   "body": [
+    "layers, lowest first: frontend/src/config ◀ frontend/src/components/analytics ◀ frontend/src/components/utilities/telemetry ◀ frontend/src/hooks/api/announcement ◀ frontend/src/hooks/api/appConnections/coolify ◀ frontend/src/hooks/api/appConnections/terraform-cloud ◀ frontend/src/hooks/api/appConnections/zabbix ◀ frontend/src/hooks/api/approvalGrants ◀ frontend/src/hooks/api/approvalPolicies ◀ frontend/src/hooks/api/auditLogStreams ◀ frontend/src/hooks/api/cmeks ◀ frontend/src/hooks/api/delegatedApprovals ◀ frontend/src/hooks/api/folderCommits ◀ frontend/src/hooks/api/gateways ◀ frontend/src/hooks/api/gateway-pools ◀ frontend/src/hooks/api/gitHubApps ◀ frontend/src/hooks/api/appConnections ◀ frontend/src/hooks/api/mfaSession ◀ frontend/src/hooks/api/secretInsights ◀ frontend/src/hooks/api/secretScanningV2 ◀ frontend/src/hooks/api/alerts ◀ frontend/src/hooks/api/serverDetails ◀ frontend/src/hooks/api/subscriptions ◀ frontend/src/lib/analytics ◀ frontend/src/components/v3/platform/ThemeProvider ◀ frontend/src/hooks/api/secretSyncs ◀ frontend/src/components/secret-syncs/forms/schemas ◀ frontend/src/components/notifications ◀ frontend/src/hooks/api/pkiDiscovery ◀ frontend/src/hooks/api ◀ frontend/src/helpers ◀ frontend/src/components/analytics/experiments/signupFlow ◀ frontend/src/components/navigation ◀ frontend/src/hooks/api/agentVault ◀ frontend/src/hooks/api/webauthn ◀ frontend/src/hooks/api/auth ◀ frontend/src/components/utilities ◀ frontend/src/components/mfa ◀ frontend/src/hooks/api/certManagerAccess ◀ frontend/src/hooks/api/projects ◀ frontend/src/hooks/api/pkiSubscriber ◀ frontend/src/lib/fn ◀ frontend/src/hooks/api/roles ◀ frontend/src/context/OrgPermissionContext ◀ frontend/src/components/license/UpgradeGate ◀ frontend/src/components/agent-vault/FreeUsage ◀ frontend/src/pages/organization/BillingPage/components ◀ frontend/src/hooks/api/certificateProfiles ◀ frontend/src/hooks/api/dashboard ◀ frontend/src/hooks/api/secretFolders ◀ frontend/src/pages/secret-manager/SecretDashboardPage ◀ frontend/src/context/ProjectPermissionContext ◀ frontend/src/hooks ◀ frontend/src/hooks/api/admin ◀ frontend/src/hooks/api/users ◀ frontend/src/hooks/api/organization ◀ frontend/src/hooks/api/approvalRequests ◀ frontend/src/hooks/api/pkiApplications ◀ frontend/src/hooks/api/pkiSyncs ◀ frontend/src/hooks/api/certificates ◀ frontend/src/hooks/api/signers ◀ frontend/src/hooks/api/secretApprovalRequest ◀ frontend/src/hooks/api/secrets ◀ frontend/src/components/mfa/setup ◀ frontend/src/components/auth ◀ frontend/src/hooks/api/groups ◀ frontend/src/hooks/api/secretRotationsV2 ◀ frontend/src/hooks/api/identities ◀ frontend/src/hooks/api/honeyTokens"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/src/components/agent-vault/hooks <-> frontend/src/components/agent-vault/service-sheet",
+   "title": "2 modules import each other; 3 imports go against the layers",
+   "at": "frontend/src/components/agent-vault/hooks/hookSchema.ts",
+   "notes": [
+    "upward import: frontend/src/components/agent-vault/hooks/hookSchema.ts -> frontend/src/components/agent-vault/service-sheet/serviceSchema.ts",
+    "upward import: frontend/src/components/agent-vault/hooks/HookNarrowingFields.tsx -> frontend/src/components/agent-vault/service-sheet/serviceSchema.ts",
+    "upward import: frontend/src/components/agent-vault/hooks/HookForm.tsx -> frontend/src/components/agent-vault/service-sheet/serviceSchema.ts"
+   ],
+   "body": [
+    "layers, lowest first: frontend/src/components/agent-vault/hooks ◀ frontend/src/components/agent-vault/service-sheet"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/src/components/pki-syncs/forms <-> frontend/src/pages/cert-manager/ApplicationDetailsByIDPage <-> frontend/src/pages/cert-manager/ApplicationsPage/components <-> frontend/src/pages/cert-manager/CertificateAuthoritiesPage/components <-> frontend/src/pages/cert-manager/CertificateAuthoritiesPage/components/CreateCaWizard <-> frontend/src/pages/cert-manager/CertificatesPage/components <-> frontend/src/pages/cert-manager/PoliciesPage/components/CertificatePoliciesTab <-> frontend/src/pages/cert-manager/PoliciesPage/components/CertificateProfilesTab <-> frontend/src/pages/cert-manager/components",
+   "title": "9 modules import each other; 5 imports go against the layers",
+   "at": "frontend/src/pages/cert-manager/ApplicationDetailsByIDPage/ApplicationDetailsByIDPage.tsx",
+   "notes": [
+    "upward import: frontend/src/pages/cert-manager/ApplicationDetailsByIDPage/ApplicationDetailsByIDPage.tsx -> frontend/src/pages/cert-manager/ApplicationsPage/components/PkiApplicationModal.tsx",
+    "upward import: frontend/src/pages/cert-manager/CertificatesPage/components/certificate-import-fields.tsx -> frontend/src/pages/cert-manager/PoliciesPage/components/CertificateProfilesTab/useProfileCreation.tsx",
+    "upward import: frontend/src/pages/cert-manager/components/RequestReferenceCombobox.tsx -> frontend/src/pages/cert-manager/CertificatesPage/components/certificateUtils.ts",
+    "upward import: frontend/src/pages/cert-manager/components/useCaCreation.tsx -> frontend/src/pages/cert-manager/CertificateAuthoritiesPage/components/CreateCaWizard/CreateCaWizard.tsx",
+    "upward import: frontend/src/pages/cert-manager/components/useCaCreation.tsx -> frontend/src/pages/cert-manager/CertificateAuthoritiesPage/components/ExternalCaModal.tsx"
+   ],
+   "body": [
+    "layers, lowest first: frontend/src/pages/cert-manager/components ◀ frontend/src/pages/cert-manager/CertificateAuthoritiesPage/components/CreateCaWizard ◀ frontend/src/pages/cert-manager/ApplicationDetailsByIDPage ◀ frontend/src/components/pki-syncs/forms ◀ frontend/src/pages/cert-manager/CertificatesPage/components ◀ frontend/src/pages/cert-manager/PoliciesPage/components/CertificatePoliciesTab ◀ frontend/src/pages/cert-manager/PoliciesPage/components/CertificateProfilesTab ◀ frontend/src/pages/cert-manager/ApplicationsPage/components ◀ frontend/src/pages/cert-manager/CertificateAuthoritiesPage/components"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/src/hooks/api/ldapConfig <-> frontend/src/hooks/api/oidcConfig <-> frontend/src/hooks/api/ssoConfig",
+   "title": "3 modules import each other; 3 imports go against the layers",
+   "at": "frontend/src/hooks/api/ldapConfig/mutations.tsx",
+   "notes": [
+    "upward import: frontend/src/hooks/api/ldapConfig/mutations.tsx -> frontend/src/hooks/api/oidcConfig/queries.tsx",
+    "upward import: frontend/src/hooks/api/ldapConfig/mutations.tsx -> frontend/src/hooks/api/ssoConfig/queries.tsx",
+    "upward import: frontend/src/hooks/api/oidcConfig/mutations.tsx -> frontend/src/hooks/api/ssoConfig/queries.tsx"
+   ],
+   "body": [
+    "layers, lowest first: frontend/src/hooks/api/ldapConfig ◀ frontend/src/hooks/api/oidcConfig ◀ frontend/src/hooks/api/ssoConfig"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/src/pages/organization/AccessManagementPage/components/OrgIdentityTab/components/IdentitySection <-> frontend/src/views/IdentityAuthMethods",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "frontend/src/pages/organization/AccessManagementPage/components/OrgIdentityTab/components/IdentitySection/IdentityTable.tsx",
+   "notes": [
+    "upward import: frontend/src/pages/organization/AccessManagementPage/components/OrgIdentityTab/components/IdentitySection/IdentityTable.tsx -> frontend/src/views/IdentityAuthMethods/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: frontend/src/pages/organization/AccessManagementPage/components/OrgIdentityTab/components/IdentitySection ◀ frontend/src/views/IdentityAuthMethods"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/src/pages/pam/PamAccountAccessPage <-> frontend/src/pages/pam/PamDataExplorerPage",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "frontend/src/pages/pam/PamAccountAccessPage/PamAccountAccessPage.tsx",
+   "notes": [
+    "upward import: frontend/src/pages/pam/PamAccountAccessPage/PamAccountAccessPage.tsx -> frontend/src/pages/pam/PamDataExplorerPage/PamDataExplorerPage.tsx"
+   ],
+   "body": [
+    "layers, lowest first: frontend/src/pages/pam/PamAccountAccessPage ◀ frontend/src/pages/pam/PamDataExplorerPage"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/src/pages/public/ErrorPage/components <-> frontend/src/pages/public/NotFoundPage",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "frontend/src/pages/public/ErrorPage/components/ProjectAccessError.tsx",
+   "notes": [
+    "upward import: frontend/src/pages/public/ErrorPage/components/ProjectAccessError.tsx -> frontend/src/pages/public/NotFoundPage/NotFoundPage.tsx"
+   ],
+   "body": [
+    "layers, lowest first: frontend/src/pages/public/ErrorPage/components ◀ frontend/src/pages/public/NotFoundPage"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/components/mfa/setup/VerifyStep.tsx#VerifyStep.variant",
+   "title": "`variant` passes through 5 components that never use it",
+   "at": "frontend/src/components/mfa/setup/VerifyStep.tsx:206",
+   "notes": [
+    "frontend/src/components/mfa/setup/VerifyStep.tsx:206: VerifyStep only hands `variant` down",
+    "frontend/src/components/mfa/setup/VerifyStep.tsx:82: TotpVerify only hands `variant` down",
+    "frontend/src/components/mfa/setup/EnrollmentStepUp.tsx:24: EnrollmentStepUp only hands `variant` down",
+    "frontend/src/components/mfa/MfaSessionChallenge.tsx:131: MfaSessionChallenge only hands `variant` down",
+    "frontend/src/components/v3/platform/VerificationCode/VerificationCodeForm.tsx:127: VerificationCodeForm only hands `submitVariant` down"
+   ],
+   "body": [
+    "VerifyStep ━▶ TotpVerify ━▶ EnrollmentStepUp ━▶ MfaSessionChallenge ━▶ VerificationCodeForm ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/components/proxied-services/EditProxiedServiceModal.tsx#EditProxiedServiceModal.projectId",
+   "title": "`projectId` passes through 3 components that never use it",
+   "at": "frontend/src/components/proxied-services/EditProxiedServiceModal.tsx:38",
+   "notes": [
+    "frontend/src/components/proxied-services/EditProxiedServiceModal.tsx:38: EditProxiedServiceModal only hands `projectId` down",
+    "frontend/src/components/proxied-services/forms/EditProxiedServiceForm.tsx:153: EditProxiedServiceForm only hands `projectId` down",
+    "frontend/src/components/proxied-services/forms/ProxiedServiceHeaderFields.tsx:106: ProxiedServiceHeaderFields only hands `projectId` down"
+   ],
+   "body": [
+    "EditProxiedServiceModal ━▶ EditProxiedServiceForm ━▶ ProxiedServiceHeaderFields ━▶ CredentialSourceFields"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/components/secret-scanning/forms/SecretScanningDataSourceAlertsFields.tsx#SecretScanningDataSourceAlertsFields.projectId",
+   "title": "`projectId` passes through 3 components that never use it",
+   "at": "frontend/src/components/secret-scanning/forms/SecretScanningDataSourceAlertsFields.tsx:147",
+   "notes": [
+    "frontend/src/components/secret-scanning/forms/SecretScanningDataSourceAlertsFields.tsx:147: SecretScanningDataSourceAlertsFields only hands `projectId` down",
+    "frontend/src/components/secret-scanning/forms/SecretScanningDataSourceAlertsFields.tsx:100: AlertField only hands `projectId` down",
+    "frontend/src/views/Alerts/ChannelsField.tsx:113: ChannelsField only hands `projectId` down"
+   ],
+   "body": [
+    "SecretScanningDataSourceAlertsFields ━▶ AlertField ━▶ ChannelsField ━▶ ChannelCard"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/pages/organization/BillingPage/components/Overview.tsx#Overview.onContact",
+   "title": "`onContact` passes through 3 components that never use it",
+   "at": "frontend/src/pages/organization/BillingPage/components/Overview.tsx:150",
+   "notes": [
+    "frontend/src/pages/organization/BillingPage/components/Overview.tsx:150: Overview only hands `onContact` down",
+    "frontend/src/pages/organization/BillingPage/components/TabbedOverview.tsx:486: TabbedOverview only hands `onContact` down",
+    "frontend/src/pages/organization/BillingPage/components/SubscriptionsTable.tsx:406: SubscriptionsTable only hands `onContact` down"
+   ],
+   "body": [
+    "Overview ━▶ TabbedOverview ━▶ SubscriptionsTable ━▶ ProductDetailsSheet"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/pages/organization/BillingPage/components/Overview.tsx#Overview.onEditDetails",
+   "title": "`onEditDetails` passes through 3 components that never use it",
+   "at": "frontend/src/pages/organization/BillingPage/components/Overview.tsx:149",
+   "notes": [
+    "frontend/src/pages/organization/BillingPage/components/Overview.tsx:149: Overview only hands `onEditDetails` down",
+    "frontend/src/pages/organization/BillingPage/components/TabbedOverview.tsx:547: TabbedOverview only hands `onEditDetails` down",
+    "frontend/src/pages/organization/BillingPage/components/BillingSheets.tsx:122: DetailsSheet only hands `onEdit` down"
+   ],
+   "body": [
+    "Overview ━▶ TabbedOverview ━▶ DetailsSheet ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/pages/organization/BillingPage/components/Overview.tsx#Overview.onRemove",
+   "title": "`onRemove` passes through 3 components that never use it",
+   "at": "frontend/src/pages/organization/BillingPage/components/Overview.tsx:147",
+   "notes": [
+    "frontend/src/pages/organization/BillingPage/components/Overview.tsx:147: Overview only hands `onRemove` down",
+    "frontend/src/pages/organization/BillingPage/components/TabbedOverview.tsx:485: TabbedOverview only hands `onRemove` down",
+    "frontend/src/pages/organization/BillingPage/components/SubscriptionsTable.tsx:405: SubscriptionsTable only hands `onRemove` down"
+   ],
+   "body": [
+    "Overview ━▶ TabbedOverview ━▶ SubscriptionsTable ━▶ ProductDetailsSheet"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/pages/organization/BillingPage/components/Overview.tsx#Overview.onUpdatePayment",
+   "title": "`onUpdatePayment` passes through 3 components that never use it",
+   "at": "frontend/src/pages/organization/BillingPage/components/Overview.tsx:148",
+   "notes": [
+    "frontend/src/pages/organization/BillingPage/components/Overview.tsx:148: Overview only hands `onUpdatePayment` down",
+    "frontend/src/pages/organization/BillingPage/components/TabbedOverview.tsx:531: TabbedOverview only hands `onUpdatePayment` down",
+    "frontend/src/pages/organization/BillingPage/components/BillingSheets.tsx:81: PaymentSheet only hands `onUpdate` down"
+   ],
+   "body": [
+    "Overview ━▶ TabbedOverview ━▶ PaymentSheet ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/pages/organization/BillingPage/components/ProductDetailsSheet.tsx#ProductDetailsSheet.breakdown",
+   "title": "`breakdown` passes through 3 components that never use it",
+   "at": "frontend/src/pages/organization/BillingPage/components/ProductDetailsSheet.tsx:922",
+   "notes": [
+    "frontend/src/pages/organization/BillingPage/components/ProductDetailsSheet.tsx:922: ProductDetailsSheet only hands `breakdown` down",
+    "frontend/src/pages/organization/BillingPage/components/ProductDetailsSheet.tsx:588: DetailsView only hands `breakdown` down",
+    "frontend/src/pages/organization/BillingPage/components/ProductDetailsSheet.tsx:499: EntitlementsSection only hands `breakdown` down"
+   ],
+   "body": [
+    "ProductDetailsSheet ━▶ DetailsView ━▶ EntitlementsSection ━▶ BreakdownPanel"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/pages/organization/ProjectsPage/ProjectTypePage/ProjectTypePage.tsx#AllProjectsForType.projectListView",
+   "title": "`projectListView` passes through 3 components that never use it",
+   "at": "frontend/src/pages/organization/ProjectsPage/ProjectTypePage/ProjectTypePage.tsx:1185",
+   "notes": [
+    "frontend/src/pages/organization/ProjectsPage/ProjectTypePage/ProjectTypePage.tsx:1185: AllProjectsForType only hands `projectListView` down",
+    "frontend/src/pages/organization/ProjectsPage/ProjectTypePage/ProjectTypePage.tsx:1300: Toolbar only hands `projectListView` down",
+    "frontend/src/pages/organization/ProjectsPage/components/ProjectListToggle.tsx:15: ProjectListToggle only hands `value` down"
+   ],
+   "body": [
+    "AllProjectsForType ━▶ Toolbar ━▶ ProjectListToggle ━▶ Tabs"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/pages/organization/ProjectsPage/ProjectTypePage/ProjectTypePage.tsx#MyProjectsForType.projectListView",
+   "title": "`projectListView` passes through 3 components that never use it",
+   "at": "frontend/src/pages/organization/ProjectsPage/ProjectTypePage/ProjectTypePage.tsx:806",
+   "notes": [
+    "frontend/src/pages/organization/ProjectsPage/ProjectTypePage/ProjectTypePage.tsx:806: MyProjectsForType only hands `projectListView` down",
+    "frontend/src/pages/organization/ProjectsPage/ProjectTypePage/ProjectTypePage.tsx:1300: Toolbar only hands `projectListView` down",
+    "frontend/src/pages/organization/ProjectsPage/components/ProjectListToggle.tsx:15: ProjectListToggle only hands `value` down"
+   ],
+   "body": [
+    "MyProjectsForType ━▶ Toolbar ━▶ ProjectListToggle ━▶ Tabs"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/pages/pam/PamAccountsPage/components/FolderAccountRows.tsx#FolderAccountRows.search",
+   "title": "`search` passes through 3 components that never use it",
+   "at": "frontend/src/pages/pam/PamAccountsPage/components/FolderAccountRows.tsx:103",
+   "notes": [
+    "frontend/src/pages/pam/PamAccountsPage/components/FolderAccountRows.tsx:103: FolderAccountRows only hands `search` down",
+    "frontend/src/pages/pam/PamAccountsPage/components/FolderAccountRow.tsx:84: FolderAccountRow only hands `search` down",
+    "frontend/src/pages/pam/components/PamAccountRow.tsx:213: PamAccountRow only hands `search` down"
+   ],
+   "body": [
+    "FolderAccountRows ━▶ FolderAccountRow ━▶ PamAccountRow ━▶ HighlightText"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/pages/project/IdentityDetailsByIDPage/components/IdentityProjectAdditionalPrivilegeSection/IdentityProjectAdditionalPrivilegeModifySection.tsx#IdentityProjectAdditionalPrivilegeModifySection.menuPortalContainerRef",
+   "title": "`menuPortalContainerRef` passes through 3 components that never use it",
+   "at": "frontend/src/pages/project/IdentityDetailsByIDPage/components/IdentityProjectAdditionalPrivilegeSection/IdentityProjectAdditionalPrivilegeModifySection.tsx:462",
+   "notes": [
+    "frontend/src/pages/project/IdentityDetailsByIDPage/components/IdentityProjectAdditionalPrivilegeSection/IdentityProjectAdditionalPrivilegeModifySection.tsx:462: IdentityProjectAdditionalPrivilegeModifySection only hands `menuPortalContainerRef` down",
+    "frontend/src/pages/project/RoleDetailsBySlugPage/components/GeneralPermissionPolicies.tsx:375: GeneralPermissionPolicies only hands `menuPortalContainerRef` down",
+    "frontend/src/pages/project/RoleDetailsBySlugPage/components/GeneralPermissionPolicies.tsx:201: ActionsMultiSelect only hands `menuPortalContainerRef` down"
+   ],
+   "body": [
+    "IdentityProjectAdditionalPrivilegeModifySection ━▶ GeneralPermissionPolicies ━▶ ActionsMultiSelect ━▶ PermissionActionSelect"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/pages/project/MemberDetailsByIDPage/components/MemberProjectAdditionalPrivilegeSection/MembershipProjectAdditionalPrivilegeModifySection.tsx#MembershipProjectAdditionalPrivilegeModifySection.menuPortalContainerRef",
+   "title": "`menuPortalContainerRef` passes through 3 components that never use it",
+   "at": "frontend/src/pages/project/MemberDetailsByIDPage/components/MemberProjectAdditionalPrivilegeSection/MembershipProjectAdditionalPrivilegeModifySection.tsx:505",
+   "notes": [
+    "frontend/src/pages/project/MemberDetailsByIDPage/components/MemberProjectAdditionalPrivilegeSection/MembershipProjectAdditionalPrivilegeModifySection.tsx:505: MembershipProjectAdditionalPrivilegeModifySection only hands `menuPortalContainerRef` down",
+    "frontend/src/pages/project/RoleDetailsBySlugPage/components/GeneralPermissionPolicies.tsx:375: GeneralPermissionPolicies only hands `menuPortalContainerRef` down",
+    "frontend/src/pages/project/RoleDetailsBySlugPage/components/GeneralPermissionPolicies.tsx:201: ActionsMultiSelect only hands `menuPortalContainerRef` down"
+   ],
+   "body": [
+    "MembershipProjectAdditionalPrivilegeModifySection ━▶ GeneralPermissionPolicies ━▶ ActionsMultiSelect ━▶ PermissionActionSelect"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/pages/secret-manager/OverviewPage/components/FolderAccessSheet/FolderAccessRow.tsx#FolderAccessGrantRow.isPending",
+   "title": "`isPending` passes through 3 components that never use it",
+   "at": "frontend/src/pages/secret-manager/OverviewPage/components/FolderAccessSheet/FolderAccessRow.tsx:185",
+   "notes": [
+    "frontend/src/pages/secret-manager/OverviewPage/components/FolderAccessSheet/FolderAccessRow.tsx:185: FolderAccessGrantRow only hands `isPending` down",
+    "frontend/src/pages/secret-manager/OverviewPage/components/FolderAccessSheet/TierDropdown.tsx:170: TierDropdown only hands `isPending` down",
+    "frontend/src/pages/secret-manager/OverviewPage/components/FolderAccessSheet/TierDropdown.tsx:68: TierOptions only hands `isPending` down"
+   ],
+   "body": [
+    "FolderAccessGrantRow ━▶ TierDropdown ━▶ TierOptions ━▶ DropdownMenuItem"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/pages/secret-manager/OverviewPage/components/FolderAccessSheet/FolderAccessRow.tsx#FolderAccessRow.isPending",
+   "title": "`isPending` passes through 3 components that never use it",
+   "at": "frontend/src/pages/secret-manager/OverviewPage/components/FolderAccessSheet/FolderAccessRow.tsx:353",
+   "notes": [
+    "frontend/src/pages/secret-manager/OverviewPage/components/FolderAccessSheet/FolderAccessRow.tsx:353: FolderAccessRow only hands `isPending` down",
+    "frontend/src/pages/secret-manager/OverviewPage/components/FolderAccessSheet/TierDropdown.tsx:170: TierDropdown only hands `isPending` down",
+    "frontend/src/pages/secret-manager/OverviewPage/components/FolderAccessSheet/TierDropdown.tsx:68: TierOptions only hands `isPending` down"
+   ],
+   "body": [
+    "FolderAccessRow ━▶ TierDropdown ━▶ TierOptions ━▶ DropdownMenuItem"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/pages/secret-manager/SecretDashboardPage/components/CommitForm/CommitForm.tsx#RenderSecretChanges.isLoadingNewValue",
+   "title": "`isLoadingNewValue` passes through 3 components that never use it",
+   "at": "frontend/src/pages/secret-manager/SecretDashboardPage/components/CommitForm/CommitForm.tsx:82",
+   "notes": [
+    "frontend/src/pages/secret-manager/SecretDashboardPage/components/CommitForm/CommitForm.tsx:82: RenderSecretChanges only hands `isLoadingNewValue` down",
+    "frontend/src/components/secrets/diff/SecretVersionDiffView.tsx:178: SecretVersionDiffView only hands `isLoadingNewValue` down",
+    "frontend/src/components/secrets/diff/SecretDiffView.tsx:257: SecretDiffView only hands `isLoadingNewValue` down"
+   ],
+   "body": [
+    "RenderSecretChanges ━▶ SecretVersionDiffView ━▶ SecretDiffView ━▶ SecretValueRenderer"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/pages/secret-manager/SecretDashboardPage/components/CommitForm/CommitForm.tsx#RenderSecretChanges.isLoadingOldValue",
+   "title": "`isLoadingOldValue` passes through 3 components that never use it",
+   "at": "frontend/src/pages/secret-manager/SecretDashboardPage/components/CommitForm/CommitForm.tsx:164",
+   "notes": [
+    "frontend/src/pages/secret-manager/SecretDashboardPage/components/CommitForm/CommitForm.tsx:164: RenderSecretChanges only hands `isLoadingOldValue` down",
+    "frontend/src/components/secrets/diff/SecretVersionDiffView.tsx:177: SecretVersionDiffView only hands `isLoadingOldValue` down",
+    "frontend/src/components/secrets/diff/SecretDiffView.tsx:243: SecretDiffView only hands `isLoadingOldValue` down"
+   ],
+   "body": [
+    "RenderSecretChanges ━▶ SecretVersionDiffView ━▶ SecretDiffView ━▶ SecretValueRenderer"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/pages/secret-manager/SecretDashboardPage/components/CommitForm/CommitForm.tsx#RenderSecretChanges.onRevealNewValue",
+   "title": "`onRevealNewValue` passes through 3 components that never use it",
+   "at": "frontend/src/pages/secret-manager/SecretDashboardPage/components/CommitForm/CommitForm.tsx:81",
+   "notes": [
+    "frontend/src/pages/secret-manager/SecretDashboardPage/components/CommitForm/CommitForm.tsx:81: RenderSecretChanges only hands `onRevealNewValue` down",
+    "frontend/src/components/secrets/diff/SecretVersionDiffView.tsx:176: SecretVersionDiffView only hands `onRevealNewValue` down",
+    "frontend/src/components/secrets/diff/SecretDiffView.tsx:256: SecretDiffView only hands `onRevealNewValue` down"
+   ],
+   "body": [
+    "RenderSecretChanges ━▶ SecretVersionDiffView ━▶ SecretDiffView ━▶ SecretValueRenderer"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/pages/secret-manager/SecretDashboardPage/components/CommitForm/CommitForm.tsx#RenderSecretChanges.onRevealOldValue",
+   "title": "`onRevealOldValue` passes through 3 components that never use it",
+   "at": "frontend/src/pages/secret-manager/SecretDashboardPage/components/CommitForm/CommitForm.tsx:162",
+   "notes": [
+    "frontend/src/pages/secret-manager/SecretDashboardPage/components/CommitForm/CommitForm.tsx:162: RenderSecretChanges only hands `onRevealOldValue` down",
+    "frontend/src/components/secrets/diff/SecretVersionDiffView.tsx:175: SecretVersionDiffView only hands `onRevealOldValue` down",
+    "frontend/src/components/secrets/diff/SecretDiffView.tsx:242: SecretDiffView only hands `onRevealOldValue` down"
+   ],
+   "body": [
+    "RenderSecretChanges ━▶ SecretVersionDiffView ━▶ SecretDiffView ━▶ SecretValueRenderer"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/src/views/Alerts/AlertAction.tsx#AlertAction.channelPaywall",
+   "title": "`channelPaywall` passes through 3 components that never use it",
+   "at": "frontend/src/views/Alerts/AlertAction.tsx:276",
+   "notes": [
+    "frontend/src/views/Alerts/AlertAction.tsx:276: AlertAction only hands `channelPaywall` down",
+    "frontend/src/views/Alerts/AddAlertModal.tsx:49: AddAlertModal only hands `channelPaywall` down",
+    "frontend/src/views/Alerts/AlertForm.tsx:344: AlertForm only hands `channelPaywall` down"
+   ],
+   "body": [
+    "AlertAction ━▶ AddAlertModal ━▶ AlertForm ━▶ ChannelsField"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "backend/src/services/identity/identity-fns.ts",
+   "title": "`backend/src/services/identity/identity-fns.ts` has 3 functions that only pass their arguments on",
+   "at": "backend/src/services/identity/identity-fns.ts:9",
+   "notes": [
+    "backend/src/services/identity/identity-fns.ts:9: lockoutIndexKey ━▶ KeyStorePrefixes.IdentityLockoutIndex (backend/src/keystore/keystore.ts)",
+    "backend/src/services/identity/identity-fns.ts:10: lockoutMember ━▶ KeyStorePrefixes.IdentityLockoutMember (backend/src/keystore/keystore.ts)",
+    "backend/src/services/identity/identity-fns.ts:11: lockoutItemKey ━▶ KeyStorePrefixes.IdentityLockoutState (backend/src/keystore/keystore.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "backend/src/db/schemas",
+   "title": "`backend/src/db/schemas/` is wide: it holds 317 files and directories, more than 40",
+   "at": "backend/src/db/schemas/access-approval-policies-approvers.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "backend/src/ee/routes/v1",
+   "title": "`backend/src/ee/routes/v1/` is wide: it holds 57 files and directories, more than 40",
+   "at": "backend/src/ee/routes/v1/access-approval-policy-router.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "backend/src/ee/services",
+   "title": "`backend/src/ee/services/` is wide: it holds 84 files and directories, more than 40",
+   "at": "backend/src/ee/services",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "backend/src/ee/services/secret-rotation-v2",
+   "title": "`backend/src/ee/services/secret-rotation-v2/` is wide: it holds 42 files and directories, more than 40",
+   "at": "backend/src/ee/services/secret-rotation-v2/secret-rotation-v2-dal.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "backend/src/lib",
+   "title": "`backend/src/lib/` is wide: it holds 51 files and directories, more than 40",
+   "at": "backend/src/lib",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "backend/src/server/routes/v1",
+   "title": "`backend/src/server/routes/v1/` is wide: it holds 110 files and directories, more than 40",
+   "at": "backend/src/server/routes/v1/account-recovery-router.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "backend/src/server/routes/v1/app-connection-routers",
+   "title": "`backend/src/server/routes/v1/app-connection-routers/` is wide: it holds 99 files and directories, more than 40",
+   "at": "backend/src/server/routes/v1/app-connection-routers/1password-connection-router.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "backend/src/server/routes/v1/secret-sync-routers",
+   "title": "`backend/src/server/routes/v1/secret-sync-routers/` is wide: it holds 56 files and directories, more than 40",
+   "at": "backend/src/server/routes/v1/secret-sync-routers/1password-sync-router.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "backend/src/services",
+   "title": "`backend/src/services/` is wide: it holds 126 files and directories, more than 40",
+   "at": "backend/src/services",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "backend/src/services/app-connection",
+   "title": "`backend/src/services/app-connection/` is wide: it holds 107 files and directories, more than 40",
+   "at": "backend/src/services/app-connection/app-connection-ai-tools.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "backend/src/services/secret-sync",
+   "title": "`backend/src/services/secret-sync/` is wide: it holds 66 files and directories, more than 40",
+   "at": "backend/src/services/secret-sync/secret-sync-dal.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "backend/src/services/smtp/emails",
+   "title": "`backend/src/services/smtp/emails/` is wide: it holds 57 files and directories, more than 40",
+   "at": "backend/src/services/smtp/emails/AccessApprovalRequestTemplate.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "frontend/src/components/dynamic-secrets/DynamicSecretProviderForm/providerDefinitions",
+   "title": "`frontend/src/components/dynamic-secrets/DynamicSecretProviderForm/providerDefinitions/` is wide: it holds 70 files and directories, more than 40",
+   "at": "frontend/src/components/dynamic-secrets/DynamicSecretProviderForm/providerDefinitions/awsIam.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "frontend/src/components/secret-syncs/forms/schemas",
+   "title": "`frontend/src/components/secret-syncs/forms/schemas/` is wide: it holds 58 files and directories, more than 40",
+   "at": "frontend/src/components/secret-syncs/forms/schemas/1password-sync-destination-schema.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "frontend/src/components/secret-syncs/forms/SecretSyncDestinationFields",
+   "title": "`frontend/src/components/secret-syncs/forms/SecretSyncDestinationFields/` is wide: it holds 58 files and directories, more than 40",
+   "at": "frontend/src/components/secret-syncs/forms/SecretSyncDestinationFields/1PasswordSyncFields.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "frontend/src/components/secret-syncs/forms/SecretSyncReviewFields",
+   "title": "`frontend/src/components/secret-syncs/forms/SecretSyncReviewFields/` is wide: it holds 56 files and directories, more than 40",
+   "at": "frontend/src/components/secret-syncs/forms/SecretSyncReviewFields/AwsParameterStoreSyncReviewFields.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "frontend/src/components/v3/generic",
+   "title": "`frontend/src/components/v3/generic/` is wide: it holds 58 files and directories, more than 40",
+   "at": "frontend/src/components/v3/generic/index.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "frontend/src/helpers",
+   "title": "`frontend/src/helpers/` is wide: it holds 49 files and directories, more than 40",
+   "at": "frontend/src/helpers/agentVaultControlChars.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "frontend/src/hooks/api",
+   "title": "`frontend/src/hooks/api/` is wide: it holds 116 files and directories, more than 40",
+   "at": "frontend/src/hooks/api/index.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "frontend/src/hooks/api/appConnections",
+   "title": "`frontend/src/hooks/api/appConnections/` is wide: it holds 72 files and directories, more than 40",
+   "at": "frontend/src/hooks/api/appConnections/enums.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "frontend/src/hooks/api/appConnections/types",
+   "title": "`frontend/src/hooks/api/appConnections/types/` is wide: it holds 104 files and directories, more than 40",
+   "at": "frontend/src/hooks/api/appConnections/types/1password-connection.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "frontend/src/hooks/api/secretSyncs/types",
+   "title": "`frontend/src/hooks/api/secretSyncs/types/` is wide: it holds 57 files and directories, more than 40",
+   "at": "frontend/src/hooks/api/secretSyncs/types/1password-sync.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "frontend/src/pages/cert-manager/CertificatesPage/components",
+   "title": "`frontend/src/pages/cert-manager/CertificatesPage/components/` is wide: it holds 46 files and directories, more than 40",
+   "at": "frontend/src/pages/cert-manager/CertificatesPage/components/ActiveFilterChips.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "frontend/src/pages/organization/AppConnections/AppConnectionsPage/components/AppConnectionForm",
+   "title": "`frontend/src/pages/organization/AppConnections/AppConnectionsPage/components/AppConnectionForm/` is wide: it holds 106 files and directories, more than 40",
+   "at": "frontend/src/pages/organization/AppConnections/AppConnectionsPage/components/AppConnectionForm/1PasswordConnectionForm.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "frontend/src/pages/secret-manager/integrations",
+   "title": "`frontend/src/pages/secret-manager/integrations/` is wide: it holds 85 files and directories, more than 40",
+   "at": "frontend/src/pages/secret-manager/integrations/route-azure-app-configurations-oauth-redirect.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "frontend/src/pages/secret-manager/IntegrationsListPage/components/SecretSyncsTab/SecretSyncTable/SecretSyncDestinationCol",
+   "title": "`frontend/src/pages/secret-manager/IntegrationsListPage/components/SecretSyncsTab/SecretSyncTable/SecretSyncDestinationCol/` is wide: it holds 57 files and directories, more than 40",
+   "at": "frontend/src/pages/secret-manager/IntegrationsListPage/components/SecretSyncsTab/SecretSyncTable/SecretSyncDestinationCol/1PasswordSyncDestinationCol.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "frontend/src/pages/secret-manager/SecretSyncDetailsByIDPage/components/SecretSyncDestinationSection",
+   "title": "`frontend/src/pages/secret-manager/SecretSyncDetailsByIDPage/components/SecretSyncDestinationSection/` is wide: it holds 56 files and directories, more than 40",
+   "at": "frontend/src/pages/secret-manager/SecretSyncDetailsByIDPage/components/SecretSyncDestinationSection/1PasswordSyncDestinationSection.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

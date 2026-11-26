@@ -1,0 +1,546 @@
+{
+ "repo": "milind-soni/OpenMausBot",
+ "stars": 27938,
+ "sizeKb": 683008,
+ "created": "2026-08-11",
+ "pushed": "2026-11-26",
+ "desc": "Open-source Grok Bot alternative with a virtual machine that bots can use",
+ "measuredAt": "2026-11-26T08:32:01.094Z",
+ "commit": "c95c60ec0511a3e610f6cbd0e1e936ef962ece03",
+ "seconds": 43.1,
+ "files": 2588,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "relay/src/hosts.ts#Hosts.spliced",
+   "title": "`Hosts.spliced` is changed outside `Hosts`: 1 file in 1 module",
+   "at": "relay/src/hosts.ts:38",
+   "notes": [
+    "relay/src/splice.ts:105"
+   ],
+   "body": [
+    "Hosts.spliced ◀━ relay/src",
+    "kept: connected"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "server/drivers/acp/host.ts#AcpHost.authenticated",
+   "title": "`AcpHost.authenticated` is changed outside `AcpHost`: 1 file in 1 module",
+   "at": "server/drivers/acp/host.ts:131",
+   "notes": [
+    "server/drivers/acp/core.ts:814"
+   ],
+   "body": [
+    "AcpHost.authenticated ◀━ server/drivers/acp",
+    "also changed outside: draining, retired, recycle, initResult",
+    "kept: startRefused, dead, opened"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "server/drivers/acp/host.ts#AcpHost.draining",
+   "title": "`AcpHost.draining` is changed outside `AcpHost`: 3 files in 1 module",
+   "at": "server/drivers/acp/host.ts:139",
+   "notes": [
+    "server/drivers/acp/harness-failure.ts:34",
+    "server/drivers/acp/driver-hooks.ts:104",
+    "server/drivers/acp/core.ts:417"
+   ],
+   "body": [
+    "AcpHost.draining ◀━ server/drivers/acp",
+    "also changed outside: retired, recycle, initResult, authenticated",
+    "kept: startRefused, dead, opened"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "server/drivers/acp/host.ts#AcpHost.initResult",
+   "title": "`AcpHost.initResult` is changed outside `AcpHost`: 1 file in 1 module",
+   "at": "server/drivers/acp/host.ts:130",
+   "notes": [
+    "server/drivers/acp/core.ts:812"
+   ],
+   "body": [
+    "AcpHost.initResult ◀━ server/drivers/acp",
+    "also changed outside: draining, retired, recycle, authenticated",
+    "kept: startRefused, dead, opened"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "server/drivers/acp/host.ts#AcpHost.recycle",
+   "title": "`AcpHost.recycle` is changed outside `AcpHost`: 1 file in 1 module",
+   "at": "server/drivers/acp/host.ts:144",
+   "notes": [
+    "server/drivers/acp/core.ts:458"
+   ],
+   "body": [
+    "AcpHost.recycle ◀━ server/drivers/acp",
+    "also changed outside: draining, retired, initResult, authenticated",
+    "kept: startRefused, dead, opened"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "server/drivers/acp/host.ts#AcpHost.retired",
+   "title": "`AcpHost.retired` is changed outside `AcpHost`: 1 file in 1 module",
+   "at": "server/drivers/acp/host.ts:143",
+   "notes": [
+    "server/drivers/acp/core.ts:420"
+   ],
+   "body": [
+    "AcpHost.retired ◀━ server/drivers/acp",
+    "also changed outside: draining, recycle, initResult, authenticated",
+    "kept: startRefused, dead, opened"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "server/drivers/acp/host.ts#AcpLink.inbound",
+   "title": "`AcpLink.inbound` is changed outside `AcpLink`: 1 file in 1 module",
+   "at": "server/drivers/acp/host.ts:83",
+   "notes": [
+    "server/drivers/acp/core.ts:821"
+   ],
+   "body": [
+    "AcpLink.inbound ◀━ server/drivers/acp",
+    "also changed outside: sessionId",
+    "kept: onUpdate, closed"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "server/drivers/acp/host.ts#AcpLink.sessionId",
+   "title": "`AcpLink.sessionId` is changed outside `AcpLink`: 1 file in 1 module",
+   "at": "server/drivers/acp/host.ts:82",
+   "notes": [
+    "server/drivers/acp/core.ts:809"
+   ],
+   "body": [
+    "AcpLink.sessionId ◀━ server/drivers/acp",
+    "also changed outside: inbound",
+    "kept: onUpdate, closed"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "server/drivers/codex-warm.ts#CodexConnection.nextId",
+   "title": "`CodexConnection.nextId` is changed outside `CodexConnection`: 1 file in 1 module",
+   "at": "server/drivers/codex-warm.ts:43",
+   "notes": [
+    "server/drivers/codex.ts:595"
+   ],
+   "body": [
+    "CodexConnection.nextId ◀━ server/drivers",
+    "also changed outside: usageTotal",
+    "kept: stderr, stderrSinceOutput, nativeThreadId, exitedIdle"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "server/drivers/codex-warm.ts#CodexConnection.usageTotal",
+   "title": "`CodexConnection.usageTotal` is changed outside `CodexConnection`: 1 file in 1 module",
+   "at": "server/drivers/codex-warm.ts:50",
+   "notes": [
+    "server/drivers/codex.ts:925"
+   ],
+   "body": [
+    "CodexConnection.usageTotal ◀━ server/drivers",
+    "also changed outside: nextId",
+    "kept: stderr, stderrSinceOutput, nativeThreadId, exitedIdle"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "server/routine-occurrences.ts#Occurrences.restoredThrough",
+   "title": "`Occurrences.restoredThrough` is changed outside `Occurrences`: 1 file in 1 module",
+   "at": "server/routine-occurrences.ts:118",
+   "notes": [
+    "server/routines.ts:374"
+   ],
+   "body": [
+    "Occurrences.restoredThrough ◀━ server",
+    "kept: duplicates, degraded"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/lib/bot-creation-draft.ts#BotCreationDraft.role",
+   "title": "`BotCreationDraft.role` is changed outside `BotCreationDraft`: 1 file in 1 module",
+   "at": "src/lib/bot-creation-draft.ts:25",
+   "notes": [
+    "src/components/NewBotDialog.tsx:93"
+   ],
+   "body": [
+    "BotCreationDraft.role ◀━ src/components",
+    "kept: template, consent, routines, preset, avatarFile"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "server/boat-command.ts <-> server/boat.ts",
+   "title": "2 files import each other",
+   "at": "server/boat-command.ts",
+   "notes": [
+    "server/boat-command.ts imports server/boat.ts",
+    "server/boat.ts imports server/boat-command.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "server/routes/announcements.ts <-> server/routes/cloud-sync.ts <-> server/routes/own-mcp-http.ts <-> server/routes/table.ts <-> server/routes/web-panels.ts",
+   "title": "5 files import each other",
+   "at": "server/routes/announcements.ts",
+   "notes": [
+    "server/routes/announcements.ts imports server/routes/table.ts",
+    "server/routes/table.ts imports server/routes/announcements.ts"
+   ],
+   "body": [
+    "in the cycle: server/routes/announcements.ts, server/routes/cloud-sync.ts, server/routes/own-mcp-http.ts, server/routes/table.ts, server/routes/web-panels.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/components/AttachmentPreview.tsx <-> src/components/FilePreviewButton.tsx <-> src/components/HtmlFilePreview.tsx <-> src/components/OutsideWorkspacePreview.tsx <-> src/components/TableFilePreview.tsx",
+   "title": "5 files import each other",
+   "at": "src/components/AttachmentPreview.tsx",
+   "notes": [
+    "src/components/AttachmentPreview.tsx imports src/components/HtmlFilePreview.tsx",
+    "src/components/HtmlFilePreview.tsx imports src/components/AttachmentPreview.tsx"
+   ],
+   "body": [
+    "in the cycle: src/components/AttachmentPreview.tsx, src/components/FilePreviewButton.tsx, src/components/HtmlFilePreview.tsx, src/components/OutsideWorkspacePreview.tsx, src/components/TableFilePreview.tsx"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/components/BotExchangeLine.tsx <-> src/components/HandoffExchange.tsx",
+   "title": "2 files import each other",
+   "at": "src/components/BotExchangeLine.tsx",
+   "notes": [
+    "src/components/BotExchangeLine.tsx imports src/components/HandoffExchange.tsx",
+    "src/components/HandoffExchange.tsx imports src/components/BotExchangeLine.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/components/LocalComputerSection.tsx <-> src/components/VpsComputersCard.tsx",
+   "title": "2 files import each other",
+   "at": "src/components/LocalComputerSection.tsx",
+   "notes": [
+    "src/components/LocalComputerSection.tsx imports src/components/VpsComputersCard.tsx",
+    "src/components/VpsComputersCard.tsx imports src/components/LocalComputerSection.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/components/ModelPicker.tsx <-> src/components/ModelPickerBusyMenu.tsx <-> src/components/SimpleModelMenu.tsx",
+   "title": "3 files import each other",
+   "at": "src/components/ModelPicker.tsx",
+   "notes": [
+    "src/components/ModelPicker.tsx imports src/components/SimpleModelMenu.tsx",
+    "src/components/SimpleModelMenu.tsx imports src/components/ModelPicker.tsx"
+   ],
+   "body": [
+    "in the cycle: src/components/ModelPicker.tsx, src/components/ModelPickerBusyMenu.tsx, src/components/SimpleModelMenu.tsx"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/components/onboarding/WelcomeFlow.tsx <-> src/components/onboarding/WelcomeGate.tsx",
+   "title": "2 files import each other",
+   "at": "src/components/onboarding/WelcomeFlow.tsx",
+   "notes": [
+    "src/components/onboarding/WelcomeFlow.tsx imports src/components/onboarding/WelcomeGate.tsx",
+    "src/components/onboarding/WelcomeGate.tsx imports src/components/onboarding/WelcomeFlow.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/components/PinnedCircleThreads.tsx <-> src/components/Sidebar.tsx <-> src/components/SidebarPhoneHero.tsx <-> src/components/SidebarTiles.tsx",
+   "title": "4 files import each other",
+   "at": "src/components/PinnedCircleThreads.tsx",
+   "notes": [
+    "src/components/PinnedCircleThreads.tsx imports src/components/Sidebar.tsx",
+    "src/components/Sidebar.tsx imports src/components/PinnedCircleThreads.tsx"
+   ],
+   "body": [
+    "in the cycle: src/components/PinnedCircleThreads.tsx, src/components/Sidebar.tsx, src/components/SidebarPhoneHero.tsx, src/components/SidebarTiles.tsx"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/components/skill-burger/BurgerPill.tsx <-> src/components/skill-burger/DraftSteps.tsx <-> src/components/skill-burger/SkillBurger.tsx",
+   "title": "3 files import each other",
+   "at": "src/components/skill-burger/BurgerPill.tsx",
+   "notes": [
+    "src/components/skill-burger/BurgerPill.tsx imports src/components/skill-burger/SkillBurger.tsx",
+    "src/components/skill-burger/SkillBurger.tsx imports src/components/skill-burger/BurgerPill.tsx"
+   ],
+   "body": [
+    "in the cycle: src/components/skill-burger/BurgerPill.tsx, src/components/skill-burger/DraftSteps.tsx, src/components/skill-burger/SkillBurger.tsx"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/drivers/claude.ts",
+   "title": "`server/drivers/claude.ts` is long: it has 1825 lines, more than 1500",
+   "at": "server/drivers/claude.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/drivers/codex.ts",
+   "title": "`server/drivers/codex.ts` is long: it has 1517 lines, more than 1500",
+   "at": "server/drivers/codex.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/store.ts",
+   "title": "`server/store.ts` is long: it has 2207 lines, more than 1500",
+   "at": "server/store.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/components/ComputerPanel.tsx",
+   "title": "`src/components/ComputerPanel.tsx` is long: it has 1777 lines, more than 1500",
+   "at": "src/components/ComputerPanel.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/components/Sidebar.tsx",
+   "title": "`src/components/Sidebar.tsx` is long: it has 1612 lines, more than 1500",
+   "at": "src/components/Sidebar.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/state/store.tsx",
+   "title": "`src/state/store.tsx` is long: it has 3099 lines, more than 1500",
+   "at": "src/state/store.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "server/bot-box <-> server/drivers <-> server/drivers/acp <-> server/engine-homes <-> server/github <-> server/model-manifest <-> server/routes",
+   "title": "7 modules import each other; 4 imports go against the layers",
+   "at": "server/bot-box/sign-in-masks.ts",
+   "notes": [
+    "upward import: server/bot-box/sign-in-masks.ts -> server/engine-homes/layout.ts",
+    "upward import: server/bot-box/box.ts -> server/github/git-access.ts",
+    "upward import: server/drivers/turn-mcp.ts -> server/routes/own-mcp-http-path.ts",
+    "upward import: server/model-manifest/manifest.ts -> server/drivers/acp/version-probe.ts"
+   ],
+   "body": [
+    "layers, lowest first: server/model-manifest ◀ server/bot-box ◀ server/engine-homes ◀ server/drivers ◀ server/routes ◀ server/github ◀ server/drivers/acp"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/components <-> src/components/bot-access <-> src/components/bot-panel <-> src/components/bot-settings <-> src/components/browser <-> src/components/conversation-share <-> src/components/devices <-> src/components/keys <-> src/components/onboarding <-> src/components/routines <-> src/components/settings <-> src/components/skill-burger <-> src/hooks <-> src/lib <-> src/state",
+   "title": "15 modules import each other; 83 imports go against the layers",
+   "at": "src/components/bot-panel/pages.tsx",
+   "notes": [
+    "upward import: src/components/bot-panel/pages.tsx -> src/components/skill-burger/SavedWorkflowsCard.tsx",
+    "upward import: src/components/bot-settings/MemorySection.tsx -> src/components/bot-panel/MemoryText.tsx",
+    "upward import: src/components/keys/VpsServersPanel.tsx -> src/components/devices/device-words.ts",
+    "upward import: src/components/keys/VpsServersPanel.tsx -> src/components/settings/settings-shell.ts",
+    "upward import: src/hooks/use-external-chat-links.ts -> src/components/ThreadRefs.tsx",
+    "upward import: src/lib/place-view.ts -> src/components/bot-panel/panel-link.ts",
+    "upward import: src/lib/team-bulk-settings.ts -> src/components/bot-access/access.ts",
+    "upward import: src/components/bot-settings/VpsAliasField.tsx -> src/components/keys/KeysLink.tsx",
+    "upward import: src/components/bot-settings/AccessSection.tsx -> src/components/keys/key-focus.ts",
+    "upward import: src/lib/speech.ts -> src/components/keys/key-catalog.ts",
+    "upward import: src/lib/place-view.ts -> src/components/keys/key-focus.ts",
+    "upward import: src/lib/mascot.ts -> src/components/CursorAvatar.tsx"
+   ],
+   "body": [
+    "layers, lowest first: src/lib ◀ src/state ◀ src/components/bot-access ◀ src/components/browser ◀ src/components/conversation-share ◀ src/components/onboarding ◀ src/hooks ◀ src/components ◀ src/components/routines ◀ src/components/bot-settings ◀ src/components/keys ◀ src/components/settings ◀ src/components/devices ◀ src/components/bot-panel ◀ src/components/skill-burger"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/components/CallRecordRow.tsx#CallRecordRow.busy",
+   "title": "`busy` passes through 3 components that never use it",
+   "at": "src/components/CallRecordRow.tsx:62",
+   "notes": [
+    "src/components/CallRecordRow.tsx:62: CallRecordRow only hands `busy` down",
+    "src/components/CallSheet.tsx:143: CallSheet only hands `busy` down",
+    "src/components/CallSheet.tsx:160: SheetBlock only hands `busy` down"
+   ],
+   "body": [
+    "CallRecordRow ━▶ CallSheet ━▶ SheetBlock ━▶ CallLineItem"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/components/ChatRows.tsx#RoomHandoffChip.threadId",
+   "title": "`threadId` passes through 3 components that never use it",
+   "at": "src/components/ChatRows.tsx:51",
+   "notes": [
+    "src/components/ChatRows.tsx:51: RoomHandoffChip only hands `threadId` down",
+    "src/components/HandoffReply.tsx:57: HandoffChip only hands `threadId` down",
+    "src/components/HandoffReply.tsx:17: HandoffReply only hands `threadId` down"
+   ],
+   "body": [
+    "RoomHandoffChip ━▶ HandoffChip ━▶ HandoffReply ━▶ HandoffFiles"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/components/RichMessageRow.tsx#RoomRichRow.threadId",
+   "title": "`threadId` passes through 3 components that never use it",
+   "at": "src/components/RichMessageRow.tsx:45",
+   "notes": [
+    "src/components/RichMessageRow.tsx:45: RoomRichRow only hands `threadId` down",
+    "src/components/RichMessageRow.tsx:36: RichMessageRow only hands `threadId` down",
+    "src/components/widget/WidgetMessage.tsx:52: WidgetMessage only hands `threadId` down"
+   ],
+   "body": [
+    "RoomRichRow ━▶ RichMessageRow ━▶ WidgetMessage ━▶ WidgetCard"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/components/RoomTextMessage.tsx#RoomTextMessage.eager",
+   "title": "`eager` passes through 3 components that never use it",
+   "at": "src/components/RoomTextMessage.tsx:222",
+   "notes": [
+    "src/components/RoomTextMessage.tsx:222: RoomTextMessage only hands `eager` down",
+    "src/components/AttachmentGallery.tsx:137: MessageAttachmentGallery only hands `eager` down",
+    "src/components/AttachmentGallery.tsx:510: AttachmentGallery only hands `eager` down"
+   ],
+   "body": [
+    "RoomTextMessage ━▶ MessageAttachmentGallery ━▶ AttachmentGallery ━▶ AttachmentThumbnail"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "electron",
+   "title": "`electron/` is wide: it holds 43 files and directories, more than 40",
+   "at": "electron/chrome-rail.d.mts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/phone-protocol/src",
+   "title": "`packages/phone-protocol/src/` is wide: it holds 103 files and directories, more than 40",
+   "at": "packages/phone-protocol/src/activity.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "server",
+   "title": "`server/` is wide: it holds 368 files and directories, more than 40",
+   "at": "server/admission.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "server/drivers",
+   "title": "`server/drivers/` is wide: it holds 170 files and directories, more than 40",
+   "at": "server/drivers/agents-app-settings-tool.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "server/drivers/acp",
+   "title": "`server/drivers/acp/` is wide: it holds 70 files and directories, more than 40",
+   "at": "server/drivers/acp/api-key-account.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "shared",
+   "title": "`shared/` is wide: it holds 197 files and directories, more than 40",
+   "at": "shared/activity.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/components",
+   "title": "`src/components/` is wide: it holds 563 files and directories, more than 40",
+   "at": "src/components/AboutDialog.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/lib",
+   "title": "`src/lib/` is wide: it holds 410 files and directories, more than 40",
+   "at": "src/lib/activity-focus.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/state",
+   "title": "`src/state/` is wide: it holds 43 files and directories, more than 40",
+   "at": "src/state/apart-from-turns.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

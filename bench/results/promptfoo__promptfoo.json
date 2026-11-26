@@ -1,0 +1,731 @@
+{
+ "repo": "promptfoo/promptfoo",
+ "stars": 27697,
+ "sizeKb": 835549,
+ "created": "2023-04-28",
+ "pushed": "2026-11-26",
+ "desc": "Test your prompts, agents, and RAGs. Red teaming/pentesting/vulnerability scanning for AI. Compare performance of GPT, Claude, Gemini, DeepS",
+ "measuredAt": "2026-11-26T08:32:20.532Z",
+ "commit": "485074451bd3c77a0abf000bc9a960499a86f286",
+ "seconds": 32.4,
+ "files": 1550,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "src/models/eval.ts#Eval.author",
+   "title": "`Eval.author` is changed outside `Eval`: 2 files in 2 modules",
+   "at": "src/models/eval.ts:363",
+   "notes": [
+    "src/share.ts:779",
+    "src/server/routes/eval.ts:283"
+   ],
+   "body": [
+    "Eval.author ◀━ src, src/server/routes",
+    "also changed outside: config, resultPersistenceFailed, shareableUrl",
+    "kept: id, createdAt, description, results, datasetId, prompts, oldResults, persisted, vars, _resultsLoaded, runtimeOptions, _shared, durationMs, generationDurationMs, evaluationDurationMs"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/models/eval.ts#Eval.config",
+   "title": "`Eval.config` is changed outside `Eval`: 3 files in 3 modules",
+   "at": "src/models/eval.ts:365",
+   "notes": [
+    "src/util/database.ts:132",
+    "src/commands/mcp/tools/shareEvaluation.ts:105",
+    "src/commands/share.ts:141"
+   ],
+   "body": [
+    "Eval.config ◀━ src/util, src/commands/mcp/tools, src/commands",
+    "also changed outside: author, resultPersistenceFailed, shareableUrl",
+    "kept: id, createdAt, description, results, datasetId, prompts, oldResults, persisted, vars, _resultsLoaded, runtimeOptions, _shared, durationMs, generationDurationMs, evaluationDurationMs"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/models/eval.ts#Eval.resultPersistenceFailed",
+   "title": "`Eval.resultPersistenceFailed` is changed outside `Eval`: 1 file in 1 module",
+   "at": "src/models/eval.ts:376",
+   "notes": [
+    "src/node/retry.ts:108"
+   ],
+   "body": [
+    "Eval.resultPersistenceFailed ◀━ src/node",
+    "also changed outside: config, author, shareableUrl",
+    "kept: id, createdAt, description, results, datasetId, prompts, oldResults, persisted, vars, _resultsLoaded, runtimeOptions, _shared, durationMs, generationDurationMs, evaluationDurationMs"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/models/eval.ts#Eval.shareableUrl",
+   "title": "`Eval.shareableUrl` is changed outside `Eval`: 1 file in 1 module",
+   "at": "src/models/eval.ts:403",
+   "notes": [
+    "src/evaluate.ts:310"
+   ],
+   "body": [
+    "Eval.shareableUrl ◀━ src",
+    "also changed outside: config, author, resultPersistenceFailed",
+    "kept: id, createdAt, description, results, datasetId, prompts, oldResults, persisted, vars, _resultsLoaded, runtimeOptions, _shared, durationMs, generationDurationMs, evaluationDurationMs"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/models/evalResult.ts#EvalResult.gradingResult",
+   "title": "`EvalResult.gradingResult` is changed outside `EvalResult`: 1 file in 1 module",
+   "at": "src/models/evalResult.ts:317",
+   "notes": [
+    "src/server/routes/eval.ts:750"
+   ],
+   "body": [
+    "EvalResult.gradingResult ◀━ src/server/routes",
+    "also changed outside: provider, metadata, prompt, success, score",
+    "kept: id, evalId, description, promptIdx, testIdx, testCase, promptId, error, response, namedScores, latencyMs, cost, traceId, evaluationId, repeatIndex, repeatGroupId, failureReason, persisted, pluginId"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/models/evalResult.ts#EvalResult.metadata",
+   "title": "`EvalResult.metadata` is changed outside `EvalResult`: 1 file in 1 module",
+   "at": "src/models/evalResult.ts:323",
+   "notes": [
+    "src/share.ts:534"
+   ],
+   "body": [
+    "EvalResult.metadata ◀━ src",
+    "also changed outside: provider, prompt, gradingResult, success, score",
+    "kept: id, evalId, description, promptIdx, testIdx, testCase, promptId, error, response, namedScores, latencyMs, cost, traceId, evaluationId, repeatIndex, repeatGroupId, failureReason, persisted, pluginId"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/models/evalResult.ts#EvalResult.prompt",
+   "title": "`EvalResult.prompt` is changed outside `EvalResult`: 1 file in 1 module",
+   "at": "src/models/evalResult.ts:311",
+   "notes": [
+    "src/share.ts:540"
+   ],
+   "body": [
+    "EvalResult.prompt ◀━ src",
+    "also changed outside: provider, metadata, gradingResult, success, score",
+    "kept: id, evalId, description, promptIdx, testIdx, testCase, promptId, error, response, namedScores, latencyMs, cost, traceId, evaluationId, repeatIndex, repeatGroupId, failureReason, persisted, pluginId"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/models/evalResult.ts#EvalResult.provider",
+   "title": "`EvalResult.provider` is changed outside `EvalResult`: 1 file in 1 module",
+   "at": "src/models/evalResult.ts:319",
+   "notes": [
+    "src/share.ts:532"
+   ],
+   "body": [
+    "EvalResult.provider ◀━ src",
+    "also changed outside: metadata, prompt, gradingResult, success, score",
+    "kept: id, evalId, description, promptIdx, testIdx, testCase, promptId, error, response, namedScores, latencyMs, cost, traceId, evaluationId, repeatIndex, repeatGroupId, failureReason, persisted, pluginId"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/models/evalResult.ts#EvalResult.score",
+   "title": "`EvalResult.score` is changed outside `EvalResult`: 1 file in 1 module",
+   "at": "src/models/evalResult.ts:315",
+   "notes": [
+    "src/server/routes/eval.ts:752"
+   ],
+   "body": [
+    "EvalResult.score ◀━ src/server/routes",
+    "also changed outside: provider, metadata, prompt, gradingResult, success",
+    "kept: id, evalId, description, promptIdx, testIdx, testCase, promptId, error, response, namedScores, latencyMs, cost, traceId, evaluationId, repeatIndex, repeatGroupId, failureReason, persisted, pluginId"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/models/evalResult.ts#EvalResult.success",
+   "title": "`EvalResult.success` is changed outside `EvalResult`: 1 file in 1 module",
+   "at": "src/models/evalResult.ts:314",
+   "notes": [
+    "src/server/routes/eval.ts:751"
+   ],
+   "body": [
+    "EvalResult.success ◀━ src/server/routes",
+    "also changed outside: provider, metadata, prompt, gradingResult, score",
+    "kept: id, evalId, description, promptIdx, testIdx, testCase, promptId, error, response, namedScores, latencyMs, cost, traceId, evaluationId, repeatIndex, repeatGroupId, failureReason, persisted, pluginId"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/models/modelAudit.ts#ModelAudit.checks",
+   "title": "`ModelAudit.checks` is changed outside `ModelAudit`: 1 file in 1 module",
+   "at": "src/models/modelAudit.ts:60",
+   "notes": [
+    "src/commands/modelScan.ts:554"
+   ],
+   "body": [
+    "ModelAudit.checks ◀━ src/commands",
+    "also changed outside: results, issues, hasErrors, totalChecks, passedChecks, failedChecks, scannerVersion, metadata, updatedAt, modelId, revisionSha, contentHash, modelSource, sourceLastModified",
+    "kept: id, createdAt, name, author, modelPath, modelType, persisted"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/models/modelAudit.ts#ModelAudit.contentHash",
+   "title": "`ModelAudit.contentHash` is changed outside `ModelAudit`: 1 file in 1 module",
+   "at": "src/models/modelAudit.ts:71",
+   "notes": [
+    "src/commands/modelScan.ts:570"
+   ],
+   "body": [
+    "ModelAudit.contentHash ◀━ src/commands",
+    "also changed outside: results, checks, issues, hasErrors, totalChecks, passedChecks, failedChecks, scannerVersion, metadata, updatedAt, modelId, revisionSha, modelSource, sourceLastModified",
+    "kept: id, createdAt, name, author, modelPath, modelType, persisted"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/models/modelAudit.ts#ModelAudit.failedChecks",
+   "title": "`ModelAudit.failedChecks` is changed outside `ModelAudit`: 1 file in 1 module",
+   "at": "src/models/modelAudit.ts:65",
+   "notes": [
+    "src/commands/modelScan.ts:559"
+   ],
+   "body": [
+    "ModelAudit.failedChecks ◀━ src/commands",
+    "also changed outside: results, checks, issues, hasErrors, totalChecks, passedChecks, scannerVersion, metadata, updatedAt, modelId, revisionSha, contentHash, modelSource, sourceLastModified",
+    "kept: id, createdAt, name, author, modelPath, modelType, persisted"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/models/modelAudit.ts#ModelAudit.hasErrors",
+   "title": "`ModelAudit.hasErrors` is changed outside `ModelAudit`: 1 file in 1 module",
+   "at": "src/models/modelAudit.ts:62",
+   "notes": [
+    "src/commands/modelScan.ts:556"
+   ],
+   "body": [
+    "ModelAudit.hasErrors ◀━ src/commands",
+    "also changed outside: results, checks, issues, totalChecks, passedChecks, failedChecks, scannerVersion, metadata, updatedAt, modelId, revisionSha, contentHash, modelSource, sourceLastModified",
+    "kept: id, createdAt, name, author, modelPath, modelType, persisted"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/models/modelAudit.ts#ModelAudit.issues",
+   "title": "`ModelAudit.issues` is changed outside `ModelAudit`: 1 file in 1 module",
+   "at": "src/models/modelAudit.ts:61",
+   "notes": [
+    "src/commands/modelScan.ts:555"
+   ],
+   "body": [
+    "ModelAudit.issues ◀━ src/commands",
+    "also changed outside: results, checks, hasErrors, totalChecks, passedChecks, failedChecks, scannerVersion, metadata, updatedAt, modelId, revisionSha, contentHash, modelSource, sourceLastModified",
+    "kept: id, createdAt, name, author, modelPath, modelType, persisted"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/models/modelAudit.ts#ModelAudit.metadata",
+   "title": "`ModelAudit.metadata` is changed outside `ModelAudit`: 1 file in 1 module",
+   "at": "src/models/modelAudit.ts:67",
+   "notes": [
+    "src/commands/modelScan.ts:561"
+   ],
+   "body": [
+    "ModelAudit.metadata ◀━ src/commands",
+    "also changed outside: results, checks, issues, hasErrors, totalChecks, passedChecks, failedChecks, scannerVersion, updatedAt, modelId, revisionSha, contentHash, modelSource, sourceLastModified",
+    "kept: id, createdAt, name, author, modelPath, modelType, persisted"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/models/modelAudit.ts#ModelAudit.modelId",
+   "title": "`ModelAudit.modelId` is changed outside `ModelAudit`: 1 file in 1 module",
+   "at": "src/models/modelAudit.ts:69",
+   "notes": [
+    "src/commands/modelScan.ts:564"
+   ],
+   "body": [
+    "ModelAudit.modelId ◀━ src/commands",
+    "also changed outside: results, checks, issues, hasErrors, totalChecks, passedChecks, failedChecks, scannerVersion, metadata, updatedAt, revisionSha, contentHash, modelSource, sourceLastModified",
+    "kept: id, createdAt, name, author, modelPath, modelType, persisted"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/models/modelAudit.ts#ModelAudit.modelSource",
+   "title": "`ModelAudit.modelSource` is changed outside `ModelAudit`: 1 file in 1 module",
+   "at": "src/models/modelAudit.ts:72",
+   "notes": [
+    "src/commands/modelScan.ts:573"
+   ],
+   "body": [
+    "ModelAudit.modelSource ◀━ src/commands",
+    "also changed outside: results, checks, issues, hasErrors, totalChecks, passedChecks, failedChecks, scannerVersion, metadata, updatedAt, modelId, revisionSha, contentHash, sourceLastModified",
+    "kept: id, createdAt, name, author, modelPath, modelType, persisted"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/models/modelAudit.ts#ModelAudit.passedChecks",
+   "title": "`ModelAudit.passedChecks` is changed outside `ModelAudit`: 1 file in 1 module",
+   "at": "src/models/modelAudit.ts:64",
+   "notes": [
+    "src/commands/modelScan.ts:558"
+   ],
+   "body": [
+    "ModelAudit.passedChecks ◀━ src/commands",
+    "also changed outside: results, checks, issues, hasErrors, totalChecks, failedChecks, scannerVersion, metadata, updatedAt, modelId, revisionSha, contentHash, modelSource, sourceLastModified",
+    "kept: id, createdAt, name, author, modelPath, modelType, persisted"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/models/modelAudit.ts#ModelAudit.results",
+   "title": "`ModelAudit.results` is changed outside `ModelAudit`: 1 file in 1 module",
+   "at": "src/models/modelAudit.ts:59",
+   "notes": [
+    "src/commands/modelScan.ts:553"
+   ],
+   "body": [
+    "ModelAudit.results ◀━ src/commands",
+    "also changed outside: checks, issues, hasErrors, totalChecks, passedChecks, failedChecks, scannerVersion, metadata, updatedAt, modelId, revisionSha, contentHash, modelSource, sourceLastModified",
+    "kept: id, createdAt, name, author, modelPath, modelType, persisted"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/models/modelAudit.ts#ModelAudit.revisionSha",
+   "title": "`ModelAudit.revisionSha` is changed outside `ModelAudit`: 1 file in 1 module",
+   "at": "src/models/modelAudit.ts:70",
+   "notes": [
+    "src/commands/modelScan.ts:567"
+   ],
+   "body": [
+    "ModelAudit.revisionSha ◀━ src/commands",
+    "also changed outside: results, checks, issues, hasErrors, totalChecks, passedChecks, failedChecks, scannerVersion, metadata, updatedAt, modelId, contentHash, modelSource, sourceLastModified",
+    "kept: id, createdAt, name, author, modelPath, modelType, persisted"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/models/modelAudit.ts#ModelAudit.scannerVersion",
+   "title": "`ModelAudit.scannerVersion` is changed outside `ModelAudit`: 1 file in 1 module",
+   "at": "src/models/modelAudit.ts:74",
+   "notes": [
+    "src/commands/modelScan.ts:560"
+   ],
+   "body": [
+    "ModelAudit.scannerVersion ◀━ src/commands",
+    "also changed outside: results, checks, issues, hasErrors, totalChecks, passedChecks, failedChecks, metadata, updatedAt, modelId, revisionSha, contentHash, modelSource, sourceLastModified",
+    "kept: id, createdAt, name, author, modelPath, modelType, persisted"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/models/modelAudit.ts#ModelAudit.sourceLastModified",
+   "title": "`ModelAudit.sourceLastModified` is changed outside `ModelAudit`: 1 file in 1 module",
+   "at": "src/models/modelAudit.ts:73",
+   "notes": [
+    "src/commands/modelScan.ts:576"
+   ],
+   "body": [
+    "ModelAudit.sourceLastModified ◀━ src/commands",
+    "also changed outside: results, checks, issues, hasErrors, totalChecks, passedChecks, failedChecks, scannerVersion, metadata, updatedAt, modelId, revisionSha, contentHash, modelSource",
+    "kept: id, createdAt, name, author, modelPath, modelType, persisted"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/models/modelAudit.ts#ModelAudit.totalChecks",
+   "title": "`ModelAudit.totalChecks` is changed outside `ModelAudit`: 1 file in 1 module",
+   "at": "src/models/modelAudit.ts:63",
+   "notes": [
+    "src/commands/modelScan.ts:557"
+   ],
+   "body": [
+    "ModelAudit.totalChecks ◀━ src/commands",
+    "also changed outside: results, checks, issues, hasErrors, passedChecks, failedChecks, scannerVersion, metadata, updatedAt, modelId, revisionSha, contentHash, modelSource, sourceLastModified",
+    "kept: id, createdAt, name, author, modelPath, modelType, persisted"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/models/modelAudit.ts#ModelAudit.updatedAt",
+   "title": "`ModelAudit.updatedAt` is changed outside `ModelAudit`: 1 file in 1 module",
+   "at": "src/models/modelAudit.ts:54",
+   "notes": [
+    "src/commands/modelScan.ts:562"
+   ],
+   "body": [
+    "ModelAudit.updatedAt ◀━ src/commands",
+    "also changed outside: results, checks, issues, hasErrors, totalChecks, passedChecks, failedChecks, scannerVersion, metadata, modelId, revisionSha, contentHash, modelSource, sourceLastModified",
+    "kept: id, createdAt, name, author, modelPath, modelType, persisted"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "scripts/testPackageArtifact.ts",
+   "title": "`scripts/testPackageArtifact.ts` is long: it has 1719 lines, more than 1500",
+   "at": "scripts/testPackageArtifact.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/app/src/pages/eval/components/ResultsTable.tsx",
+   "title": "`src/app/src/pages/eval/components/ResultsTable.tsx` is long: it has 2443 lines, more than 1500",
+   "at": "src/app/src/pages/eval/components/ResultsTable.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/evaluator/engine.ts",
+   "title": "`src/evaluator/engine.ts` is long: it has 4138 lines, more than 1500",
+   "at": "src/evaluator/engine.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/models/eval.ts",
+   "title": "`src/models/eval.ts` is long: it has 1781 lines, more than 1500",
+   "at": "src/models/eval.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/providers/bedrock/converse.ts",
+   "title": "`src/providers/bedrock/converse.ts` is long: it has 1693 lines, more than 1500",
+   "at": "src/providers/bedrock/converse.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/providers/bedrock/index.ts",
+   "title": "`src/providers/bedrock/index.ts` is long: it has 2558 lines, more than 1500",
+   "at": "src/providers/bedrock/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/providers/claude-agent-sdk.ts",
+   "title": "`src/providers/claude-agent-sdk.ts` is long: it has 1890 lines, more than 1500",
+   "at": "src/providers/claude-agent-sdk.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/providers/google/interactions.ts",
+   "title": "`src/providers/google/interactions.ts` is long: it has 1563 lines, more than 1500",
+   "at": "src/providers/google/interactions.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/providers/google/live.ts",
+   "title": "`src/providers/google/live.ts` is long: it has 1912 lines, more than 1500",
+   "at": "src/providers/google/live.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/providers/google/util.ts",
+   "title": "`src/providers/google/util.ts` is long: it has 2046 lines, more than 1500",
+   "at": "src/providers/google/util.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/providers/http.ts",
+   "title": "`src/providers/http.ts` is long: it has 2693 lines, more than 1500",
+   "at": "src/providers/http.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/providers/openai/codex-app-server.ts",
+   "title": "`src/providers/openai/codex-app-server.ts` is long: it has 3667 lines, more than 1500",
+   "at": "src/providers/openai/codex-app-server.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/providers/openai/codex-sdk.ts",
+   "title": "`src/providers/openai/codex-sdk.ts` is long: it has 2225 lines, more than 1500",
+   "at": "src/providers/openai/codex-sdk.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/providers/openai/realtime.ts",
+   "title": "`src/providers/openai/realtime.ts` is long: it has 2071 lines, more than 1500",
+   "at": "src/providers/openai/realtime.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/providers/openai/responses.ts",
+   "title": "`src/providers/openai/responses.ts` is long: it has 1850 lines, more than 1500",
+   "at": "src/providers/openai/responses.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/providers/opencode-sdk.ts",
+   "title": "`src/providers/opencode-sdk.ts` is long: it has 1806 lines, more than 1500",
+   "at": "src/providers/opencode-sdk.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/providers/registry.ts",
+   "title": "`src/providers/registry.ts` is long: it has 2009 lines, more than 1500",
+   "at": "src/providers/registry.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/redteam/index.ts",
+   "title": "`src/redteam/index.ts` is long: it has 1525 lines, more than 1500",
+   "at": "src/redteam/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/redteam/plugins/codingAgent/verifiers.ts",
+   "title": "`src/redteam/plugins/codingAgent/verifiers.ts` is long: it has 2681 lines, more than 1500",
+   "at": "src/redteam/plugins/codingAgent/verifiers.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/app/src/components <-> src/app/src/components/data-table <-> src/app/src/components/ui <-> src/app/src/hooks <-> src/app/src/pages/redteam/setup/components/Targets <-> src/app/src/pages/redteam/setup/hooks <-> src/app/src/pages/redteam/setup/utils <-> src/app/src/stores <-> src/app/src/utils",
+   "title": "9 modules import each other; 10 imports go against the layers",
+   "at": "src/app/src/components/ui/copy-button.tsx",
+   "notes": [
+    "upward import: src/app/src/components/ui/copy-button.tsx -> src/app/src/hooks/useCopyFeedback.ts",
+    "upward import: src/app/src/hooks/useTelemetry.tsx -> src/app/src/components/PostHogContext.tsx",
+    "upward import: src/app/src/pages/redteam/setup/hooks/useRedTeamConfig.ts -> src/app/src/pages/redteam/setup/utils/purposeParser.ts",
+    "upward import: src/app/src/utils/api.ts -> src/app/src/stores/apiConfig.ts",
+    "upward import: src/app/src/hooks/useCloudConfig.ts -> src/app/src/stores/apiConfig.ts",
+    "upward import: src/app/src/hooks/useCloudConfig.ts -> src/app/src/stores/userStore.ts",
+    "upward import: src/app/src/pages/redteam/setup/hooks/useRedTeamTargetConfigValidation.ts -> src/app/src/stores/evalConfig.ts",
+    "upward import: src/app/src/pages/redteam/setup/hooks/useRedTeamConfig.ts -> src/app/src/stores/evalConfig.ts",
+    "upward import: src/app/src/pages/redteam/setup/hooks/useRedTeamConfig.ts -> src/app/src/pages/redteam/setup/components/Targets/helpers.ts",
+    "upward import: src/app/src/pages/redteam/setup/hooks/useRedTeamConfig.ts -> src/app/src/pages/redteam/setup/components/Targets/providerCatalog.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/app/src/components/ui ◀ src/app/src/utils ◀ src/app/src/hooks ◀ src/app/src/components/data-table ◀ src/app/src/pages/redteam/setup/hooks ◀ src/app/src/pages/redteam/setup/components/Targets ◀ src/app/src/pages/redteam/setup/utils ◀ src/app/src/stores ◀ src/app/src/components"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/assertions <-> src/blobs <-> src/database <-> src/evaluator <-> src/external/assertions <-> src/external/matchers <-> src/globalConfig <-> src/integrations <-> src/matchers <-> src/models <-> src/node <-> src/presentation <-> src/prompts <-> src/providers <-> src/providers/anthropic <-> src/providers/azure <-> src/providers/bedrock <-> src/providers/google <-> src/providers/mcp <-> src/providers/openai <-> src/providers/responses <-> src/providers/video <-> src/python <-> src/redteam <-> src/redteam/providers <-> src/redteam/shared <-> src/redteam/strategies <-> src/ruby <-> src/scheduler <-> src/storage <-> src/tracing <-> src/tracing/providers <-> src/types <-> src/util <-> src/util/config <-> src/util/eval <-> src/util/exportToFile <-> src/util/fetch <-> src/util/functions <-> src/validators",
+   "title": "40 modules import each other; 95 imports go against the layers",
+   "at": "src/database/index.ts",
+   "notes": [
+    "upward import: src/database/index.ts -> src/util/config/manage.ts",
+    "upward import: src/evaluator/engine.ts -> src/providers/azure/warnings.ts",
+    "upward import: src/evaluator/index.ts -> src/node/evaluateTestSuite.ts",
+    "upward import: src/globalConfig/globalConfig.ts -> src/util/config/manage.ts",
+    "upward import: src/matchers/agent.ts -> src/providers/openai/codexDefaults.ts",
+    "upward import: src/matchers/search.ts -> src/providers/anthropic/defaults.ts",
+    "upward import: src/providers/sagemaker.ts -> src/validators/shared.ts",
+    "upward import: src/providers/mcp/transform.ts -> src/providers/google/util.ts",
+    "upward import: src/providers/openai/billing.ts -> src/providers/bedrock/openaiGovCloudPricing.ts",
+    "upward import: src/providers/openai/video.ts -> src/storage/index.ts",
+    "upward import: src/providers/openai/video.ts -> src/providers/video/index.ts",
+    "upward import: src/redteam/index.ts -> src/validators/redteam.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/util ◀ src/redteam/shared ◀ src/ruby ◀ src/util/fetch ◀ src/scheduler ◀ src/tracing/providers ◀ src/tracing ◀ src/types ◀ src/providers ◀ src/python ◀ src/util/functions ◀ src/globalConfig ◀ src/matchers ◀ src/external/matchers ◀ src/external/assertions ◀ src/database ◀ src/providers/mcp ◀ src/providers/anthropic ◀ src/providers/openai ◀ src/providers/responses ◀ src/util/eval ◀ src/redteam ◀ src/validators ◀ src/presentation ◀ src/prompts ◀ src/util/exportToFile ◀ src/redteam/strategies ◀ src/assertions ◀ src/util/config ◀ src/blobs ◀ src/redteam/providers ◀ src/storage ◀ src/providers/video ◀ src/evaluator ◀ src/models ◀ src/node ◀ src/providers/azure ◀ src/providers/bedrock ◀ src/providers/google ◀ src/integrations"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/codeScan/git <-> src/codeScan/mcp <-> src/codeScan/util",
+   "title": "3 modules import each other; 2 imports go against the layers",
+   "at": "src/codeScan/git/diffAnnotator.ts",
+   "notes": [
+    "upward import: src/codeScan/git/diffAnnotator.ts -> src/codeScan/util/diffHunkParser.ts",
+    "upward import: src/codeScan/git/diffProcessor.ts -> src/codeScan/mcp/sharing.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/codeScan/git ◀ src/codeScan/mcp ◀ src/codeScan/util"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/app/src/pages/prompts/page.tsx#PromptsPage.showDatasetColumn",
+   "title": "`showDatasetColumn` passes through 3 components that never use it",
+   "at": "src/app/src/pages/prompts/page.tsx:53",
+   "notes": [
+    "src/app/src/pages/prompts/page.tsx:53: PromptsPage only hands `showDatasetColumn` down",
+    "src/app/src/pages/prompts/page.tsx:44: PromptsPageContent only hands `showDatasetColumn` down",
+    "src/app/src/pages/prompts/Prompts.tsx:146: Prompts only hands `showDatasetColumn` down"
+   ],
+   "body": [
+    "PromptsPage ━▶ PromptsPageContent ━▶ Prompts ━▶ PromptDialog"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/app/src/pages/redteam/report/components/FrameworkCompliance.tsx#FrameworkCompliance.evalId",
+   "title": "`evalId` passes through 3 components that never use it",
+   "at": "src/app/src/pages/redteam/report/components/FrameworkCompliance.tsx:199",
+   "notes": [
+    "src/app/src/pages/redteam/report/components/FrameworkCompliance.tsx:199: FrameworkCompliance only hands `evalId` down",
+    "src/app/src/pages/redteam/report/components/FrameworkCard.tsx:328: FrameworkCard only hands `evalId` down",
+    "src/app/src/pages/redteam/report/components/FrameworkCard.tsx:137: FrameworkPluginSection only hands `evalId` down"
+   ],
+   "body": [
+    "FrameworkCompliance ━▶ FrameworkCard ━▶ FrameworkPluginSection ━▶ FrameworkPluginResult"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/app/src/pages/redteam/setup/components/Targets/ProviderConfigEditor.tsx#ProviderConfigEditor.onSessionTested",
+   "title": "`onSessionTested` passes through 3 components that never use it",
+   "at": "src/app/src/pages/redteam/setup/components/Targets/ProviderConfigEditor.tsx:641",
+   "notes": [
+    "src/app/src/pages/redteam/setup/components/Targets/ProviderConfigEditor.tsx:641: ProviderConfigEditor only hands `onSessionTested` down",
+    "src/app/src/pages/redteam/setup/components/Targets/HttpEndpointConfiguration.tsx:958: HttpEndpointConfiguration only hands `onSessionTested` down",
+    "src/app/src/pages/redteam/setup/components/Targets/HttpAdvancedConfiguration.tsx:60: HttpAdvancedConfiguration only hands `onSessionTested` down"
+   ],
+   "body": [
+    "ProviderConfigEditor ━▶ HttpEndpointConfiguration ━▶ HttpAdvancedConfiguration ━▶ SessionsTab"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src",
+   "title": "`src/` is wide: it holds 69 files and directories, more than 40",
+   "at": "src/cache.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/app/src/pages/eval/components",
+   "title": "`src/app/src/pages/eval/components/` is wide: it holds 46 files and directories, more than 40",
+   "at": "src/app/src/pages/eval/components/AuthorChip.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/assertions",
+   "title": "`src/assertions/` is wide: it holds 60 files and directories, more than 40",
+   "at": "src/assertions/agentRubric.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/providers",
+   "title": "`src/providers/` is wide: it holds 125 files and directories, more than 40",
+   "at": "src/providers/abliteration.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/providers/openai",
+   "title": "`src/providers/openai/` is wide: it holds 45 files and directories, more than 40",
+   "at": "src/providers/openai/agents-api.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/redteam/plugins",
+   "title": "`src/redteam/plugins/` is wide: it holds 68 files and directories, more than 40",
+   "at": "src/redteam/plugins/aegis.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/util",
+   "title": "`src/util/` is wide: it holds 86 files and directories, more than 40",
+   "at": "src/util/apiHealth.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

@@ -1,0 +1,588 @@
+{
+ "repo": "yc-software/qm",
+ "stars": 15792,
+ "sizeKb": 281682,
+ "created": "2026-07-29",
+ "pushed": "2026-11-26",
+ "desc": "Multiplayer agent harness for teams",
+ "measuredAt": "2026-11-26T08:41:26.596Z",
+ "commit": "739165cb975d454452d2e820a82d52d601a97d3e",
+ "seconds": 8.4,
+ "files": 1146,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "plugins/web-ui/src/admin/governance-state.ts#GovernanceState.allowEditor",
+   "title": "`GovernanceState.allowEditor` is changed outside `GovernanceState`: 1 file in 1 module",
+   "at": "plugins/web-ui/src/admin/governance-state.ts:19",
+   "notes": [
+    "plugins/web-ui/src/admin/governance.ts:220"
+   ],
+   "body": [
+    "GovernanceState.allowEditor ◀━ plugins/web-ui/src/admin",
+    "also changed outside: expanded, denyEditor, rules, bots",
+    "kept: disabled, scope, context"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "plugins/web-ui/src/admin/governance-state.ts#GovernanceState.bots",
+   "title": "`GovernanceState.bots` is changed outside `GovernanceState`: 1 file in 1 module",
+   "at": "plugins/web-ui/src/admin/governance-state.ts:16",
+   "notes": [
+    "plugins/web-ui/src/admin/governance.ts:313"
+   ],
+   "body": [
+    "GovernanceState.bots ◀━ plugins/web-ui/src/admin",
+    "also changed outside: expanded, denyEditor, allowEditor, rules",
+    "kept: disabled, scope, context"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "plugins/web-ui/src/admin/governance-state.ts#GovernanceState.denyEditor",
+   "title": "`GovernanceState.denyEditor` is changed outside `GovernanceState`: 1 file in 1 module",
+   "at": "plugins/web-ui/src/admin/governance-state.ts:20",
+   "notes": [
+    "plugins/web-ui/src/admin/governance.ts:208"
+   ],
+   "body": [
+    "GovernanceState.denyEditor ◀━ plugins/web-ui/src/admin",
+    "also changed outside: expanded, allowEditor, rules, bots",
+    "kept: disabled, scope, context"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "plugins/web-ui/src/admin/governance-state.ts#GovernanceState.expanded",
+   "title": "`GovernanceState.expanded` is changed outside `GovernanceState`: 1 file in 1 module",
+   "at": "plugins/web-ui/src/admin/governance-state.ts:17",
+   "notes": [
+    "plugins/web-ui/src/admin/governance.ts:62"
+   ],
+   "body": [
+    "GovernanceState.expanded ◀━ plugins/web-ui/src/admin",
+    "also changed outside: denyEditor, allowEditor, rules, bots",
+    "kept: disabled, scope, context"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "plugins/web-ui/src/admin/governance-state.ts#GovernanceState.rules",
+   "title": "`GovernanceState.rules` is changed outside `GovernanceState`: 1 file in 1 module",
+   "at": "plugins/web-ui/src/admin/governance-state.ts:15",
+   "notes": [
+    "plugins/web-ui/src/admin/governance.ts:307"
+   ],
+   "body": [
+    "GovernanceState.rules ◀━ plugins/web-ui/src/admin",
+    "also changed outside: expanded, denyEditor, allowEditor, bots",
+    "kept: disabled, scope, context"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "plugins/web-ui/src/admin/integrations-state.ts#SlackInstallationState.editor",
+   "title": "`SlackInstallationState.editor` is changed outside `SlackInstallationState`: 1 file in 1 module",
+   "at": "plugins/web-ui/src/admin/integrations-state.ts:166",
+   "notes": [
+    "plugins/web-ui/src/admin/integrations.ts:365"
+   ],
+   "body": [
+    "SlackInstallationState.editor ◀━ plugins/web-ui/src/admin",
+    "also changed outside: guide, revision",
+    "kept: data, botToken, appToken, busy, linkStarted"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "plugins/web-ui/src/admin/integrations-state.ts#SlackInstallationState.guide",
+   "title": "`SlackInstallationState.guide` is changed outside `SlackInstallationState`: 1 file in 1 module",
+   "at": "plugins/web-ui/src/admin/integrations-state.ts:167",
+   "notes": [
+    "plugins/web-ui/src/admin/integrations.ts:314"
+   ],
+   "body": [
+    "SlackInstallationState.guide ◀━ plugins/web-ui/src/admin",
+    "also changed outside: editor, revision",
+    "kept: data, botToken, appToken, busy, linkStarted"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "plugins/web-ui/src/admin/integrations-state.ts#SlackInstallationState.revision",
+   "title": "`SlackInstallationState.revision` is changed outside `SlackInstallationState`: 1 file in 1 module",
+   "at": "plugins/web-ui/src/admin/integrations-state.ts:170",
+   "notes": [
+    "plugins/web-ui/src/admin/integrations.ts:403"
+   ],
+   "body": [
+    "SlackInstallationState.revision ◀━ plugins/web-ui/src/admin",
+    "also changed outside: guide, editor",
+    "kept: data, botToken, appToken, busy, linkStarted"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "plugins/web-ui/src/admin/setting-state.ts#SettingState.available",
+   "title": "`SettingState.available` is changed outside `SettingState`: 2 files in 1 module",
+   "at": "plugins/web-ui/src/admin/setting-state.ts:7",
+   "notes": [
+    "plugins/web-ui/src/admin/governance-state.ts:180",
+    "plugins/web-ui/src/admin/settings.ts:112"
+   ],
+   "body": [
+    "SettingState.available ◀━ plugins/web-ui/src/admin",
+    "also changed outside: message, tone, baseline, saving, draft",
+    "kept: key"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "plugins/web-ui/src/admin/setting-state.ts#SettingState.baseline",
+   "title": "`SettingState.baseline` is changed outside `SettingState`: 2 files in 1 module",
+   "at": "plugins/web-ui/src/admin/setting-state.ts:6",
+   "notes": [
+    "plugins/web-ui/src/admin/settings-credentials.ts:239",
+    "plugins/web-ui/src/admin/settings.ts:147"
+   ],
+   "body": [
+    "SettingState.baseline ◀━ plugins/web-ui/src/admin",
+    "also changed outside: available, message, tone, saving, draft",
+    "kept: key"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "plugins/web-ui/src/admin/setting-state.ts#SettingState.draft",
+   "title": "`SettingState.draft` is changed outside `SettingState`: 1 file in 1 module",
+   "at": "plugins/web-ui/src/admin/setting-state.ts:5",
+   "notes": [
+    "plugins/web-ui/src/admin/settings.ts:105"
+   ],
+   "body": [
+    "SettingState.draft ◀━ plugins/web-ui/src/admin",
+    "also changed outside: available, message, tone, baseline, saving",
+    "kept: key"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "plugins/web-ui/src/admin/setting-state.ts#SettingState.message",
+   "title": "`SettingState.message` is changed outside `SettingState`: 1 file in 1 module",
+   "at": "plugins/web-ui/src/admin/setting-state.ts:9",
+   "notes": [
+    "plugins/web-ui/src/admin/governance.ts:648"
+   ],
+   "body": [
+    "SettingState.message ◀━ plugins/web-ui/src/admin",
+    "also changed outside: available, tone, baseline, saving, draft",
+    "kept: key"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "plugins/web-ui/src/admin/setting-state.ts#SettingState.saving",
+   "title": "`SettingState.saving` is changed outside `SettingState`: 2 files in 1 module",
+   "at": "plugins/web-ui/src/admin/setting-state.ts:8",
+   "notes": [
+    "plugins/web-ui/src/admin/settings-credentials.ts:320",
+    "plugins/web-ui/src/admin/settings.ts:146"
+   ],
+   "body": [
+    "SettingState.saving ◀━ plugins/web-ui/src/admin",
+    "also changed outside: available, message, tone, baseline, draft",
+    "kept: key"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "plugins/web-ui/src/admin/setting-state.ts#SettingState.tone",
+   "title": "`SettingState.tone` is changed outside `SettingState`: 1 file in 1 module",
+   "at": "plugins/web-ui/src/admin/setting-state.ts:10",
+   "notes": [
+    "plugins/web-ui/src/admin/governance.ts:649"
+   ],
+   "body": [
+    "SettingState.tone ◀━ plugins/web-ui/src/admin",
+    "also changed outside: available, message, baseline, saving, draft",
+    "kept: key"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "plugins/web-ui/src/slack-reply.ts#SlackReply.participants",
+   "title": "`SlackReply.participants` is changed outside `SlackReply`: 1 file in 1 module",
+   "at": "plugins/web-ui/src/slack-reply.ts:49",
+   "notes": [
+    "plugins/web-ui/src/readonly-session.ts:69"
+   ],
+   "body": [
+    "SlackReply.participants ◀━ plugins/web-ui/src",
+    "also changed outside: sessionId, user"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "plugins/web-ui/src/slack-reply.ts#SlackReply.sessionId",
+   "title": "`SlackReply.sessionId` is changed outside `SlackReply`: 1 file in 1 module",
+   "at": "plugins/web-ui/src/slack-reply.ts:47",
+   "notes": [
+    "plugins/web-ui/src/readonly-session.ts:62"
+   ],
+   "body": [
+    "SlackReply.sessionId ◀━ plugins/web-ui/src",
+    "also changed outside: user, participants"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "plugins/web-ui/src/slack-reply.ts#SlackReply.user",
+   "title": "`SlackReply.user` is changed outside `SlackReply`: 1 file in 1 module",
+   "at": "plugins/web-ui/src/slack-reply.ts:48",
+   "notes": [
+    "plugins/web-ui/src/readonly-session.ts:63"
+   ],
+   "body": [
+    "SlackReply.user ◀━ plugins/web-ui/src",
+    "also changed outside: sessionId, participants"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "scripts/dev/supervisor/children.ts#Child.state",
+   "title": "`Child.state` is changed outside `Child`: 1 file in 1 module",
+   "at": "scripts/dev/supervisor/children.ts:17",
+   "notes": [
+    "scripts/dev/supervisor/main.ts:549"
+   ],
+   "body": [
+    "Child.state ◀━ scripts/dev/supervisor",
+    "kept: spec, proc, restarts, consecutiveCrashes, lastExit, lastReadyAt, lastSpawnAt"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "plugins/web-ui/src/admin/history.ts <-> plugins/web-ui/src/admin/transcript.ts",
+   "title": "2 files import each other",
+   "at": "plugins/web-ui/src/admin/history.ts",
+   "notes": [
+    "plugins/web-ui/src/admin/history.ts imports plugins/web-ui/src/admin/transcript.ts",
+    "plugins/web-ui/src/admin/transcript.ts imports plugins/web-ui/src/admin/history.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "plugins/web-ui/src/admin/settings-credentials.ts <-> plugins/web-ui/src/admin/settings-decisions.ts <-> plugins/web-ui/src/admin/settings-flags.ts <-> plugins/web-ui/src/admin/settings-runtimes.ts <-> plugins/web-ui/src/admin/settings.ts",
+   "title": "5 files import each other",
+   "at": "plugins/web-ui/src/admin/settings-credentials.ts",
+   "notes": [
+    "plugins/web-ui/src/admin/settings-credentials.ts imports plugins/web-ui/src/admin/settings.ts",
+    "plugins/web-ui/src/admin/settings.ts imports plugins/web-ui/src/admin/settings-credentials.ts"
+   ],
+   "body": [
+    "in the cycle: plugins/web-ui/src/admin/settings-credentials.ts, plugins/web-ui/src/admin/settings-decisions.ts, plugins/web-ui/src/admin/settings-flags.ts, plugins/web-ui/src/admin/settings-runtimes.ts, plugins/web-ui/src/admin/settings.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "plugins/web-ui/src/apps-page.ts <-> plugins/web-ui/src/browse.ts <-> plugins/web-ui/src/calendar.ts <-> plugins/web-ui/src/chat.ts <-> plugins/web-ui/src/composer.ts <-> plugins/web-ui/src/connectors.ts <-> plugins/web-ui/src/contexts.ts <-> plugins/web-ui/src/conversations.ts <-> plugins/web-ui/src/cron-delivery.ts <-> plugins/web-ui/src/crons.ts <-> plugins/web-ui/src/embedded-composer.ts <-> plugins/web-ui/src/files.ts <-> plugins/web-ui/src/inbox-chat.ts <-> plugins/web-ui/src/inbox.ts <-> plugins/web-ui/src/list-layout.ts <-> plugins/web-ui/src/list-page.ts <-> plugins/web-ui/src/loops.ts <-> plugins/web-ui/src/memory.ts <-> plugins/web-ui/src/open-message.ts <-> plugins/web-ui/src/personas.ts <-> plugins/web-ui/src/readonly-session.ts <-> plugins/web-ui/src/search.ts <-> plugins/web-ui/src/sent-mail.ts <-> plugins/web-ui/src/sessions.ts <-> plugins/web-ui/src/settings.ts <-> plugins/web-ui/src/share-dialog.ts <-> plugins/web-ui/src/shell.ts <-> plugins/web-ui/src/side-chat.ts <-> plugins/web-ui/src/skills.ts <-> plugins/web-ui/src/slack-reply.ts <-> plugins/web-ui/src/slack-thread-view.ts <-> plugins/web-ui/src/split.ts <-> plugins/web-ui/src/stale-release.ts <-> plugins/web-ui/src/webhooks.ts",
+   "title": "34 files import each other",
+   "at": "plugins/web-ui/src/apps-page.ts",
+   "notes": [
+    "plugins/web-ui/src/apps-page.ts imports plugins/web-ui/src/shell.ts",
+    "plugins/web-ui/src/shell.ts imports plugins/web-ui/src/apps-page.ts"
+   ],
+   "body": [
+    "in the cycle: plugins/web-ui/src/apps-page.ts, plugins/web-ui/src/browse.ts, plugins/web-ui/src/calendar.ts, plugins/web-ui/src/chat.ts, plugins/web-ui/src/composer.ts, plugins/web-ui/src/connectors.ts, plugins/web-ui/src/contexts.ts, and 27 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/api/routes/composio.ts <-> src/api/routes/slack-composio.ts <-> src/api/routes/slack-reply.ts",
+   "title": "3 files import each other",
+   "at": "src/api/routes/composio.ts",
+   "notes": [
+    "src/api/routes/composio.ts imports src/api/routes/slack-composio.ts",
+    "src/api/routes/slack-composio.ts imports src/api/routes/composio.ts"
+   ],
+   "body": [
+    "in the cycle: src/api/routes/composio.ts, src/api/routes/slack-composio.ts, src/api/routes/slack-reply.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/auth/capability-token.ts <-> src/config.ts <-> src/connectors/connector-client-store.ts <-> src/credentials/deployment-credentials.ts <-> src/credentials/keychain.ts <-> src/credentials/secret-store.ts <-> src/projects/project-store.ts <-> src/slack/config.ts <-> src/slack/delivery.ts",
+   "title": "9 files import each other",
+   "at": "src/auth/capability-token.ts",
+   "notes": [
+    "src/auth/capability-token.ts imports src/config.ts",
+    "src/config.ts imports src/auth/capability-token.ts"
+   ],
+   "body": [
+    "in the cycle: src/auth/capability-token.ts, src/config.ts, src/connectors/connector-client-store.ts, src/credentials/deployment-credentials.ts, src/credentials/keychain.ts, src/credentials/secret-store.ts, src/projects/project-store.ts, and 2 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/core/orchestrator/intake.ts <-> src/core/orchestrator/security-screen.ts",
+   "title": "2 files import each other",
+   "at": "src/core/orchestrator/intake.ts",
+   "notes": [
+    "src/core/orchestrator/intake.ts imports src/core/orchestrator/security-screen.ts",
+    "src/core/orchestrator/security-screen.ts imports src/core/orchestrator/intake.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/loops/gmail-push.ts <-> src/loops/ingress.ts",
+   "title": "2 files import each other",
+   "at": "src/loops/gmail-push.ts",
+   "notes": [
+    "src/loops/gmail-push.ts imports src/loops/ingress.ts",
+    "src/loops/ingress.ts imports src/loops/gmail-push.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/sessions/session-syscalls.ts <-> src/sessions/subagent-mail.ts <-> src/sessions/subagent-status.ts",
+   "title": "3 files import each other",
+   "at": "src/sessions/session-syscalls.ts",
+   "notes": [
+    "src/sessions/session-syscalls.ts imports src/sessions/subagent-mail.ts",
+    "src/sessions/subagent-mail.ts imports src/sessions/session-syscalls.ts"
+   ],
+   "body": [
+    "in the cycle: src/sessions/session-syscalls.ts, src/sessions/subagent-mail.ts, src/sessions/subagent-status.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "cli/src/backends/aws.ts",
+   "title": "`cli/src/backends/aws.ts` is long: it has 4428 lines, more than 1500",
+   "at": "cli/src/backends/aws.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "cli/src/backends/fly.ts",
+   "title": "`cli/src/backends/fly.ts` is long: it has 1650 lines, more than 1500",
+   "at": "cli/src/backends/fly.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "plugins/portal/src/index.ts",
+   "title": "`plugins/portal/src/index.ts` is long: it has 1642 lines, more than 1500",
+   "at": "plugins/portal/src/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "plugins/web-ui/src/chat.ts",
+   "title": "`plugins/web-ui/src/chat.ts` is long: it has 3945 lines, more than 1500",
+   "at": "plugins/web-ui/src/chat.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "plugins/web-ui/src/composer.ts",
+   "title": "`plugins/web-ui/src/composer.ts` is long: it has 2261 lines, more than 1500",
+   "at": "plugins/web-ui/src/composer.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "plugins/web-ui/src/core-bridge.ts",
+   "title": "`plugins/web-ui/src/core-bridge.ts` is long: it has 2358 lines, more than 1500",
+   "at": "plugins/web-ui/src/core-bridge.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "plugins/web-ui/src/inbox.ts",
+   "title": "`plugins/web-ui/src/inbox.ts` is long: it has 2136 lines, more than 1500",
+   "at": "plugins/web-ui/src/inbox.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "plugins/web-ui/src/sessions.ts",
+   "title": "`plugins/web-ui/src/sessions.ts` is long: it has 2192 lines, more than 1500",
+   "at": "plugins/web-ui/src/sessions.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/api/app-sessions.ts",
+   "title": "`src/api/app-sessions.ts` is long: it has 1511 lines, more than 1500",
+   "at": "src/api/app-sessions.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/api/routes/apps.ts",
+   "title": "`src/api/routes/apps.ts` is long: it has 1545 lines, more than 1500",
+   "at": "src/api/routes/apps.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/core/orchestrator.ts",
+   "title": "`src/core/orchestrator.ts` is long: it has 2851 lines, more than 1500",
+   "at": "src/core/orchestrator.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/credentials/keychain.ts",
+   "title": "`src/credentials/keychain.ts` is long: it has 1889 lines, more than 1500",
+   "at": "src/credentials/keychain.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/wiring.ts",
+   "title": "`src/wiring.ts` is long: it has 3328 lines, more than 1500",
+   "at": "src/wiring.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "cli/src/backends <-> cli/src/commands",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "cli/src/backends/registry.ts",
+   "notes": [
+    "upward import: cli/src/backends/registry.ts -> cli/src/commands/infra.ts"
+   ],
+   "body": [
+    "layers, lowest first: cli/src/backends ◀ cli/src/commands"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/acl <-> src/admin <-> src/agent <-> src/agent/agent-tools <-> src/api <-> src/api/routes <-> src/audit <-> src/auth <-> src/connectors <-> src/core <-> src/core/orchestrator <-> src/credentials <-> src/cron <-> src/decisions <-> src/delivery <-> src/deploy <-> src/deployment <-> src/directory <-> src/environments <-> src/files <-> src/identity <-> src/loops <-> src/loops/sources <-> src/mcp <-> src/memory <-> src/memory/strategies <-> src/model <-> src/monitors <-> src/notifications <-> src/persistence <-> src/personas <-> src/playgrounds <-> src/policy <-> src/processes <-> src/projects <-> src/ratelimit <-> src/reach <-> src/resolution <-> src/runs <-> src/sandbox <-> src/search <-> src/security <-> src/sessions <-> src/skills <-> src/slack <-> src/suggestions <-> src/surface-cache <-> src/surfaces <-> src/surfaces/generic-chat <-> src/surfaces/slack <-> src/swarms <-> src/teams <-> src/tenants <-> src/tools <-> src/triggers <-> src/util <-> src/wake <-> src/webhooks",
+   "title": "58 modules import each other; 115 imports go against the layers",
+   "at": "src/admin/admin-service.ts",
+   "notes": [
+    "upward import: src/admin/admin-service.ts -> src/identity/principal-links.ts",
+    "upward import: src/api/action-approval.ts -> src/agent/agent-tools/wrappers.ts",
+    "upward import: src/core/orchestrator.ts -> src/personas/persona-service.ts",
+    "upward import: src/core/orchestrator.ts -> src/identity/person-names.ts",
+    "upward import: src/core/orchestrator.ts -> src/swarms/swarm-goal-inbox.ts",
+    "upward import: src/core/orchestrator.ts -> src/delivery/delivery-store.ts",
+    "upward import: src/core/orchestrator.ts -> src/triggers/run-trigger.ts",
+    "upward import: src/core/orchestrator.ts -> src/security/security-posture.ts",
+    "upward import: src/core/orchestrator.ts -> src/skills/materialize.ts",
+    "upward import: src/core/orchestrator.ts -> src/api/artifact-share.ts",
+    "upward import: src/core/orchestrator.ts -> src/slack/message-revisions.ts",
+    "upward import: src/core/orchestrator/capability-tokens.ts -> src/api/contract.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/util ◀ src/memory/strategies ◀ src/policy ◀ src/tenants ◀ src/audit ◀ src/persistence ◀ src/environments ◀ src/notifications ◀ src/directory ◀ src/acl ◀ src/auth ◀ src/projects ◀ src/reach ◀ src/wake ◀ src/sessions ◀ src/search ◀ src/resolution ◀ src/teams ◀ src/credentials ◀ src/model ◀ src/decisions ◀ src/ratelimit ◀ src/sandbox ◀ src/processes ◀ src/core ◀ src/files ◀ src/playgrounds ◀ src/runs ◀ src/delivery ◀ src/security ◀ src/surfaces ◀ src/slack ◀ src/connectors ◀ src/loops/sources ◀ src/mcp ◀ src/surface-cache ◀ src/surfaces/slack ◀ src/deploy ◀ src/triggers ◀ src/webhooks ◀ src/cron ◀ src/monitors ◀ src/memory ◀ src/agent ◀ src/swarms ◀ src/skills ◀ src/deployment ◀ src/admin ◀ src/core/orchestrator ◀ src/identity ◀ src/loops ◀ src/personas ◀ src/tools ◀ src/api ◀ src/agent/agent-tools ◀ src/surfaces/generic-chat ◀ src/suggestions ◀ src/api/routes"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "plugins/web-ui/src",
+   "title": "`plugins/web-ui/src/` is wide: it holds 195 files and directories, more than 40",
+   "at": "plugins/web-ui/src/activity-presentation.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src",
+   "title": "`src/` is wide: it holds 65 files and directories, more than 40",
+   "at": "src/config.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/api/routes",
+   "title": "`src/api/routes/` is wide: it holds 69 files and directories, more than 40",
+   "at": "src/api/routes/admin-resources.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/sandbox",
+   "title": "`src/sandbox/` is wide: it holds 42 files and directories, more than 40",
+   "at": "src/sandbox/agent37-sandbox.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/slack",
+   "title": "`src/slack/` is wide: it holds 44 files and directories, more than 40",
+   "at": "src/slack/ack-emoji.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

@@ -1,0 +1,206 @@
+{
+ "repo": "browserbase/stagehand",
+ "stars": 26152,
+ "sizeKb": 209887,
+ "created": "2024-03-24",
+ "pushed": "2026-11-25",
+ "desc": "The SDK to extract data and interact with any site on the web. Get started with Claude Code, Codex, Eve, Mastra, and more.",
+ "measuredAt": "2026-11-26T08:33:13.360Z",
+ "commit": "97ff3e1189d3205bee10127fdde992f3313ef228",
+ "seconds": 5.4,
+ "files": 770,
+ "findings": [
+  {
+   "rule": "import-cycle",
+   "key": "packages/integrations/pi-sdk/src/mcp.ts <-> packages/integrations/pi-sdk/src/session.ts",
+   "title": "2 files import each other",
+   "at": "packages/integrations/pi-sdk/src/mcp.ts",
+   "notes": [
+    "packages/integrations/pi-sdk/src/mcp.ts imports packages/integrations/pi-sdk/src/session.ts",
+    "packages/integrations/pi-sdk/src/session.ts imports packages/integrations/pi-sdk/src/mcp.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/extension/understudy/page.ts",
+   "title": "`packages/extension/understudy/page.ts` is long: it has 2466 lines, more than 1500",
+   "at": "packages/extension/understudy/page.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/integrations/core/src/facade/runtime.ts",
+   "title": "`packages/integrations/core/src/facade/runtime.ts` is long: it has 3490 lines, more than 1500",
+   "at": "packages/integrations/core/src/facade/runtime.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/evals/core/targets <-> packages/evals/core/tools <-> packages/evals/framework",
+   "title": "3 modules import each other; 2 imports go against the layers",
+   "at": "packages/evals/core/targets/browserbase.ts",
+   "notes": [
+    "upward import: packages/evals/core/targets/browserbase.ts -> packages/evals/framework/activeRunCleanup.ts",
+    "upward import: packages/evals/core/targets/browserbase.ts -> packages/evals/framework/rowContext.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/evals/core/targets ◀ packages/evals/core/tools ◀ packages/evals/framework"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/extension/types/private <-> packages/extension/understudy",
+   "title": "2 modules import each other; 2 imports go against the layers",
+   "at": "packages/extension/types/private/screenshot.ts",
+   "notes": [
+    "upward import: packages/extension/types/private/screenshot.ts -> packages/extension/understudy/deepLocator.ts",
+    "upward import: packages/extension/types/private/screenshot.ts -> packages/extension/understudy/locator.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/extension/types/private ◀ packages/extension/understudy"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "packages/extension/understudy/deepLocator.ts",
+   "title": "`packages/extension/understudy/deepLocator.ts` has 18 functions that only pass their arguments on",
+   "at": "packages/extension/understudy/deepLocator.ts:70",
+   "notes": [
+    "packages/extension/understudy/deepLocator.ts:70: DeepLocatorDelegate.click ━▶ (await this.real(progress)).click (packages/extension/understudy/locator.ts)",
+    "packages/extension/understudy/deepLocator.ts:73: DeepLocatorDelegate.count ━▶ (await this.real(progress)).count (packages/extension/understudy/locator.ts)",
+    "packages/extension/understudy/deepLocator.ts:76: DeepLocatorDelegate.hover ━▶ (await this.real(progress)).hover (packages/extension/understudy/locator.ts)",
+    "packages/extension/understudy/deepLocator.ts:79: DeepLocatorDelegate.fill ━▶ (await this.real(progress)).fill (packages/extension/understudy/locator.ts)",
+    "packages/extension/understudy/deepLocator.ts:82: DeepLocatorDelegate.type ━▶ (await this.real(progress)).type (packages/extension/understudy/locator.ts)",
+    "packages/extension/understudy/deepLocator.ts:85: DeepLocatorDelegate.selectOption ━▶ (await this.real(progress)).selectOption (packages/extension/understudy/locator.ts)",
+    "packages/extension/understudy/deepLocator.ts:88: DeepLocatorDelegate.scrollTo ━▶ (await this.real(progress)).scrollTo (packages/extension/understudy/locator.ts)",
+    "packages/extension/understudy/deepLocator.ts:91: DeepLocatorDelegate.isVisible ━▶ (await this.real(progress)).isVisible (packages/extension/understudy/locator.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "packages/extension/understudy/frameLocator.ts",
+   "title": "`packages/extension/understudy/frameLocator.ts` has 13 functions that only pass their arguments on",
+   "at": "packages/extension/understudy/frameLocator.ts:88",
+   "notes": [
+    "packages/extension/understudy/frameLocator.ts:88: LocatorDelegate.click ━▶ (await this.real(progress)).click (packages/extension/understudy/locator.ts)",
+    "packages/extension/understudy/frameLocator.ts:94: LocatorDelegate.hover ━▶ (await this.real(progress)).hover (packages/extension/understudy/locator.ts)",
+    "packages/extension/understudy/frameLocator.ts:97: LocatorDelegate.fill ━▶ (await this.real(progress)).fill (packages/extension/understudy/locator.ts)",
+    "packages/extension/understudy/frameLocator.ts:100: LocatorDelegate.type ━▶ (await this.real(progress)).type (packages/extension/understudy/locator.ts)",
+    "packages/extension/understudy/frameLocator.ts:103: LocatorDelegate.selectOption ━▶ (await this.real(progress)).selectOption (packages/extension/understudy/locator.ts)",
+    "packages/extension/understudy/frameLocator.ts:106: LocatorDelegate.scrollTo ━▶ (await this.real(progress)).scrollTo (packages/extension/understudy/locator.ts)",
+    "packages/extension/understudy/frameLocator.ts:109: LocatorDelegate.isVisible ━▶ (await this.real(progress)).isVisible (packages/extension/understudy/locator.ts)",
+    "packages/extension/understudy/frameLocator.ts:112: LocatorDelegate.isChecked ━▶ (await this.real(progress)).isChecked (packages/extension/understudy/locator.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "packages/sdk-ts/src/browser/factories.ts",
+   "title": "`packages/sdk-ts/src/browser/factories.ts` has 3 functions that only pass their arguments on",
+   "at": "packages/sdk-ts/src/browser/factories.ts:242",
+   "notes": [
+    "packages/sdk-ts/src/browser/factories.ts:242: claimStagehandBrowser ━▶ claimStagehandBrowserHandle (packages/sdk-ts/src/browser/index.ts)",
+    "packages/sdk-ts/src/browser/factories.ts:246: releaseStagehandBrowser ━▶ releaseStagehandBrowserHandle (packages/sdk-ts/src/browser/index.ts)",
+    "packages/sdk-ts/src/browser/factories.ts:250: invalidateStagehandBrowser ━▶ invalidateStagehandBrowserHandle (packages/sdk-ts/src/browser/index.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/extension/understudy/clipboard.ts#ContextClipboard ~ packages/extension/understudy/context.ts#BrowserContext",
+   "title": "`ContextClipboard` and `BrowserContext` know each other",
+   "at": "packages/extension/understudy/clipboard.ts:85",
+   "notes": [
+    "packages/extension/understudy/clipboard.ts:85: ContextClipboard uses BrowserContext",
+    "packages/extension/understudy/context.ts:357: BrowserContext uses ContextClipboard"
+   ],
+   "body": [
+    "ContextClipboard (packages/extension/understudy/clipboard.ts) ◀━━▶ BrowserContext (packages/extension/understudy/context.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/extension/understudy/frame.ts#Frame ~ packages/extension/understudy/locator.ts#Locator",
+   "title": "`Frame` and `Locator` know each other",
+   "at": "packages/extension/understudy/frame.ts:377",
+   "notes": [
+    "packages/extension/understudy/frame.ts:377: Frame uses Locator",
+    "packages/extension/understudy/locator.ts:57: Locator uses Frame"
+   ],
+   "body": [
+    "Frame (packages/extension/understudy/frame.ts) ◀━━▶ Locator (packages/extension/understudy/locator.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/extension/understudy/frameLocator.ts#FrameLocator ~ packages/extension/understudy/page.ts#Page",
+   "title": "`FrameLocator` and `Page` know each other",
+   "at": "packages/extension/understudy/frameLocator.ts:33",
+   "notes": [
+    "packages/extension/understudy/frameLocator.ts:33: FrameLocator uses Page",
+    "packages/extension/understudy/page.ts:1585: Page uses FrameLocator"
+   ],
+   "body": [
+    "FrameLocator (packages/extension/understudy/frameLocator.ts) ◀━━▶ Page (packages/extension/understudy/page.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/extension/understudy/lifecycleWatcher.ts#LifecycleWatcher ~ packages/extension/understudy/page.ts#Page",
+   "title": "`LifecycleWatcher` and `Page` know each other",
+   "at": "packages/extension/understudy/lifecycleWatcher.ts:71",
+   "notes": [
+    "packages/extension/understudy/lifecycleWatcher.ts:71: LifecycleWatcher uses Page",
+    "packages/extension/understudy/page.ts:1214: Page uses LifecycleWatcher"
+   ],
+   "body": [
+    "LifecycleWatcher (packages/extension/understudy/lifecycleWatcher.ts) ◀━━▶ Page (packages/extension/understudy/page.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/extension/understudy/navigationResponseTracker.ts#NavigationResponseTracker ~ packages/extension/understudy/page.ts#Page",
+   "title": "`NavigationResponseTracker` and `Page` know each other",
+   "at": "packages/extension/understudy/navigationResponseTracker.ts:113",
+   "notes": [
+    "packages/extension/understudy/navigationResponseTracker.ts:113: NavigationResponseTracker uses Page",
+    "packages/extension/understudy/page.ts:1208: Page uses NavigationResponseTracker"
+   ],
+   "body": [
+    "NavigationResponseTracker (packages/extension/understudy/navigationResponseTracker.ts) ◀━━▶ Page (packages/extension/understudy/page.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/evals/framework",
+   "title": "`packages/evals/framework/` is wide: it holds 67 files and directories, more than 40",
+   "at": "packages/evals/framework/activeRunCleanup.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

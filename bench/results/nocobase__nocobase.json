@@ -1,0 +1,807 @@
+{
+ "repo": "nocobase/nocobase",
+ "stars": 25014,
+ "sizeKb": 696847,
+ "created": "2020-10-24",
+ "pushed": "2026-11-26",
+ "desc": "NocoBase is the open-source platform for building, running, and evolving business systems with AI. Agents write the code and do the work, No",
+ "measuredAt": "2026-11-26T08:34:10.117Z",
+ "commit": "1f0b4856b258bbc172a67a3ec89294fb62dd064b",
+ "seconds": 48.5,
+ "files": 5589,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "packages/plugins/app-plugin-agents/server/online/agent/persistence/store.ts#NativeSessionStore.messages",
+   "title": "`NativeSessionStore.messages` is changed outside `NativeSessionStore`: 1 file in 1 module",
+   "at": "packages/plugins/app-plugin-agents/server/online/agent/persistence/store.ts:50",
+   "notes": [
+    "packages/plugins/app-plugin-agents/server/online/agent/native/backend.ts:85"
+   ],
+   "body": [
+    "NativeSessionStore.messages ◀━ packages/plugins/app-plugin-agents/server/online/agent/native"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/plugins/app-plugin-mail/server/adapters/imap-smtp/command-metrics.ts#ImapCommandMetrics.instrumented",
+   "title": "`ImapCommandMetrics.instrumented` is changed outside `ImapCommandMetrics`: 1 file in 1 module",
+   "at": "packages/plugins/app-plugin-mail/server/adapters/imap-smtp/command-metrics.ts:111",
+   "notes": [
+    "packages/plugins/app-plugin-mail/server/adapters/imap-smtp/adapter.ts:1822"
+   ],
+   "body": [
+    "ImapCommandMetrics.instrumented ◀━ packages/plugins/app-plugin-mail/server/adapters/imap-smtp"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/app/app-cli-client/src/lib/command.ts <-> packages/app/app-cli-client/src/lib/envelope.ts",
+   "title": "2 files import each other",
+   "at": "packages/app/app-cli-client/src/lib/command.ts",
+   "notes": [
+    "packages/app/app-cli-client/src/lib/command.ts imports packages/app/app-cli-client/src/lib/envelope.ts",
+    "packages/app/app-cli-client/src/lib/envelope.ts imports packages/app/app-cli-client/src/lib/command.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/app/app-host/src/index.ts <-> packages/app/app-host/src/run.ts",
+   "title": "2 files import each other",
+   "at": "packages/app/app-host/src/index.ts",
+   "notes": [
+    "packages/app/app-host/src/index.ts imports packages/app/app-host/src/run.ts",
+    "packages/app/app-host/src/run.ts imports packages/app/app-host/src/index.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/app/app-host/src/management/app-command.ts <-> packages/app/app-host/src/management/backups.ts <-> packages/app/app-host/src/management/scopes.ts",
+   "title": "3 files import each other",
+   "at": "packages/app/app-host/src/management/backups.ts",
+   "notes": [
+    "packages/app/app-host/src/management/backups.ts imports packages/app/app-host/src/management/scopes.ts",
+    "packages/app/app-host/src/management/scopes.ts imports packages/app/app-host/src/management/backups.ts"
+   ],
+   "body": [
+    "in the cycle: packages/app/app-host/src/management/app-command.ts, packages/app/app-host/src/management/backups.ts, packages/app/app-host/src/management/scopes.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/libs/db-testkit/src/index.ts <-> packages/libs/db-testkit/src/integration-contracts.ts",
+   "title": "2 files import each other",
+   "at": "packages/libs/db-testkit/src/index.ts",
+   "notes": [
+    "packages/libs/db-testkit/src/index.ts imports packages/libs/db-testkit/src/integration-contracts.ts",
+    "packages/libs/db-testkit/src/integration-contracts.ts imports packages/libs/db-testkit/src/index.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/plugins/app-plugin-agents/server/core/conversations/attachments.ts <-> packages/plugins/app-plugin-agents/server/core/conversations/conversation.store.ts <-> packages/plugins/app-plugin-agents/server/core/conversations/shares.ts",
+   "title": "3 files import each other",
+   "at": "packages/plugins/app-plugin-agents/server/core/conversations/attachments.ts",
+   "notes": [
+    "packages/plugins/app-plugin-agents/server/core/conversations/attachments.ts imports packages/plugins/app-plugin-agents/server/core/conversations/conversation.store.ts",
+    "packages/plugins/app-plugin-agents/server/core/conversations/conversation.store.ts imports packages/plugins/app-plugin-agents/server/core/conversations/attachments.ts"
+   ],
+   "body": [
+    "in the cycle: packages/plugins/app-plugin-agents/server/core/conversations/attachments.ts, packages/plugins/app-plugin-agents/server/core/conversations/conversation.store.ts, packages/plugins/app-plugin-agents/server/core/conversations/shares.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/plugins/app-plugin-agents/server/online/gateway.ts <-> packages/plugins/app-plugin-agents/server/online/search/deepseek.ts",
+   "title": "2 files import each other",
+   "at": "packages/plugins/app-plugin-agents/server/online/gateway.ts",
+   "notes": [
+    "packages/plugins/app-plugin-agents/server/online/gateway.ts imports packages/plugins/app-plugin-agents/server/online/search/deepseek.ts",
+    "packages/plugins/app-plugin-agents/server/online/search/deepseek.ts imports packages/plugins/app-plugin-agents/server/online/gateway.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/plugins/app-plugin-api-keys/server/rules.ts <-> packages/plugins/app-plugin-api-keys/server/scoped-keys.ts",
+   "title": "2 files import each other",
+   "at": "packages/plugins/app-plugin-api-keys/server/rules.ts",
+   "notes": [
+    "packages/plugins/app-plugin-api-keys/server/rules.ts imports packages/plugins/app-plugin-api-keys/server/scoped-keys.ts",
+    "packages/plugins/app-plugin-api-keys/server/scoped-keys.ts imports packages/plugins/app-plugin-api-keys/server/rules.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/plugins/app-plugin-knowledge/server/services/tuning.ts <-> packages/plugins/app-plugin-knowledge/server/services/writes.ts",
+   "title": "2 files import each other",
+   "at": "packages/plugins/app-plugin-knowledge/server/services/tuning.ts",
+   "notes": [
+    "packages/plugins/app-plugin-knowledge/server/services/tuning.ts imports packages/plugins/app-plugin-knowledge/server/services/writes.ts",
+    "packages/plugins/app-plugin-knowledge/server/services/writes.ts imports packages/plugins/app-plugin-knowledge/server/services/tuning.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/plugins/app-plugin-notification-in-app/client/components/inbox-badge.ts <-> packages/plugins/app-plugin-notification-in-app/client/components/inbox-button.tsx",
+   "title": "2 files import each other",
+   "at": "packages/plugins/app-plugin-notification-in-app/client/components/inbox-badge.ts",
+   "notes": [
+    "packages/plugins/app-plugin-notification-in-app/client/components/inbox-badge.ts imports packages/plugins/app-plugin-notification-in-app/client/components/inbox-button.tsx",
+    "packages/plugins/app-plugin-notification-in-app/client/components/inbox-button.tsx imports packages/plugins/app-plugin-notification-in-app/client/components/inbox-badge.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/app/agent-runner/src/core/checkout.ts",
+   "title": "`packages/app/agent-runner/src/core/checkout.ts` is long: it has 1615 lines, more than 1500",
+   "at": "packages/app/agent-runner/src/core/checkout.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/app/app-client/src/plugins.ts",
+   "title": "`packages/app/app-client/src/plugins.ts` is long: it has 1719 lines, more than 1500",
+   "at": "packages/app/app-client/src/plugins.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/app/app-host/src/app-registry.ts",
+   "title": "`packages/app/app-host/src/app-registry.ts` is long: it has 1674 lines, more than 1500",
+   "at": "packages/app/app-host/src/app-registry.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/libs/db/src/collection/builder/builder.ts",
+   "title": "`packages/libs/db/src/collection/builder/builder.ts` is long: it has 1613 lines, more than 1500",
+   "at": "packages/libs/db/src/collection/builder/builder.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/libs/db/src/query/internal/knex/adapter.ts",
+   "title": "`packages/libs/db/src/query/internal/knex/adapter.ts` is long: it has 3392 lines, more than 1500",
+   "at": "packages/libs/db/src/query/internal/knex/adapter.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/libs/db/src/repository/internal/knex-execution-adapter.ts",
+   "title": "`packages/libs/db/src/repository/internal/knex-execution-adapter.ts` is long: it has 5461 lines, more than 1500",
+   "at": "packages/libs/db/src/repository/internal/knex-execution-adapter.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/libs/db/src/repository/repository.ts",
+   "title": "`packages/libs/db/src/repository/repository.ts` is long: it has 5388 lines, more than 1500",
+   "at": "packages/libs/db/src/repository/repository.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/libs/lifecycle/src/runtime.ts",
+   "title": "`packages/libs/lifecycle/src/runtime.ts` is long: it has 3929 lines, more than 1500",
+   "at": "packages/libs/lifecycle/src/runtime.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plugins/app-plugin-agent-sessions/server/service.ts",
+   "title": "`packages/plugins/app-plugin-agent-sessions/server/service.ts` is long: it has 2134 lines, more than 1500",
+   "at": "packages/plugins/app-plugin-agent-sessions/server/service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plugins/app-plugin-agents/client/chat/controller.tsx",
+   "title": "`packages/plugins/app-plugin-agents/client/chat/controller.tsx` is long: it has 1982 lines, more than 1500",
+   "at": "packages/plugins/app-plugin-agents/client/chat/controller.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plugins/app-plugin-agents/client/panel/components/agent-run-history.tsx",
+   "title": "`packages/plugins/app-plugin-agents/client/panel/components/agent-run-history.tsx` is long: it has 1562 lines, more than 1500",
+   "at": "packages/plugins/app-plugin-agents/client/panel/components/agent-run-history.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plugins/app-plugin-agents/server/core/conversations/conversation.service.ts",
+   "title": "`packages/plugins/app-plugin-agents/server/core/conversations/conversation.service.ts` is long: it has 3160 lines, more than 1500",
+   "at": "packages/plugins/app-plugin-agents/server/core/conversations/conversation.service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plugins/app-plugin-agents/server/core/runs/claim.ts",
+   "title": "`packages/plugins/app-plugin-agents/server/core/runs/claim.ts` is long: it has 2599 lines, more than 1500",
+   "at": "packages/plugins/app-plugin-agents/server/core/runs/claim.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plugins/app-plugin-agents/server/core/runs/run.service.ts",
+   "title": "`packages/plugins/app-plugin-agents/server/core/runs/run.service.ts` is long: it has 2150 lines, more than 1500",
+   "at": "packages/plugins/app-plugin-agents/server/core/runs/run.service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plugins/app-plugin-agents/server/routes/admin.ts",
+   "title": "`packages/plugins/app-plugin-agents/server/routes/admin.ts` is long: it has 2154 lines, more than 1500",
+   "at": "packages/plugins/app-plugin-agents/server/routes/admin.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plugins/app-plugin-agents/server/routes/chat.ts",
+   "title": "`packages/plugins/app-plugin-agents/server/routes/chat.ts` is long: it has 1551 lines, more than 1500",
+   "at": "packages/plugins/app-plugin-agents/server/routes/chat.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plugins/app-plugin-api-keys/server/scoped-keys.ts",
+   "title": "`packages/plugins/app-plugin-api-keys/server/scoped-keys.ts` is long: it has 1957 lines, more than 1500",
+   "at": "packages/plugins/app-plugin-api-keys/server/scoped-keys.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plugins/app-plugin-authorization/client/components/permission-editor.tsx",
+   "title": "`packages/plugins/app-plugin-authorization/client/components/permission-editor.tsx` is long: it has 2344 lines, more than 1500",
+   "at": "packages/plugins/app-plugin-authorization/client/components/permission-editor.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plugins/app-plugin-knowledge/server/indexing/runtime.ts",
+   "title": "`packages/plugins/app-plugin-knowledge/server/indexing/runtime.ts` is long: it has 1836 lines, more than 1500",
+   "at": "packages/plugins/app-plugin-knowledge/server/indexing/runtime.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plugins/app-plugin-mail/client/pages/mail-workspace-page.tsx",
+   "title": "`packages/plugins/app-plugin-mail/client/pages/mail-workspace-page.tsx` is long: it has 1798 lines, more than 1500",
+   "at": "packages/plugins/app-plugin-mail/client/pages/mail-workspace-page.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plugins/app-plugin-mail/server/adapters/imap-smtp/adapter.ts",
+   "title": "`packages/plugins/app-plugin-mail/server/adapters/imap-smtp/adapter.ts` is long: it has 3131 lines, more than 1500",
+   "at": "packages/plugins/app-plugin-mail/server/adapters/imap-smtp/adapter.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plugins/app-plugin-mail/server/adapters/microsoft/adapter.ts",
+   "title": "`packages/plugins/app-plugin-mail/server/adapters/microsoft/adapter.ts` is long: it has 1525 lines, more than 1500",
+   "at": "packages/plugins/app-plugin-mail/server/adapters/microsoft/adapter.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plugins/app-plugin-mail/server/routes/api.ts",
+   "title": "`packages/plugins/app-plugin-mail/server/routes/api.ts` is long: it has 2342 lines, more than 1500",
+   "at": "packages/plugins/app-plugin-mail/server/routes/api.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plugins/app-plugin-mail/server/store/sync.ts",
+   "title": "`packages/plugins/app-plugin-mail/server/store/sync.ts` is long: it has 1713 lines, more than 1500",
+   "at": "packages/plugins/app-plugin-mail/server/store/sync.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plugins/app-plugin-releases/server/routes/api.ts",
+   "title": "`packages/plugins/app-plugin-releases/server/routes/api.ts` is long: it has 2587 lines, more than 1500",
+   "at": "packages/plugins/app-plugin-releases/server/routes/api.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plugins/app-plugin-releases/server/services/releases.ts",
+   "title": "`packages/plugins/app-plugin-releases/server/services/releases.ts` is long: it has 4483 lines, more than 1500",
+   "at": "packages/plugins/app-plugin-releases/server/services/releases.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ui-library/registry/agents/agent-run-history.tsx",
+   "title": "`ui-library/registry/agents/agent-run-history.tsx` is long: it has 1562 lines, more than 1500",
+   "at": "ui-library/registry/agents/agent-run-history.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ui-library/website/demo/agents/agents-chat-client.tsx",
+   "title": "`ui-library/website/demo/agents/agents-chat-client.tsx` is long: it has 1909 lines, more than 1500",
+   "at": "ui-library/website/demo/agents/agents-chat-client.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "docs/src/components <-> docs/src/layouts",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "docs/src/components/NotFound.astro",
+   "notes": [
+    "upward import: docs/src/components/NotFound.astro -> docs/src/layouts/BaseLayout.astro"
+   ],
+   "body": [
+    "layers, lowest first: docs/src/components ◀ docs/src/layouts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/app/agent-runner/src/agent <-> packages/app/agent-runner/src/core <-> packages/app/agent-runner/src/lib",
+   "title": "3 modules import each other; 9 imports go against the layers",
+   "at": "packages/app/agent-runner/src/lib/journal.ts",
+   "notes": [
+    "upward import: packages/app/agent-runner/src/lib/journal.ts -> packages/app/agent-runner/src/core/supervisor.ts",
+    "upward import: packages/app/agent-runner/src/lib/config.ts -> packages/app/agent-runner/src/agent/env.ts",
+    "upward import: packages/app/agent-runner/src/lib/pass-env.ts -> packages/app/agent-runner/src/agent/env.ts",
+    "upward import: packages/app/agent-runner/src/core/supervisor.ts -> packages/app/agent-runner/src/agent/credentials.ts",
+    "upward import: packages/app/agent-runner/src/core/git-ssh.ts -> packages/app/agent-runner/src/agent/cli.ts",
+    "upward import: packages/app/agent-runner/src/core/pnpm-store.ts -> packages/app/agent-runner/src/agent/runner-tools.ts",
+    "upward import: packages/app/agent-runner/src/core/loop.ts -> packages/app/agent-runner/src/agent/env.ts",
+    "upward import: packages/app/agent-runner/src/core/service.ts -> packages/app/agent-runner/src/agent/env.ts",
+    "upward import: packages/app/agent-runner/src/core/worker-main.ts -> packages/app/agent-runner/src/agent/worker.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/app/agent-runner/src/lib ◀ packages/app/agent-runner/src/core ◀ packages/app/agent-runner/src/agent"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/app/app-cli-client/src/dynamic <-> packages/app/app-cli-client/src/lib",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/app/app-cli-client/src/lib/device.ts",
+   "notes": [
+    "upward import: packages/app/app-cli-client/src/lib/device.ts -> packages/app/app-cli-client/src/dynamic/session.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/app/app-cli-client/src/lib ◀ packages/app/app-cli-client/src/dynamic"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/app/app-cli/src/command <-> packages/app/app-cli/src/lib <-> packages/app/app-cli/src/runtime",
+   "title": "3 modules import each other; 2 imports go against the layers",
+   "at": "packages/app/app-cli/src/command/invocation.ts",
+   "notes": [
+    "upward import: packages/app/app-cli/src/command/invocation.ts -> packages/app/app-cli/src/runtime/command-store.ts",
+    "upward import: packages/app/app-cli/src/lib/tool-command.ts -> packages/app/app-cli/src/runtime/command-store.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/app/app-cli/src/command ◀ packages/app/app-cli/src/lib ◀ packages/app/app-cli/src/runtime"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/examples/app-plugin-authorization-example/database/seed-data <-> packages/examples/app-plugin-authorization-example/server",
+   "title": "2 modules import each other; 3 imports go against the layers",
+   "at": "packages/examples/app-plugin-authorization-example/server/sales-records.ts",
+   "notes": [
+    "upward import: packages/examples/app-plugin-authorization-example/server/sales-records.ts -> packages/examples/app-plugin-authorization-example/database/seed-data/projects.ts",
+    "upward import: packages/examples/app-plugin-authorization-example/server/sales-records.ts -> packages/examples/app-plugin-authorization-example/database/seed-data/quotes.ts",
+    "upward import: packages/examples/app-plugin-authorization-example/server/sales-records.ts -> packages/examples/app-plugin-authorization-example/database/seed-data/orders.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/examples/app-plugin-authorization-example/server ◀ packages/examples/app-plugin-authorization-example/database/seed-data"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/examples/app-plugin-lifecycle-example/server/configuration <-> packages/examples/app-plugin-lifecycle-example/server/lifecycles",
+   "title": "2 modules import each other; 7 imports go against the layers",
+   "at": "packages/examples/app-plugin-lifecycle-example/server/configuration/workflows.ts",
+   "notes": [
+    "upward import: packages/examples/app-plugin-lifecycle-example/server/configuration/workflows.ts -> packages/examples/app-plugin-lifecycle-example/server/lifecycles/order.ts",
+    "upward import: packages/examples/app-plugin-lifecycle-example/server/configuration/workflows.ts -> packages/examples/app-plugin-lifecycle-example/server/lifecycles/invoice.ts",
+    "upward import: packages/examples/app-plugin-lifecycle-example/server/configuration/workflows.ts -> packages/examples/app-plugin-lifecycle-example/server/lifecycles/export.ts",
+    "upward import: packages/examples/app-plugin-lifecycle-example/server/configuration/workflows.ts -> packages/examples/app-plugin-lifecycle-example/server/lifecycles/subscription.ts",
+    "upward import: packages/examples/app-plugin-lifecycle-example/server/configuration/workflows.ts -> packages/examples/app-plugin-lifecycle-example/server/lifecycles/expense.ts",
+    "upward import: packages/examples/app-plugin-lifecycle-example/server/configuration/workflows.ts -> packages/examples/app-plugin-lifecycle-example/server/lifecycles/expense-v2.ts",
+    "upward import: packages/examples/app-plugin-lifecycle-example/server/configuration/workflows.ts -> packages/examples/app-plugin-lifecycle-example/server/lifecycles/ticket.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/examples/app-plugin-lifecycle-example/server/configuration ◀ packages/examples/app-plugin-lifecycle-example/server/lifecycles"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/examples/app-plugin-office-flows-example/server/lifecycles <-> packages/examples/app-plugin-office-flows-example/server/services",
+   "title": "2 modules import each other; 2 imports go against the layers",
+   "at": "packages/examples/app-plugin-office-flows-example/server/services/office-flows.ts",
+   "notes": [
+    "upward import: packages/examples/app-plugin-office-flows-example/server/services/office-flows.ts -> packages/examples/app-plugin-office-flows-example/server/lifecycles/index.ts",
+    "upward import: packages/examples/app-plugin-office-flows-example/server/services/office-flows.ts -> packages/examples/app-plugin-office-flows-example/server/lifecycles/data-request.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/examples/app-plugin-office-flows-example/server/services ◀ packages/examples/app-plugin-office-flows-example/server/lifecycles"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/libs/db/src/database <-> packages/libs/db/src/migration <-> packages/libs/db/src/seed",
+   "title": "3 modules import each other; 1 import goes against the layers",
+   "at": "packages/libs/db/src/migration/migrator.ts",
+   "notes": [
+    "upward import: packages/libs/db/src/migration/migrator.ts -> packages/libs/db/src/database/schema-management.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/libs/db/src/migration ◀ packages/libs/db/src/seed ◀ packages/libs/db/src/database"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/plugins/app-plugin-agents/server/cli <-> packages/plugins/app-plugin-agents/server/core/agents <-> packages/plugins/app-plugin-agents/server/core/conversations <-> packages/plugins/app-plugin-agents/server/core/reports <-> packages/plugins/app-plugin-agents/server/core/runs <-> packages/plugins/app-plugin-agents/server/core/variables <-> packages/plugins/app-plugin-agents/server/jobs <-> packages/plugins/app-plugin-agents/server/online <-> packages/plugins/app-plugin-agents/server/online/agent <-> packages/plugins/app-plugin-agents/server/online/agent/persistence <-> packages/plugins/app-plugin-agents/server/online/agent/runner <-> packages/plugins/app-plugin-agents/server/online/sandbox <-> packages/plugins/app-plugin-agents/server/routes <-> packages/plugins/app-plugin-agents/server/runners",
+   "title": "14 modules import each other; 12 imports go against the layers",
+   "at": "packages/plugins/app-plugin-agents/server/core/agents/agent.service.ts",
+   "notes": [
+    "upward import: packages/plugins/app-plugin-agents/server/core/agents/agent.service.ts -> packages/plugins/app-plugin-agents/server/core/conversations/conversation.store.ts",
+    "upward import: packages/plugins/app-plugin-agents/server/core/conversations/conversation.service.ts -> packages/plugins/app-plugin-agents/server/online/agent/runner/projection.ts",
+    "upward import: packages/plugins/app-plugin-agents/server/core/conversations/conversation.service.ts -> packages/plugins/app-plugin-agents/server/online/agent/configuration.ts",
+    "upward import: packages/plugins/app-plugin-agents/server/core/conversations/conversation.service.ts -> packages/plugins/app-plugin-agents/server/online/agent/persistence/state.ts",
+    "upward import: packages/plugins/app-plugin-agents/server/core/runs/claim.ts -> packages/plugins/app-plugin-agents/server/jobs/job.store.ts",
+    "upward import: packages/plugins/app-plugin-agents/server/core/runs/lifecycle.ts -> packages/plugins/app-plugin-agents/server/runners/runner.store.ts",
+    "upward import: packages/plugins/app-plugin-agents/server/jobs/job.service.ts -> packages/plugins/app-plugin-agents/server/runners/index.ts",
+    "upward import: packages/plugins/app-plugin-agents/server/routes/index.ts -> packages/plugins/app-plugin-agents/server/online/routes.ts",
+    "upward import: packages/plugins/app-plugin-agents/server/core/runs/claim.ts -> packages/plugins/app-plugin-agents/server/core/variables/index.ts",
+    "upward import: packages/plugins/app-plugin-agents/server/core/runs/workload.ts -> packages/plugins/app-plugin-agents/server/core/variables/index.ts",
+    "upward import: packages/plugins/app-plugin-agents/server/routes/index.ts -> packages/plugins/app-plugin-agents/server/cli/run-credential.ts",
+    "upward import: packages/plugins/app-plugin-agents/server/routes/index.ts -> packages/plugins/app-plugin-agents/server/cli/online-credential.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/plugins/app-plugin-agents/server/core/agents ◀ packages/plugins/app-plugin-agents/server/core/runs ◀ packages/plugins/app-plugin-agents/server/core/reports ◀ packages/plugins/app-plugin-agents/server/core/conversations ◀ packages/plugins/app-plugin-agents/server/online/agent/persistence ◀ packages/plugins/app-plugin-agents/server/online/agent/runner ◀ packages/plugins/app-plugin-agents/server/routes ◀ packages/plugins/app-plugin-agents/server/cli ◀ packages/plugins/app-plugin-agents/server/online ◀ packages/plugins/app-plugin-agents/server/jobs ◀ packages/plugins/app-plugin-agents/server/runners ◀ packages/plugins/app-plugin-agents/server/online/sandbox ◀ packages/plugins/app-plugin-agents/server/online/agent ◀ packages/plugins/app-plugin-agents/server/core/variables"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/plugins/app-plugin-agents/server/online/files <-> packages/plugins/app-plugin-agents/server/online/search",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/plugins/app-plugin-agents/server/online/files/profiles.ts",
+   "notes": [
+    "upward import: packages/plugins/app-plugin-agents/server/online/files/profiles.ts -> packages/plugins/app-plugin-agents/server/online/search/capabilities.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/plugins/app-plugin-agents/server/online/files ◀ packages/plugins/app-plugin-agents/server/online/search"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/plugins/app-plugin-knowledge/server/extension/pgvector <-> packages/plugins/app-plugin-knowledge/server/extension/sqlite-vec <-> packages/plugins/app-plugin-knowledge/server/indexing <-> packages/plugins/app-plugin-knowledge/server/services",
+   "title": "4 modules import each other; 6 imports go against the layers",
+   "at": "packages/plugins/app-plugin-knowledge/server/indexing/index.ts",
+   "notes": [
+    "upward import: packages/plugins/app-plugin-knowledge/server/indexing/index.ts -> packages/plugins/app-plugin-knowledge/server/extension/sqlite-vec/index.ts",
+    "upward import: packages/plugins/app-plugin-knowledge/server/indexing/index.ts -> packages/plugins/app-plugin-knowledge/server/extension/pgvector/index.ts",
+    "upward import: packages/plugins/app-plugin-knowledge/server/indexing/store.ts -> packages/plugins/app-plugin-knowledge/server/services/store.ts",
+    "upward import: packages/plugins/app-plugin-knowledge/server/indexing/journal.ts -> packages/plugins/app-plugin-knowledge/server/services/store.ts",
+    "upward import: packages/plugins/app-plugin-knowledge/server/indexing/runtime.ts -> packages/plugins/app-plugin-knowledge/server/services/store.ts",
+    "upward import: packages/plugins/app-plugin-knowledge/server/indexing/runtime.ts -> packages/plugins/app-plugin-knowledge/server/services/permissions.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/plugins/app-plugin-knowledge/server/indexing ◀ packages/plugins/app-plugin-knowledge/server/extension/sqlite-vec ◀ packages/plugins/app-plugin-knowledge/server/extension/pgvector ◀ packages/plugins/app-plugin-knowledge/server/services"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/plugins/app-plugin-mail/client/components <-> packages/plugins/app-plugin-mail/client/hooks",
+   "title": "2 modules import each other; 2 imports go against the layers",
+   "at": "packages/plugins/app-plugin-mail/client/components/mail-composer.tsx",
+   "notes": [
+    "upward import: packages/plugins/app-plugin-mail/client/components/mail-composer.tsx -> packages/plugins/app-plugin-mail/client/hooks/use-mail-composer.ts",
+    "upward import: packages/plugins/app-plugin-mail/client/components/mail-navigation-icon.tsx -> packages/plugins/app-plugin-mail/client/hooks/use-mail-unread-count.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/plugins/app-plugin-mail/client/components ◀ packages/plugins/app-plugin-mail/client/hooks"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/plugins/app-plugin-mail/server/adapters/imap-smtp <-> packages/plugins/app-plugin-mail/server/operations <-> packages/plugins/app-plugin-mail/server/services",
+   "title": "3 modules import each other; 3 imports go against the layers",
+   "at": "packages/plugins/app-plugin-mail/server/services/sync.ts",
+   "notes": [
+    "upward import: packages/plugins/app-plugin-mail/server/services/sync.ts -> packages/plugins/app-plugin-mail/server/operations/schedule-sync.ts",
+    "upward import: packages/plugins/app-plugin-mail/server/services/management.ts -> packages/plugins/app-plugin-mail/server/operations/message-mutations.ts",
+    "upward import: packages/plugins/app-plugin-mail/server/services/messages.ts -> packages/plugins/app-plugin-mail/server/operations/message-mutations.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/plugins/app-plugin-mail/server/services ◀ packages/plugins/app-plugin-mail/server/adapters/imap-smtp ◀ packages/plugins/app-plugin-mail/server/operations"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/plugins/app-plugin-notification-in-app/client/components <-> packages/plugins/app-plugin-notification-in-app/client/inbox-page",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/plugins/app-plugin-notification-in-app/client/inbox-page/inbox-page.tsx",
+   "notes": [
+    "upward import: packages/plugins/app-plugin-notification-in-app/client/inbox-page/inbox-page.tsx -> packages/plugins/app-plugin-notification-in-app/client/components/page-header.tsx"
+   ],
+   "body": [
+    "layers, lowest first: packages/plugins/app-plugin-notification-in-app/client/inbox-page ◀ packages/plugins/app-plugin-notification-in-app/client/components"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/plugins/app-plugin-projects/server/domains/attachments <-> packages/plugins/app-plugin-projects/server/domains/comments <-> packages/plugins/app-plugin-projects/server/domains/invitations <-> packages/plugins/app-plugin-projects/server/domains/issues <-> packages/plugins/app-plugin-projects/server/domains/labels <-> packages/plugins/app-plugin-projects/server/domains/members <-> packages/plugins/app-plugin-projects/server/domains/projects <-> packages/plugins/app-plugin-projects/server/domains/settings <-> packages/plugins/app-plugin-projects/server/domains/subscriptions <-> packages/plugins/app-plugin-projects/server/domains/subtasks <-> packages/plugins/app-plugin-projects/server/routes",
+   "title": "11 modules import each other; 11 imports go against the layers",
+   "at": "packages/plugins/app-plugin-projects/server/domains/attachments/attachment.routes.ts",
+   "notes": [
+    "upward import: packages/plugins/app-plugin-projects/server/domains/attachments/attachment.routes.ts -> packages/plugins/app-plugin-projects/server/routes/schemas.ts",
+    "upward import: packages/plugins/app-plugin-projects/server/domains/comments/comment.routes.ts -> packages/plugins/app-plugin-projects/server/routes/schemas.ts",
+    "upward import: packages/plugins/app-plugin-projects/server/domains/invitations/invitation.routes.ts -> packages/plugins/app-plugin-projects/server/routes/schemas.ts",
+    "upward import: packages/plugins/app-plugin-projects/server/domains/issues/issue.service.ts -> packages/plugins/app-plugin-projects/server/domains/attachments/index.ts",
+    "upward import: packages/plugins/app-plugin-projects/server/domains/issues/issue.routes.ts -> packages/plugins/app-plugin-projects/server/routes/schemas.ts",
+    "upward import: packages/plugins/app-plugin-projects/server/domains/labels/label.routes.ts -> packages/plugins/app-plugin-projects/server/routes/schemas.ts",
+    "upward import: packages/plugins/app-plugin-projects/server/domains/members/member.routes.ts -> packages/plugins/app-plugin-projects/server/routes/schemas.ts",
+    "upward import: packages/plugins/app-plugin-projects/server/domains/projects/project.routes.ts -> packages/plugins/app-plugin-projects/server/routes/schemas.ts",
+    "upward import: packages/plugins/app-plugin-projects/server/domains/settings/settings.routes.ts -> packages/plugins/app-plugin-projects/server/routes/schemas.ts",
+    "upward import: packages/plugins/app-plugin-projects/server/domains/subscriptions/subscription.routes.ts -> packages/plugins/app-plugin-projects/server/routes/schemas.ts",
+    "upward import: packages/plugins/app-plugin-projects/server/domains/subtasks/subtask.routes.ts -> packages/plugins/app-plugin-projects/server/routes/schemas.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/plugins/app-plugin-projects/server/domains/projects ◀ packages/plugins/app-plugin-projects/server/domains/issues ◀ packages/plugins/app-plugin-projects/server/domains/comments ◀ packages/plugins/app-plugin-projects/server/domains/attachments ◀ packages/plugins/app-plugin-projects/server/domains/invitations ◀ packages/plugins/app-plugin-projects/server/domains/labels ◀ packages/plugins/app-plugin-projects/server/domains/members ◀ packages/plugins/app-plugin-projects/server/domains/settings ◀ packages/plugins/app-plugin-projects/server/domains/subscriptions ◀ packages/plugins/app-plugin-projects/server/domains/subtasks ◀ packages/plugins/app-plugin-projects/server/routes"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/plugins/app-plugin-releases/client/components <-> packages/plugins/app-plugin-releases/client/hooks",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/plugins/app-plugin-releases/client/hooks/use-request-decisions.tsx",
+   "notes": [
+    "upward import: packages/plugins/app-plugin-releases/client/hooks/use-request-decisions.tsx -> packages/plugins/app-plugin-releases/client/components/confirm-dialog.tsx"
+   ],
+   "body": [
+    "layers, lowest first: packages/plugins/app-plugin-releases/client/hooks ◀ packages/plugins/app-plugin-releases/client/components"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/plugins/app-plugin-users/client/hooks <-> packages/plugins/app-plugin-users/client/pages/users",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/plugins/app-plugin-users/client/hooks/use-page-leave.tsx",
+   "notes": [
+    "upward import: packages/plugins/app-plugin-users/client/hooks/use-page-leave.tsx -> packages/plugins/app-plugin-users/client/pages/users/shared.tsx"
+   ],
+   "body": [
+    "layers, lowest first: packages/plugins/app-plugin-users/client/hooks ◀ packages/plugins/app-plugin-users/client/pages/users"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/templates/app-template-default/client/components <-> packages/templates/app-template-default/client/layouts <-> packages/templates/app-template-default/client/layouts/components <-> packages/templates/app-template-default/client/lib <-> packages/templates/app-template-default/client/pages/me <-> packages/templates/app-template-default/client/pages/settings <-> packages/templates/app-template-default/client/routing",
+   "title": "7 modules import each other; 6 imports go against the layers",
+   "at": "packages/templates/app-template-default/client/components/required-role-setup.tsx",
+   "notes": [
+    "upward import: packages/templates/app-template-default/client/components/required-role-setup.tsx -> packages/templates/app-template-default/client/lib/required-role-setup.ts",
+    "upward import: packages/templates/app-template-default/client/routing/app-router.tsx -> packages/templates/app-template-default/client/layouts/app-layout.tsx",
+    "upward import: packages/templates/app-template-default/client/routing/personal-settings-dialog.tsx -> packages/templates/app-template-default/client/pages/me/personal-settings-home.tsx",
+    "upward import: packages/templates/app-template-default/client/routing/personal-settings-dialog.tsx -> packages/templates/app-template-default/client/layouts/components/navigation-menu.tsx",
+    "upward import: packages/templates/app-template-default/client/routing/route-leave-boundary.tsx -> packages/templates/app-template-default/client/components/route-overlay.tsx",
+    "upward import: packages/templates/app-template-default/client/routing/route-leave-boundary.tsx -> packages/templates/app-template-default/client/pages/settings/shared.tsx"
+   ],
+   "body": [
+    "layers, lowest first: packages/templates/app-template-default/client/routing ◀ packages/templates/app-template-default/client/layouts ◀ packages/templates/app-template-default/client/layouts/components ◀ packages/templates/app-template-default/client/pages/me ◀ packages/templates/app-template-default/client/pages/settings ◀ packages/templates/app-template-default/client/components ◀ packages/templates/app-template-default/client/lib"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/templates/app-template-examples/client/components <-> packages/templates/app-template-examples/client/layouts <-> packages/templates/app-template-examples/client/layouts/components <-> packages/templates/app-template-examples/client/lib <-> packages/templates/app-template-examples/client/pages/me <-> packages/templates/app-template-examples/client/pages/settings <-> packages/templates/app-template-examples/client/routing",
+   "title": "7 modules import each other; 6 imports go against the layers",
+   "at": "packages/templates/app-template-examples/client/components/required-role-setup.tsx",
+   "notes": [
+    "upward import: packages/templates/app-template-examples/client/components/required-role-setup.tsx -> packages/templates/app-template-examples/client/lib/required-role-setup.ts",
+    "upward import: packages/templates/app-template-examples/client/routing/app-router.tsx -> packages/templates/app-template-examples/client/layouts/app-layout.tsx",
+    "upward import: packages/templates/app-template-examples/client/routing/personal-settings-dialog.tsx -> packages/templates/app-template-examples/client/pages/me/personal-settings-home.tsx",
+    "upward import: packages/templates/app-template-examples/client/routing/personal-settings-dialog.tsx -> packages/templates/app-template-examples/client/layouts/components/navigation-menu.tsx",
+    "upward import: packages/templates/app-template-examples/client/routing/route-leave-boundary.tsx -> packages/templates/app-template-examples/client/components/route-overlay.tsx",
+    "upward import: packages/templates/app-template-examples/client/routing/route-leave-boundary.tsx -> packages/templates/app-template-examples/client/pages/settings/shared.tsx"
+   ],
+   "body": [
+    "layers, lowest first: packages/templates/app-template-examples/client/routing ◀ packages/templates/app-template-examples/client/layouts ◀ packages/templates/app-template-examples/client/layouts/components ◀ packages/templates/app-template-examples/client/pages/me ◀ packages/templates/app-template-examples/client/pages/settings ◀ packages/templates/app-template-examples/client/components ◀ packages/templates/app-template-examples/client/lib"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/templates/app-template-examples/server/providers <-> packages/templates/app-template-examples/server/routes",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/templates/app-template-examples/server/providers/structured-extraction-service.ts",
+   "notes": [
+    "upward import: packages/templates/app-template-examples/server/providers/structured-extraction-service.ts -> packages/templates/app-template-examples/server/routes/domain.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/templates/app-template-examples/server/providers ◀ packages/templates/app-template-examples/server/routes"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/plugins/app-plugin-agents/client/pages/runtimes/runner-overview.tsx#RunnerOverview.now",
+   "title": "`now` passes through 3 components that never use it",
+   "at": "packages/plugins/app-plugin-agents/client/pages/runtimes/runner-overview.tsx:66",
+   "notes": [
+    "packages/plugins/app-plugin-agents/client/pages/runtimes/runner-overview.tsx:66: RunnerOverview only hands `now` down",
+    "packages/plugins/app-plugin-agents/client/pages/runtimes/runner-overview.tsx:286: SettingsForm only hands `now` down",
+    "packages/plugins/app-plugin-agents/client/pages/runtimes/runner-tools.tsx:99: ToolTable only hands `now` down"
+   ],
+   "body": [
+    "RunnerOverview ━▶ SettingsForm ━▶ ToolTable ━▶ QuotaCell"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/plugins/app-plugin-knowledge/client/components/indexing-dialog.tsx#KnowledgeIndexingSettings.className",
+   "title": "`className` passes through 3 components that never use it",
+   "at": "packages/plugins/app-plugin-knowledge/client/components/indexing-dialog.tsx:947",
+   "notes": [
+    "packages/plugins/app-plugin-knowledge/client/components/indexing-dialog.tsx:947: KnowledgeIndexingSettings only hands `className` down",
+    "packages/plugins/app-plugin-knowledge/client/components/indexing-dialog.tsx:861: OpenedDialog only hands `className` down",
+    "packages/plugins/app-plugin-knowledge/client/components/indexing-dialog.tsx:526: SettingsEditor only hands `className` down"
+   ],
+   "body": [
+    "KnowledgeIndexingSettings ━▶ OpenedDialog ━▶ SettingsEditor ━▶ IndexingSettingsFrame"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "packages/libs/db-testkit/src/integration.ts",
+   "title": "`packages/libs/db-testkit/src/integration.ts` has 3 functions that only pass their arguments on",
+   "at": "packages/libs/db-testkit/src/integration.ts:66",
+   "notes": [
+    "packages/libs/db-testkit/src/integration.ts:66: listIndexes ━▶ getDatabaseIntegrationAdapter().listIndexes (packages/libs/db-testkit/src/index.ts)",
+    "packages/libs/db-testkit/src/integration.ts:73: listForeignKeys ━▶ getDatabaseIntegrationAdapter().listForeignKeys (packages/libs/db-testkit/src/index.ts)",
+    "packages/libs/db-testkit/src/integration.ts:80: listColumns ━▶ getDatabaseIntegrationAdapter().listColumns (packages/libs/db-testkit/src/index.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/libs/db/src/database/internal/knex/connection.ts#KnexDatabaseConnection ~ packages/libs/db/src/database/internal/knex/listener-connection.ts#RepositoryListenerConnection",
+   "title": "`RepositoryListenerConnection` and `KnexDatabaseConnection` know each other",
+   "at": "packages/libs/db/src/database/internal/knex/listener-connection.ts:52",
+   "notes": [
+    "packages/libs/db/src/database/internal/knex/listener-connection.ts:52: RepositoryListenerConnection uses KnexDatabaseConnection",
+    "packages/libs/db/src/database/internal/knex/connection.ts:348: KnexDatabaseConnection uses RepositoryListenerConnection"
+   ],
+   "body": [
+    "RepositoryListenerConnection (packages/libs/db/src/database/internal/knex/listener-connection.ts) ◀━━▶ KnexDatabaseConnection (packages/libs/db/src/database/internal/knex/connection.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/plugins/app-plugin-agents/client/panel",
+   "title": "`packages/plugins/app-plugin-agents/client/panel/` is wide: it holds 48 files and directories, more than 40",
+   "at": "packages/plugins/app-plugin-agents/client/panel/agent-choice.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/templates/app-template-examples/client/components",
+   "title": "`packages/templates/app-template-examples/client/components/` is wide: it holds 42 files and directories, more than 40",
+   "at": "packages/templates/app-template-examples/client/components/attachment-list.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "ui-library/registry/agents/agent-chat",
+   "title": "`ui-library/registry/agents/agent-chat/` is wide: it holds 47 files and directories, more than 40",
+   "at": "ui-library/registry/agents/agent-chat/agent-choice.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

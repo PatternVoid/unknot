@@ -1,0 +1,36 @@
+{
+ "repo": "upstash/context7",
+ "stars": 65486,
+ "sizeKb": 52742,
+ "created": "2025-03-26",
+ "pushed": "2026-11-26",
+ "desc": "Context7 Platform -- Up-to-date docs for AI agents",
+ "measuredAt": "2026-11-26T08:18:20.562Z",
+ "commit": "6335fd8458bb942205c24c8b89e8bc97b0950804",
+ "seconds": 1.6,
+ "files": 138,
+ "findings": [
+  {
+   "rule": "long-file",
+   "key": "packages/admin-mcp/src/tools.ts",
+   "title": "`packages/admin-mcp/src/tools.ts` is long: it has 1821 lines, more than 1500",
+   "at": "packages/admin-mcp/src/tools.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/cli/src/commands <-> packages/cli/src/setup",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/cli/src/setup/auth.ts",
+   "notes": [
+    "upward import: packages/cli/src/setup/auth.ts -> packages/cli/src/commands/auth.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/cli/src/setup ◀ packages/cli/src/commands"
+   ],
+   "status": "new"
+  }
+ ]
+}

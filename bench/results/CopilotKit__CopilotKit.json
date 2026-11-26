@@ -1,0 +1,1184 @@
+{
+ "repo": "CopilotKit/CopilotKit",
+ "stars": 38983,
+ "sizeKb": 930246,
+ "created": "2023-06-19",
+ "pushed": "2026-11-26",
+ "desc": "The Frontend Stack for Agents & Generative UI. React, Angular, Mobile, Slack, and more.  Makers of the AG-UI Protocol",
+ "measuredAt": "2026-11-26T08:21:34.980Z",
+ "commit": "9d0881d42199382889dad5a1d3362b1742d352c6",
+ "seconds": 96.1,
+ "files": 12856,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "packages/core/src/agent.ts#ProxiedCopilotRuntimeAgent.credentials",
+   "title": "`ProxiedCopilotRuntimeAgent.credentials` is changed outside `ProxiedCopilotRuntimeAgent`: 1 file in 1 module",
+   "at": "packages/core/src/agent.ts:131",
+   "notes": [
+    "packages/core/src/core/agent-registry.ts:674"
+   ],
+   "body": [
+    "ProxiedCopilotRuntimeAgent.credentials ◀━ packages/core/src/core",
+    "also changed outside: name",
+    "kept: runtimeUrl"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/core/src/agent.ts#ProxiedCopilotRuntimeAgent.name",
+   "title": "`ProxiedCopilotRuntimeAgent.name` is changed outside `ProxiedCopilotRuntimeAgent`: 1 file in 1 module",
+   "at": "packages/core/src/agent.ts:129",
+   "notes": [
+    "packages/core/src/core/agent-registry.ts:1511"
+   ],
+   "body": [
+    "ProxiedCopilotRuntimeAgent.name ◀━ packages/core/src/core",
+    "also changed outside: credentials",
+    "kept: runtimeUrl"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "examples/showcases/reskinnable-demo/src/skins/ledgerline/data/policy.ts <-> examples/showcases/reskinnable-demo/src/skins/ledgerline/data/seed.ts",
+   "title": "2 files import each other",
+   "at": "examples/showcases/reskinnable-demo/src/skins/ledgerline/data/policy.ts",
+   "notes": [
+    "examples/showcases/reskinnable-demo/src/skins/ledgerline/data/policy.ts imports examples/showcases/reskinnable-demo/src/skins/ledgerline/data/seed.ts",
+    "examples/showcases/reskinnable-demo/src/skins/ledgerline/data/seed.ts imports examples/showcases/reskinnable-demo/src/skins/ledgerline/data/policy.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "examples/showcases/reskinnable-demo/src/skins/ledgerline/data/recon-store.ts <-> examples/showcases/reskinnable-demo/src/skins/ledgerline/data/store.ts",
+   "title": "2 files import each other",
+   "at": "examples/showcases/reskinnable-demo/src/skins/ledgerline/data/recon-store.ts",
+   "notes": [
+    "examples/showcases/reskinnable-demo/src/skins/ledgerline/data/recon-store.ts imports examples/showcases/reskinnable-demo/src/skins/ledgerline/data/store.ts",
+    "examples/showcases/reskinnable-demo/src/skins/ledgerline/data/store.ts imports examples/showcases/reskinnable-demo/src/skins/ledgerline/data/recon-store.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "examples/v1/state-machine/src/lib/stages/index.ts <-> examples/v1/state-machine/src/lib/stages/use-stage-build-car.tsx <-> examples/v1/state-machine/src/lib/stages/use-stage-confirm-order.tsx <-> examples/v1/state-machine/src/lib/stages/use-stage-get-contact-info.tsx <-> examples/v1/state-machine/src/lib/stages/use-stage-get-financing-info.tsx <-> examples/v1/state-machine/src/lib/stages/use-stage-get-payment-info.tsx <-> examples/v1/state-machine/src/lib/stages/use-stage-sell-financing.tsx",
+   "title": "7 files import each other",
+   "at": "examples/v1/state-machine/src/lib/stages/index.ts",
+   "notes": [
+    "examples/v1/state-machine/src/lib/stages/index.ts imports examples/v1/state-machine/src/lib/stages/use-stage-build-car.tsx",
+    "examples/v1/state-machine/src/lib/stages/use-stage-build-car.tsx imports examples/v1/state-machine/src/lib/stages/index.ts"
+   ],
+   "body": [
+    "in the cycle: examples/v1/state-machine/src/lib/stages/index.ts, examples/v1/state-machine/src/lib/stages/use-stage-build-car.tsx, examples/v1/state-machine/src/lib/stages/use-stage-confirm-order.tsx, examples/v1/state-machine/src/lib/stages/use-stage-get-contact-info.tsx, examples/v1/state-machine/src/lib/stages/use-stage-get-financing-info.tsx, examples/v1/state-machine/src/lib/stages/use-stage-get-payment-info.tsx, examples/v1/state-machine/src/lib/stages/use-stage-sell-financing.tsx"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "examples/v1/state-machine/src/lib/types/index.ts <-> examples/v1/state-machine/src/lib/types/orders.ts",
+   "title": "2 files import each other",
+   "at": "examples/v1/state-machine/src/lib/types/index.ts",
+   "notes": [
+    "examples/v1/state-machine/src/lib/types/index.ts imports examples/v1/state-machine/src/lib/types/orders.ts",
+    "examples/v1/state-machine/src/lib/types/orders.ts imports examples/v1/state-machine/src/lib/types/index.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/angular/src/lib/activity-renderer.ts <-> packages/angular/src/lib/components/a2ui/a2ui-activity-renderer.ts <-> packages/angular/src/lib/components/a2ui/a2ui-tool-renderer.ts <-> packages/angular/src/lib/components/a2ui/surface-outlet.ts <-> packages/angular/src/lib/copilotkit.ts <-> packages/angular/src/lib/inspector.ts",
+   "title": "6 files import each other",
+   "at": "packages/angular/src/lib/activity-renderer.ts",
+   "notes": [
+    "packages/angular/src/lib/activity-renderer.ts imports packages/angular/src/lib/copilotkit.ts",
+    "packages/angular/src/lib/copilotkit.ts imports packages/angular/src/lib/activity-renderer.ts"
+   ],
+   "body": [
+    "in the cycle: packages/angular/src/lib/activity-renderer.ts, packages/angular/src/lib/components/a2ui/a2ui-activity-renderer.ts, packages/angular/src/lib/components/a2ui/a2ui-tool-renderer.ts, packages/angular/src/lib/components/a2ui/surface-outlet.ts, packages/angular/src/lib/copilotkit.ts, packages/angular/src/lib/inspector.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/src/core/agent-registry.ts <-> packages/core/src/core/core.ts <-> packages/core/src/core/run-handler.ts",
+   "title": "3 files import each other",
+   "at": "packages/core/src/core/agent-registry.ts",
+   "notes": [
+    "packages/core/src/core/agent-registry.ts imports packages/core/src/core/core.ts",
+    "packages/core/src/core/core.ts imports packages/core/src/core/agent-registry.ts"
+   ],
+   "body": [
+    "in the cycle: packages/core/src/core/agent-registry.ts, packages/core/src/core/core.ts, packages/core/src/core/run-handler.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/runtime/src/v1-deprecated/graphql/types/copilot-response.type.ts <-> packages/runtime/src/v1-deprecated/graphql/types/meta-events.type.ts",
+   "title": "2 files import each other",
+   "at": "packages/runtime/src/v1-deprecated/graphql/types/copilot-response.type.ts",
+   "notes": [
+    "packages/runtime/src/v1-deprecated/graphql/types/copilot-response.type.ts imports packages/runtime/src/v1-deprecated/graphql/types/meta-events.type.ts",
+    "packages/runtime/src/v1-deprecated/graphql/types/meta-events.type.ts imports packages/runtime/src/v1-deprecated/graphql/types/copilot-response.type.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/runtime/src/v1-deprecated/lib/runtime/copilot-runtime.ts <-> packages/runtime/src/v1-deprecated/lib/telemetry-client.ts",
+   "title": "2 files import each other",
+   "at": "packages/runtime/src/v1-deprecated/lib/runtime/copilot-runtime.ts",
+   "notes": [
+    "packages/runtime/src/v1-deprecated/lib/runtime/copilot-runtime.ts imports packages/runtime/src/v1-deprecated/lib/telemetry-client.ts",
+    "packages/runtime/src/v1-deprecated/lib/telemetry-client.ts imports packages/runtime/src/v1-deprecated/lib/runtime/copilot-runtime.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/shared/src/index.ts <-> packages/shared/src/utils/errors.ts <-> packages/shared/src/utils/index.ts",
+   "title": "3 files import each other",
+   "at": "packages/shared/src/index.ts",
+   "notes": [
+    "packages/shared/src/index.ts imports packages/shared/src/utils/index.ts",
+    "packages/shared/src/utils/index.ts imports packages/shared/src/utils/errors.ts",
+    "packages/shared/src/utils/errors.ts imports packages/shared/src/index.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "examples/canvas/langgraph-python/src/app/page.tsx",
+   "title": "`examples/canvas/langgraph-python/src/app/page.tsx` is long: it has 1823 lines, more than 1500",
+   "at": "examples/canvas/langgraph-python/src/app/page.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "examples/canvas/llamaindex-composio/src/app/page.tsx",
+   "title": "`examples/canvas/llamaindex-composio/src/app/page.tsx` is long: it has 2418 lines, more than 1500",
+   "at": "examples/canvas/llamaindex-composio/src/app/page.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "examples/canvas/llamaindex/src/app/page.tsx",
+   "title": "`examples/canvas/llamaindex/src/app/page.tsx` is long: it has 1560 lines, more than 1500",
+   "at": "examples/canvas/llamaindex/src/app/page.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "examples/canvas/mastra/src/app/page.tsx",
+   "title": "`examples/canvas/mastra/src/app/page.tsx` is long: it has 1584 lines, more than 1500",
+   "at": "examples/canvas/mastra/src/app/page.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "examples/canvas/pydantic-ai/src/app/page.tsx",
+   "title": "`examples/canvas/pydantic-ai/src/app/page.tsx` is long: it has 1656 lines, more than 1500",
+   "at": "examples/canvas/pydantic-ai/src/app/page.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "examples/showcases/a2ui-playground/src/a2ui/catalog/renderers/charts.tsx",
+   "title": "`examples/showcases/a2ui-playground/src/a2ui/catalog/renderers/charts.tsx` is long: it has 1686 lines, more than 1500",
+   "at": "examples/showcases/a2ui-playground/src/a2ui/catalog/renderers/charts.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "examples/showcases/generative-ui-playground/mcp-server/server.ts",
+   "title": "`examples/showcases/generative-ui-playground/mcp-server/server.ts` is long: it has 1563 lines, more than 1500",
+   "at": "examples/showcases/generative-ui-playground/mcp-server/server.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "examples/showcases/reskinnable-demo/src/skins/commerce/tools.tsx",
+   "title": "`examples/showcases/reskinnable-demo/src/skins/commerce/tools.tsx` is long: it has 1656 lines, more than 1500",
+   "at": "examples/showcases/reskinnable-demo/src/skins/commerce/tools.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/channels-core/src/create-channel.ts",
+   "title": "`packages/channels-core/src/create-channel.ts` is long: it has 1714 lines, more than 1500",
+   "at": "packages/channels-core/src/create-channel.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/channels-core/src/thread.ts",
+   "title": "`packages/channels-core/src/thread.ts` is long: it has 1531 lines, more than 1500",
+   "at": "packages/channels-core/src/thread.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/channels-intelligence/src/delivery-adapter.ts",
+   "title": "`packages/channels-intelligence/src/delivery-adapter.ts` is long: it has 1637 lines, more than 1500",
+   "at": "packages/channels-intelligence/src/delivery-adapter.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/channels-intelligence/src/delivery-transport.ts",
+   "title": "`packages/channels-intelligence/src/delivery-transport.ts` is long: it has 1740 lines, more than 1500",
+   "at": "packages/channels-intelligence/src/delivery-transport.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/core/src/core/agent-registry.ts",
+   "title": "`packages/core/src/core/agent-registry.ts` is long: it has 1726 lines, more than 1500",
+   "at": "packages/core/src/core/agent-registry.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/core/src/core/run-handler.ts",
+   "title": "`packages/core/src/core/run-handler.ts` is long: it has 1787 lines, more than 1500",
+   "at": "packages/core/src/core/run-handler.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/react-core/src/v2/components/chat/CopilotChatMessageView.tsx",
+   "title": "`packages/react-core/src/v2/components/chat/CopilotChatMessageView.tsx` is long: it has 1865 lines, more than 1500",
+   "at": "packages/react-core/src/v2/components/chat/CopilotChatMessageView.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/runtime/src/agent/index.ts",
+   "title": "`packages/runtime/src/agent/index.ts` is long: it has 2076 lines, more than 1500",
+   "at": "packages/runtime/src/agent/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/runtime/src/v2/runtime/intelligence-platform/client.ts",
+   "title": "`packages/runtime/src/v2/runtime/intelligence-platform/client.ts` is long: it has 2223 lines, more than 1500",
+   "at": "packages/runtime/src/v2/runtime/intelligence-platform/client.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/web-inspector/src/components/learning-view.ts",
+   "title": "`packages/web-inspector/src/components/learning-view.ts` is long: it has 1876 lines, more than 1500",
+   "at": "packages/web-inspector/src/components/learning-view.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/web-inspector/src/index.ts",
+   "title": "`packages/web-inspector/src/index.ts` is long: it has 20030 lines, more than 1500",
+   "at": "packages/web-inspector/src/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "showcase/harness/src/fleet/queue-client.ts",
+   "title": "`showcase/harness/src/fleet/queue-client.ts` is long: it has 1755 lines, more than 1500",
+   "at": "showcase/harness/src/fleet/queue-client.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "showcase/harness/src/orchestrator.ts",
+   "title": "`showcase/harness/src/orchestrator.ts` is long: it has 3297 lines, more than 1500",
+   "at": "showcase/harness/src/orchestrator.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "showcase/harness/src/probes/drivers/d4-chat-roundtrip.ts",
+   "title": "`showcase/harness/src/probes/drivers/d4-chat-roundtrip.ts` is long: it has 1944 lines, more than 1500",
+   "at": "showcase/harness/src/probes/drivers/d4-chat-roundtrip.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "showcase/harness/src/probes/drivers/d6-all-pills.ts",
+   "title": "`showcase/harness/src/probes/drivers/d6-all-pills.ts` is long: it has 2060 lines, more than 1500",
+   "at": "showcase/harness/src/probes/drivers/d6-all-pills.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "showcase/harness/src/probes/helpers/browser-pool.ts",
+   "title": "`showcase/harness/src/probes/helpers/browser-pool.ts` is long: it has 1831 lines, more than 1500",
+   "at": "showcase/harness/src/probes/helpers/browser-pool.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "showcase/integrations/claude-sdk-typescript/src/agent_server.ts",
+   "title": "`showcase/integrations/claude-sdk-typescript/src/agent_server.ts` is long: it has 1932 lines, more than 1500",
+   "at": "showcase/integrations/claude-sdk-typescript/src/agent_server.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "showcase/scripts/create-integration/index.ts",
+   "title": "`showcase/scripts/create-integration/index.ts` is long: it has 2006 lines, more than 1500",
+   "at": "showcase/scripts/create-integration/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "examples/showcases/a2ui-playground/src/a2ui/catalog <-> examples/showcases/a2ui-playground/src/design-systems",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "examples/showcases/a2ui-playground/src/a2ui/catalog/catalog.ts",
+   "notes": [
+    "upward import: examples/showcases/a2ui-playground/src/a2ui/catalog/catalog.ts -> examples/showcases/a2ui-playground/src/design-systems/overrides.ts"
+   ],
+   "body": [
+    "layers, lowest first: examples/showcases/a2ui-playground/src/a2ui/catalog ◀ examples/showcases/a2ui-playground/src/design-systems"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "examples/showcases/a2ui-playground/src/components/site <-> examples/showcases/a2ui-playground/src/components/start",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "examples/showcases/a2ui-playground/src/components/site/site-header.tsx",
+   "notes": [
+    "upward import: examples/showcases/a2ui-playground/src/components/site/site-header.tsx -> examples/showcases/a2ui-playground/src/components/start/links.ts"
+   ],
+   "body": [
+    "layers, lowest first: examples/showcases/a2ui-playground/src/components/site ◀ examples/showcases/a2ui-playground/src/components/start"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "examples/showcases/enterprise-brex/src/app/team <-> examples/showcases/enterprise-brex/src/components <-> examples/showcases/enterprise-brex/src/components/ui <-> examples/showcases/enterprise-brex/src/hooks",
+   "title": "4 modules import each other; 4 imports go against the layers",
+   "at": "examples/showcases/enterprise-brex/src/components/auth-context.tsx",
+   "notes": [
+    "upward import: examples/showcases/enterprise-brex/src/components/auth-context.tsx -> examples/showcases/enterprise-brex/src/app/team/actions.ts",
+    "upward import: examples/showcases/enterprise-brex/src/components/ui/toaster.tsx -> examples/showcases/enterprise-brex/src/hooks/use-toast.ts",
+    "upward import: examples/showcases/enterprise-brex/src/components/copilot-context.tsx -> examples/showcases/enterprise-brex/src/hooks/use-service-now.tsx",
+    "upward import: examples/showcases/enterprise-brex/src/components/code-snippet.tsx -> examples/showcases/enterprise-brex/src/hooks/use-toast.ts"
+   ],
+   "body": [
+    "layers, lowest first: examples/showcases/enterprise-brex/src/components ◀ examples/showcases/enterprise-brex/src/components/ui ◀ examples/showcases/enterprise-brex/src/hooks ◀ examples/showcases/enterprise-brex/src/app/team"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "examples/showcases/mcp-demo/src/components <-> examples/showcases/mcp-demo/src/providers",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "examples/showcases/mcp-demo/src/components/mcp-config-modal.tsx",
+   "notes": [
+    "upward import: examples/showcases/mcp-demo/src/components/mcp-config-modal.tsx -> examples/showcases/mcp-demo/src/providers/Providers.tsx"
+   ],
+   "body": [
+    "layers, lowest first: examples/showcases/mcp-demo/src/components ◀ examples/showcases/mcp-demo/src/providers"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "examples/showcases/reskinnable-demo/src/components/ui <-> examples/showcases/reskinnable-demo/src/lib <-> examples/showcases/reskinnable-demo/src/shell <-> examples/showcases/reskinnable-demo/src/shell/chat <-> examples/showcases/reskinnable-demo/src/shell/subagents <-> examples/showcases/reskinnable-demo/src/skins/airline <-> examples/showcases/reskinnable-demo/src/skins/banking <-> examples/showcases/reskinnable-demo/src/skins/bookstore <-> examples/showcases/reskinnable-demo/src/skins/commerce <-> examples/showcases/reskinnable-demo/src/skins/exec <-> examples/showcases/reskinnable-demo/src/skins/exec/intelligence <-> examples/showcases/reskinnable-demo/src/skins/keel <-> examples/showcases/reskinnable-demo/src/skins/ledgerline <-> examples/showcases/reskinnable-demo/src/skins/logistics <-> examples/showcases/reskinnable-demo/src/skins/myelin <-> examples/showcases/reskinnable-demo/src/skins/people",
+   "title": "16 modules import each other; 22 imports go against the layers",
+   "at": "examples/showcases/reskinnable-demo/src/lib/locked-skin.ts",
+   "notes": [
+    "upward import: examples/showcases/reskinnable-demo/src/lib/locked-skin.ts -> examples/showcases/reskinnable-demo/src/shell/skins-config.ts",
+    "upward import: examples/showcases/reskinnable-demo/src/shell/chat/chat-panel.tsx -> examples/showcases/reskinnable-demo/src/shell/subagents/subagent-message-filter.tsx",
+    "upward import: examples/showcases/reskinnable-demo/src/shell/agent-registry.ts -> examples/showcases/reskinnable-demo/src/skins/banking/agent.ts",
+    "upward import: examples/showcases/reskinnable-demo/src/shell/registry.ts -> examples/showcases/reskinnable-demo/src/skins/banking/skin.tsx",
+    "upward import: examples/showcases/reskinnable-demo/src/shell/agent-registry.ts -> examples/showcases/reskinnable-demo/src/skins/airline/agent.ts",
+    "upward import: examples/showcases/reskinnable-demo/src/shell/registry.ts -> examples/showcases/reskinnable-demo/src/skins/airline/skin.tsx",
+    "upward import: examples/showcases/reskinnable-demo/src/shell/agent-registry.ts -> examples/showcases/reskinnable-demo/src/skins/keel/agent.ts",
+    "upward import: examples/showcases/reskinnable-demo/src/shell/registry.ts -> examples/showcases/reskinnable-demo/src/skins/keel/skin.tsx",
+    "upward import: examples/showcases/reskinnable-demo/src/shell/agent-registry.ts -> examples/showcases/reskinnable-demo/src/skins/logistics/agent.ts",
+    "upward import: examples/showcases/reskinnable-demo/src/shell/registry.ts -> examples/showcases/reskinnable-demo/src/skins/logistics/skin.tsx",
+    "upward import: examples/showcases/reskinnable-demo/src/shell/agent-registry.ts -> examples/showcases/reskinnable-demo/src/skins/people/agent.ts",
+    "upward import: examples/showcases/reskinnable-demo/src/shell/registry.ts -> examples/showcases/reskinnable-demo/src/skins/people/skin.tsx"
+   ],
+   "body": [
+    "layers, lowest first: examples/showcases/reskinnable-demo/src/lib ◀ examples/showcases/reskinnable-demo/src/components/ui ◀ examples/showcases/reskinnable-demo/src/skins/exec/intelligence ◀ examples/showcases/reskinnable-demo/src/shell ◀ examples/showcases/reskinnable-demo/src/skins/airline ◀ examples/showcases/reskinnable-demo/src/skins/bookstore ◀ examples/showcases/reskinnable-demo/src/skins/commerce ◀ examples/showcases/reskinnable-demo/src/skins/exec ◀ examples/showcases/reskinnable-demo/src/skins/keel ◀ examples/showcases/reskinnable-demo/src/skins/ledgerline ◀ examples/showcases/reskinnable-demo/src/skins/logistics ◀ examples/showcases/reskinnable-demo/src/skins/myelin ◀ examples/showcases/reskinnable-demo/src/skins/people ◀ examples/showcases/reskinnable-demo/src/shell/chat ◀ examples/showcases/reskinnable-demo/src/shell/subagents ◀ examples/showcases/reskinnable-demo/src/skins/banking"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "examples/showcases/reskinnable-demo/src/skins/exec/blocks <-> examples/showcases/reskinnable-demo/src/skins/exec/catalog <-> examples/showcases/reskinnable-demo/src/skins/exec/data",
+   "title": "3 modules import each other; 1 import goes against the layers",
+   "at": "examples/showcases/reskinnable-demo/src/skins/exec/data/store.ts",
+   "notes": [
+    "upward import: examples/showcases/reskinnable-demo/src/skins/exec/data/store.ts -> examples/showcases/reskinnable-demo/src/skins/exec/blocks/build-block-ops.ts"
+   ],
+   "body": [
+    "layers, lowest first: examples/showcases/reskinnable-demo/src/skins/exec/data ◀ examples/showcases/reskinnable-demo/src/skins/exec/catalog ◀ examples/showcases/reskinnable-demo/src/skins/exec/blocks"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "examples/showcases/reskinnable-demo/src/skins/ledgerline/data <-> examples/showcases/reskinnable-demo/src/skins/ledgerline/learning",
+   "title": "2 modules import each other; 2 imports go against the layers",
+   "at": "examples/showcases/reskinnable-demo/src/skins/ledgerline/data/client.tsx",
+   "notes": [
+    "upward import: examples/showcases/reskinnable-demo/src/skins/ledgerline/data/client.tsx -> examples/showcases/reskinnable-demo/src/skins/ledgerline/learning/recorder.tsx",
+    "upward import: examples/showcases/reskinnable-demo/src/skins/ledgerline/data/recon-client.ts -> examples/showcases/reskinnable-demo/src/skins/ledgerline/learning/recorder.tsx"
+   ],
+   "body": [
+    "layers, lowest first: examples/showcases/reskinnable-demo/src/skins/ledgerline/data ◀ examples/showcases/reskinnable-demo/src/skins/ledgerline/learning"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "examples/showcases/strands-crm/frontend/components <-> examples/showcases/strands-crm/frontend/hooks",
+   "title": "2 modules import each other; 3 imports go against the layers",
+   "at": "examples/showcases/strands-crm/frontend/components/crm-context.tsx",
+   "notes": [
+    "upward import: examples/showcases/strands-crm/frontend/components/crm-context.tsx -> examples/showcases/strands-crm/frontend/hooks/use-crm.ts",
+    "upward import: examples/showcases/strands-crm/frontend/components/NavRail.tsx -> examples/showcases/strands-crm/frontend/hooks/use-sidebar-collapsed.ts",
+    "upward import: examples/showcases/strands-crm/frontend/components/AppChrome.tsx -> examples/showcases/strands-crm/frontend/hooks/use-copilot-features.tsx"
+   ],
+   "body": [
+    "layers, lowest first: examples/showcases/strands-crm/frontend/components ◀ examples/showcases/strands-crm/frontend/hooks"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "examples/v1/travel/components <-> examples/v1/travel/lib/hooks",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "examples/v1/travel/lib/hooks/use-trips.tsx",
+   "notes": [
+    "upward import: examples/v1/travel/lib/hooks/use-trips.tsx -> examples/v1/travel/components/SearchProgress.tsx"
+   ],
+   "body": [
+    "layers, lowest first: examples/v1/travel/lib/hooks ◀ examples/v1/travel/components"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/a2ui-renderer/src/react-renderer/core <-> packages/a2ui-renderer/src/react-renderer/hooks",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/a2ui-renderer/src/react-renderer/core/A2UIRenderer.tsx",
+   "notes": [
+    "upward import: packages/a2ui-renderer/src/react-renderer/core/A2UIRenderer.tsx -> packages/a2ui-renderer/src/react-renderer/hooks/useA2UI.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/a2ui-renderer/src/react-renderer/core ◀ packages/a2ui-renderer/src/react-renderer/hooks"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/react-core/src/v1-deprecated/components <-> packages/react-core/src/v1-deprecated/components/copilot-provider <-> packages/react-core/src/v1-deprecated/components/error-boundary <-> packages/react-core/src/v1-deprecated/hooks <-> packages/react-core/src/v1-deprecated/lib <-> packages/react-core/src/v2",
+   "title": "6 modules import each other; 1 import goes against the layers",
+   "at": "packages/react-core/src/v2/index.ts",
+   "notes": [
+    "upward import: packages/react-core/src/v2/index.ts -> packages/react-core/src/v1-deprecated/components/copilot-provider/copilotkit.tsx"
+   ],
+   "body": [
+    "layers, lowest first: packages/react-core/src/v2 ◀ packages/react-core/src/v1-deprecated/components ◀ packages/react-core/src/v1-deprecated/lib ◀ packages/react-core/src/v1-deprecated/components/error-boundary ◀ packages/react-core/src/v1-deprecated/hooks ◀ packages/react-core/src/v1-deprecated/components/copilot-provider"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/react-core/src/v2/a2ui <-> packages/react-core/src/v2/components <-> packages/react-core/src/v2/components/chat <-> packages/react-core/src/v2/components/intelligence-indicator <-> packages/react-core/src/v2/generative-ui <-> packages/react-core/src/v2/generative-ui/markdown <-> packages/react-core/src/v2/hooks <-> packages/react-core/src/v2/providers",
+   "title": "8 modules import each other; 13 imports go against the layers",
+   "at": "packages/react-core/src/v2/hooks/use-default-render-tool.tsx",
+   "notes": [
+    "upward import: packages/react-core/src/v2/hooks/use-default-render-tool.tsx -> packages/react-core/src/v2/components/chat/CopilotChatToolCallGroup.tsx",
+    "upward import: packages/react-core/src/v2/hooks/use-pin-to-send.ts -> packages/react-core/src/v2/components/chat/last-user-message-context.ts",
+    "upward import: packages/react-core/src/v2/providers/CopilotKitProvider.tsx -> packages/react-core/src/v2/a2ui/A2UIMessageRenderer.tsx",
+    "upward import: packages/react-core/src/v2/providers/CopilotKitProvider.tsx -> packages/react-core/src/v2/a2ui/A2UIToolCallRenderer.tsx",
+    "upward import: packages/react-core/src/v2/providers/CopilotKitProvider.tsx -> packages/react-core/src/v2/a2ui/A2UICatalogContext.tsx",
+    "upward import: packages/react-core/src/v2/providers/CopilotKitProvider.tsx -> packages/react-core/src/v2/generative-ui/use-generative-ui-root.ts",
+    "upward import: packages/react-core/src/v2/providers/CopilotKitProvider.tsx -> packages/react-core/src/v2/generative-ui/chat.tsx",
+    "upward import: packages/react-core/src/v2/providers/CopilotKitProvider.tsx -> packages/react-core/src/v2/generative-ui/runtime-context.ts",
+    "upward import: packages/react-core/src/v2/providers/CopilotKitProvider.tsx -> packages/react-core/src/v2/components/CopilotKitInspector.tsx",
+    "upward import: packages/react-core/src/v2/providers/CopilotKitProvider.tsx -> packages/react-core/src/v2/components/CopilotKitInspectorContext.tsx",
+    "upward import: packages/react-core/src/v2/providers/CopilotKitProvider.tsx -> packages/react-core/src/v2/components/license-warning-banner.tsx",
+    "upward import: packages/react-core/src/v2/providers/CopilotKitProvider.tsx -> packages/react-core/src/v2/components/MCPAppsActivityRenderer.tsx"
+   ],
+   "body": [
+    "layers, lowest first: packages/react-core/src/v2/providers ◀ packages/react-core/src/v2/a2ui ◀ packages/react-core/src/v2/generative-ui ◀ packages/react-core/src/v2/generative-ui/markdown ◀ packages/react-core/src/v2/hooks ◀ packages/react-core/src/v2/components/intelligence-indicator ◀ packages/react-core/src/v2/components/chat ◀ packages/react-core/src/v2/components"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/react-ui/src/components/chat <-> packages/react-ui/src/components/dev-console",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/react-ui/src/components/chat/Header.tsx",
+   "notes": [
+    "upward import: packages/react-ui/src/components/chat/Header.tsx -> packages/react-ui/src/components/dev-console/index.tsx"
+   ],
+   "body": [
+    "layers, lowest first: packages/react-ui/src/components/chat ◀ packages/react-ui/src/components/dev-console"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/runtime/src/agent <-> packages/runtime/src/v1-deprecated/lib/runtime <-> packages/runtime/src/v2/runtime/core <-> packages/runtime/src/v2/runtime/endpoints <-> packages/runtime/src/v2/runtime/handlers <-> packages/runtime/src/v2/runtime/handlers/shared <-> packages/runtime/src/v2/runtime/intelligence-platform <-> packages/runtime/src/v2/runtime/telemetry",
+   "title": "8 modules import each other; 17 imports go against the layers",
+   "at": "packages/runtime/src/agent/index.ts",
+   "notes": [
+    "upward import: packages/runtime/src/agent/index.ts -> packages/runtime/src/v1-deprecated/lib/runtime/mcp-client-cache.ts",
+    "upward import: packages/runtime/src/v2/runtime/core/fetch-handler.ts -> packages/runtime/src/v2/runtime/endpoints/single-route-helpers.ts",
+    "upward import: packages/runtime/src/v2/runtime/intelligence-platform/client.ts -> packages/runtime/src/v2/runtime/core/learning.ts",
+    "upward import: packages/runtime/src/v2/runtime/telemetry/telemetry-client.ts -> packages/runtime/src/v2/runtime/core/package-info.ts",
+    "upward import: packages/runtime/src/v2/runtime/core/runtime.ts -> packages/runtime/src/v2/runtime/handlers/shared/sse-keep-alive.ts",
+    "upward import: packages/runtime/src/v2/runtime/core/runtime.ts -> packages/runtime/src/v2/runtime/handlers/shared/thread-access.ts",
+    "upward import: packages/runtime/src/v2/runtime/handlers/handle-run.ts -> packages/runtime/src/v2/runtime/core/runtime.ts",
+    "upward import: packages/runtime/src/v2/runtime/handlers/handle-run.ts -> packages/runtime/src/v2/runtime/core/runtime-error-reporter.ts",
+    "upward import: packages/runtime/src/v2/runtime/handlers/handle-connect.ts -> packages/runtime/src/v2/runtime/core/runtime.ts",
+    "upward import: packages/runtime/src/v2/runtime/handlers/handle-trajectory-connect.ts -> packages/runtime/src/v2/runtime/core/runtime.ts",
+    "upward import: packages/runtime/src/v2/runtime/handlers/handle-stop.ts -> packages/runtime/src/v2/runtime/core/runtime.ts",
+    "upward import: packages/runtime/src/v2/runtime/handlers/get-runtime-info.ts -> packages/runtime/src/v2/runtime/core/learning.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/runtime/src/v2/runtime/intelligence-platform ◀ packages/runtime/src/v2/runtime/telemetry ◀ packages/runtime/src/v2/runtime/handlers ◀ packages/runtime/src/v2/runtime/core ◀ packages/runtime/src/v2/runtime/endpoints ◀ packages/runtime/src/agent ◀ packages/runtime/src/v1-deprecated/lib/runtime ◀ packages/runtime/src/v2/runtime/handlers/shared"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/runtime/src/v1-deprecated/lib <-> packages/runtime/src/v1-deprecated/service-adapters",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/runtime/src/v1-deprecated/lib/observability.ts",
+   "notes": [
+    "upward import: packages/runtime/src/v1-deprecated/lib/observability.ts -> packages/runtime/src/v1-deprecated/service-adapters/events.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/runtime/src/v1-deprecated/lib ◀ packages/runtime/src/v1-deprecated/service-adapters"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/vue/src/v2/components <-> packages/vue/src/v2/generative-ui <-> packages/vue/src/v2/providers",
+   "title": "3 modules import each other; 4 imports go against the layers",
+   "at": "packages/vue/src/v2/generative-ui/chat.ts",
+   "notes": [
+    "upward import: packages/vue/src/v2/generative-ui/chat.ts -> packages/vue/src/v2/providers/useCopilotChatConfiguration.ts",
+    "upward import: packages/vue/src/v2/components/MCPAppsActivityRenderer.ts -> packages/vue/src/v2/providers/useCopilotKit.ts",
+    "upward import: packages/vue/src/v2/components/OpenGenerativeUIRenderer.ts -> packages/vue/src/v2/providers/SandboxFunctionsContext.ts",
+    "upward import: packages/vue/src/v2/components/A2UISurfaceActivityRenderer.vue -> packages/vue/src/v2/providers/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/vue/src/v2/components ◀ packages/vue/src/v2/generative-ui ◀ packages/vue/src/v2/providers"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/vue/src/v2/components/chat <-> packages/vue/src/v2/hooks",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/vue/src/v2/hooks/use-pin-to-send.ts",
+   "notes": [
+    "upward import: packages/vue/src/v2/hooks/use-pin-to-send.ts -> packages/vue/src/v2/components/chat/last-user-message-context.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/vue/src/v2/hooks ◀ packages/vue/src/v2/components/chat"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "showcase/shell-docs/src/components <-> showcase/shell-docs/src/components/ai <-> showcase/shell-docs/src/components/ask <-> showcase/shell-docs/src/components/brand <-> showcase/shell-docs/src/components/docs-mdx <-> showcase/shell-docs/src/components/docs-mdx/prompts <-> showcase/shell-docs/src/components/docs-mdx/showcase <-> showcase/shell-docs/src/components/feedback <-> showcase/shell-docs/src/components/icons <-> showcase/shell-docs/src/components/layout <-> showcase/shell-docs/src/components/stack <-> showcase/shell-docs/src/components/standard-catalog <-> showcase/shell-docs/src/components/telemetry <-> showcase/shell-docs/src/lib <-> showcase/shell-docs/src/lib/telemetry <-> showcase/shell-docs/src/proto",
+   "title": "16 modules import each other; 16 imports go against the layers",
+   "at": "showcase/shell-docs/src/components/framework-picker.tsx",
+   "notes": [
+    "upward import: showcase/shell-docs/src/components/framework-picker.tsx -> showcase/shell-docs/src/proto/data.ts",
+    "upward import: showcase/shell-docs/src/components/ai/docs-layout.tsx -> showcase/shell-docs/src/components/ask/handoff.ts",
+    "upward import: showcase/shell-docs/src/lib/live-docs.ts -> showcase/shell-docs/src/components/docs-mdx/data.ts",
+    "upward import: showcase/shell-docs/src/lib/live-docs.ts -> showcase/shell-docs/src/components/docs-mdx/showcase/framework-gates.tsx",
+    "upward import: showcase/shell-docs/src/lib/catalog-nav.ts -> showcase/shell-docs/src/components/standard-catalog/catalog-reference.ts",
+    "upward import: showcase/shell-docs/src/lib/feedback.ts -> showcase/shell-docs/src/components/feedback/schema.ts",
+    "upward import: showcase/shell-docs/src/lib/telemetry/analytics.ts -> showcase/shell-docs/src/proto/data.ts",
+    "upward import: showcase/shell-docs/src/proto/live-tree.tsx -> showcase/shell-docs/src/components/standard-catalog/catalog-reference.ts",
+    "upward import: showcase/shell-docs/src/proto/live-article.tsx -> showcase/shell-docs/src/components/docs-mdx/showcase/snippet.tsx",
+    "upward import: showcase/shell-docs/src/proto/layout-client.tsx -> showcase/shell-docs/src/components/ai/docs-layout.tsx",
+    "upward import: showcase/shell-docs/src/proto/layout-client.tsx -> showcase/shell-docs/src/components/ai/stack-agents.tsx",
+    "upward import: showcase/shell-docs/src/proto/home-d.tsx -> showcase/shell-docs/src/components/telemetry/homepage.ts"
+   ],
+   "body": [
+    "layers, lowest first: showcase/shell-docs/src/lib ◀ showcase/shell-docs/src/components/brand ◀ showcase/shell-docs/src/components/feedback ◀ showcase/shell-docs/src/components/icons ◀ showcase/shell-docs/src/components/layout ◀ showcase/shell-docs/src/components/stack ◀ showcase/shell-docs/src/lib/telemetry ◀ showcase/shell-docs/src/components/docs-mdx/prompts ◀ showcase/shell-docs/src/components ◀ showcase/shell-docs/src/proto ◀ showcase/shell-docs/src/components/docs-mdx ◀ showcase/shell-docs/src/components/docs-mdx/showcase ◀ showcase/shell-docs/src/components/standard-catalog ◀ showcase/shell-docs/src/components/telemetry ◀ showcase/shell-docs/src/components/ai ◀ showcase/shell-docs/src/components/ask"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "examples/showcases/a2ui/src/components/Desk.tsx#DeskProviders.model",
+   "title": "`model` passes through 3 components that never use it",
+   "at": "examples/showcases/a2ui/src/components/Desk.tsx:194",
+   "notes": [
+    "examples/showcases/a2ui/src/components/Desk.tsx:194: DeskProviders only hands `model` down",
+    "examples/showcases/a2ui/src/components/Desk.tsx:376: Shell only hands `model` down",
+    "examples/showcases/a2ui/src/components/Composer.tsx:74: Composer only hands `model` down"
+   ],
+   "body": [
+    "DeskProviders ━▶ Shell ━▶ Composer ━▶ ModelPicker"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "examples/showcases/a2ui/src/components/Desk.tsx#DeskProviders.setModel",
+   "title": "`setModel` passes through 3 components that never use it",
+   "at": "examples/showcases/a2ui/src/components/Desk.tsx:195",
+   "notes": [
+    "examples/showcases/a2ui/src/components/Desk.tsx:195: DeskProviders only hands `setModel` down",
+    "examples/showcases/a2ui/src/components/Desk.tsx:377: Shell only hands `onModelChange` down",
+    "examples/showcases/a2ui/src/components/Composer.tsx:75: Composer only hands `onModelChange` down"
+   ],
+   "body": [
+    "DeskProviders ━▶ Shell ━▶ Composer ━▶ ModelPicker"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "examples/showcases/deep-agents-finance-erp/src/hooks/use-manage-dashboard.tsx#DashboardManager.result",
+   "title": "`result` passes through 3 components that never use it",
+   "at": "examples/showcases/deep-agents-finance-erp/src/hooks/use-manage-dashboard.tsx:76",
+   "notes": [
+    "examples/showcases/deep-agents-finance-erp/src/hooks/use-manage-dashboard.tsx:76: DashboardManager only hands `result` down",
+    "examples/showcases/deep-agents-finance-erp/src/components/chat/tool-card.tsx:145: CompletedToolCard only hands `result` down",
+    "examples/showcases/deep-agents-finance-erp/src/components/chat/tool-card.tsx:122: ToolCard only hands `result` down"
+   ],
+   "body": [
+    "DashboardManager ━▶ CompletedToolCard ━▶ ToolCard ━▶ SpecializedToolCard"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "examples/showcases/deep-agents-finance-erp/src/hooks/use-navigate-and-filter.tsx#Navigator.result",
+   "title": "`result` passes through 3 components that never use it",
+   "at": "examples/showcases/deep-agents-finance-erp/src/hooks/use-navigate-and-filter.tsx:53",
+   "notes": [
+    "examples/showcases/deep-agents-finance-erp/src/hooks/use-navigate-and-filter.tsx:53: Navigator only hands `result` down",
+    "examples/showcases/deep-agents-finance-erp/src/components/chat/tool-card.tsx:145: CompletedToolCard only hands `result` down",
+    "examples/showcases/deep-agents-finance-erp/src/components/chat/tool-card.tsx:122: ToolCard only hands `result` down"
+   ],
+   "body": [
+    "Navigator ━▶ CompletedToolCard ━▶ ToolCard ━▶ SpecializedToolCard"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "examples/showcases/deep-agents-finance-erp/src/hooks/use-save-dashboard.tsx#LoadHandler.result",
+   "title": "`result` passes through 3 components that never use it",
+   "at": "examples/showcases/deep-agents-finance-erp/src/hooks/use-save-dashboard.tsx:74",
+   "notes": [
+    "examples/showcases/deep-agents-finance-erp/src/hooks/use-save-dashboard.tsx:74: LoadHandler only hands `result` down",
+    "examples/showcases/deep-agents-finance-erp/src/components/chat/tool-card.tsx:145: CompletedToolCard only hands `result` down",
+    "examples/showcases/deep-agents-finance-erp/src/components/chat/tool-card.tsx:122: ToolCard only hands `result` down"
+   ],
+   "body": [
+    "LoadHandler ━▶ CompletedToolCard ━▶ ToolCard ━▶ SpecializedToolCard"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "examples/showcases/deep-agents-finance-erp/src/hooks/use-save-dashboard.tsx#SaveHandler.result",
+   "title": "`result` passes through 3 components that never use it",
+   "at": "examples/showcases/deep-agents-finance-erp/src/hooks/use-save-dashboard.tsx:37",
+   "notes": [
+    "examples/showcases/deep-agents-finance-erp/src/hooks/use-save-dashboard.tsx:37: SaveHandler only hands `result` down",
+    "examples/showcases/deep-agents-finance-erp/src/components/chat/tool-card.tsx:145: CompletedToolCard only hands `result` down",
+    "examples/showcases/deep-agents-finance-erp/src/components/chat/tool-card.tsx:122: ToolCard only hands `result` down"
+   ],
+   "body": [
+    "SaveHandler ━▶ CompletedToolCard ━▶ ToolCard ━▶ SpecializedToolCard"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "examples/showcases/deep-agents-finance-erp/src/hooks/use-update-dashboard.tsx#DashboardUpdater.result",
+   "title": "`result` passes through 3 components that never use it",
+   "at": "examples/showcases/deep-agents-finance-erp/src/hooks/use-update-dashboard.tsx:95",
+   "notes": [
+    "examples/showcases/deep-agents-finance-erp/src/hooks/use-update-dashboard.tsx:95: DashboardUpdater only hands `result` down",
+    "examples/showcases/deep-agents-finance-erp/src/components/chat/tool-card.tsx:145: CompletedToolCard only hands `result` down",
+    "examples/showcases/deep-agents-finance-erp/src/components/chat/tool-card.tsx:122: ToolCard only hands `result` down"
+   ],
+   "body": [
+    "DashboardUpdater ━▶ CompletedToolCard ━▶ ToolCard ━▶ SpecializedToolCard"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/candidates-list.tsx#CandidatesList.baseRoute",
+   "title": "`baseRoute` passes through 5 components that never use it",
+   "at": "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/candidates-list.tsx:260",
+   "notes": [
+    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/candidates-list.tsx:260: CandidatesList only hands `baseRoute` down",
+    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/candidates-list.tsx:183: CandidateItem only hands `baseRoute` down",
+    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/supporting-insights.tsx:139: SupportingInsights only hands `baseRoute` down",
+    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/supporting-insights.tsx:110: SupportingInsight only hands `baseRoute` down",
+    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/supporting-insights.tsx:61: InsightEvidence only hands `baseRoute` down"
+   ],
+   "body": [
+    "CandidatesList ━▶ CandidateItem ━▶ SupportingInsights ━▶ SupportingInsight ━▶ InsightEvidence ━▶ EvidenceBrowser"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/candidates-list.tsx#CandidatesList.loadEvidence",
+   "title": "`loadEvidence` passes through 4 components that never use it",
+   "at": "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/candidates-list.tsx:261",
+   "notes": [
+    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/candidates-list.tsx:261: CandidatesList only hands `loadEvidence` down",
+    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/candidates-list.tsx:190: CandidateItem only hands `loadEvidence` down",
+    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/supporting-insights.tsx:142: SupportingInsights only hands `loadEvidence` down",
+    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/supporting-insights.tsx:112: SupportingInsight only hands `loadEvidence` down"
+   ],
+   "body": [
+    "CandidatesList ━▶ CandidateItem ━▶ SupportingInsights ━▶ SupportingInsight ━▶ InsightEvidence"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/learning-dialogs.tsx#AnalyzeThreadsDialog.returnFocusRef",
+   "title": "`returnFocusRef` passes through 3 components that never use it",
+   "at": "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/learning-dialogs.tsx:374",
+   "notes": [
+    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/learning-dialogs.tsx:374: AnalyzeThreadsDialog only hands `returnFocusRef` down",
+    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/learning-dialogs.tsx:445: AnalyzeThreadsForm only hands `returnFocusRef` down",
+    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/learning-dialogs.tsx:137: LearningDialogFrame only hands `returnFocusRef` down"
+   ],
+   "body": [
+    "AnalyzeThreadsDialog ━▶ AnalyzeThreadsForm ━▶ LearningDialogFrame ━▶ Dialog"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/learning-dialogs.tsx#CreateContainerDialog.returnFocusRef",
+   "title": "`returnFocusRef` passes through 3 components that never use it",
+   "at": "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/learning-dialogs.tsx:178",
+   "notes": [
+    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/learning-dialogs.tsx:178: CreateContainerDialog only hands `returnFocusRef` down",
+    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/learning-dialogs.tsx:293: CreateContainerForm only hands `returnFocusRef` down",
+    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/learning-dialogs.tsx:137: LearningDialogFrame only hands `returnFocusRef` down"
+   ],
+   "body": [
+    "CreateContainerDialog ━▶ CreateContainerForm ━▶ LearningDialogFrame ━▶ Dialog"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/learning-drawers.tsx#SkillDrawer.baseRoute",
+   "title": "`baseRoute` passes through 4 components that never use it",
+   "at": "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/learning-drawers.tsx:446",
+   "notes": [
+    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/learning-drawers.tsx:446: SkillDrawer only hands `baseRoute` down",
+    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/supporting-insights.tsx:139: SupportingInsights only hands `baseRoute` down",
+    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/supporting-insights.tsx:110: SupportingInsight only hands `baseRoute` down",
+    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/supporting-insights.tsx:61: InsightEvidence only hands `baseRoute` down"
+   ],
+   "body": [
+    "SkillDrawer ━▶ SupportingInsights ━▶ SupportingInsight ━▶ InsightEvidence ━▶ EvidenceBrowser"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/learning-drawers.tsx#SkillDrawer.loadEvidence",
+   "title": "`loadEvidence` passes through 3 components that never use it",
+   "at": "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/learning-drawers.tsx:448",
+   "notes": [
+    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/learning-drawers.tsx:448: SkillDrawer only hands `loadEvidence` down",
+    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/supporting-insights.tsx:142: SupportingInsights only hands `loadEvidence` down",
+    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/supporting-insights.tsx:112: SupportingInsight only hands `loadEvidence` down"
+   ],
+   "body": [
+    "SkillDrawer ━▶ SupportingInsights ━▶ SupportingInsight ━▶ InsightEvidence"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "packages/core/src/core/core.ts",
+   "title": "`packages/core/src/core/core.ts` has 36 functions that only pass their arguments on",
+   "at": "packages/core/src/core/core.ts:744",
+   "notes": [
+    "packages/core/src/core/core.ts:744: CopilotKitCore.setRuntimeUrl ━▶ this.agentRegistry.setRuntimeUrl (packages/core/src/core/agent-registry.ts)",
+    "packages/core/src/core/core.ts:765: CopilotKitCore.setRuntimeTransport ━▶ this.agentRegistry.setRuntimeTransport (packages/core/src/core/agent-registry.ts)",
+    "packages/core/src/core/core.ts:1086: CopilotKitCore.setAgents__unsafe_dev_only ━▶ this.agentRegistry.setAgents__unsafe_dev_only (packages/core/src/core/agent-registry.ts)",
+    "packages/core/src/core/core.ts:1090: CopilotKitCore.addAgent__unsafe_dev_only ━▶ this.agentRegistry.addAgent__unsafe_dev_only (packages/core/src/core/agent-registry.ts)",
+    "packages/core/src/core/core.ts:1094: CopilotKitCore.removeAgent__unsafe_dev_only ━▶ this.agentRegistry.removeAgent__unsafe_dev_only (packages/core/src/core/agent-registry.ts)",
+    "packages/core/src/core/core.ts:1117: CopilotKitCore.registerProxiedAgent ━▶ this.agentRegistry.registerProxiedAgent (packages/core/src/core/agent-registry.ts)",
+    "packages/core/src/core/core.ts:1123: CopilotKitCore.getAgent ━▶ this.agentRegistry.getAgent (packages/core/src/core/agent-registry.ts)",
+    "packages/core/src/core/core.ts:1243: CopilotKitCore.emitTrajectoryEvent ━▶ this.learningBridge.emit (packages/core/src/core/learning-bridge.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/angular/src/lib/copilotkit.ts#CopilotKit ~ packages/angular/src/lib/inspector.ts#CopilotInspector",
+   "title": "`CopilotInspector` and `CopilotKit` know each other",
+   "at": "packages/angular/src/lib/inspector.ts:95",
+   "notes": [
+    "packages/angular/src/lib/inspector.ts:95: CopilotInspector uses CopilotKit",
+    "packages/angular/src/lib/copilotkit.ts:98: CopilotKit uses CopilotInspector"
+   ],
+   "body": [
+    "CopilotInspector (packages/angular/src/lib/inspector.ts) ◀━━▶ CopilotKit (packages/angular/src/lib/copilotkit.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/core/src/core/core.ts#CopilotKitCore ~ packages/core/src/core/learning-bridge.ts#LearningBridge",
+   "title": "`LearningBridge` and `CopilotKitCore` know each other",
+   "at": "packages/core/src/core/learning-bridge.ts:136",
+   "notes": [
+    "packages/core/src/core/learning-bridge.ts:136: LearningBridge uses CopilotKitCore",
+    "packages/core/src/core/core.ts:564: CopilotKitCore uses LearningBridge"
+   ],
+   "body": [
+    "LearningBridge (packages/core/src/core/learning-bridge.ts) ◀━━▶ CopilotKitCore (packages/core/src/core/core.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/core/src/core/core.ts#CopilotKitCore ~ packages/core/src/core/suggestion-engine.ts#SuggestionEngine",
+   "title": "`SuggestionEngine` and `CopilotKitCore` know each other",
+   "at": "packages/core/src/core/suggestion-engine.ts:282",
+   "notes": [
+    "packages/core/src/core/suggestion-engine.ts:282: SuggestionEngine uses CopilotKitCore",
+    "packages/core/src/core/core.ts:553: CopilotKitCore uses SuggestionEngine"
+   ],
+   "body": [
+    "SuggestionEngine (packages/core/src/core/suggestion-engine.ts) ◀━━▶ CopilotKitCore (packages/core/src/core/core.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/angular/src/lib/components/chat",
+   "title": "`packages/angular/src/lib/components/chat/` is wide: it holds 44 files and directories, more than 40",
+   "at": "packages/angular/src/lib/components/chat/copilot-chat-assistant-message-buttons.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "showcase/harness/src/probes/scripts",
+   "title": "`showcase/harness/src/probes/scripts/` is wide: it holds 47 files and directories, more than 40",
+   "at": "showcase/harness/src/probes/scripts/_beautiful-chat-shared.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "showcase/integrations/ag2/src/app/demos",
+   "title": "`showcase/integrations/ag2/src/app/demos/` is wide: it holds 42 files and directories, more than 40",
+   "at": "showcase/integrations/ag2/src/app/demos/layout.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "showcase/integrations/agno/src/app/demos",
+   "title": "`showcase/integrations/agno/src/app/demos/` is wide: it holds 42 files and directories, more than 40",
+   "at": "showcase/integrations/agno/src/app/demos/layout.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "showcase/integrations/built-in-agent/src/app/demos",
+   "title": "`showcase/integrations/built-in-agent/src/app/demos/` is wide: it holds 43 files and directories, more than 40",
+   "at": "showcase/integrations/built-in-agent/src/app/demos/layout.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "showcase/integrations/claude-sdk-python/src/app/demos",
+   "title": "`showcase/integrations/claude-sdk-python/src/app/demos/` is wide: it holds 42 files and directories, more than 40",
+   "at": "showcase/integrations/claude-sdk-python/src/app/demos/layout.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "showcase/integrations/claude-sdk-typescript/src/app/demos",
+   "title": "`showcase/integrations/claude-sdk-typescript/src/app/demos/` is wide: it holds 42 files and directories, more than 40",
+   "at": "showcase/integrations/claude-sdk-typescript/src/app/demos/layout.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "showcase/integrations/cloudflare-agents/src/app/demos",
+   "title": "`showcase/integrations/cloudflare-agents/src/app/demos/` is wide: it holds 43 files and directories, more than 40",
+   "at": "showcase/integrations/cloudflare-agents/src/app/demos/layout.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "showcase/integrations/crewai-conversational-flows/src/app/demos",
+   "title": "`showcase/integrations/crewai-conversational-flows/src/app/demos/` is wide: it holds 44 files and directories, more than 40",
+   "at": "showcase/integrations/crewai-conversational-flows/src/app/demos/layout.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "showcase/integrations/crewai-crews/src/app/demos",
+   "title": "`showcase/integrations/crewai-crews/src/app/demos/` is wide: it holds 44 files and directories, more than 40",
+   "at": "showcase/integrations/crewai-crews/src/app/demos/layout.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "showcase/integrations/google-adk/src/app/demos",
+   "title": "`showcase/integrations/google-adk/src/app/demos/` is wide: it holds 41 files and directories, more than 40",
+   "at": "showcase/integrations/google-adk/src/app/demos",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "showcase/integrations/langgraph-fastapi/src/app/demos",
+   "title": "`showcase/integrations/langgraph-fastapi/src/app/demos/` is wide: it holds 43 files and directories, more than 40",
+   "at": "showcase/integrations/langgraph-fastapi/src/app/demos/layout.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "showcase/integrations/langgraph-python/src/app/demos",
+   "title": "`showcase/integrations/langgraph-python/src/app/demos/` is wide: it holds 43 files and directories, more than 40",
+   "at": "showcase/integrations/langgraph-python/src/app/demos/layout.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "showcase/integrations/langgraph-typescript/src/app/demos",
+   "title": "`showcase/integrations/langgraph-typescript/src/app/demos/` is wide: it holds 43 files and directories, more than 40",
+   "at": "showcase/integrations/langgraph-typescript/src/app/demos/layout.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "showcase/integrations/langroid/src/app/demos",
+   "title": "`showcase/integrations/langroid/src/app/demos/` is wide: it holds 42 files and directories, more than 40",
+   "at": "showcase/integrations/langroid/src/app/demos/layout.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "showcase/integrations/llamaindex/src/app/demos",
+   "title": "`showcase/integrations/llamaindex/src/app/demos/` is wide: it holds 42 files and directories, more than 40",
+   "at": "showcase/integrations/llamaindex/src/app/demos/layout.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "showcase/integrations/mastra/src/app/demos",
+   "title": "`showcase/integrations/mastra/src/app/demos/` is wide: it holds 46 files and directories, more than 40",
+   "at": "showcase/integrations/mastra/src/app/demos/layout.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "showcase/integrations/ms-agent-dotnet/src/app/demos",
+   "title": "`showcase/integrations/ms-agent-dotnet/src/app/demos/` is wide: it holds 43 files and directories, more than 40",
+   "at": "showcase/integrations/ms-agent-dotnet/src/app/demos/layout.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "showcase/integrations/ms-agent-harness-dotnet/src/app/demos",
+   "title": "`showcase/integrations/ms-agent-harness-dotnet/src/app/demos/` is wide: it holds 41 files and directories, more than 40",
+   "at": "showcase/integrations/ms-agent-harness-dotnet/src/app/demos/layout.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "showcase/integrations/ms-agent-python/src/app/demos",
+   "title": "`showcase/integrations/ms-agent-python/src/app/demos/` is wide: it holds 42 files and directories, more than 40",
+   "at": "showcase/integrations/ms-agent-python/src/app/demos/layout.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "showcase/integrations/openai-agents-python/src/app/demos",
+   "title": "`showcase/integrations/openai-agents-python/src/app/demos/` is wide: it holds 42 files and directories, more than 40",
+   "at": "showcase/integrations/openai-agents-python/src/app/demos/layout.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "showcase/integrations/pydantic-ai/src/app/demos",
+   "title": "`showcase/integrations/pydantic-ai/src/app/demos/` is wide: it holds 42 files and directories, more than 40",
+   "at": "showcase/integrations/pydantic-ai/src/app/demos/layout.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "showcase/integrations/spring-ai/src/app/demos",
+   "title": "`showcase/integrations/spring-ai/src/app/demos/` is wide: it holds 42 files and directories, more than 40",
+   "at": "showcase/integrations/spring-ai/src/app/demos/layout.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "showcase/integrations/strands-typescript/src/app/demos",
+   "title": "`showcase/integrations/strands-typescript/src/app/demos/` is wide: it holds 43 files and directories, more than 40",
+   "at": "showcase/integrations/strands-typescript/src/app/demos/layout.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "showcase/integrations/strands/src/app/demos",
+   "title": "`showcase/integrations/strands/src/app/demos/` is wide: it holds 43 files and directories, more than 40",
+   "at": "showcase/integrations/strands/src/app/demos/layout.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "showcase/scripts",
+   "title": "`showcase/scripts/` is wide: it holds 71 files and directories, more than 40",
+   "at": "showcase/scripts/advance-latest-tag.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "showcase/shell-dashboard/src/components",
+   "title": "`showcase/shell-dashboard/src/components/` is wide: it holds 44 files and directories, more than 40",
+   "at": "showcase/shell-dashboard/src/components/adaptive-legend.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

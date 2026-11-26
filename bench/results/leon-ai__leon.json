@@ -1,0 +1,472 @@
+{
+ "repo": "leon-ai/leon",
+ "stars": 17723,
+ "sizeKb": 156915,
+ "created": "2019-02-10",
+ "pushed": "2026-11-26",
+ "desc": "🧠 Leon is your open-source personal assistant.",
+ "measuredAt": "2026-11-26T08:39:47.716Z",
+ "commit": "508e96f1b010d109e3a681e91c01810ffb122fe8",
+ "seconds": 13.5,
+ "files": 1170,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "bridges/nodejs/src/sdk/widget.ts#Widget.id",
+   "title": "`Widget.id` is changed outside `Widget`: 1 file in 1 module",
+   "at": "bridges/nodejs/src/sdk/widget.ts:38",
+   "notes": [
+    "skills/native/video_translator_skill/src/actions/download_video.ts:147"
+   ],
+   "body": [
+    "Widget.id ◀━ skills/native/video_translator_skill/src/actions",
+    "kept: actionName, widget, onFetch, wrapperProps, params"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "server/src/core/brain/answer-queue.ts#AnswerQueue.isProcessing",
+   "title": "`AnswerQueue.isProcessing` is changed outside `AnswerQueue`: 1 file in 1 module",
+   "at": "server/src/core/brain/answer-queue.ts:12",
+   "notes": [
+    "server/src/core/brain/brain.ts:198"
+   ],
+   "body": [
+    "AnswerQueue.isProcessing ◀━ server/src/core/brain",
+    "kept: answers"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "server/src/core/brain/brain.ts#Brain.isMuted",
+   "title": "`Brain.isMuted` is changed outside `Brain`: 4 files in 4 modules",
+   "at": "server/src/core/brain/brain.ts:82",
+   "notes": [
+    "server/src/core/http-server/api/run-action/post.ts:73",
+    "server/src/core/http-server/api/fetch-widget/get.ts:60",
+    "server/src/core/http-server/http-plugins/leon-services/controlled-skill-service.ts:244",
+    "server/src/core/socket-server.ts:892"
+   ],
+   "body": [
+    "Brain.isMuted ◀━ server/src/core/http-server/api/run-action, server/src/core/http-server/api/fetch-widget, server/src/core/http-server/http-plugins/leon-services, server/src/core",
+    "kept: skillOutput"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "server/src/core/tts/tts.ts#TTS.speeches",
+   "title": "`TTS.speeches` is changed outside `TTS`: 1 file in 1 module",
+   "at": "server/src/core/tts/tts.ts:31",
+   "notes": [
+    "server/src/core/brain/brain.ts:142"
+   ],
+   "body": [
+    "TTS.speeches ◀━ server/src/core/brain",
+    "kept: lang, em"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "aurora/src/components/button/button.tsx <-> aurora/src/components/button/index.ts <-> aurora/src/components/connection-setup/connection-setup.tsx <-> aurora/src/components/connection-setup/index.ts <-> aurora/src/components/icon-button/icon-button.tsx <-> aurora/src/components/icon-button/index.ts <-> aurora/src/components/input/index.ts <-> aurora/src/components/input/input.tsx <-> aurora/src/components/link/index.ts <-> aurora/src/components/link/link.tsx <-> aurora/src/components/lists/index.ts <-> aurora/src/components/lists/list-header/index.ts <-> aurora/src/components/lists/list-header/list-header.tsx <-> aurora/src/components/lists/list-item/index.ts <-> aurora/src/components/lists/list-item/list-item.tsx <-> aurora/src/components/selects/index.ts <-> aurora/src/components/selects/select/index.ts <-> aurora/src/components/selects/select/select.tsx <-> aurora/src/components/status/index.ts <-> aurora/src/components/status/status.tsx <-> aurora/src/index.ts",
+   "title": "21 files import each other",
+   "at": "aurora/src/components/button/button.tsx",
+   "notes": [
+    "aurora/src/components/button/button.tsx imports aurora/src/index.ts",
+    "aurora/src/index.ts imports aurora/src/components/button/index.ts",
+    "aurora/src/components/button/index.ts imports aurora/src/components/button/button.tsx"
+   ],
+   "body": [
+    "in the cycle: aurora/src/components/button/button.tsx, aurora/src/components/button/index.ts, aurora/src/components/connection-setup/connection-setup.tsx, aurora/src/components/connection-setup/index.ts, aurora/src/components/icon-button/icon-button.tsx, aurora/src/components/icon-button/index.ts, aurora/src/components/input/index.ts, and 14 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "server/src/helpers/date-helper.ts <-> server/src/helpers/log-helper.ts",
+   "title": "2 files import each other",
+   "at": "server/src/helpers/date-helper.ts",
+   "notes": [
+    "server/src/helpers/date-helper.ts imports server/src/helpers/log-helper.ts",
+    "server/src/helpers/log-helper.ts imports server/src/helpers/date-helper.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "server/src/helpers/runtime-helper.ts <-> server/src/helpers/system-helper.ts",
+   "title": "2 files import each other",
+   "at": "server/src/helpers/runtime-helper.ts",
+   "notes": [
+    "server/src/helpers/runtime-helper.ts imports server/src/helpers/system-helper.ts",
+    "server/src/helpers/system-helper.ts imports server/src/helpers/runtime-helper.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "aurora/preview/App.tsx",
+   "title": "`aurora/preview/App.tsx` is long: it has 1823 lines, more than 1500",
+   "at": "aurora/preview/App.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "bridges/nodejs/src/sdk/base-tool.ts",
+   "title": "`bridges/nodejs/src/sdk/base-tool.ts` is long: it has 1699 lines, more than 1500",
+   "at": "bridges/nodejs/src/sdk/base-tool.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/core/context-manager/context-probe-helper.ts",
+   "title": "`server/src/core/context-manager/context-probe-helper.ts` is long: it has 1564 lines, more than 1500",
+   "at": "server/src/core/context-manager/context-probe-helper.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/core/llm-manager/llm-duties/react-llm-duty.ts",
+   "title": "`server/src/core/llm-manager/llm-duties/react-llm-duty.ts` is long: it has 2691 lines, more than 1500",
+   "at": "server/src/core/llm-manager/llm-duties/react-llm-duty.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/core/llm-manager/llm-duties/react-llm-duty/agent-loop.ts",
+   "title": "`server/src/core/llm-manager/llm-duties/react-llm-duty/agent-loop.ts` is long: it has 2871 lines, more than 1500",
+   "at": "server/src/core/llm-manager/llm-duties/react-llm-duty/agent-loop.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/core/llm-manager/llm-providers/ai-sdk-remote-llm-provider.ts",
+   "title": "`server/src/core/llm-manager/llm-providers/ai-sdk-remote-llm-provider.ts` is long: it has 2323 lines, more than 1500",
+   "at": "server/src/core/llm-manager/llm-providers/ai-sdk-remote-llm-provider.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/core/memory-manager/memory-manager.ts",
+   "title": "`server/src/core/memory-manager/memory-manager.ts` is long: it has 2279 lines, more than 1500",
+   "at": "server/src/core/memory-manager/memory-manager.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/core/pulse-manager/pulse-manager.ts",
+   "title": "`server/src/core/pulse-manager/pulse-manager.ts` is long: it has 1936 lines, more than 1500",
+   "at": "server/src/core/pulse-manager/pulse-manager.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "tools/computer_use/cua/src/nodejs/lib/cua-runtime.ts",
+   "title": "`tools/computer_use/cua/src/nodejs/lib/cua-runtime.ts` is long: it has 1845 lines, more than 1500",
+   "at": "tools/computer_use/cua/src/nodejs/lib/cua-runtime.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "tools/structured_knowledge/memory/src/nodejs/memory-tool.ts",
+   "title": "`tools/structured_knowledge/memory/src/nodejs/memory-tool.ts` is long: it has 1539 lines, more than 1500",
+   "at": "tools/structured_knowledge/memory/src/nodejs/memory-tool.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/web/src/components/activity-details <-> apps/web/src/components/tool-call",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/web/src/components/activity-details/activity-details-provider.tsx",
+   "notes": [
+    "upward import: apps/web/src/components/activity-details/activity-details-provider.tsx -> apps/web/src/components/tool-call/tool-details-dialog.tsx"
+   ],
+   "body": [
+    "layers, lowest first: apps/web/src/components/activity-details ◀ apps/web/src/components/tool-call"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/web/src/components/aurora-answer <-> apps/web/src/components/file-path <-> apps/web/src/components/markdown-content <-> apps/web/src/components/request-feedback <-> apps/web/src/components/visual-layout <-> apps/web/src/data",
+   "title": "6 modules import each other; 2 imports go against the layers",
+   "at": "apps/web/src/data/profile.tsx",
+   "notes": [
+    "upward import: apps/web/src/data/profile.tsx -> apps/web/src/components/request-feedback/request-feedback.tsx",
+    "upward import: apps/web/src/data/conversation-queries.ts -> apps/web/src/components/aurora-answer/preload.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/web/src/data ◀ apps/web/src/components/file-path ◀ apps/web/src/components/request-feedback ◀ apps/web/src/components/visual-layout ◀ apps/web/src/components/markdown-content ◀ apps/web/src/components/aurora-answer"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "bridges/nodejs/src/sdk <-> scripts/generate <-> scripts/setup <-> scripts/setup/migrations <-> server/src <-> server/src/core/ambient <-> server/src/core/artifacts <-> server/src/core/aurora <-> server/src/core/brain <-> server/src/core/catalog <-> server/src/core/config-states <-> server/src/core/connections <-> server/src/core/context-manager <-> server/src/core/experience-manager <-> server/src/core/fyi <-> server/src/core/http-server <-> server/src/core/http-server/http-plugins/leon-services <-> server/src/core/insights <-> server/src/core/llm-manager <-> server/src/core/llm-manager/llm-accounts <-> server/src/core/llm-manager/llm-duties <-> server/src/core/llm-manager/llm-duties/react-llm-duty <-> server/src/core/llm-manager/llm-provider <-> server/src/core/llm-manager/llm-providers <-> server/src/core/llm-manager/llm-usage <-> server/src/core/memory-manager <-> server/src/core/nlp/nlu <-> server/src/core/ota <-> server/src/core/owner-attachments <-> server/src/core/profile-runtime <-> server/src/core/satellite <-> server/src/core/session-manager <-> server/src/core/telemetry <-> server/src/core/tool-manager <-> server/src/core/tool-manager/catalog <-> server/src/core/tool-manager/mcp <-> server/src/core/turn-lifecycle <-> server/src/helpers <-> server/src/schemas <-> tools/computer_use/cua/src/nodejs/lib",
+   "title": "40 modules import each other; 46 imports go against the layers",
+   "at": "server/src/distribution-setup.ts",
+   "notes": [
+    "upward import: server/src/distribution-setup.ts -> scripts/setup/setup-profile.js",
+    "upward import: server/src/core/artifacts/artifact-service.ts -> server/src/core/http-server/http-plugins/leon-services/agent-event-channel.ts",
+    "upward import: server/src/core/aurora/answer-presentation.ts -> server/src/core/http-server/http-plugins/leon-services/agent-event-channel.ts",
+    "upward import: server/src/core/aurora/agent-ui-tools.ts -> server/src/core/llm-manager/llm-duties/react-llm-duty/agent-utils.ts",
+    "upward import: server/src/core/brain/brain.ts -> server/src/core/http-server/http-plugins/leon-services/agent-event-channel.ts",
+    "upward import: server/src/core/connections/connection-catalog.ts -> server/src/core/tool-manager/tool-settings.ts",
+    "upward import: server/src/core/connections/catalog-setup.ts -> server/src/core/tool-manager/catalog/catalog.ts",
+    "upward import: server/src/core/llm-manager/turn-timing.ts -> server/src/core/telemetry/report-contract.ts",
+    "upward import: server/src/core/llm-manager/persona.ts -> server/src/core/context-manager/owner-profile.ts",
+    "upward import: server/src/core/llm-manager/persona.ts -> server/src/core/ambient/ambient-conditions-manager.ts",
+    "upward import: server/src/core/llm-manager/llm-duties/react-llm-duty.ts -> server/src/core/turn-lifecycle/post-turn.ts",
+    "upward import: server/src/core/llm-manager/llm-duties/react-llm-duty.ts -> server/src/core/experience-manager/experience-manager.ts"
+   ],
+   "body": [
+    "layers, lowest first: server/src/helpers ◀ server/src/core/profile-runtime ◀ server/src/core/ota ◀ server/src/core/llm-manager ◀ server/src/core/session-manager ◀ server/src/core/config-states ◀ server/src/core/satellite ◀ server/src/core/context-manager ◀ server/src ◀ bridges/nodejs/src/sdk ◀ scripts/generate ◀ tools/computer_use/cua/src/nodejs/lib ◀ server/src/core/llm-manager/llm-usage ◀ scripts/setup/migrations ◀ server/src/core/insights ◀ server/src/core/llm-manager/llm-provider ◀ server/src/core/fyi ◀ server/src/core/telemetry ◀ server/src/core/connections ◀ server/src/core/artifacts ◀ server/src/core/owner-attachments ◀ server/src/core/aurora ◀ server/src/core/tool-manager/mcp ◀ server/src/schemas ◀ server/src/core/catalog ◀ server/src/core/tool-manager ◀ server/src/core/memory-manager ◀ server/src/core/tool-manager/catalog ◀ server/src/core/llm-manager/llm-duties ◀ server/src/core/turn-lifecycle ◀ server/src/core/llm-manager/llm-duties/react-llm-duty ◀ server/src/core/experience-manager ◀ server/src/core/brain ◀ server/src/core/nlp/nlu ◀ server/src/core/http-server/http-plugins/leon-services ◀ server/src/core/llm-manager/llm-accounts ◀ server/src/core/llm-manager/llm-providers ◀ scripts/setup ◀ server/src/core/ambient ◀ server/src/core/http-server"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "server/src/core/asr/asr-provider.ts#ASRProvider ~ server/src/core/asr/asr.ts#ASR",
+   "title": "`ASRProvider` and `ASR` know each other",
+   "at": "server/src/core/asr/asr-provider.ts:141",
+   "notes": [
+    "server/src/core/asr/asr-provider.ts:141: ASRProvider uses ASR",
+    "server/src/core/asr/asr.ts:58: ASR uses ASRProvider"
+   ],
+   "body": [
+    "ASRProvider (server/src/core/asr/asr-provider.ts) ◀━━▶ ASR (server/src/core/asr/asr.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "server/src/core/asr/asr-provider.ts#ASRProvider ~ server/src/core/socket-server.ts#SocketServer",
+   "title": "`SocketServer` and `ASRProvider` know each other",
+   "at": "server/src/core/socket-server.ts:1054",
+   "notes": [
+    "server/src/core/socket-server.ts:1054: SocketServer uses ASRProvider",
+    "server/src/core/asr/asr-provider.ts:128: ASRProvider uses SocketServer"
+   ],
+   "body": [
+    "SocketServer (server/src/core/socket-server.ts) ◀━━▶ ASRProvider (server/src/core/asr/asr-provider.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "server/src/core/brain/brain.ts#Brain ~ server/src/core/brain/dialog-action-skill-handler.ts#DialogActionSkillHandler",
+   "title": "`DialogActionSkillHandler` and `Brain` know each other",
+   "at": "server/src/core/brain/dialog-action-skill-handler.ts:55",
+   "notes": [
+    "server/src/core/brain/dialog-action-skill-handler.ts:55: DialogActionSkillHandler uses Brain",
+    "server/src/core/brain/brain.ts:589: Brain uses DialogActionSkillHandler"
+   ],
+   "body": [
+    "DialogActionSkillHandler (server/src/core/brain/dialog-action-skill-handler.ts) ◀━━▶ Brain (server/src/core/brain/brain.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "server/src/core/brain/brain.ts#Brain ~ server/src/core/brain/logic-action-skill-handler.ts#LogicActionSkillHandler",
+   "title": "`LogicActionSkillHandler` and `Brain` know each other",
+   "at": "server/src/core/brain/logic-action-skill-handler.ts:62",
+   "notes": [
+    "server/src/core/brain/logic-action-skill-handler.ts:62: LogicActionSkillHandler uses Brain",
+    "server/src/core/brain/brain.ts:584: Brain uses LogicActionSkillHandler"
+   ],
+   "body": [
+    "LogicActionSkillHandler (server/src/core/brain/logic-action-skill-handler.ts) ◀━━▶ Brain (server/src/core/brain/brain.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "server/src/core/brain/brain.ts#Brain ~ server/src/core/nlp/nlu/nlu.ts#NLU",
+   "title": "`NLU` and `Brain` know each other",
+   "at": "server/src/core/nlp/nlu/nlu.ts:260",
+   "notes": [
+    "server/src/core/nlp/nlu/nlu.ts:260: NLU uses Brain",
+    "server/src/core/brain/brain.ts:236: Brain uses NLU"
+   ],
+   "body": [
+    "NLU (server/src/core/nlp/nlu/nlu.ts) ◀━━▶ Brain (server/src/core/brain/brain.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "server/src/core/brain/brain.ts#Brain ~ server/src/core/socket-server.ts#SocketServer",
+   "title": "`SocketServer` and `Brain` know each other",
+   "at": "server/src/core/socket-server.ts:891",
+   "notes": [
+    "server/src/core/socket-server.ts:891: SocketServer uses Brain",
+    "server/src/core/brain/brain.ts:140: Brain uses SocketServer"
+   ],
+   "body": [
+    "SocketServer (server/src/core/socket-server.ts) ◀━━▶ Brain (server/src/core/brain/brain.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "server/src/core/brain/brain.ts#Brain ~ server/src/core/tts/tts.ts#TTS",
+   "title": "`TTS` and `Brain` know each other",
+   "at": "server/src/core/tts/tts.ts:113",
+   "notes": [
+    "server/src/core/tts/tts.ts:113: TTS uses Brain",
+    "server/src/core/brain/brain.ts:142: Brain uses TTS"
+   ],
+   "body": [
+    "TTS (server/src/core/tts/tts.ts) ◀━━▶ Brain (server/src/core/brain/brain.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "server/src/core/llm-manager/persona.ts#Persona ~ server/src/core/socket-server.ts#SocketServer",
+   "title": "`SocketServer` and `Persona` know each other",
+   "at": "server/src/core/socket-server.ts:243",
+   "notes": [
+    "server/src/core/socket-server.ts:243: SocketServer uses Persona",
+    "server/src/core/llm-manager/persona.ts:366: Persona uses SocketServer"
+   ],
+   "body": [
+    "SocketServer (server/src/core/socket-server.ts) ◀━━▶ Persona (server/src/core/llm-manager/persona.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "server/src/core/nlp/nlu/nlu-process-result-updater.ts#NLUProcessResultUpdater ~ server/src/core/nlp/nlu/nlu.ts#NLU",
+   "title": "`NLUProcessResultUpdater` and `NLU` know each other",
+   "at": "server/src/core/nlp/nlu/nlu-process-result-updater.ts:59",
+   "notes": [
+    "server/src/core/nlp/nlu/nlu-process-result-updater.ts:59: NLUProcessResultUpdater uses NLU",
+    "server/src/core/nlp/nlu/nlu.ts:258: NLU uses NLUProcessResultUpdater"
+   ],
+   "body": [
+    "NLUProcessResultUpdater (server/src/core/nlp/nlu/nlu-process-result-updater.ts) ◀━━▶ NLU (server/src/core/nlp/nlu/nlu.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "server/src/core/nlp/nlu/nlu.ts#NLU ~ server/src/core/socket-server.ts#SocketServer",
+   "title": "`SocketServer` and `NLU` know each other",
+   "at": "server/src/core/socket-server.ts:894",
+   "notes": [
+    "server/src/core/socket-server.ts:894: SocketServer uses NLU",
+    "server/src/core/nlp/nlu/nlu.ts:288: NLU uses SocketServer"
+   ],
+   "body": [
+    "SocketServer (server/src/core/socket-server.ts) ◀━━▶ NLU (server/src/core/nlp/nlu/nlu.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "server/src/core/socket-server.ts#SocketServer ~ server/src/core/tts/tts.ts#TTS",
+   "title": "`SocketServer` and `TTS` know each other",
+   "at": "server/src/core/socket-server.ts:1059",
+   "notes": [
+    "server/src/core/socket-server.ts:1059: SocketServer uses TTS",
+    "server/src/core/tts/tts.ts:130: TTS uses SocketServer"
+   ],
+   "body": [
+    "SocketServer (server/src/core/socket-server.ts) ◀━━▶ TTS (server/src/core/tts/tts.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "server/src/core/tool-manager/mcp/manager.ts#MCPManager ~ server/src/core/tool-manager/toolkit-registry.ts#ToolkitRegistry",
+   "title": "`MCPManager` and `ToolkitRegistry` know each other",
+   "at": "server/src/core/tool-manager/mcp/manager.ts:111",
+   "notes": [
+    "server/src/core/tool-manager/mcp/manager.ts:111: MCPManager uses ToolkitRegistry",
+    "server/src/core/tool-manager/toolkit-registry.ts:489: ToolkitRegistry uses MCPManager"
+   ],
+   "body": [
+    "MCPManager (server/src/core/tool-manager/mcp/manager.ts) ◀━━▶ ToolkitRegistry (server/src/core/tool-manager/toolkit-registry.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "server/src/core/tts/synthesizers/local-synthesizer.ts#LocalSynthesizer ~ server/src/core/tts/tts.ts#TTS",
+   "title": "`LocalSynthesizer` and `TTS` know each other",
+   "at": "server/src/core/tts/synthesizers/local-synthesizer.ts:61",
+   "notes": [
+    "server/src/core/tts/synthesizers/local-synthesizer.ts:61: LocalSynthesizer uses TTS",
+    "server/src/core/tts/tts.ts:115: TTS uses LocalSynthesizer"
+   ],
+   "body": [
+    "LocalSynthesizer (server/src/core/tts/synthesizers/local-synthesizer.ts) ◀━━▶ TTS (server/src/core/tts/tts.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "server/src/helpers/date-helper.ts#DateHelper ~ server/src/helpers/log-helper.ts#LogHelper",
+   "title": "`DateHelper` and `LogHelper` know each other",
+   "at": "server/src/helpers/date-helper.ts:51",
+   "notes": [
+    "server/src/helpers/date-helper.ts:51: DateHelper uses LogHelper",
+    "server/src/helpers/log-helper.ts:42: LogHelper uses DateHelper"
+   ],
+   "body": [
+    "DateHelper (server/src/helpers/date-helper.ts) ◀━━▶ LogHelper (server/src/helpers/log-helper.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "server/src/helpers/runtime-helper.ts#RuntimeHelper ~ server/src/helpers/system-helper.ts#SystemHelper",
+   "title": "`SystemHelper` and `RuntimeHelper` know each other",
+   "at": "server/src/helpers/system-helper.ts:99",
+   "notes": [
+    "server/src/helpers/system-helper.ts:99: SystemHelper uses RuntimeHelper",
+    "server/src/helpers/runtime-helper.ts:106: RuntimeHelper uses SystemHelper"
+   ],
+   "body": [
+    "SystemHelper (server/src/helpers/system-helper.ts) ◀━━▶ RuntimeHelper (server/src/helpers/runtime-helper.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/web/src/components",
+   "title": "`apps/web/src/components/` is wide: it holds 59 files and directories, more than 40",
+   "at": "apps/web/src/components",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

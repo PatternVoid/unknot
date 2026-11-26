@@ -1,0 +1,1967 @@
+{
+ "repo": "kortix-ai/CompanyOS",
+ "stars": 20803,
+ "sizeKb": 1121218,
+ "created": "2024-10-05",
+ "pushed": "2026-11-26",
+ "desc": "Kortix CompanyOS – the open-source operating system for the AI-native company. Connect every data source, orchestrate agents, and keep their",
+ "measuredAt": "2026-11-26T08:37:47.028Z",
+ "commit": "bdaaa4f276037e18c24245f86a5e2dc58c305bd5",
+ "seconds": 69.2,
+ "files": 7389,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "apps/chrome-extension/src/background/attachment.ts#Attachment.groupId",
+   "title": "`Attachment.groupId` is changed outside `Attachment`: 1 file in 1 module",
+   "at": "apps/chrome-extension/src/background/attachment.ts:34",
+   "notes": [
+    "apps/chrome-extension/src/background/hub.ts:183"
+   ],
+   "body": [
+    "Attachment.groupId ◀━ apps/chrome-extension/src/background",
+    "also changed outside: touched",
+    "kept: activeTab, paused, scope, rec"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "apps/chrome-extension/src/background/attachment.ts#Attachment.touched",
+   "title": "`Attachment.touched` is changed outside `Attachment`: 1 file in 1 module",
+   "at": "apps/chrome-extension/src/background/attachment.ts:37",
+   "notes": [
+    "apps/chrome-extension/src/background/hub.ts:177"
+   ],
+   "body": [
+    "Attachment.touched ◀━ apps/chrome-extension/src/background",
+    "also changed outside: groupId",
+    "kept: activeTab, paused, scope, rec"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "apps/chrome-extension/src/background/hub.ts#Hub.offline",
+   "title": "`Hub.offline` is changed outside `Hub`: 1 file in 1 module",
+   "at": "apps/chrome-extension/src/background/hub.ts:16",
+   "notes": [
+    "apps/chrome-extension/src/background/index.ts:23"
+   ],
+   "body": [
+    "Hub.offline ◀━ apps/chrome-extension/src/background",
+    "kept: chrome"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/api/src/channels/approval-card-relay.ts <-> apps/api/src/channels/core/approval-decision.ts <-> apps/api/src/channels/slack/approval-card.ts",
+   "title": "3 files import each other",
+   "at": "apps/api/src/channels/approval-card-relay.ts",
+   "notes": [
+    "apps/api/src/channels/approval-card-relay.ts imports apps/api/src/channels/slack/approval-card.ts",
+    "apps/api/src/channels/slack/approval-card.ts imports apps/api/src/channels/core/approval-decision.ts",
+    "apps/api/src/channels/core/approval-decision.ts imports apps/api/src/channels/approval-card-relay.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/api/src/connectors/approval-enrichers.ts <-> apps/api/src/connectors/gateway.ts",
+   "title": "2 files import each other",
+   "at": "apps/api/src/connectors/approval-enrichers.ts",
+   "notes": [
+    "apps/api/src/connectors/approval-enrichers.ts imports apps/api/src/connectors/gateway.ts",
+    "apps/api/src/connectors/gateway.ts imports apps/api/src/connectors/approval-enrichers.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/api/src/connectors/channel-discord-scope.ts <-> apps/api/src/connectors/channel-write-scope.ts",
+   "title": "2 files import each other",
+   "at": "apps/api/src/connectors/channel-discord-scope.ts",
+   "notes": [
+    "apps/api/src/connectors/channel-discord-scope.ts imports apps/api/src/connectors/channel-write-scope.ts",
+    "apps/api/src/connectors/channel-write-scope.ts imports apps/api/src/connectors/channel-discord-scope.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/api/src/connectors/db-deps-principal.ts <-> apps/api/src/connectors/http-principal.ts",
+   "title": "2 files import each other",
+   "at": "apps/api/src/connectors/db-deps-principal.ts",
+   "notes": [
+    "apps/api/src/connectors/db-deps-principal.ts imports apps/api/src/connectors/http-principal.ts",
+    "apps/api/src/connectors/http-principal.ts imports apps/api/src/connectors/db-deps-principal.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/api/src/feature-flags/gate.ts <-> apps/api/src/feature-flags/http-gate.ts",
+   "title": "2 files import each other",
+   "at": "apps/api/src/feature-flags/gate.ts",
+   "notes": [
+    "apps/api/src/feature-flags/gate.ts imports apps/api/src/feature-flags/http-gate.ts",
+    "apps/api/src/feature-flags/http-gate.ts imports apps/api/src/feature-flags/gate.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/api/src/middleware/auth-combined.ts <-> apps/api/src/middleware/auth.ts",
+   "title": "2 files import each other",
+   "at": "apps/api/src/middleware/auth-combined.ts",
+   "notes": [
+    "apps/api/src/middleware/auth-combined.ts imports apps/api/src/middleware/auth.ts",
+    "apps/api/src/middleware/auth.ts imports apps/api/src/middleware/auth-combined.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/api/src/projects/agents.ts <-> apps/api/src/projects/agents/grants.ts <-> apps/api/src/projects/agents/parse.ts <-> apps/api/src/projects/git.ts <-> apps/api/src/projects/git/config.ts <-> apps/api/src/projects/lib/agent-config-v2.ts <-> apps/api/src/projects/manifest-io.ts <-> apps/api/src/projects/trigger-entry.ts <-> apps/api/src/projects/triggers.ts",
+   "title": "9 files import each other",
+   "at": "apps/api/src/projects/git.ts",
+   "notes": [
+    "apps/api/src/projects/git.ts imports apps/api/src/projects/git/config.ts",
+    "apps/api/src/projects/git/config.ts imports apps/api/src/projects/manifest-io.ts",
+    "apps/api/src/projects/manifest-io.ts imports apps/api/src/projects/git.ts"
+   ],
+   "body": [
+    "in the cycle: apps/api/src/projects/agents.ts, apps/api/src/projects/agents/grants.ts, apps/api/src/projects/agents/parse.ts, apps/api/src/projects/git.ts, apps/api/src/projects/git/config.ts, apps/api/src/projects/lib/agent-config-v2.ts, apps/api/src/projects/manifest-io.ts, and 2 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/api/src/projects/lib/agent-access.ts <-> apps/api/src/projects/lib/http-agent-access.ts",
+   "title": "2 files import each other",
+   "at": "apps/api/src/projects/lib/agent-access.ts",
+   "notes": [
+    "apps/api/src/projects/lib/agent-access.ts imports apps/api/src/projects/lib/http-agent-access.ts",
+    "apps/api/src/projects/lib/http-agent-access.ts imports apps/api/src/projects/lib/agent-access.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/api/src/projects/lib/connection-mutation.ts <-> apps/api/src/projects/lib/http-connection-mutation.ts",
+   "title": "2 files import each other",
+   "at": "apps/api/src/projects/lib/connection-mutation.ts",
+   "notes": [
+    "apps/api/src/projects/lib/connection-mutation.ts imports apps/api/src/projects/lib/http-connection-mutation.ts",
+    "apps/api/src/projects/lib/http-connection-mutation.ts imports apps/api/src/projects/lib/connection-mutation.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/api/src/projects/lib/git.ts <-> apps/api/src/projects/lib/serializers.ts",
+   "title": "2 files import each other",
+   "at": "apps/api/src/projects/lib/git.ts",
+   "notes": [
+    "apps/api/src/projects/lib/git.ts imports apps/api/src/projects/lib/serializers.ts",
+    "apps/api/src/projects/lib/serializers.ts imports apps/api/src/projects/lib/git.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/api/src/projects/lib/http-personal-resources.ts <-> apps/api/src/projects/lib/personal-resources.ts",
+   "title": "2 files import each other",
+   "at": "apps/api/src/projects/lib/http-personal-resources.ts",
+   "notes": [
+    "apps/api/src/projects/lib/http-personal-resources.ts imports apps/api/src/projects/lib/personal-resources.ts",
+    "apps/api/src/projects/lib/personal-resources.ts imports apps/api/src/projects/lib/http-personal-resources.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/api/src/projects/reaping/archived-box-removal.ts <-> apps/api/src/projects/reaping/sandbox-state-sync.ts <-> apps/api/src/projects/runtime-identity.ts",
+   "title": "3 files import each other",
+   "at": "apps/api/src/projects/reaping/archived-box-removal.ts",
+   "notes": [
+    "apps/api/src/projects/reaping/archived-box-removal.ts imports apps/api/src/projects/reaping/sandbox-state-sync.ts",
+    "apps/api/src/projects/reaping/sandbox-state-sync.ts imports apps/api/src/projects/runtime-identity.ts",
+    "apps/api/src/projects/runtime-identity.ts imports apps/api/src/projects/reaping/archived-box-removal.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/api/src/snapshots/builder.ts <-> apps/api/src/snapshots/template-prebuilds.ts",
+   "title": "2 files import each other",
+   "at": "apps/api/src/snapshots/builder.ts",
+   "notes": [
+    "apps/api/src/snapshots/builder.ts imports apps/api/src/snapshots/template-prebuilds.ts",
+    "apps/api/src/snapshots/template-prebuilds.ts imports apps/api/src/snapshots/builder.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/cli/src/commands/sessions-chat.ts <-> apps/cli/src/commands/sessions-files.ts <-> apps/cli/src/commands/sessions-queue.ts",
+   "title": "3 files import each other",
+   "at": "apps/cli/src/commands/sessions-chat.ts",
+   "notes": [
+    "apps/cli/src/commands/sessions-chat.ts imports apps/cli/src/commands/sessions-queue.ts",
+    "apps/cli/src/commands/sessions-queue.ts imports apps/cli/src/commands/sessions-files.ts",
+    "apps/cli/src/commands/sessions-files.ts imports apps/cli/src/commands/sessions-chat.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/kortix-sandbox-agent-server/src/harness/harness.ts <-> apps/kortix-sandbox-agent-server/src/harness/pi/config-release.ts <-> apps/kortix-sandbox-agent-server/src/harness/pi/control.ts <-> apps/kortix-sandbox-agent-server/src/harness/pi/program.ts <-> apps/kortix-sandbox-agent-server/src/harness/pi/runtime.ts <-> apps/kortix-sandbox-agent-server/src/harness/pi/service.ts <-> apps/kortix-sandbox-agent-server/src/harness/pi/session-log-restore.ts <-> apps/kortix-sandbox-agent-server/src/harness/pi/session-log.ts <-> apps/kortix-sandbox-agent-server/src/harness/pi/surface.ts <-> apps/kortix-sandbox-agent-server/src/harness/pi/transient-retry.ts <-> apps/kortix-sandbox-agent-server/src/harness/pi/turns.ts <-> apps/kortix-sandbox-agent-server/src/harness/shared/agent-env-file.ts",
+   "title": "12 files import each other",
+   "at": "apps/kortix-sandbox-agent-server/src/harness/pi/session-log-restore.ts",
+   "notes": [
+    "apps/kortix-sandbox-agent-server/src/harness/pi/session-log-restore.ts imports apps/kortix-sandbox-agent-server/src/harness/pi/session-log.ts",
+    "apps/kortix-sandbox-agent-server/src/harness/pi/session-log.ts imports apps/kortix-sandbox-agent-server/src/harness/pi/session-log-restore.ts"
+   ],
+   "body": [
+    "in the cycle: apps/kortix-sandbox-agent-server/src/harness/harness.ts, apps/kortix-sandbox-agent-server/src/harness/pi/config-release.ts, apps/kortix-sandbox-agent-server/src/harness/pi/control.ts, apps/kortix-sandbox-agent-server/src/harness/pi/program.ts, apps/kortix-sandbox-agent-server/src/harness/pi/runtime.ts, apps/kortix-sandbox-agent-server/src/harness/pi/service.ts, apps/kortix-sandbox-agent-server/src/harness/pi/session-log-restore.ts, and 5 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/kortix-sandbox-agent-server/src/services/runtime-assets/runtime-assets-cli.ts <-> apps/kortix-sandbox-agent-server/src/services/runtime-assets/runtime-assets-download.ts <-> apps/kortix-sandbox-agent-server/src/services/runtime-assets/runtime-assets.ts",
+   "title": "3 files import each other",
+   "at": "apps/kortix-sandbox-agent-server/src/services/runtime-assets/runtime-assets-cli.ts",
+   "notes": [
+    "apps/kortix-sandbox-agent-server/src/services/runtime-assets/runtime-assets-cli.ts imports apps/kortix-sandbox-agent-server/src/services/runtime-assets/runtime-assets.ts",
+    "apps/kortix-sandbox-agent-server/src/services/runtime-assets/runtime-assets.ts imports apps/kortix-sandbox-agent-server/src/services/runtime-assets/runtime-assets-cli.ts"
+   ],
+   "body": [
+    "in the cycle: apps/kortix-sandbox-agent-server/src/services/runtime-assets/runtime-assets-cli.ts, apps/kortix-sandbox-agent-server/src/services/runtime-assets/runtime-assets-download.ts, apps/kortix-sandbox-agent-server/src/services/runtime-assets/runtime-assets.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/llm-gateway/src/routes.ts <-> apps/llm-gateway/src/server.ts",
+   "title": "2 files import each other",
+   "at": "apps/llm-gateway/src/routes.ts",
+   "notes": [
+    "apps/llm-gateway/src/routes.ts imports apps/llm-gateway/src/server.ts",
+    "apps/llm-gateway/src/server.ts imports apps/llm-gateway/src/routes.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/tui/src/features/agents/keys.ts <-> apps/tui/src/features/approvals/keys.ts <-> apps/tui/src/features/apps/keys.ts <-> apps/tui/src/features/artifacts/keys.ts <-> apps/tui/src/features/audit/keys.ts <-> apps/tui/src/features/connectors/keys.ts <-> apps/tui/src/features/customize/keys.ts <-> apps/tui/src/features/drive/keys.ts <-> apps/tui/src/features/files/keys.ts <-> apps/tui/src/features/goals/keys.ts <-> apps/tui/src/features/inbox/keys.ts <-> apps/tui/src/features/links/keys.ts <-> apps/tui/src/features/loops/keys.ts <-> apps/tui/src/features/memory/keys.ts <-> apps/tui/src/features/ports/keys.ts <-> apps/tui/src/features/providers/keys.ts <-> apps/tui/src/features/repo/keys.ts <-> apps/tui/src/features/review/keys.ts <-> apps/tui/src/features/session/composer/keys.ts <-> apps/tui/src/features/session/transcript/keys.ts <-> apps/tui/src/features/sidebar/keys.ts <-> apps/tui/src/features/spaces/keys.ts <-> apps/tui/src/features/terminal/keys.ts <-> apps/tui/src/keymap.ts",
+   "title": "24 files import each other",
+   "at": "apps/tui/src/features/agents/keys.ts",
+   "notes": [
+    "apps/tui/src/features/agents/keys.ts imports apps/tui/src/keymap.ts",
+    "apps/tui/src/keymap.ts imports apps/tui/src/features/agents/keys.ts"
+   ],
+   "body": [
+    "in the cycle: apps/tui/src/features/agents/keys.ts, apps/tui/src/features/approvals/keys.ts, apps/tui/src/features/apps/keys.ts, apps/tui/src/features/artifacts/keys.ts, apps/tui/src/features/audit/keys.ts, apps/tui/src/features/connectors/keys.ts, apps/tui/src/features/customize/keys.ts, and 17 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/manifest-schema/src/index.ts <-> packages/manifest-schema/src/index.v2.ts <-> packages/manifest-schema/src/index.v3.ts",
+   "title": "3 files import each other",
+   "at": "packages/manifest-schema/src/index.ts",
+   "notes": [
+    "packages/manifest-schema/src/index.ts imports packages/manifest-schema/src/index.v3.ts",
+    "packages/manifest-schema/src/index.v3.ts imports packages/manifest-schema/src/index.ts"
+   ],
+   "body": [
+    "in the cycle: packages/manifest-schema/src/index.ts, packages/manifest-schema/src/index.v2.ts, packages/manifest-schema/src/index.v3.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/sdk/src/core/http/api-client.ts <-> packages/sdk/src/core/http/request.ts <-> packages/sdk/src/core/http/response-error.ts",
+   "title": "3 files import each other",
+   "at": "packages/sdk/src/core/http/api-client.ts",
+   "notes": [
+    "packages/sdk/src/core/http/api-client.ts imports packages/sdk/src/core/http/request.ts",
+    "packages/sdk/src/core/http/request.ts imports packages/sdk/src/core/http/response-error.ts",
+    "packages/sdk/src/core/http/response-error.ts imports packages/sdk/src/core/http/api-client.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/sdk/src/core/session/working-evidence.ts <-> packages/sdk/src/core/session/working-project.ts <-> packages/sdk/src/core/session/working.ts",
+   "title": "3 files import each other",
+   "at": "packages/sdk/src/core/session/working-evidence.ts",
+   "notes": [
+    "packages/sdk/src/core/session/working-evidence.ts imports packages/sdk/src/core/session/working.ts",
+    "packages/sdk/src/core/session/working.ts imports packages/sdk/src/core/session/working-project.ts",
+    "packages/sdk/src/core/session/working-project.ts imports packages/sdk/src/core/session/working-evidence.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/sdk/src/react/use-runtime-sessions/agents.ts <-> packages/sdk/src/react/use-runtime-sessions/index.ts <-> packages/sdk/src/react/use-visible-agents.ts",
+   "title": "3 files import each other",
+   "at": "packages/sdk/src/react/use-runtime-sessions/agents.ts",
+   "notes": [
+    "packages/sdk/src/react/use-runtime-sessions/agents.ts imports packages/sdk/src/react/use-visible-agents.ts",
+    "packages/sdk/src/react/use-visible-agents.ts imports packages/sdk/src/react/use-runtime-sessions/index.ts",
+    "packages/sdk/src/react/use-runtime-sessions/index.ts imports packages/sdk/src/react/use-runtime-sessions/agents.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/ui/src/i18n/index.ts <-> packages/ui/src/i18n/ui-catalog/use-localized-ui-catalog.ts",
+   "title": "2 files import each other",
+   "at": "packages/ui/src/i18n/index.ts",
+   "notes": [
+    "packages/ui/src/i18n/index.ts imports packages/ui/src/i18n/ui-catalog/use-localized-ui-catalog.ts",
+    "packages/ui/src/i18n/ui-catalog/use-localized-ui-catalog.ts imports packages/ui/src/i18n/index.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/ui/src/internal/stores/file-preview-store.ts <-> packages/ui/src/internal/stores/kortix-computer-store.ts <-> packages/ui/src/internal/stores/session-browser-store.ts",
+   "title": "3 files import each other",
+   "at": "packages/ui/src/internal/stores/file-preview-store.ts",
+   "notes": [
+    "packages/ui/src/internal/stores/file-preview-store.ts imports packages/ui/src/internal/stores/session-browser-store.ts",
+    "packages/ui/src/internal/stores/session-browser-store.ts imports packages/ui/src/internal/stores/kortix-computer-store.ts",
+    "packages/ui/src/internal/stores/kortix-computer-store.ts imports packages/ui/src/internal/stores/file-preview-store.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/ui/src/markdown/code/index.ts <-> packages/ui/src/markdown/code/markdown-code.tsx <-> packages/ui/src/markdown/unified-markdown.tsx",
+   "title": "3 files import each other",
+   "at": "packages/ui/src/markdown/code/index.ts",
+   "notes": [
+    "packages/ui/src/markdown/code/index.ts imports packages/ui/src/markdown/code/markdown-code.tsx",
+    "packages/ui/src/markdown/code/markdown-code.tsx imports packages/ui/src/markdown/unified-markdown.tsx",
+    "packages/ui/src/markdown/unified-markdown.tsx imports packages/ui/src/markdown/code/index.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/ui/src/markdown/doc-editor/doc-extensions.tsx <-> packages/ui/src/markdown/doc-editor/doc-paste.ts <-> packages/ui/src/markdown/doc-editor/markdown.ts",
+   "title": "3 files import each other",
+   "at": "packages/ui/src/markdown/doc-editor/doc-extensions.tsx",
+   "notes": [
+    "packages/ui/src/markdown/doc-editor/doc-extensions.tsx imports packages/ui/src/markdown/doc-editor/doc-paste.ts",
+    "packages/ui/src/markdown/doc-editor/doc-paste.ts imports packages/ui/src/markdown/doc-editor/markdown.ts",
+    "packages/ui/src/markdown/doc-editor/markdown.ts imports packages/ui/src/markdown/doc-editor/doc-extensions.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/ui/src/session/composer/ComposerAboveCard.tsx <-> packages/ui/src/session/composer/ComposerCard.tsx <-> packages/ui/src/session/composer/composer.tsx",
+   "title": "3 files import each other",
+   "at": "packages/ui/src/session/composer/ComposerAboveCard.tsx",
+   "notes": [
+    "packages/ui/src/session/composer/ComposerAboveCard.tsx imports packages/ui/src/session/composer/composer.tsx",
+    "packages/ui/src/session/composer/composer.tsx imports packages/ui/src/session/composer/ComposerAboveCard.tsx"
+   ],
+   "body": [
+    "in the cycle: packages/ui/src/session/composer/ComposerAboveCard.tsx, packages/ui/src/session/composer/ComposerCard.tsx, packages/ui/src/session/composer/composer.tsx"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/api/src/connectors/gateway.ts",
+   "title": "`apps/api/src/connectors/gateway.ts` is long: it has 1713 lines, more than 1500",
+   "at": "apps/api/src/connectors/gateway.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/api/src/connectors/google/calendar.ts",
+   "title": "`apps/api/src/connectors/google/calendar.ts` is long: it has 1813 lines, more than 1500",
+   "at": "apps/api/src/connectors/google/calendar.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/api/src/connectors/google/drive.ts",
+   "title": "`apps/api/src/connectors/google/drive.ts` is long: it has 2571 lines, more than 1500",
+   "at": "apps/api/src/connectors/google/drive.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/api/src/connectors/google/sheets.ts",
+   "title": "`apps/api/src/connectors/google/sheets.ts` is long: it has 2770 lines, more than 1500",
+   "at": "apps/api/src/connectors/google/sheets.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/api/src/drives/service.ts",
+   "title": "`apps/api/src/drives/service.ts` is long: it has 1550 lines, more than 1500",
+   "at": "apps/api/src/drives/service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/api/src/projects/lib/session-create.ts",
+   "title": "`apps/api/src/projects/lib/session-create.ts` is long: it has 1812 lines, more than 1500",
+   "at": "apps/api/src/projects/lib/session-create.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/cli/src/commands/connectors.ts",
+   "title": "`apps/cli/src/commands/connectors.ts` is long: it has 2831 lines, more than 1500",
+   "at": "apps/cli/src/commands/connectors.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/cli/src/commands/projects.ts",
+   "title": "`apps/cli/src/commands/projects.ts` is long: it has 1575 lines, more than 1500",
+   "at": "apps/cli/src/commands/projects.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/cli/src/commands/self-host.ts",
+   "title": "`apps/cli/src/commands/self-host.ts` is long: it has 2707 lines, more than 1500",
+   "at": "apps/cli/src/commands/self-host.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/kortix-sandbox-agent-server/src/harness/pi/runtime.ts",
+   "title": "`apps/kortix-sandbox-agent-server/src/harness/pi/runtime.ts` is long: it has 2974 lines, more than 1500",
+   "at": "apps/kortix-sandbox-agent-server/src/harness/pi/runtime.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/mobile/components/pages/ProjectDetailPage.tsx",
+   "title": "`apps/mobile/components/pages/ProjectDetailPage.tsx` is long: it has 2397 lines, more than 1500",
+   "at": "apps/mobile/components/pages/ProjectDetailPage.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/mobile/components/session/SessionPage.tsx",
+   "title": "`apps/mobile/components/session/SessionPage.tsx` is long: it has 2650 lines, more than 1500",
+   "at": "apps/mobile/components/session/SessionPage.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/app/[locale]/(public)/(marketing)/design-system/page.tsx",
+   "title": "`apps/web/src/app/[locale]/(public)/(marketing)/design-system/page.tsx` is long: it has 3620 lines, more than 1500",
+   "at": "apps/web/src/app/[locale]/(public)/(marketing)/design-system/page.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/app/[locale]/admin/accounts/page.tsx",
+   "title": "`apps/web/src/app/[locale]/admin/accounts/page.tsx` is long: it has 1828 lines, more than 1500",
+   "at": "apps/web/src/app/[locale]/admin/accounts/page.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/app/[locale]/presentations/decks/platform.tsx",
+   "title": "`apps/web/src/app/[locale]/presentations/decks/platform.tsx` is long: it has 1569 lines, more than 1500",
+   "at": "apps/web/src/app/[locale]/presentations/decks/platform.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/features/sso-setup/setup-wizard.tsx",
+   "title": "`apps/web/src/features/sso-setup/setup-wizard.tsx` is long: it has 1571 lines, more than 1500",
+   "at": "apps/web/src/features/sso-setup/setup-wizard.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/features/workspace/command-palette.tsx",
+   "title": "`apps/web/src/features/workspace/command-palette.tsx` is long: it has 2852 lines, more than 1500",
+   "at": "apps/web/src/features/workspace/command-palette.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/white-label/lumen/convex/betterAuth/_generated/component.ts",
+   "title": "`apps/white-label/lumen/convex/betterAuth/_generated/component.ts` is long: it has 2402 lines, more than 1500",
+   "at": "apps/white-label/lumen/convex/betterAuth/_generated/component.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/db/src/schema/kortix.ts",
+   "title": "`packages/db/src/schema/kortix.ts` is long: it has 6839 lines, more than 1500",
+   "at": "packages/db/src/schema/kortix.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/manifest-schema/src/index.ts",
+   "title": "`packages/manifest-schema/src/index.ts` is long: it has 1749 lines, more than 1500",
+   "at": "packages/manifest-schema/src/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/sdk/src/browser/stores/sync-store.ts",
+   "title": "`packages/sdk/src/browser/stores/sync-store.ts` is long: it has 2087 lines, more than 1500",
+   "at": "packages/sdk/src/browser/stores/sync-store.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/sdk/src/core/rest/projects-client/connectors.ts",
+   "title": "`packages/sdk/src/core/rest/projects-client/connectors.ts` is long: it has 1648 lines, more than 1500",
+   "at": "packages/sdk/src/core/rest/projects-client/connectors.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/sdk/src/react/use-session.ts",
+   "title": "`packages/sdk/src/react/use-session.ts` is long: it has 1542 lines, more than 1500",
+   "at": "packages/sdk/src/react/use-session.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ui/src/access/access/access-dialog.tsx",
+   "title": "`packages/ui/src/access/access/access-dialog.tsx` is long: it has 1582 lines, more than 1500",
+   "at": "packages/ui/src/access/access/access-dialog.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ui/src/customize/sections/connectors-view.tsx",
+   "title": "`packages/ui/src/customize/sections/connectors-view.tsx` is long: it has 2718 lines, more than 1500",
+   "at": "packages/ui/src/customize/sections/connectors-view.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ui/src/customize/sections/view/secrets-view.tsx",
+   "title": "`packages/ui/src/customize/sections/view/secrets-view.tsx` is long: it has 1772 lines, more than 1500",
+   "at": "packages/ui/src/customize/sections/view/secrets-view.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ui/src/files/project/components/drive-explorer.tsx",
+   "title": "`packages/ui/src/files/project/components/drive-explorer.tsx` is long: it has 1656 lines, more than 1500",
+   "at": "packages/ui/src/files/project/components/drive-explorer.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ui/src/files/renderers/pdf/pdf-viewer.tsx",
+   "title": "`packages/ui/src/files/renderers/pdf/pdf-viewer.tsx` is long: it has 2375 lines, more than 1500",
+   "at": "packages/ui/src/files/renderers/pdf/pdf-viewer.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ui/src/session/composer/composer.tsx",
+   "title": "`packages/ui/src/session/composer/composer.tsx` is long: it has 1894 lines, more than 1500",
+   "at": "packages/ui/src/session/composer/composer.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ui/src/session/thread/session-chat.tsx",
+   "title": "`packages/ui/src/session/thread/session-chat.tsx` is long: it has 5183 lines, more than 1500",
+   "at": "packages/ui/src/session/thread/session-chat.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ui/src/session/thread/transcript.tsx",
+   "title": "`packages/ui/src/session/thread/transcript.tsx` is long: it has 2351 lines, more than 1500",
+   "at": "packages/ui/src/session/thread/transcript.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ui/src/workspace/review/review-center.tsx",
+   "title": "`packages/ui/src/workspace/review/review-center.tsx` is long: it has 1963 lines, more than 1500",
+   "at": "packages/ui/src/workspace/review/review-center.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ui/src/workspace/sidebar/project-session-list.tsx",
+   "title": "`packages/ui/src/workspace/sidebar/project-session-list.tsx` is long: it has 1762 lines, more than 1500",
+   "at": "packages/ui/src/workspace/sidebar/project-session-list.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/voice/src/cascade.ts",
+   "title": "`packages/voice/src/cascade.ts` is long: it has 2758 lines, more than 1500",
+   "at": "packages/voice/src/cascade.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "scripts/worktree/cli.ts",
+   "title": "`scripts/worktree/cli.ts` is long: it has 1587 lines, more than 1500",
+   "at": "scripts/worktree/cli.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/api/src/accounts <-> apps/api/src/accounts/core <-> apps/api/src/accounts/iam <-> apps/api/src/apps <-> apps/api/src/artifacts <-> apps/api/src/billing/repositories <-> apps/api/src/billing/services <-> apps/api/src/billing/wallet <-> apps/api/src/capture <-> apps/api/src/channels <-> apps/api/src/channels/core <-> apps/api/src/channels/discord <-> apps/api/src/channels/slack <-> apps/api/src/claude-subscription <-> apps/api/src/config-releases <-> apps/api/src/connectors <-> apps/api/src/drives <-> apps/api/src/feature-flags <-> apps/api/src/git-proxy <-> apps/api/src/iam <-> apps/api/src/integrations <-> apps/api/src/lib <-> apps/api/src/llm-gateway <-> apps/api/src/llm-gateway/credentials <-> apps/api/src/llm-gateway/models <-> apps/api/src/llm-gateway/resolution <-> apps/api/src/mcp <-> apps/api/src/memory <-> apps/api/src/middleware <-> apps/api/src/notifications <-> apps/api/src/oauth <-> apps/api/src/object-store <-> apps/api/src/openapi <-> apps/api/src/pi-packages <-> apps/api/src/platform <-> apps/api/src/platform/providers <-> apps/api/src/platform/services <-> apps/api/src/projects <-> apps/api/src/projects/agents <-> apps/api/src/projects/claude-subscription <-> apps/api/src/projects/config-summary <-> apps/api/src/projects/git <-> apps/api/src/projects/git-backends <-> apps/api/src/projects/goals <-> apps/api/src/projects/lib <-> apps/api/src/projects/peer-messages <-> apps/api/src/projects/provider-transition <-> apps/api/src/projects/reaping <-> apps/api/src/projects/secrets <-> apps/api/src/projects/session-lifecycle <-> apps/api/src/projects/session-open <-> apps/api/src/projects/team-tasks <-> apps/api/src/projects/trigger-events <-> apps/api/src/repositories <-> apps/api/src/runtime-assets <-> apps/api/src/runtime-convergence <-> apps/api/src/sandbox-proxy <-> apps/api/src/sandbox-proxy/forward <-> apps/api/src/sandbox-proxy/routes <-> apps/api/src/secrets <-> apps/api/src/setup-links <-> apps/api/src/shared <-> apps/api/src/shared/audit-archive <-> apps/api/src/skills <-> apps/api/src/snapshots <-> apps/api/src/snapshots/providers <-> apps/api/src/tunnel/core <-> apps/api/src/workspaces",
+   "title": "68 modules import each other; 308 imports go against the layers",
+   "at": "apps/api/src/accounts/core/workspace-keys.ts",
+   "notes": [
+    "upward import: apps/api/src/accounts/core/workspace-keys.ts -> apps/api/src/accounts/iam/http-helpers.ts",
+    "upward import: apps/api/src/billing/repositories/credit-accounts.ts -> apps/api/src/billing/services/rotation-batch.ts",
+    "upward import: apps/api/src/billing/services/compute-invariant-sweep.ts -> apps/api/src/projects/session-lifecycle/runtime-wake-fence.ts",
+    "upward import: apps/api/src/billing/services/account-erasure-stores.ts -> apps/api/src/platform/services/workspace-volume.ts",
+    "upward import: apps/api/src/billing/services/account-deletion.ts -> apps/api/src/apps/static-site.ts",
+    "upward import: apps/api/src/billing/services/account-deletion.ts -> apps/api/src/notifications/cleanup.ts",
+    "upward import: apps/api/src/channels/core/conversation.ts -> apps/api/src/billing/services/entitlements.ts",
+    "upward import: apps/api/src/channels/core/conversation.ts -> apps/api/src/feature-flags/for-project.ts",
+    "upward import: apps/api/src/channels/core/settings.ts -> apps/api/src/channels/slack/selection.ts",
+    "upward import: apps/api/src/connectors/db-deps-gateway.ts -> apps/api/src/setup-links/token.ts",
+    "upward import: apps/api/src/drives/service.ts -> apps/api/src/platform/services/sandbox-region.ts",
+    "upward import: apps/api/src/drives/routes.ts -> apps/api/src/connectors/share.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/api/src/shared ◀ apps/api/src/billing/wallet ◀ apps/api/src/integrations ◀ apps/api/src/openapi ◀ apps/api/src/snapshots/providers ◀ apps/api/src/iam ◀ apps/api/src/lib ◀ apps/api/src/object-store ◀ apps/api/src/tunnel/core ◀ apps/api/src/workspaces ◀ apps/api/src/projects ◀ apps/api/src/platform ◀ apps/api/src/platform/providers ◀ apps/api/src/channels/core ◀ apps/api/src/repositories ◀ apps/api/src/middleware ◀ apps/api/src/secrets ◀ apps/api/src/claude-subscription ◀ apps/api/src/billing/repositories ◀ apps/api/src/billing/services ◀ apps/api/src/drives ◀ apps/api/src/feature-flags ◀ apps/api/src/skills ◀ apps/api/src/connectors ◀ apps/api/src/projects/git ◀ apps/api/src/projects/session-lifecycle ◀ apps/api/src/llm-gateway/models ◀ apps/api/src/runtime-assets ◀ apps/api/src/llm-gateway/resolution ◀ apps/api/src/notifications ◀ apps/api/src/sandbox-proxy ◀ apps/api/src/memory ◀ apps/api/src/projects/lib ◀ apps/api/src/channels ◀ apps/api/src/projects/agents ◀ apps/api/src/projects/config-summary ◀ apps/api/src/projects/goals ◀ apps/api/src/projects/secrets ◀ apps/api/src/llm-gateway/credentials ◀ apps/api/src/projects/team-tasks ◀ apps/api/src/projects/peer-messages ◀ apps/api/src/projects/trigger-events ◀ apps/api/src/runtime-convergence ◀ apps/api/src/setup-links ◀ apps/api/src/accounts/core ◀ apps/api/src/capture ◀ apps/api/src/llm-gateway ◀ apps/api/src/oauth ◀ apps/api/src/accounts/iam ◀ apps/api/src/mcp ◀ apps/api/src/snapshots ◀ apps/api/src/apps ◀ apps/api/src/projects/provider-transition ◀ apps/api/src/git-proxy ◀ apps/api/src/config-releases ◀ apps/api/src/platform/services ◀ apps/api/src/projects/git-backends ◀ apps/api/src/shared/audit-archive ◀ apps/api/src/accounts ◀ apps/api/src/projects/reaping ◀ apps/api/src/projects/session-open ◀ apps/api/src/sandbox-proxy/forward ◀ apps/api/src/sandbox-proxy/routes ◀ apps/api/src/projects/claude-subscription ◀ apps/api/src/pi-packages ◀ apps/api/src/channels/slack ◀ apps/api/src/artifacts ◀ apps/api/src/channels/discord"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/chrome-extension/src/background <-> apps/chrome-extension/src/pages",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/chrome-extension/src/background/index.ts",
+   "notes": [
+    "upward import: apps/chrome-extension/src/background/index.ts -> apps/chrome-extension/src/pages/panel-bridge.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/chrome-extension/src/background ◀ apps/chrome-extension/src/pages"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/cli/src/commands <-> apps/cli/src/onboarding",
+   "title": "2 modules import each other; 5 imports go against the layers",
+   "at": "apps/cli/src/onboarding/manifest-needs.ts",
+   "notes": [
+    "upward import: apps/cli/src/onboarding/manifest-needs.ts -> apps/cli/src/commands/sandboxes-build.ts",
+    "upward import: apps/cli/src/onboarding/repo-scan.ts -> apps/cli/src/commands/env.ts",
+    "upward import: apps/cli/src/onboarding/phases.ts -> apps/cli/src/commands/channels-join.ts",
+    "upward import: apps/cli/src/onboarding/phases.ts -> apps/cli/src/commands/env.ts",
+    "upward import: apps/cli/src/onboarding/phases.ts -> apps/cli/src/commands/sandboxes-build.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/cli/src/onboarding ◀ apps/cli/src/commands"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/mobile/api <-> apps/mobile/components/artifacts <-> apps/mobile/components/billing <-> apps/mobile/components/diff <-> apps/mobile/components/files <-> apps/mobile/components/genui <-> apps/mobile/components/icons <-> apps/mobile/components/kortix <-> apps/mobile/components/markdown <-> apps/mobile/components/markdown/mermaid <-> apps/mobile/components/navigation <-> apps/mobile/components/projects <-> apps/mobile/components/review <-> apps/mobile/components/session <-> apps/mobile/components/session/dot-matrix <-> apps/mobile/components/session/tool <-> apps/mobile/components/session/tool/shared <-> apps/mobile/components/session/tool/tools <-> apps/mobile/components/session/turn <-> apps/mobile/components/settings <-> apps/mobile/components/ui <-> apps/mobile/contexts <-> apps/mobile/hooks <-> apps/mobile/lib <-> apps/mobile/lib/artifacts <-> apps/mobile/lib/auth <-> apps/mobile/lib/billing <-> apps/mobile/lib/deployment <-> apps/mobile/lib/effects <-> apps/mobile/lib/network <-> apps/mobile/lib/notifications <-> apps/mobile/lib/onboarding <-> apps/mobile/lib/platform <-> apps/mobile/lib/projects <-> apps/mobile/lib/review <-> apps/mobile/lib/session <-> apps/mobile/lib/ui <-> apps/mobile/lib/utils <-> apps/mobile/stores",
+   "title": "39 modules import each other; 138 imports go against the layers",
+   "at": "apps/mobile/components/files/FilePreviewSheet.tsx",
+   "notes": [
+    "upward import: apps/mobile/components/files/FilePreviewSheet.tsx -> apps/mobile/components/session/chain-of-thought.tsx",
+    "upward import: apps/mobile/components/kortix/OfflineBanner.tsx -> apps/mobile/lib/network/use-online-status.ts",
+    "upward import: apps/mobile/components/kortix/SessionEndedDialog.tsx -> apps/mobile/contexts/index.ts",
+    "upward import: apps/mobile/components/kortix/composer.tsx -> apps/mobile/components/session/composer-attachment-tiles.tsx",
+    "upward import: apps/mobile/components/kortix/selectable-markdown.tsx -> apps/mobile/components/markdown/mermaid/MermaidBlock.tsx",
+    "upward import: apps/mobile/components/kortix/selectable-markdown.tsx -> apps/mobile/components/genui/genui-message-block.tsx",
+    "upward import: apps/mobile/components/kortix/settings-list.tsx -> apps/mobile/stores/theme-store.ts",
+    "upward import: apps/mobile/components/markdown/markdown-image.tsx -> apps/mobile/components/session/turn/use-sandbox-image.ts",
+    "upward import: apps/mobile/components/projects/ProjectSwitcherSheet.tsx -> apps/mobile/components/session/WebHandoffSheet.tsx",
+    "upward import: apps/mobile/components/session/tool/shared/navigation.tsx -> apps/mobile/components/files/FilePreviewSheet.tsx",
+    "upward import: apps/mobile/components/session/tool/shared/navigation.tsx -> apps/mobile/contexts/SandboxContext.tsx",
+    "upward import: apps/mobile/components/session/tool/shared/show-helpers.tsx -> apps/mobile/lib/artifacts/open-artifact-link.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/mobile/lib/session ◀ apps/mobile/lib/projects ◀ apps/mobile/lib/platform ◀ apps/mobile/lib/review ◀ apps/mobile/lib/ui ◀ apps/mobile/components/ui ◀ apps/mobile/components/session/tool/shared ◀ apps/mobile/components/kortix ◀ apps/mobile/components/session/dot-matrix ◀ apps/mobile/lib/utils ◀ apps/mobile/components/diff ◀ apps/mobile/components/icons ◀ apps/mobile/lib/billing ◀ apps/mobile/lib/effects ◀ apps/mobile/lib/onboarding ◀ apps/mobile/lib ◀ apps/mobile/components/markdown/mermaid ◀ apps/mobile/components/navigation ◀ apps/mobile/stores ◀ apps/mobile/components/review ◀ apps/mobile/components/session/tool ◀ apps/mobile/lib/artifacts ◀ apps/mobile/components/artifacts ◀ apps/mobile/contexts ◀ apps/mobile/components/billing ◀ apps/mobile/lib/auth ◀ apps/mobile/lib/notifications ◀ apps/mobile/hooks ◀ apps/mobile/components/settings ◀ apps/mobile/lib/deployment ◀ apps/mobile/api ◀ apps/mobile/lib/network ◀ apps/mobile/components/markdown ◀ apps/mobile/components/files ◀ apps/mobile/components/projects ◀ apps/mobile/components/session ◀ apps/mobile/components/session/tool/tools ◀ apps/mobile/components/session/turn ◀ apps/mobile/components/genui"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/mobile/components/genui/components <-> apps/mobile/components/genui/map",
+   "title": "2 modules import each other; 2 imports go against the layers",
+   "at": "apps/mobile/components/genui/components/map.tsx",
+   "notes": [
+    "upward import: apps/mobile/components/genui/components/map.tsx -> apps/mobile/components/genui/map/map-sheet.tsx",
+    "upward import: apps/mobile/components/genui/components/map.tsx -> apps/mobile/components/genui/map/place-list.tsx"
+   ],
+   "body": [
+    "layers, lowest first: apps/mobile/components/genui/components ◀ apps/mobile/components/genui/map"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/mobile/components/pages <-> apps/mobile/components/schedules",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/mobile/components/pages/SchedulesPage.tsx",
+   "notes": [
+    "upward import: apps/mobile/components/pages/SchedulesPage.tsx -> apps/mobile/components/schedules/ScheduleSheets.tsx"
+   ],
+   "body": [
+    "layers, lowest first: apps/mobile/components/pages ◀ apps/mobile/components/schedules"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/tui/src/commands <-> apps/tui/src/features/agents <-> apps/tui/src/features/session/composer <-> apps/tui/src/features/session/transcript",
+   "title": "4 modules import each other; 5 imports go against the layers",
+   "at": "apps/tui/src/features/agents/use-session-agents.ts",
+   "notes": [
+    "upward import: apps/tui/src/features/agents/use-session-agents.ts -> apps/tui/src/commands/session-actions.ts",
+    "upward import: apps/tui/src/features/agents/peek-view.tsx -> apps/tui/src/features/session/composer/prompt-input.tsx",
+    "upward import: apps/tui/src/features/agents/use-session-agents.ts -> apps/tui/src/features/session/transcript/workflow-card.tsx",
+    "upward import: apps/tui/src/features/agents/peek-view.tsx -> apps/tui/src/features/session/transcript/session-context.tsx",
+    "upward import: apps/tui/src/features/agents/peek-view.tsx -> apps/tui/src/features/session/transcript/turn.tsx"
+   ],
+   "body": [
+    "layers, lowest first: apps/tui/src/features/agents ◀ apps/tui/src/commands ◀ apps/tui/src/features/session/composer ◀ apps/tui/src/features/session/transcript"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/tui/src/layout <-> apps/tui/src/lib",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/tui/src/lib/prefs.ts",
+   "notes": [
+    "upward import: apps/tui/src/lib/prefs.ts -> apps/tui/src/layout/ui-prefs.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/tui/src/lib ◀ apps/tui/src/layout"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/web/src/components/home <-> apps/web/src/features/marketing/about <-> apps/web/src/features/marketing/component <-> apps/web/src/features/marketing/faq <-> apps/web/src/features/marketing/how-it-work/step <-> apps/web/src/features/marketing/kit <-> apps/web/src/features/marketing/landing <-> apps/web/src/features/marketing/landing-sections",
+   "title": "8 modules import each other; 1 import goes against the layers",
+   "at": "apps/web/src/features/marketing/kit/brand-glyph.tsx",
+   "notes": [
+    "upward import: apps/web/src/features/marketing/kit/brand-glyph.tsx -> apps/web/src/features/marketing/landing-sections/works-with-logos.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/web/src/features/marketing/kit ◀ apps/web/src/features/marketing/about ◀ apps/web/src/features/marketing/how-it-work/step ◀ apps/web/src/features/marketing/landing ◀ apps/web/src/components/home ◀ apps/web/src/features/marketing/component ◀ apps/web/src/features/marketing/faq ◀ apps/web/src/features/marketing/landing-sections"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/web/src/components/iam <-> apps/web/src/features/accounts/hub <-> apps/web/src/features/sso-setup <-> apps/web/src/features/workspace/settings",
+   "title": "4 modules import each other; 4 imports go against the layers",
+   "at": "apps/web/src/components/iam/scim-card.tsx",
+   "notes": [
+    "upward import: apps/web/src/components/iam/scim-card.tsx -> apps/web/src/features/sso-setup/guides.ts",
+    "upward import: apps/web/src/features/accounts/hub/account-hub-content.tsx -> apps/web/src/features/workspace/settings/workspace-access-section.tsx",
+    "upward import: apps/web/src/components/iam/access-projects-tab.tsx -> apps/web/src/features/accounts/hub/member-table.tsx",
+    "upward import: apps/web/src/components/iam/member-access-panel.tsx -> apps/web/src/features/accounts/hub/member-table.tsx"
+   ],
+   "body": [
+    "layers, lowest first: apps/web/src/components/iam ◀ apps/web/src/features/sso-setup ◀ apps/web/src/features/accounts/hub ◀ apps/web/src/features/workspace/settings"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/web/src/features/providers <-> apps/web/src/lib/auth",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/web/src/lib/auth/use-signed-out-redirect.ts",
+   "notes": [
+    "upward import: apps/web/src/lib/auth/use-signed-out-redirect.ts -> apps/web/src/features/providers/auth-provider.tsx"
+   ],
+   "body": [
+    "layers, lowest first: apps/web/src/lib/auth ◀ apps/web/src/features/providers"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/white-label/lumen/src/components/chat <-> apps/white-label/lumen/src/components/runs",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/white-label/lumen/src/components/chat/citation-layer.tsx",
+   "notes": [
+    "upward import: apps/white-label/lumen/src/components/chat/citation-layer.tsx -> apps/white-label/lumen/src/components/runs/run-parts.tsx"
+   ],
+   "body": [
+    "layers, lowest first: apps/white-label/lumen/src/components/chat ◀ apps/white-label/lumen/src/components/runs"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/white-label/reskin/src/app <-> apps/white-label/reskin/src/components",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/white-label/reskin/src/components/use-account.ts",
+   "notes": [
+    "upward import: apps/white-label/reskin/src/components/use-account.ts -> apps/white-label/reskin/src/app/providers.tsx"
+   ],
+   "body": [
+    "layers, lowest first: apps/white-label/reskin/src/components ◀ apps/white-label/reskin/src/app"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/llm-gateway/src/http <-> packages/llm-gateway/src/transports/ai-sdk",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/llm-gateway/src/http/call-upstream.ts",
+   "notes": [
+    "upward import: packages/llm-gateway/src/http/call-upstream.ts -> packages/llm-gateway/src/transports/ai-sdk/model.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/llm-gateway/src/http ◀ packages/llm-gateway/src/transports/ai-sdk"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/sdk/src/core/attachments <-> packages/sdk/src/core/rest/platform-client <-> packages/sdk/src/core/rest/projects-client <-> packages/sdk/src/core/session <-> packages/sdk/src/core/session-sync",
+   "title": "5 modules import each other; 5 imports go against the layers",
+   "at": "packages/sdk/src/core/rest/projects-client/sessions.ts",
+   "notes": [
+    "upward import: packages/sdk/src/core/rest/projects-client/sessions.ts -> packages/sdk/src/core/session-sync/saved-copy-store.ts",
+    "upward import: packages/sdk/src/core/rest/projects-client/prompt-attachments.ts -> packages/sdk/src/core/attachments/limits.ts",
+    "upward import: packages/sdk/src/core/rest/projects-client/change-request-recovery.ts -> packages/sdk/src/core/session/wire-message-id.ts",
+    "upward import: packages/sdk/src/core/rest/projects-client/session-sandbox.ts -> packages/sdk/src/core/session/session-runtime-registry.ts",
+    "upward import: packages/sdk/src/core/rest/projects-client/goals.ts -> packages/sdk/src/core/session/wire-message-id.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/sdk/src/core/rest/projects-client ◀ packages/sdk/src/core/attachments ◀ packages/sdk/src/core/rest/platform-client ◀ packages/sdk/src/core/session ◀ packages/sdk/src/core/session-sync"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/sdk/src/core/http <-> packages/sdk/src/core/runtime <-> packages/sdk/src/core/session/server-store <-> packages/sdk/src/core/stream <-> packages/sdk/src/platform",
+   "title": "5 modules import each other; 6 imports go against the layers",
+   "at": "packages/sdk/src/core/http/logger.ts",
+   "notes": [
+    "upward import: packages/sdk/src/core/http/logger.ts -> packages/sdk/src/core/runtime/client.ts",
+    "upward import: packages/sdk/src/core/runtime/client.ts -> packages/sdk/src/core/stream/platform-event-transport.ts",
+    "upward import: packages/sdk/src/core/http/transport.ts -> packages/sdk/src/platform/auth-core.ts",
+    "upward import: packages/sdk/src/core/http/api-client.ts -> packages/sdk/src/platform/auth-core.ts",
+    "upward import: packages/sdk/src/core/http/url.ts -> packages/sdk/src/platform/strings.ts",
+    "upward import: packages/sdk/src/core/http/auth.ts -> packages/sdk/src/platform/auth-core.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/sdk/src/core/http ◀ packages/sdk/src/core/session/server-store ◀ packages/sdk/src/platform ◀ packages/sdk/src/core/runtime ◀ packages/sdk/src/core/stream"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/sdk/src/core/turns/segments <-> packages/sdk/src/core/turns/tools",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/sdk/src/core/turns/tools/image-gen-view.ts",
+   "notes": [
+    "upward import: packages/sdk/src/core/turns/tools/image-gen-view.ts -> packages/sdk/src/core/turns/segments/session-activity-groups.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/sdk/src/core/turns/tools ◀ packages/sdk/src/core/turns/segments"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/ui/src/access <-> packages/ui/src/access/access <-> packages/ui/src/access/iam <-> packages/ui/src/apps <-> packages/ui/src/artifacts <-> packages/ui/src/browser <-> packages/ui/src/changes <-> packages/ui/src/customize <-> packages/ui/src/customize/agents <-> packages/ui/src/customize/connectors <-> packages/ui/src/customize/connectors/add-mcp <-> packages/ui/src/customize/connectors/catalog <-> packages/ui/src/customize/connectors/detail <-> packages/ui/src/customize/connectors/install <-> packages/ui/src/customize/connectors/tools <-> packages/ui/src/customize/project-settings <-> packages/ui/src/customize/providers <-> packages/ui/src/customize/secrets <-> packages/ui/src/customize/sections <-> packages/ui/src/customize/sections/component <-> packages/ui/src/customize/sections/llm-provider <-> packages/ui/src/customize/sections/view <-> packages/ui/src/customize/settings <-> packages/ui/src/customize/settings/tabs <-> packages/ui/src/customize/shared <-> packages/ui/src/customize/shared/catalog <-> packages/ui/src/customize/shared/entity <-> packages/ui/src/customize/skills <-> packages/ui/src/customize/triggers <-> packages/ui/src/customize/triggers/schedule <-> packages/ui/src/diff <-> packages/ui/src/files <-> packages/ui/src/files/drives <-> packages/ui/src/files/editor <-> packages/ui/src/files/project <-> packages/ui/src/files/project/api <-> packages/ui/src/files/project/components <-> packages/ui/src/files/project/hooks <-> packages/ui/src/files/renderers <-> packages/ui/src/files/renderers/mermaid <-> packages/ui/src/files/renderers/pdf <-> packages/ui/src/files/renderers/presentation <-> packages/ui/src/files/renderers/shared <-> packages/ui/src/files/runtime <-> packages/ui/src/files/runtime/hooks <-> packages/ui/src/files/runtime/search <-> packages/ui/src/files/tree/components <-> packages/ui/src/files/viewer <-> packages/ui/src/internal/account-hub <-> packages/ui/src/internal/apps-and-extensions <-> packages/ui/src/internal/auth <-> packages/ui/src/internal/billing <-> packages/ui/src/internal/branding <-> packages/ui/src/internal/capture <-> packages/ui/src/internal/chrome <-> packages/ui/src/internal/components <-> packages/ui/src/internal/connector-logo <-> packages/ui/src/internal/desktop <-> packages/ui/src/internal/files <-> packages/ui/src/internal/goals <-> packages/ui/src/internal/hooks <-> packages/ui/src/internal/hooks/connectors <-> packages/ui/src/internal/hooks/projects <-> packages/ui/src/internal/icons <-> packages/ui/src/internal/layout <-> packages/ui/src/internal/lib <-> packages/ui/src/internal/lib/utils <-> packages/ui/src/internal/notifications <-> packages/ui/src/internal/stores <-> packages/ui/src/internal/tunnel <-> packages/ui/src/markdown <-> packages/ui/src/markdown/code <-> packages/ui/src/markdown/genui <-> packages/ui/src/markdown/genui/components <-> packages/ui/src/markdown/setup-links <-> packages/ui/src/session/agents <-> packages/ui/src/session/composer <-> packages/ui/src/session/composer/chat-input <-> packages/ui/src/session/composer/draft <-> packages/ui/src/session/composer/editor <-> packages/ui/src/session/composer/hooks <-> packages/ui/src/session/composer/menus <-> packages/ui/src/session/header <-> packages/ui/src/session/list <-> packages/ui/src/session/media <-> packages/ui/src/session/models <-> packages/ui/src/session/outcomes <-> packages/ui/src/session/overrides <-> packages/ui/src/session/panel <-> packages/ui/src/session/prompts <-> packages/ui/src/session/scope <-> packages/ui/src/session/status <-> packages/ui/src/session/thread <-> packages/ui/src/session/tool <-> packages/ui/src/session/tool/shared <-> packages/ui/src/session/tool/tools <-> packages/ui/src/session/turn <-> packages/ui/src/session/voice <-> packages/ui/src/terminal <-> packages/ui/src/workspace/admin <-> packages/ui/src/workspace/home <-> packages/ui/src/workspace/layout <-> packages/ui/src/workspace/memory <-> packages/ui/src/workspace/project-selector <-> packages/ui/src/workspace/projects <-> packages/ui/src/workspace/projects/modal <-> packages/ui/src/workspace/projects/onboarding <-> packages/ui/src/workspace/review <-> packages/ui/src/workspace/review/hooks <-> packages/ui/src/workspace/session-spaces <-> packages/ui/src/workspace/sessions <-> packages/ui/src/workspace/settings <-> packages/ui/src/workspace/setup <-> packages/ui/src/workspace/sidebar <-> packages/ui/src/workspace/sidebar/footer <-> packages/ui/src/workspace/sidebar/modal <-> packages/ui/src/workspace/space <-> packages/ui/src/workspace/spaces",
+   "title": "118 modules import each other; 161 imports go against the layers",
+   "at": "packages/ui/src/access/access/agent-principals.ts",
+   "notes": [
+    "upward import: packages/ui/src/access/access/agent-principals.ts -> packages/ui/src/customize/sections/view/agent-editor-catalog.ts",
+    "upward import: packages/ui/src/customize/connectors/catalog/connector-browse.tsx -> packages/ui/src/customize/connectors/install/install-menu.tsx",
+    "upward import: packages/ui/src/customize/sections/connectors-view.tsx -> packages/ui/src/markdown/code/index.ts",
+    "upward import: packages/ui/src/customize/sections/connectors-view.tsx -> packages/ui/src/customize/connectors/add-mcp/add-mcp-server.ts",
+    "upward import: packages/ui/src/customize/sections/connectors-view.tsx -> packages/ui/src/customize/connectors/detail/email-inboxes.tsx",
+    "upward import: packages/ui/src/customize/sections/view/review-center-connected.tsx -> packages/ui/src/session/prompts/ask-deck.tsx",
+    "upward import: packages/ui/src/customize/shared/entity/entity-modal.tsx -> packages/ui/src/customize/skills/remove-skill-button.tsx",
+    "upward import: packages/ui/src/files/viewer/file-viewer.tsx -> packages/ui/src/markdown/code/index.ts",
+    "upward import: packages/ui/src/files/viewer/file-viewer.tsx -> packages/ui/src/files/project/components/file-icon.tsx",
+    "upward import: packages/ui/src/internal/account-hub/workspace-settings-route.ts -> packages/ui/src/customize/project-settings/project-admin-sections.ts",
+    "upward import: packages/ui/src/internal/hooks/connectors/use-add-account.ts -> packages/ui/src/customize/connectors/install/install.ts",
+    "upward import: packages/ui/src/internal/hooks/connectors/use-add-account.ts -> packages/ui/src/customize/connectors/provider-label.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/ui/src/internal/lib ◀ packages/ui/src/access ◀ packages/ui/src/access/iam ◀ packages/ui/src/customize/connectors/tools ◀ packages/ui/src/diff ◀ packages/ui/src/changes ◀ packages/ui/src/files/editor ◀ packages/ui/src/internal/desktop ◀ packages/ui/src/session/list ◀ packages/ui/src/session/scope ◀ packages/ui/src/workspace/projects ◀ packages/ui/src/session/tool/shared ◀ packages/ui/src/internal/stores ◀ packages/ui/src/files ◀ packages/ui/src/internal/billing ◀ packages/ui/src/internal/branding ◀ packages/ui/src/internal/files ◀ packages/ui/src/files/runtime/search ◀ packages/ui/src/files/runtime/hooks ◀ packages/ui/src/internal/icons ◀ packages/ui/src/files/drives ◀ packages/ui/src/files/renderers/mermaid ◀ packages/ui/src/files/renderers/shared ◀ packages/ui/src/internal/connector-logo ◀ packages/ui/src/internal/lib/utils ◀ packages/ui/src/internal/components ◀ packages/ui/src/internal/hooks ◀ packages/ui/src/internal/chrome ◀ packages/ui/src/customize/settings ◀ packages/ui/src/internal/hooks/projects ◀ packages/ui/src/customize ◀ packages/ui/src/internal/tunnel ◀ packages/ui/src/internal/apps-and-extensions ◀ packages/ui/src/markdown ◀ packages/ui/src/customize/shared/catalog ◀ packages/ui/src/internal/auth ◀ packages/ui/src/markdown/genui/components ◀ packages/ui/src/session/voice ◀ packages/ui/src/terminal ◀ packages/ui/src/workspace/projects/modal ◀ packages/ui/src/internal/layout ◀ packages/ui/src/internal/notifications ◀ packages/ui/src/session/composer ◀ packages/ui/src/customize/shared ◀ packages/ui/src/session/models ◀ packages/ui/src/session/agents ◀ packages/ui/src/session/turn ◀ packages/ui/src/access/access ◀ packages/ui/src/files/viewer ◀ packages/ui/src/apps ◀ packages/ui/src/artifacts ◀ packages/ui/src/browser ◀ packages/ui/src/files/project ◀ packages/ui/src/files/project/api ◀ packages/ui/src/files/project/hooks ◀ packages/ui/src/files/renderers/presentation ◀ packages/ui/src/session/media ◀ packages/ui/src/session/outcomes ◀ packages/ui/src/workspace/review/hooks ◀ packages/ui/src/customize/sections/view ◀ packages/ui/src/customize/secrets ◀ packages/ui/src/session/status ◀ packages/ui/src/internal/hooks/connectors ◀ packages/ui/src/customize/connectors ◀ packages/ui/src/customize/sections ◀ packages/ui/src/customize/connectors/add-mcp ◀ packages/ui/src/workspace/projects/onboarding ◀ packages/ui/src/customize/triggers ◀ packages/ui/src/workspace/setup ◀ packages/ui/src/session/prompts ◀ packages/ui/src/markdown/setup-links ◀ packages/ui/src/session/tool ◀ packages/ui/src/internal/account-hub ◀ packages/ui/src/internal/capture ◀ packages/ui/src/internal/goals ◀ packages/ui/src/workspace/sidebar/footer ◀ packages/ui/src/workspace/space ◀ packages/ui/src/customize/sections/llm-provider ◀ packages/ui/src/customize/providers ◀ packages/ui/src/session/panel ◀ packages/ui/src/customize/triggers/schedule ◀ packages/ui/src/markdown/code ◀ packages/ui/src/customize/sections/component ◀ packages/ui/src/files/renderers ◀ packages/ui/src/markdown/genui ◀ packages/ui/src/files/project/components ◀ packages/ui/src/files/runtime ◀ packages/ui/src/files/tree/components ◀ packages/ui/src/session/composer/hooks ◀ packages/ui/src/session/composer/draft ◀ packages/ui/src/workspace/review ◀ packages/ui/src/workspace/project-selector ◀ packages/ui/src/workspace/settings ◀ packages/ui/src/customize/settings/tabs ◀ packages/ui/src/customize/project-settings ◀ packages/ui/src/workspace/admin ◀ packages/ui/src/session/overrides ◀ packages/ui/src/session/composer/chat-input ◀ packages/ui/src/session/tool/tools ◀ packages/ui/src/session/thread ◀ packages/ui/src/session/header ◀ packages/ui/src/workspace/home ◀ packages/ui/src/workspace/spaces ◀ packages/ui/src/workspace/memory ◀ packages/ui/src/workspace/session-spaces ◀ packages/ui/src/workspace/layout ◀ packages/ui/src/workspace/sidebar/modal ◀ packages/ui/src/customize/shared/entity ◀ packages/ui/src/customize/skills ◀ packages/ui/src/customize/agents ◀ packages/ui/src/session/composer/editor ◀ packages/ui/src/session/composer/menus ◀ packages/ui/src/customize/connectors/catalog ◀ packages/ui/src/customize/connectors/install ◀ packages/ui/src/workspace/sessions ◀ packages/ui/src/workspace/sidebar ◀ packages/ui/src/customize/connectors/detail ◀ packages/ui/src/files/renderers/pdf"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/ui/src/session/panel/easy <-> packages/ui/src/session/panel/shared",
+   "title": "2 modules import each other; 3 imports go against the layers",
+   "at": "packages/ui/src/session/panel/easy/step-detail-body.tsx",
+   "notes": [
+    "upward import: packages/ui/src/session/panel/easy/step-detail-body.tsx -> packages/ui/src/session/panel/shared/action-navigator.tsx",
+    "upward import: packages/ui/src/session/panel/easy/step-detail-body.tsx -> packages/ui/src/session/panel/shared/action-navigator-logic.ts",
+    "upward import: packages/ui/src/session/panel/easy/outputs-card.tsx -> packages/ui/src/session/panel/shared/output-priority.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/ui/src/session/panel/easy ◀ packages/ui/src/session/panel/shared"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/mobile/components/files/FilePreviewRenderers.tsx#FilePreview.fileName",
+   "title": "`fileName` passes through 3 components that never use it",
+   "at": "apps/mobile/components/files/FilePreviewRenderers.tsx:497",
+   "notes": [
+    "apps/mobile/components/files/FilePreviewRenderers.tsx:497: FilePreview only hands `fileName` down",
+    "apps/mobile/components/files/FilePreviewRenderers.tsx:391: TextContentPreview only hands `fileName` down",
+    "apps/mobile/components/files/FilePreviewRenderers.tsx:132: JsonPreview only hands `fileName` down"
+   ],
+   "body": [
+    "FilePreview ━▶ TextContentPreview ━▶ JsonPreview ━▶ CodePreview"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/mobile/components/genui/components/inline.tsx#GenuiImageView.alt",
+   "title": "`alt` passes through 3 components that never use it",
+   "at": "apps/mobile/components/genui/components/inline.tsx:71",
+   "notes": [
+    "apps/mobile/components/genui/components/inline.tsx:71: GenuiImageView only hands `alt` down",
+    "apps/mobile/components/markdown/markdown-image.tsx:147: MarkdownImage only hands `alt` down",
+    "apps/mobile/components/markdown/markdown-image.tsx:230: SandboxImage only hands `alt` down"
+   ],
+   "body": [
+    "GenuiImageView ━▶ MarkdownImage ━▶ SandboxImage ━▶ FramedImage"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/mobile/components/genui/components/inline.tsx#GenuiImageView.fixedHeight",
+   "title": "`fixedHeight` passes through 3 components that never use it",
+   "at": "apps/mobile/components/genui/components/inline.tsx:71",
+   "notes": [
+    "apps/mobile/components/genui/components/inline.tsx:71: GenuiImageView only hands `fixedHeight` down",
+    "apps/mobile/components/markdown/markdown-image.tsx:150: MarkdownImage only hands `fixedHeight` down",
+    "apps/mobile/components/markdown/markdown-image.tsx:188: RemoteImage only hands `fixedHeight` down"
+   ],
+   "body": [
+    "GenuiImageView ━▶ MarkdownImage ━▶ RemoteImage ━▶ FramedImage"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/mobile/components/kortix/selectable-markdown.tsx#MarkdownBlocks.isDark",
+   "title": "`isDark` passes through 5 components that never use it",
+   "at": "apps/mobile/components/kortix/selectable-markdown.tsx:625",
+   "notes": [
+    "apps/mobile/components/kortix/selectable-markdown.tsx:625: MarkdownBlocks only hands `isDark` down",
+    "apps/mobile/components/markdown/markdown-image.tsx:350: MarkdownImageGallery only hands `isDark` down",
+    "apps/mobile/components/markdown/markdown-image.tsx:147: MarkdownImage only hands `isDark` down",
+    "apps/mobile/components/markdown/markdown-image.tsx:231: SandboxImage only hands `isDark` down",
+    "apps/mobile/components/markdown/markdown-image.tsx:296: FramedImage only hands `isDark` down"
+   ],
+   "body": [
+    "MarkdownBlocks ━▶ MarkdownImageGallery ━▶ MarkdownImage ━▶ SandboxImage ━▶ FramedImage ━▶ MarkdownImagePlaceholder"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/mobile/components/session/composer-attachment-tiles.tsx#ComposerAttachmentTiles.disabled",
+   "title": "`disabled` passes through 3 components that never use it",
+   "at": "apps/mobile/components/session/composer-attachment-tiles.tsx:85",
+   "notes": [
+    "apps/mobile/components/session/composer-attachment-tiles.tsx:85: ComposerAttachmentTiles only hands `disabled` down",
+    "apps/mobile/components/session/composer-attachment-tiles.tsx:150: PastedTextTile only hands `disabled` down",
+    "apps/mobile/components/session/attachment-tile.tsx:324: RemovableAttachmentTile only hands `disabled` down"
+   ],
+   "body": [
+    "ComposerAttachmentTiles ━▶ PastedTextTile ━▶ RemovableAttachmentTile ━▶ AttachmentRemoveButton"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/mobile/components/session/ProjectHome.tsx#ProjectHome.onOpenDrawer",
+   "title": "`onOpenDrawer` passes through 3 components that never use it",
+   "at": "apps/mobile/components/session/ProjectHome.tsx:428",
+   "notes": [
+    "apps/mobile/components/session/ProjectHome.tsx:428: ProjectHome only hands `onOpenDrawer` down",
+    "apps/mobile/components/session/FloatingMenuButton.tsx:125: FloatingMenuButton only hands `onPress` down",
+    "apps/mobile/components/kortix/menu-button.tsx:41: MenuButton only hands `onPress` down"
+   ],
+   "body": [
+    "ProjectHome ━▶ FloatingMenuButton ━▶ MenuButton ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/mobile/components/session/SessionConnecting.tsx#SessionConnecting.onCancel",
+   "title": "`onCancel` passes through 3 components that never use it",
+   "at": "apps/mobile/components/session/SessionConnecting.tsx:157",
+   "notes": [
+    "apps/mobile/components/session/SessionConnecting.tsx:157: SessionConnecting only hands `onCancel` down",
+    "apps/mobile/components/session/SessionConnecting.tsx:384: SavedThread only hands `onCancel` down",
+    "apps/mobile/components/session/SessionConnecting.tsx:441: ConnectErrorState only hands `onCancel` down"
+   ],
+   "body": [
+    "SessionConnecting ━▶ SavedThread ━▶ ConnectErrorState ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/mobile/components/session/SessionConnecting.tsx#SessionConnecting.sessionId",
+   "title": "`sessionId` passes through 3 components that never use it",
+   "at": "apps/mobile/components/session/SessionConnecting.tsx:154",
+   "notes": [
+    "apps/mobile/components/session/SessionConnecting.tsx:154: SessionConnecting only hands `sessionId` down",
+    "apps/mobile/components/session/SessionConnecting.tsx:384: SavedThread only hands `sessionId` down",
+    "apps/mobile/components/session/SessionConnecting.tsx:449: ConnectErrorState only hands `sessionId` down"
+   ],
+   "body": [
+    "SessionConnecting ━▶ SavedThread ━▶ ConnectErrorState ━▶ SessionDotMatrix"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/mobile/components/session/SessionPage.tsx#SessionPageImpl.onOpenDrawer",
+   "title": "`onOpenDrawer` passes through 3 components that never use it",
+   "at": "apps/mobile/components/session/SessionPage.tsx:2320",
+   "notes": [
+    "apps/mobile/components/session/SessionPage.tsx:2320: SessionPageImpl only hands `onOpenDrawer` down",
+    "apps/mobile/components/session/FloatingMenuButton.tsx:125: FloatingMenuButton only hands `onPress` down",
+    "apps/mobile/components/kortix/menu-button.tsx:41: MenuButton only hands `onPress` down"
+   ],
+   "body": [
+    "SessionPageImpl ━▶ FloatingMenuButton ━▶ MenuButton ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/web/src/features/desktop-tabs/desktop-tab-label.tsx#TabLabel.pinned",
+   "title": "`pinned` passes through 3 components that never use it",
+   "at": "apps/web/src/features/desktop-tabs/desktop-tab-label.tsx:56",
+   "notes": [
+    "apps/web/src/features/desktop-tabs/desktop-tab-label.tsx:56: TabLabel only hands `pinned` down",
+    "apps/web/src/features/desktop-tabs/desktop-tab-label.tsx:75: TabLabelBody only hands `pinned` down",
+    "apps/web/src/features/desktop-tabs/desktop-tab-label.tsx:143: SessionLabel only hands `pinned` down"
+   ],
+   "body": [
+    "TabLabel ━▶ TabLabelBody ━▶ SessionLabel ━▶ Label"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/web/src/features/sso-setup/setup-wizard.tsx#StepBody.spUrls",
+   "title": "`spUrls` passes through 3 components that never use it",
+   "at": "apps/web/src/features/sso-setup/setup-wizard.tsx:1463",
+   "notes": [
+    "apps/web/src/features/sso-setup/setup-wizard.tsx:1463: StepBody only hands `spUrls` down",
+    "apps/web/src/features/sso-setup/setup-wizard.tsx:1048: ScimTokenStep only hands `spUrls` down",
+    "apps/web/src/features/sso-setup/setup-wizard.tsx:915: StepBlocks only hands `spUrls` down"
+   ],
+   "body": [
+    "StepBody ━▶ ScimTokenStep ━▶ StepBlocks ━▶ SpValueRows"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/web/src/features/workspace/settings/settings-panel-body.tsx#SettingsPanelView.identity",
+   "title": "`identity` passes through 3 components that never use it",
+   "at": "apps/web/src/features/workspace/settings/settings-panel-body.tsx:341",
+   "notes": [
+    "apps/web/src/features/workspace/settings/settings-panel-body.tsx:341: SettingsPanelView only hands `identity` down",
+    "apps/web/src/features/workspace/settings/settings-panel-body.tsx:417: SettingsPanelShell only hands `identity` down",
+    "apps/web/src/features/workspace/settings/settings-rail.tsx:305: SettingsRail only hands `identity` down"
+   ],
+   "body": [
+    "SettingsPanelView ━▶ SettingsPanelShell ━▶ SettingsRail ━▶ IdentityHeader"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/ui/src/customize/connectors/detail/connector-accounts.tsx#ConnectorAccounts.onChanged",
+   "title": "`onChanged` passes through 3 components that never use it",
+   "at": "packages/ui/src/customize/connectors/detail/connector-accounts.tsx:92",
+   "notes": [
+    "packages/ui/src/customize/connectors/detail/connector-accounts.tsx:92: ConnectorAccounts only hands `onChanged` down",
+    "packages/ui/src/customize/sections/connectors-view.tsx:1174: ChannelConnectionSection only hands `onChanged` down",
+    "packages/ui/src/customize/sections/connectors-view.tsx:1218: SlackChannelConnection only hands `onChanged` down"
+   ],
+   "body": [
+    "ConnectorAccounts ━▶ ChannelConnectionSection ━▶ SlackChannelConnection ━▶ SlackConnectForm"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/ui/src/customize/connectors/detail/connector-accounts.tsx#ConnectorAccounts.onRemoved",
+   "title": "`onRemoved` passes through 3 components that never use it",
+   "at": "packages/ui/src/customize/connectors/detail/connector-accounts.tsx:93",
+   "notes": [
+    "packages/ui/src/customize/connectors/detail/connector-accounts.tsx:93: ConnectorAccounts only hands `onRemoved` down",
+    "packages/ui/src/customize/sections/connectors-view.tsx:1175: ChannelConnectionSection only hands `onRemoved` down",
+    "packages/ui/src/customize/sections/connectors-view.tsx:1214: SlackChannelConnection only hands `onRemoved` down"
+   ],
+   "body": [
+    "ConnectorAccounts ━▶ ChannelConnectionSection ━▶ SlackChannelConnection ━▶ ConnectedSlackConnection"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/ui/src/customize/sections/gateway-view.tsx#LlmSections.onSelectProvider",
+   "title": "`onSelectProvider` passes through 4 components that never use it",
+   "at": "packages/ui/src/customize/sections/gateway-view.tsx:339",
+   "notes": [
+    "packages/ui/src/customize/sections/gateway-view.tsx:339: LlmSections only hands `onSelectProvider` down",
+    "packages/ui/src/customize/providers/provider-connect.tsx:587: ProviderConnect only hands `onSelect` down",
+    "packages/ui/src/customize/providers/provider-connect.tsx:322: ProviderConnectView only hands `onSelect` down",
+    "packages/ui/src/customize/providers/provider-connect.tsx:274: ProviderGroup only hands `onSelect` down"
+   ],
+   "body": [
+    "LlmSections ━▶ ProviderConnect ━▶ ProviderConnectView ━▶ ProviderGroup ━▶ ProviderRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/ui/src/customize/sections/llm-provider/llm-provider-modal.tsx#ProjectProviderModal.projectId",
+   "title": "`projectId` passes through 3 components that never use it",
+   "at": "packages/ui/src/customize/sections/llm-provider/llm-provider-modal.tsx:99",
+   "notes": [
+    "packages/ui/src/customize/sections/llm-provider/llm-provider-modal.tsx:99: ProjectProviderModal only hands `projectId` down",
+    "packages/ui/src/customize/sections/llm-provider/llm-provider-modal.tsx:164: ProviderModalBody only hands `projectId` down",
+    "packages/ui/src/customize/sections/gateway-view.tsx:547: ProviderSheetSplit only hands `projectId` down"
+   ],
+   "body": [
+    "ProjectProviderModal ━▶ ProviderModalBody ━▶ ProviderSheetSplit ━▶ ProviderSheet"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/ui/src/customize/sections/llm-provider/llm-provider-modal.tsx#ProviderModalBody.canWrite",
+   "title": "`canWrite` passes through 3 components that never use it",
+   "at": "packages/ui/src/customize/sections/llm-provider/llm-provider-modal.tsx:178",
+   "notes": [
+    "packages/ui/src/customize/sections/llm-provider/llm-provider-modal.tsx:178: ProviderModalBody only hands `canWrite` down",
+    "packages/ui/src/customize/sections/gateway-view.tsx:363: LlmSections only hands `canWrite` down",
+    "packages/ui/src/customize/sections/view/gateway/gateway-overview.tsx:286: GatewayOverview only hands `canWrite` down"
+   ],
+   "body": [
+    "ProviderModalBody ━▶ LlmSections ━▶ GatewayOverview ━▶ GatewayBudgetSection"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/ui/src/files/renderers/docx/docx-renderer.tsx#DocxRenderer.showDownload",
+   "title": "`showDownload` passes through 3 components that never use it",
+   "at": "packages/ui/src/files/renderers/docx/docx-renderer.tsx:98",
+   "notes": [
+    "packages/ui/src/files/renderers/docx/docx-renderer.tsx:98: DocxRenderer only hands `showDownload` down",
+    "packages/ui/src/files/renderers/docx/docx-viewer.tsx:983: DocxViewerPreview only hands `showDownload` down",
+    "packages/ui/src/files/renderers/docx/docx-viewer.tsx:1334: DocxViewerContent only hands `showDownload` down"
+   ],
+   "body": [
+    "DocxRenderer ━▶ DocxViewerPreview ━▶ DocxViewerContent ━▶ DocxToolbar"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/ui/src/files/renderers/docx/docx-renderer.tsx#DocxRenderer.toolbarActions",
+   "title": "`toolbarActions` passes through 3 components that never use it",
+   "at": "packages/ui/src/files/renderers/docx/docx-renderer.tsx:101",
+   "notes": [
+    "packages/ui/src/files/renderers/docx/docx-renderer.tsx:101: DocxRenderer only hands `toolbarActions` down",
+    "packages/ui/src/files/renderers/docx/docx-viewer.tsx:986: DocxViewerPreview only hands `toolbarActions` down",
+    "packages/ui/src/files/renderers/docx/docx-viewer.tsx:1338: DocxViewerContent only hands `toolbarActions` down"
+   ],
+   "body": [
+    "DocxRenderer ━▶ DocxViewerPreview ━▶ DocxViewerContent ━▶ DocxToolbar"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/ui/src/files/renderers/docx/docx-viewer.tsx#DocxViewerPreview.showUpload",
+   "title": "`showUpload` passes through 3 components that never use it",
+   "at": "packages/ui/src/files/renderers/docx/docx-viewer.tsx:985",
+   "notes": [
+    "packages/ui/src/files/renderers/docx/docx-viewer.tsx:985: DocxViewerPreview only hands `showUpload` down",
+    "packages/ui/src/files/renderers/docx/docx-viewer.tsx:1337: DocxViewerContent only hands `showUpload` down",
+    "packages/ui/src/files/renderers/docx/docx-viewer.tsx:600: DocxToolbar only hands `showUploadButton` down"
+   ],
+   "body": [
+    "DocxViewerPreview ━▶ DocxViewerContent ━▶ DocxToolbar ━▶ DocxFileActionsMenu"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/ui/src/files/renderers/xlsx/xlsx-renderer.tsx#XlsxRenderer.showDownload",
+   "title": "`showDownload` passes through 5 components that never use it",
+   "at": "packages/ui/src/files/renderers/xlsx/xlsx-renderer.tsx:59",
+   "notes": [
+    "packages/ui/src/files/renderers/xlsx/xlsx-renderer.tsx:59: XlsxRenderer only hands `showDownload` down",
+    "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx:1331: XlsxViewerPreview only hands `showDownload` down",
+    "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx:1555: XlsxViewerContent only hands `showDownload` down",
+    "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx:1622: XlsxWorkbookLoadedViewer only hands `showDownloadButton` down",
+    "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx:1253: XlsxWorkbookSurface only hands `showDownloadButton` down"
+   ],
+   "body": [
+    "XlsxRenderer ━▶ XlsxViewerPreview ━▶ XlsxViewerContent ━▶ XlsxWorkbookLoadedViewer ━▶ XlsxWorkbookSurface ━▶ WorkbookToolbar"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/ui/src/files/renderers/xlsx/xlsx-renderer.tsx#XlsxRenderer.toolbarActions",
+   "title": "`toolbarActions` passes through 5 components that never use it",
+   "at": "packages/ui/src/files/renderers/xlsx/xlsx-renderer.tsx:62",
+   "notes": [
+    "packages/ui/src/files/renderers/xlsx/xlsx-renderer.tsx:62: XlsxRenderer only hands `toolbarActions` down",
+    "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx:1334: XlsxViewerPreview only hands `toolbarActions` down",
+    "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx:1559: XlsxViewerContent only hands `toolbarActions` down",
+    "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx:1626: XlsxWorkbookLoadedViewer only hands `toolbarActions` down",
+    "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx:1256: XlsxWorkbookSurface only hands `toolbarActions` down"
+   ],
+   "body": [
+    "XlsxRenderer ━▶ XlsxViewerPreview ━▶ XlsxViewerContent ━▶ XlsxWorkbookLoadedViewer ━▶ XlsxWorkbookSurface ━▶ WorkbookToolbar"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx#XlsxViewerContent.shouldRenderNightMode",
+   "title": "`shouldRenderNightMode` passes through 3 components that never use it",
+   "at": "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx:1556",
+   "notes": [
+    "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx:1556: XlsxViewerContent only hands `shouldRenderNightMode` down",
+    "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx:1623: XlsxWorkbookLoadedViewer only hands `showNightRenderToggle` down",
+    "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx:1254: XlsxWorkbookSurface only hands `showNightRenderToggle` down"
+   ],
+   "body": [
+    "XlsxViewerContent ━▶ XlsxWorkbookLoadedViewer ━▶ XlsxWorkbookSurface ━▶ WorkbookToolbar"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx#XlsxViewerPreview.onIsDarkChange",
+   "title": "`onIsDarkChange` passes through 4 components that never use it",
+   "at": "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx:1329",
+   "notes": [
+    "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx:1329: XlsxViewerPreview only hands `onIsDarkChange` down",
+    "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx:1552: XlsxViewerContent only hands `setNightRenderEnabled` down",
+    "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx:1619: XlsxWorkbookLoadedViewer only hands `onIsDarkChange` down",
+    "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx:1251: XlsxWorkbookSurface only hands `onIsDarkChange` down"
+   ],
+   "body": [
+    "XlsxViewerPreview ━▶ XlsxViewerContent ━▶ XlsxWorkbookLoadedViewer ━▶ XlsxWorkbookSurface ━▶ WorkbookToolbar"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx#XlsxViewerPreview.showToolbar",
+   "title": "`showToolbar` passes through 3 components that never use it",
+   "at": "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx:1332",
+   "notes": [
+    "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx:1332: XlsxViewerPreview only hands `showToolbar` down",
+    "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx:1557: XlsxViewerContent only hands `showToolbar` down",
+    "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx:1624: XlsxWorkbookLoadedViewer only hands `showToolbar` down"
+   ],
+   "body": [
+    "XlsxViewerPreview ━▶ XlsxViewerContent ━▶ XlsxWorkbookLoadedViewer ━▶ XlsxWorkbookSurface"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx#XlsxViewerPreview.showUpload",
+   "title": "`showUpload` passes through 4 components that never use it",
+   "at": "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx:1333",
+   "notes": [
+    "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx:1333: XlsxViewerPreview only hands `showUpload` down",
+    "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx:1558: XlsxViewerContent only hands `showUpload` down",
+    "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx:1625: XlsxWorkbookLoadedViewer only hands `showUploadButton` down",
+    "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx:1255: XlsxWorkbookSurface only hands `showUploadButton` down"
+   ],
+   "body": [
+    "XlsxViewerPreview ━▶ XlsxViewerContent ━▶ XlsxWorkbookLoadedViewer ━▶ XlsxWorkbookSurface ━▶ WorkbookToolbar"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx#XlsxWorkbookLoadedViewer.onUploadClick",
+   "title": "`onUploadClick` passes through 4 components that never use it",
+   "at": "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx:1620",
+   "notes": [
+    "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx:1620: XlsxWorkbookLoadedViewer only hands `onUploadClick` down",
+    "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx:1252: XlsxWorkbookSurface only hands `onUploadClick` down",
+    "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx:833: WorkbookToolbar only hands `onUploadClick` down",
+    "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx:509: WorkbookFileActionsMenu only hands `onUploadClick` down"
+   ],
+   "body": [
+    "XlsxWorkbookLoadedViewer ━▶ XlsxWorkbookSurface ━▶ WorkbookToolbar ━▶ WorkbookFileActionsMenu ━▶ DropdownMenuItem"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/ui/src/files/runtime/sandbox-file-explorer.tsx#SandboxFileExplorer.embedded",
+   "title": "`embedded` passes through 3 components that never use it",
+   "at": "packages/ui/src/files/runtime/sandbox-file-explorer.tsx:55",
+   "notes": [
+    "packages/ui/src/files/runtime/sandbox-file-explorer.tsx:55: SandboxFileExplorer only hands `embedded` down",
+    "packages/ui/src/files/project/components/drive-explorer.tsx:1665: DriveExplorer only hands `embedded` down",
+    "packages/ui/src/files/project/components/file-preview-modal.tsx:86: ExplorerFilePreview only hands `embedded` down"
+   ],
+   "body": [
+    "SandboxFileExplorer ━▶ DriveExplorer ━▶ ExplorerFilePreview ━▶ FilePreviewModal"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/ui/src/files/runtime/sandbox-file-explorer.tsx#SandboxFileExplorer.shareContext",
+   "title": "`shareContext` passes through 4 components that never use it",
+   "at": "packages/ui/src/files/runtime/sandbox-file-explorer.tsx:56",
+   "notes": [
+    "packages/ui/src/files/runtime/sandbox-file-explorer.tsx:56: SandboxFileExplorer only hands `shareContext` down",
+    "packages/ui/src/files/project/components/drive-explorer.tsx:1665: DriveExplorer only hands `shareContext` down",
+    "packages/ui/src/files/project/components/file-preview-modal.tsx:85: ExplorerFilePreview only hands `shareContext` down",
+    "packages/ui/src/files/viewer/file-preview-modal.tsx:368: FilePreviewModal only hands `shareContext` down"
+   ],
+   "body": [
+    "SandboxFileExplorer ━▶ DriveExplorer ━▶ ExplorerFilePreview ━▶ FilePreviewModal ━▶ ViewerActions"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/ui/src/session/panel/easy/file-preview.tsx#FilePreview.onClose",
+   "title": "`onClose` passes through 3 components that never use it",
+   "at": "packages/ui/src/session/panel/easy/file-preview.tsx:388",
+   "notes": [
+    "packages/ui/src/session/panel/easy/file-preview.tsx:388: FilePreview only hands `onClose` down",
+    "packages/ui/src/session/panel/easy/file-preview.tsx:158: PreviewShell only hands `onClose` down",
+    "packages/ui/src/files/viewer/viewer-chrome.tsx:29: CloseButton only hands `onClose` down"
+   ],
+   "body": [
+    "FilePreview ━▶ PreviewShell ━▶ CloseButton ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/ui/src/session/thread/session-context-modal.tsx#SessionContextModalBody.onClose",
+   "title": "`onClose` passes through 4 components that never use it",
+   "at": "packages/ui/src/session/thread/session-context-modal.tsx:471",
+   "notes": [
+    "packages/ui/src/session/thread/session-context-modal.tsx:471: SessionContextModalBody only hands `onClose` down",
+    "packages/ui/src/session/thread/session-context-spawned-sessions.tsx:59: SpawnedSessionSection only hands `onNavigate` down",
+    "packages/ui/src/session/thread/session-context-spawned-sessions.tsx:90: UsageTreeNode only hands `onNavigate` down",
+    "packages/ui/src/session/thread/session-context-spawned-sessions.tsx:121: UsageRow only hands `onNavigate` down"
+   ],
+   "body": [
+    "SessionContextModalBody ━▶ SpawnedSessionSection ━▶ UsageTreeNode ━▶ UsageRow ━▶ HoverPrefetchLink"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/ui/src/session/thread/session-thread.tsx#SessionThread.composerPlaceholder",
+   "title": "`composerPlaceholder` passes through 3 components that never use it",
+   "at": "packages/ui/src/session/thread/session-thread.tsx:108",
+   "notes": [
+    "packages/ui/src/session/thread/session-thread.tsx:108: SessionThread only hands `composerPlaceholder` down",
+    "packages/ui/src/session/thread/thread-boot-rows.tsx:160: ThreadBootRows only hands `composerPlaceholder` down",
+    "packages/ui/src/session/composer/composer-chat-input.tsx:349: ComposerChatInput only hands `placeholder` down"
+   ],
+   "body": [
+    "SessionThread ━▶ ThreadBootRows ━▶ ComposerChatInput ━▶ Composer"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/ui/src/session/thread/thread-boot-rows.tsx#PendingPromptRows.sessionId",
+   "title": "`sessionId` passes through 3 components that never use it",
+   "at": "packages/ui/src/session/thread/thread-boot-rows.tsx:66",
+   "notes": [
+    "packages/ui/src/session/thread/thread-boot-rows.tsx:66: PendingPromptRows only hands `sessionId` down",
+    "packages/ui/src/session/thread/thread-boot-rows.tsx:93: AgentBusyRow only hands `sessionId` down",
+    "packages/ui/src/session/status/session-busy-indicator.tsx:107: SessionBusyIndicator only hands `sessionId` down"
+   ],
+   "body": [
+    "PendingPromptRows ━▶ AgentBusyRow ━▶ SessionBusyIndicator ━▶ SessionDotMatrix"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/ui/src/session/thread/transcript.tsx#TurnFallbackBusyRow.sessionId",
+   "title": "`sessionId` passes through 3 components that never use it",
+   "at": "packages/ui/src/session/thread/transcript.tsx:3122",
+   "notes": [
+    "packages/ui/src/session/thread/transcript.tsx:3122: TurnFallbackBusyRow only hands `sessionId` down",
+    "packages/ui/src/session/thread/thread-boot-rows.tsx:93: AgentBusyRow only hands `sessionId` down",
+    "packages/ui/src/session/status/session-busy-indicator.tsx:107: SessionBusyIndicator only hands `sessionId` down"
+   ],
+   "body": [
+    "TurnFallbackBusyRow ━▶ AgentBusyRow ━▶ SessionBusyIndicator ━▶ SessionDotMatrix"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/ui/src/session/tool/tools/workflow-run-card.tsx#WorkflowRunCard.live",
+   "title": "`live` passes through 4 components that never use it",
+   "at": "packages/ui/src/session/tool/tools/workflow-run-card.tsx:165",
+   "notes": [
+    "packages/ui/src/session/tool/tools/workflow-run-card.tsx:165: WorkflowRunCard only hands `live` down",
+    "packages/ui/src/session/tool/tools/workflow-run-card.tsx:225: WorkflowRunRows only hands `live` down",
+    "packages/ui/src/session/tool/tools/workflow-run-card.tsx:318: PhaseRow only hands `live` down",
+    "packages/ui/src/session/tool/tools/workflow-run-card.tsx:351: CappedAgentList only hands `live` down"
+   ],
+   "body": [
+    "WorkflowRunCard ━▶ WorkflowRunRows ━▶ PhaseRow ━▶ CappedAgentList ━▶ AgentRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/ui/src/session/tool/tools/workflow-run-card.tsx#WorkflowRunCard.now",
+   "title": "`now` passes through 4 components that never use it",
+   "at": "packages/ui/src/session/tool/tools/workflow-run-card.tsx:165",
+   "notes": [
+    "packages/ui/src/session/tool/tools/workflow-run-card.tsx:165: WorkflowRunCard only hands `now` down",
+    "packages/ui/src/session/tool/tools/workflow-run-card.tsx:226: WorkflowRunRows only hands `now` down",
+    "packages/ui/src/session/tool/tools/workflow-run-card.tsx:318: PhaseRow only hands `now` down",
+    "packages/ui/src/session/tool/tools/workflow-run-card.tsx:352: CappedAgentList only hands `now` down"
+   ],
+   "body": [
+    "WorkflowRunCard ━▶ WorkflowRunRows ━▶ PhaseRow ━▶ CappedAgentList ━▶ AgentRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/ui/src/session/tool/tools/workflow-run-card.tsx#WorkflowRunCard.onOpen",
+   "title": "`onOpen` passes through 4 components that never use it",
+   "at": "packages/ui/src/session/tool/tools/workflow-run-card.tsx:165",
+   "notes": [
+    "packages/ui/src/session/tool/tools/workflow-run-card.tsx:165: WorkflowRunCard only hands `onOpen` down",
+    "packages/ui/src/session/tool/tools/workflow-run-card.tsx:227: WorkflowRunRows only hands `onOpen` down",
+    "packages/ui/src/session/tool/tools/workflow-run-card.tsx:318: PhaseRow only hands `onOpen` down",
+    "packages/ui/src/session/tool/tools/workflow-run-card.tsx:353: CappedAgentList only hands `onOpen` down"
+   ],
+   "body": [
+    "WorkflowRunCard ━▶ WorkflowRunRows ━▶ PhaseRow ━▶ CappedAgentList ━▶ AgentRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/ui/src/session/tool/tools/workflow-run-card.tsx#WorkflowRunCard.stop",
+   "title": "`stop` passes through 4 components that never use it",
+   "at": "packages/ui/src/session/tool/tools/workflow-run-card.tsx:165",
+   "notes": [
+    "packages/ui/src/session/tool/tools/workflow-run-card.tsx:165: WorkflowRunCard only hands `stop` down",
+    "packages/ui/src/session/tool/tools/workflow-run-card.tsx:228: WorkflowRunRows only hands `stop` down",
+    "packages/ui/src/session/tool/tools/workflow-run-card.tsx:318: PhaseRow only hands `stop` down",
+    "packages/ui/src/session/tool/tools/workflow-run-card.tsx:354: CappedAgentList only hands `stop` down"
+   ],
+   "body": [
+    "WorkflowRunCard ━▶ WorkflowRunRows ━▶ PhaseRow ━▶ CappedAgentList ━▶ AgentRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/ui/src/workspace/sidebar/sidebar-drill.tsx#SidebarDrill.onNavigate",
+   "title": "`onNavigate` passes through 3 components that never use it",
+   "at": "packages/ui/src/workspace/sidebar/sidebar-drill.tsx:143",
+   "notes": [
+    "packages/ui/src/workspace/sidebar/sidebar-drill.tsx:143: SidebarDrill only hands `onNavigate` down",
+    "packages/ui/src/workspace/sidebar/workspace-settings-sidebar-nav.tsx:111: WorkspaceSettingsSidebarNav only hands `onNavigate` down",
+    "packages/ui/src/workspace/sidebar/workspace-settings-sidebar-nav.tsx:585: RailGroup only hands `onNavigate` down"
+   ],
+   "body": [
+    "SidebarDrill ━▶ WorkspaceSettingsSidebarNav ━▶ RailGroup ━▶ UiLink"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/ui/src/workspace/space/space-tab-panels.tsx#SpaceTabPanel.projectId",
+   "title": "`projectId` passes through 5 components that never use it",
+   "at": "packages/ui/src/workspace/space/space-tab-panels.tsx:85",
+   "notes": [
+    "packages/ui/src/workspace/space/space-tab-panels.tsx:85: SpaceTabPanel only hands `projectId` down",
+    "packages/ui/src/workspace/space/space-tab-panels.tsx:377: BoardTab only hands `projectId` down",
+    "packages/ui/src/workspace/space/space-blocks.tsx:57: SpaceBlocks only hands `projectId` down",
+    "packages/ui/src/workspace/space/space-blocks.tsx:114: SpaceBlockCard only hands `projectId` down",
+    "packages/ui/src/workspace/space/space-blocks.tsx:162: BlockBody only hands `projectId` down"
+   ],
+   "body": [
+    "SpaceTabPanel ━▶ BoardTab ━▶ SpaceBlocks ━▶ SpaceBlockCard ━▶ BlockBody ━▶ SpaceAppBlock"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/ui/src/workspace/spaces/space-details-dialog.tsx#SpaceDetailsDialog.onEdit",
+   "title": "`onEdit` passes through 3 components that never use it",
+   "at": "packages/ui/src/workspace/spaces/space-details-dialog.tsx:95",
+   "notes": [
+    "packages/ui/src/workspace/spaces/space-details-dialog.tsx:95: SpaceDetailsDialog only hands `onEdit` down",
+    "packages/ui/src/workspace/spaces/space-details-dialog.tsx:130: AboutPane only hands `onEdit` down",
+    "packages/ui/src/workspace/spaces/space-details-dialog.tsx:531: EditButton only hands `onClick` down"
+   ],
+   "body": [
+    "SpaceDetailsDialog ━▶ AboutPane ━▶ EditButton ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/ui/src/workspace/spaces/space-roster.tsx#SpaceRosterButton.projectId",
+   "title": "`projectId` passes through 4 components that never use it",
+   "at": "packages/ui/src/workspace/spaces/space-roster.tsx:103",
+   "notes": [
+    "packages/ui/src/workspace/spaces/space-roster.tsx:103: SpaceRosterButton only hands `projectId` down",
+    "packages/ui/src/workspace/spaces/principal-card.tsx:257: PrincipalRow only hands `projectId` down",
+    "packages/ui/src/workspace/spaces/principal-card.tsx:219: PrincipalHover only hands `projectId` down",
+    "packages/ui/src/workspace/spaces/principal-card.tsx:280: PrincipalSummary only hands `projectId` down"
+   ],
+   "body": [
+    "SpaceRosterButton ━▶ PrincipalRow ━▶ PrincipalHover ━▶ PrincipalSummary ━▶ AgentSummary"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/ui/src/workspace/spaces/space-timeline-view.tsx#ThreadRow.projectId",
+   "title": "`projectId` passes through 3 components that never use it",
+   "at": "packages/ui/src/workspace/spaces/space-timeline-view.tsx:344",
+   "notes": [
+    "packages/ui/src/workspace/spaces/space-timeline-view.tsx:344: ThreadRow only hands `projectId` down",
+    "packages/ui/src/workspace/spaces/principal-card.tsx:219: PrincipalHover only hands `projectId` down",
+    "packages/ui/src/workspace/spaces/principal-card.tsx:280: PrincipalSummary only hands `projectId` down"
+   ],
+   "body": [
+    "ThreadRow ━▶ PrincipalHover ━▶ PrincipalSummary ━▶ AgentSummary"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "packages/voice/src/brain.ts",
+   "title": "`packages/voice/src/brain.ts` has 9 functions that only pass their arguments on",
+   "at": "packages/voice/src/brain.ts:52",
+   "notes": [
+    "packages/voice/src/brain.ts:52: ask ━▶ of(sid).ask (packages/voice/src/agent.ts)",
+    "packages/voice/src/brain.ts:53: remember ━▶ of(sid).remember (packages/voice/src/agent.ts)",
+    "packages/voice/src/brain.ts:54: recall ━▶ of(sid).recall (packages/voice/src/agent.ts)",
+    "packages/voice/src/brain.ts:55: progress ━▶ of(sid).progress (packages/voice/src/agent.ts)",
+    "packages/voice/src/brain.ts:56: bus ━▶ of(sid).bus (packages/voice/src/agent.ts)",
+    "packages/voice/src/brain.ts:57: turn ━▶ of(sid).turn (packages/voice/src/agent.ts)",
+    "packages/voice/src/brain.ts:58: steer ━▶ of(sid).steer (packages/voice/src/agent.ts)",
+    "packages/voice/src/brain.ts:59: send ━▶ of(sid).send (packages/voice/src/agent.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/api/src",
+   "title": "`apps/api/src/` is wide: it holds 66 files and directories, more than 40",
+   "at": "apps/api/src/app.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/api/src/apps",
+   "title": "`apps/api/src/apps/` is wide: it holds 53 files and directories, more than 40",
+   "at": "apps/api/src/apps/access.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/api/src/billing/services",
+   "title": "`apps/api/src/billing/services/` is wide: it holds 61 files and directories, more than 40",
+   "at": "apps/api/src/billing/services/access-notices.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/api/src/channels/slack",
+   "title": "`apps/api/src/channels/slack/` is wide: it holds 43 files and directories, more than 40",
+   "at": "apps/api/src/channels/slack/agent-picker.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/api/src/channels/teams",
+   "title": "`apps/api/src/channels/teams/` is wide: it holds 42 files and directories, more than 40",
+   "at": "apps/api/src/channels/teams/agent-picker.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/api/src/connectors",
+   "title": "`apps/api/src/connectors/` is wide: it holds 90 files and directories, more than 40",
+   "at": "apps/api/src/connectors/action-risk.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/api/src/projects",
+   "title": "`apps/api/src/projects/` is wide: it holds 102 files and directories, more than 40",
+   "at": "apps/api/src/projects/access.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/api/src/projects/lib",
+   "title": "`apps/api/src/projects/lib/` is wide: it holds 232 files and directories, more than 40",
+   "at": "apps/api/src/projects/lib/access-requests.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/api/src/projects/routes",
+   "title": "`apps/api/src/projects/routes/` is wide: it holds 112 files and directories, more than 40",
+   "at": "apps/api/src/projects/routes/access-requests.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/api/src/projects/session-lifecycle",
+   "title": "`apps/api/src/projects/session-lifecycle/` is wide: it holds 75 files and directories, more than 40",
+   "at": "apps/api/src/projects/session-lifecycle/abort-runtime-turn.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/api/src/shared",
+   "title": "`apps/api/src/shared/` is wide: it holds 131 files and directories, more than 40",
+   "at": "apps/api/src/shared/access-control-cache.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/api/src/worker/jobs",
+   "title": "`apps/api/src/worker/jobs/` is wide: it holds 41 files and directories, more than 40",
+   "at": "apps/api/src/worker/jobs/account-deletion.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/cli/src",
+   "title": "`apps/cli/src/` is wide: it holds 48 files and directories, more than 40",
+   "at": "apps/cli/src/agents.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/cli/src/commands",
+   "title": "`apps/cli/src/commands/` is wide: it holds 120 files and directories, more than 40",
+   "at": "apps/cli/src/commands/access-projects.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/mobile/components/kortix",
+   "title": "`apps/mobile/components/kortix/` is wide: it holds 54 files and directories, more than 40",
+   "at": "apps/mobile/components/kortix/KortixLogo.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/mobile/components/session",
+   "title": "`apps/mobile/components/session/` is wide: it holds 75 files and directories, more than 40",
+   "at": "apps/mobile/components/session/AttachSheet.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/mobile/components/session/tool/tools",
+   "title": "`apps/mobile/components/session/tool/tools/` is wide: it holds 67 files and directories, more than 40",
+   "at": "apps/mobile/components/session/tool/tools/agent-message-tool.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/mobile/lib/session",
+   "title": "`apps/mobile/lib/session/` is wide: it holds 85 files and directories, more than 40",
+   "at": "apps/mobile/lib/session/activity-sheet-store.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/web/src/lib",
+   "title": "`apps/web/src/lib/` is wide: it holds 65 files and directories, more than 40",
+   "at": "apps/web/src/lib/agent-discovery.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/sdk/src/core/rest/projects-client",
+   "title": "`packages/sdk/src/core/rest/projects-client/` is wide: it holds 94 files and directories, more than 40",
+   "at": "packages/sdk/src/core/rest/projects-client/access.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/sdk/src/core/session",
+   "title": "`packages/sdk/src/core/session/` is wide: it holds 41 files and directories, more than 40",
+   "at": "packages/sdk/src/core/session/compaction.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/sdk/src/react",
+   "title": "`packages/sdk/src/react/` is wide: it holds 135 files and directories, more than 40",
+   "at": "packages/sdk/src/react/agent-selection-scope.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/shared/src",
+   "title": "`packages/shared/src/` is wide: it holds 62 files and directories, more than 40",
+   "at": "packages/shared/src/app-config.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/ui/src/customize/triggers/schedule",
+   "title": "`packages/ui/src/customize/triggers/schedule/` is wide: it holds 42 files and directories, more than 40",
+   "at": "packages/ui/src/customize/triggers/schedule/composer-parts.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/ui/src/internal/lib",
+   "title": "`packages/ui/src/internal/lib/` is wide: it holds 55 files and directories, more than 40",
+   "at": "packages/ui/src/internal/lib/account-secret-access.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/ui/src/primitives",
+   "title": "`packages/ui/src/primitives/` is wide: it holds 138 files and directories, more than 40",
+   "at": "packages/ui/src/primitives/accordion.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/ui/src/primitives/dot-matrix",
+   "title": "`packages/ui/src/primitives/dot-matrix/` is wide: it holds 53 files and directories, more than 40",
+   "at": "packages/ui/src/primitives/dot-matrix/dotm-3x3-10.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/ui/src/session/composer",
+   "title": "`packages/ui/src/session/composer/` is wide: it holds 57 files and directories, more than 40",
+   "at": "packages/ui/src/session/composer/ComposerAboveCard.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/ui/src/session/tool/tools",
+   "title": "`packages/ui/src/session/tool/tools/` is wide: it holds 69 files and directories, more than 40",
+   "at": "packages/ui/src/session/tool/tools/agent-message-tool.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

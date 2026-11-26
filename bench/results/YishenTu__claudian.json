@@ -1,0 +1,260 @@
+{
+ "repo": "YishenTu/claudian",
+ "stars": 16082,
+ "sizeKb": 42612,
+ "created": "2025-12-05",
+ "pushed": "2026-11-25",
+ "desc": "An Obsidian plugin that embeds Claude Code, Codex and other agents as an AI collaborator in your vault.",
+ "measuredAt": "2026-11-26T08:40:52.391Z",
+ "commit": "2fe7556de0b5f6f4f9c8eaa8206b7e1585b6f892",
+ "seconds": 8.6,
+ "files": 853,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "src/features/chat/interactions/QuestionInteractionState.ts#QuestionInteractionState.activeTabIndex",
+   "title": "`QuestionInteractionState.activeTabIndex` is changed outside `QuestionInteractionState`: 1 file in 1 module",
+   "at": "src/features/chat/interactions/QuestionInteractionState.ts:13",
+   "notes": [
+    "src/features/chat/interactions/InlineAskUserQuestion.ts:217"
+   ],
+   "body": [
+    "QuestionInteractionState.activeTabIndex ◀━ src/features/chat/interactions",
+    "kept: onChange"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/features/chat/state/ResponseModel.ts#ResponseModel.messageId",
+   "title": "`ResponseModel.messageId` is changed outside `ResponseModel`: 4 files in 1 module",
+   "at": "src/features/chat/state/ResponseModel.ts:5",
+   "notes": [
+    "src/features/chat/turns/StreamController.ts:199",
+    "src/features/chat/turns/ResponseContinuation.ts:130",
+    "src/features/chat/turns/ResponseStream.ts:47",
+    "src/features/chat/turns/BackgroundTurnRenderer.ts:351"
+   ],
+   "body": [
+    "ResponseModel.messageId ◀━ src/features/chat/turns",
+    "also changed outside: text, thinking, startedAt"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/features/chat/state/ResponseModel.ts#ResponseModel.startedAt",
+   "title": "`ResponseModel.startedAt` is changed outside `ResponseModel`: 1 file in 1 module",
+   "at": "src/features/chat/state/ResponseModel.ts:8",
+   "notes": [
+    "src/features/chat/state/ChatState.ts:342"
+   ],
+   "body": [
+    "ResponseModel.startedAt ◀━ src/features/chat/state",
+    "also changed outside: text, thinking, messageId"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/features/chat/state/ResponseModel.ts#ResponseModel.text",
+   "title": "`ResponseModel.text` is changed outside `ResponseModel`: 1 file in 1 module",
+   "at": "src/features/chat/state/ResponseModel.ts:6",
+   "notes": [
+    "src/features/chat/state/ChatState.ts:262"
+   ],
+   "body": [
+    "ResponseModel.text ◀━ src/features/chat/state",
+    "also changed outside: thinking, startedAt, messageId"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/features/chat/state/ResponseModel.ts#ResponseModel.thinking",
+   "title": "`ResponseModel.thinking` is changed outside `ResponseModel`: 1 file in 1 module",
+   "at": "src/features/chat/state/ResponseModel.ts:7",
+   "notes": [
+    "src/features/chat/state/ChatState.ts:270"
+   ],
+   "body": [
+    "ResponseModel.thinking ◀━ src/features/chat/state",
+    "also changed outside: text, startedAt, messageId"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/providers/codex/history/CodexHistoryStore.ts",
+   "title": "`src/providers/codex/history/CodexHistoryStore.ts` is long: it has 1550 lines, more than 1500",
+   "at": "src/providers/codex/history/CodexHistoryStore.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/providers/pi/execution/PiExecutionSession.ts",
+   "title": "`src/providers/pi/execution/PiExecutionSession.ts` is long: it has 2042 lines, more than 1500",
+   "at": "src/providers/pi/execution/PiExecutionSession.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/core/prompt <-> src/core/session-tools",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "src/core/prompt/promptContext.ts",
+   "notes": [
+    "upward import: src/core/prompt/promptContext.ts -> src/core/session-tools/sessionMessageEnvelope.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/core/prompt ◀ src/core/session-tools"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/providers/claude/history <-> src/providers/claude/runtime",
+   "title": "2 modules import each other; 2 imports go against the layers",
+   "at": "src/providers/claude/history/ClaudeHistoryContext.ts",
+   "notes": [
+    "upward import: src/providers/claude/history/ClaudeHistoryContext.ts -> src/providers/claude/runtime/claudeWSLEnvironment.ts",
+    "upward import: src/providers/claude/history/ClaudeHistoryStore.ts -> src/providers/claude/runtime/ClaudeTaskResultInterpreter.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/providers/claude/history ◀ src/providers/claude/runtime"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/providers/grok/execution <-> src/providers/grok/history <-> src/providers/grok/runtime",
+   "title": "3 modules import each other; 1 import goes against the layers",
+   "at": "src/providers/grok/runtime/GrokModelCatalogProbe.ts",
+   "notes": [
+    "upward import: src/providers/grok/runtime/GrokModelCatalogProbe.ts -> src/providers/grok/execution/GrokSessionModelMetadata.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/providers/grok/runtime ◀ src/providers/grok/history ◀ src/providers/grok/execution"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/providers/opencode/app <-> src/providers/opencode/ui",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "src/providers/opencode/app/OpencodeWorkspaceServices.ts",
+   "notes": [
+    "upward import: src/providers/opencode/app/OpencodeWorkspaceServices.ts -> src/providers/opencode/ui/OpencodeSettingsTab.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/providers/opencode/app ◀ src/providers/opencode/ui"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/providers/opencode/http <-> src/providers/opencode/runtime",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "src/providers/opencode/runtime/OpencodeTaskResultInterpreter.ts",
+   "notes": [
+    "upward import: src/providers/opencode/runtime/OpencodeTaskResultInterpreter.ts -> src/providers/opencode/http/OpencodeHTTPClient.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/providers/opencode/runtime ◀ src/providers/opencode/http"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/providers/pi/history <-> src/providers/pi/runtime",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "src/providers/pi/runtime/PiLaunchSpecBuilder.ts",
+   "notes": [
+    "upward import: src/providers/pi/runtime/PiLaunchSpecBuilder.ts -> src/providers/pi/history/PiHistoryPathResolver.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/providers/pi/runtime ◀ src/providers/pi/history"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "src/features/chat/composer/MainChatComposerDropdown.ts",
+   "title": "`src/features/chat/composer/MainChatComposerDropdown.ts` has 6 functions that only pass their arguments on",
+   "at": "src/features/chat/composer/MainChatComposerDropdown.ts:59",
+   "notes": [
+    "src/features/chat/composer/MainChatComposerDropdown.ts:59: MainChatComposerDropdown.containsElement ━▶ this.controller.containsElement (src/shared/composer-dropdown/ComposerDropdownController.ts)",
+    "src/features/chat/composer/MainChatComposerDropdown.ts:73: MainChatComposerDropdown.handleKeydown ━▶ this.controller.handleKeydown (src/shared/composer-dropdown/ComposerDropdownController.ts)",
+    "src/features/chat/composer/MainChatComposerDropdown.ts:85: MainChatComposerDropdown.setBuiltInsEnabled ━▶ this.slashSource.setBuiltInsEnabled (src/shared/composer-dropdown/SlashCommandSource.ts)",
+    "src/features/chat/composer/MainChatComposerDropdown.ts:89: MainChatComposerDropdown.setHiddenCommands ━▶ this.slashSource.setHiddenCommands (src/shared/composer-dropdown/SlashCommandSource.ts)",
+    "src/features/chat/composer/MainChatComposerDropdown.ts:93: MainChatComposerDropdown.setProviderCatalog ━▶ this.slashSource.setProviderCatalog (src/shared/composer-dropdown/SlashCommandSource.ts)",
+    "src/features/chat/composer/MainChatComposerDropdown.ts:100: MainChatComposerDropdown.setProviderId ━▶ this.slashSource.setProviderId (src/shared/composer-dropdown/SlashCommandSource.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "src/providers/deepseek/runtime/DeepSeekHostProcess.ts",
+   "title": "`src/providers/deepseek/runtime/DeepSeekHostProcess.ts` has 4 functions that only pass their arguments on",
+   "at": "src/providers/deepseek/runtime/DeepSeekHostProcess.ts:130",
+   "notes": [
+    "src/providers/deepseek/runtime/DeepSeekHostProcess.ts:130: DeepSeekHostProcess.writePrompt ━▶ this.artifacts.writePrompt (src/providers/deepseek/runtime/DeepSeekLaunchArtifacts.ts)",
+    "src/providers/deepseek/runtime/DeepSeekHostProcess.ts:132: DeepSeekHostProcess.removePrompt ━▶ this.artifacts.removePrompt (src/providers/deepseek/runtime/DeepSeekLaunchArtifacts.ts)",
+    "src/providers/deepseek/runtime/DeepSeekHostProcess.ts:134: DeepSeekHostProcess.writeCodeMode ━▶ this.artifacts.writeCodeMode (src/providers/deepseek/runtime/DeepSeekLaunchArtifacts.ts)",
+    "src/providers/deepseek/runtime/DeepSeekHostProcess.ts:136: DeepSeekHostProcess.offerEphemeralFork ━▶ this.artifacts.offerEphemeralFork (src/providers/deepseek/runtime/DeepSeekLaunchArtifacts.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "src/features/chat/sessions/ChatSessionRuntime.ts#ChatSessionRuntime ~ src/features/chat/sessions/SessionMailbox.ts#SessionMailbox",
+   "title": "`SessionMailbox` and `ChatSessionRuntime` know each other",
+   "at": "src/features/chat/sessions/SessionMailbox.ts:42",
+   "notes": [
+    "src/features/chat/sessions/SessionMailbox.ts:42: SessionMailbox uses ChatSessionRuntime",
+    "src/features/chat/sessions/ChatSessionRuntime.ts:99: ChatSessionRuntime uses SessionMailbox"
+   ],
+   "body": [
+    "SessionMailbox (src/features/chat/sessions/SessionMailbox.ts) ◀━━▶ ChatSessionRuntime (src/features/chat/sessions/ChatSessionRuntime.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "src/features/chat/sessions/ChatSessionRuntime.ts#ChatSessionRuntime ~ src/features/chat/sessions/SessionModel.ts#SessionModel",
+   "title": "`SessionModel` and `ChatSessionRuntime` know each other",
+   "at": "src/features/chat/sessions/SessionModel.ts:79",
+   "notes": [
+    "src/features/chat/sessions/SessionModel.ts:79: SessionModel uses ChatSessionRuntime",
+    "src/features/chat/sessions/ChatSessionRuntime.ts:56: ChatSessionRuntime uses SessionModel"
+   ],
+   "body": [
+    "SessionModel (src/features/chat/sessions/SessionModel.ts) ◀━━▶ ChatSessionRuntime (src/features/chat/sessions/ChatSessionRuntime.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "src/providers/codex/runtime/CodexAppServerRuntime.ts#CodexAppServerConnection ~ src/providers/codex/runtime/CodexThreadScope.ts#CodexThreadScope",
+   "title": "`CodexThreadScope` and `CodexAppServerConnection` know each other",
+   "at": "src/providers/codex/runtime/CodexThreadScope.ts:42",
+   "notes": [
+    "src/providers/codex/runtime/CodexThreadScope.ts:42: CodexThreadScope uses CodexAppServerConnection",
+    "src/providers/codex/runtime/CodexAppServerRuntime.ts:128: CodexAppServerConnection uses CodexThreadScope"
+   ],
+   "body": [
+    "CodexThreadScope (src/providers/codex/runtime/CodexThreadScope.ts) ◀━━▶ CodexAppServerConnection (src/providers/codex/runtime/CodexAppServerRuntime.ts)"
+   ],
+   "status": "new"
+  }
+ ]
+}

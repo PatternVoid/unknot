@@ -1,0 +1,193 @@
+{
+ "repo": "ag-ui-protocol/ag-ui",
+ "stars": 21769,
+ "sizeKb": 90133,
+ "created": "2025-05-07",
+ "pushed": "2026-11-26",
+ "desc": "AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications.",
+ "measuredAt": "2026-11-26T08:37:25.647Z",
+ "commit": "ed94ca4a3240527d3ef20fd0f0cc63501f44e469",
+ "seconds": 13.6,
+ "files": 422,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "integrations/mastra/typescript/src/subagents.ts#SubagentLane.messageId",
+   "title": "`SubagentLane.messageId` is changed outside `SubagentLane`: 1 file in 1 module",
+   "at": "integrations/mastra/typescript/src/subagents.ts:459",
+   "notes": [
+    "integrations/mastra/typescript/src/mastra.ts:1802"
+   ],
+   "body": [
+    "SubagentLane.messageId ◀━ integrations/mastra/typescript/src",
+    "kept: processor, suspended, aborted, error, tripwire"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "sdks/typescript/packages/client/src/agent/agent.ts#AbstractAgent.messages",
+   "title": "`AbstractAgent.messages` is changed outside `AbstractAgent`: 1 file in 1 module",
+   "at": "sdks/typescript/packages/client/src/agent/agent.ts:121",
+   "notes": [
+    "middlewares/a2ui-middleware/src/index.ts:1404"
+   ],
+   "body": [
+    "AbstractAgent.messages ◀━ middlewares/a2ui-middleware/src",
+    "also changed outside: pendingInterrupts",
+    "kept: agentId, description, state, subscribers, isRunning"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "sdks/typescript/packages/client/src/agent/agent.ts#AbstractAgent.pendingInterrupts",
+   "title": "`AbstractAgent.pendingInterrupts` is changed outside `AbstractAgent`: 1 file in 1 module",
+   "at": "sdks/typescript/packages/client/src/agent/agent.ts:131",
+   "notes": [
+    "sdks/typescript/packages/client/src/apply/default.ts:1680"
+   ],
+   "body": [
+    "AbstractAgent.pendingInterrupts ◀━ sdks/typescript/packages/client/src/apply",
+    "also changed outside: messages",
+    "kept: agentId, description, state, subscribers, isRunning"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "integrations/mastra/typescript/src/mastra.ts <-> integrations/mastra/typescript/src/utils.ts",
+   "title": "2 files import each other",
+   "at": "integrations/mastra/typescript/src/mastra.ts",
+   "notes": [
+    "integrations/mastra/typescript/src/mastra.ts imports integrations/mastra/typescript/src/utils.ts",
+    "integrations/mastra/typescript/src/utils.ts imports integrations/mastra/typescript/src/mastra.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "integrations/aws-strands/typescript/src/agent.ts",
+   "title": "`integrations/aws-strands/typescript/src/agent.ts` is long: it has 5570 lines, more than 1500",
+   "at": "integrations/aws-strands/typescript/src/agent.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "integrations/aws-strands/typescript/src/utils.ts",
+   "title": "`integrations/aws-strands/typescript/src/utils.ts` is long: it has 1522 lines, more than 1500",
+   "at": "integrations/aws-strands/typescript/src/utils.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "integrations/langgraph/typescript/src/agent.ts",
+   "title": "`integrations/langgraph/typescript/src/agent.ts` is long: it has 2470 lines, more than 1500",
+   "at": "integrations/langgraph/typescript/src/agent.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "integrations/mastra/typescript/src/mastra.ts",
+   "title": "`integrations/mastra/typescript/src/mastra.ts` is long: it has 4062 lines, more than 1500",
+   "at": "integrations/mastra/typescript/src/mastra.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "middlewares/a2ui-middleware/src/index.ts",
+   "title": "`middlewares/a2ui-middleware/src/index.ts` is long: it has 1536 lines, more than 1500",
+   "at": "middlewares/a2ui-middleware/src/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "sdks/typescript/packages/client/src/apply/default.ts",
+   "title": "`sdks/typescript/packages/client/src/apply/default.ts` is long: it has 1763 lines, more than 1500",
+   "at": "sdks/typescript/packages/client/src/apply/default.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "sdks/typescript/packages/proto/src/generated/events.ts",
+   "title": "`sdks/typescript/packages/proto/src/generated/events.ts` is long: it has 3681 lines, more than 1500",
+   "at": "sdks/typescript/packages/proto/src/generated/events.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "sdks/typescript/packages/proto/src/generated/types.ts",
+   "title": "`sdks/typescript/packages/proto/src/generated/types.ts` is long: it has 1649 lines, more than 1500",
+   "at": "sdks/typescript/packages/proto/src/generated/types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "spec/generator/dotnet.ts",
+   "title": "`spec/generator/dotnet.ts` is long: it has 1969 lines, more than 1500",
+   "at": "spec/generator/dotnet.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "sdks/typescript/packages/client/src/agent <-> sdks/typescript/packages/client/src/apply <-> sdks/typescript/packages/client/src/middleware <-> sdks/typescript/packages/client/src/verify",
+   "title": "4 modules import each other; 2 imports go against the layers",
+   "at": "sdks/typescript/packages/client/src/agent/agent.ts",
+   "notes": [
+    "upward import: sdks/typescript/packages/client/src/agent/agent.ts -> sdks/typescript/packages/client/src/apply/default.ts",
+    "upward import: sdks/typescript/packages/client/src/middleware/middleware.ts -> sdks/typescript/packages/client/src/apply/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: sdks/typescript/packages/client/src/middleware ◀ sdks/typescript/packages/client/src/verify ◀ sdks/typescript/packages/client/src/agent ◀ sdks/typescript/packages/client/src/apply"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "sdks/typescript/packages/client/src/agent/agent.ts#AbstractAgent ~ sdks/typescript/packages/client/src/middleware/compatibility-boundary.ts#CompatibilityBoundary",
+   "title": "`CompatibilityBoundary` and `AbstractAgent` know each other",
+   "at": "sdks/typescript/packages/client/src/middleware/compatibility-boundary.ts:254",
+   "notes": [
+    "sdks/typescript/packages/client/src/middleware/compatibility-boundary.ts:254: CompatibilityBoundary uses AbstractAgent",
+    "sdks/typescript/packages/client/src/agent/agent.ts:379: AbstractAgent uses CompatibilityBoundary"
+   ],
+   "body": [
+    "CompatibilityBoundary (sdks/typescript/packages/client/src/middleware/compatibility-boundary.ts) ◀━━▶ AbstractAgent (sdks/typescript/packages/client/src/agent/agent.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "sdks/typescript/packages/client/src/agent/agent.ts#AbstractAgent ~ sdks/typescript/packages/client/src/middleware/middleware.ts#Middleware",
+   "title": "`Middleware` and `AbstractAgent` know each other",
+   "at": "sdks/typescript/packages/client/src/middleware/middleware.ts:31",
+   "notes": [
+    "sdks/typescript/packages/client/src/middleware/middleware.ts:31: Middleware uses AbstractAgent",
+    "sdks/typescript/packages/client/src/agent/agent.ts:382: AbstractAgent uses Middleware"
+   ],
+   "body": [
+    "Middleware (sdks/typescript/packages/client/src/middleware/middleware.ts) ◀━━▶ AbstractAgent (sdks/typescript/packages/client/src/agent/agent.ts)"
+   ],
+   "status": "new"
+  }
+ ]
+}

@@ -1,0 +1,769 @@
+{
+ "repo": "oblien/openship",
+ "stars": 15396,
+ "sizeKb": 207439,
+ "created": "2026-03-05",
+ "pushed": "2026-11-26",
+ "desc": "Self-hosted deployment platform",
+ "measuredAt": "2026-11-26T08:43:02.949Z",
+ "commit": "d27058efc043aa5e9beb7d55b11bd1cebed3886f",
+ "seconds": 19.1,
+ "files": 3879,
+ "findings": [
+  {
+   "rule": "import-cycle",
+   "key": "packages/adapters/src/system/checks.ts <-> packages/adapters/src/system/installer.ts <-> packages/adapters/src/system/proxy/consent.ts <-> packages/adapters/src/system/proxy/ensure-container-edge.ts <-> packages/adapters/src/system/proxy/index.ts <-> packages/adapters/src/system/proxy/takeover.ts",
+   "title": "6 files import each other",
+   "at": "packages/adapters/src/system/proxy/consent.ts",
+   "notes": [
+    "packages/adapters/src/system/proxy/consent.ts imports packages/adapters/src/system/proxy/index.ts",
+    "packages/adapters/src/system/proxy/index.ts imports packages/adapters/src/system/proxy/takeover.ts",
+    "packages/adapters/src/system/proxy/takeover.ts imports packages/adapters/src/system/proxy/ensure-container-edge.ts",
+    "packages/adapters/src/system/proxy/ensure-container-edge.ts imports packages/adapters/src/system/proxy/consent.ts"
+   ],
+   "body": [
+    "in the cycle: packages/adapters/src/system/checks.ts, packages/adapters/src/system/installer.ts, packages/adapters/src/system/proxy/consent.ts, packages/adapters/src/system/proxy/ensure-container-edge.ts, packages/adapters/src/system/proxy/index.ts, packages/adapters/src/system/proxy/takeover.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/adapters/src/system/elevated-executor.ts <-> packages/adapters/src/system/environment.ts",
+   "title": "2 files import each other",
+   "at": "packages/adapters/src/system/elevated-executor.ts",
+   "notes": [
+    "packages/adapters/src/system/elevated-executor.ts imports packages/adapters/src/system/environment.ts",
+    "packages/adapters/src/system/environment.ts imports packages/adapters/src/system/elevated-executor.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/src/infrastructure.ts <-> packages/core/src/network-access.ts",
+   "title": "2 files import each other",
+   "at": "packages/core/src/infrastructure.ts",
+   "notes": [
+    "packages/core/src/infrastructure.ts imports packages/core/src/network-access.ts",
+    "packages/core/src/network-access.ts imports packages/core/src/infrastructure.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/db/src/schema/deployment.ts <-> packages/db/src/schema/project.ts <-> packages/db/src/schema/service.ts",
+   "title": "3 files import each other",
+   "at": "packages/db/src/schema/project.ts",
+   "notes": [
+    "packages/db/src/schema/project.ts imports packages/db/src/schema/service.ts",
+    "packages/db/src/schema/service.ts imports packages/db/src/schema/project.ts"
+   ],
+   "body": [
+    "in the cycle: packages/db/src/schema/deployment.ts, packages/db/src/schema/project.ts, packages/db/src/schema/service.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/platform/src/engine/lib/public-endpoints.ts <-> packages/platform/src/engine/lib/routing-domains.ts",
+   "title": "2 files import each other",
+   "at": "packages/platform/src/engine/lib/public-endpoints.ts",
+   "notes": [
+    "packages/platform/src/engine/lib/public-endpoints.ts imports packages/platform/src/engine/lib/routing-domains.ts",
+    "packages/platform/src/engine/lib/routing-domains.ts imports packages/platform/src/engine/lib/public-endpoints.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/platform/src/engine/modules/backups/backup.orchestrator.ts <-> packages/platform/src/engine/modules/backups/backup.service.ts <-> packages/platform/src/engine/modules/backups/retention-prune.ts <-> packages/platform/src/engine/modules/backups/triggers/cron.ts <-> packages/platform/src/engine/modules/backups/triggers/webhook.ts",
+   "title": "5 files import each other",
+   "at": "packages/platform/src/engine/modules/backups/backup.orchestrator.ts",
+   "notes": [
+    "packages/platform/src/engine/modules/backups/backup.orchestrator.ts imports packages/platform/src/engine/modules/backups/retention-prune.ts",
+    "packages/platform/src/engine/modules/backups/retention-prune.ts imports packages/platform/src/engine/modules/backups/backup.service.ts",
+    "packages/platform/src/engine/modules/backups/backup.service.ts imports packages/platform/src/engine/modules/backups/triggers/cron.ts",
+    "packages/platform/src/engine/modules/backups/triggers/cron.ts imports packages/platform/src/engine/modules/backups/backup.orchestrator.ts"
+   ],
+   "body": [
+    "in the cycle: packages/platform/src/engine/modules/backups/backup.orchestrator.ts, packages/platform/src/engine/modules/backups/backup.service.ts, packages/platform/src/engine/modules/backups/retention-prune.ts, packages/platform/src/engine/modules/backups/triggers/cron.ts, packages/platform/src/engine/modules/backups/triggers/webhook.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/cli/src/lib/compose.ts",
+   "title": "`apps/cli/src/lib/compose.ts` is long: it has 1953 lines, more than 1500",
+   "at": "apps/cli/src/lib/compose.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/dashboard/src/app/(dashboard)/apps/new/[appId]/page.tsx",
+   "title": "`apps/dashboard/src/app/(dashboard)/apps/new/[appId]/page.tsx` is long: it has 1915 lines, more than 1500",
+   "at": "apps/dashboard/src/app/(dashboard)/apps/new/[appId]/page.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/dashboard/src/app/(dashboard)/projects/[id]/components/DomainSettings.tsx",
+   "title": "`apps/dashboard/src/app/(dashboard)/projects/[id]/components/DomainSettings.tsx` is long: it has 3294 lines, more than 1500",
+   "at": "apps/dashboard/src/app/(dashboard)/projects/[id]/components/DomainSettings.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/dashboard/src/components/migration/ServerMigrationWizard.tsx",
+   "title": "`apps/dashboard/src/components/migration/ServerMigrationWizard.tsx` is long: it has 3341 lines, more than 1500",
+   "at": "apps/dashboard/src/components/migration/ServerMigrationWizard.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/email/client/components/context/command-palette-context.tsx",
+   "title": "`apps/email/client/components/context/command-palette-context.tsx` is long: it has 1872 lines, more than 1500",
+   "at": "apps/email/client/components/context/command-palette-context.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/email/client/components/icons/icons.tsx",
+   "title": "`apps/email/client/components/icons/icons.tsx` is long: it has 1689 lines, more than 1500",
+   "at": "apps/email/client/components/icons/icons.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/app/(site)/[locale]/(marketing)/mail/_components/icons.tsx",
+   "title": "`apps/web/src/app/(site)/[locale]/(marketing)/mail/_components/icons.tsx` is long: it has 1689 lines, more than 1500",
+   "at": "apps/web/src/app/(site)/[locale]/(marketing)/mail/_components/icons.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/adapters/src/backup/executors/docker.ts",
+   "title": "`packages/adapters/src/backup/executors/docker.ts` is long: it has 1590 lines, more than 1500",
+   "at": "packages/adapters/src/backup/executors/docker.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/adapters/src/cluster/database.ts",
+   "title": "`packages/adapters/src/cluster/database.ts` is long: it has 1501 lines, more than 1500",
+   "at": "packages/adapters/src/cluster/database.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/adapters/src/infra/nginx.ts",
+   "title": "`packages/adapters/src/infra/nginx.ts` is long: it has 2980 lines, more than 1500",
+   "at": "packages/adapters/src/infra/nginx.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/adapters/src/runtime/docker.ts",
+   "title": "`packages/adapters/src/runtime/docker.ts` is long: it has 6209 lines, more than 1500",
+   "at": "packages/adapters/src/runtime/docker.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/db/src/repos/backup.repo.ts",
+   "title": "`packages/db/src/repos/backup.repo.ts` is long: it has 1652 lines, more than 1500",
+   "at": "packages/db/src/repos/backup.repo.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/db/src/repos/deployment.repo.ts",
+   "title": "`packages/db/src/repos/deployment.repo.ts` is long: it has 1714 lines, more than 1500",
+   "at": "packages/db/src/repos/deployment.repo.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/platform/src/engine/modules/backups/restore.orchestrator.ts",
+   "title": "`packages/platform/src/engine/modules/backups/restore.orchestrator.ts` is long: it has 1590 lines, more than 1500",
+   "at": "packages/platform/src/engine/modules/backups/restore.orchestrator.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/platform/src/engine/modules/deployments/build-pipeline.ts",
+   "title": "`packages/platform/src/engine/modules/deployments/build-pipeline.ts` is long: it has 2829 lines, more than 1500",
+   "at": "packages/platform/src/engine/modules/deployments/build-pipeline.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/platform/src/engine/modules/deployments/build.service.ts",
+   "title": "`packages/platform/src/engine/modules/deployments/build.service.ts` is long: it has 2503 lines, more than 1500",
+   "at": "packages/platform/src/engine/modules/deployments/build.service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/platform/src/engine/modules/deployments/compose/deploy.service.ts",
+   "title": "`packages/platform/src/engine/modules/deployments/compose/deploy.service.ts` is long: it has 4527 lines, more than 1500",
+   "at": "packages/platform/src/engine/modules/deployments/compose/deploy.service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/platform/src/engine/modules/migration/migration.orchestrator.ts",
+   "title": "`packages/platform/src/engine/modules/migration/migration.orchestrator.ts` is long: it has 2713 lines, more than 1500",
+   "at": "packages/platform/src/engine/modules/migration/migration.orchestrator.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/platform/src/engine/modules/projects/project-crud.service.ts",
+   "title": "`packages/platform/src/engine/modules/projects/project-crud.service.ts` is long: it has 2152 lines, more than 1500",
+   "at": "packages/platform/src/engine/modules/projects/project-crud.service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/platform/src/engine/modules/services/service.service.ts",
+   "title": "`packages/platform/src/engine/modules/services/service.service.ts` is long: it has 1857 lines, more than 1500",
+   "at": "packages/platform/src/engine/modules/services/service.service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/api/src/lib <-> apps/api/src/middleware <-> apps/api/src/modules/cloud-support <-> apps/api/src/modules/system/migration",
+   "title": "4 modules import each other; 7 imports go against the layers",
+   "at": "apps/api/src/middleware/origin-guard.ts",
+   "notes": [
+    "upward import: apps/api/src/middleware/origin-guard.ts -> apps/api/src/modules/cloud-support/contact-origin.ts",
+    "upward import: apps/api/src/middleware/migration-guard.ts -> apps/api/src/modules/system/migration/migration-lock.ts",
+    "upward import: apps/api/src/lib/secure-router.ts -> apps/api/src/middleware/auth.ts",
+    "upward import: apps/api/src/lib/secure-router.ts -> apps/api/src/middleware/rate-limiter.ts",
+    "upward import: apps/api/src/lib/secure-router.ts -> apps/api/src/middleware/local-only.ts",
+    "upward import: apps/api/src/lib/secure-router.ts -> apps/api/src/middleware/instance-admin.ts",
+    "upward import: apps/api/src/lib/terminal-authorization.ts -> apps/api/src/middleware/active-organization.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/api/src/lib ◀ apps/api/src/middleware ◀ apps/api/src/modules/cloud-support ◀ apps/api/src/modules/system/migration"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/api/src/modules/assistant <-> apps/api/src/modules/chat-apps",
+   "title": "2 modules import each other; 2 imports go against the layers",
+   "at": "apps/api/src/modules/assistant/execution-access.ts",
+   "notes": [
+    "upward import: apps/api/src/modules/assistant/execution-access.ts -> apps/api/src/modules/chat-apps/chat-assistant-access.ts",
+    "upward import: apps/api/src/modules/assistant/assistant.service.ts -> apps/api/src/modules/chat-apps/chat-assistant-access.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/api/src/modules/assistant ◀ apps/api/src/modules/chat-apps"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/cli/src/commands <-> apps/cli/src/lib",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/cli/src/lib/repair.ts",
+   "notes": [
+    "upward import: apps/cli/src/lib/repair.ts -> apps/cli/src/commands/up.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/cli/src/lib ◀ apps/cli/src/commands"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/dashboard/src/app/(dashboard)/(deployment)/deploy/[slug]/components <-> apps/dashboard/src/app/(dashboard)/billing/_components <-> apps/dashboard/src/app/(dashboard)/deployments/components <-> apps/dashboard/src/app/(dashboard)/library <-> apps/dashboard/src/app/(dashboard)/library/components <-> apps/dashboard/src/app/(dashboard)/projects/[id]/components <-> apps/dashboard/src/app/(dashboard)/projects/[id]/components/logs <-> apps/dashboard/src/app/(dashboard)/projects/[id]/components/services <-> apps/dashboard/src/app/(dashboard)/servers/[serverId]/_components <-> apps/dashboard/src/app/(dashboard)/settings/_components <-> apps/dashboard/src/components <-> apps/dashboard/src/components/actions <-> apps/dashboard/src/components/app-settings <-> apps/dashboard/src/components/apps <-> apps/dashboard/src/components/assistant <-> apps/dashboard/src/components/backup <-> apps/dashboard/src/components/billing <-> apps/dashboard/src/components/chat-apps <-> apps/dashboard/src/components/credentials <-> apps/dashboard/src/components/data-transfer <-> apps/dashboard/src/components/deploy <-> apps/dashboard/src/components/deployments <-> apps/dashboard/src/components/domains <-> apps/dashboard/src/components/git <-> apps/dashboard/src/components/github <-> apps/dashboard/src/components/gitlab <-> apps/dashboard/src/components/import-project <-> apps/dashboard/src/components/infra <-> apps/dashboard/src/components/ingress <-> apps/dashboard/src/components/instance <-> apps/dashboard/src/components/issues <-> apps/dashboard/src/components/jobs <-> apps/dashboard/src/components/migration <-> apps/dashboard/src/components/monitoring <-> apps/dashboard/src/components/notifications <-> apps/dashboard/src/components/overview <-> apps/dashboard/src/components/permissions <-> apps/dashboard/src/components/project-settings <-> apps/dashboard/src/components/referrals <-> apps/dashboard/src/components/resources <-> apps/dashboard/src/components/rollback <-> apps/dashboard/src/components/routing <-> apps/dashboard/src/components/scale <-> apps/dashboard/src/components/servers <-> apps/dashboard/src/components/servers/clusters <-> apps/dashboard/src/components/servers/managed <-> apps/dashboard/src/components/services <-> apps/dashboard/src/components/settings <-> apps/dashboard/src/components/shared <-> apps/dashboard/src/components/support <-> apps/dashboard/src/components/terminal <-> apps/dashboard/src/components/topology <-> apps/dashboard/src/components/ui <-> apps/dashboard/src/components/updates <-> apps/dashboard/src/context <-> apps/dashboard/src/context/deployment <-> apps/dashboard/src/hooks <-> apps/dashboard/src/lib",
+   "title": "58 modules import each other; 86 imports go against the layers",
+   "at": "apps/dashboard/src/components/deploy/CleanDeployProgress.tsx",
+   "notes": [
+    "upward import: apps/dashboard/src/components/deploy/CleanDeployProgress.tsx -> apps/dashboard/src/app/(dashboard)/projects/[id]/components/ConnectionCard.tsx",
+    "upward import: apps/dashboard/src/components/github/useGitHubConnection.tsx -> apps/dashboard/src/components/deployments/DeployCredentialModal.tsx",
+    "upward import: apps/dashboard/src/components/github/RepositoryPicker.tsx -> apps/dashboard/src/app/(dashboard)/library/useLibraryRepos.ts",
+    "upward import: apps/dashboard/src/components/github/RepositoryPicker.tsx -> apps/dashboard/src/components/actions/ActionStatus.tsx",
+    "upward import: apps/dashboard/src/components/import-project/DeploymentActions.tsx -> apps/dashboard/src/components/assistant/InvestigationLink.tsx",
+    "upward import: apps/dashboard/src/components/import-project/RepositoryAppPicker.tsx -> apps/dashboard/src/components/github/RepositoryPathBrowser.tsx",
+    "upward import: apps/dashboard/src/components/overview/AttentionCards.tsx -> apps/dashboard/src/components/issues/IssueRow.tsx",
+    "upward import: apps/dashboard/src/components/project-settings/ApplicationSettingsForm.tsx -> apps/dashboard/src/components/updates/RuntimeSourceUpdate.tsx",
+    "upward import: apps/dashboard/src/components/resources/ManagedResourcesPage.tsx -> apps/dashboard/src/components/servers/ServerUsage.tsx",
+    "upward import: apps/dashboard/src/components/routing/RoutingSettingsCard.tsx -> apps/dashboard/src/app/(dashboard)/(deployment)/deploy/[slug]/components/DnsConfiguration.tsx",
+    "upward import: apps/dashboard/src/components/shared/ProjectStackIcon.tsx -> apps/dashboard/src/components/import-project/Frameworks.tsx",
+    "upward import: apps/dashboard/src/components/shared/ServerPicker.tsx -> apps/dashboard/src/components/servers/managed/ManagedServerStatus.tsx"
+   ],
+   "body": [
+    "layers, lowest first: apps/dashboard/src/components/ui ◀ apps/dashboard/src/context ◀ apps/dashboard/src/components/support ◀ apps/dashboard/src/lib ◀ apps/dashboard/src/components/app-settings ◀ apps/dashboard/src/components/data-transfer ◀ apps/dashboard/src/components/git ◀ apps/dashboard/src/components/notifications ◀ apps/dashboard/src/components/scale ◀ apps/dashboard/src/hooks ◀ apps/dashboard/src/components ◀ apps/dashboard/src/components/apps ◀ apps/dashboard/src/components/infra ◀ apps/dashboard/src/components/permissions ◀ apps/dashboard/src/components/chat-apps ◀ apps/dashboard/src/components/services ◀ apps/dashboard/src/components/settings ◀ apps/dashboard/src/components/rollback ◀ apps/dashboard/src/components/shared ◀ apps/dashboard/src/app/(dashboard)/deployments/components ◀ apps/dashboard/src/components/credentials ◀ apps/dashboard/src/components/ingress ◀ apps/dashboard/src/components/instance ◀ apps/dashboard/src/components/terminal ◀ apps/dashboard/src/app/(dashboard)/servers/[serverId]/_components ◀ apps/dashboard/src/context/deployment ◀ apps/dashboard/src/components/project-settings ◀ apps/dashboard/src/components/backup ◀ apps/dashboard/src/components/servers/clusters ◀ apps/dashboard/src/components/billing ◀ apps/dashboard/src/app/(dashboard)/billing/_components ◀ apps/dashboard/src/components/referrals ◀ apps/dashboard/src/components/servers/managed ◀ apps/dashboard/src/components/routing ◀ apps/dashboard/src/app/(dashboard)/projects/[id]/components/logs ◀ apps/dashboard/src/components/monitoring ◀ apps/dashboard/src/components/import-project ◀ apps/dashboard/src/app/(dashboard)/library/components ◀ apps/dashboard/src/components/github ◀ apps/dashboard/src/components/deployments ◀ apps/dashboard/src/components/updates ◀ apps/dashboard/src/app/(dashboard)/projects/[id]/components/services ◀ apps/dashboard/src/app/(dashboard)/settings/_components ◀ apps/dashboard/src/components/assistant ◀ apps/dashboard/src/components/deploy ◀ apps/dashboard/src/components/domains ◀ apps/dashboard/src/app/(dashboard)/(deployment)/deploy/[slug]/components ◀ apps/dashboard/src/components/migration ◀ apps/dashboard/src/app/(dashboard)/projects/[id]/components ◀ apps/dashboard/src/components/overview ◀ apps/dashboard/src/components/issues ◀ apps/dashboard/src/components/resources ◀ apps/dashboard/src/components/servers ◀ apps/dashboard/src/components/topology ◀ apps/dashboard/src/components/actions ◀ apps/dashboard/src/components/jobs ◀ apps/dashboard/src/app/(dashboard)/library ◀ apps/dashboard/src/components/gitlab"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/email/client/components/assistant <-> apps/email/client/components/connection <-> apps/email/client/components/context <-> apps/email/client/components/create <-> apps/email/client/components/icons <-> apps/email/client/components/labels <-> apps/email/client/components/magicui <-> apps/email/client/components/mail <-> apps/email/client/components/motion-primitives <-> apps/email/client/components/ui <-> apps/email/client/config <-> apps/email/client/hooks <-> apps/email/client/lib <-> apps/email/client/providers",
+   "title": "14 modules import each other; 56 imports go against the layers",
+   "at": "apps/email/client/components/ui/ai-sidebar.tsx",
+   "notes": [
+    "upward import: apps/email/client/components/ui/ai-sidebar.tsx -> apps/email/client/components/assistant/mail-conversation.tsx",
+    "upward import: apps/email/client/components/ui/nav-user.tsx -> apps/email/client/components/connection/add.tsx",
+    "upward import: apps/email/client/components/ui/nav-main.tsx -> apps/email/client/components/labels/label-dialog.tsx",
+    "upward import: apps/email/client/components/ui/app-sidebar.tsx -> apps/email/client/components/create/create-email.tsx",
+    "upward import: apps/email/client/lib/constants.tsx -> apps/email/client/components/icons/icons.tsx",
+    "upward import: apps/email/client/providers/client-providers.tsx -> apps/email/client/components/context/loading-context.tsx",
+    "upward import: apps/email/client/components/mail/mail-list.tsx -> apps/email/client/components/context/thread-context.tsx",
+    "upward import: apps/email/client/components/mail/mail.tsx -> apps/email/client/components/context/command-palette-context.tsx",
+    "upward import: apps/email/client/components/ui/recursive-folder.tsx -> apps/email/client/components/magicui/file-tree.tsx",
+    "upward import: apps/email/client/components/ui/sidebar-labels.tsx -> apps/email/client/components/magicui/file-tree.tsx",
+    "upward import: apps/email/client/hooks/use-compose-editor.ts -> apps/email/client/components/create/editor-autocomplete.ts",
+    "upward import: apps/email/client/hooks/use-compose-editor.ts -> apps/email/client/components/create/extensions.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/email/client/lib ◀ apps/email/client/components/icons ◀ apps/email/client/components/motion-primitives ◀ apps/email/client/config ◀ apps/email/client/components/ui ◀ apps/email/client/components/connection ◀ apps/email/client/components/labels ◀ apps/email/client/components/magicui ◀ apps/email/client/hooks ◀ apps/email/client/providers ◀ apps/email/client/components/create ◀ apps/email/client/components/mail ◀ apps/email/client/components/context ◀ apps/email/client/components/assistant"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/web/src/components/landing <-> apps/web/src/components/marketing",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/web/src/components/landing/mail-server.tsx",
+   "notes": [
+    "upward import: apps/web/src/components/landing/mail-server.tsx -> apps/web/src/components/marketing/mail-preview.tsx"
+   ],
+   "body": [
+    "layers, lowest first: apps/web/src/components/landing ◀ apps/web/src/components/marketing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/adapters/src/cluster <-> packages/adapters/src/infra <-> packages/adapters/src/runtime <-> packages/adapters/src/runtime/cloud <-> packages/adapters/src/runtime/supervisor <-> packages/adapters/src/system <-> packages/adapters/src/system/proxy <-> packages/adapters/src/system/proxy/import <-> packages/adapters/src/toolchain",
+   "title": "9 modules import each other; 5 imports go against the layers",
+   "at": "packages/adapters/src/infra/nginx.ts",
+   "notes": [
+    "upward import: packages/adapters/src/infra/nginx.ts -> packages/adapters/src/system/proxy/import/parse-utils.ts",
+    "upward import: packages/adapters/src/runtime/oblien-routing.ts -> packages/adapters/src/infra/vercel-routing.ts",
+    "upward import: packages/adapters/src/system/port-owner.ts -> packages/adapters/src/infra/mail-container.ts",
+    "upward import: packages/adapters/src/infra/nginx.ts -> packages/adapters/src/system/proxy/cert-material.ts",
+    "upward import: packages/adapters/src/infra/nginx.ts -> packages/adapters/src/system/proxy/certbot-lineages.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/adapters/src/system ◀ packages/adapters/src/runtime/supervisor ◀ packages/adapters/src/runtime/cloud ◀ packages/adapters/src/toolchain ◀ packages/adapters/src/cluster ◀ packages/adapters/src/runtime ◀ packages/adapters/src/infra ◀ packages/adapters/src/system/proxy ◀ packages/adapters/src/system/proxy/import"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/platform/src/engine/config <-> packages/platform/src/engine/lib <-> packages/platform/src/engine/lib/cache-store <-> packages/platform/src/engine/lib/cloud <-> packages/platform/src/engine/lib/job-runner <-> packages/platform/src/engine/lib/startup <-> packages/platform/src/engine/modules/actions <-> packages/platform/src/engine/modules/analytics <-> packages/platform/src/engine/modules/apps <-> packages/platform/src/engine/modules/assistant <-> packages/platform/src/engine/modules/audit <-> packages/platform/src/engine/modules/backup-destinations <-> packages/platform/src/engine/modules/backups <-> packages/platform/src/engine/modules/backups/triggers <-> packages/platform/src/engine/modules/billing <-> packages/platform/src/engine/modules/cloud <-> packages/platform/src/engine/modules/cloud-workspaces <-> packages/platform/src/engine/modules/credentials <-> packages/platform/src/engine/modules/customer-email <-> packages/platform/src/engine/modules/deployments <-> packages/platform/src/engine/modules/deployments/compose <-> packages/platform/src/engine/modules/deployments/rollback <-> packages/platform/src/engine/modules/dns <-> packages/platform/src/engine/modules/dns/providers <-> packages/platform/src/engine/modules/domains <-> packages/platform/src/engine/modules/git <-> packages/platform/src/engine/modules/github <-> packages/platform/src/engine/modules/github/sources <-> packages/platform/src/engine/modules/gitlab <-> packages/platform/src/engine/modules/incoming-webhooks <-> packages/platform/src/engine/modules/ingress <-> packages/platform/src/engine/modules/issues <-> packages/platform/src/engine/modules/jobs <-> packages/platform/src/engine/modules/mail <-> packages/platform/src/engine/modules/mail/webmail <-> packages/platform/src/engine/modules/migration <-> packages/platform/src/engine/modules/monitoring <-> packages/platform/src/engine/modules/notifications <-> packages/platform/src/engine/modules/permissions <-> packages/platform/src/engine/modules/projects <-> packages/platform/src/engine/modules/projects/folder <-> packages/platform/src/engine/modules/referrals <-> packages/platform/src/engine/modules/route-rules <-> packages/platform/src/engine/modules/services <-> packages/platform/src/engine/modules/settings <-> packages/platform/src/engine/modules/system <-> packages/platform/src/engine/modules/tokens <-> packages/platform/src/engine/modules/updates <-> packages/platform/src/engine/native",
+   "title": "49 modules import each other; 181 imports go against the layers",
+   "at": "packages/platform/src/engine/lib/notification-dispatcher.ts",
+   "notes": [
+    "upward import: packages/platform/src/engine/lib/notification-dispatcher.ts -> packages/platform/src/engine/modules/assistant/automation-events.ts",
+    "upward import: packages/platform/src/engine/lib/platform.ts -> packages/platform/src/engine/modules/referrals/referral.operations.ts",
+    "upward import: packages/platform/src/engine/lib/platform.ts -> packages/platform/src/engine/modules/actions/action.operations.ts",
+    "upward import: packages/platform/src/engine/lib/platform.ts -> packages/platform/src/engine/modules/projects/folder/folder.operations.ts",
+    "upward import: packages/platform/src/engine/lib/platform.ts -> packages/platform/src/engine/modules/services/service.operations.ts",
+    "upward import: packages/platform/src/engine/lib/platform.ts -> packages/platform/src/engine/modules/apps/app.operations.ts",
+    "upward import: packages/platform/src/engine/lib/platform.ts -> packages/platform/src/engine/modules/backup-destinations/destination.operations.ts",
+    "upward import: packages/platform/src/engine/lib/platform.ts -> packages/platform/src/engine/modules/backups/backup.operations.ts",
+    "upward import: packages/platform/src/engine/lib/platform.ts -> packages/platform/src/engine/modules/analytics/analytics.operations.ts",
+    "upward import: packages/platform/src/engine/lib/platform.ts -> packages/platform/src/engine/modules/issues/issues.operations.ts",
+    "upward import: packages/platform/src/engine/lib/platform.ts -> packages/platform/src/engine/modules/notifications/notifications.operations.ts",
+    "upward import: packages/platform/src/engine/lib/platform.ts -> packages/platform/src/engine/modules/settings/settings.operations.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/platform/src/engine/lib ◀ packages/platform/src/engine/config ◀ packages/platform/src/engine/lib/cache-store ◀ packages/platform/src/engine/lib/cloud ◀ packages/platform/src/engine/lib/job-runner ◀ packages/platform/src/engine/modules/audit ◀ packages/platform/src/engine/modules/customer-email ◀ packages/platform/src/engine/modules/dns/providers ◀ packages/platform/src/engine/modules/github/sources ◀ packages/platform/src/engine/modules/notifications ◀ packages/platform/src/engine/modules/referrals ◀ packages/platform/src/engine/modules/route-rules ◀ packages/platform/src/engine/native ◀ packages/platform/src/engine/modules/backup-destinations ◀ packages/platform/src/engine/modules/mail ◀ packages/platform/src/engine/modules/projects/folder ◀ packages/platform/src/engine/modules/git ◀ packages/platform/src/engine/modules/deployments ◀ packages/platform/src/engine/modules/backups/triggers ◀ packages/platform/src/engine/modules/github ◀ packages/platform/src/engine/modules/cloud ◀ packages/platform/src/engine/modules/domains ◀ packages/platform/src/engine/modules/services ◀ packages/platform/src/engine/modules/system ◀ packages/platform/src/engine/lib/startup ◀ packages/platform/src/engine/modules/deployments/compose ◀ packages/platform/src/engine/modules/deployments/rollback ◀ packages/platform/src/engine/modules/billing ◀ packages/platform/src/engine/modules/cloud-workspaces ◀ packages/platform/src/engine/modules/apps ◀ packages/platform/src/engine/modules/mail/webmail ◀ packages/platform/src/engine/modules/backups ◀ packages/platform/src/engine/modules/monitoring ◀ packages/platform/src/engine/modules/projects ◀ packages/platform/src/engine/modules/jobs ◀ packages/platform/src/engine/modules/updates ◀ packages/platform/src/engine/modules/credentials ◀ packages/platform/src/engine/modules/gitlab ◀ packages/platform/src/engine/modules/actions ◀ packages/platform/src/engine/modules/analytics ◀ packages/platform/src/engine/modules/migration ◀ packages/platform/src/engine/modules/ingress ◀ packages/platform/src/engine/modules/dns ◀ packages/platform/src/engine/modules/settings ◀ packages/platform/src/engine/modules/tokens ◀ packages/platform/src/engine/modules/permissions ◀ packages/platform/src/engine/modules/issues ◀ packages/platform/src/engine/modules/incoming-webhooks ◀ packages/platform/src/engine/modules/assistant"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/dashboard/src/app/(dashboard)/deployments/components/DeploymentsContent.tsx#DeploymentHistory.appTemplateId",
+   "title": "`appTemplateId` passes through 3 components that never use it",
+   "at": "apps/dashboard/src/app/(dashboard)/deployments/components/DeploymentsContent.tsx:225",
+   "notes": [
+    "apps/dashboard/src/app/(dashboard)/deployments/components/DeploymentsContent.tsx:225: DeploymentHistory only hands `appTemplateId` down",
+    "apps/dashboard/src/app/(dashboard)/deployments/components/DeploymentsList.tsx:33: DeploymentsList only hands `appTemplateId` down",
+    "apps/dashboard/src/app/(dashboard)/deployments/components/DeploymentCard.tsx:154: DeploymentCard only hands `appTemplateId` down"
+   ],
+   "body": [
+    "DeploymentHistory ━▶ DeploymentsList ━▶ DeploymentCard ━▶ ProjectIcon"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/dashboard/src/app/(dashboard)/settings/_components/AccessEditorModal.tsx#AccessEditorModal.suppressWildcardTypes",
+   "title": "`suppressWildcardTypes` passes through 3 components that never use it",
+   "at": "apps/dashboard/src/app/(dashboard)/settings/_components/AccessEditorModal.tsx:126",
+   "notes": [
+    "apps/dashboard/src/app/(dashboard)/settings/_components/AccessEditorModal.tsx:126: AccessEditorModal only hands `suppressWildcardTypes` down",
+    "apps/dashboard/src/components/permissions/AccessControlEditor.tsx:138: AccessControlEditor only hands `suppressWildcardTypes` down",
+    "apps/dashboard/src/components/permissions/AccessScopeEditor.tsx:149: AccessScopeEditor only hands `suppressWildcardTypes` down"
+   ],
+   "body": [
+    "AccessEditorModal ━▶ AccessControlEditor ━▶ AccessScopeEditor ━▶ ResourcePicker"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/dashboard/src/components/actions/RunWorkspace.tsx#RunWorkspace.onApprove",
+   "title": "`onApprove` passes through 3 components that never use it",
+   "at": "apps/dashboard/src/components/actions/RunWorkspace.tsx:162",
+   "notes": [
+    "apps/dashboard/src/components/actions/RunWorkspace.tsx:162: RunWorkspace only hands `onApprove` down",
+    "apps/dashboard/src/components/actions/RunApproval.tsx:34: RunApproval only hands `onApprove` down",
+    "apps/dashboard/src/components/actions/RunApproval.tsx:128: ApprovalReview only hands `onApprove` down"
+   ],
+   "body": [
+    "RunWorkspace ━▶ RunApproval ━▶ ApprovalReview ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/dashboard/src/components/actions/WorkflowWorkspace.tsx#WorkflowWorkspace.expandedSteps",
+   "title": "`expandedSteps` passes through 3 components that never use it",
+   "at": "apps/dashboard/src/components/actions/WorkflowWorkspace.tsx:218",
+   "notes": [
+    "apps/dashboard/src/components/actions/WorkflowWorkspace.tsx:218: WorkflowWorkspace only hands `expandedSteps` down",
+    "apps/dashboard/src/components/actions/WorkflowJobList.tsx:107: WorkflowJobList only hands `expandedSteps` down",
+    "apps/dashboard/src/components/actions/WorkflowJobEditor.tsx:254: WorkflowJobEditor only hands `expandedSteps` down"
+   ],
+   "body": [
+    "WorkflowWorkspace ━▶ WorkflowJobList ━▶ WorkflowJobEditor ━▶ WorkflowSteps"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/dashboard/src/components/actions/WorkflowWorkspace.tsx#WorkflowWorkspace.onExpandedStepsChange",
+   "title": "`onExpandedStepsChange` passes through 3 components that never use it",
+   "at": "apps/dashboard/src/components/actions/WorkflowWorkspace.tsx:219",
+   "notes": [
+    "apps/dashboard/src/components/actions/WorkflowWorkspace.tsx:219: WorkflowWorkspace only hands `onExpandedStepsChange` down",
+    "apps/dashboard/src/components/actions/WorkflowJobList.tsx:108: WorkflowJobList only hands `onExpandedStepsChange` down",
+    "apps/dashboard/src/components/actions/WorkflowJobEditor.tsx:255: WorkflowJobEditor only hands `onExpandedStepsChange` down"
+   ],
+   "body": [
+    "WorkflowWorkspace ━▶ WorkflowJobList ━▶ WorkflowJobEditor ━▶ WorkflowSteps"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/dashboard/src/components/assistant/AssistantToolResult.tsx#AssistantToolResult.onNavigate",
+   "title": "`onNavigate` passes through 3 components that never use it",
+   "at": "apps/dashboard/src/components/assistant/AssistantToolResult.tsx:44",
+   "notes": [
+    "apps/dashboard/src/components/assistant/AssistantToolResult.tsx:44: AssistantToolResult only hands `onNavigate` down",
+    "apps/dashboard/src/components/assistant/AssistantToolResources.tsx:25: AssistantToolResources only hands `onNavigate` down",
+    "apps/dashboard/src/components/assistant/AssistantAutomationResources.tsx:128: AssistantAutomationResources only hands `onNavigate` down"
+   ],
+   "body": [
+    "AssistantToolResult ━▶ AssistantToolResources ━▶ AssistantAutomationResources ━▶ AssistantLink"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/dashboard/src/components/billing/ManagementPlan.tsx#ManagementBilling.onBusyChange",
+   "title": "`onBusyChange` passes through 3 components that never use it",
+   "at": "apps/dashboard/src/components/billing/ManagementPlan.tsx:39",
+   "notes": [
+    "apps/dashboard/src/components/billing/ManagementPlan.tsx:39: ManagementBilling only hands `onBusyChange` down",
+    "apps/dashboard/src/components/billing/ManagementPlan.tsx:60: ManagementBillingContent only hands `onBusyChange` down",
+    "apps/dashboard/src/components/billing/ManagementPlan.tsx:83: ManagementPlanDetails only hands `onBusyChange` down"
+   ],
+   "body": [
+    "ManagementBilling ━▶ ManagementBillingContent ━▶ ManagementPlanDetails ━▶ ManagementPlan"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/dashboard/src/components/import-project/compose/ComposeDeploymentProcessing.tsx#ComposeDeploymentBody.terminalTheme",
+   "title": "`terminalTheme` passes through 3 components that never use it",
+   "at": "apps/dashboard/src/components/import-project/compose/ComposeDeploymentProcessing.tsx:640",
+   "notes": [
+    "apps/dashboard/src/components/import-project/compose/ComposeDeploymentProcessing.tsx:640: ComposeDeploymentBody only hands `terminalTheme` down",
+    "apps/dashboard/src/components/import-project/compose/ComposeDeploymentProcessing.tsx:742: ComposeLogTerminal only hands `theme` down",
+    "apps/dashboard/src/components/import-project/BuildTerminal.tsx:177: BuildTerminal only hands `theme` down"
+   ],
+   "body": [
+    "ComposeDeploymentBody ━▶ ComposeLogTerminal ━▶ BuildTerminal ━▶ TerminalSurface"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/api/src/lib",
+   "title": "`apps/api/src/lib/` is wide: it holds 42 files and directories, more than 40",
+   "at": "apps/api/src/lib/audit.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/api/src/modules",
+   "title": "`apps/api/src/modules/` is wide: it holds 45 files and directories, more than 40",
+   "at": "apps/api/src/modules",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/cli/src/commands",
+   "title": "`apps/cli/src/commands/` is wide: it holds 55 files and directories, more than 40",
+   "at": "apps/cli/src/commands/access.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/cli/src/lib",
+   "title": "`apps/cli/src/lib/` is wide: it holds 41 files and directories, more than 40",
+   "at": "apps/cli/src/lib/cache.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/dashboard/src/app/(dashboard)/projects/[id]/components",
+   "title": "`apps/dashboard/src/app/(dashboard)/projects/[id]/components/` is wide: it holds 46 files and directories, more than 40",
+   "at": "apps/dashboard/src/app/(dashboard)/projects/[id]/components/AdvancedSettings.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/dashboard/src/components",
+   "title": "`apps/dashboard/src/components/` is wide: it holds 73 files and directories, more than 40",
+   "at": "apps/dashboard/src/components/AppLogo.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/dashboard/src/components/actions",
+   "title": "`apps/dashboard/src/components/actions/` is wide: it holds 48 files and directories, more than 40",
+   "at": "apps/dashboard/src/components/actions/ActionBudget.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/dashboard/src/components/assistant",
+   "title": "`apps/dashboard/src/components/assistant/` is wide: it holds 55 files and directories, more than 40",
+   "at": "apps/dashboard/src/components/assistant/AgentAvatar.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/dashboard/src/components/billing",
+   "title": "`apps/dashboard/src/components/billing/` is wide: it holds 49 files and directories, more than 40",
+   "at": "apps/dashboard/src/components/billing/BillingCapacity.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/dashboard/src/components/import-project",
+   "title": "`apps/dashboard/src/components/import-project/` is wide: it holds 43 files and directories, more than 40",
+   "at": "apps/dashboard/src/components/import-project/BuildSettings.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/dashboard/src/hooks",
+   "title": "`apps/dashboard/src/hooks/` is wide: it holds 46 files and directories, more than 40",
+   "at": "apps/dashboard/src/hooks/begin-fetch-state.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/dashboard/src/lib",
+   "title": "`apps/dashboard/src/lib/` is wide: it holds 79 files and directories, more than 40",
+   "at": "apps/dashboard/src/lib/account-security.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/dashboard/src/lib/api",
+   "title": "`apps/dashboard/src/lib/api/` is wide: it holds 60 files and directories, more than 40",
+   "at": "apps/dashboard/src/lib/api/actions.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/adapters/src/runtime",
+   "title": "`packages/adapters/src/runtime/` is wide: it holds 69 files and directories, more than 40",
+   "at": "packages/adapters/src/runtime/bare.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/adapters/src/system",
+   "title": "`packages/adapters/src/system/` is wide: it holds 52 files and directories, more than 40",
+   "at": "packages/adapters/src/system/available-version.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/contracts/src",
+   "title": "`packages/contracts/src/` is wide: it holds 111 files and directories, more than 40",
+   "at": "packages/contracts/src/action-billing.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/core/src",
+   "title": "`packages/core/src/` is wide: it holds 120 files and directories, more than 40",
+   "at": "packages/core/src/access-capabilities.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/db/src/repos",
+   "title": "`packages/db/src/repos/` is wide: it holds 104 files and directories, more than 40",
+   "at": "packages/db/src/repos/account.repo.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/db/src/schema",
+   "title": "`packages/db/src/schema/` is wide: it holds 81 files and directories, more than 40",
+   "at": "packages/db/src/schema/action-billing.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/platform/src",
+   "title": "`packages/platform/src/` is wide: it holds 47 files and directories, more than 40",
+   "at": "packages/platform/src/actions.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/platform/src/engine/lib",
+   "title": "`packages/platform/src/engine/lib/` is wide: it holds 200 files and directories, more than 40",
+   "at": "packages/platform/src/engine/lib/account-security-transaction.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/platform/src/engine/modules/actions",
+   "title": "`packages/platform/src/engine/modules/actions/` is wide: it holds 44 files and directories, more than 40",
+   "at": "packages/platform/src/engine/modules/actions/access.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/platform/src/engine/modules/deployments",
+   "title": "`packages/platform/src/engine/modules/deployments/` is wide: it holds 70 files and directories, more than 40",
+   "at": "packages/platform/src/engine/modules/deployments/attach-linked-networks.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/platform/src/engine/modules/projects",
+   "title": "`packages/platform/src/engine/modules/projects/` is wide: it holds 50 files and directories, more than 40",
+   "at": "packages/platform/src/engine/modules/projects/active-migration.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/sdk/src",
+   "title": "`packages/sdk/src/` is wide: it holds 48 files and directories, more than 40",
+   "at": "packages/sdk/src/action-client.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

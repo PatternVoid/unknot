@@ -1,0 +1,57 @@
+{
+ "repo": "ahmedkhaleel2004/gitdiagram",
+ "stars": 19122,
+ "sizeKb": 15124,
+ "created": "2024-12-15",
+ "pushed": "2026-11-23",
+ "desc": "Visualize any GitHub codebase: free interactive architecture diagrams and one-minute explainer videos. Replace 'hub' with 'diagram' in any G",
+ "measuredAt": "2026-11-26T08:38:45.123Z",
+ "commit": "dae121cd2e52ecf28f58a77b65e776ad5cd092a2",
+ "seconds": 4,
+ "files": 434,
+ "findings": [
+  {
+   "rule": "module-cycle",
+   "key": "src/components <-> src/features/architecture-hubs <-> src/features/architecture-report <-> src/features/compare <-> src/features/diagram <-> src/features/guide <-> src/features/popular-repos <-> src/features/situations <-> src/hooks <-> src/lib <-> src/server",
+   "title": "11 modules import each other; 10 imports go against the layers",
+   "at": "src/lib/cloudflare-edge.ts",
+   "notes": [
+    "upward import: src/lib/cloudflare-edge.ts -> src/features/compare/slugs.ts",
+    "upward import: src/lib/cloudflare-edge.ts -> src/features/situations/slugs.ts",
+    "upward import: src/features/architecture-hubs/metadata.ts -> src/features/guide/article-metadata.ts",
+    "upward import: src/features/architecture-hubs/hub-view.tsx -> src/features/guide/rich-text.tsx",
+    "upward import: src/features/guide/llms.ts -> src/features/compare/content.ts",
+    "upward import: src/features/guide/llms.ts -> src/features/compare/markdown.ts",
+    "upward import: src/hooks/use-diagram-pointer-gestures.ts -> src/components/mermaid-diagram-helpers.ts",
+    "upward import: src/hooks/use-diagram-wheel-gestures.ts -> src/components/mermaid-diagram-helpers.ts",
+    "upward import: src/hooks/use-mermaid-viewport.ts -> src/components/mermaid-diagram-helpers.ts",
+    "upward import: src/hooks/use-browse-hover-preview.ts -> src/components/browse-catalog-shared.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/lib ◀ src/features/architecture-report ◀ src/features/diagram ◀ src/features/popular-repos ◀ src/features/situations ◀ src/server ◀ src/hooks ◀ src/components ◀ src/features/architecture-hubs ◀ src/features/guide ◀ src/features/compare"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/server/admin <-> src/server/explainer <-> src/server/generate <-> src/server/github-connect <-> src/server/http <-> src/server/mcp <-> src/server/storage <-> src/server/visibility",
+   "title": "8 modules import each other; 9 imports go against the layers",
+   "at": "src/server/admin/state.ts",
+   "notes": [
+    "upward import: src/server/admin/state.ts -> src/server/mcp/usage.ts",
+    "upward import: src/server/http/vercel-geo.ts -> src/server/admin/view-as.ts",
+    "upward import: src/server/http/request-credentials.ts -> src/server/github-connect/connection.ts",
+    "upward import: src/server/storage/artifact-store.ts -> src/server/generate/errors.ts",
+    "upward import: src/server/storage/generation-persistence.ts -> src/server/visibility/indexnow.ts",
+    "upward import: src/server/admin/live-events.ts -> src/server/explainer/audience.ts",
+    "upward import: src/server/admin/state.ts -> src/server/explainer/limits.ts",
+    "upward import: src/server/admin/state.ts -> src/server/explainer/run-journal.ts",
+    "upward import: src/server/admin/state.ts -> src/server/explainer/voice.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/server/storage ◀ src/server/visibility ◀ src/server/http ◀ src/server/generate ◀ src/server/github-connect ◀ src/server/admin ◀ src/server/explainer ◀ src/server/mcp"
+   ],
+   "status": "new"
+  }
+ ]
+}

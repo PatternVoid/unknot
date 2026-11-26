@@ -1,0 +1,103 @@
+{
+ "repo": "ChromeDevTools/chrome-devtools-mcp",
+ "stars": 59400,
+ "sizeKb": 14158,
+ "created": "2025-09-11",
+ "pushed": "2026-11-26",
+ "desc": "Chrome DevTools for coding agents",
+ "measuredAt": "2026-11-26T08:18:21.938Z",
+ "commit": "8c43179464d368a6a3c7f8ce2ee024e1e736b795",
+ "seconds": 2.3,
+ "files": 186,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "src/McpPage.ts#McpPage.extraHandles",
+   "title": "`McpPage.extraHandles` is changed outside `McpPage`: 1 file in 1 module",
+   "at": "src/McpPage.ts:207",
+   "notes": [
+    "src/TextSnapshot.ts:346"
+   ],
+   "body": [
+    "McpPage.extraHandles ◀━ src",
+    "also changed outside: textSnapshot",
+    "kept: uniqueBackendNodeIdToMcpId, emulationSettings, isolatedContextName"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/McpPage.ts#McpPage.textSnapshot",
+   "title": "`McpPage.textSnapshot` is changed outside `McpPage`: 1 file in 1 module",
+   "at": "src/McpPage.ts:205",
+   "notes": [
+    "src/McpResponse.ts:575"
+   ],
+   "body": [
+    "McpPage.textSnapshot ◀━ src",
+    "also changed outside: extraHandles",
+    "kept: uniqueBackendNodeIdToMcpId, emulationSettings, isolatedContextName"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/McpPage.ts",
+   "title": "`src/McpPage.ts` is long: it has 1665 lines, more than 1500",
+   "at": "src/McpPage.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/McpResponse.ts",
+   "title": "`src/McpResponse.ts` is long: it has 1974 lines, more than 1500",
+   "at": "src/McpResponse.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/collectors <-> src/config <-> src/devtools <-> src/formatters <-> src/tools <-> src/utils",
+   "title": "6 modules import each other; 2 imports go against the layers",
+   "at": "src/config/category-options.ts",
+   "notes": [
+    "upward import: src/config/category-options.ts -> src/tools/categories.ts",
+    "upward import: src/utils/bytes.ts -> src/tools/ToolDefinition.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/utils ◀ src/devtools ◀ src/collectors ◀ src/formatters ◀ src/config ◀ src/tools"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/daemon <-> src/telemetry",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "src/telemetry/ClearcutLogger.ts",
+   "notes": [
+    "upward import: src/telemetry/ClearcutLogger.ts -> src/daemon/utils.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/telemetry ◀ src/daemon"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "src/McpPage.ts#McpPage ~ src/TextSnapshot.ts#TextSnapshot",
+   "title": "`TextSnapshot` and `McpPage` know each other",
+   "at": "src/TextSnapshot.ts:69",
+   "notes": [
+    "src/TextSnapshot.ts:69: TextSnapshot uses McpPage",
+    "src/McpPage.ts:1174: McpPage uses TextSnapshot"
+   ],
+   "body": [
+    "TextSnapshot (src/TextSnapshot.ts) ◀━━▶ McpPage (src/McpPage.ts)"
+   ],
+   "status": "new"
+  }
+ ]
+}

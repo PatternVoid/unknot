@@ -1,0 +1,95 @@
+{
+ "repo": "hypit-ai/hypit",
+ "stars": 31547,
+ "sizeKb": 180331,
+ "created": "2026-07-29",
+ "pushed": "2026-11-25",
+ "desc": "Clone any viral video with AI agents. Not just a script, the whole workflow: swap the face, the words, the B-roll, ship 100 variants in one ",
+ "measuredAt": "2026-11-26T08:23:44.998Z",
+ "commit": "e4abc8b246e72600fc186d881fa831074e1060f5",
+ "seconds": 4.3,
+ "files": 748,
+ "findings": [
+  {
+   "rule": "import-cycle",
+   "key": "packages/elevenlabs-speech/src/index.ts <-> packages/elevenlabs-speech/src/surface.ts",
+   "title": "2 files import each other",
+   "at": "packages/elevenlabs-speech/src/index.ts",
+   "notes": [
+    "packages/elevenlabs-speech/src/index.ts imports packages/elevenlabs-speech/src/surface.ts",
+    "packages/elevenlabs-speech/src/surface.ts imports packages/elevenlabs-speech/src/index.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/fishaudio-speech/src/index.ts <-> packages/fishaudio-speech/src/surface.ts",
+   "title": "2 files import each other",
+   "at": "packages/fishaudio-speech/src/index.ts",
+   "notes": [
+    "packages/fishaudio-speech/src/index.ts imports packages/fishaudio-speech/src/surface.ts",
+    "packages/fishaudio-speech/src/surface.ts imports packages/fishaudio-speech/src/index.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/gpt-image/src/fragment.ts <-> packages/gpt-image/src/index.ts",
+   "title": "2 files import each other",
+   "at": "packages/gpt-image/src/fragment.ts",
+   "notes": [
+    "packages/gpt-image/src/fragment.ts imports packages/gpt-image/src/index.ts",
+    "packages/gpt-image/src/index.ts imports packages/gpt-image/src/fragment.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/mimo-speech/src/index.ts <-> packages/mimo-speech/src/surface.ts",
+   "title": "2 files import each other",
+   "at": "packages/mimo-speech/src/index.ts",
+   "notes": [
+    "packages/mimo-speech/src/index.ts imports packages/mimo-speech/src/surface.ts",
+    "packages/mimo-speech/src/surface.ts imports packages/mimo-speech/src/index.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/noiz-audio/src/index.ts <-> packages/noiz-audio/src/surface.ts",
+   "title": "2 files import each other",
+   "at": "packages/noiz-audio/src/index.ts",
+   "notes": [
+    "packages/noiz-audio/src/index.ts imports packages/noiz-audio/src/surface.ts",
+    "packages/noiz-audio/src/surface.ts imports packages/noiz-audio/src/index.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/seedance/src/index.ts <-> packages/seedance/src/surface.ts",
+   "title": "2 files import each other",
+   "at": "packages/seedance/src/index.ts",
+   "notes": [
+    "packages/seedance/src/index.ts imports packages/seedance/src/surface.ts",
+    "packages/seedance/src/surface.ts imports packages/seedance/src/index.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages",
+   "title": "`packages/` is wide: it holds 87 files and directories, more than 40",
+   "at": "packages",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

@@ -1,0 +1,273 @@
+{
+ "repo": "Yeachan-Heo/oh-my-claudecode",
+ "stars": 41076,
+ "sizeKb": 172783,
+ "created": "2026-01-09",
+ "pushed": "2026-11-26",
+ "desc": "Teams-first Multi-agent orchestration for Claude Code",
+ "measuredAt": "2026-11-26T08:20:37.927Z",
+ "commit": "b8fe8682ae5b3696d96ef43225c06b7461327a26",
+ "seconds": 10,
+ "files": 654,
+ "findings": [
+  {
+   "rule": "import-cycle",
+   "key": "src/features/builtin-skills/runtime-guidance.ts <-> src/features/builtin-skills/skills.ts <-> src/features/delegation-enforcer.ts <-> src/team/model-contract.ts",
+   "title": "4 files import each other",
+   "at": "src/features/builtin-skills/runtime-guidance.ts",
+   "notes": [
+    "src/features/builtin-skills/runtime-guidance.ts imports src/team/model-contract.ts",
+    "src/team/model-contract.ts imports src/features/delegation-enforcer.ts",
+    "src/features/delegation-enforcer.ts imports src/features/builtin-skills/skills.ts",
+    "src/features/builtin-skills/skills.ts imports src/features/builtin-skills/runtime-guidance.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/hooks/autopilot/named-workflow-resume-validator.ts <-> src/hooks/autopilot/pipeline.ts <-> src/hooks/autopilot/state.ts",
+   "title": "3 files import each other",
+   "at": "src/hooks/autopilot/named-workflow-resume-validator.ts",
+   "notes": [
+    "src/hooks/autopilot/named-workflow-resume-validator.ts imports src/hooks/autopilot/pipeline.ts",
+    "src/hooks/autopilot/pipeline.ts imports src/hooks/autopilot/named-workflow-resume-validator.ts"
+   ],
+   "body": [
+    "in the cycle: src/hooks/autopilot/named-workflow-resume-validator.ts, src/hooks/autopilot/pipeline.ts, src/hooks/autopilot/state.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/hooks/code-simplifier/index.ts <-> src/hooks/code-simplifier/jev-shadow.ts",
+   "title": "2 files import each other",
+   "at": "src/hooks/code-simplifier/index.ts",
+   "notes": [
+    "src/hooks/code-simplifier/index.ts imports src/hooks/code-simplifier/jev-shadow.ts",
+    "src/hooks/code-simplifier/jev-shadow.ts imports src/hooks/code-simplifier/index.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/hooks/learner/detection-hook.ts <-> src/hooks/learner/index.ts",
+   "title": "2 files import each other",
+   "at": "src/hooks/learner/detection-hook.ts",
+   "notes": [
+    "src/hooks/learner/detection-hook.ts imports src/hooks/learner/index.ts",
+    "src/hooks/learner/index.ts imports src/hooks/learner/detection-hook.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/hud/background-cleanup.ts <-> src/hud/state.ts",
+   "title": "2 files import each other",
+   "at": "src/hud/background-cleanup.ts",
+   "notes": [
+    "src/hud/background-cleanup.ts imports src/hud/state.ts",
+    "src/hud/state.ts imports src/hud/background-cleanup.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/tools/diagnostics/index.ts <-> src/tools/diagnostics/lsp-aggregator.ts",
+   "title": "2 files import each other",
+   "at": "src/tools/diagnostics/index.ts",
+   "notes": [
+    "src/tools/diagnostics/index.ts imports src/tools/diagnostics/lsp-aggregator.ts",
+    "src/tools/diagnostics/lsp-aggregator.ts imports src/tools/diagnostics/index.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/cli/team.ts",
+   "title": "`src/cli/team.ts` is long: it has 1667 lines, more than 1500",
+   "at": "src/cli/team.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/hooks/bridge.ts",
+   "title": "`src/hooks/bridge.ts` is long: it has 2857 lines, more than 1500",
+   "at": "src/hooks/bridge.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/hooks/persistent-mode/index.ts",
+   "title": "`src/hooks/persistent-mode/index.ts` is long: it has 2108 lines, more than 1500",
+   "at": "src/hooks/persistent-mode/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/hud/usage-api.ts",
+   "title": "`src/hud/usage-api.ts` is long: it has 1942 lines, more than 1500",
+   "at": "src/hud/usage-api.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/installer/index.ts",
+   "title": "`src/installer/index.ts` is long: it has 2398 lines, more than 1500",
+   "at": "src/installer/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/lib/mode-state-io.ts",
+   "title": "`src/lib/mode-state-io.ts` is long: it has 1799 lines, more than 1500",
+   "at": "src/lib/mode-state-io.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/lib/worktree-paths.ts",
+   "title": "`src/lib/worktree-paths.ts` is long: it has 1576 lines, more than 1500",
+   "at": "src/lib/worktree-paths.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/team/runtime-v2.ts",
+   "title": "`src/team/runtime-v2.ts` is long: it has 9345 lines, more than 1500",
+   "at": "src/team/runtime-v2.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/team/scaling.ts",
+   "title": "`src/team/scaling.ts` is long: it has 2524 lines, more than 1500",
+   "at": "src/team/scaling.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/team/tmux-session.ts",
+   "title": "`src/team/tmux-session.ts` is long: it has 5236 lines, more than 1500",
+   "at": "src/team/tmux-session.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/team/worker-launch-ack.ts",
+   "title": "`src/team/worker-launch-ack.ts` is long: it has 2638 lines, more than 1500",
+   "at": "src/team/worker-launch-ack.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/tools/lsp/client.ts",
+   "title": "`src/tools/lsp/client.ts` is long: it has 1598 lines, more than 1500",
+   "at": "src/tools/lsp/client.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/tools/state-tools.ts",
+   "title": "`src/tools/state-tools.ts` is long: it has 2230 lines, more than 1500",
+   "at": "src/tools/state-tools.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/agents <-> src/cli <-> src/config <-> src/features <-> src/features/builtin-skills <-> src/hooks <-> src/hooks/autopilot <-> src/hooks/factcheck <-> src/hooks/persistent-mode <-> src/hooks/subagent-tracker <-> src/hud <-> src/installer <-> src/mcp <-> src/team <-> src/tools",
+   "title": "15 modules import each other; 6 imports go against the layers",
+   "at": "src/config/quality-gates.ts",
+   "notes": [
+    "upward import: src/config/quality-gates.ts -> src/features/builtin-skills/skills.ts",
+    "upward import: src/hooks/autopilot/enforcement.ts -> src/hooks/persistent-mode/index.ts",
+    "upward import: src/team/index.ts -> src/hooks/team-leader-nudge-hook.ts",
+    "upward import: src/team/tmux-session.ts -> src/cli/tmux-utils.ts",
+    "upward import: src/team/layout-stabilizer.ts -> src/cli/tmux-utils.ts",
+    "upward import: src/team/runtime.ts -> src/cli/tmux-utils.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/config ◀ src/agents ◀ src/hooks/factcheck ◀ src/installer ◀ src/features ◀ src/team ◀ src/hooks/autopilot ◀ src/hud ◀ src/hooks/subagent-tracker ◀ src/hooks/persistent-mode ◀ src/tools ◀ src/mcp ◀ src/hooks ◀ src/cli ◀ src/features/builtin-skills"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/hooks/jev <-> src/hooks/keyword-detector <-> src/hooks/task-size-detector",
+   "title": "3 modules import each other; 1 import goes against the layers",
+   "at": "src/hooks/jev/points.ts",
+   "notes": [
+    "upward import: src/hooks/jev/points.ts -> src/hooks/keyword-detector/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/hooks/jev ◀ src/hooks/task-size-detector ◀ src/hooks/keyword-detector"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "src/hooks/recovery/index.ts",
+   "title": "`src/hooks/recovery/index.ts` has 5 functions that only pass their arguments on",
+   "at": "src/hooks/recovery/index.ts:183",
+   "notes": [
+    "src/hooks/recovery/index.ts:183: detectEditErrorInOutput ━▶ detectEditError (src/hooks/recovery/edit-error.ts)",
+    "src/hooks/recovery/index.ts:251: parseContextLimitError ━▶ parseTokenLimitError (src/hooks/recovery/context-window.ts)",
+    "src/hooks/recovery/index.ts:258: detectContextLimitErrorInText ━▶ detectContextLimitError (src/hooks/recovery/context-window.ts)",
+    "src/hooks/recovery/index.ts:265: detectEditErrorInText ━▶ detectEditError (src/hooks/recovery/edit-error.ts)",
+    "src/hooks/recovery/index.ts:272: isSessionRecoverable ━▶ isRecoverableError (src/hooks/recovery/session-recovery.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/hooks",
+   "title": "`src/hooks/` is wide: it holds 46 files and directories, more than 40",
+   "at": "src/hooks/agents-overlay.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/team",
+   "title": "`src/team/` is wide: it holds 57 files and directories, more than 40",
+   "at": "src/team/allocation-policy.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

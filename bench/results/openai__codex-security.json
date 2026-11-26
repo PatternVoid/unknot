@@ -1,0 +1,300 @@
+{
+ "repo": "openai/codex-security",
+ "stars": 14377,
+ "sizeKb": 93677,
+ "created": "2026-07-13",
+ "pushed": "2026-11-26",
+ "desc": "OpenAI's Codex Security CLI and TypeScript SDK for finding, validating, and fixing security vulnerabilities. npm: https://www.npmjs.com/pack",
+ "measuredAt": "2026-11-26T08:44:23.747Z",
+ "commit": "256cddf5eb503a8e34b991c86265ec85776a9b07",
+ "seconds": 9.4,
+ "files": 563,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "sdk/typescript/src/operation-telemetry.ts#OperationTelemetry.measurement",
+   "title": "`OperationTelemetry.measurement` is changed outside `OperationTelemetry`: 1 file in 1 module",
+   "at": "sdk/typescript/src/operation-telemetry.ts:88",
+   "notes": [
+    "sdk/typescript/src/api.ts:1454"
+   ],
+   "body": [
+    "OperationTelemetry.measurement ◀━ sdk/typescript/src",
+    "also changed outside: reusedResult, nativeTurnFailed",
+    "kept: operationId"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "sdk/typescript/src/operation-telemetry.ts#OperationTelemetry.nativeTurnFailed",
+   "title": "`OperationTelemetry.nativeTurnFailed` is changed outside `OperationTelemetry`: 1 file in 1 module",
+   "at": "sdk/typescript/src/operation-telemetry.ts:90",
+   "notes": [
+    "sdk/typescript/src/api.ts:3820"
+   ],
+   "body": [
+    "OperationTelemetry.nativeTurnFailed ◀━ sdk/typescript/src",
+    "also changed outside: reusedResult, measurement",
+    "kept: operationId"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "sdk/typescript/src/operation-telemetry.ts#OperationTelemetry.reusedResult",
+   "title": "`OperationTelemetry.reusedResult` is changed outside `OperationTelemetry`: 1 file in 1 module",
+   "at": "sdk/typescript/src/operation-telemetry.ts:89",
+   "notes": [
+    "sdk/typescript/src/api.ts:1004"
+   ],
+   "body": [
+    "OperationTelemetry.reusedResult ◀━ sdk/typescript/src",
+    "also changed outside: measurement, nativeTurnFailed",
+    "kept: operationId"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "sdk/typescript/src/publication-telemetry.ts#PublicationTelemetryRecorder.attempted",
+   "title": "`PublicationTelemetryRecorder.attempted` is changed outside `PublicationTelemetryRecorder`: 2 files in 1 module",
+   "at": "sdk/typescript/src/publication-telemetry.ts:39",
+   "notes": [
+    "sdk/typescript/src/custom-publish.ts:110",
+    "sdk/typescript/src/publish.ts:374"
+   ],
+   "body": [
+    "PublicationTelemetryRecorder.attempted ◀━ sdk/typescript/src",
+    "also changed outside: counts, outcome"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "sdk/typescript/src/publication-telemetry.ts#PublicationTelemetryRecorder.counts",
+   "title": "`PublicationTelemetryRecorder.counts` is changed outside `PublicationTelemetryRecorder`: 2 files in 1 module",
+   "at": "sdk/typescript/src/publication-telemetry.ts:40",
+   "notes": [
+    "sdk/typescript/src/custom-publish.ts:92",
+    "sdk/typescript/src/publish.ts:281"
+   ],
+   "body": [
+    "PublicationTelemetryRecorder.counts ◀━ sdk/typescript/src",
+    "also changed outside: attempted, outcome"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "sdk/typescript/src/publication-telemetry.ts#PublicationTelemetryRecorder.outcome",
+   "title": "`PublicationTelemetryRecorder.outcome` is changed outside `PublicationTelemetryRecorder`: 2 files in 1 module",
+   "at": "sdk/typescript/src/publication-telemetry.ts:48",
+   "notes": [
+    "sdk/typescript/src/custom-publish.ts:117",
+    "sdk/typescript/src/publish.ts:379"
+   ],
+   "body": [
+    "PublicationTelemetryRecorder.outcome ◀━ sdk/typescript/src",
+    "also changed outside: counts, attempted"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "sdk/typescript/src/result.ts#ScanResult.ownerSuggestionsError",
+   "title": "`ScanResult.ownerSuggestionsError` is changed outside `ScanResult`: 1 file in 1 module",
+   "at": "sdk/typescript/src/result.ts:73",
+   "notes": [
+    "sdk/typescript/src/api.ts:4185"
+   ],
+   "body": [
+    "ScanResult.ownerSuggestionsError ◀━ sdk/typescript/src",
+    "also changed outside: ownerSuggestionsPath, repositoryFindings"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "sdk/typescript/src/result.ts#ScanResult.ownerSuggestionsPath",
+   "title": "`ScanResult.ownerSuggestionsPath` is changed outside `ScanResult`: 1 file in 1 module",
+   "at": "sdk/typescript/src/result.ts:72",
+   "notes": [
+    "sdk/typescript/src/api.ts:4172"
+   ],
+   "body": [
+    "ScanResult.ownerSuggestionsPath ◀━ sdk/typescript/src",
+    "also changed outside: ownerSuggestionsError, repositoryFindings"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "sdk/typescript/src/result.ts#ScanResult.repositoryFindings",
+   "title": "`ScanResult.repositoryFindings` is changed outside `ScanResult`: 1 file in 1 module",
+   "at": "sdk/typescript/src/result.ts:71",
+   "notes": [
+    "sdk/typescript/src/api.ts:4223"
+   ],
+   "body": [
+    "ScanResult.repositoryFindings ◀━ sdk/typescript/src",
+    "also changed outside: ownerSuggestionsPath, ownerSuggestionsError"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "sdk/typescript/src/api.ts <-> sdk/typescript/src/deduplication/codex-review.ts <-> sdk/typescript/src/scan-comparison.ts",
+   "title": "3 files import each other",
+   "at": "sdk/typescript/src/api.ts",
+   "notes": [
+    "sdk/typescript/src/api.ts imports sdk/typescript/src/scan-comparison.ts",
+    "sdk/typescript/src/scan-comparison.ts imports sdk/typescript/src/api.ts"
+   ],
+   "body": [
+    "in the cycle: sdk/typescript/src/api.ts, sdk/typescript/src/deduplication/codex-review.ts, sdk/typescript/src/scan-comparison.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "plugins/codex-security/mcp-app/server.ts",
+   "title": "`plugins/codex-security/mcp-app/server.ts` is long: it has 2156 lines, more than 1500",
+   "at": "plugins/codex-security/mcp-app/server.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "plugins/codex-security/mcp-app/src/artifact-scan-draft.ts",
+   "title": "`plugins/codex-security/mcp-app/src/artifact-scan-draft.ts` is long: it has 3360 lines, more than 1500",
+   "at": "plugins/codex-security/mcp-app/src/artifact-scan-draft.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "sdk/typescript/src/api.ts",
+   "title": "`sdk/typescript/src/api.ts` is long: it has 7734 lines, more than 1500",
+   "at": "sdk/typescript/src/api.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "sdk/typescript/src/cli.ts",
+   "title": "`sdk/typescript/src/cli.ts` is long: it has 14391 lines, more than 1500",
+   "at": "sdk/typescript/src/cli.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "sdk/typescript/src/cost.ts",
+   "title": "`sdk/typescript/src/cost.ts` is long: it has 3689 lines, more than 1500",
+   "at": "sdk/typescript/src/cost.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "sdk/typescript/src/dependency-reviewed-check.ts",
+   "title": "`sdk/typescript/src/dependency-reviewed-check.ts` is long: it has 1687 lines, more than 1500",
+   "at": "sdk/typescript/src/dependency-reviewed-check.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "sdk/typescript/src/external-findings-local.ts",
+   "title": "`sdk/typescript/src/external-findings-local.ts` is long: it has 1796 lines, more than 1500",
+   "at": "sdk/typescript/src/external-findings-local.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "sdk/typescript/src/external-findings-publish.ts",
+   "title": "`sdk/typescript/src/external-findings-publish.ts` is long: it has 2196 lines, more than 1500",
+   "at": "sdk/typescript/src/external-findings-publish.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "sdk/typescript/src/publish.ts",
+   "title": "`sdk/typescript/src/publish.ts` is long: it has 1589 lines, more than 1500",
+   "at": "sdk/typescript/src/publish.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "sdk/typescript/src/runtime.ts",
+   "title": "`sdk/typescript/src/runtime.ts` is long: it has 4463 lines, more than 1500",
+   "at": "sdk/typescript/src/runtime.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "sdk/typescript/src/scan-dashboard.ts",
+   "title": "`sdk/typescript/src/scan-dashboard.ts` is long: it has 1688 lines, more than 1500",
+   "at": "sdk/typescript/src/scan-dashboard.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "evals/triage-finding/sastbench/assertions <-> evals/triage-finding/sastbench/scripts",
+   "title": "2 modules import each other; 2 imports go against the layers",
+   "at": "evals/triage-finding/sastbench/assertions/sastbench-metrics.mts",
+   "notes": [
+    "upward import: evals/triage-finding/sastbench/assertions/sastbench-metrics.mts -> evals/triage-finding/sastbench/scripts/sastbench-result.mts",
+    "upward import: evals/triage-finding/sastbench/assertions/sastbench-verdict.mts -> evals/triage-finding/sastbench/scripts/sastbench-result.mts"
+   ],
+   "body": [
+    "layers, lowest first: evals/triage-finding/sastbench/assertions ◀ evals/triage-finding/sastbench/scripts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "plugins/codex-security/mcp-app/src",
+   "title": "`plugins/codex-security/mcp-app/src/` is wide: it holds 41 files and directories, more than 40",
+   "at": "plugins/codex-security/mcp-app/src/artifact-candidate-ledger.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "sdk/typescript/src",
+   "title": "`sdk/typescript/src/` is wide: it holds 252 files and directories, more than 40",
+   "at": "sdk/typescript/src/api.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "sdk/typescript/tests-ts/support",
+   "title": "`sdk/typescript/tests-ts/support/` is wide: it holds 57 files and directories, more than 40",
+   "at": "sdk/typescript/tests-ts/support/api-client.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

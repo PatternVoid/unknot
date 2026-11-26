@@ -1,0 +1,1295 @@
+[
+ {
+  "repo": "firecrawl/firecrawl",
+  "commit": "68291b7a8c27d60b848a58f26e271be808912735",
+  "rule": "field-leak",
+  "title": "`ScrapeJobTimeoutError.processing` is changed outside `ScrapeJobTimeoutError`: 1 file in 1 module",
+  "at": "apps/api/src/lib/error.ts:451",
+  "notes": [
+   "apps/api/src/scraper/scrapeURL/index.ts:1860"
+  ],
+  "body": [
+   "ScrapeJobTimeoutError.processing ◀━ apps/api/src/scraper/scrapeURL"
+  ]
+ },
+ {
+  "repo": "firecrawl/firecrawl",
+  "commit": "68291b7a8c27d60b848a58f26e271be808912735",
+  "rule": "import-cycle",
+  "title": "3 files import each other",
+  "at": "apps/api/src/lib/admin-auth.ts",
+  "notes": [
+   "apps/api/src/lib/admin-auth.ts imports apps/api/src/lib/auth-denied-log.ts",
+   "apps/api/src/lib/auth-denied-log.ts imports apps/api/src/lib/admin-auth.ts"
+  ],
+  "body": [
+   "in the cycle: apps/api/src/lib/admin-auth.ts, apps/api/src/lib/auth-denied-log.ts, apps/api/src/lib/http-metrics.ts"
+  ]
+ },
+ {
+  "repo": "firecrawl/firecrawl",
+  "commit": "68291b7a8c27d60b848a58f26e271be808912735",
+  "rule": "long-file",
+  "title": "`apps/js-sdk/firecrawl/src/v2/types.ts` is long: it has 2237 lines, more than 1500",
+  "at": "apps/js-sdk/firecrawl/src/v2/types.ts:1",
+  "notes": [],
+  "body": []
+ },
+ {
+  "repo": "firecrawl/firecrawl",
+  "commit": "68291b7a8c27d60b848a58f26e271be808912735",
+  "rule": "long-file",
+  "title": "`apps/api/src/services/worker/nuq.ts` is long: it has 1749 lines, more than 1500",
+  "at": "apps/api/src/services/worker/nuq.ts:1",
+  "notes": [],
+  "body": []
+ },
+ {
+  "repo": "firecrawl/firecrawl",
+  "commit": "68291b7a8c27d60b848a58f26e271be808912735",
+  "rule": "module-cycle",
+  "title": "17 modules import each other; 46 imports go against the layers",
+  "at": "apps/api/src/lib/crawl-redis.ts",
+  "notes": [
+   "upward import: apps/api/src/lib/crawl-redis.ts -> apps/api/src/scraper/WebScraper/crawler.ts",
+   "upward import: apps/api/src/lib/crawl-redis.ts -> apps/api/src/services/webhook/log.ts",
+   "upward import: apps/api/src/lib/validateUrl.ts -> apps/api/src/scraper/scrapeURL/engines/utils/safeFetch.ts",
+   "upward import: apps/api/src/lib/validateUrl.ts -> apps/api/src/scraper/scrapeURL/lib/mock.ts",
+   "upward import: apps/api/src/service/request.ts -> apps/api/src/controllers/v2/types.ts",
+   "upward import: apps/api/src/service/core-parts.ts -> apps/api/src/services/queue-worker.ts",
+   "upward import: apps/api/src/service/core-parts.ts -> apps/api/src/search/providers.ts",
+   "upward import: apps/api/src/services/worker/scrape-worker.ts -> apps/api/src/main/runWebScraper.ts",
+   "upward import: apps/api/src/services/worker/scrape-worker.ts -> apps/api/src/scraper/WebScraper/crawler.ts",
+   "upward import: apps/api/src/services/worker/scrape-worker.ts -> apps/api/src/scraper/crawler/sitemap.ts",
+   "upward import: apps/api/src/services/worker/scrape-worker.ts -> apps/api/src/scraper/scrapeURL/hooks.ts",
+   "upward import: apps/api/src/lib/robots-txt.ts -> apps/api/src/controllers/v2/types.ts"
+  ],
+  "body": [
+   "layers, lowest first: apps/api/src/lib ◀ apps/api/src/scraper/WebScraper/utils ◀ apps/api/src/service ◀ apps/api/src/scraper/scrapeURL/engines/utils ◀ apps/api/src/services/webhook ◀ apps/api/src/services/worker/nuq-fdb ◀ apps/api/src/scraper/scrapeURL/lib ◀ apps/api/src/scraper/scrapeURL/transformers ◀ apps/api/src/services ◀ apps/api/src/services/worker ◀ apps/api/src/search ◀ apps/api/src/controllers/v2 ◀ apps/api/src/scraper/scrapeURL ◀ apps/api/src/main ◀ apps/api/src/scraper/WebScraper ◀ apps/api/src/scraper/crawler ◀ apps/api/src/scraper/scrapeURL/engines"
+  ]
+ },
+ {
+  "repo": "firecrawl/firecrawl",
+  "commit": "68291b7a8c27d60b848a58f26e271be808912735",
+  "rule": "wide-directory",
+  "title": "`apps/api/src/lib/` is wide: it holds 60 files and directories, more than 40",
+  "at": "apps/api/src/lib/admin-auth.ts",
+  "notes": [],
+  "body": []
+ },
+ {
+  "repo": "browserbase/stagehand",
+  "commit": "97ff3e1189d3205bee10127fdde992f3313ef228",
+  "rule": "field-leak",
+  "title": "`ChromeRuntimeClient.onmessage` is changed outside `ChromeRuntimeClient`: 1 file in 1 module",
+  "at": "packages/extension/clients/chromeRuntimeClient.ts:12",
+  "notes": [
+   "packages/extension/clients/rpcClient.ts:64"
+  ],
+  "body": [
+   "ChromeRuntimeClient.onmessage ◀━ packages/extension/clients",
+   "also changed outside: onclose, onerror",
+   "kept: closed"
+  ]
+ },
+ {
+  "repo": "browserbase/stagehand",
+  "commit": "97ff3e1189d3205bee10127fdde992f3313ef228",
+  "rule": "field-leak",
+  "title": "`ChromeRuntimeClient.onclose` is changed outside `ChromeRuntimeClient`: 1 file in 1 module",
+  "at": "packages/extension/clients/chromeRuntimeClient.ts:16",
+  "notes": [
+   "packages/extension/clients/rpcClient.ts:66"
+  ],
+  "body": [
+   "ChromeRuntimeClient.onclose ◀━ packages/extension/clients",
+   "also changed outside: onmessage, onerror",
+   "kept: closed"
+  ]
+ },
+ {
+  "repo": "browserbase/stagehand",
+  "commit": "97ff3e1189d3205bee10127fdde992f3313ef228",
+  "rule": "import-cycle",
+  "title": "2 files import each other",
+  "at": "packages/integrations/pi-sdk/src/mcp.ts",
+  "notes": [
+   "packages/integrations/pi-sdk/src/mcp.ts imports packages/integrations/pi-sdk/src/session.ts",
+   "packages/integrations/pi-sdk/src/session.ts imports packages/integrations/pi-sdk/src/mcp.ts"
+  ],
+  "body": []
+ },
+ {
+  "repo": "browserbase/stagehand",
+  "commit": "97ff3e1189d3205bee10127fdde992f3313ef228",
+  "rule": "long-file",
+  "title": "`packages/extension/understudy/page.ts` is long: it has 2516 lines, more than 1500",
+  "at": "packages/extension/understudy/page.ts:1",
+  "notes": [],
+  "body": []
+ },
+ {
+  "repo": "browserbase/stagehand",
+  "commit": "97ff3e1189d3205bee10127fdde992f3313ef228",
+  "rule": "long-file",
+  "title": "`packages/integrations/core/src/facade/runtime.ts` is long: it has 3500 lines, more than 1500",
+  "at": "packages/integrations/core/src/facade/runtime.ts:1",
+  "notes": [],
+  "body": []
+ },
+ {
+  "repo": "browserbase/stagehand",
+  "commit": "97ff3e1189d3205bee10127fdde992f3313ef228",
+  "rule": "module-cycle",
+  "title": "3 modules import each other; 2 imports go against the layers",
+  "at": "packages/evals/core/targets/browserbase.ts",
+  "notes": [
+   "upward import: packages/evals/core/targets/browserbase.ts -> packages/evals/framework/activeRunCleanup.ts",
+   "upward import: packages/evals/core/targets/browserbase.ts -> packages/evals/framework/rowContext.ts"
+  ],
+  "body": [
+   "layers, lowest first: packages/evals/core/targets ◀ packages/evals/core/tools ◀ packages/evals/framework"
+  ]
+ },
+ {
+  "repo": "browserbase/stagehand",
+  "commit": "97ff3e1189d3205bee10127fdde992f3313ef228",
+  "rule": "module-cycle",
+  "title": "2 modules import each other; 2 imports go against the layers",
+  "at": "packages/extension/types/private/screenshot.ts",
+  "notes": [
+   "upward import: packages/extension/types/private/screenshot.ts -> packages/extension/understudy/deepLocator.ts",
+   "upward import: packages/extension/types/private/screenshot.ts -> packages/extension/understudy/locator.ts"
+  ],
+  "body": [
+   "layers, lowest first: packages/extension/types/private ◀ packages/extension/understudy"
+  ]
+ },
+ {
+  "repo": "browserbase/stagehand",
+  "commit": "97ff3e1189d3205bee10127fdde992f3313ef228",
+  "rule": "shallow-module",
+  "title": "`packages/extension/understudy/page.ts` has 5 functions that only pass their arguments on",
+  "at": "packages/extension/understudy/page.ts:515",
+  "notes": [
+   "packages/extension/understudy/page.ts:515: Page.registerSessionForNetwork ━▶ this.networkManager.trackSession (packages/extension/understudy/networkManager.ts)",
+   "packages/extension/understudy/page.ts:519: Page.unregisterSessionForNetwork ━▶ this.networkManager.untrackSession (packages/extension/understudy/networkManager.ts)",
+   "packages/extension/understudy/page.ts:527: Page.sendInternalCDP ━▶ this.mainSession.send (packages/extension/understudy/cdp.ts)",
+   "packages/extension/understudy/page.ts:1170: Page.asProtocolFrameTree ━▶ this.registry.asProtocolFrameTree (packages/extension/understudy/frameRegistry.ts)",
+   "packages/extension/understudy/page.ts:1576: Page.locator ━▶ this.mainFrameWrapper.locator (packages/extension/understudy/frame.ts)"
+  ],
+  "body": [
+   "each one adds a name to learn and hides nothing"
+  ]
+ },
+ {
+  "repo": "browserbase/stagehand",
+  "commit": "97ff3e1189d3205bee10127fdde992f3313ef228",
+  "rule": "shallow-module",
+  "title": "`packages/sdk-ts/src/browser/factories.ts` has 3 functions that only pass their arguments on",
+  "at": "packages/sdk-ts/src/browser/factories.ts:242",
+  "notes": [
+   "packages/sdk-ts/src/browser/factories.ts:242: claimStagehandBrowser ━▶ claimStagehandBrowserHandle (packages/sdk-ts/src/browser/index.ts)",
+   "packages/sdk-ts/src/browser/factories.ts:246: releaseStagehandBrowser ━▶ releaseStagehandBrowserHandle (packages/sdk-ts/src/browser/index.ts)",
+   "packages/sdk-ts/src/browser/factories.ts:250: invalidateStagehandBrowser ━▶ invalidateStagehandBrowserHandle (packages/sdk-ts/src/browser/index.ts)"
+  ],
+  "body": [
+   "each one adds a name to learn and hides nothing"
+  ]
+ },
+ {
+  "repo": "browserbase/stagehand",
+  "commit": "97ff3e1189d3205bee10127fdde992f3313ef228",
+  "rule": "tangle",
+  "title": "`LifecycleWatcher` and `Page` know each other",
+  "at": "packages/extension/understudy/lifecycleWatcher.ts:71",
+  "notes": [
+   "packages/extension/understudy/lifecycleWatcher.ts:71: LifecycleWatcher uses Page",
+   "packages/extension/understudy/page.ts:1214: Page uses LifecycleWatcher"
+  ],
+  "body": [
+   "LifecycleWatcher (packages/extension/understudy/lifecycleWatcher.ts) ◀━━▶ Page (packages/extension/understudy/page.ts)"
+  ]
+ },
+ {
+  "repo": "browserbase/stagehand",
+  "commit": "97ff3e1189d3205bee10127fdde992f3313ef228",
+  "rule": "tangle",
+  "title": "`Frame` and `Locator` know each other",
+  "at": "packages/extension/understudy/frame.ts:377",
+  "notes": [
+   "packages/extension/understudy/frame.ts:377: Frame uses Locator",
+   "packages/extension/understudy/locator.ts:57: Locator uses Frame"
+  ],
+  "body": [
+   "Frame (packages/extension/understudy/frame.ts) ◀━━▶ Locator (packages/extension/understudy/locator.ts)"
+  ]
+ },
+ {
+  "repo": "browserbase/stagehand",
+  "commit": "97ff3e1189d3205bee10127fdde992f3313ef228",
+  "rule": "wide-directory",
+  "title": "`packages/evals/framework/` is wide: it holds 67 files and directories, more than 40",
+  "at": "packages/evals/framework/activeRunCleanup.ts",
+  "notes": [],
+  "body": []
+ },
+ {
+  "repo": "google-gemini/gemini-cli",
+  "commit": "60f8082b14ffa7f10b608270232f3f57b5abbec8",
+  "rule": "field-leak",
+  "title": "`Task.eventBus` is changed outside `Task`: 1 file in 1 module",
+  "at": "packages/a2a-server/src/agent/task.ts:84",
+  "notes": [
+   "packages/a2a-server/src/agent/executor.ts:600"
+  ],
+  "body": [
+   "Task.eventBus ◀━ packages/a2a-server/src/agent",
+   "also changed outside: taskState",
+   "kept: id, contextId, scheduler, config, geminiClient, pendingToolConfirmationDetails, pendingCorrelationIds, completedToolCalls, processedToolCallIds, skipFinalTrueAfterInlineEdit, modelInfo, currentPromptId, currentAgentMessageId, promptCount, autoExecute, usageMetadata"
+  ]
+ },
+ {
+  "repo": "google-gemini/gemini-cli",
+  "commit": "60f8082b14ffa7f10b608270232f3f57b5abbec8",
+  "rule": "field-leak",
+  "title": "`Task.taskState` is changed outside `Task`: 1 file in 1 module",
+  "at": "packages/a2a-server/src/agent/task.ts:83",
+  "notes": [
+   "packages/a2a-server/src/agent/executor.ts:229"
+  ],
+  "body": [
+   "Task.taskState ◀━ packages/a2a-server/src/agent",
+   "also changed outside: eventBus",
+   "kept: id, contextId, scheduler, config, geminiClient, pendingToolConfirmationDetails, pendingCorrelationIds, completedToolCalls, processedToolCallIds, skipFinalTrueAfterInlineEdit, modelInfo, currentPromptId, currentAgentMessageId, promptCount, autoExecute, usageMetadata"
+  ]
+ },
+ {
+  "repo": "google-gemini/gemini-cli",
+  "commit": "60f8082b14ffa7f10b608270232f3f57b5abbec8",
+  "rule": "import-cycle",
+  "title": "2 files import each other",
+  "at": "packages/vscode-ide-companion/src/diff-manager.ts",
+  "notes": [
+   "packages/vscode-ide-companion/src/diff-manager.ts imports packages/vscode-ide-companion/src/extension.ts",
+   "packages/vscode-ide-companion/src/extension.ts imports packages/vscode-ide-companion/src/diff-manager.ts"
+  ],
+  "body": []
+ },
+ {
+  "repo": "google-gemini/gemini-cli",
+  "commit": "60f8082b14ffa7f10b608270232f3f57b5abbec8",
+  "rule": "import-cycle",
+  "title": "2 files import each other",
+  "at": "packages/cli/src/ui/components/shared/text-buffer.ts",
+  "notes": [
+   "packages/cli/src/ui/components/shared/text-buffer.ts imports packages/cli/src/ui/components/shared/vim-buffer-actions.ts",
+   "packages/cli/src/ui/components/shared/vim-buffer-actions.ts imports packages/cli/src/ui/components/shared/text-buffer.ts"
+  ],
+  "body": []
+ },
+ {
+  "repo": "google-gemini/gemini-cli",
+  "commit": "60f8082b14ffa7f10b608270232f3f57b5abbec8",
+  "rule": "long-file",
+  "title": "`packages/cli/src/acp/acpSession.ts` is long: it has 1574 lines, more than 1500",
+  "at": "packages/cli/src/acp/acpSession.ts:1",
+  "notes": [],
+  "body": []
+ },
+ {
+  "repo": "google-gemini/gemini-cli",
+  "commit": "60f8082b14ffa7f10b608270232f3f57b5abbec8",
+  "rule": "long-file",
+  "title": "`packages/cli/src/config/settings.ts` is long: it has 2089 lines, more than 1500",
+  "at": "packages/cli/src/config/settings.ts:1",
+  "notes": [],
+  "body": []
+ },
+ {
+  "repo": "google-gemini/gemini-cli",
+  "commit": "60f8082b14ffa7f10b608270232f3f57b5abbec8",
+  "rule": "module-cycle",
+  "title": "2 modules import each other; 1 import goes against the layers",
+  "at": "packages/a2a-server/src/agent/executor.ts",
+  "notes": [
+   "upward import: packages/a2a-server/src/agent/executor.ts -> packages/a2a-server/src/http/requestStorage.ts"
+  ],
+  "body": [
+   "layers, lowest first: packages/a2a-server/src/agent ◀ packages/a2a-server/src/http"
+  ]
+ },
+ {
+  "repo": "google-gemini/gemini-cli",
+  "commit": "60f8082b14ffa7f10b608270232f3f57b5abbec8",
+  "rule": "module-cycle",
+  "title": "3 modules import each other; 2 imports go against the layers",
+  "at": "packages/core/src/context/graph/render.ts",
+  "notes": [
+   "upward import: packages/core/src/context/graph/render.ts -> packages/core/src/context/pipeline/contextWorkingBuffer.ts",
+   "upward import: packages/core/src/context/utils/snapshotGenerator.ts -> packages/core/src/context/graph/types.ts"
+  ],
+  "body": [
+   "layers, lowest first: packages/core/src/context/utils ◀ packages/core/src/context/graph ◀ packages/core/src/context/pipeline"
+  ]
+ },
+ {
+  "repo": "google-gemini/gemini-cli",
+  "commit": "60f8082b14ffa7f10b608270232f3f57b5abbec8",
+  "rule": "shallow-module",
+  "title": "`packages/core/src/core/prompts.ts` has 3 functions that only pass their arguments on",
+  "at": "packages/core/src/core/prompts.ts:16",
+  "notes": [
+   "packages/core/src/core/prompts.ts:16: resolvePathFromEnv ━▶ resolvePathFromEnvImpl (packages/core/src/prompts/utils.ts)",
+   "packages/core/src/core/prompts.ts:23: getCoreSystemPrompt ━▶ new PromptProvider().getCoreSystemPrompt (packages/core/src/prompts/promptProvider.ts)",
+   "packages/core/src/core/prompts.ts:40: getCompressionPrompt ━▶ new PromptProvider().getCompressionPrompt (packages/core/src/prompts/promptProvider.ts)"
+  ],
+  "body": [
+   "each one adds a name to learn and hides nothing"
+  ]
+ },
+ {
+  "repo": "google-gemini/gemini-cli",
+  "commit": "60f8082b14ffa7f10b608270232f3f57b5abbec8",
+  "rule": "shallow-module",
+  "title": "`packages/core/src/hooks/hookSystem.ts` has 4 functions that only pass their arguments on",
+  "at": "packages/core/src/hooks/hookSystem.ts:197",
+  "notes": [
+   "packages/core/src/hooks/hookSystem.ts:197: HookSystem.setHookEnabled ━▶ this.hookRegistry.setHookEnabled (packages/core/src/hooks/hookRegistry.ts)",
+   "packages/core/src/hooks/hookSystem.ts:211: HookSystem.registerHook ━▶ this.hookRegistry.registerHook (packages/core/src/hooks/hookRegistry.ts)",
+   "packages/core/src/hooks/hookSystem.ts:229: HookSystem.fireSessionEndEvent ━▶ this.hookEventHandler.fireSessionEndEvent (packages/core/src/hooks/hookEventHandler.ts)",
+   "packages/core/src/hooks/hookSystem.ts:235: HookSystem.firePreCompressEvent ━▶ this.hookEventHandler.firePreCompressEvent (packages/core/src/hooks/hookEventHandler.ts)"
+  ],
+  "body": [
+   "each one adds a name to learn and hides nothing"
+  ]
+ },
+ {
+  "repo": "google-gemini/gemini-cli",
+  "commit": "60f8082b14ffa7f10b608270232f3f57b5abbec8",
+  "rule": "tangle",
+  "title": "`GlobTool` and `Config` know each other",
+  "at": "packages/core/src/tools/glob.ts:355",
+  "notes": [
+   "packages/core/src/tools/glob.ts:355: GlobTool uses Config",
+   "packages/core/src/config/config.ts:4083: Config uses GlobTool"
+  ],
+  "body": [
+   "GlobTool (packages/core/src/tools/glob.ts) ◀━━▶ Config (packages/core/src/config/config.ts)"
+  ]
+ },
+ {
+  "repo": "google-gemini/gemini-cli",
+  "commit": "60f8082b14ffa7f10b608270232f3f57b5abbec8",
+  "rule": "tangle",
+  "title": "`LoopDetectionService` and `GeminiClient` know each other",
+  "at": "packages/core/src/services/loopDetectionService.ts:569",
+  "notes": [
+   "packages/core/src/services/loopDetectionService.ts:569: LoopDetectionService uses GeminiClient",
+   "packages/core/src/core/client.ts:121: GeminiClient uses LoopDetectionService"
+  ],
+  "body": [
+   "LoopDetectionService (packages/core/src/services/loopDetectionService.ts) ◀━━▶ GeminiClient (packages/core/src/core/client.ts)"
+  ]
+ },
+ {
+  "repo": "google-gemini/gemini-cli",
+  "commit": "60f8082b14ffa7f10b608270232f3f57b5abbec8",
+  "rule": "wide-directory",
+  "title": "`packages/cli/src/ui/hooks/` is wide: it holds 84 files and directories, more than 40",
+  "at": "packages/cli/src/ui/hooks/atCommandProcessor.ts",
+  "notes": [],
+  "body": []
+ },
+ {
+  "repo": "google-gemini/gemini-cli",
+  "commit": "60f8082b14ffa7f10b608270232f3f57b5abbec8",
+  "rule": "wide-directory",
+  "title": "`packages/core/src/utils/` is wide: it holds 100 files and directories, more than 40",
+  "at": "packages/core/src/utils/agent-sanitization-utils.ts",
+  "notes": [],
+  "body": []
+ },
+ {
+  "repo": "continuedev/continue",
+  "commit": "5522c6f44ca0ac3528b37244818fbfa39b5af470",
+  "rule": "field-leak",
+  "title": "`MCPConnection.status` is changed outside `MCPConnection`: 2 files in 1 module",
+  "at": "core/context/mcp/MCPConnection.ts:66",
+  "notes": [
+   "core/context/mcp/MCPConnection.vitest.ts:288",
+   "core/context/mcp/MCPManagerSingleton.ts:27"
+  ],
+  "body": [
+   "MCPConnection.status ◀━ core/context/mcp",
+   "also changed outside: options",
+   "kept: client, abortController, isProtectedResource, errors, infos, prompts, tools, resources, resourceTemplates, extras"
+  ]
+ },
+ {
+  "repo": "continuedev/continue",
+  "commit": "5522c6f44ca0ac3528b37244818fbfa39b5af470",
+  "rule": "field-leak",
+  "title": "`Core.configHandler` is changed outside `Core`: 1 file in 1 module",
+  "at": "core/core.ts:90",
+  "notes": [
+   "core/data/log.vitest.ts:221"
+  ],
+  "body": [
+   "Core.configHandler ◀━ core/data",
+   "kept: codeBaseIndexer, completionProvider, nextEditProvider, llmLogger"
+  ]
+ },
+ {
+  "repo": "continuedev/continue",
+  "commit": "5522c6f44ca0ac3528b37244818fbfa39b5af470",
+  "rule": "import-cycle",
+  "title": "7 files import each other",
+  "at": "gui/src/components/OnboardingCard/hooks/useOnboardingCard.ts",
+  "notes": [
+   "gui/src/components/OnboardingCard/hooks/useOnboardingCard.ts imports gui/src/redux/slices/uiSlice.ts",
+   "gui/src/redux/slices/uiSlice.ts imports gui/src/components/OnboardingCard/index.ts",
+   "gui/src/components/OnboardingCard/index.ts imports gui/src/components/OnboardingCard/hooks/useOnboardingCard.ts"
+  ],
+  "body": [
+   "in the cycle: gui/src/components/OnboardingCard/OnboardingCard.tsx, gui/src/components/OnboardingCard/components/OnboardingLocalTab.tsx, gui/src/components/OnboardingCard/components/OnboardingProvidersTab.tsx, gui/src/components/OnboardingCard/hooks/useOnboardingCard.ts, gui/src/components/OnboardingCard/hooks/useSubmitOnboarding.ts, gui/src/components/OnboardingCard/index.ts, gui/src/redux/slices/uiSlice.ts"
+  ]
+ },
+ {
+  "repo": "continuedev/continue",
+  "commit": "5522c6f44ca0ac3528b37244818fbfa39b5af470",
+  "rule": "import-cycle",
+  "title": "3 files import each other",
+  "at": "extensions/vscode/src/activation/JumpManager.ts",
+  "notes": [
+   "extensions/vscode/src/activation/JumpManager.ts imports extensions/vscode/src/activation/SelectionChangeManager.ts",
+   "extensions/vscode/src/activation/SelectionChangeManager.ts imports extensions/vscode/src/activation/JumpManager.ts"
+  ],
+  "body": [
+   "in the cycle: extensions/vscode/src/activation/JumpManager.ts, extensions/vscode/src/activation/NextEditWindowManager.ts, extensions/vscode/src/activation/SelectionChangeManager.ts"
+  ]
+ },
+ {
+  "repo": "continuedev/continue",
+  "commit": "5522c6f44ca0ac3528b37244818fbfa39b5af470",
+  "rule": "module-cycle",
+  "title": "6 modules import each other; 4 imports go against the layers",
+  "at": "extensions/vscode/src/activation/activate.ts",
+  "notes": [
+   "upward import: extensions/vscode/src/activation/activate.ts -> extensions/vscode/src/extension/VsCodeExtension.ts",
+   "upward import: extensions/vscode/src/diff/vertical/manager.ts -> extensions/vscode/src/extension/EditOutcomeTracker.ts",
+   "upward import: extensions/vscode/src/util/ideUtils.ts -> extensions/vscode/src/extension/VsCodeExtension.ts",
+   "upward import: extensions/vscode/src/util/expandSnippet.ts -> extensions/vscode/src/autocomplete/lsp.ts"
+  ],
+  "body": [
+   "layers, lowest first: extensions/vscode/src/util ◀ extensions/vscode/src/quickEdit ◀ extensions/vscode/src/activation ◀ extensions/vscode/src/autocomplete ◀ extensions/vscode/src/diff/vertical ◀ extensions/vscode/src/extension"
+  ]
+ },
+ {
+  "repo": "continuedev/continue",
+  "commit": "5522c6f44ca0ac3528b37244818fbfa39b5af470",
+  "rule": "module-cycle",
+  "title": "9 modules import each other; 9 imports go against the layers",
+  "at": "extensions/cli/src/services/index.ts",
+  "notes": [
+   "upward import: extensions/cli/src/services/index.ts -> extensions/cli/src/hooks/HookService.ts",
+   "upward import: extensions/cli/src/subagent/executor.ts -> extensions/cli/src/stream/streamChatResponse.ts",
+   "upward import: extensions/cli/src/util/exit.ts -> extensions/cli/src/services/BackgroundJobService.ts",
+   "upward import: extensions/cli/src/util/exit.ts -> extensions/cli/src/telemetry/telemetryService.ts",
+   "upward import: extensions/cli/src/services/ToolPermissionService.ts -> extensions/cli/src/tools/builtInToolNames.ts",
+   "upward import: extensions/cli/src/services/index.ts -> extensions/cli/src/tools/toolsConfig.ts",
+   "upward import: extensions/cli/src/services/ToolPermissionService.ts -> extensions/cli/src/permissions/permissionsYamlLoader.ts",
+   "upward import: extensions/cli/src/services/ToolPermissionService.ts -> extensions/cli/src/permissions/precedenceResolver.ts",
+   "upward import: extensions/cli/src/services/ToolPermissionService.ts -> extensions/cli/src/permissions/defaultPolicies.ts"
+  ],
+  "body": [
+   "layers, lowest first: extensions/cli/src/util ◀ extensions/cli/src/auth ◀ extensions/cli/src/telemetry ◀ extensions/cli/src/services ◀ extensions/cli/src/hooks ◀ extensions/cli/src/subagent ◀ extensions/cli/src/tools ◀ extensions/cli/src/permissions ◀ extensions/cli/src/stream"
+  ]
+ },
+ {
+  "repo": "continuedev/continue",
+  "commit": "5522c6f44ca0ac3528b37244818fbfa39b5af470",
+  "rule": "prop-drilling",
+  "title": "`historyIndex` passes through 3 components that never use it",
+  "at": "gui/src/pages/gui/ToolCallDiv/index.tsx:87",
+  "notes": [
+   "gui/src/pages/gui/ToolCallDiv/index.tsx:87: ToolCallDiv only hands `historyIndex` down",
+   "gui/src/pages/gui/ToolCallDiv/FunctionSpecificToolCallDiv.tsx:26: FunctionSpecificToolCallDiv only hands `historyIndex` down",
+   "gui/src/pages/gui/ToolCallDiv/CreateFile.tsx:22: CreateFile only hands `historyIndex` down"
+  ],
+  "body": [
+   "ToolCallDiv ━▶ FunctionSpecificToolCallDiv ━▶ CreateFile ━▶ StyledMarkdownPreview"
+  ]
+ },
+ {
+  "repo": "continuedev/continue",
+  "commit": "5522c6f44ca0ac3528b37244818fbfa39b5af470",
+  "rule": "shallow-module",
+  "title": "`extensions/cli/src/services/index.ts` has 3 functions that only pass their arguments on",
+  "at": "extensions/cli/src/services/index.ts:327",
+  "notes": [
+   "extensions/cli/src/services/index.ts:327: getService ━▶ serviceContainer.get (extensions/cli/src/services/ServiceContainer.ts)",
+   "extensions/cli/src/services/index.ts:334: getServiceSync ━▶ serviceContainer.getSync (extensions/cli/src/services/ServiceContainer.ts)",
+   "extensions/cli/src/services/index.ts:341: reloadService ━▶ serviceContainer.reload (extensions/cli/src/services/ServiceContainer.ts)"
+  ],
+  "body": [
+   "each one adds a name to learn and hides nothing"
+  ]
+ },
+ {
+  "repo": "continuedev/continue",
+  "commit": "5522c6f44ca0ac3528b37244818fbfa39b5af470",
+  "rule": "shallow-module",
+  "title": "`extensions/vscode/src/VsCodeIde.ts` has 4 functions that only pass their arguments on",
+  "at": "extensions/vscode/src/VsCodeIde.ts:261",
+  "notes": [
+   "extensions/vscode/src/VsCodeIde.ts:261: VsCodeIde.getDiff ━▶ this.ideUtils.getDiff (extensions/vscode/src/util/ideUtils.ts)",
+   "extensions/vscode/src/VsCodeIde.ts:276: VsCodeIde.getDebugLocals ━▶ this.ideUtils.getDebugLocals (extensions/vscode/src/util/ideUtils.ts)",
+   "extensions/vscode/src/VsCodeIde.ts:280: VsCodeIde.getTopLevelCallStackSources ━▶ this.ideUtils.getTopLevelCallStackSources (extensions/vscode/src/util/ideUtils.ts)",
+   "extensions/vscode/src/VsCodeIde.ts:308: VsCodeIde.showVirtualFile ━▶ this.ideUtils.showVirtualFile (extensions/vscode/src/util/ideUtils.ts)"
+  ],
+  "body": [
+   "each one adds a name to learn and hides nothing"
+  ]
+ },
+ {
+  "repo": "continuedev/continue",
+  "commit": "5522c6f44ca0ac3528b37244818fbfa39b5af470",
+  "rule": "tangle",
+  "title": "`VsCodeExtension` and `VsCodeIdeUtils` know each other",
+  "at": "extensions/vscode/src/extension/VsCodeExtension.ts:182",
+  "notes": [
+   "extensions/vscode/src/extension/VsCodeExtension.ts:182: VsCodeExtension uses VsCodeIdeUtils",
+   "extensions/vscode/src/util/ideUtils.ts:236: VsCodeIdeUtils uses VsCodeExtension"
+  ],
+  "body": [
+   "VsCodeExtension (extensions/vscode/src/extension/VsCodeExtension.ts) ◀━━▶ VsCodeIdeUtils (extensions/vscode/src/util/ideUtils.ts)"
+  ]
+ },
+ {
+  "repo": "continuedev/continue",
+  "commit": "5522c6f44ca0ac3528b37244818fbfa39b5af470",
+  "rule": "tangle",
+  "title": "`DataLogger` and `Core` know each other",
+  "at": "core/data/log.ts:62",
+  "notes": [
+   "core/data/log.ts:62: DataLogger uses Core",
+   "core/core.ts:198: Core uses DataLogger"
+  ],
+  "body": [
+   "DataLogger (core/data/log.ts) ◀━━▶ Core (core/core.ts)"
+  ]
+ },
+ {
+  "repo": "continuedev/continue",
+  "commit": "5522c6f44ca0ac3528b37244818fbfa39b5af470",
+  "rule": "wide-directory",
+  "title": "`core/llm/llms/` is wide: it holds 77 files and directories, more than 40",
+  "at": "core/llm/llms/Anthropic.ts",
+  "notes": [],
+  "body": []
+ },
+ {
+  "repo": "continuedev/continue",
+  "commit": "5522c6f44ca0ac3528b37244818fbfa39b5af470",
+  "rule": "wide-directory",
+  "title": "`core/util/` is wide: it holds 52 files and directories, more than 40",
+  "at": "core/util/GlobalContext.ts",
+  "notes": [],
+  "body": []
+ },
+ {
+  "repo": "promptfoo/promptfoo",
+  "commit": "485074451bd3c77a0abf000bc9a960499a86f286",
+  "rule": "field-leak",
+  "title": "`Eval.author` is changed outside `Eval`: 2 files in 2 modules",
+  "at": "src/models/eval.ts:363",
+  "notes": [
+   "src/share.ts:779",
+   "src/server/routes/eval.ts:283"
+  ],
+  "body": [
+   "Eval.author ◀━ src, src/server/routes",
+   "also changed outside: config, resultPersistenceFailed, shareableUrl",
+   "kept: id, createdAt, description, results, datasetId, prompts, oldResults, persisted, vars, _resultsLoaded, runtimeOptions, _shared, durationMs, generationDurationMs, evaluationDurationMs"
+  ]
+ },
+ {
+  "repo": "promptfoo/promptfoo",
+  "commit": "485074451bd3c77a0abf000bc9a960499a86f286",
+  "rule": "field-leak",
+  "title": "`ModelAudit.results` is changed outside `ModelAudit`: 1 file in 1 module",
+  "at": "src/models/modelAudit.ts:59",
+  "notes": [
+   "src/commands/modelScan.ts:553"
+  ],
+  "body": [
+   "ModelAudit.results ◀━ src/commands",
+   "also changed outside: checks, issues, hasErrors, totalChecks, passedChecks, failedChecks, scannerVersion, metadata, updatedAt, modelId, revisionSha, contentHash, modelSource, sourceLastModified",
+   "kept: id, createdAt, name, author, modelPath, modelType, persisted"
+  ]
+ },
+ {
+  "repo": "promptfoo/promptfoo",
+  "commit": "485074451bd3c77a0abf000bc9a960499a86f286",
+  "rule": "long-file",
+  "title": "`src/providers/google/util.ts` is long: it has 2217 lines, more than 1500",
+  "at": "src/providers/google/util.ts:1",
+  "notes": [],
+  "body": []
+ },
+ {
+  "repo": "promptfoo/promptfoo",
+  "commit": "485074451bd3c77a0abf000bc9a960499a86f286",
+  "rule": "long-file",
+  "title": "`src/evaluator/runEval.ts` is long: it has 1551 lines, more than 1500",
+  "at": "src/evaluator/runEval.ts:1",
+  "notes": [],
+  "body": []
+ },
+ {
+  "repo": "promptfoo/promptfoo",
+  "commit": "485074451bd3c77a0abf000bc9a960499a86f286",
+  "rule": "module-cycle",
+  "title": "9 modules import each other; 10 imports go against the layers",
+  "at": "src/app/src/components/ui/copy-button.tsx",
+  "notes": [
+   "upward import: src/app/src/components/ui/copy-button.tsx -> src/app/src/hooks/useCopyFeedback.ts",
+   "upward import: src/app/src/hooks/useTelemetry.tsx -> src/app/src/components/PostHogContext.tsx",
+   "upward import: src/app/src/pages/redteam/setup/hooks/useRedTeamConfig.ts -> src/app/src/pages/redteam/setup/utils/purposeParser.ts",
+   "upward import: src/app/src/utils/api.ts -> src/app/src/stores/apiConfig.ts",
+   "upward import: src/app/src/hooks/useCloudConfig.ts -> src/app/src/stores/apiConfig.ts",
+   "upward import: src/app/src/hooks/useCloudConfig.ts -> src/app/src/stores/userStore.ts",
+   "upward import: src/app/src/pages/redteam/setup/hooks/useRedTeamTargetConfigValidation.ts -> src/app/src/stores/evalConfig.ts",
+   "upward import: src/app/src/pages/redteam/setup/hooks/useRedTeamConfig.ts -> src/app/src/stores/evalConfig.ts",
+   "upward import: src/app/src/pages/redteam/setup/hooks/useRedTeamConfig.ts -> src/app/src/pages/redteam/setup/components/Targets/helpers.ts",
+   "upward import: src/app/src/pages/redteam/setup/hooks/useRedTeamConfig.ts -> src/app/src/pages/redteam/setup/components/Targets/providerCatalog.ts"
+  ],
+  "body": [
+   "layers, lowest first: src/app/src/components/ui ◀ src/app/src/utils ◀ src/app/src/hooks ◀ src/app/src/components/data-table ◀ src/app/src/pages/redteam/setup/hooks ◀ src/app/src/pages/redteam/setup/components/Targets ◀ src/app/src/pages/redteam/setup/utils ◀ src/app/src/stores ◀ src/app/src/components"
+  ]
+ },
+ {
+  "repo": "promptfoo/promptfoo",
+  "commit": "485074451bd3c77a0abf000bc9a960499a86f286",
+  "rule": "module-cycle",
+  "title": "40 modules import each other; 95 imports go against the layers",
+  "at": "src/database/index.ts",
+  "notes": [
+   "upward import: src/database/index.ts -> src/util/config/manage.ts",
+   "upward import: src/evaluator/engine.ts -> src/providers/azure/warnings.ts",
+   "upward import: src/evaluator/index.ts -> src/node/evaluateTestSuite.ts",
+   "upward import: src/globalConfig/globalConfig.ts -> src/util/config/manage.ts",
+   "upward import: src/matchers/agent.ts -> src/providers/openai/codexDefaults.ts",
+   "upward import: src/matchers/search.ts -> src/providers/anthropic/defaults.ts",
+   "upward import: src/providers/sagemaker.ts -> src/validators/shared.ts",
+   "upward import: src/providers/mcp/transform.ts -> src/providers/google/util.ts",
+   "upward import: src/providers/openai/billing.ts -> src/providers/bedrock/openaiGovCloudPricing.ts",
+   "upward import: src/providers/openai/video.ts -> src/storage/index.ts",
+   "upward import: src/providers/openai/video.ts -> src/providers/video/index.ts",
+   "upward import: src/redteam/index.ts -> src/validators/redteam.ts"
+  ],
+  "body": [
+   "layers, lowest first: src/util ◀ src/redteam/shared ◀ src/ruby ◀ src/util/fetch ◀ src/scheduler ◀ src/tracing/providers ◀ src/tracing ◀ src/types ◀ src/providers ◀ src/python ◀ src/util/functions ◀ src/globalConfig ◀ src/matchers ◀ src/external/matchers ◀ src/external/assertions ◀ src/database ◀ src/providers/mcp ◀ src/providers/anthropic ◀ src/providers/openai ◀ src/providers/responses ◀ src/util/eval ◀ src/redteam ◀ src/validators ◀ src/presentation ◀ src/prompts ◀ src/util/exportToFile ◀ src/redteam/strategies ◀ src/assertions ◀ src/util/config ◀ src/blobs ◀ src/redteam/providers ◀ src/storage ◀ src/providers/video ◀ src/evaluator ◀ src/models ◀ src/node ◀ src/providers/azure ◀ src/providers/bedrock ◀ src/providers/google ◀ src/integrations"
+  ]
+ },
+ {
+  "repo": "promptfoo/promptfoo",
+  "commit": "485074451bd3c77a0abf000bc9a960499a86f286",
+  "rule": "prop-drilling",
+  "title": "`evalId` passes through 3 components that never use it",
+  "at": "src/app/src/pages/redteam/report/components/FrameworkCompliance.tsx:199",
+  "notes": [
+   "src/app/src/pages/redteam/report/components/FrameworkCompliance.tsx:199: FrameworkCompliance only hands `evalId` down",
+   "src/app/src/pages/redteam/report/components/FrameworkCard.tsx:328: FrameworkCard only hands `evalId` down",
+   "src/app/src/pages/redteam/report/components/FrameworkCard.tsx:137: FrameworkPluginSection only hands `evalId` down"
+  ],
+  "body": [
+   "FrameworkCompliance ━▶ FrameworkCard ━▶ FrameworkPluginSection ━▶ FrameworkPluginResult"
+  ]
+ },
+ {
+  "repo": "promptfoo/promptfoo",
+  "commit": "485074451bd3c77a0abf000bc9a960499a86f286",
+  "rule": "prop-drilling",
+  "title": "`onSessionTested` passes through 3 components that never use it",
+  "at": "src/app/src/pages/redteam/setup/components/Targets/ProviderConfigEditor.tsx:641",
+  "notes": [
+   "src/app/src/pages/redteam/setup/components/Targets/ProviderConfigEditor.tsx:641: ProviderConfigEditor only hands `onSessionTested` down",
+   "src/app/src/pages/redteam/setup/components/Targets/HttpEndpointConfiguration.tsx:958: HttpEndpointConfiguration only hands `onSessionTested` down",
+   "src/app/src/pages/redteam/setup/components/Targets/HttpAdvancedConfiguration.tsx:60: HttpAdvancedConfiguration only hands `onSessionTested` down"
+  ],
+  "body": [
+   "ProviderConfigEditor ━▶ HttpEndpointConfiguration ━▶ HttpAdvancedConfiguration ━▶ SessionsTab"
+  ]
+ },
+ {
+  "repo": "promptfoo/promptfoo",
+  "commit": "485074451bd3c77a0abf000bc9a960499a86f286",
+  "rule": "wide-directory",
+  "title": "`src/providers/openai/` is wide: it holds 45 files and directories, more than 40",
+  "at": "src/providers/openai/agents-api.ts",
+  "notes": [],
+  "body": []
+ },
+ {
+  "repo": "promptfoo/promptfoo",
+  "commit": "485074451bd3c77a0abf000bc9a960499a86f286",
+  "rule": "wide-directory",
+  "title": "`src/assertions/` is wide: it holds 60 files and directories, more than 40",
+  "at": "src/assertions/agentRubric.ts",
+  "notes": [],
+  "body": []
+ },
+ {
+  "repo": "docmost/docmost",
+  "commit": "1f5e550518fcffa996ebc91939bc8639e171da2b",
+  "rule": "field-leak",
+  "title": "`DocxSerializerStateAsync.footnotes` is changed outside `DocxSerializerStateAsync`: 1 file in 1 module",
+  "at": "packages/editor-ext/src/lib/prosemirror-docx/serializer.ts:538",
+  "notes": [
+   "packages/editor-ext/src/lib/prosemirror-docx/schema.ts:292"
+  ],
+  "body": [
+   "DocxSerializerStateAsync.footnotes ◀━ packages/editor-ext/src/lib/prosemirror-docx",
+   "also changed outside: current, $footnoteCounter",
+   "kept: nodes, options, marks, children, sections, currentSectionIndex, numbering, nextRunOpts, currentLink, nextParentParagraphOpts, currentNumbering, numberedListDepth"
+  ]
+ },
+ {
+  "repo": "docmost/docmost",
+  "commit": "1f5e550518fcffa996ebc91939bc8639e171da2b",
+  "rule": "field-leak",
+  "title": "`DocxSerializerStateAsync.$footnoteCounter` is changed outside `DocxSerializerStateAsync`: 1 file in 1 module",
+  "at": "packages/editor-ext/src/lib/prosemirror-docx/serializer.ts:837",
+  "notes": [
+   "packages/editor-ext/src/lib/prosemirror-docx/schema.ts:288"
+  ],
+  "body": [
+   "DocxSerializerStateAsync.$footnoteCounter ◀━ packages/editor-ext/src/lib/prosemirror-docx",
+   "also changed outside: current, footnotes",
+   "kept: nodes, options, marks, children, sections, currentSectionIndex, numbering, nextRunOpts, currentLink, nextParentParagraphOpts, currentNumbering, numberedListDepth"
+  ]
+ },
+ {
+  "repo": "docmost/docmost",
+  "commit": "1f5e550518fcffa996ebc91939bc8639e171da2b",
+  "rule": "forward-ref",
+  "title": "`GroupService` reaches `GroupUserService` through forwardRef: the two depend on each other",
+  "at": "apps/server/src/core/group/services/group.service.ts:31",
+  "notes": [],
+  "body": [
+   "GroupService ◀━━▶ GroupUserService"
+  ]
+ },
+ {
+  "repo": "docmost/docmost",
+  "commit": "1f5e550518fcffa996ebc91939bc8639e171da2b",
+  "rule": "forward-ref",
+  "title": "`GroupUserService` reaches `GroupService` through forwardRef: the two depend on each other",
+  "at": "apps/server/src/core/group/services/group-user.service.ts:36",
+  "notes": [],
+  "body": [
+   "GroupUserService ◀━━▶ GroupService"
+  ]
+ },
+ {
+  "repo": "docmost/docmost",
+  "commit": "1f5e550518fcffa996ebc91939bc8639e171da2b",
+  "rule": "import-cycle",
+  "title": "2 files import each other",
+  "at": "apps/server/src/core/group/services/group-user.service.ts",
+  "notes": [
+   "apps/server/src/core/group/services/group-user.service.ts imports apps/server/src/core/group/services/group.service.ts",
+   "apps/server/src/core/group/services/group.service.ts imports apps/server/src/core/group/services/group-user.service.ts"
+  ],
+  "body": []
+ },
+ {
+  "repo": "docmost/docmost",
+  "commit": "1f5e550518fcffa996ebc91939bc8639e171da2b",
+  "rule": "import-cycle",
+  "title": "2 files import each other",
+  "at": "packages/editor-ext/src/lib/comment/comment-decoration.ts",
+  "notes": [
+   "packages/editor-ext/src/lib/comment/comment-decoration.ts imports packages/editor-ext/src/lib/comment/comment.ts",
+   "packages/editor-ext/src/lib/comment/comment.ts imports packages/editor-ext/src/lib/comment/comment-decoration.ts"
+  ],
+  "body": []
+ },
+ {
+  "repo": "docmost/docmost",
+  "commit": "1f5e550518fcffa996ebc91939bc8639e171da2b",
+  "rule": "module-cycle",
+  "title": "5 modules import each other; 2 imports go against the layers",
+  "at": "apps/client/src/ee/announcement/queries/announcement-query.ts",
+  "notes": [
+   "upward import: apps/client/src/ee/announcement/queries/announcement-query.ts -> apps/client/src/ee/announcement/components/announcement-conflict-summary.tsx",
+   "upward import: apps/client/src/ee/components/cloud-login-form.tsx -> apps/client/src/features/auth/components/auth-layout.tsx"
+  ],
+  "body": [
+   "layers, lowest first: apps/client/src/ee/components ◀ apps/client/src/components/common ◀ apps/client/src/ee/announcement/queries ◀ apps/client/src/ee/announcement/components ◀ apps/client/src/features/auth/components"
+  ]
+ },
+ {
+  "repo": "docmost/docmost",
+  "commit": "1f5e550518fcffa996ebc91939bc8639e171da2b",
+  "rule": "module-cycle",
+  "title": "3 modules import each other; 2 imports go against the layers",
+  "at": "apps/client/src/features/page/components/move-page-modal.tsx",
+  "notes": [
+   "upward import: apps/client/src/features/page/components/move-page-modal.tsx -> apps/client/src/features/space/components/sidebar/space-select.tsx",
+   "upward import: apps/client/src/features/page/components/copy-page-modal.tsx -> apps/client/src/features/space/components/sidebar/space-select.tsx"
+  ],
+  "body": [
+   "layers, lowest first: apps/client/src/features/page/components ◀ apps/client/src/features/page/tree/components ◀ apps/client/src/features/space/components/sidebar"
+  ]
+ },
+ {
+  "repo": "docmost/docmost",
+  "commit": "1f5e550518fcffa996ebc91939bc8639e171da2b",
+  "rule": "prop-drilling",
+  "title": "`users` passes through 3 components that never use it",
+  "at": "apps/client/src/ee/base/components/form/form-fill.tsx:332",
+  "notes": [
+   "apps/client/src/ee/base/components/form/form-fill.tsx:332: FormFill only hands `users` down",
+   "apps/client/src/ee/base/components/form/form-fill.tsx:415: FormQuestion only hands `users` down",
+   "apps/client/src/ee/base/components/form/form-field-control.tsx:416: FormFieldControl only hands `users` down"
+  ],
+  "body": [
+   "FormFill ━▶ FormQuestion ━▶ FormFieldControl ━▶ FormPersonPicker"
+  ]
+ },
+ {
+  "repo": "docmost/docmost",
+  "commit": "1f5e550518fcffa996ebc91939bc8639e171da2b",
+  "rule": "prop-drilling",
+  "title": "`dropdownPortalTarget` passes through 6 components that never use it",
+  "at": "apps/client/src/ee/base/components/property/property-options.tsx:72",
+  "notes": [
+   "apps/client/src/ee/base/components/property/property-options.tsx:72: PropertyOptions only hands `dropdownPortalTarget` down",
+   "apps/client/src/ee/base/components/property/property-options.tsx:290: SelectOptions only hands `dropdownPortalTarget` down",
+   "apps/client/src/ee/base/components/property/choice-editor.tsx:277: ChoiceEditor only hands `dropdownPortalTarget` down",
+   "apps/client/src/ee/base/components/property/choice-editor.tsx:415: StatusChoiceList only hands `dropdownPortalTarget` down",
+   "apps/client/src/ee/base/components/property/choice-editor.tsx:479: CategorySection only hands `dropdownPortalTarget` down",
+   "apps/client/src/ee/base/components/property/choice-editor.tsx:595: SortableChoiceRow only hands `dropdownPortalTarget` down"
+  ],
+  "body": [
+   "PropertyOptions ━▶ SelectOptions ━▶ ChoiceEditor ━▶ StatusChoiceList ━▶ CategorySection ━▶ SortableChoiceRow ━▶ ColorDot"
+  ]
+ },
+ {
+  "repo": "docmost/docmost",
+  "commit": "1f5e550518fcffa996ebc91939bc8639e171da2b",
+  "rule": "shallow-module",
+  "title": "`apps/server/src/integrations/storage/storage.service.ts` has 7 functions that only pass their arguments on",
+  "at": "apps/server/src/integrations/storage/storage.service.ts:28",
+  "notes": [
+   "apps/server/src/integrations/storage/storage.service.ts:28: StorageService.read ━▶ this.storageDriver.read (apps/server/src/integrations/storage/interfaces/storage-driver.interface.ts)",
+   "apps/server/src/integrations/storage/storage.service.ts:32: StorageService.readStream ━▶ this.storageDriver.readStream (apps/server/src/integrations/storage/interfaces/storage-driver.interface.ts)",
+   "apps/server/src/integrations/storage/storage.service.ts:36: StorageService.readRangeStream ━▶ this.storageDriver.readRangeStream (apps/server/src/integrations/storage/interfaces/storage-driver.interface.ts)",
+   "apps/server/src/integrations/storage/storage.service.ts:43: StorageService.exists ━▶ this.storageDriver.exists (apps/server/src/integrations/storage/interfaces/storage-driver.interface.ts)",
+   "apps/server/src/integrations/storage/storage.service.ts:47: StorageService.getSignedUrl ━▶ this.storageDriver.getSignedUrl (apps/server/src/integrations/storage/interfaces/storage-driver.interface.ts)",
+   "apps/server/src/integrations/storage/storage.service.ts:51: StorageService.getUrl ━▶ this.storageDriver.getUrl (apps/server/src/integrations/storage/interfaces/storage-driver.interface.ts)",
+   "apps/server/src/integrations/storage/storage.service.ts:55: StorageService.delete ━▶ this.storageDriver.delete (apps/server/src/integrations/storage/interfaces/storage-driver.interface.ts)"
+  ],
+  "body": [
+   "each one adds a name to learn and hides nothing"
+  ]
+ },
+ {
+  "repo": "docmost/docmost",
+  "commit": "1f5e550518fcffa996ebc91939bc8639e171da2b",
+  "rule": "shallow-module",
+  "title": "`apps/server/src/core/watcher/watcher.service.ts` has 7 functions that only pass their arguments on",
+  "at": "apps/server/src/core/watcher/watcher.service.ts:57",
+  "notes": [
+   "apps/server/src/core/watcher/watcher.service.ts:57: WatcherService.unwatchPage ━▶ this.watcherRepo.mute (apps/server/src/database/repos/watcher/watcher.repo.ts)",
+   "apps/server/src/core/watcher/watcher.service.ts:66: WatcherService.isWatchingPage ━▶ this.watcherRepo.isWatching (apps/server/src/database/repos/watcher/watcher.repo.ts)",
+   "apps/server/src/core/watcher/watcher.service.ts:87: WatcherService.unwatchSpace ━▶ this.watcherRepo.deleteSpaceWatch (apps/server/src/database/repos/watcher/watcher.repo.ts)",
+   "apps/server/src/core/watcher/watcher.service.ts:109: WatcherService.isWatchingSpace ━▶ this.watcherRepo.isWatchingSpace (apps/server/src/database/repos/watcher/watcher.repo.ts)",
+   "apps/server/src/core/watcher/watcher.service.ts:113: WatcherService.getPageWatchers ━▶ this.watcherRepo.findPageWatchers (apps/server/src/database/repos/watcher/watcher.repo.ts)",
+   "apps/server/src/core/watcher/watcher.service.ts:117: WatcherService.getPageWatcherIds ━▶ this.watcherRepo.getPageWatcherIds (apps/server/src/database/repos/watcher/watcher.repo.ts)",
+   "apps/server/src/core/watcher/watcher.service.ts:124: WatcherService.countPageWatchers ━▶ this.watcherRepo.countPageWatchers (apps/server/src/database/repos/watcher/watcher.repo.ts)"
+  ],
+  "body": [
+   "each one adds a name to learn and hides nothing"
+  ]
+ },
+ {
+  "repo": "docmost/docmost",
+  "commit": "1f5e550518fcffa996ebc91939bc8639e171da2b",
+  "rule": "tangle",
+  "title": "`GroupUserService` and `GroupService` know each other",
+  "at": "apps/server/src/core/group/services/group-user.service.ts:36",
+  "notes": [
+   "apps/server/src/core/group/services/group-user.service.ts:36: GroupUserService uses GroupService",
+   "apps/server/src/core/group/services/group.service.ts:31: GroupService uses GroupUserService"
+  ],
+  "body": [
+   "GroupUserService (apps/server/src/core/group/services/group-user.service.ts) ◀━━▶ GroupService (apps/server/src/core/group/services/group.service.ts)"
+  ]
+ },
+ {
+  "repo": "docmost/docmost",
+  "commit": "1f5e550518fcffa996ebc91939bc8639e171da2b",
+  "rule": "wide-directory",
+  "title": "`packages/editor-ext/src/lib/` is wide: it holds 50 files and directories, more than 40",
+  "at": "packages/editor-ext/src/lib/date.ts",
+  "notes": [],
+  "body": []
+ },
+ {
+  "repo": "docmost/docmost",
+  "commit": "1f5e550518fcffa996ebc91939bc8639e171da2b",
+  "rule": "wide-directory",
+  "title": "`apps/server/src/database/migrations/` is wide: it holds 64 files and directories, more than 40",
+  "at": "apps/server/src/database/migrations/20240324T085400-uuid_v7_fn.ts",
+  "notes": [],
+  "body": []
+ },
+ {
+  "repo": "docmost/docmost",
+  "commit": "1f5e550518fcffa996ebc91939bc8639e171da2b",
+  "rule": "wide-injection",
+  "title": "`AttachmentController` depends on 13 collaborators, more than 9",
+  "at": "apps/server/src/core/attachment/attachment.controller.ts:88",
+  "notes": [],
+  "body": [
+   "AttachmentController ━▶ AttachmentService, StorageService, WorkspaceAbilityFactory, SpaceAbilityFactory, PageRepo, AttachmentRepo, EnvironmentService, TokenService, PageAccessService, DomainService, TemplateRepo, SpaceMemberRepo, ModuleRef"
+  ]
+ },
+ {
+  "repo": "docmost/docmost",
+  "commit": "1f5e550518fcffa996ebc91939bc8639e171da2b",
+  "rule": "wide-injection",
+  "title": "`GroupUserService` depends on 10 collaborators, more than 9",
+  "at": "apps/server/src/core/group/services/group-user.service.ts:32",
+  "notes": [],
+  "body": [
+   "GroupUserService ━▶ GroupUserRepo, SpaceMemberRepo, UserRepo, GroupService, WatcherRepo, FavoriteRepo, KyselyDB, WsService, PagePermissionRepo, CollabAccessService"
+  ]
+ },
+ {
+  "repo": "dyad-sh/dyad",
+  "commit": "3abec4139ba6b6ed125b1bd72a5a441e6dd8264d",
+  "rule": "import-cycle",
+  "title": "2 files import each other",
+  "at": "src/prompts/local_agent_prompt.ts",
+  "notes": [
+   "src/prompts/local_agent_prompt.ts imports src/prompts/system_prompt.ts",
+   "src/prompts/system_prompt.ts imports src/prompts/local_agent_prompt.ts"
+  ],
+  "body": []
+ },
+ {
+  "repo": "dyad-sh/dyad",
+  "commit": "3abec4139ba6b6ed125b1bd72a5a441e6dd8264d",
+  "rule": "import-cycle",
+  "title": "7 files import each other",
+  "at": "src/components/chat/DyadCompaction.tsx",
+  "notes": [
+   "src/components/chat/DyadCompaction.tsx imports src/components/chat/DyadMarkdownParser.tsx",
+   "src/components/chat/DyadMarkdownParser.tsx imports src/components/chat/DyadCompaction.tsx"
+  ],
+  "body": [
+   "in the cycle: src/components/chat/AppBlueprintDesignDirection.tsx, src/components/chat/DyadAppBlueprintCard.tsx, src/components/chat/DyadCompaction.tsx, src/components/chat/DyadMarkdownParser.tsx, src/components/chat/DyadSecurityFinding.tsx, src/components/chat/DyadThink.tsx, src/components/chat/DyadWebSearchResult.tsx"
+  ]
+ },
+ {
+  "repo": "dyad-sh/dyad",
+  "commit": "3abec4139ba6b6ed125b1bd72a5a441e6dd8264d",
+  "rule": "long-file",
+  "title": "`src/main.ts` is long: it has 1764 lines, more than 1500",
+  "at": "src/main.ts:1",
+  "notes": [],
+  "body": []
+ },
+ {
+  "repo": "dyad-sh/dyad",
+  "commit": "3abec4139ba6b6ed125b1bd72a5a441e6dd8264d",
+  "rule": "long-file",
+  "title": "`src/pro/main/ipc/handlers/local_agent/subagents/subagent_manager.ts` is long: it has 2588 lines, more than 1500",
+  "at": "src/pro/main/ipc/handlers/local_agent/subagents/subagent_manager.ts:1",
+  "notes": [],
+  "body": []
+ },
+ {
+  "repo": "dyad-sh/dyad",
+  "commit": "3abec4139ba6b6ed125b1bd72a5a441e6dd8264d",
+  "rule": "module-cycle",
+  "title": "2 modules import each other; 1 import goes against the layers",
+  "at": "packages/ts-pg-schema-diff/src/plan/generate.ts",
+  "notes": [
+   "upward import: packages/ts-pg-schema-diff/src/plan/generate.ts -> packages/ts-pg-schema-diff/src/generators/schema.ts"
+  ],
+  "body": [
+   "layers, lowest first: packages/ts-pg-schema-diff/src/plan ◀ packages/ts-pg-schema-diff/src/generators"
+  ]
+ },
+ {
+  "repo": "dyad-sh/dyad",
+  "commit": "3abec4139ba6b6ed125b1bd72a5a441e6dd8264d",
+  "rule": "module-cycle",
+  "title": "57 modules import each other; 378 imports go against the layers",
+  "at": "src/chat_stream/definition.ts",
+  "notes": [
+   "upward import: src/chat_stream/definition.ts -> src/ipc/handlers/chat_stream_handlers.ts",
+   "upward import: src/chat_stream/definition.ts -> src/pro/main/ipc/handlers/local_agent/subagents/subagent_manager.ts",
+   "upward import: src/components/chat/SubagentTeamCard.tsx -> src/components/settings/SubagentSettings.tsx",
+   "upward import: src/components/preview_panel/PreviewIframe.tsx -> src/pro/ui/components/Annotator/Annotator.tsx",
+   "upward import: src/db/index.ts -> src/paths/paths.ts",
+   "upward import: src/first_prompt/FirstPromptProvider.tsx -> src/components/SetupBanner.tsx",
+   "upward import: src/hooks/useRunApp.ts -> src/app_wiring/preview_error_facade.tsx",
+   "upward import: src/hooks/useCommitChanges.ts -> src/screenshot/ScreenshotProvider.tsx",
+   "upward import: src/hooks/useGenerateImage.ts -> src/image_generation/hooks.ts",
+   "upward import: src/hooks/useCopyToClipboard.ts -> src/utils/get_language.ts",
+   "upward import: src/hooks/useCloudflareDeploy.ts -> src/cloudflare_deploy/build_config.ts",
+   "upward import: src/hooks/useAddPromptDeepLink.ts -> src/contexts/DeepLinkContext.tsx"
+  ],
+  "body": [
+   "layers, lowest first: src/lib ◀ src/components/ui ◀ src/components/security ◀ src/window_infrastructure ◀ src/atoms ◀ src/components/preview_panel/plan ◀ src/ipc/utils ◀ src/window_infrastructure/main ◀ src/hooks ◀ src/ipc/types ◀ src/client_logic ◀ src/distributed_machines ◀ src/github_ops ◀ src/screenshot ◀ src/shared ◀ src/cloudflare_deploy ◀ src/prompts ◀ src/test_run_queue ◀ src/version_preview ◀ src/db ◀ src/ipc/shared ◀ src/main ◀ src/paths ◀ src/coolify_deploy ◀ src/coolify_setup ◀ src/neon_admin ◀ src/user_input ◀ src/app_wiring ◀ src/contexts ◀ src/components/plugins ◀ src/ipc/services/claude_code ◀ src/preview_iframe ◀ src/ipc/services ◀ src/ipc/handlers/compaction ◀ src/supabase_admin ◀ src/utils ◀ src/ipc/utils/sandbox ◀ src/pro/main/ipc/processors ◀ src/ipc/processors ◀ src/chat_stream ◀ src/pro/main/ipc/handlers/local_agent/subagents ◀ src/ipc/handlers ◀ src/plan_handoff ◀ src/pro/main/ipc/handlers/local_agent ◀ src/image_generation ◀ src/components/chat ◀ src/preview_console ◀ src/app_run ◀ src/first_prompt ◀ src/components/settings ◀ src/routes/settings/providers ◀ src/components ◀ src/components/preview_panel ◀ src/pro/ui/components/Annotator ◀ src/pro/main/ipc/handlers/local_agent/processors ◀ src/pro/main/ipc/handlers/local_agent/tools ◀ src/voice_to_text"
+  ]
+ },
+ {
+  "repo": "dyad-sh/dyad",
+  "commit": "3abec4139ba6b6ed125b1bd72a5a441e6dd8264d",
+  "rule": "shallow-module",
+  "title": "`src/components/chat/chatAnnotationDom.ts` has 3 functions that only pass their arguments on",
+  "at": "src/components/chat/chatAnnotationDom.ts:30",
+  "notes": [
+   "src/components/chat/chatAnnotationDom.ts:30: getChatSelectionSnapshot ━▶ chatAnnotationDom.getSelectionSnapshot (src/lib/annotationDom.ts)",
+   "src/components/chat/chatAnnotationDom.ts:37: findOverlappingChatAnnotation ━▶ findOverlappingAnnotation (src/lib/annotationDom.ts)",
+   "src/components/chat/chatAnnotationDom.ts:45: clearChatAnnotationHighlights ━▶ chatAnnotationDom.clearHighlights (src/lib/annotationDom.ts)"
+  ],
+  "body": [
+   "each one adds a name to learn and hides nothing"
+  ]
+ },
+ {
+  "repo": "dyad-sh/dyad",
+  "commit": "3abec4139ba6b6ed125b1bd72a5a441e6dd8264d",
+  "rule": "shallow-module",
+  "title": "`src/components/preview_panel/plan/planAnnotationDom.ts` has 3 functions that only pass their arguments on",
+  "at": "src/components/preview_panel/plan/planAnnotationDom.ts:27",
+  "notes": [
+   "src/components/preview_panel/plan/planAnnotationDom.ts:27: getPlanSelectionSnapshot ━▶ planAnnotationDom.getSelectionSnapshot (src/lib/annotationDom.ts)",
+   "src/components/preview_panel/plan/planAnnotationDom.ts:45: clearPlanAnnotationHighlights ━▶ planAnnotationDom.clearHighlights (src/lib/annotationDom.ts)",
+   "src/components/preview_panel/plan/planAnnotationDom.ts:49: applyPlanAnnotationHighlights ━▶ planAnnotationDom.applyHighlights (src/lib/annotationDom.ts)"
+  ],
+  "body": [
+   "each one adds a name to learn and hides nothing"
+  ]
+ },
+ {
+  "repo": "dyad-sh/dyad",
+  "commit": "3abec4139ba6b6ed125b1bd72a5a441e6dd8264d",
+  "rule": "wide-directory",
+  "title": "`scaffold/src/components/ui/` is wide: it holds 49 files and directories, more than 40",
+  "at": "scaffold/src/components/ui/accordion.tsx",
+  "notes": [],
+  "body": []
+ },
+ {
+  "repo": "dyad-sh/dyad",
+  "commit": "3abec4139ba6b6ed125b1bd72a5a441e6dd8264d",
+  "rule": "wide-directory",
+  "title": "`src/components/preview_panel/` is wide: it holds 62 files and directories, more than 40",
+  "at": "src/components/preview_panel/AgentModeRequiredDialog.tsx",
+  "notes": [],
+  "body": []
+ },
+ {
+  "repo": "LibreChat-AI/LibreChat",
+  "commit": "4700c44eb77c142b4f9f8b87476924f22890eb39",
+  "rule": "field-leak",
+  "title": "`ResumableRun.reconnectAttempt` is changed outside `ResumableRun`: 8 files in 1 module",
+  "at": "packages/chat/src/core/resumable/run.ts:39",
+  "notes": [
+   "packages/chat/src/core/resumable/subscription.ts:187",
+   "packages/chat/src/core/resumable/terminal.ts:217",
+   "packages/chat/src/core/resumable/reconcile.ts:59",
+   "packages/chat/src/core/resumable/ceiling.ts:65",
+   "packages/chat/src/core/resumable/missing.ts:29",
+   "packages/chat/src/core/resumable/failure.ts:120",
+   "packages/chat/src/core/resumable/frames.ts:35",
+   "packages/chat/src/core/resumable/mount.ts:27"
+  ],
+  "body": [
+   "ResumableRun.reconnectAttempt ◀━ packages/chat/src/core/resumable",
+   "also changed outside: submission, reconnectTimeout, stream, stopForegroundReattach, pendingActionRetry, replacementHandoff, identityConfirmed, editPrefixCleared, subscribedEpoch, runEndPublished",
+   "kept: editPrefixFirstPartFolded, prefixStateGenerationId"
+  ]
+ },
+ {
+  "repo": "LibreChat-AI/LibreChat",
+  "commit": "4700c44eb77c142b4f9f8b87476924f22890eb39",
+  "rule": "field-leak",
+  "title": "`ResumableRun.identityConfirmed` is changed outside `ResumableRun`: 3 files in 1 module",
+  "at": "packages/chat/src/core/resumable/run.ts:81",
+  "notes": [
+   "packages/chat/src/core/resumable/sync.ts:52",
+   "packages/chat/src/core/resumable/frames.ts:147",
+   "packages/chat/src/core/resumable/mount.ts:215"
+  ],
+  "body": [
+   "ResumableRun.identityConfirmed ◀━ packages/chat/src/core/resumable",
+   "also changed outside: submission, reconnectTimeout, stream, reconnectAttempt, stopForegroundReattach, pendingActionRetry, replacementHandoff, editPrefixCleared, subscribedEpoch, runEndPublished",
+   "kept: editPrefixFirstPartFolded, prefixStateGenerationId"
+  ]
+ },
+ {
+  "repo": "LibreChat-AI/LibreChat",
+  "commit": "4700c44eb77c142b4f9f8b87476924f22890eb39",
+  "rule": "import-cycle",
+  "title": "2 files import each other",
+  "at": "client/src/components/Share/Message.tsx",
+  "notes": [
+   "client/src/components/Share/Message.tsx imports client/src/components/Share/MultiMessage.tsx",
+   "client/src/components/Share/MultiMessage.tsx imports client/src/components/Share/Message.tsx"
+  ],
+  "body": []
+ },
+ {
+  "repo": "LibreChat-AI/LibreChat",
+  "commit": "4700c44eb77c142b4f9f8b87476924f22890eb39",
+  "rule": "import-cycle",
+  "title": "3 files import each other",
+  "at": "client/src/components/Chat/Messages/Content/Parts/OpenAIImageGen/OpenAIImageGen.tsx",
+  "notes": [
+   "client/src/components/Chat/Messages/Content/Parts/OpenAIImageGen/OpenAIImageGen.tsx imports client/src/components/Chat/Messages/Content/Parts/OpenAIImageGen/index.ts",
+   "client/src/components/Chat/Messages/Content/Parts/OpenAIImageGen/index.ts imports client/src/components/Chat/Messages/Content/Parts/OpenAIImageGen/OpenAIImageGen.tsx"
+  ],
+  "body": [
+   "in the cycle: client/src/components/Chat/Messages/Content/Parts/OpenAIImageGen/OpenAIImageGen.tsx, client/src/components/Chat/Messages/Content/Parts/OpenAIImageGen/ProgressText.tsx, client/src/components/Chat/Messages/Content/Parts/OpenAIImageGen/index.ts"
+  ]
+ },
+ {
+  "repo": "LibreChat-AI/LibreChat",
+  "commit": "4700c44eb77c142b4f9f8b87476924f22890eb39",
+  "rule": "long-file",
+  "title": "`packages/api/src/middleware/modelBoundContent.ts` is long: it has 3738 lines, more than 1500",
+  "at": "packages/api/src/middleware/modelBoundContent.ts:1",
+  "notes": [],
+  "body": []
+ },
+ {
+  "repo": "LibreChat-AI/LibreChat",
+  "commit": "4700c44eb77c142b4f9f8b87476924f22890eb39",
+  "rule": "long-file",
+  "title": "`packages/api/src/admin/secrets.ts` is long: it has 1531 lines, more than 1500",
+  "at": "packages/api/src/admin/secrets.ts:1",
+  "notes": [],
+  "body": []
+ },
+ {
+  "repo": "LibreChat-AI/LibreChat",
+  "commit": "4700c44eb77c142b4f9f8b87476924f22890eb39",
+  "rule": "module-cycle",
+  "title": "56 modules import each other; 104 imports go against the layers",
+  "at": "packages/api/src/agents/compaction.ts",
+  "notes": [
+   "upward import: packages/api/src/agents/compaction.ts -> packages/api/src/conversations/announce.ts",
+   "upward import: packages/api/src/agents/authority/context.ts -> packages/api/src/schedules/trigger.ts",
+   "upward import: packages/api/src/agents/hitl/protection.ts -> packages/api/src/agents/files/delivery.ts",
+   "upward import: packages/api/src/agents/instructions/linked.ts -> packages/api/src/prompts/protection.ts",
+   "upward import: packages/api/src/app/rebinding.ts -> packages/api/src/mcp/registry/binding.ts",
+   "upward import: packages/api/src/app/invalidation.ts -> packages/api/src/cache/redisUtils.ts",
+   "upward import: packages/api/src/app/checks.ts -> packages/api/src/auth/hashing.ts",
+   "upward import: packages/api/src/app/runtime.ts -> packages/api/src/telemetry/digest.ts",
+   "upward import: packages/api/src/app/migrations.ts -> packages/api/src/prompts/migration.ts",
+   "upward import: packages/api/src/auth/openidRoleSync.ts -> packages/api/src/admin/audit.ts",
+   "upward import: packages/api/src/cdn/cloudfront-cookies.ts -> packages/api/src/storage/s3/s3Config.ts",
+   "upward import: packages/api/src/code/environments.ts -> packages/api/src/acl/accessControlService.ts"
+  ],
+  "body": [
+   "layers, lowest first: packages/api/src/utils ◀ packages/api/src/endpoints/bedrock ◀ packages/api/src/endpoints/google ◀ packages/api/src/protection/adapters ◀ packages/api/src/protection ◀ packages/api/src/middleware ◀ packages/api/src/actions ◀ packages/api/src/memory ◀ packages/api/src/app ◀ packages/api/src/cache ◀ packages/api/src/cluster ◀ packages/api/src/flow ◀ packages/api/src/messages ◀ packages/api/src/modelSpecs ◀ packages/api/src/telemetry ◀ packages/api/src/mcp ◀ packages/api/src/langfuse ◀ packages/api/src/auth ◀ packages/api/src/endpoints/anthropic ◀ packages/api/src/oauth ◀ packages/api/src/pulls ◀ packages/api/src/storage ◀ packages/api/src/files ◀ packages/api/src/endpoints/openai ◀ packages/api/src/files/code ◀ packages/api/src/mcp/oauth ◀ packages/api/src/mcp/registry ◀ packages/api/src/code ◀ packages/api/src/tools ◀ packages/api/src/endpoints/custom ◀ packages/api/src/stream ◀ packages/api/src/agents/checkpoints ◀ packages/api/src/agents/triggers ◀ packages/api/src/user ◀ packages/api/src/projects ◀ packages/api/src/admin ◀ packages/api/src/acl ◀ packages/api/src/endpoints ◀ packages/api/src/endpoints/config ◀ packages/api/src/agents/authority ◀ packages/api/src/files/encode ◀ packages/api/src/skills ◀ packages/api/src/agents/instructions ◀ packages/api/src/prompts ◀ packages/api/src/agents/hitl ◀ packages/api/src/schedules/authorization ◀ packages/api/src/agents ◀ packages/api/src/conversations ◀ packages/api/src/cdn ◀ packages/api/src/storage/s3 ◀ packages/api/src/files/documents ◀ packages/api/src/files/upload ◀ packages/api/src/files/provision ◀ packages/api/src/agents/files ◀ packages/api/src/schedules ◀ packages/api/src/agents/activityLabels"
+  ]
+ },
+ {
+  "repo": "LibreChat-AI/LibreChat",
+  "commit": "4700c44eb77c142b4f9f8b87476924f22890eb39",
+  "rule": "module-cycle",
+  "title": "2 modules import each other; 4 imports go against the layers",
+  "at": "packages/chat/src/components/parts/SteerPart.tsx",
+  "notes": [
+   "upward import: packages/chat/src/components/parts/SteerPart.tsx -> packages/chat/src/components/messages/MessageTimestamp.tsx",
+   "upward import: packages/chat/src/components/parts/SteerPart.tsx -> packages/chat/src/components/messages/Files.tsx",
+   "upward import: packages/chat/src/components/parts/ProgressText.tsx -> packages/chat/src/components/messages/duration.ts",
+   "upward import: packages/chat/src/components/parts/ProgressText.tsx -> packages/chat/src/components/messages/Elapsed.tsx"
+  ],
+  "body": [
+   "layers, lowest first: packages/chat/src/components/parts ◀ packages/chat/src/components/messages"
+  ]
+ },
+ {
+  "repo": "LibreChat-AI/LibreChat",
+  "commit": "4700c44eb77c142b4f9f8b87476924f22890eb39",
+  "rule": "prop-drilling",
+  "title": "`agentId` passes through 5 components that never use it",
+  "at": "client/src/components/SidePanel/Agents/Tools/SkillsDialog.tsx:302",
+  "notes": [
+   "client/src/components/SidePanel/Agents/Tools/SkillsDialog.tsx:302: SkillsDialog only hands `agentId` down",
+   "client/src/components/SidePanel/Agents/Tools/ItemDialog/ItemDialog.tsx:58: ItemDialog only hands `agentId` down",
+   "client/src/components/SidePanel/Agents/Tools/ItemDialog/ItemDialogBody.tsx:22: ItemDialogBody only hands `agentId` down",
+   "client/src/components/SidePanel/Agents/Tools/ItemDialog/sections/BuiltinSection.tsx:170: BuiltinSection only hands `agentId` down",
+   "client/src/components/SidePanel/Agents/Advanced/OrchestrationHub.tsx:29: OrchestrationHub only hands `currentAgentId` down"
+  ],
+  "body": [
+   "SkillsDialog ━▶ ItemDialog ━▶ ItemDialogBody ━▶ BuiltinSection ━▶ OrchestrationHub ━▶ AgentSubagents"
+  ]
+ },
+ {
+  "repo": "LibreChat-AI/LibreChat",
+  "commit": "4700c44eb77c142b4f9f8b87476924f22890eb39",
+  "rule": "prop-drilling",
+  "title": "`chatIndex` passes through 3 components that never use it",
+  "at": "client/src/components/Prompts/dialogs/PreviewPrompt.tsx:32",
+  "notes": [
+   "client/src/components/Prompts/dialogs/PreviewPrompt.tsx:32: PreviewPrompt only hands `chatIndex` down",
+   "client/src/components/Prompts/display/PromptDetails.tsx:76: PromptDetails only hands `chatIndex` down",
+   "client/src/components/Prompts/display/PromptActions.tsx:38: PromptActions only hands `chatIndex` down"
+  ],
+  "body": [
+   "PreviewPrompt ━▶ PromptDetails ━▶ PromptActions ━▶ UsePromptButton"
+  ]
+ },
+ {
+  "repo": "LibreChat-AI/LibreChat",
+  "commit": "4700c44eb77c142b4f9f8b87476924f22890eb39",
+  "rule": "shallow-module",
+  "title": "`packages/api/src/stream/SteeringLifecycle.ts` has 13 functions that only pass their arguments on",
+  "at": "packages/api/src/stream/SteeringLifecycle.ts:138",
+  "notes": [
+   "packages/api/src/stream/SteeringLifecycle.ts:138: SteeringLifecycle.enqueueVersioned ━▶ this.store.enqueueSteerVersioned (packages/api/src/stream/interfaces/IJobStore.ts)",
+   "packages/api/src/stream/SteeringLifecycle.ts:147: SteeringLifecycle.enqueueWithReceipt ━▶ this.store.enqueueSteerWithReceipt (packages/api/src/stream/interfaces/IJobStore.ts)",
+   "packages/api/src/stream/SteeringLifecycle.ts:163: SteeringLifecycle.getReceipt ━▶ this.store.getSteerReceipt (packages/api/src/stream/interfaces/IJobStore.ts)",
+   "packages/api/src/stream/SteeringLifecycle.ts:169: SteeringLifecycle.drain ━▶ this.store.drainSteers (packages/api/src/stream/interfaces/IJobStore.ts)",
+   "packages/api/src/stream/SteeringLifecycle.ts:173: SteeringLifecycle.restoreClaimed ━▶ this.store.restoreClaimedSteers (packages/api/src/stream/interfaces/IJobStore.ts)",
+   "packages/api/src/stream/SteeringLifecycle.ts:181: SteeringLifecycle.admitTerminal ━▶ this.store.admitTerminalSteers (packages/api/src/stream/interfaces/IJobStore.ts)",
+   "packages/api/src/stream/SteeringLifecycle.ts:198: SteeringLifecycle.closeAndDrain ━▶ this.store.closeAndDrainSteers (packages/api/src/stream/interfaces/IJobStore.ts)",
+   "packages/api/src/stream/SteeringLifecycle.ts:203: SteeringLifecycle.peek ━▶ this.store.peekSteers (packages/api/src/stream/interfaces/IJobStore.ts)"
+  ],
+  "body": [
+   "each one adds a name to learn and hides nothing"
+  ]
+ },
+ {
+  "repo": "LibreChat-AI/LibreChat",
+  "commit": "4700c44eb77c142b4f9f8b87476924f22890eb39",
+  "rule": "wide-directory",
+  "title": "`packages/api/src/mcp/` is wide: it holds 43 files and directories, more than 40",
+  "at": "packages/api/src/mcp/ConnectionsRepository.ts",
+  "notes": [],
+  "body": []
+ },
+ {
+  "repo": "LibreChat-AI/LibreChat",
+  "commit": "4700c44eb77c142b4f9f8b87476924f22890eb39",
+  "rule": "wide-directory",
+  "title": "`packages/api/src/utils/` is wide: it holds 46 files and directories, more than 40",
+  "at": "packages/api/src/utils/author.ts",
+  "notes": [],
+  "body": []
+ }
+]

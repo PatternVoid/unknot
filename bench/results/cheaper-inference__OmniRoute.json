@@ -1,0 +1,1112 @@
+{
+ "repo": "cheaper-inference/OmniRoute",
+ "stars": 90390,
+ "sizeKb": 3886423,
+ "created": "2026-02-13",
+ "pushed": "2026-11-26",
+ "desc": "Never stop coding. Free MIT AI gateway: one endpoint, 375 providers (150+ free), 1,400+ models Kimi, Claude, GPT, Gemini, GLM, DeepSeek, Min",
+ "measuredAt": "2026-11-26T08:13:32.677Z",
+ "commit": "6f058848a829fac23183215f93fe241cb95be887",
+ "seconds": 77.3,
+ "files": 7422,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "open-sse/handlers/fal/httpWebsocketReply.ts#FalHttpWebsocketReply.pending",
+   "title": "`FalHttpWebsocketReply.pending` is changed outside `FalHttpWebsocketReply`: 1 file in 1 module",
+   "at": "open-sse/handlers/fal/httpWebsocketReply.ts:29",
+   "notes": [
+    "open-sse/handlers/fal/httpWebsocket.ts:45"
+   ],
+   "body": [
+    "FalHttpWebsocketReply.pending ◀━ open-sse/handlers/fal"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "open-sse/services/sessionPool/sessionPool.ts#SessionPool.totalRequests",
+   "title": "`SessionPool.totalRequests` is changed outside `SessionPool`: 1 file in 1 module",
+   "at": "open-sse/services/sessionPool/sessionPool.ts:53",
+   "notes": [
+    "open-sse/services/sessionPool/webExecutorWrapper.ts:113"
+   ],
+   "body": [
+    "SessionPool.totalRequests ◀━ open-sse/services/sessionPool",
+    "kept: successfulRequests, rate429count, otherErrors"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "open-sse/executors/opencode.ts <-> open-sse/executors/opencodeFreeTierRetry.ts",
+   "title": "2 files import each other",
+   "at": "open-sse/executors/opencode.ts",
+   "notes": [
+    "open-sse/executors/opencode.ts imports open-sse/executors/opencodeFreeTierRetry.ts",
+    "open-sse/executors/opencodeFreeTierRetry.ts imports open-sse/executors/opencode.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "open-sse/handlers/audioTranscription.ts <-> open-sse/handlers/openrouterTranscription.ts",
+   "title": "2 files import each other",
+   "at": "open-sse/handlers/audioTranscription.ts",
+   "notes": [
+    "open-sse/handlers/audioTranscription.ts imports open-sse/handlers/openrouterTranscription.ts",
+    "open-sse/handlers/openrouterTranscription.ts imports open-sse/handlers/audioTranscription.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "open-sse/handlers/imageGeneration.ts <-> open-sse/handlers/imageGeneration/providers/adobeFirefly.ts <-> open-sse/handlers/imageGeneration/providers/blackForestLabs.ts <-> open-sse/handlers/imageGeneration/providers/codexImages.ts <-> open-sse/handlers/imageGeneration/providers/cursorAgentImage.ts <-> open-sse/handlers/imageGeneration/providers/maxaiImage.ts <-> open-sse/handlers/imageGeneration/providers/renderhour.ts <-> open-sse/handlers/imageGeneration/providers/syntx.ts <-> open-sse/handlers/imageGeneration/providers/ucImage.ts",
+   "title": "9 files import each other",
+   "at": "open-sse/handlers/imageGeneration.ts",
+   "notes": [
+    "open-sse/handlers/imageGeneration.ts imports open-sse/handlers/imageGeneration/providers/ucImage.ts",
+    "open-sse/handlers/imageGeneration/providers/ucImage.ts imports open-sse/handlers/imageGeneration.ts"
+   ],
+   "body": [
+    "in the cycle: open-sse/handlers/imageGeneration.ts, open-sse/handlers/imageGeneration/providers/adobeFirefly.ts, open-sse/handlers/imageGeneration/providers/blackForestLabs.ts, open-sse/handlers/imageGeneration/providers/codexImages.ts, open-sse/handlers/imageGeneration/providers/cursorAgentImage.ts, open-sse/handlers/imageGeneration/providers/maxaiImage.ts, open-sse/handlers/imageGeneration/providers/renderhour.ts, and 2 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "open-sse/services/accountFallback.ts <-> open-sse/services/accountFallback/perModelFailureScope.ts <-> open-sse/services/antigravityFamilyCooldown.ts",
+   "title": "3 files import each other",
+   "at": "open-sse/services/accountFallback.ts",
+   "notes": [
+    "open-sse/services/accountFallback.ts imports open-sse/services/antigravityFamilyCooldown.ts",
+    "open-sse/services/antigravityFamilyCooldown.ts imports open-sse/services/accountFallback.ts"
+   ],
+   "body": [
+    "in the cycle: open-sse/services/accountFallback.ts, open-sse/services/accountFallback/perModelFailureScope.ts, open-sse/services/antigravityFamilyCooldown.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "open-sse/services/adobeFireflyClient.ts <-> open-sse/services/adobeFireflyReferences.ts",
+   "title": "2 files import each other",
+   "at": "open-sse/services/adobeFireflyClient.ts",
+   "notes": [
+    "open-sse/services/adobeFireflyClient.ts imports open-sse/services/adobeFireflyReferences.ts",
+    "open-sse/services/adobeFireflyReferences.ts imports open-sse/services/adobeFireflyClient.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "open-sse/services/alibabaFreeTier.ts <-> open-sse/services/alibabaFreeTierDiscovery.ts <-> open-sse/services/alibabaFreeTierQuotaClassify.ts <-> open-sse/services/alibabaFreeTierQuotaFetcher.ts",
+   "title": "4 files import each other",
+   "at": "open-sse/services/alibabaFreeTier.ts",
+   "notes": [
+    "open-sse/services/alibabaFreeTier.ts imports open-sse/services/alibabaFreeTierDiscovery.ts",
+    "open-sse/services/alibabaFreeTierDiscovery.ts imports open-sse/services/alibabaFreeTier.ts"
+   ],
+   "body": [
+    "in the cycle: open-sse/services/alibabaFreeTier.ts, open-sse/services/alibabaFreeTierDiscovery.ts, open-sse/services/alibabaFreeTierQuotaClassify.ts, open-sse/services/alibabaFreeTierQuotaFetcher.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "open-sse/services/comboContextLimit.ts <-> open-sse/services/contextManager.ts",
+   "title": "2 files import each other",
+   "at": "open-sse/services/comboContextLimit.ts",
+   "notes": [
+    "open-sse/services/comboContextLimit.ts imports open-sse/services/contextManager.ts",
+    "open-sse/services/contextManager.ts imports open-sse/services/comboContextLimit.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx <-> src/app/(dashboard)/dashboard/costs/components/TopListCard.tsx",
+   "title": "2 files import each other",
+   "at": "src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx",
+   "notes": [
+    "src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx imports src/app/(dashboard)/dashboard/costs/components/TopListCard.tsx",
+    "src/app/(dashboard)/dashboard/costs/components/TopListCard.tsx imports src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/lib/proxySubscription/schema.ts <-> src/lib/proxySubscription/selectorTrigger.ts <-> src/lib/proxySubscription/subscriptionService.ts",
+   "title": "3 files import each other",
+   "at": "src/lib/proxySubscription/selectorTrigger.ts",
+   "notes": [
+    "src/lib/proxySubscription/selectorTrigger.ts imports src/lib/proxySubscription/subscriptionService.ts",
+    "src/lib/proxySubscription/subscriptionService.ts imports src/lib/proxySubscription/selectorTrigger.ts"
+   ],
+   "body": [
+    "in the cycle: src/lib/proxySubscription/schema.ts, src/lib/proxySubscription/selectorTrigger.ts, src/lib/proxySubscription/subscriptionService.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "@omniroute/opencode-plugin/src/index.ts",
+   "title": "`@omniroute/opencode-plugin/src/index.ts` is long: it has 3751 lines, more than 1500",
+   "at": "@omniroute/opencode-plugin/src/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "open-sse/executors/antigravity.ts",
+   "title": "`open-sse/executors/antigravity.ts` is long: it has 1708 lines, more than 1500",
+   "at": "open-sse/executors/antigravity.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "open-sse/executors/base.ts",
+   "title": "`open-sse/executors/base.ts` is long: it has 1786 lines, more than 1500",
+   "at": "open-sse/executors/base.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "open-sse/executors/cursor.ts",
+   "title": "`open-sse/executors/cursor.ts` is long: it has 1657 lines, more than 1500",
+   "at": "open-sse/executors/cursor.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "open-sse/executors/opencode.ts",
+   "title": "`open-sse/executors/opencode.ts` is long: it has 1660 lines, more than 1500",
+   "at": "open-sse/executors/opencode.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "open-sse/handlers/imageGeneration.ts",
+   "title": "`open-sse/handlers/imageGeneration.ts` is long: it has 2837 lines, more than 1500",
+   "at": "open-sse/handlers/imageGeneration.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "open-sse/handlers/search.ts",
+   "title": "`open-sse/handlers/search.ts` is long: it has 1651 lines, more than 1500",
+   "at": "open-sse/handlers/search.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "open-sse/services/accountFallback.ts",
+   "title": "`open-sse/services/accountFallback.ts` is long: it has 2078 lines, more than 1500",
+   "at": "open-sse/services/accountFallback.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "open-sse/utils/stream.ts",
+   "title": "`open-sse/utils/stream.ts` is long: it has 3661 lines, more than 1500",
+   "at": "open-sse/utils/stream.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "open-sse/vendor/codex-chatgpt-web/adapters/chatgpt-web/browser-worker.ts",
+   "title": "`open-sse/vendor/codex-chatgpt-web/adapters/chatgpt-web/browser-worker.ts` is long: it has 4308 lines, more than 1500",
+   "at": "open-sse/vendor/codex-chatgpt-web/adapters/chatgpt-web/browser-worker.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/app/(dashboard)/dashboard/combos/page.tsx",
+   "title": "`src/app/(dashboard)/dashboard/combos/page.tsx` is long: it has 4788 lines, more than 1500",
+   "at": "src/app/(dashboard)/dashboard/combos/page.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/app/(dashboard)/dashboard/endpoint/EndpointPageClient.tsx",
+   "title": "`src/app/(dashboard)/dashboard/endpoint/EndpointPageClient.tsx` is long: it has 2525 lines, more than 1500",
+   "at": "src/app/(dashboard)/dashboard/endpoint/EndpointPageClient.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/app/(dashboard)/dashboard/providers/[id]/components/modals/EditConnectionModal.tsx",
+   "title": "`src/app/(dashboard)/dashboard/providers/[id]/components/modals/EditConnectionModal.tsx` is long: it has 1702 lines, more than 1500",
+   "at": "src/app/(dashboard)/dashboard/providers/[id]/components/modals/EditConnectionModal.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/app/(dashboard)/dashboard/providers/page.tsx",
+   "title": "`src/app/(dashboard)/dashboard/providers/page.tsx` is long: it has 1934 lines, more than 1500",
+   "at": "src/app/(dashboard)/dashboard/providers/page.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/app/(dashboard)/dashboard/usage/components/EvalsTab.tsx",
+   "title": "`src/app/(dashboard)/dashboard/usage/components/EvalsTab.tsx` is long: it has 2119 lines, more than 1500",
+   "at": "src/app/(dashboard)/dashboard/usage/components/EvalsTab.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/app/api/providers/[id]/models/route.ts",
+   "title": "`src/app/api/providers/[id]/models/route.ts` is long: it has 2619 lines, more than 1500",
+   "at": "src/app/api/providers/[id]/models/route.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/app/api/v1/models/catalog.ts",
+   "title": "`src/app/api/v1/models/catalog.ts` is long: it has 2152 lines, more than 1500",
+   "at": "src/app/api/v1/models/catalog.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/lib/db/apiKeys.ts",
+   "title": "`src/lib/db/apiKeys.ts` is long: it has 1635 lines, more than 1500",
+   "at": "src/lib/db/apiKeys.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/shared/components/RequestLoggerV2.tsx",
+   "title": "`src/shared/components/RequestLoggerV2.tsx` is long: it has 1718 lines, more than 1500",
+   "at": "src/shared/components/RequestLoggerV2.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/sse/handlers/chat.ts",
+   "title": "`src/sse/handlers/chat.ts` is long: it has 3064 lines, more than 1500",
+   "at": "src/sse/handlers/chat.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/sse/services/auth.ts",
+   "title": "`src/sse/services/auth.ts` is long: it has 3566 lines, more than 1500",
+   "at": "src/sse/services/auth.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "bin/cli <-> bin/cli/commands <-> bin/cli/launch <-> bin/cli/launch/command <-> bin/cli/launch/core <-> bin/cli/runtime <-> bin/cli/tray <-> bin/cli/utils <-> open-sse/config <-> open-sse/config/providers <-> open-sse/config/providers/registry/kimi/coding <-> open-sse/config/providers/registry/poe <-> open-sse/executors <-> open-sse/executors/base <-> open-sse/executors/chatgpt-web-codex <-> open-sse/executors/codebuddy-intl <-> open-sse/executors/codex <-> open-sse/executors/commandCode <-> open-sse/executors/default <-> open-sse/executors/github <-> open-sse/executors/m365Protocol <-> open-sse/executors/perplexity-web <-> open-sse/executors/zai-web <-> open-sse/handlers <-> open-sse/handlers/chatCore <-> open-sse/handlers/fal <-> open-sse/handlers/mediaGeneration <-> open-sse/handlers/search <-> open-sse/handlers/sseParser <-> open-sse/handlers/videoGeneration <-> open-sse/services <-> open-sse/services/accountFallback <-> open-sse/services/admission <-> open-sse/services/autoCombo <-> open-sse/services/cache <-> open-sse/services/codexAccount <-> open-sse/services/combo <-> open-sse/services/compression <-> open-sse/services/decision <-> open-sse/services/rateLimitManager <-> open-sse/services/routing <-> open-sse/services/tokenRefresh <-> open-sse/services/tokenRefresh/providers <-> open-sse/services/typesafe <-> open-sse/services/usage <-> open-sse/transformer <-> open-sse/translator <-> open-sse/translator/helpers <-> open-sse/translator/request <-> open-sse/translator/request/openai-responses <-> open-sse/translator/request/openai-to-claude <-> open-sse/translator/response <-> open-sse/translator/response/openai-responses <-> open-sse/utils <-> open-sse/vendor/codex-chatgpt-web <-> open-sse/vendor/codex-chatgpt-web/adapters/chatgpt-web <-> scripts/check <-> scripts/dev <-> scripts/release <-> src/app/api/internal/codex-responses-ws <-> src/app/api/v1/_shared <-> src/app/api/v1/audio/speech <-> src/app/api/v1/audio/transcriptions <-> src/app/api/v1/chat/completions <-> src/app/api/v1/embeddings <-> src/app/api/v1/models <-> src/app/api/v1/relay/chat/completions <-> src/app/api/v1/rerank <-> src/app/api/v1/responses <-> src/domain <-> src/lib <-> src/lib/api <-> src/lib/auth <-> src/lib/batches <-> src/lib/cache <-> src/lib/catalog <-> src/lib/cli-helper/config-generator <-> src/lib/cloudAgent <-> src/lib/combos <-> src/lib/compliance <-> src/lib/config <-> src/lib/credentialHealth <-> src/lib/db <-> src/lib/db/apiKeys <-> src/lib/db/keyTemplates <-> src/lib/db/models <-> src/lib/db/providers <-> src/lib/db/proxies <-> src/lib/db/sessionAffinity <-> src/lib/db/settings <-> src/lib/display <-> src/lib/embeddings <-> src/lib/env <-> src/lib/gamification <-> src/lib/guardrails <-> src/lib/guardrails/agentGuard <-> src/lib/jobs <-> src/lib/kimi <-> src/lib/logExport <-> src/lib/memory <-> src/lib/middleware <-> src/lib/modelValidation <-> src/lib/modelsDevSync <-> src/lib/monitoring <-> src/lib/oauth <-> src/lib/oauth/constants <-> src/lib/oauth/providers <-> src/lib/oauth/services <-> src/lib/oauth/utils <-> src/lib/pii <-> src/lib/plugins <-> src/lib/providerModels <-> src/lib/providers <-> src/lib/providers/validation <-> src/lib/providers/xai/translators <-> src/lib/proxyEvents <-> src/lib/proxySubscription <-> src/lib/quota <-> src/lib/reasoningRouting <-> src/lib/resilience <-> src/lib/search <-> src/lib/services <-> src/lib/skills <-> src/lib/spend <-> src/lib/startup <-> src/lib/usage <-> src/lib/usage/providerLimits <-> src/lib/vncSession <-> src/lib/ws <-> src/middleware <-> src/mitm <-> src/mitm/inspector <-> src/models <-> src/server/authz <-> src/server/origin <-> src/server/ws <-> src/shared/constants <-> src/shared/constants/capabilities <-> src/shared/middleware <-> src/shared/network <-> src/shared/providers <-> src/shared/reasoning <-> src/shared/schemas <-> src/shared/services <-> src/shared/services/bifrost <-> src/shared/utils <-> src/shared/validation <-> src/shared/validation/schemas <-> src/sse/handlers <-> src/sse/handlers/chat <-> src/sse/services <-> src/sse/utils",
+   "title": "152 modules import each other; 605 imports go against the layers",
+   "at": "open-sse/executors/claudeUsageLimit.ts",
+   "notes": [
+    "upward import: open-sse/executors/claudeUsageLimit.ts -> open-sse/services/usage/claude.ts",
+    "upward import: open-sse/executors/base.ts -> open-sse/config/providers/alternateFormats.ts",
+    "upward import: open-sse/executors/kimi-web.ts -> src/lib/kimi/tokenRefresh.ts",
+    "upward import: open-sse/executors/default.ts -> src/lib/providers/validation/urlHelpers.ts",
+    "upward import: open-sse/executors/cursor.ts -> src/lib/db/models/activeSyncedCatalog.ts",
+    "upward import: open-sse/executors/gitlab.ts -> src/lib/oauth/gitlab.ts",
+    "upward import: open-sse/executors/cliproxyapi.ts -> open-sse/handlers/chatCore/cpaTraceAuthIndex.ts",
+    "upward import: open-sse/executors/zcodeProtocol.ts -> src/shared/services/cliRuntime.ts",
+    "upward import: open-sse/executors/dashscopeTts.ts -> open-sse/handlers/videoGeneration/dashscopeHandler.ts",
+    "upward import: open-sse/executors/m365ImageGeneration.ts -> open-sse/services/tokenRefresh/providers/m365.ts",
+    "upward import: open-sse/handlers/responseTranslator.ts -> open-sse/translator/response/geminiUsageMetadata.ts",
+    "upward import: open-sse/handlers/responsesHandler.ts -> open-sse/transformer/responsesTransformer.ts"
+   ],
+   "body": [
+    "layers, lowest first: open-sse/utils ◀ open-sse/config/providers/registry/poe ◀ open-sse/executors/commandCode ◀ open-sse/executors/github ◀ open-sse/executors/m365Protocol ◀ open-sse/executors/perplexity-web ◀ open-sse/executors/zai-web ◀ open-sse/handlers/sseParser ◀ open-sse/services/tokenRefresh ◀ open-sse/vendor/codex-chatgpt-web/adapters/chatgpt-web ◀ open-sse/config ◀ open-sse/executors/codebuddy-intl ◀ open-sse/handlers/fal ◀ open-sse/services/rateLimitManager ◀ open-sse/services ◀ src/lib/modelsDevSync ◀ src/lib/db ◀ bin/cli ◀ open-sse/executors/base ◀ src/lib/auth ◀ src/lib/catalog ◀ src/lib/gamification ◀ src/mitm/inspector ◀ src/models ◀ src/shared/utils ◀ open-sse/config/providers/registry/kimi/coding ◀ open-sse/services/admission ◀ src/lib/db/keyTemplates ◀ src/lib/env ◀ src/lib/proxyEvents ◀ src/lib/spend ◀ src/lib/startup ◀ src/lib/ws ◀ src/shared/network ◀ src/lib/db/proxies ◀ src/lib/proxySubscription ◀ src/sse/utils ◀ src/shared/constants ◀ open-sse/executors/default ◀ open-sse/services/compression ◀ src/lib/config ◀ src/lib/db/settings ◀ src/lib/display ◀ src/shared/providers ◀ src/shared/validation ◀ src/lib ◀ open-sse/services/cache ◀ src/lib/cache ◀ open-sse/translator/helpers ◀ open-sse/translator/request/openai-to-claude ◀ open-sse/translator/response/openai-responses ◀ open-sse/vendor/codex-chatgpt-web ◀ open-sse/executors/chatgpt-web-codex ◀ src/lib/providers/xai/translators ◀ open-sse/translator ◀ src/domain ◀ src/sse/services ◀ src/lib/resilience ◀ src/lib/providers ◀ open-sse/translator/request/openai-responses ◀ src/lib/vncSession ◀ open-sse/executors ◀ open-sse/handlers/search ◀ open-sse/services/codexAccount ◀ src/lib/kimi ◀ src/lib/oauth/constants ◀ open-sse/services/autoCombo ◀ src/lib/usage ◀ src/lib/oauth ◀ open-sse/config/providers ◀ open-sse/services/tokenRefresh/providers ◀ src/lib/db/models ◀ src/lib/db/providers ◀ src/lib/compliance ◀ src/lib/usage/providerLimits ◀ src/lib/memory ◀ src/lib/quota ◀ open-sse/services/routing ◀ open-sse/services/usage ◀ src/lib/guardrails/agentGuard ◀ src/shared/schemas ◀ src/server/authz ◀ src/lib/middleware ◀ src/server/origin ◀ src/server/ws ◀ open-sse/services/decision ◀ open-sse/services/typesafe ◀ src/lib/combos ◀ src/shared/services ◀ src/lib/cli-helper/config-generator ◀ src/lib/providerModels ◀ src/middleware ◀ src/shared/middleware ◀ src/lib/db/apiKeys ◀ open-sse/services/accountFallback ◀ open-sse/services/combo ◀ src/shared/constants/capabilities ◀ src/lib/guardrails ◀ src/sse/handlers/chat ◀ src/lib/skills ◀ open-sse/handlers/chatCore ◀ open-sse/executors/codex ◀ src/lib/pii ◀ src/shared/reasoning ◀ open-sse/translator/request ◀ src/app/api/v1/models ◀ src/lib/reasoningRouting ◀ src/app/api/internal/codex-responses-ws ◀ src/app/api/v1/_shared ◀ src/sse/handlers ◀ src/app/api/v1/responses ◀ src/shared/services/bifrost ◀ src/app/api/v1/chat/completions ◀ src/app/api/v1/relay/chat/completions ◀ open-sse/handlers/mediaGeneration ◀ open-sse/handlers/videoGeneration ◀ src/shared/validation/schemas ◀ open-sse/handlers ◀ open-sse/transformer ◀ open-sse/translator/response ◀ scripts/check ◀ scripts/release ◀ src/lib/oauth/services ◀ src/lib/oauth/utils ◀ src/lib/embeddings ◀ src/app/api/v1/rerank ◀ src/app/api/v1/embeddings ◀ src/app/api/v1/audio/transcriptions ◀ src/app/api/v1/audio/speech ◀ src/lib/api ◀ src/lib/services ◀ src/lib/search ◀ src/lib/cloudAgent ◀ src/lib/providers/validation ◀ src/lib/credentialHealth ◀ src/lib/monitoring ◀ src/lib/oauth/providers ◀ src/lib/db/sessionAffinity ◀ src/mitm ◀ src/lib/plugins ◀ src/lib/modelValidation ◀ src/lib/logExport ◀ scripts/dev ◀ bin/cli/utils ◀ bin/cli/runtime ◀ bin/cli/tray ◀ bin/cli/launch/core ◀ bin/cli/launch/command ◀ bin/cli/launch ◀ bin/cli/commands ◀ src/lib/jobs ◀ src/lib/batches"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/app/(dashboard)/dashboard <-> src/app/(dashboard)/home",
+   "title": "2 modules import each other; 3 imports go against the layers",
+   "at": "src/app/(dashboard)/dashboard/HomeProviderTopologySection.tsx",
+   "notes": [
+    "upward import: src/app/(dashboard)/dashboard/HomeProviderTopologySection.tsx -> src/app/(dashboard)/home/topologyUtils.ts",
+    "upward import: src/app/(dashboard)/dashboard/HomePageClient.tsx -> src/app/(dashboard)/home/HomeRecentRequests.tsx",
+    "upward import: src/app/(dashboard)/dashboard/HomePageClient.tsx -> src/app/(dashboard)/home/topologyUtils.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/app/(dashboard)/dashboard ◀ src/app/(dashboard)/home"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/app/(dashboard)/dashboard/api-manager/[id]/access/tabs <-> src/app/(dashboard)/dashboard/api-manager/components",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "src/app/(dashboard)/dashboard/api-manager/components/KeyPolicySixTabEditor.tsx",
+   "notes": [
+    "upward import: src/app/(dashboard)/dashboard/api-manager/components/KeyPolicySixTabEditor.tsx -> src/app/(dashboard)/dashboard/api-manager/[id]/access/tabs/TabErrorList.tsx"
+   ],
+   "body": [
+    "layers, lowest first: src/app/(dashboard)/dashboard/api-manager/components ◀ src/app/(dashboard)/dashboard/api-manager/[id]/access/tabs"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/app/(dashboard)/dashboard/compression/studio <-> src/hooks",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "src/app/(dashboard)/dashboard/compression/studio/PlayView.tsx",
+   "notes": [
+    "upward import: src/app/(dashboard)/dashboard/compression/studio/PlayView.tsx -> src/hooks/usePreviewCompression.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/app/(dashboard)/dashboard/compression/studio ◀ src/hooks"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/app/(dashboard)/dashboard/media-providers/components <-> src/app/(dashboard)/dashboard/playground/components <-> src/app/(dashboard)/dashboard/playground/components/tabs <-> src/app/(dashboard)/dashboard/tools/traffic-inspector/components/chat <-> src/app/(dashboard)/dashboard/tools/traffic-inspector/components/shared <-> src/shared/components <-> src/shared/hooks",
+   "title": "7 modules import each other; 13 imports go against the layers",
+   "at": "src/shared/components/RequestLoggerDetail.sections.tsx",
+   "notes": [
+    "upward import: src/shared/components/RequestLoggerDetail.sections.tsx -> src/app/(dashboard)/dashboard/tools/traffic-inspector/components/chat/ChatBubble.tsx",
+    "upward import: src/shared/components/ProviderTestSlideOver.tsx -> src/app/(dashboard)/dashboard/media-providers/components/LlmChatCard.tsx",
+    "upward import: src/shared/components/ThemeToggle.tsx -> src/shared/hooks/useTheme.ts",
+    "upward import: src/shared/components/Sidebar.tsx -> src/shared/hooks/usePinnedSidebarItems.ts",
+    "upward import: src/shared/components/ProviderIcon.tsx -> src/shared/hooks/useTheme.ts",
+    "upward import: src/shared/components/Header.tsx -> src/shared/hooks/useElectron.ts",
+    "upward import: src/shared/components/OAuthModalPanels.tsx -> src/shared/hooks/useCopyToClipboard.ts",
+    "upward import: src/shared/components/ModelSelectModal.tsx -> src/shared/hooks/useConfirmDialog.tsx",
+    "upward import: src/shared/components/ManualConfigModal.tsx -> src/shared/hooks/useCopyToClipboard.ts",
+    "upward import: src/shared/components/RequestLoggerDetail.sections.tsx -> src/shared/hooks/useTimestampTitles.ts",
+    "upward import: src/shared/components/RequestLoggerDetail.tsx -> src/shared/hooks/useTimestampTitles.ts",
+    "upward import: src/shared/components/SidebarPinButton.tsx -> src/shared/hooks/usePinnedSidebarItems.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/shared/components ◀ src/app/(dashboard)/dashboard/playground/components/tabs ◀ src/app/(dashboard)/dashboard/media-providers/components ◀ src/app/(dashboard)/dashboard/tools/traffic-inspector/components/shared ◀ src/shared/hooks ◀ src/app/(dashboard)/dashboard/playground/components ◀ src/app/(dashboard)/dashboard/tools/traffic-inspector/components/chat"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/app/(dashboard)/dashboard/providers/[id]/components <-> src/app/(dashboard)/dashboard/providers/[id]/hooks",
+   "title": "2 modules import each other; 2 imports go against the layers",
+   "at": "src/app/(dashboard)/dashboard/providers/[id]/hooks/useReorderByAvailability.ts",
+   "notes": [
+    "upward import: src/app/(dashboard)/dashboard/providers/[id]/hooks/useReorderByAvailability.ts -> src/app/(dashboard)/dashboard/providers/[id]/components/connectionRowHelpers.ts",
+    "upward import: src/app/(dashboard)/dashboard/providers/[id]/hooks/useProviderConnections.ts -> src/app/(dashboard)/dashboard/providers/[id]/components/connectionRowHelpers.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/app/(dashboard)/dashboard/providers/[id]/hooks ◀ src/app/(dashboard)/dashboard/providers/[id]/components"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/app/api/providers/[id]/models <-> src/app/api/providers/[id]/sync-models <-> src/shared/discovery",
+   "title": "3 modules import each other; 1 import goes against the layers",
+   "at": "src/shared/discovery/degradedCause.ts",
+   "notes": [
+    "upward import: src/shared/discovery/degradedCause.ts -> src/app/api/providers/[id]/sync-models/degradedLocalCatalog.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/shared/discovery ◀ src/app/api/providers/[id]/models ◀ src/app/api/providers/[id]/sync-models"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/app/api/settings/proxy/deno-deploy <-> src/lib/proxyRelay",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "src/app/api/settings/proxy/deno-deploy/route.ts",
+   "notes": [
+    "upward import: src/app/api/settings/proxy/deno-deploy/route.ts -> src/lib/proxyRelay/privateHostname.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/app/api/settings/proxy/deno-deploy ◀ src/lib/proxyRelay"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/app/(dashboard)/dashboard/api-manager/[id]/access/tabs/LimitsTab.tsx#LimitsTab.setScheduleDays",
+   "title": "`setScheduleDays` passes through 3 components that never use it",
+   "at": "src/app/(dashboard)/dashboard/api-manager/[id]/access/tabs/LimitsTab.tsx:335",
+   "notes": [
+    "src/app/(dashboard)/dashboard/api-manager/[id]/access/tabs/LimitsTab.tsx:335: LimitsTab only hands `setScheduleDays` down",
+    "src/app/(dashboard)/dashboard/api-manager/[id]/access/tabs/LimitsTab.tsx:285: AccessScheduleSection only hands `setScheduleDays` down",
+    "src/app/(dashboard)/dashboard/api-manager/[id]/access/tabs/LimitsTab.tsx:240: ScheduleDetails only hands `setScheduleDays` down"
+   ],
+   "body": [
+    "LimitsTab ━▶ AccessScheduleSection ━▶ ScheduleDetails ━▶ ScheduleDayPicker"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/app/(dashboard)/dashboard/api-manager/[id]/access/tabs/ModelsTab.tsx#ModelsTab.blockClaudeCodeFamily",
+   "title": "`blockClaudeCodeFamily` passes through 3 components that never use it",
+   "at": "src/app/(dashboard)/dashboard/api-manager/[id]/access/tabs/ModelsTab.tsx:644",
+   "notes": [
+    "src/app/(dashboard)/dashboard/api-manager/[id]/access/tabs/ModelsTab.tsx:644: ModelsTab only hands `blockClaudeCodeFamily` down",
+    "src/app/(dashboard)/dashboard/api-manager/[id]/access/tabs/ModelsTab.tsx:377: SelectedModelsSummary only hands `blockClaudeCodeFamily` down",
+    "src/app/(dashboard)/dashboard/api-manager/[id]/access/tabs/ModelsTab.tsx:470: ClaudeCodeDefaultScopeChip only hands `blockClaudeCodeFamily` down"
+   ],
+   "body": [
+    "ModelsTab ━▶ SelectedModelsSummary ━▶ ClaudeCodeDefaultScopeChip ━▶ ClaudeCodeFamilyChips"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/app/(dashboard)/dashboard/costs/teams/TeamDetailPane.tsx#TeamDetailContent.blocked",
+   "title": "`blocked` passes through 3 components that never use it",
+   "at": "src/app/(dashboard)/dashboard/costs/teams/TeamDetailPane.tsx:88",
+   "notes": [
+    "src/app/(dashboard)/dashboard/costs/teams/TeamDetailPane.tsx:88: TeamDetailContent only hands `blocked` down",
+    "src/app/(dashboard)/dashboard/costs/teams/TeamReport.tsx:110: TeamReport only hands `pending` down",
+    "src/app/(dashboard)/dashboard/costs/teams/TeamReport.tsx:33: PeriodSelect only hands `pending` down"
+   ],
+   "body": [
+    "TeamDetailContent ━▶ TeamReport ━▶ PeriodSelect ━▶ Select"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/app/(dashboard)/dashboard/costs/teams/TeamDetailPane.tsx#TeamDetailContent.period",
+   "title": "`period` passes through 3 components that never use it",
+   "at": "src/app/(dashboard)/dashboard/costs/teams/TeamDetailPane.tsx:87",
+   "notes": [
+    "src/app/(dashboard)/dashboard/costs/teams/TeamDetailPane.tsx:87: TeamDetailContent only hands `period` down",
+    "src/app/(dashboard)/dashboard/costs/teams/TeamReport.tsx:110: TeamReport only hands `period` down",
+    "src/app/(dashboard)/dashboard/costs/teams/TeamReport.tsx:32: PeriodSelect only hands `period` down"
+   ],
+   "body": [
+    "TeamDetailContent ━▶ TeamReport ━▶ PeriodSelect ━▶ Select"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/app/(dashboard)/dashboard/models/ComboCatalogTable.tsx#ComboCatalogTable.onToggleSelectAll",
+   "title": "`onToggleSelectAll` passes through 3 components that never use it",
+   "at": "src/app/(dashboard)/dashboard/models/ComboCatalogTable.tsx:293",
+   "notes": [
+    "src/app/(dashboard)/dashboard/models/ComboCatalogTable.tsx:293: ComboCatalogTable only hands `onToggleSelectAll` down",
+    "src/app/(dashboard)/dashboard/models/ComboCatalogTable.tsx:86: ComboCatalogTableHead only hands `onToggleSelectAll` down",
+    "src/app/(dashboard)/dashboard/models/CatalogTableParts.tsx:46: SelectAllHeaderCell only hands `onToggle` down"
+   ],
+   "body": [
+    "ComboCatalogTable ━▶ ComboCatalogTableHead ━▶ SelectAllHeaderCell ━▶ Checkbox"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/app/(dashboard)/dashboard/providers/[id]/components/modals/ImportAgyAuthModal.tsx#ImportAgyAuthModal.onClose",
+   "title": "`onClose` passes through 3 components that never use it",
+   "at": "src/app/(dashboard)/dashboard/providers/[id]/components/modals/ImportAgyAuthModal.tsx:583",
+   "notes": [
+    "src/app/(dashboard)/dashboard/providers/[id]/components/modals/ImportAgyAuthModal.tsx:583: ImportAgyAuthModal only hands `onClose` down",
+    "src/app/(dashboard)/dashboard/providers/[id]/components/modals/ImportAgyAuthModal.tsx:356: LocalTab only hands `onClose` down",
+    "src/app/(dashboard)/dashboard/providers/[id]/components/modals/ImportAgyAuthModal.tsx:325: ModalActions only hands `onClose` down"
+   ],
+   "body": [
+    "ImportAgyAuthModal ━▶ LocalTab ━▶ ModalActions ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/app/(dashboard)/dashboard/settings/components/ModelCapabilityOverridesTab.tsx#ModelCapabilityOverridesPanel.onRemove",
+   "title": "`onRemove` passes through 3 components that never use it",
+   "at": "src/app/(dashboard)/dashboard/settings/components/ModelCapabilityOverridesTab.tsx:179",
+   "notes": [
+    "src/app/(dashboard)/dashboard/settings/components/ModelCapabilityOverridesTab.tsx:179: ModelCapabilityOverridesPanel only hands `onRemove` down",
+    "src/app/(dashboard)/dashboard/settings/components/ModelCapabilityOverridesTab.tsx:306: ModelOverrideEditor only hands `onRemove` down",
+    "src/app/(dashboard)/dashboard/settings/components/ModelCapabilityOverridesTab.tsx:393: ModelOverrideRows only hands `onRemove` down"
+   ],
+   "body": [
+    "ModelCapabilityOverridesPanel ━▶ ModelOverrideEditor ━▶ ModelOverrideRows ━▶ ModelOverrideRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/app/(dashboard)/dashboard/settings/components/PreferredAccountFailoverCard.tsx#PreferredAccountFailoverCard.saving",
+   "title": "`saving` passes through 3 components that never use it",
+   "at": "src/app/(dashboard)/dashboard/settings/components/PreferredAccountFailoverCard.tsx:221",
+   "notes": [
+    "src/app/(dashboard)/dashboard/settings/components/PreferredAccountFailoverCard.tsx:221: PreferredAccountFailoverCard only hands `saving` down",
+    "src/app/(dashboard)/dashboard/settings/components/PreferredAccountFailoverCard.tsx:134: OverrideEditor only hands `disabled` down",
+    "src/app/(dashboard)/dashboard/settings/components/PreferredAccountFailoverCard.tsx:73: OverrideRow only hands `disabled` down"
+   ],
+   "body": [
+    "PreferredAccountFailoverCard ━▶ OverrideEditor ━▶ OverrideRow ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaCardGrid.tsx#QuotaCardGrid.summaryFailed",
+   "title": "`summaryFailed` passes through 3 components that never use it",
+   "at": "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaCardGrid.tsx:361",
+   "notes": [
+    "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaCardGrid.tsx:361: QuotaCardGrid only hands `summaryFailed` down",
+    "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:601: QuotaHealthOverview only hands `summaryFailed` down",
+    "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:511: OverviewContent only hands `summaryFailed` down"
+   ],
+   "body": [
+    "QuotaCardGrid ━▶ QuotaHealthOverview ━▶ OverviewContent ━▶ OverviewHeader"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx#OverviewContent.all",
+   "title": "`all` passes through 3 components that never use it",
+   "at": "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:529",
+   "notes": [
+    "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:529: OverviewContent only hands `all` down",
+    "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:335: OverviewGroups only hands `all` down",
+    "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:200: OverviewGroup only hands `all` down"
+   ],
+   "body": [
+    "OverviewContent ━▶ OverviewGroups ━▶ OverviewGroup ━▶ OverviewCapsules"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx#OverviewContent.card",
+   "title": "`card` passes through 3 components that never use it",
+   "at": "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:523",
+   "notes": [
+    "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:523: OverviewContent only hands `card` down",
+    "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:328: OverviewGroups only hands `card` down",
+    "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:195: OverviewGroup only hands `card` down"
+   ],
+   "body": [
+    "OverviewContent ━▶ OverviewGroups ━▶ OverviewGroup ━▶ OverviewCapsules"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx#OverviewContent.id",
+   "title": "`id` passes through 3 components that never use it",
+   "at": "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:524",
+   "notes": [
+    "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:524: OverviewContent only hands `id` down",
+    "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:329: OverviewGroups only hands `id` down",
+    "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:196: OverviewGroup only hands `id` down"
+   ],
+   "body": [
+    "OverviewContent ━▶ OverviewGroups ━▶ OverviewGroup ━▶ OverviewCapsules"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx#OverviewContent.label",
+   "title": "`label` passes through 3 components that never use it",
+   "at": "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:527",
+   "notes": [
+    "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:527: OverviewContent only hands `label` down",
+    "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:333: OverviewGroups only hands `label` down",
+    "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:197: OverviewGroup only hands `label` down"
+   ],
+   "body": [
+    "OverviewContent ━▶ OverviewGroups ━▶ OverviewGroup ━▶ OverviewCapsules"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx#OverviewContent.poolLabel",
+   "title": "`poolLabel` passes through 3 components that never use it",
+   "at": "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:526",
+   "notes": [
+    "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:526: OverviewContent only hands `poolLabel` down",
+    "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:332: OverviewGroups only hands `poolLabel` down",
+    "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:198: OverviewGroup only hands `poolLabel` down"
+   ],
+   "body": [
+    "OverviewContent ━▶ OverviewGroups ━▶ OverviewGroup ━▶ OverviewCapsules"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx#OverviewContent.primary",
+   "title": "`primary` passes through 3 components that never use it",
+   "at": "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:528",
+   "notes": [
+    "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:528: OverviewContent only hands `primary` down",
+    "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:334: OverviewGroups only hands `primary` down",
+    "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:199: OverviewGroup only hands `primary` down"
+   ],
+   "body": [
+    "OverviewContent ━▶ OverviewGroups ━▶ OverviewGroup ━▶ OverviewCapsules"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx#OverviewContent.selected",
+   "title": "`selected` passes through 3 components that never use it",
+   "at": "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:522",
+   "notes": [
+    "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:522: OverviewContent only hands `selected` down",
+    "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:327: OverviewGroups only hands `selected` down",
+    "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:194: OverviewGroup only hands `selected` down"
+   ],
+   "body": [
+    "OverviewContent ━▶ OverviewGroups ━▶ OverviewGroup ━▶ OverviewCapsules"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx#OverviewContent.setSelected",
+   "title": "`setSelected` passes through 3 components that never use it",
+   "at": "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:530",
+   "notes": [
+    "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:530: OverviewContent only hands `setSelected` down",
+    "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:336: OverviewGroups only hands `setSelected` down",
+    "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:201: OverviewGroup only hands `setSelected` down"
+   ],
+   "body": [
+    "OverviewContent ━▶ OverviewGroups ━▶ OverviewGroup ━▶ OverviewCapsules"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx#OverviewContent.t",
+   "title": "`t` passes through 3 components that never use it",
+   "at": "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:525",
+   "notes": [
+    "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:525: OverviewContent only hands `t` down",
+    "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:331: OverviewGroups only hands `t` down",
+    "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:213: OverviewGroup only hands `t` down"
+   ],
+   "body": [
+    "OverviewContent ━▶ OverviewGroups ━▶ OverviewGroup ━▶ OverviewGroupHeader"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx#QuotaHealthOverview.providerLabels",
+   "title": "`providerLabels` passes through 3 components that never use it",
+   "at": "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:607",
+   "notes": [
+    "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:607: QuotaHealthOverview only hands `providerLabels` down",
+    "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:519: OverviewContent only hands `providerLabels` down",
+    "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/QuotaHealthOverview.tsx:321: OverviewGroups only hands `providerLabels` down"
+   ],
+   "body": [
+    "QuotaHealthOverview ━▶ OverviewContent ━▶ OverviewGroups ━▶ ProviderSortContext"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/app/quota/[provider]/QuotaSelfClient.tsx#QuotaSelfClient.providerName",
+   "title": "`providerName` passes through 3 components that never use it",
+   "at": "src/app/quota/[provider]/QuotaSelfClient.tsx:103",
+   "notes": [
+    "src/app/quota/[provider]/QuotaSelfClient.tsx:103: QuotaSelfClient only hands `providerName` down",
+    "src/app/quota/[provider]/components/OnboardingCard.tsx:85: OnboardingCard only hands `providerName` down",
+    "src/app/quota/[provider]/components/OnboardingTabs.tsx:39: OnboardingTabs only hands `providerName` down"
+   ],
+   "body": [
+    "QuotaSelfClient ━▶ OnboardingCard ━▶ OnboardingTabs ━▶ OnboardingClaudeCodeTab"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "open-sse/executors/default/urlNormalizers.ts",
+   "title": "`open-sse/executors/default/urlNormalizers.ts` has 5 functions that only pass their arguments on",
+   "at": "open-sse/executors/default/urlNormalizers.ts:16",
+   "notes": [
+    "open-sse/executors/default/urlNormalizers.ts:16: normalizeDataRobotChatUrl ━▶ buildDataRobotChatUrl (open-sse/config/datarobot.ts)",
+    "open-sse/executors/default/urlNormalizers.ts:20: normalizeAzureAiChatUrl ━▶ buildAzureAiChatUrl (open-sse/config/azureAi.ts)",
+    "open-sse/executors/default/urlNormalizers.ts:29: normalizeWatsonxChatUrl ━▶ buildWatsonxChatUrl (open-sse/config/watsonx.ts)",
+    "open-sse/executors/default/urlNormalizers.ts:33: normalizeOciChatUrl ━▶ buildOciChatUrl (open-sse/config/oci.ts)",
+    "open-sse/executors/default/urlNormalizers.ts:37: normalizeSapChatUrl ━▶ buildSapChatUrl (open-sse/config/sap.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "open-sse/services/routing/index.ts",
+   "title": "`open-sse/services/routing/index.ts` has 3 functions that only pass their arguments on",
+   "at": "open-sse/services/routing/index.ts:86",
+   "notes": [
+    "open-sse/services/routing/index.ts:86: qualityScoreFor ━▶ getQualityScore (open-sse/services/routing/quality.ts)",
+    "open-sse/services/routing/index.ts:91: providerQualityFor ━▶ getProviderQuality (open-sse/services/routing/quality.ts)",
+    "open-sse/services/routing/index.ts:102: routingQualitySnapshot ━▶ getQualitySnapshot (open-sse/services/routing/quality.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "src/lib/db/playgroundPresets.ts",
+   "title": "`src/lib/db/playgroundPresets.ts` has 5 functions that only pass their arguments on",
+   "at": "src/lib/db/playgroundPresets.ts:29",
+   "notes": [
+    "src/lib/db/playgroundPresets.ts:29: listPlaygroundPresets ━▶ playgroundRepositories.legacySync.listPlaygroundPresets (src/lib/db/repositories/sqlitePlaygroundPresetRepository.ts)",
+    "src/lib/db/playgroundPresets.ts:39: getPlaygroundPreset ━▶ playgroundRepositories.legacySync.getPlaygroundPreset (src/lib/db/repositories/sqlitePlaygroundPresetRepository.ts)",
+    "src/lib/db/playgroundPresets.ts:47: createPlaygroundPreset ━▶ playgroundRepositories.legacySync.createPlaygroundPreset (src/lib/db/repositories/sqlitePlaygroundPresetRepository.ts)",
+    "src/lib/db/playgroundPresets.ts:61: updatePlaygroundPreset ━▶ playgroundRepositories.legacySync.updatePlaygroundPreset (src/lib/db/repositories/sqlitePlaygroundPresetRepository.ts)",
+    "src/lib/db/playgroundPresets.ts:78: deletePlaygroundPreset ━▶ playgroundRepositories.legacySync.deletePlaygroundPreset (src/lib/db/repositories/sqlitePlaygroundPresetRepository.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "bin/cli/commands",
+   "title": "`bin/cli/commands/` is wide: it holds 97 files and directories, more than 40",
+   "at": "bin/cli/commands/a2a.mjs",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "open-sse/config",
+   "title": "`open-sse/config/` is wide: it holds 81 files and directories, more than 40",
+   "at": "open-sse/config/agyModels.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "open-sse/config/providers/registry",
+   "title": "`open-sse/config/providers/registry/` is wide: it holds 287 files and directories, more than 40",
+   "at": "open-sse/config/providers/registry",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "open-sse/executors",
+   "title": "`open-sse/executors/` is wide: it holds 209 files and directories, more than 40",
+   "at": "open-sse/executors/accountRotation.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "open-sse/handlers",
+   "title": "`open-sse/handlers/` is wide: it holds 49 files and directories, more than 40",
+   "at": "open-sse/handlers/audioSpeech.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "open-sse/handlers/chatCore",
+   "title": "`open-sse/handlers/chatCore/` is wide: it holds 160 files and directories, more than 40",
+   "at": "open-sse/handlers/chatCore/adaptiveEffortWiring.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "open-sse/services",
+   "title": "`open-sse/services/` is wide: it holds 333 files and directories, more than 40",
+   "at": "open-sse/services/accountFallback.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "open-sse/services/autoCombo",
+   "title": "`open-sse/services/autoCombo/` is wide: it holds 43 files and directories, more than 40",
+   "at": "open-sse/services/autoCombo/advertisedLimits.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "open-sse/services/combo",
+   "title": "`open-sse/services/combo/` is wide: it holds 101 files and directories, more than 40",
+   "at": "open-sse/services/combo/accountPreferences.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "open-sse/services/compression",
+   "title": "`open-sse/services/compression/` is wide: it holds 58 files and directories, more than 40",
+   "at": "open-sse/services/compression/aggressive.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "open-sse/services/usage",
+   "title": "`open-sse/services/usage/` is wide: it holds 63 files and directories, more than 40",
+   "at": "open-sse/services/usage/adobeFirefly.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "open-sse/utils",
+   "title": "`open-sse/utils/` is wide: it holds 268 files and directories, more than 40",
+   "at": "open-sse/utils/agentGoalPolicy.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/ui-kit/src",
+   "title": "`packages/ui-kit/src/` is wide: it holds 122 files and directories, more than 40",
+   "at": "packages/ui-kit/src/accordion.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "scripts/check",
+   "title": "`scripts/check/` is wide: it holds 71 files and directories, more than 40",
+   "at": "scripts/check/check-ai-attribution.mjs",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/app/(dashboard)/dashboard",
+   "title": "`src/app/(dashboard)/dashboard/` is wide: it holds 72 files and directories, more than 40",
+   "at": "src/app/(dashboard)/dashboard/BootstrapBanner.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/app/(dashboard)/dashboard/combos",
+   "title": "`src/app/(dashboard)/dashboard/combos/` is wide: it holds 43 files and directories, more than 40",
+   "at": "src/app/(dashboard)/dashboard/combos/AccountPreferencesEditor.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/app/(dashboard)/dashboard/providers/[id]/components",
+   "title": "`src/app/(dashboard)/dashboard/providers/[id]/components/` is wide: it holds 62 files and directories, more than 40",
+   "at": "src/app/(dashboard)/dashboard/providers/[id]/components/AccountProxyResetButton.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/app/(dashboard)/dashboard/settings/components",
+   "title": "`src/app/(dashboard)/dashboard/settings/components/` is wide: it holds 88 files and directories, more than 40",
+   "at": "src/app/(dashboard)/dashboard/settings/components/AccessTokensTab.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/app/(dashboard)/dashboard/usage/components/ProviderLimits",
+   "title": "`src/app/(dashboard)/dashboard/usage/components/ProviderLimits/` is wide: it holds 41 files and directories, more than 40",
+   "at": "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/AntigravityQuotaGroups.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/app/api",
+   "title": "`src/app/api/` is wide: it holds 106 files and directories, more than 40",
+   "at": "src/app/api",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/app/api/settings",
+   "title": "`src/app/api/settings/` is wide: it holds 48 files and directories, more than 40",
+   "at": "src/app/api/settings/route.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/app/api/v1",
+   "title": "`src/app/api/v1/` is wide: it holds 54 files and directories, more than 40",
+   "at": "src/app/api/v1/route.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/lib",
+   "title": "`src/lib/` is wide: it holds 193 files and directories, more than 40",
+   "at": "src/lib/admissionVirtualLanes.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/lib/db",
+   "title": "`src/lib/db/` is wide: it holds 199 files and directories, more than 40",
+   "at": "src/lib/db/_rowTypes.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/lib/guardrails",
+   "title": "`src/lib/guardrails/` is wide: it holds 49 files and directories, more than 40",
+   "at": "src/lib/guardrails/audioBridge.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/lib/providers",
+   "title": "`src/lib/providers/` is wide: it holds 46 files and directories, more than 40",
+   "at": "src/lib/providers/catalog.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/lib/quota",
+   "title": "`src/lib/quota/` is wide: it holds 46 files and directories, more than 40",
+   "at": "src/lib/quota/QuotaStore.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/lib/usage",
+   "title": "`src/lib/usage/` is wide: it holds 101 files and directories, more than 40",
+   "at": "src/lib/usage/accountIdentity.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/shared/components",
+   "title": "`src/shared/components/` is wide: it holds 131 files and directories, more than 40",
+   "at": "src/shared/components/ActionBar.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/shared/constants",
+   "title": "`src/shared/constants/` is wide: it holds 104 files and directories, more than 40",
+   "at": "src/shared/constants/agentSessionFeatureFlagDefinitions.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/shared/utils",
+   "title": "`src/shared/utils/` is wide: it holds 141 files and directories, more than 40",
+   "at": "src/shared/utils/a11yAudit.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/sse/services",
+   "title": "`src/sse/services/` is wide: it holds 63 files and directories, more than 40",
+   "at": "src/sse/services/antigravityLeaseLifecycle.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

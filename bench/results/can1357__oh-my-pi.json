@@ -1,0 +1,1830 @@
+{
+ "repo": "can1357/oh-my-pi",
+ "stars": 39923,
+ "sizeKb": 859181,
+ "created": "2025-12-31",
+ "pushed": "2026-11-26",
+ "desc": "⌥ Coding agent with the IDE wired in. Built by Stencil Labs.",
+ "measuredAt": "2026-11-26T08:20:58.615Z",
+ "commit": "e951857c66a407a163d1eb8b09aa57f12c5b8564",
+ "seconds": 89.1,
+ "files": 3765,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "packages/ai/src/utils/event-stream.ts#EventStream.queue",
+   "title": "`EventStream.queue` is changed outside `EventStream`: 1 file in 1 module",
+   "at": "packages/ai/src/utils/event-stream.ts:27",
+   "notes": [
+    "packages/ai/src/providers/openai-responses.ts:1248"
+   ],
+   "body": [
+    "EventStream.queue ◀━ packages/ai/src/providers",
+    "kept: waiting, done, resultSettled, finalResultPromise, resolveFinalResult, rejectFinalResult, isComplete, extractResult"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/coding-agent/src/config/keybindings/space-hold.ts#SpaceHoldGesture.handler",
+   "title": "`SpaceHoldGesture.handler` is changed outside `SpaceHoldGesture`: 2 files in 2 modules",
+   "at": "packages/coding-agent/src/config/keybindings/space-hold.ts:54",
+   "notes": [
+    "packages/coding-agent/src/ui/composer/composer.tsx:969",
+    "packages/coding-agent/src/ui/overlays/panels/btw-history-panel-model.ts:193"
+   ],
+   "body": [
+    "SpaceHoldGesture.handler ◀━ packages/coding-agent/src/ui/composer, packages/coding-agent/src/ui/overlays/panels",
+    "also changed outside: keys"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/coding-agent/src/config/keybindings/space-hold.ts#SpaceHoldGesture.keys",
+   "title": "`SpaceHoldGesture.keys` is changed outside `SpaceHoldGesture`: 2 files in 2 modules",
+   "at": "packages/coding-agent/src/config/keybindings/space-hold.ts:52",
+   "notes": [
+    "packages/coding-agent/src/ui/composer/composer.tsx:968",
+    "packages/coding-agent/src/ui/overlays/panels/btw-history-panel-model.ts:192"
+   ],
+   "body": [
+    "SpaceHoldGesture.keys ◀━ packages/coding-agent/src/ui/composer, packages/coding-agent/src/ui/overlays/panels",
+    "also changed outside: handler"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/coding-agent/src/hindsight/state.ts#HindsightSessionState.mentalModelsLoadPromise",
+   "title": "`HindsightSessionState.mentalModelsLoadPromise` is changed outside `HindsightSessionState`: 1 file in 1 module",
+   "at": "packages/coding-agent/src/hindsight/state.ts:283",
+   "notes": [
+    "packages/coding-agent/src/hindsight/backend.ts:322"
+   ],
+   "body": [
+    "HindsightSessionState.mentalModelsLoadPromise ◀━ packages/coding-agent/src/hindsight",
+    "kept: sessionId, session, lastRetainedTurn, hasRecalledForFirstTurn, mentalModelsLoadedAt, unsubscribe, aliasOf"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/coding-agent/src/mcp/host/http-upstream.ts#HttpUpstream.requestHeaders",
+   "title": "`HttpUpstream.requestHeaders` is changed outside `HttpUpstream`: 1 file in 1 module",
+   "at": "packages/coding-agent/src/mcp/host/http-upstream.ts:129",
+   "notes": [
+    "packages/coding-agent/src/mcp/host/peers.ts:410"
+   ],
+   "body": [
+    "HttpUpstream.requestHeaders ◀━ packages/coding-agent/src/mcp/host"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/coding-agent/src/modes/interactive/frame.tsx#AppFrame.welcomeBlock",
+   "title": "`AppFrame.welcomeBlock` is changed outside `AppFrame`: 1 file in 1 module",
+   "at": "packages/coding-agent/src/modes/interactive/frame.tsx:107",
+   "notes": [
+    "packages/coding-agent/src/modes/interactive-mode.ts:4046"
+   ],
+   "body": [
+    "AppFrame.welcomeBlock ◀━ packages/coding-agent/src/modes"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/coding-agent/src/ui/apps/ps-top/model.ts#PsTopModel.infoTop",
+   "title": "`PsTopModel.infoTop` is changed outside `PsTopModel`: 1 file in 1 module",
+   "at": "packages/coding-agent/src/ui/apps/ps-top/model.ts:64",
+   "notes": [
+    "packages/coding-agent/src/ui/styles/apps/ps-top/look.ts:149"
+   ],
+   "body": [
+    "PsTopModel.infoTop ◀━ packages/coding-agent/src/ui/styles/apps/ps-top",
+    "also changed outside: tableTop"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/coding-agent/src/ui/apps/ps-top/model.ts#PsTopModel.tableTop",
+   "title": "`PsTopModel.tableTop` is changed outside `PsTopModel`: 1 file in 1 module",
+   "at": "packages/coding-agent/src/ui/apps/ps-top/model.ts:62",
+   "notes": [
+    "packages/coding-agent/src/ui/styles/apps/ps-top/look.ts:232"
+   ],
+   "body": [
+    "PsTopModel.tableTop ◀━ packages/coding-agent/src/ui/styles/apps/ps-top",
+    "also changed outside: infoTop"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/coding-agent/src/ui/apps/shell-visualizer/model.ts#ShellVisualizerModel.detailScroll",
+   "title": "`ShellVisualizerModel.detailScroll` is changed outside `ShellVisualizerModel`: 1 file in 1 module",
+   "at": "packages/coding-agent/src/ui/apps/shell-visualizer/model.ts:141",
+   "notes": [
+    "packages/coding-agent/src/ui/styles/apps/shell-visualizer/look.ts:70"
+   ],
+   "body": [
+    "ShellVisualizerModel.detailScroll ◀━ packages/coding-agent/src/ui/styles/apps/shell-visualizer",
+    "also changed outside: scroll"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/coding-agent/src/ui/apps/shell-visualizer/model.ts#ShellVisualizerModel.scroll",
+   "title": "`ShellVisualizerModel.scroll` is changed outside `ShellVisualizerModel`: 1 file in 1 module",
+   "at": "packages/coding-agent/src/ui/apps/shell-visualizer/model.ts:139",
+   "notes": [
+    "packages/coding-agent/src/ui/styles/apps/shell-visualizer/look.ts:72"
+   ],
+   "body": [
+    "ShellVisualizerModel.scroll ◀━ packages/coding-agent/src/ui/styles/apps/shell-visualizer",
+    "also changed outside: detailScroll"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/coding-agent/src/ui/composer/composer.tsx#Composer.readClipboard",
+   "title": "`Composer.readClipboard` is changed outside `Composer`: 1 file in 1 module",
+   "at": "packages/coding-agent/src/ui/composer/composer.tsx:395",
+   "notes": [
+    "packages/coding-agent/src/modes/interactive-mode.ts:5250"
+   ],
+   "body": [
+    "Composer.readClipboard ◀━ packages/coding-agent/src/modes",
+    "kept: field, onSubmit, onYank, onHistorySearch, onUpFromTop"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/coding-agent/src/ui/composer/vim.ts#VimState.screenMove",
+   "title": "`VimState.screenMove` is changed outside `VimState`: 1 file in 1 module",
+   "at": "packages/coding-agent/src/ui/composer/vim.ts:755",
+   "notes": [
+    "packages/coding-agent/src/ui/composer/vim-editor.ts:240"
+   ],
+   "body": [
+    "VimState.screenMove ◀━ packages/coding-agent/src/ui/composer",
+    "also changed outside: slashCommands",
+    "kept: mode, anchor"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/coding-agent/src/ui/composer/vim.ts#VimState.slashCommands",
+   "title": "`VimState.slashCommands` is changed outside `VimState`: 1 file in 1 module",
+   "at": "packages/coding-agent/src/ui/composer/vim.ts:757",
+   "notes": [
+    "packages/coding-agent/src/ui/composer/vim-editor.ts:418"
+   ],
+   "body": [
+    "VimState.slashCommands ◀━ packages/coding-agent/src/ui/composer",
+    "also changed outside: screenMove",
+    "kept: mode, anchor"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/coding-agent/src/ui/overlays/panels/agent-transcript-viewer-model.ts#AgentTranscriptViewerModel.bodyHeight",
+   "title": "`AgentTranscriptViewerModel.bodyHeight` is changed outside `AgentTranscriptViewerModel`: 1 file in 1 module",
+   "at": "packages/coding-agent/src/ui/overlays/panels/agent-transcript-viewer-model.ts:206",
+   "notes": [
+    "packages/coding-agent/src/ui/styles/panels/agent-transcript-viewer.ts:160"
+   ],
+   "body": [
+    "AgentTranscriptViewerModel.bodyHeight ◀━ packages/coding-agent/src/ui/styles/panels",
+    "also changed outside: bodyRows, scroll, revealEntry, followTail, draft",
+    "kept: model, notice, remoteError, remoteUnavailable, hasRemoteData"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/coding-agent/src/ui/overlays/panels/agent-transcript-viewer-model.ts#AgentTranscriptViewerModel.bodyRows",
+   "title": "`AgentTranscriptViewerModel.bodyRows` is changed outside `AgentTranscriptViewerModel`: 1 file in 1 module",
+   "at": "packages/coding-agent/src/ui/overlays/panels/agent-transcript-viewer-model.ts:205",
+   "notes": [
+    "packages/coding-agent/src/ui/styles/panels/agent-transcript-viewer.ts:159"
+   ],
+   "body": [
+    "AgentTranscriptViewerModel.bodyRows ◀━ packages/coding-agent/src/ui/styles/panels",
+    "also changed outside: bodyHeight, scroll, revealEntry, followTail, draft",
+    "kept: model, notice, remoteError, remoteUnavailable, hasRemoteData"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/coding-agent/src/ui/overlays/panels/agent-transcript-viewer-model.ts#AgentTranscriptViewerModel.draft",
+   "title": "`AgentTranscriptViewerModel.draft` is changed outside `AgentTranscriptViewerModel`: 1 file in 1 module",
+   "at": "packages/coding-agent/src/ui/overlays/panels/agent-transcript-viewer-model.ts:198",
+   "notes": [
+    "packages/coding-agent/src/ui/overlays/panels/agent-transcript-viewer.tsx:144"
+   ],
+   "body": [
+    "AgentTranscriptViewerModel.draft ◀━ packages/coding-agent/src/ui/overlays/panels",
+    "also changed outside: bodyRows, bodyHeight, scroll, revealEntry, followTail",
+    "kept: model, notice, remoteError, remoteUnavailable, hasRemoteData"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/coding-agent/src/ui/overlays/panels/agent-transcript-viewer-model.ts#AgentTranscriptViewerModel.followTail",
+   "title": "`AgentTranscriptViewerModel.followTail` is changed outside `AgentTranscriptViewerModel`: 1 file in 1 module",
+   "at": "packages/coding-agent/src/ui/overlays/panels/agent-transcript-viewer-model.ts:201",
+   "notes": [
+    "packages/coding-agent/src/ui/styles/panels/agent-transcript-viewer.ts:206"
+   ],
+   "body": [
+    "AgentTranscriptViewerModel.followTail ◀━ packages/coding-agent/src/ui/styles/panels",
+    "also changed outside: bodyRows, bodyHeight, scroll, revealEntry, draft",
+    "kept: model, notice, remoteError, remoteUnavailable, hasRemoteData"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/coding-agent/src/ui/overlays/panels/agent-transcript-viewer-model.ts#AgentTranscriptViewerModel.revealEntry",
+   "title": "`AgentTranscriptViewerModel.revealEntry` is changed outside `AgentTranscriptViewerModel`: 1 file in 1 module",
+   "at": "packages/coding-agent/src/ui/overlays/panels/agent-transcript-viewer-model.ts:203",
+   "notes": [
+    "packages/coding-agent/src/ui/styles/panels/agent-transcript-viewer.ts:205"
+   ],
+   "body": [
+    "AgentTranscriptViewerModel.revealEntry ◀━ packages/coding-agent/src/ui/styles/panels",
+    "also changed outside: bodyRows, bodyHeight, scroll, followTail, draft",
+    "kept: model, notice, remoteError, remoteUnavailable, hasRemoteData"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/coding-agent/src/ui/overlays/panels/agent-transcript-viewer-model.ts#AgentTranscriptViewerModel.scroll",
+   "title": "`AgentTranscriptViewerModel.scroll` is changed outside `AgentTranscriptViewerModel`: 1 file in 1 module",
+   "at": "packages/coding-agent/src/ui/overlays/panels/agent-transcript-viewer-model.ts:200",
+   "notes": [
+    "packages/coding-agent/src/ui/styles/panels/agent-transcript-viewer.ts:161"
+   ],
+   "body": [
+    "AgentTranscriptViewerModel.scroll ◀━ packages/coding-agent/src/ui/styles/panels",
+    "also changed outside: bodyRows, bodyHeight, revealEntry, followTail, draft",
+    "kept: model, notice, remoteError, remoteUnavailable, hasRemoteData"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/coding-agent/src/ui/overlays/panels/ask-dialog.tsx#AskDialogModel.open",
+   "title": "`AskDialogModel.open` is changed outside `AskDialogModel`: 1 file in 1 module",
+   "at": "packages/coding-agent/src/ui/overlays/panels/ask-dialog.tsx:205",
+   "notes": [
+    "packages/coding-agent/src/ui/styles/panels/ask-dialog.ts:216"
+   ],
+   "body": [
+    "AskDialogModel.open ◀━ packages/coding-agent/src/ui/styles/panels",
+    "also changed outside: revealable, scrollOffset",
+    "kept: reveal, expanded, hidden, pageOffset, remaining, closed"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/coding-agent/src/ui/overlays/panels/ask-dialog.tsx#AskDialogModel.revealable",
+   "title": "`AskDialogModel.revealable` is changed outside `AskDialogModel`: 1 file in 1 module",
+   "at": "packages/coding-agent/src/ui/overlays/panels/ask-dialog.tsx:211",
+   "notes": [
+    "packages/coding-agent/src/ui/styles/panels/ask-dialog.ts:159"
+   ],
+   "body": [
+    "AskDialogModel.revealable ◀━ packages/coding-agent/src/ui/styles/panels",
+    "also changed outside: open, scrollOffset",
+    "kept: reveal, expanded, hidden, pageOffset, remaining, closed"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/coding-agent/src/ui/overlays/panels/ask-dialog.tsx#AskDialogModel.scrollOffset",
+   "title": "`AskDialogModel.scrollOffset` is changed outside `AskDialogModel`: 1 file in 1 module",
+   "at": "packages/coding-agent/src/ui/overlays/panels/ask-dialog.tsx:217",
+   "notes": [
+    "packages/coding-agent/src/ui/styles/panels/ask-dialog.ts:284"
+   ],
+   "body": [
+    "AskDialogModel.scrollOffset ◀━ packages/coding-agent/src/ui/styles/panels",
+    "also changed outside: revealable, open",
+    "kept: reveal, expanded, hidden, pageOffset, remaining, closed"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/coding-agent/src/ui/overlays/panels/btw-history-panel-model.ts#BtwHistoryModel.detailHeight",
+   "title": "`BtwHistoryModel.detailHeight` is changed outside `BtwHistoryModel`: 1 file in 1 module",
+   "at": "packages/coding-agent/src/ui/overlays/panels/btw-history-panel-model.ts:181",
+   "notes": [
+    "packages/coding-agent/src/ui/styles/panels/btw-history-panel.ts:155"
+   ],
+   "body": [
+    "BtwHistoryModel.detailHeight ◀━ packages/coding-agent/src/ui/styles/panels",
+    "also changed outside: listHeight, listScroll, detailRows, detailScroll",
+    "kept: records, selectedId, focus, composer, followUpPending, followLatest, nativeScroll"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/coding-agent/src/ui/overlays/panels/btw-history-panel-model.ts#BtwHistoryModel.detailRows",
+   "title": "`BtwHistoryModel.detailRows` is changed outside `BtwHistoryModel`: 1 file in 1 module",
+   "at": "packages/coding-agent/src/ui/overlays/panels/btw-history-panel-model.ts:180",
+   "notes": [
+    "packages/coding-agent/src/ui/styles/panels/btw-history-panel.ts:154"
+   ],
+   "body": [
+    "BtwHistoryModel.detailRows ◀━ packages/coding-agent/src/ui/styles/panels",
+    "also changed outside: listHeight, listScroll, detailHeight, detailScroll",
+    "kept: records, selectedId, focus, composer, followUpPending, followLatest, nativeScroll"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/coding-agent/src/ui/overlays/panels/btw-history-panel-model.ts#BtwHistoryModel.detailScroll",
+   "title": "`BtwHistoryModel.detailScroll` is changed outside `BtwHistoryModel`: 1 file in 1 module",
+   "at": "packages/coding-agent/src/ui/overlays/panels/btw-history-panel-model.ts:179",
+   "notes": [
+    "packages/coding-agent/src/ui/styles/panels/btw-history-panel.ts:156"
+   ],
+   "body": [
+    "BtwHistoryModel.detailScroll ◀━ packages/coding-agent/src/ui/styles/panels",
+    "also changed outside: listHeight, listScroll, detailRows, detailHeight",
+    "kept: records, selectedId, focus, composer, followUpPending, followLatest, nativeScroll"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/coding-agent/src/ui/overlays/panels/btw-history-panel-model.ts#BtwHistoryModel.listHeight",
+   "title": "`BtwHistoryModel.listHeight` is changed outside `BtwHistoryModel`: 1 file in 1 module",
+   "at": "packages/coding-agent/src/ui/overlays/panels/btw-history-panel-model.ts:177",
+   "notes": [
+    "packages/coding-agent/src/ui/styles/panels/btw-history-panel.ts:76"
+   ],
+   "body": [
+    "BtwHistoryModel.listHeight ◀━ packages/coding-agent/src/ui/styles/panels",
+    "also changed outside: listScroll, detailRows, detailHeight, detailScroll",
+    "kept: records, selectedId, focus, composer, followUpPending, followLatest, nativeScroll"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/coding-agent/src/ui/overlays/panels/btw-history-panel-model.ts#BtwHistoryModel.listScroll",
+   "title": "`BtwHistoryModel.listScroll` is changed outside `BtwHistoryModel`: 1 file in 1 module",
+   "at": "packages/coding-agent/src/ui/overlays/panels/btw-history-panel-model.ts:175",
+   "notes": [
+    "packages/coding-agent/src/ui/styles/panels/btw-history-panel.ts:85"
+   ],
+   "body": [
+    "BtwHistoryModel.listScroll ◀━ packages/coding-agent/src/ui/styles/panels",
+    "also changed outside: listHeight, detailRows, detailHeight, detailScroll",
+    "kept: records, selectedId, focus, composer, followUpPending, followLatest, nativeScroll"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/coding-agent/src/ui/overlays/panels/context-viewer.tsx#ContextViewerModel.entryOffset",
+   "title": "`ContextViewerModel.entryOffset` is changed outside `ContextViewerModel`: 1 file in 1 module",
+   "at": "packages/coding-agent/src/ui/overlays/panels/context-viewer.tsx:407",
+   "notes": [
+    "packages/coding-agent/src/ui/styles/panels/context-viewer.ts:214"
+   ],
+   "body": [
+    "ContextViewerModel.entryOffset ◀━ packages/coding-agent/src/ui/styles/panels",
+    "also changed outside: overviewOffset, previewOffset",
+    "kept: state, overviewKey, category, entryId, entry, entryParent, previewRevealAt, nativeScroll, edgeReveal"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/coding-agent/src/ui/overlays/panels/context-viewer.tsx#ContextViewerModel.overviewOffset",
+   "title": "`ContextViewerModel.overviewOffset` is changed outside `ContextViewerModel`: 1 file in 1 module",
+   "at": "packages/coding-agent/src/ui/overlays/panels/context-viewer.tsx:408",
+   "notes": [
+    "packages/coding-agent/src/ui/styles/panels/context-viewer.ts:146"
+   ],
+   "body": [
+    "ContextViewerModel.overviewOffset ◀━ packages/coding-agent/src/ui/styles/panels",
+    "also changed outside: previewOffset, entryOffset",
+    "kept: state, overviewKey, category, entryId, entry, entryParent, previewRevealAt, nativeScroll, edgeReveal"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/coding-agent/src/ui/overlays/panels/context-viewer.tsx#ContextViewerModel.previewOffset",
+   "title": "`ContextViewerModel.previewOffset` is changed outside `ContextViewerModel`: 1 file in 1 module",
+   "at": "packages/coding-agent/src/ui/overlays/panels/context-viewer.tsx:409",
+   "notes": [
+    "packages/coding-agent/src/ui/styles/panels/context-viewer.ts:191"
+   ],
+   "body": [
+    "ContextViewerModel.previewOffset ◀━ packages/coding-agent/src/ui/styles/panels",
+    "also changed outside: overviewOffset, entryOffset",
+    "kept: state, overviewKey, category, entryId, entry, entryParent, previewRevealAt, nativeScroll, edgeReveal"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/coding-agent/src/ui/overlays/panels/extension-list-model.ts#ExtensionListModel.maxVisible",
+   "title": "`ExtensionListModel.maxVisible` is changed outside `ExtensionListModel`: 1 file in 1 module",
+   "at": "packages/coding-agent/src/ui/overlays/panels/extension-list-model.ts:104",
+   "notes": [
+    "packages/coding-agent/src/ui/overlays/panels/extensions-dashboard-model.ts:356"
+   ],
+   "body": [
+    "ExtensionListModel.maxVisible ◀━ packages/coding-agent/src/ui/overlays/panels",
+    "kept: extensions, masterSwitchProvider, mcpSource, toolSource, focused, hovered, scrollOffset, search, query, rows, selected"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/coding-agent/src/ui/overlays/panels/usage-dashboard-model.ts#UsageDashboardModel.scroll",
+   "title": "`UsageDashboardModel.scroll` is changed outside `UsageDashboardModel`: 1 file in 1 module",
+   "at": "packages/coding-agent/src/ui/overlays/panels/usage-dashboard-model.ts:459",
+   "notes": [
+    "packages/coding-agent/src/ui/styles/panels/usage-dashboard.ts:263"
+   ],
+   "body": [
+    "UsageDashboardModel.scroll ◀━ packages/coding-agent/src/ui/styles/panels",
+    "also changed outside: viewportRows",
+    "kept: reports, cards, nowMs, view, activity, activityError, syncError, syncing, refreshing, refreshError"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/coding-agent/src/ui/overlays/panels/usage-dashboard-model.ts#UsageDashboardModel.viewportRows",
+   "title": "`UsageDashboardModel.viewportRows` is changed outside `UsageDashboardModel`: 1 file in 1 module",
+   "at": "packages/coding-agent/src/ui/overlays/panels/usage-dashboard-model.ts:461",
+   "notes": [
+    "packages/coding-agent/src/ui/styles/panels/usage-dashboard.ts:261"
+   ],
+   "body": [
+    "UsageDashboardModel.viewportRows ◀━ packages/coding-agent/src/ui/styles/panels",
+    "also changed outside: scroll",
+    "kept: reports, cards, nowMs, view, activity, activityError, syncError, syncing, refreshing, refreshError"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/tui/src/driver/input/decoder.ts#InputDecoder.cprPending",
+   "title": "`InputDecoder.cprPending` is changed outside `InputDecoder`: 1 file in 1 module",
+   "at": "packages/tui/src/driver/input/decoder.ts:26",
+   "notes": [
+    "packages/tui/src/driver/process/terminal-input.ts:434"
+   ],
+   "body": [
+    "InputDecoder.cprPending ◀━ packages/tui/src/driver/process",
+    "also changed outside: win32"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/tui/src/driver/input/decoder.ts#InputDecoder.win32",
+   "title": "`InputDecoder.win32` is changed outside `InputDecoder`: 1 file in 1 module",
+   "at": "packages/tui/src/driver/input/decoder.ts:28",
+   "notes": [
+    "packages/tui/src/driver/process/terminal-input.ts:478"
+   ],
+   "body": [
+    "InputDecoder.win32 ◀━ packages/tui/src/driver/process",
+    "also changed outside: cprPending"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/tui/src/driver/input/tokenizer.ts#InputTokenizer.isStalled",
+   "title": "`InputTokenizer.isStalled` is changed outside `InputTokenizer`: 1 file in 1 module",
+   "at": "packages/tui/src/driver/input/tokenizer.ts:187",
+   "notes": [
+    "packages/tui/src/driver/input/decoder.ts:73"
+   ],
+   "body": [
+    "InputTokenizer.isStalled ◀━ packages/tui/src/driver/input",
+    "also changed outside: kitty"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/tui/src/driver/input/tokenizer.ts#InputTokenizer.kitty",
+   "title": "`InputTokenizer.kitty` is changed outside `InputTokenizer`: 1 file in 1 module",
+   "at": "packages/tui/src/driver/input/tokenizer.ts:185",
+   "notes": [
+    "packages/tui/src/driver/input/decoder.ts:68"
+   ],
+   "body": [
+    "InputTokenizer.kitty ◀━ packages/tui/src/driver/input",
+    "also changed outside: isStalled"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/utils/src/json-lexer.ts#JsonLexer.pos",
+   "title": "`JsonLexer.pos` is changed outside `JsonLexer`: 2 files in 1 module",
+   "at": "packages/utils/src/json-lexer.ts:188",
+   "notes": [
+    "packages/utils/src/json-parse.ts:183",
+    "packages/utils/src/incoming-json.ts:283"
+   ],
+   "body": [
+    "JsonLexer.pos ◀━ packages/utils/src"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/utils/src/vterm/buffer.ts#BufferLine.cells",
+   "title": "`BufferLine.cells` is changed outside `BufferLine`: 1 file in 1 module",
+   "at": "packages/utils/src/vterm/buffer.ts:156",
+   "notes": [
+    "packages/utils/src/vterm/terminal.ts:481"
+   ],
+   "body": [
+    "BufferLine.cells ◀━ packages/utils/src/vterm",
+    "also changed outside: isWrapped"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/utils/src/vterm/buffer.ts#BufferLine.isWrapped",
+   "title": "`BufferLine.isWrapped` is changed outside `BufferLine`: 1 file in 1 module",
+   "at": "packages/utils/src/vterm/buffer.ts:157",
+   "notes": [
+    "packages/utils/src/vterm/terminal.ts:512"
+   ],
+   "body": [
+    "BufferLine.isWrapped ◀━ packages/utils/src/vterm",
+    "also changed outside: cells"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/agent/src/compaction/compaction.ts <-> packages/agent/src/compaction/transcript-tokens.ts <-> packages/agent/src/output-budget.ts",
+   "title": "3 files import each other",
+   "at": "packages/agent/src/compaction/compaction.ts",
+   "notes": [
+    "packages/agent/src/compaction/compaction.ts imports packages/agent/src/output-budget.ts",
+    "packages/agent/src/output-budget.ts imports packages/agent/src/compaction/transcript-tokens.ts",
+    "packages/agent/src/compaction/transcript-tokens.ts imports packages/agent/src/compaction/compaction.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/ai/src/error/abort.ts <-> packages/ai/src/error/classes.ts <-> packages/ai/src/error/flags.ts",
+   "title": "3 files import each other",
+   "at": "packages/ai/src/error/abort.ts",
+   "notes": [
+    "packages/ai/src/error/abort.ts imports packages/ai/src/error/flags.ts",
+    "packages/ai/src/error/flags.ts imports packages/ai/src/error/classes.ts",
+    "packages/ai/src/error/classes.ts imports packages/ai/src/error/abort.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/ai/src/providers/anthropic.ts <-> packages/ai/src/providers/factory-droid.ts <-> packages/ai/src/providers/gitlab-duo.ts <-> packages/ai/src/providers/kimi.ts <-> packages/ai/src/providers/openai-anthropic-shim.ts <-> packages/ai/src/providers/synthetic.ts <-> packages/ai/src/stream.ts",
+   "title": "7 files import each other",
+   "at": "packages/ai/src/providers/factory-droid.ts",
+   "notes": [
+    "packages/ai/src/providers/factory-droid.ts imports packages/ai/src/stream.ts",
+    "packages/ai/src/stream.ts imports packages/ai/src/providers/factory-droid.ts"
+   ],
+   "body": [
+    "in the cycle: packages/ai/src/providers/anthropic.ts, packages/ai/src/providers/factory-droid.ts, packages/ai/src/providers/gitlab-duo.ts, packages/ai/src/providers/kimi.ts, packages/ai/src/providers/openai-anthropic-shim.ts, packages/ai/src/providers/synthetic.ts, packages/ai/src/stream.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/ai/src/providers/openai-codex/request-transformer.ts <-> packages/ai/src/providers/openai-shared.ts",
+   "title": "2 files import each other",
+   "at": "packages/ai/src/providers/openai-codex/request-transformer.ts",
+   "notes": [
+    "packages/ai/src/providers/openai-codex/request-transformer.ts imports packages/ai/src/providers/openai-shared.ts",
+    "packages/ai/src/providers/openai-shared.ts imports packages/ai/src/providers/openai-codex/request-transformer.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/ai/src/usage/claude-reset.ts <-> packages/ai/src/usage/claude.ts",
+   "title": "2 files import each other",
+   "at": "packages/ai/src/usage/claude-reset.ts",
+   "notes": [
+    "packages/ai/src/usage/claude-reset.ts imports packages/ai/src/usage/claude.ts",
+    "packages/ai/src/usage/claude.ts imports packages/ai/src/usage/claude-reset.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/coding-agent/src/tools/browser/attach.ts <-> packages/coding-agent/src/tools/browser/launch.ts",
+   "title": "2 files import each other",
+   "at": "packages/coding-agent/src/tools/browser/attach.ts",
+   "notes": [
+    "packages/coding-agent/src/tools/browser/attach.ts imports packages/coding-agent/src/tools/browser/launch.ts",
+    "packages/coding-agent/src/tools/browser/launch.ts imports packages/coding-agent/src/tools/browser/attach.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/coding-agent/src/tools/browser/frames.ts <-> packages/coding-agent/src/tools/browser/interactions.ts",
+   "title": "2 files import each other",
+   "at": "packages/coding-agent/src/tools/browser/frames.ts",
+   "notes": [
+    "packages/coding-agent/src/tools/browser/frames.ts imports packages/coding-agent/src/tools/browser/interactions.ts",
+    "packages/coding-agent/src/tools/browser/interactions.ts imports packages/coding-agent/src/tools/browser/frames.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/coding-agent/src/ui/overlays/panels/annotation-review-frame.ts <-> packages/coding-agent/src/ui/overlays/panels/annotation-review-model.ts",
+   "title": "2 files import each other",
+   "at": "packages/coding-agent/src/ui/overlays/panels/annotation-review-frame.ts",
+   "notes": [
+    "packages/coding-agent/src/ui/overlays/panels/annotation-review-frame.ts imports packages/coding-agent/src/ui/overlays/panels/annotation-review-model.ts",
+    "packages/coding-agent/src/ui/overlays/panels/annotation-review-model.ts imports packages/coding-agent/src/ui/overlays/panels/annotation-review-frame.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/stats/src/db.ts <-> packages/stats/src/rollup.ts",
+   "title": "2 files import each other",
+   "at": "packages/stats/src/db.ts",
+   "notes": [
+    "packages/stats/src/db.ts imports packages/stats/src/rollup.ts",
+    "packages/stats/src/rollup.ts imports packages/stats/src/db.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/tui/src/children.ts <-> packages/tui/src/node.ts",
+   "title": "2 files import each other",
+   "at": "packages/tui/src/children.ts",
+   "notes": [
+    "packages/tui/src/children.ts imports packages/tui/src/node.ts",
+    "packages/tui/src/node.ts imports packages/tui/src/children.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/utils/src/dom/core.ts <-> packages/utils/src/dom/parser.ts <-> packages/utils/src/dom/selector.ts",
+   "title": "3 files import each other",
+   "at": "packages/utils/src/dom/core.ts",
+   "notes": [
+    "packages/utils/src/dom/core.ts imports packages/utils/src/dom/parser.ts",
+    "packages/utils/src/dom/parser.ts imports packages/utils/src/dom/core.ts"
+   ],
+   "body": [
+    "in the cycle: packages/utils/src/dom/core.ts, packages/utils/src/dom/parser.ts, packages/utils/src/dom/selector.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/agent/src/agent-loop.ts",
+   "title": "`packages/agent/src/agent-loop.ts` is long: it has 3573 lines, more than 1500",
+   "at": "packages/agent/src/agent-loop.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/agent/src/agent.ts",
+   "title": "`packages/agent/src/agent.ts` is long: it has 1702 lines, more than 1500",
+   "at": "packages/agent/src/agent.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/agent/src/compaction/compaction.ts",
+   "title": "`packages/agent/src/compaction/compaction.ts` is long: it has 1838 lines, more than 1500",
+   "at": "packages/agent/src/compaction/compaction.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/agent/src/telemetry.ts",
+   "title": "`packages/agent/src/telemetry.ts` is long: it has 1738 lines, more than 1500",
+   "at": "packages/agent/src/telemetry.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ai/src/auth-broker/remote-store.ts",
+   "title": "`packages/ai/src/auth-broker/remote-store.ts` is long: it has 1722 lines, more than 1500",
+   "at": "packages/ai/src/auth-broker/remote-store.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ai/src/auth/sqlite-credential-store.ts",
+   "title": "`packages/ai/src/auth/sqlite-credential-store.ts` is long: it has 2204 lines, more than 1500",
+   "at": "packages/ai/src/auth/sqlite-credential-store.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ai/src/providers/anthropic.ts",
+   "title": "`packages/ai/src/providers/anthropic.ts` is long: it has 5552 lines, more than 1500",
+   "at": "packages/ai/src/providers/anthropic.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ai/src/providers/cursor.ts",
+   "title": "`packages/ai/src/providers/cursor.ts` is long: it has 6024 lines, more than 1500",
+   "at": "packages/ai/src/providers/cursor.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ai/src/providers/gitlab-duo-workflow.ts",
+   "title": "`packages/ai/src/providers/gitlab-duo-workflow.ts` is long: it has 2480 lines, more than 1500",
+   "at": "packages/ai/src/providers/gitlab-duo-workflow.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ai/src/providers/openai-codex-responses.ts",
+   "title": "`packages/ai/src/providers/openai-codex-responses.ts` is long: it has 3989 lines, more than 1500",
+   "at": "packages/ai/src/providers/openai-codex-responses.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ai/src/providers/openai-completions.ts",
+   "title": "`packages/ai/src/providers/openai-completions.ts` is long: it has 2894 lines, more than 1500",
+   "at": "packages/ai/src/providers/openai-completions.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ai/src/providers/openai-responses-wire.ts",
+   "title": "`packages/ai/src/providers/openai-responses-wire.ts` is long: it has 1992 lines, more than 1500",
+   "at": "packages/ai/src/providers/openai-responses-wire.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ai/src/providers/openai-responses.ts",
+   "title": "`packages/ai/src/providers/openai-responses.ts` is long: it has 1959 lines, more than 1500",
+   "at": "packages/ai/src/providers/openai-responses.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ai/src/providers/openai-shared.ts",
+   "title": "`packages/ai/src/providers/openai-shared.ts` is long: it has 3719 lines, more than 1500",
+   "at": "packages/ai/src/providers/openai-shared.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ai/src/stream.ts",
+   "title": "`packages/ai/src/stream.ts` is long: it has 1689 lines, more than 1500",
+   "at": "packages/ai/src/stream.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ai/src/utils/schema/normalize.ts",
+   "title": "`packages/ai/src/utils/schema/normalize.ts` is long: it has 1920 lines, more than 1500",
+   "at": "packages/ai/src/utils/schema/normalize.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ai/src/utils/validation.ts",
+   "title": "`packages/ai/src/utils/validation.ts` is long: it has 1600 lines, more than 1500",
+   "at": "packages/ai/src/utils/validation.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/catalog/scripts/proto-parser.ts",
+   "title": "`packages/catalog/scripts/proto-parser.ts` is long: it has 1610 lines, more than 1500",
+   "at": "packages/catalog/scripts/proto-parser.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/catalog/src/discovery/cursor-proto.ts",
+   "title": "`packages/catalog/src/discovery/cursor-proto.ts` is long: it has 5607 lines, more than 1500",
+   "at": "packages/catalog/src/discovery/cursor-proto.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/catalog/src/discovery/devin-proto.ts",
+   "title": "`packages/catalog/src/discovery/devin-proto.ts` is long: it has 2149 lines, more than 1500",
+   "at": "packages/catalog/src/discovery/devin-proto.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/catalog/src/provider-models/openai-compat.ts",
+   "title": "`packages/catalog/src/provider-models/openai-compat.ts` is long: it has 6706 lines, more than 1500",
+   "at": "packages/catalog/src/provider-models/openai-compat.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/advisor/runtime.ts",
+   "title": "`packages/coding-agent/src/advisor/runtime.ts` is long: it has 1577 lines, more than 1500",
+   "at": "packages/coding-agent/src/advisor/runtime.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/auto-graph/chart-plan.ts",
+   "title": "`packages/coding-agent/src/auto-graph/chart-plan.ts` is long: it has 3608 lines, more than 1500",
+   "at": "packages/coding-agent/src/auto-graph/chart-plan.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/auto-graph/chart-svg.ts",
+   "title": "`packages/coding-agent/src/auto-graph/chart-svg.ts` is long: it has 3722 lines, more than 1500",
+   "at": "packages/coding-agent/src/auto-graph/chart-svg.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/cli/gc-cli.ts",
+   "title": "`packages/coding-agent/src/cli/gc-cli.ts` is long: it has 2174 lines, more than 1500",
+   "at": "packages/coding-agent/src/cli/gc-cli.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/cli/update-cli.ts",
+   "title": "`packages/coding-agent/src/cli/update-cli.ts` is long: it has 1642 lines, more than 1500",
+   "at": "packages/coding-agent/src/cli/update-cli.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/cli/usage-cli.ts",
+   "title": "`packages/coding-agent/src/cli/usage-cli.ts` is long: it has 1585 lines, more than 1500",
+   "at": "packages/coding-agent/src/cli/usage-cli.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/config/model-registry.ts",
+   "title": "`packages/coding-agent/src/config/model-registry.ts` is long: it has 5185 lines, more than 1500",
+   "at": "packages/coding-agent/src/config/model-registry.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/config/model-resolver.ts",
+   "title": "`packages/coding-agent/src/config/model-resolver.ts` is long: it has 2260 lines, more than 1500",
+   "at": "packages/coding-agent/src/config/model-resolver.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/config/settings.ts",
+   "title": "`packages/coding-agent/src/config/settings.ts` is long: it has 4053 lines, more than 1500",
+   "at": "packages/coding-agent/src/config/settings.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/daemon/units.ts",
+   "title": "`packages/coding-agent/src/daemon/units.ts` is long: it has 2473 lines, more than 1500",
+   "at": "packages/coding-agent/src/daemon/units.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/dap/session.ts",
+   "title": "`packages/coding-agent/src/dap/session.ts` is long: it has 1768 lines, more than 1500",
+   "at": "packages/coding-agent/src/dap/session.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/extensibility/extensions/runner.ts",
+   "title": "`packages/coding-agent/src/extensibility/extensions/runner.ts` is long: it has 2595 lines, more than 1500",
+   "at": "packages/coding-agent/src/extensibility/extensions/runner.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/extensibility/plugins/legacy-pi-compat.ts",
+   "title": "`packages/coding-agent/src/extensibility/plugins/legacy-pi-compat.ts` is long: it has 2300 lines, more than 1500",
+   "at": "packages/coding-agent/src/extensibility/plugins/legacy-pi-compat.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/lsp/client.ts",
+   "title": "`packages/coding-agent/src/lsp/client.ts` is long: it has 2057 lines, more than 1500",
+   "at": "packages/coding-agent/src/lsp/client.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/lsp/tool.ts",
+   "title": "`packages/coding-agent/src/lsp/tool.ts` is long: it has 1864 lines, more than 1500",
+   "at": "packages/coding-agent/src/lsp/tool.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/main.ts",
+   "title": "`packages/coding-agent/src/main.ts` is long: it has 2647 lines, more than 1500",
+   "at": "packages/coding-agent/src/main.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/mcp/manager.ts",
+   "title": "`packages/coding-agent/src/mcp/manager.ts` is long: it has 2084 lines, more than 1500",
+   "at": "packages/coding-agent/src/mcp/manager.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/modes/acp/acp-agent.ts",
+   "title": "`packages/coding-agent/src/modes/acp/acp-agent.ts` is long: it has 3346 lines, more than 1500",
+   "at": "packages/coding-agent/src/modes/acp/acp-agent.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/modes/controllers/command-controller.ts",
+   "title": "`packages/coding-agent/src/modes/controllers/command-controller.ts` is long: it has 2751 lines, more than 1500",
+   "at": "packages/coding-agent/src/modes/controllers/command-controller.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/modes/controllers/event-controller.ts",
+   "title": "`packages/coding-agent/src/modes/controllers/event-controller.ts` is long: it has 2304 lines, more than 1500",
+   "at": "packages/coding-agent/src/modes/controllers/event-controller.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/modes/controllers/extension-ui-controller.ts",
+   "title": "`packages/coding-agent/src/modes/controllers/extension-ui-controller.ts` is long: it has 1830 lines, more than 1500",
+   "at": "packages/coding-agent/src/modes/controllers/extension-ui-controller.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/modes/controllers/input-controller.ts",
+   "title": "`packages/coding-agent/src/modes/controllers/input-controller.ts` is long: it has 2947 lines, more than 1500",
+   "at": "packages/coding-agent/src/modes/controllers/input-controller.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/modes/controllers/mcp-command-controller.ts",
+   "title": "`packages/coding-agent/src/modes/controllers/mcp-command-controller.ts` is long: it has 1742 lines, more than 1500",
+   "at": "packages/coding-agent/src/modes/controllers/mcp-command-controller.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/modes/controllers/selector-controller.ts",
+   "title": "`packages/coding-agent/src/modes/controllers/selector-controller.ts` is long: it has 2617 lines, more than 1500",
+   "at": "packages/coding-agent/src/modes/controllers/selector-controller.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/modes/interactive-mode.ts",
+   "title": "`packages/coding-agent/src/modes/interactive-mode.ts` is long: it has 8171 lines, more than 1500",
+   "at": "packages/coding-agent/src/modes/interactive-mode.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/modes/rpc/rpc-client.ts",
+   "title": "`packages/coding-agent/src/modes/rpc/rpc-client.ts` is long: it has 1696 lines, more than 1500",
+   "at": "packages/coding-agent/src/modes/rpc/rpc-client.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/modes/rpc/rpc-mode.ts",
+   "title": "`packages/coding-agent/src/modes/rpc/rpc-mode.ts` is long: it has 2675 lines, more than 1500",
+   "at": "packages/coding-agent/src/modes/rpc/rpc-mode.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/modes/rpc/wire/rpc-wire.generated.ts",
+   "title": "`packages/coding-agent/src/modes/rpc/wire/rpc-wire.generated.ts` is long: it has 1596 lines, more than 1500",
+   "at": "packages/coding-agent/src/modes/rpc/wire/rpc-wire.generated.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/sdk.ts",
+   "title": "`packages/coding-agent/src/sdk.ts` is long: it has 5709 lines, more than 1500",
+   "at": "packages/coding-agent/src/sdk.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/secrets/obfuscator.ts",
+   "title": "`packages/coding-agent/src/secrets/obfuscator.ts` is long: it has 1747 lines, more than 1500",
+   "at": "packages/coding-agent/src/secrets/obfuscator.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/session/agent-session.ts",
+   "title": "`packages/coding-agent/src/session/agent-session.ts` is long: it has 16200 lines, more than 1500",
+   "at": "packages/coding-agent/src/session/agent-session.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/session/session-advisors.ts",
+   "title": "`packages/coding-agent/src/session/session-advisors.ts` is long: it has 2860 lines, more than 1500",
+   "at": "packages/coding-agent/src/session/session-advisors.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/session/session-maintenance.ts",
+   "title": "`packages/coding-agent/src/session/session-maintenance.ts` is long: it has 6732 lines, more than 1500",
+   "at": "packages/coding-agent/src/session/session-maintenance.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/session/session-manager.ts",
+   "title": "`packages/coding-agent/src/session/session-manager.ts` is long: it has 4254 lines, more than 1500",
+   "at": "packages/coding-agent/src/session/session-manager.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/session/session-tools.ts",
+   "title": "`packages/coding-agent/src/session/session-tools.ts` is long: it has 2519 lines, more than 1500",
+   "at": "packages/coding-agent/src/session/session-tools.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/session/turn-recovery.ts",
+   "title": "`packages/coding-agent/src/session/turn-recovery.ts` is long: it has 3544 lines, more than 1500",
+   "at": "packages/coding-agent/src/session/turn-recovery.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/task/executor.ts",
+   "title": "`packages/coding-agent/src/task/executor.ts` is long: it has 4862 lines, more than 1500",
+   "at": "packages/coding-agent/src/task/executor.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/task/index.ts",
+   "title": "`packages/coding-agent/src/task/index.ts` is long: it has 1801 lines, more than 1500",
+   "at": "packages/coding-agent/src/task/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/tools/bash.ts",
+   "title": "`packages/coding-agent/src/tools/bash.ts` is long: it has 2269 lines, more than 1500",
+   "at": "packages/coding-agent/src/tools/bash.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/tools/browser/cmux/cmux-tab.ts",
+   "title": "`packages/coding-agent/src/tools/browser/cmux/cmux-tab.ts` is long: it has 2342 lines, more than 1500",
+   "at": "packages/coding-agent/src/tools/browser/cmux/cmux-tab.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/tools/browser/interactions.ts",
+   "title": "`packages/coding-agent/src/tools/browser/interactions.ts` is long: it has 1807 lines, more than 1500",
+   "at": "packages/coding-agent/src/tools/browser/interactions.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/tools/browser/relay/bridge.ts",
+   "title": "`packages/coding-agent/src/tools/browser/relay/bridge.ts` is long: it has 2493 lines, more than 1500",
+   "at": "packages/coding-agent/src/tools/browser/relay/bridge.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/tools/browser/tab-supervisor.ts",
+   "title": "`packages/coding-agent/src/tools/browser/tab-supervisor.ts` is long: it has 2586 lines, more than 1500",
+   "at": "packages/coding-agent/src/tools/browser/tab-supervisor.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/tools/browser/tab-worker.ts",
+   "title": "`packages/coding-agent/src/tools/browser/tab-worker.ts` is long: it has 4099 lines, more than 1500",
+   "at": "packages/coding-agent/src/tools/browser/tab-worker.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
+   "title": "`packages/coding-agent/src/tools/browser/tern/tern-tab.ts` is long: it has 4273 lines, more than 1500",
+   "at": "packages/coding-agent/src/tools/browser/tern/tern-tab.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/tools/computer/worker.ts",
+   "title": "`packages/coding-agent/src/tools/computer/worker.ts` is long: it has 2061 lines, more than 1500",
+   "at": "packages/coding-agent/src/tools/computer/worker.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/tools/read.ts",
+   "title": "`packages/coding-agent/src/tools/read.ts` is long: it has 3347 lines, more than 1500",
+   "at": "packages/coding-agent/src/tools/read.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/ui/composer/composer.tsx",
+   "title": "`packages/coding-agent/src/ui/composer/composer.tsx` is long: it has 1888 lines, more than 1500",
+   "at": "packages/coding-agent/src/ui/composer/composer.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/ui/composer/vim.ts",
+   "title": "`packages/coding-agent/src/ui/composer/vim.ts` is long: it has 1647 lines, more than 1500",
+   "at": "packages/coding-agent/src/ui/composer/vim.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/ui/overlays/advisor-config/advisor-config.tsx",
+   "title": "`packages/coding-agent/src/ui/overlays/advisor-config/advisor-config.tsx` is long: it has 1585 lines, more than 1500",
+   "at": "packages/coding-agent/src/ui/overlays/advisor-config/advisor-config.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/coding-agent/src/ui/overlays/pickers/model-hub-state.ts",
+   "title": "`packages/coding-agent/src/ui/overlays/pickers/model-hub-state.ts` is long: it has 1820 lines, more than 1500",
+   "at": "packages/coding-agent/src/ui/overlays/pickers/model-hub-state.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/metaharness/adapters/edit/runner.ts",
+   "title": "`packages/metaharness/adapters/edit/runner.ts` is long: it has 1892 lines, more than 1500",
+   "at": "packages/metaharness/adapters/edit/runner.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/metaharness/src/web/app.tsx",
+   "title": "`packages/metaharness/src/web/app.tsx` is long: it has 1815 lines, more than 1500",
+   "at": "packages/metaharness/src/web/app.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/omptype/src/ir.ts",
+   "title": "`packages/omptype/src/ir.ts` is long: it has 1617 lines, more than 1500",
+   "at": "packages/omptype/src/ir.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/omptype/src/type.ts",
+   "title": "`packages/omptype/src/type.ts` is long: it has 3680 lines, more than 1500",
+   "at": "packages/omptype/src/type.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/snapcompact/src/snapcompact.ts",
+   "title": "`packages/snapcompact/src/snapcompact.ts` is long: it has 1604 lines, more than 1500",
+   "at": "packages/snapcompact/src/snapcompact.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/stats/src/db.ts",
+   "title": "`packages/stats/src/db.ts` is long: it has 1753 lines, more than 1500",
+   "at": "packages/stats/src/db.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/stats/src/spotlight-aggregator.ts",
+   "title": "`packages/stats/src/spotlight-aggregator.ts` is long: it has 1566 lines, more than 1500",
+   "at": "packages/stats/src/spotlight-aggregator.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/utils/src/marked/core.ts",
+   "title": "`packages/utils/src/marked/core.ts` is long: it has 1508 lines, more than 1500",
+   "at": "packages/utils/src/marked/core.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/ai/src/auth <-> packages/ai/src/auth-gateway <-> packages/ai/src/dialect <-> packages/ai/src/error <-> packages/ai/src/images <-> packages/ai/src/providers <-> packages/ai/src/providers/antigravity-cli <-> packages/ai/src/registry <-> packages/ai/src/registry/engine <-> packages/ai/src/registry/hooks <-> packages/ai/src/registry/oauth <-> packages/ai/src/usage <-> packages/ai/src/utils <-> packages/ai/src/utils/schema",
+   "title": "14 modules import each other; 42 imports go against the layers",
+   "at": "packages/ai/src/auth-gateway/dispatch.ts",
+   "notes": [
+    "upward import: packages/ai/src/auth-gateway/dispatch.ts -> packages/ai/src/registry/index.ts",
+    "upward import: packages/ai/src/providers/google-gemini-cli.ts -> packages/ai/src/auth/types.ts",
+    "upward import: packages/ai/src/registry/bedrock-mantle.ts -> packages/ai/src/providers/bedrock-mantle.ts",
+    "upward import: packages/ai/src/registry/oauth/devin.ts -> packages/ai/src/auth/usage-report.ts",
+    "upward import: packages/ai/src/registry/oauth/devin.ts -> packages/ai/src/usage/devin.ts",
+    "upward import: packages/ai/src/providers/images-server.ts -> packages/ai/src/images/shared.ts",
+    "upward import: packages/ai/src/providers/systemone-server.ts -> packages/ai/src/images/shared.ts",
+    "upward import: packages/ai/src/registry/oauth/antigravity-cli.ts -> packages/ai/src/providers/antigravity-cli/binary.ts",
+    "upward import: packages/ai/src/registry/oauth/antigravity-cli.ts -> packages/ai/src/providers/antigravity-cli/credentials.ts",
+    "upward import: packages/ai/src/usage/claude-reset.ts -> packages/ai/src/auth/usage-report.ts",
+    "upward import: packages/ai/src/usage/xai-oauth.ts -> packages/ai/src/auth/usage-report.ts",
+    "upward import: packages/ai/src/registry/oauth/mistral-vibe.ts -> packages/ai/src/registry/engine/common.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/ai/src/utils ◀ packages/ai/src/error ◀ packages/ai/src/utils/schema ◀ packages/ai/src/dialect ◀ packages/ai/src/registry/oauth ◀ packages/ai/src/auth-gateway ◀ packages/ai/src/registry ◀ packages/ai/src/providers ◀ packages/ai/src/images ◀ packages/ai/src/usage ◀ packages/ai/src/auth ◀ packages/ai/src/registry/hooks ◀ packages/ai/src/registry/engine ◀ packages/ai/src/providers/antigravity-cli"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/browser-relay/extension/panel <-> packages/browser-relay/extension/worker",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/browser-relay/extension/panel/schedule.ts",
+   "notes": [
+    "upward import: packages/browser-relay/extension/panel/schedule.ts -> packages/browser-relay/extension/worker/schedules.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/browser-relay/extension/panel ◀ packages/browser-relay/extension/worker"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/catalog/src/compat <-> packages/catalog/src/discovery <-> packages/catalog/src/identity <-> packages/catalog/src/provider-models <-> packages/catalog/src/wire",
+   "title": "5 modules import each other; 9 imports go against the layers",
+   "at": "packages/catalog/src/wire/devin-proto.ts",
+   "notes": [
+    "upward import: packages/catalog/src/wire/devin-proto.ts -> packages/catalog/src/discovery/protobuf.ts",
+    "upward import: packages/catalog/src/compat/image-tokenization.ts -> packages/catalog/src/identity/index.ts",
+    "upward import: packages/catalog/src/compat/thinking-replay.ts -> packages/catalog/src/identity/index.ts",
+    "upward import: packages/catalog/src/compat/context-window.ts -> packages/catalog/src/provider-models/bundled-references.ts",
+    "upward import: packages/catalog/src/compat/prompt-cache-lookback.ts -> packages/catalog/src/provider-models/bundled-references.ts",
+    "upward import: packages/catalog/src/compat/request-size.ts -> packages/catalog/src/provider-models/bundled-references.ts",
+    "upward import: packages/catalog/src/discovery/gemini.ts -> packages/catalog/src/provider-models/bundled-references.ts",
+    "upward import: packages/catalog/src/discovery/pi-native.ts -> packages/catalog/src/provider-models/bundled-references.ts",
+    "upward import: packages/catalog/src/discovery/cursor.ts -> packages/catalog/src/provider-models/bundled-references.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/catalog/src/wire ◀ packages/catalog/src/compat ◀ packages/catalog/src/identity ◀ packages/catalog/src/discovery ◀ packages/catalog/src/provider-models"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/coding-agent/scripts <-> packages/natives/scripts <-> scripts",
+   "title": "3 modules import each other; 2 imports go against the layers",
+   "at": "packages/natives/scripts/build-bindings.ts",
+   "notes": [
+    "upward import: packages/natives/scripts/build-bindings.ts -> scripts/host-detect.ts",
+    "upward import: packages/natives/scripts/build-bindings.ts -> scripts/stamp-native-version.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/natives/scripts ◀ packages/coding-agent/scripts ◀ scripts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/coding-agent/src/activity <-> packages/coding-agent/src/advisor <-> packages/coding-agent/src/async <-> packages/coding-agent/src/auto-parallel <-> packages/coding-agent/src/auto-prewalk <-> packages/coding-agent/src/auto-thinking <-> packages/coding-agent/src/autocomplete <-> packages/coding-agent/src/autolearn <-> packages/coding-agent/src/autoresearch <-> packages/coding-agent/src/binja <-> packages/coding-agent/src/blob-broker <-> packages/coding-agent/src/capability <-> packages/coding-agent/src/cleanse <-> packages/coding-agent/src/cli <-> packages/coding-agent/src/collab <-> packages/coding-agent/src/commands <-> packages/coding-agent/src/commit <-> packages/coding-agent/src/commit/conventional <-> packages/coding-agent/src/commit/selective <-> packages/coding-agent/src/compress <-> packages/coding-agent/src/config <-> packages/coding-agent/src/daemon <-> packages/coding-agent/src/daemon/modules <-> packages/coding-agent/src/dap <-> packages/coding-agent/src/debug <-> packages/coding-agent/src/disasm <-> packages/coding-agent/src/discovery <-> packages/coding-agent/src/downloads <-> packages/coding-agent/src/edit <-> packages/coding-agent/src/eval <-> packages/coding-agent/src/eval/js <-> packages/coding-agent/src/eval/js/shared <-> packages/coding-agent/src/eval/py <-> packages/coding-agent/src/eval/speculation <-> packages/coding-agent/src/exa <-> packages/coding-agent/src/exec <-> packages/coding-agent/src/export <-> packages/coding-agent/src/export/html <-> packages/coding-agent/src/extensibility <-> packages/coding-agent/src/extensibility/custom-commands/bundled/annotate <-> packages/coding-agent/src/extensibility/custom-commands/bundled/review <-> packages/coding-agent/src/extensibility/custom-tools <-> packages/coding-agent/src/extensibility/extensions <-> packages/coding-agent/src/extensibility/inventory <-> packages/coding-agent/src/extensibility/plugins <-> packages/coding-agent/src/extensibility/plugins/marketplace <-> packages/coding-agent/src/ghidra <-> packages/coding-agent/src/goals <-> packages/coding-agent/src/goals/tools <-> packages/coding-agent/src/hindsight <-> packages/coding-agent/src/ida <-> packages/coding-agent/src/if-bench <-> packages/coding-agent/src/internal-urls <-> packages/coding-agent/src/irc <-> packages/coding-agent/src/job-widgets <-> packages/coding-agent/src/judgment <-> packages/coding-agent/src/launch <-> packages/coding-agent/src/live <-> packages/coding-agent/src/lsp <-> packages/coding-agent/src/lsp/mux <-> packages/coding-agent/src/mcp <-> packages/coding-agent/src/mcp/host <-> packages/coding-agent/src/memories <-> packages/coding-agent/src/memory-backend <-> packages/coding-agent/src/mnemopi <-> packages/coding-agent/src/modes <-> packages/coding-agent/src/modes/acp <-> packages/coding-agent/src/modes/components/extensions <-> packages/coding-agent/src/modes/controllers <-> packages/coding-agent/src/modes/interactive <-> packages/coding-agent/src/modes/rpc <-> packages/coding-agent/src/modes/utils <-> packages/coding-agent/src/modes/view-model/chrome <-> packages/coding-agent/src/modes/view-model/overlays <-> packages/coding-agent/src/modes/view-model/prompt <-> packages/coding-agent/src/modes/view-model/status-line <-> packages/coding-agent/src/plan-mode <-> packages/coding-agent/src/predict <-> packages/coding-agent/src/registry <-> packages/coding-agent/src/secrets <-> packages/coding-agent/src/security <-> packages/coding-agent/src/session <-> packages/coding-agent/src/session/transcript <-> packages/coding-agent/src/sharpshooter <-> packages/coding-agent/src/skillshare <-> packages/coding-agent/src/slash-commands <-> packages/coding-agent/src/slash-commands/helpers <-> packages/coding-agent/src/spotlight <-> packages/coding-agent/src/ssh <-> packages/coding-agent/src/stats <-> packages/coding-agent/src/stencil <-> packages/coding-agent/src/stream <-> packages/coding-agent/src/stt <-> packages/coding-agent/src/subprocess <-> packages/coding-agent/src/task <-> packages/coding-agent/src/thread <-> packages/coding-agent/src/tiny <-> packages/coding-agent/src/tools <-> packages/coding-agent/src/tools/browser <-> packages/coding-agent/src/tools/browser/relay <-> packages/coding-agent/src/tools/browser/relay/chrome <-> packages/coding-agent/src/tools/browser/tern <-> packages/coding-agent/src/tools/computer <-> packages/coding-agent/src/tools/details <-> packages/coding-agent/src/tools/jfind <-> packages/coding-agent/src/tts <-> packages/coding-agent/src/ui/apps <-> packages/coding-agent/src/ui/apps/autoresearch <-> packages/coding-agent/src/ui/apps/git <-> packages/coding-agent/src/ui/apps/live-visualizer <-> packages/coding-agent/src/ui/apps/protocol-probe <-> packages/coding-agent/src/ui/apps/ps-top <-> packages/coding-agent/src/ui/apps/raw-sse <-> packages/coding-agent/src/ui/apps/shell-visualizer <-> packages/coding-agent/src/ui/composer <-> packages/coding-agent/src/ui/dock <-> packages/coding-agent/src/ui/forms <-> packages/coding-agent/src/ui/forms/html-form <-> packages/coding-agent/src/ui/overlays <-> packages/coding-agent/src/ui/overlays/advisor-config <-> packages/coding-agent/src/ui/overlays/panels <-> packages/coding-agent/src/ui/overlays/pickers <-> packages/coding-agent/src/ui/overlays/plugins <-> packages/coding-agent/src/ui/overlays/settings <-> packages/coding-agent/src/ui/setup <-> packages/coding-agent/src/ui/setup/scenes <-> packages/coding-agent/src/ui/status <-> packages/coding-agent/src/ui/styles/advisor-config <-> packages/coding-agent/src/ui/styles/apps/autoresearch <-> packages/coding-agent/src/ui/styles/apps/git <-> packages/coding-agent/src/ui/styles/apps/live-visualizer <-> packages/coding-agent/src/ui/styles/apps/ps-top <-> packages/coding-agent/src/ui/styles/apps/shell-visualizer <-> packages/coding-agent/src/ui/styles/composer <-> packages/coding-agent/src/ui/styles/dock <-> packages/coding-agent/src/ui/styles/figures <-> packages/coding-agent/src/ui/styles/forms <-> packages/coding-agent/src/ui/styles/messages <-> packages/coding-agent/src/ui/styles/overlays <-> packages/coding-agent/src/ui/styles/panels <-> packages/coding-agent/src/ui/styles/pickers <-> packages/coding-agent/src/ui/styles/settings <-> packages/coding-agent/src/ui/styles/setup <-> packages/coding-agent/src/ui/styles/status <-> packages/coding-agent/src/ui/styles/tools <-> packages/coding-agent/src/ui/styles/transcript <-> packages/coding-agent/src/ui/tools <-> packages/coding-agent/src/ui/tools/task <-> packages/coding-agent/src/ui/transcript <-> packages/coding-agent/src/ui/transcript/figures <-> packages/coding-agent/src/ui/transcript/messages <-> packages/coding-agent/src/utils <-> packages/coding-agent/src/vibe <-> packages/coding-agent/src/web <-> packages/coding-agent/src/web/scrapers <-> packages/coding-agent/src/web/search <-> packages/coding-agent/src/web/search/providers <-> packages/coding-agent/src/worktree",
+   "title": "158 modules import each other; 759 imports go against the layers",
+   "at": "packages/coding-agent/src/advisor/runtime.ts",
+   "notes": [
+    "upward import: packages/coding-agent/src/advisor/runtime.ts -> packages/coding-agent/src/eval/state.ts",
+    "upward import: packages/coding-agent/src/async/notify.ts -> packages/coding-agent/src/job-widgets/runtime.ts",
+    "upward import: packages/coding-agent/src/blob-broker/service.ts -> packages/coding-agent/src/daemon/modules/blob.ts",
+    "upward import: packages/coding-agent/src/capability/index.ts -> packages/coding-agent/src/extensibility/settings.ts",
+    "upward import: packages/coding-agent/src/cli/git-tui.tsx -> packages/coding-agent/src/ui/apps/git/index.ts",
+    "upward import: packages/coding-agent/src/cli/session-picker.tsx -> packages/coding-agent/src/ui/overlays/pickers/session-selector.tsx",
+    "upward import: packages/coding-agent/src/cli/auth-gateway-stdio.ts -> packages/coding-agent/src/modes/rpc/rpc-input.ts",
+    "upward import: packages/coding-agent/src/cli/collab-cli.ts -> packages/coding-agent/src/collab/registry.ts",
+    "upward import: packages/coding-agent/src/cli/find-cli.ts -> packages/coding-agent/src/internal-urls/url-filesystem.ts",
+    "upward import: packages/coding-agent/src/cli/find-cli.ts -> packages/coding-agent/src/spotlight/session.ts",
+    "upward import: packages/coding-agent/src/cli/models-cli.ts -> packages/coding-agent/src/extensibility/extensions/index.ts",
+    "upward import: packages/coding-agent/src/cli/predict-cli.tsx -> packages/coding-agent/src/modes/view-model/prompt/word-completion.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/coding-agent/src/utils ◀ packages/coding-agent/src/downloads ◀ packages/coding-agent/src/extensibility/inventory ◀ packages/coding-agent/src/modes/view-model/chrome ◀ packages/coding-agent/src/ssh ◀ packages/coding-agent/src/tools/browser/relay/chrome ◀ packages/coding-agent/src/config ◀ packages/coding-agent/src/autolearn ◀ packages/coding-agent/src/commit ◀ packages/coding-agent/src/goals ◀ packages/coding-agent/src/modes/view-model/status-line ◀ packages/coding-agent/src/secrets ◀ packages/coding-agent/src/capability ◀ packages/coding-agent/src/tools ◀ packages/coding-agent/src/eval/js/shared ◀ packages/coding-agent/src/extensibility/plugins/marketplace ◀ packages/coding-agent/src/goals/tools ◀ packages/coding-agent/src/lsp/mux ◀ packages/coding-agent/src/tools/browser/tern ◀ packages/coding-agent/src/web/scrapers ◀ packages/coding-agent/src/session ◀ packages/coding-agent/src/commit/conventional ◀ packages/coding-agent/src/export/html ◀ packages/coding-agent/src/live ◀ packages/coding-agent/src/stencil ◀ packages/coding-agent/src/web/search ◀ packages/coding-agent/src/ui/styles/panels ◀ packages/coding-agent/src/ui/styles/advisor-config ◀ packages/coding-agent/src/registry ◀ packages/coding-agent/src/modes/view-model/overlays ◀ packages/coding-agent/src/activity ◀ packages/coding-agent/src/session/transcript ◀ packages/coding-agent/src/discovery ◀ packages/coding-agent/src/mcp ◀ packages/coding-agent/src/exa ◀ packages/coding-agent/src/web/search/providers ◀ packages/coding-agent/src/ui/overlays/panels ◀ packages/coding-agent/src/cli ◀ packages/coding-agent/src/if-bench ◀ packages/coding-agent/src/stats ◀ packages/coding-agent/src/ui/styles/apps/ps-top ◀ packages/coding-agent/src/ui/tools ◀ packages/coding-agent/src/subprocess ◀ packages/coding-agent/src/internal-urls ◀ packages/coding-agent/src/autocomplete ◀ packages/coding-agent/src/plan-mode ◀ packages/coding-agent/src/tools/details ◀ packages/coding-agent/src/spotlight ◀ packages/coding-agent/src/daemon ◀ packages/coding-agent/src/mcp/host ◀ packages/coding-agent/src/predict ◀ packages/coding-agent/src/ui/transcript/messages ◀ packages/coding-agent/src/extensibility ◀ packages/coding-agent/src/exec ◀ packages/coding-agent/src/export ◀ packages/coding-agent/src/modes/view-model/prompt ◀ packages/coding-agent/src/skillshare ◀ packages/coding-agent/src/ui/transcript ◀ packages/coding-agent/src/ui/apps/protocol-probe ◀ packages/coding-agent/src/ui/styles/pickers ◀ packages/coding-agent/src/ui/overlays/pickers ◀ packages/coding-agent/src/tts ◀ packages/coding-agent/src/task ◀ packages/coding-agent/src/compress ◀ packages/coding-agent/src/irc ◀ packages/coding-agent/src/lsp ◀ packages/coding-agent/src/security ◀ packages/coding-agent/src/slash-commands/helpers ◀ packages/coding-agent/src/ui/tools/task ◀ packages/coding-agent/src/vibe ◀ packages/coding-agent/src/ui/styles/tools ◀ packages/coding-agent/src/ui/styles/composer ◀ packages/coding-agent/src/ui/overlays ◀ packages/coding-agent/src/ui/styles/overlays ◀ packages/coding-agent/src/ui/styles/messages ◀ packages/coding-agent/src/extensibility/extensions ◀ packages/coding-agent/src/collab ◀ packages/coding-agent/src/extensibility/plugins ◀ packages/coding-agent/src/modes/components/extensions ◀ packages/coding-agent/src/memory-backend ◀ packages/coding-agent/src/hindsight ◀ packages/coding-agent/src/memories ◀ packages/coding-agent/src/stream ◀ packages/coding-agent/src/eval/py ◀ packages/coding-agent/src/ui/composer ◀ packages/coding-agent/src/ui/status ◀ packages/coding-agent/src/ui/styles/status ◀ packages/coding-agent/src/ui/styles/setup ◀ packages/coding-agent/src/ui/setup ◀ packages/coding-agent/src/ui/setup/scenes ◀ packages/coding-agent/src/ui/styles/dock ◀ packages/coding-agent/src/ui/dock ◀ packages/coding-agent/src/ui/transcript/figures ◀ packages/coding-agent/src/ui/styles/figures ◀ packages/coding-agent/src/ui/styles/transcript ◀ packages/coding-agent/src/async ◀ packages/coding-agent/src/job-widgets ◀ packages/coding-agent/src/ui/overlays/settings ◀ packages/coding-agent/src/advisor ◀ packages/coding-agent/src/ui/overlays/advisor-config ◀ packages/coding-agent/src/tiny ◀ packages/coding-agent/src/judgment ◀ packages/coding-agent/src/autoresearch ◀ packages/coding-agent/src/commit/selective ◀ packages/coding-agent/src/stt ◀ packages/coding-agent/src/ui/styles/forms ◀ packages/coding-agent/src/ui/forms ◀ packages/coding-agent/src/ui/apps ◀ packages/coding-agent/src/cleanse ◀ packages/coding-agent/src/ui/forms/html-form ◀ packages/coding-agent/src/ui/styles/settings ◀ packages/coding-agent/src/ui/overlays/plugins ◀ packages/coding-agent/src/disasm ◀ packages/coding-agent/src/binja ◀ packages/coding-agent/src/ghidra ◀ packages/coding-agent/src/ida ◀ packages/coding-agent/src/modes ◀ packages/coding-agent/src/blob-broker ◀ packages/coding-agent/src/daemon/modules ◀ packages/coding-agent/src/eval/js ◀ packages/coding-agent/src/eval/speculation ◀ packages/coding-agent/src/tools/browser ◀ packages/coding-agent/src/slash-commands ◀ packages/coding-agent/src/modes/acp ◀ packages/coding-agent/src/commands ◀ packages/coding-agent/src/modes/rpc ◀ packages/coding-agent/src/ui/apps/shell-visualizer ◀ packages/coding-agent/src/modes/interactive ◀ packages/coding-agent/src/ui/styles/apps/shell-visualizer ◀ packages/coding-agent/src/modes/utils ◀ packages/coding-agent/src/ui/styles/apps/git ◀ packages/coding-agent/src/ui/apps/git ◀ packages/coding-agent/src/debug ◀ packages/coding-agent/src/ui/apps/raw-sse ◀ packages/coding-agent/src/ui/apps/autoresearch ◀ packages/coding-agent/src/ui/styles/apps/autoresearch ◀ packages/coding-agent/src/ui/apps/live-visualizer ◀ packages/coding-agent/src/ui/styles/apps/live-visualizer ◀ packages/coding-agent/src/modes/controllers ◀ packages/coding-agent/src/mnemopi ◀ packages/coding-agent/src/eval ◀ packages/coding-agent/src/thread ◀ packages/coding-agent/src/auto-prewalk ◀ packages/coding-agent/src/edit ◀ packages/coding-agent/src/launch ◀ packages/coding-agent/src/worktree ◀ packages/coding-agent/src/web ◀ packages/coding-agent/src/ui/apps/ps-top ◀ packages/coding-agent/src/tools/jfind ◀ packages/coding-agent/src/tools/browser/relay ◀ packages/coding-agent/src/tools/computer ◀ packages/coding-agent/src/sharpshooter ◀ packages/coding-agent/src/extensibility/custom-tools ◀ packages/coding-agent/src/extensibility/custom-commands/bundled/review ◀ packages/coding-agent/src/extensibility/custom-commands/bundled/annotate ◀ packages/coding-agent/src/auto-thinking ◀ packages/coding-agent/src/auto-parallel ◀ packages/coding-agent/src/dap"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/coding-agent/src/ui/styles/welcome <-> packages/coding-agent/src/ui/welcome",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/coding-agent/src/ui/welcome/welcome.tsx",
+   "notes": [
+    "upward import: packages/coding-agent/src/ui/welcome/welcome.tsx -> packages/coding-agent/src/ui/styles/welcome/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/coding-agent/src/ui/welcome ◀ packages/coding-agent/src/ui/styles/welcome"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/stats/src/client/app <-> packages/stats/src/client/charts <-> packages/stats/src/client/data <-> packages/stats/src/client/ui",
+   "title": "4 modules import each other; 1 import goes against the layers",
+   "at": "packages/stats/src/client/data/useHashRoute.ts",
+   "notes": [
+    "upward import: packages/stats/src/client/data/useHashRoute.ts -> packages/stats/src/client/app/nav.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/stats/src/client/data ◀ packages/stats/src/client/charts ◀ packages/stats/src/client/ui ◀ packages/stats/src/client/app"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/tui/src/native <-> packages/tui/src/term/painters <-> packages/tui/src/term/widgets",
+   "title": "3 modules import each other; 9 imports go against the layers",
+   "at": "packages/tui/src/native/backend.ts",
+   "notes": [
+    "upward import: packages/tui/src/native/backend.ts -> packages/tui/src/term/painters/index.ts",
+    "upward import: packages/tui/src/term/painters/tabs.ts -> packages/tui/src/term/widgets/tabs.ts",
+    "upward import: packages/tui/src/term/painters/prefs.ts -> packages/tui/src/term/widgets/prefs.ts",
+    "upward import: packages/tui/src/term/painters/button.ts -> packages/tui/src/term/widgets/button.ts",
+    "upward import: packages/tui/src/term/painters/buttons.ts -> packages/tui/src/term/widgets/buttons.ts",
+    "upward import: packages/tui/src/term/painters/menu.ts -> packages/tui/src/term/widgets/menu.ts",
+    "upward import: packages/tui/src/term/painters/index.ts -> packages/tui/src/term/widgets/editor.ts",
+    "upward import: packages/tui/src/term/painters/index.ts -> packages/tui/src/term/widgets/input.ts",
+    "upward import: packages/tui/src/term/painters/index.ts -> packages/tui/src/term/widgets/picker.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/tui/src/native ◀ packages/tui/src/term/painters ◀ packages/tui/src/term/widgets"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "packages/coding-agent/src/stt/asr-client.ts",
+   "title": "`packages/coding-agent/src/stt/asr-client.ts` has 3 functions that only pass their arguments on",
+   "at": "packages/coding-agent/src/stt/asr-client.ts:81",
+   "notes": [
+    "packages/coding-agent/src/stt/asr-client.ts:81: SttClient.onProgress ━▶ this.#host.onProgress (packages/coding-agent/src/subprocess/model-worker-host.ts)",
+    "packages/coding-agent/src/stt/asr-client.ts:155: SttClient.downloadModel ━▶ this.#host.downloadModel (packages/coding-agent/src/subprocess/model-worker-host.ts)",
+    "packages/coding-agent/src/stt/asr-client.ts:160: SttClient.ping ━▶ this.#host.ping (packages/coding-agent/src/subprocess/model-worker-host.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/coding-agent/src/config/registry.ts#Derived ~ packages/coding-agent/src/config/settings.ts#Settings",
+   "title": "`Derived` and `Settings` know each other",
+   "at": "packages/coding-agent/src/config/registry.ts:275",
+   "notes": [
+    "packages/coding-agent/src/config/registry.ts:275: Derived uses Settings",
+    "packages/coding-agent/src/config/settings.ts:1407: Settings uses Derived"
+   ],
+   "body": [
+    "Derived (packages/coding-agent/src/config/registry.ts) ◀━━▶ Settings (packages/coding-agent/src/config/settings.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/coding-agent/src/config/registry.ts#Setting ~ packages/coding-agent/src/config/settings.ts#Settings",
+   "title": "`Setting` and `Settings` know each other",
+   "at": "packages/coding-agent/src/config/registry.ts:581",
+   "notes": [
+    "packages/coding-agent/src/config/registry.ts:581: Setting uses Settings",
+    "packages/coding-agent/src/config/settings.ts:881: Settings uses Setting"
+   ],
+   "body": [
+    "Setting (packages/coding-agent/src/config/registry.ts) ◀━━▶ Settings (packages/coding-agent/src/config/settings.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/coding-agent/src/hindsight/state.ts#HindsightSessionState ~ packages/coding-agent/src/session/agent-session.ts#AgentSession",
+   "title": "`HindsightSessionState` and `AgentSession` know each other",
+   "at": "packages/coding-agent/src/hindsight/state.ts:380",
+   "notes": [
+    "packages/coding-agent/src/hindsight/state.ts:380: HindsightSessionState uses AgentSession",
+    "packages/coding-agent/src/session/agent-session.ts:7356: AgentSession uses HindsightSessionState"
+   ],
+   "body": [
+    "HindsightSessionState (packages/coding-agent/src/hindsight/state.ts) ◀━━▶ AgentSession (packages/coding-agent/src/session/agent-session.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/coding-agent/src/irc/bus.ts#IrcBus ~ packages/coding-agent/src/irc/mesh-link.ts#AgentMesh",
+   "title": "`AgentMesh` and `IrcBus` know each other",
+   "at": "packages/coding-agent/src/irc/mesh-link.ts:284",
+   "notes": [
+    "packages/coding-agent/src/irc/mesh-link.ts:284: AgentMesh uses IrcBus",
+    "packages/coding-agent/src/irc/bus.ts:290: IrcBus uses AgentMesh"
+   ],
+   "body": [
+    "AgentMesh (packages/coding-agent/src/irc/mesh-link.ts) ◀━━▶ IrcBus (packages/coding-agent/src/irc/bus.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/coding-agent/src/mnemopi/state.ts#MnemopiSessionState ~ packages/coding-agent/src/session/agent-session.ts#AgentSession",
+   "title": "`MnemopiSessionState` and `AgentSession` know each other",
+   "at": "packages/coding-agent/src/mnemopi/state.ts:715",
+   "notes": [
+    "packages/coding-agent/src/mnemopi/state.ts:715: MnemopiSessionState uses AgentSession",
+    "packages/coding-agent/src/session/agent-session.ts:7271: AgentSession uses MnemopiSessionState"
+   ],
+   "body": [
+    "MnemopiSessionState (packages/coding-agent/src/mnemopi/state.ts) ◀━━▶ AgentSession (packages/coding-agent/src/session/agent-session.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/coding-agent/src/session/agent-session.ts#AgentSession ~ packages/coding-agent/src/session/idle-maintenance.ts#IdleMaintenance",
+   "title": "`IdleMaintenance` and `AgentSession` know each other",
+   "at": "packages/coding-agent/src/session/idle-maintenance.ts:99",
+   "notes": [
+    "packages/coding-agent/src/session/idle-maintenance.ts:99: IdleMaintenance uses AgentSession",
+    "packages/coding-agent/src/session/agent-session.ts:3359: AgentSession uses IdleMaintenance"
+   ],
+   "body": [
+    "IdleMaintenance (packages/coding-agent/src/session/idle-maintenance.ts) ◀━━▶ AgentSession (packages/coding-agent/src/session/agent-session.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/ai/src/providers",
+   "title": "`packages/ai/src/providers/` is wide: it holds 92 files and directories, more than 40",
+   "at": "packages/ai/src/providers/amazon-bedrock.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/ai/src/utils",
+   "title": "`packages/ai/src/utils/` is wide: it holds 41 files and directories, more than 40",
+   "at": "packages/ai/src/utils/abort.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/coding-agent/src",
+   "title": "`packages/coding-agent/src/` is wide: it holds 98 files and directories, more than 40",
+   "at": "packages/coding-agent/src/cli-commands.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/coding-agent/src/cli",
+   "title": "`packages/coding-agent/src/cli/` is wide: it holds 73 files and directories, more than 40",
+   "at": "packages/coding-agent/src/cli/agents-cli.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/coding-agent/src/commands",
+   "title": "`packages/coding-agent/src/commands/` is wide: it holds 55 files and directories, more than 40",
+   "at": "packages/coding-agent/src/commands/acp.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/coding-agent/src/session",
+   "title": "`packages/coding-agent/src/session/` is wide: it holds 135 files and directories, more than 40",
+   "at": "packages/coding-agent/src/session/acp-permission-gate.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/coding-agent/src/tools",
+   "title": "`packages/coding-agent/src/tools/` is wide: it holds 119 files and directories, more than 40",
+   "at": "packages/coding-agent/src/tools/acp-bridge.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/coding-agent/src/tools/browser",
+   "title": "`packages/coding-agent/src/tools/browser/` is wide: it holds 51 files and directories, more than 40",
+   "at": "packages/coding-agent/src/tools/browser/attach.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/coding-agent/src/ui/overlays/panels",
+   "title": "`packages/coding-agent/src/ui/overlays/panels/` is wide: it holds 46 files and directories, more than 40",
+   "at": "packages/coding-agent/src/ui/overlays/panels/agent-transcript-viewer-model.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/coding-agent/src/ui/styles/tools",
+   "title": "`packages/coding-agent/src/ui/styles/tools/` is wide: it holds 45 files and directories, more than 40",
+   "at": "packages/coding-agent/src/ui/styles/tools/agent-common.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/coding-agent/src/ui/tools",
+   "title": "`packages/coding-agent/src/ui/tools/` is wide: it holds 46 files and directories, more than 40",
+   "at": "packages/coding-agent/src/ui/tools/agent-common.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/coding-agent/src/utils",
+   "title": "`packages/coding-agent/src/utils/` is wide: it holds 74 files and directories, more than 40",
+   "at": "packages/coding-agent/src/utils/active-repo-context.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/mnemopi/src/core",
+   "title": "`packages/mnemopi/src/core/` is wide: it holds 41 files and directories, more than 40",
+   "at": "packages/mnemopi/src/core/aaak.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/tui/src/term/painters",
+   "title": "`packages/tui/src/term/painters/` is wide: it holds 43 files and directories, more than 40",
+   "at": "packages/tui/src/term/painters/agent.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/utils/src",
+   "title": "`packages/utils/src/` is wide: it holds 85 files and directories, more than 40",
+   "at": "packages/utils/src/abortable.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

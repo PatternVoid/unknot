@@ -1,0 +1,1326 @@
+{
+ "repo": "coze-dev/coze-studio",
+ "stars": 21827,
+ "sizeKb": 75492,
+ "created": "2025-06-26",
+ "pushed": "2026-07-29",
+ "desc": "An AI agent development platform with all-in-one visual tools, simplifying agent creation, debugging, and deployment like never before. Coze",
+ "measuredAt": "2026-11-26T08:36:32.461Z",
+ "commit": "fefb05ff27be1da939612fbf9faf5db62583b8ae",
+ "seconds": 130.9,
+ "files": 8335,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "frontend/packages/arch/logger/src/logger/core.ts#BaseLogger.disableConsole",
+   "title": "`BaseLogger.disableConsole` is changed outside `BaseLogger`: 2 files in 2 modules",
+   "at": "frontend/packages/arch/logger/src/logger/core.ts:64",
+   "notes": [
+    "frontend/packages/arch/logger/src/logger/logger.ts:40",
+    "frontend/packages/arch/logger/src/reporter/index.ts:73"
+   ],
+   "body": [
+    "BaseLogger.disableConsole ◀━ frontend/packages/arch/logger/src/logger, frontend/packages/arch/logger/src/reporter",
+    "kept: ctx, logOptionsResolvers"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "frontend/packages/arch/logger/src/logger/core.ts#Logger.persist",
+   "title": "`Logger.persist` is changed outside `Logger`: 1 file in 1 module",
+   "at": "frontend/packages/arch/logger/src/logger/core.ts:183",
+   "notes": [
+    "frontend/packages/arch/logger/src/reporter/index.ts:75"
+   ],
+   "body": [
+    "Logger.persist ◀━ frontend/packages/arch/logger/src/reporter"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "frontend/packages/common/chat-area/chat-core/src/chat-sdk/services/message-manager-service.ts#MessageManagerService.conversation_id",
+   "title": "`MessageManagerService.conversation_id` is changed outside `MessageManagerService`: 1 file in 1 module",
+   "at": "frontend/packages/common/chat-area/chat-core/src/chat-sdk/services/message-manager-service.ts:55",
+   "notes": [
+    "frontend/packages/common/chat-area/chat-core/src/chat-sdk/index.ts:529"
+   ],
+   "body": [
+    "MessageManagerService.conversation_id ◀━ frontend/packages/common/chat-area/chat-core/src/chat-sdk",
+    "kept: messageManager, scene, bot_id, preset_bot, draft_mode, httpChunk, chunkProcessor, reportEventsTracer, reportLogWithScope"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "frontend/packages/common/chat-area/chat-core/src/message/presend-local-message/presend-local-message-factory.ts#PreSendLocalMessageFactory.conversation_id",
+   "title": "`PreSendLocalMessageFactory.conversation_id` is changed outside `PreSendLocalMessageFactory`: 1 file in 1 module",
+   "at": "frontend/packages/common/chat-area/chat-core/src/message/presend-local-message/presend-local-message-factory.ts:72",
+   "notes": [
+    "frontend/packages/common/chat-area/chat-core/src/chat-sdk/index.ts:530"
+   ],
+   "body": [
+    "PreSendLocalMessageFactory.conversation_id ◀━ frontend/packages/common/chat-area/chat-core/src/chat-sdk",
+    "kept: bot_id, preset_bot, user, scene, bot_version, draft_mode"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "frontend/packages/project-ide/view/src/lumino/widgets/boxengine.ts#BoxSizer.minSize",
+   "title": "`BoxSizer.minSize` is changed outside `BoxSizer`: 4 files in 1 module",
+   "at": "frontend/packages/project-ide/view/src/lumino/widgets/boxengine.ts:66",
+   "notes": [
+    "frontend/packages/project-ide/view/src/lumino/widgets/boxlayout.ts:344",
+    "frontend/packages/project-ide/view/src/lumino/widgets/docklayout.ts:1756",
+    "frontend/packages/project-ide/view/src/lumino/widgets/gridlayout.ts:486",
+    "frontend/packages/project-ide/view/src/lumino/widgets/splitlayout.ts:544"
+   ],
+   "body": [
+    "BoxSizer.minSize ◀━ frontend/packages/project-ide/view/src/lumino/widgets",
+    "also changed outside: sizeHint, stretch, size",
+    "kept: done"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "frontend/packages/project-ide/view/src/lumino/widgets/boxengine.ts#BoxSizer.size",
+   "title": "`BoxSizer.size` is changed outside `BoxSizer`: 2 files in 1 module",
+   "at": "frontend/packages/project-ide/view/src/lumino/widgets/boxengine.ts:113",
+   "notes": [
+    "frontend/packages/project-ide/view/src/lumino/widgets/docklayout.ts:1528",
+    "frontend/packages/project-ide/view/src/lumino/widgets/splitlayout.ts:221"
+   ],
+   "body": [
+    "BoxSizer.size ◀━ frontend/packages/project-ide/view/src/lumino/widgets",
+    "also changed outside: minSize, sizeHint, stretch",
+    "kept: done"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "frontend/packages/project-ide/view/src/lumino/widgets/boxengine.ts#BoxSizer.sizeHint",
+   "title": "`BoxSizer.sizeHint` is changed outside `BoxSizer`: 3 files in 1 module",
+   "at": "frontend/packages/project-ide/view/src/lumino/widgets/boxengine.ts:51",
+   "notes": [
+    "frontend/packages/project-ide/view/src/lumino/widgets/boxlayout.ts:353",
+    "frontend/packages/project-ide/view/src/lumino/widgets/docklayout.ts:977",
+    "frontend/packages/project-ide/view/src/lumino/widgets/splitlayout.ts:220"
+   ],
+   "body": [
+    "BoxSizer.sizeHint ◀━ frontend/packages/project-ide/view/src/lumino/widgets",
+    "also changed outside: minSize, stretch, size",
+    "kept: done"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "frontend/packages/project-ide/view/src/lumino/widgets/boxengine.ts#BoxSizer.stretch",
+   "title": "`BoxSizer.stretch` is changed outside `BoxSizer`: 4 files in 1 module",
+   "at": "frontend/packages/project-ide/view/src/lumino/widgets/boxengine.ts:99",
+   "notes": [
+    "frontend/packages/project-ide/view/src/lumino/widgets/boxlayout.ts:354",
+    "frontend/packages/project-ide/view/src/lumino/widgets/docklayout.ts:1577",
+    "frontend/packages/project-ide/view/src/lumino/widgets/gridlayout.ts:237",
+    "frontend/packages/project-ide/view/src/lumino/widgets/splitlayout.ts:553"
+   ],
+   "body": [
+    "BoxSizer.stretch ◀━ frontend/packages/project-ide/view/src/lumino/widgets",
+    "also changed outside: minSize, sizeHint, size",
+    "kept: done"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "frontend/packages/project-ide/view/src/lumino/widgets/tabbar.ts#TabBar.allowDeselect",
+   "title": "`TabBar.allowDeselect` is changed outside `TabBar`: 1 file in 1 module",
+   "at": "frontend/packages/project-ide/view/src/lumino/widgets/tabbar.ts:214",
+   "notes": [
+    "frontend/packages/project-ide/view/src/lumino/widgets/dockpanel.ts:959"
+   ],
+   "body": [
+    "TabBar.allowDeselect ◀━ frontend/packages/project-ide/view/src/lumino/widgets",
+    "also changed outside: tabsMovable, removeBehavior, insertBehavior"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "frontend/packages/project-ide/view/src/lumino/widgets/tabbar.ts#TabBar.insertBehavior",
+   "title": "`TabBar.insertBehavior` is changed outside `TabBar`: 1 file in 1 module",
+   "at": "frontend/packages/project-ide/view/src/lumino/widgets/tabbar.ts:219",
+   "notes": [
+    "frontend/packages/project-ide/view/src/lumino/widgets/dockpanel.ts:962"
+   ],
+   "body": [
+    "TabBar.insertBehavior ◀━ frontend/packages/project-ide/view/src/lumino/widgets",
+    "also changed outside: tabsMovable, allowDeselect, removeBehavior"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "frontend/packages/project-ide/view/src/lumino/widgets/tabbar.ts#TabBar.removeBehavior",
+   "title": "`TabBar.removeBehavior` is changed outside `TabBar`: 1 file in 1 module",
+   "at": "frontend/packages/project-ide/view/src/lumino/widgets/tabbar.ts:224",
+   "notes": [
+    "frontend/packages/project-ide/view/src/lumino/widgets/dockpanel.ts:961"
+   ],
+   "body": [
+    "TabBar.removeBehavior ◀━ frontend/packages/project-ide/view/src/lumino/widgets",
+    "also changed outside: tabsMovable, allowDeselect, insertBehavior"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "frontend/packages/project-ide/view/src/lumino/widgets/tabbar.ts#TabBar.tabsMovable",
+   "title": "`TabBar.tabsMovable` is changed outside `TabBar`: 2 files in 1 module",
+   "at": "frontend/packages/project-ide/view/src/lumino/widgets/tabbar.ts:190",
+   "notes": [
+    "frontend/packages/project-ide/view/src/lumino/widgets/dockpanel.ts:958",
+    "frontend/packages/project-ide/view/src/lumino/widgets/tabpanel.ts:171"
+   ],
+   "body": [
+    "TabBar.tabsMovable ◀━ frontend/packages/project-ide/view/src/lumino/widgets",
+    "also changed outside: allowDeselect, removeBehavior, insertBehavior"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "frontend/packages/project-ide/view/src/shell/application-shell.ts#ApplicationShell.closeWidgetUriStack",
+   "title": "`ApplicationShell.closeWidgetUriStack` is changed outside `ApplicationShell`: 1 file in 1 module",
+   "at": "frontend/packages/project-ide/view/src/shell/application-shell.ts:124",
+   "notes": [
+    "frontend/packages/project-ide/view/src/contributions/view-common-contribution.ts:268"
+   ],
+   "body": [
+    "ApplicationShell.closeWidgetUriStack ◀━ frontend/packages/project-ide/view/src/contributions",
+    "kept: disableFullScreen, leftPanelHandler, mainPanel, bottomPanel, bottomSplitLayout, leftRightSplitLayout, statusBar, rightToolbar, activityBar, topPanel, primarySidebar, secondarySidebar, activityBarWidget, statusBarWidget"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "frontend/packages/project-ide/view/src/widget/react-widget.tsx#ReactWidget.uri",
+   "title": "`ReactWidget.uri` is changed outside `ReactWidget`: 1 file in 1 module",
+   "at": "frontend/packages/project-ide/view/src/widget/react-widget.tsx:35",
+   "notes": [
+    "frontend/packages/project-ide/view/src/widget/widget-open-handler.ts:90"
+   ],
+   "body": [
+    "ReactWidget.uri ◀━ frontend/packages/project-ide/view/src/widget",
+    "kept: wrapperWidget, onWidgetResizeEmitter, onWidgetResize"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "frontend/packages/project-ide/view/src/widget/tab-bar/toolbar.tsx#TabBarToolbar.tabBar",
+   "title": "`TabBarToolbar.tabBar` is changed outside `TabBarToolbar`: 1 file in 1 module",
+   "at": "frontend/packages/project-ide/view/src/widget/tab-bar/toolbar.tsx:61",
+   "notes": [
+    "frontend/packages/project-ide/view/src/widget/tab-bar/custom-tabbar.ts:68"
+   ],
+   "body": [
+    "TabBarToolbar.tabBar ◀━ frontend/packages/project-ide/view/src/widget/tab-bar",
+    "kept: shell, shortcutsService, hoverService, commandRegistry, widgetManager, currentURI"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "frontend/packages/studio/autosave/src/core/observer.ts#AutosaveObserver.lock",
+   "title": "`AutosaveObserver.lock` is changed outside `AutosaveObserver`: 1 file in 1 module",
+   "at": "frontend/packages/studio/autosave/src/core/observer.ts:34",
+   "notes": [
+    "frontend/packages/studio/autosave/src/core/manager.ts:141"
+   ],
+   "body": [
+    "AutosaveObserver.lock ◀━ frontend/packages/studio/autosave/src/core",
+    "kept: debouncedSaveFunc, nextState, prevState, config"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "frontend/packages/components/resource-tree/src/components/base-node/index.tsx <-> frontend/packages/components/resource-tree/src/components/index.tsx <-> frontend/packages/components/resource-tree/src/hooks/index.tsx <-> frontend/packages/components/resource-tree/src/hooks/use-editor-props.tsx",
+   "title": "4 files import each other",
+   "at": "frontend/packages/components/resource-tree/src/components/base-node/index.tsx",
+   "notes": [
+    "frontend/packages/components/resource-tree/src/components/base-node/index.tsx imports frontend/packages/components/resource-tree/src/hooks/index.tsx",
+    "frontend/packages/components/resource-tree/src/hooks/index.tsx imports frontend/packages/components/resource-tree/src/hooks/use-editor-props.tsx",
+    "frontend/packages/components/resource-tree/src/hooks/use-editor-props.tsx imports frontend/packages/components/resource-tree/src/components/index.tsx",
+    "frontend/packages/components/resource-tree/src/components/index.tsx imports frontend/packages/components/resource-tree/src/components/base-node/index.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "frontend/packages/data/knowledge/knowledge-ide-base/src/components/index.ts <-> frontend/packages/data/knowledge/knowledge-ide-base/src/components/knowledge-nav-bar/index.tsx",
+   "title": "2 files import each other",
+   "at": "frontend/packages/data/knowledge/knowledge-ide-base/src/components/index.ts",
+   "notes": [
+    "frontend/packages/data/knowledge/knowledge-ide-base/src/components/index.ts imports frontend/packages/data/knowledge/knowledge-ide-base/src/components/knowledge-nav-bar/index.tsx",
+    "frontend/packages/data/knowledge/knowledge-ide-base/src/components/knowledge-nav-bar/index.tsx imports frontend/packages/data/knowledge/knowledge-ide-base/src/components/index.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "frontend/packages/project-ide/core/src/index.ts <-> frontend/packages/project-ide/core/src/label/index.ts <-> frontend/packages/project-ide/core/src/label/uri-label.tsx",
+   "title": "3 files import each other",
+   "at": "frontend/packages/project-ide/core/src/index.ts",
+   "notes": [
+    "frontend/packages/project-ide/core/src/index.ts imports frontend/packages/project-ide/core/src/label/index.ts",
+    "frontend/packages/project-ide/core/src/label/index.ts imports frontend/packages/project-ide/core/src/label/uri-label.tsx",
+    "frontend/packages/project-ide/core/src/label/uri-label.tsx imports frontend/packages/project-ide/core/src/index.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "frontend/packages/project-ide/main/src/index.tsx <-> frontend/packages/project-ide/main/src/layout.tsx",
+   "title": "2 files import each other",
+   "at": "frontend/packages/project-ide/main/src/index.tsx",
+   "notes": [
+    "frontend/packages/project-ide/main/src/index.tsx imports frontend/packages/project-ide/main/src/layout.tsx",
+    "frontend/packages/project-ide/main/src/layout.tsx imports frontend/packages/project-ide/main/src/index.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "frontend/packages/workflow/playground/src/components/template-panel/index.tsx <-> frontend/packages/workflow/playground/src/components/template-panel/template-preview-inner.tsx <-> frontend/packages/workflow/playground/src/components/template-panel/template-preview.tsx <-> frontend/packages/workflow/playground/src/components/workflow-container/index.tsx <-> frontend/packages/workflow/playground/src/components/workflow-header/components/index.ts <-> frontend/packages/workflow/playground/src/components/workflow-header/components/reference-button/index.tsx <-> frontend/packages/workflow/playground/src/components/workflow-header/components/reference-modal/index.tsx <-> frontend/packages/workflow/playground/src/components/workflow-header/components/reference-modal/link-node.tsx <-> frontend/packages/workflow/playground/src/components/workflow-header/index.tsx <-> frontend/packages/workflow/playground/src/index.tsx <-> frontend/packages/workflow/playground/src/use-workflow-playground.tsx <-> frontend/packages/workflow/playground/src/workflow-playground.tsx",
+   "title": "12 files import each other",
+   "at": "frontend/packages/workflow/playground/src/components/workflow-header/components/index.ts",
+   "notes": [
+    "frontend/packages/workflow/playground/src/components/workflow-header/components/index.ts imports frontend/packages/workflow/playground/src/components/workflow-header/components/reference-modal/link-node.tsx",
+    "frontend/packages/workflow/playground/src/components/workflow-header/components/reference-modal/link-node.tsx imports frontend/packages/workflow/playground/src/index.tsx",
+    "frontend/packages/workflow/playground/src/index.tsx imports frontend/packages/workflow/playground/src/components/workflow-header/components/index.ts"
+   ],
+   "body": [
+    "in the cycle: frontend/packages/workflow/playground/src/components/template-panel/index.tsx, frontend/packages/workflow/playground/src/components/template-panel/template-preview-inner.tsx, frontend/packages/workflow/playground/src/components/template-panel/template-preview.tsx, frontend/packages/workflow/playground/src/components/workflow-container/index.tsx, frontend/packages/workflow/playground/src/components/workflow-header/components/index.ts, frontend/packages/workflow/playground/src/components/workflow-header/components/reference-button/index.tsx, frontend/packages/workflow/playground/src/components/workflow-header/components/reference-modal/index.tsx, and 5 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/packages/arch/idl/src/auto-generated/bytefaas_api/index.ts",
+   "title": "`frontend/packages/arch/idl/src/auto-generated/bytefaas_api/index.ts` is long: it has 6008 lines, more than 1500",
+   "at": "frontend/packages/arch/idl/src/auto-generated/bytefaas_api/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/packages/arch/idl/src/auto-generated/developer_api/index.ts",
+   "title": "`frontend/packages/arch/idl/src/auto-generated/developer_api/index.ts` is long: it has 3467 lines, more than 1500",
+   "at": "frontend/packages/arch/idl/src/auto-generated/developer_api/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/packages/arch/idl/src/auto-generated/developer_api/namespaces/developer_api.ts",
+   "title": "`frontend/packages/arch/idl/src/auto-generated/developer_api/namespaces/developer_api.ts` is long: it has 5091 lines, more than 1500",
+   "at": "frontend/packages/arch/idl/src/auto-generated/developer_api/namespaces/developer_api.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/packages/arch/idl/src/auto-generated/devops_evaluation/index.ts",
+   "title": "`frontend/packages/arch/idl/src/auto-generated/devops_evaluation/index.ts` is long: it has 3960 lines, more than 1500",
+   "at": "frontend/packages/arch/idl/src/auto-generated/devops_evaluation/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/packages/arch/idl/src/auto-generated/english_examination/index.ts",
+   "title": "`frontend/packages/arch/idl/src/auto-generated/english_examination/index.ts` is long: it has 1836 lines, more than 1500",
+   "at": "frontend/packages/arch/idl/src/auto-generated/english_examination/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/packages/arch/idl/src/auto-generated/evaluation_api/index.ts",
+   "title": "`frontend/packages/arch/idl/src/auto-generated/evaluation_api/index.ts` is long: it has 4045 lines, more than 1500",
+   "at": "frontend/packages/arch/idl/src/auto-generated/evaluation_api/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/packages/arch/idl/src/auto-generated/fornax_api/index.ts",
+   "title": "`frontend/packages/arch/idl/src/auto-generated/fornax_api/index.ts` is long: it has 4047 lines, more than 1500",
+   "at": "frontend/packages/arch/idl/src/auto-generated/fornax_api/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/packages/arch/idl/src/auto-generated/fornax_api2/index.ts",
+   "title": "`frontend/packages/arch/idl/src/auto-generated/fornax_api2/index.ts` is long: it has 3983 lines, more than 1500",
+   "at": "frontend/packages/arch/idl/src/auto-generated/fornax_api2/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/packages/arch/idl/src/auto-generated/fornax_ml_flow/index.ts",
+   "title": "`frontend/packages/arch/idl/src/auto-generated/fornax_ml_flow/index.ts` is long: it has 2863 lines, more than 1500",
+   "at": "frontend/packages/arch/idl/src/auto-generated/fornax_ml_flow/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/packages/arch/idl/src/auto-generated/memory/index.ts",
+   "title": "`frontend/packages/arch/idl/src/auto-generated/memory/index.ts` is long: it has 1612 lines, more than 1500",
+   "at": "frontend/packages/arch/idl/src/auto-generated/memory/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/packages/arch/idl/src/auto-generated/pat_permission_api/index.ts",
+   "title": "`frontend/packages/arch/idl/src/auto-generated/pat_permission_api/index.ts` is long: it has 2103 lines, more than 1500",
+   "at": "frontend/packages/arch/idl/src/auto-generated/pat_permission_api/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/packages/arch/idl/src/auto-generated/pat_permission_api/namespaces/openapi.ts",
+   "title": "`frontend/packages/arch/idl/src/auto-generated/pat_permission_api/namespaces/openapi.ts` is long: it has 2001 lines, more than 1500",
+   "at": "frontend/packages/arch/idl/src/auto-generated/pat_permission_api/namespaces/openapi.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/packages/arch/idl/src/auto-generated/playground_api/index.ts",
+   "title": "`frontend/packages/arch/idl/src/auto-generated/playground_api/index.ts` is long: it has 2273 lines, more than 1500",
+   "at": "frontend/packages/arch/idl/src/auto-generated/playground_api/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/packages/arch/idl/src/auto-generated/playground_api/namespaces/playground.ts",
+   "title": "`frontend/packages/arch/idl/src/auto-generated/playground_api/namespaces/playground.ts` is long: it has 5234 lines, more than 1500",
+   "at": "frontend/packages/arch/idl/src/auto-generated/playground_api/namespaces/playground.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/packages/arch/idl/src/auto-generated/prompt_api/index.ts",
+   "title": "`frontend/packages/arch/idl/src/auto-generated/prompt_api/index.ts` is long: it has 2023 lines, more than 1500",
+   "at": "frontend/packages/arch/idl/src/auto-generated/prompt_api/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/packages/arch/idl/src/auto-generated/prompt_api2/index.ts",
+   "title": "`frontend/packages/arch/idl/src/auto-generated/prompt_api2/index.ts` is long: it has 2009 lines, more than 1500",
+   "at": "frontend/packages/arch/idl/src/auto-generated/prompt_api2/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/packages/arch/idl/src/auto-generated/workflow_api/index.ts",
+   "title": "`frontend/packages/arch/idl/src/auto-generated/workflow_api/index.ts` is long: it has 2591 lines, more than 1500",
+   "at": "frontend/packages/arch/idl/src/auto-generated/workflow_api/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/packages/arch/idl/src/auto-generated/workflow_api/namespaces/workflow.ts",
+   "title": "`frontend/packages/arch/idl/src/auto-generated/workflow_api/namespaces/workflow.ts` is long: it has 3718 lines, more than 1500",
+   "at": "frontend/packages/arch/idl/src/auto-generated/workflow_api/namespaces/workflow.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "frontend/packages/arch/tea-interface/src/events.ts",
+   "title": "`frontend/packages/arch/tea-interface/src/events.ts` is long: it has 1925 lines, more than 1500",
+   "at": "frontend/packages/arch/tea-interface/src/events.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/packages/agent-ide/bot-plugin/mock-set/src/component <-> frontend/packages/agent-ide/bot-plugin/mock-set/src/hook <-> frontend/packages/agent-ide/bot-plugin/mock-set/src/util",
+   "title": "3 modules import each other; 2 imports go against the layers",
+   "at": "frontend/packages/agent-ide/bot-plugin/mock-set/src/hook/use-mock-set-in-setting-modal.ts",
+   "notes": [
+    "upward import: frontend/packages/agent-ide/bot-plugin/mock-set/src/hook/use-mock-set-in-setting-modal.ts -> frontend/packages/agent-ide/bot-plugin/mock-set/src/component/const.ts",
+    "upward import: frontend/packages/agent-ide/bot-plugin/mock-set/src/util/index.ts -> frontend/packages/agent-ide/bot-plugin/mock-set/src/component/const.ts"
+   ],
+   "body": [
+    "layers, lowest first: frontend/packages/agent-ide/bot-plugin/mock-set/src/util ◀ frontend/packages/agent-ide/bot-plugin/mock-set/src/hook ◀ frontend/packages/agent-ide/bot-plugin/mock-set/src/component"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/packages/agent-ide/bot-plugin/tools/src/components/example-modal <-> frontend/packages/agent-ide/bot-plugin/tools/src/hooks/example",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "frontend/packages/agent-ide/bot-plugin/tools/src/components/example-modal/index.tsx",
+   "notes": [
+    "upward import: frontend/packages/agent-ide/bot-plugin/tools/src/components/example-modal/index.tsx -> frontend/packages/agent-ide/bot-plugin/tools/src/hooks/example/use-debug-footer.tsx"
+   ],
+   "body": [
+    "layers, lowest first: frontend/packages/agent-ide/bot-plugin/tools/src/components/example-modal ◀ frontend/packages/agent-ide/bot-plugin/tools/src/hooks/example"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/packages/agent-ide/space-bot/src/component/data-set <-> frontend/packages/agent-ide/space-bot/src/hook",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "frontend/packages/agent-ide/space-bot/src/hook/index.ts",
+   "notes": [
+    "upward import: frontend/packages/agent-ide/space-bot/src/hook/index.ts -> frontend/packages/agent-ide/space-bot/src/component/data-set/data-set-area.tsx"
+   ],
+   "body": [
+    "layers, lowest first: frontend/packages/agent-ide/space-bot/src/hook ◀ frontend/packages/agent-ide/space-bot/src/component/data-set"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/packages/agent-ide/tool/src/components/agent-skill-modal <-> frontend/packages/agent-ide/tool/src/hooks/agent-skill-modal",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "frontend/packages/agent-ide/tool/src/components/agent-skill-modal/index.tsx",
+   "notes": [
+    "upward import: frontend/packages/agent-ide/tool/src/components/agent-skill-modal/index.tsx -> frontend/packages/agent-ide/tool/src/hooks/agent-skill-modal/use-agent-modal-trigger-event.ts"
+   ],
+   "body": [
+    "layers, lowest first: frontend/packages/agent-ide/tool/src/components/agent-skill-modal ◀ frontend/packages/agent-ide/tool/src/hooks/agent-skill-modal"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/packages/agent-ide/tool/src/context <-> frontend/packages/agent-ide/tool/src/hooks/builtin",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "frontend/packages/agent-ide/tool/src/context/ability-area-context.tsx",
+   "notes": [
+    "upward import: frontend/packages/agent-ide/tool/src/context/ability-area-context.tsx -> frontend/packages/agent-ide/tool/src/hooks/builtin/use-create-store.ts"
+   ],
+   "body": [
+    "layers, lowest first: frontend/packages/agent-ide/tool/src/context ◀ frontend/packages/agent-ide/tool/src/hooks/builtin"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/packages/arch/logger/src/logger <-> frontend/packages/arch/logger/src/reporter <-> frontend/packages/arch/logger/src/slardar",
+   "title": "3 modules import each other; 1 import goes against the layers",
+   "at": "frontend/packages/arch/logger/src/slardar/runtime.ts",
+   "notes": [
+    "upward import: frontend/packages/arch/logger/src/slardar/runtime.ts -> frontend/packages/arch/logger/src/reporter/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: frontend/packages/arch/logger/src/slardar ◀ frontend/packages/arch/logger/src/logger ◀ frontend/packages/arch/logger/src/reporter"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/packages/common/biz-components/src/parameters/components/custom-tree-node <-> frontend/packages/common/biz-components/src/parameters/hooks <-> frontend/packages/common/biz-components/src/parameters/utils",
+   "title": "3 modules import each other; 1 import goes against the layers",
+   "at": "frontend/packages/common/biz-components/src/parameters/components/custom-tree-node/index.tsx",
+   "notes": [
+    "upward import: frontend/packages/common/biz-components/src/parameters/components/custom-tree-node/index.tsx -> frontend/packages/common/biz-components/src/parameters/hooks/use-config.ts"
+   ],
+   "body": [
+    "layers, lowest first: frontend/packages/common/biz-components/src/parameters/components/custom-tree-node ◀ frontend/packages/common/biz-components/src/parameters/utils ◀ frontend/packages/common/biz-components/src/parameters/hooks"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/packages/common/biz-components/src/select-intelligence-modal/components <-> frontend/packages/common/biz-components/src/select-intelligence-modal/hooks/use-case",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "frontend/packages/common/biz-components/src/select-intelligence-modal/components/index.tsx",
+   "notes": [
+    "upward import: frontend/packages/common/biz-components/src/select-intelligence-modal/components/index.tsx -> frontend/packages/common/biz-components/src/select-intelligence-modal/hooks/use-case/use-intelligence-search.ts"
+   ],
+   "body": [
+    "layers, lowest first: frontend/packages/common/biz-components/src/select-intelligence-modal/components ◀ frontend/packages/common/biz-components/src/select-intelligence-modal/hooks/use-case"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/packages/common/chat-area/chat-area/src/constants <-> frontend/packages/common/chat-area/chat-area/src/context/chat-area-context <-> frontend/packages/common/chat-area/chat-area/src/context/load-more <-> frontend/packages/common/chat-area/chat-area/src/context/message-box <-> frontend/packages/common/chat-area/chat-area/src/context/upload-controller-context <-> frontend/packages/common/chat-area/chat-area/src/hooks/context <-> frontend/packages/common/chat-area/chat-area/src/hooks/context/load-more <-> frontend/packages/common/chat-area/chat-area/src/hooks/file <-> frontend/packages/common/chat-area/chat-area/src/hooks/init <-> frontend/packages/common/chat-area/chat-area/src/hooks/messages <-> frontend/packages/common/chat-area/chat-area/src/hooks/messages/use-send-message <-> frontend/packages/common/chat-area/chat-area/src/hooks/public <-> frontend/packages/common/chat-area/chat-area/src/plugin/plugin-context <-> frontend/packages/common/chat-area/chat-area/src/service <-> frontend/packages/common/chat-area/chat-area/src/service/fix-message <-> frontend/packages/common/chat-area/chat-area/src/service/helper <-> frontend/packages/common/chat-area/chat-area/src/service/ignore-message <-> frontend/packages/common/chat-area/chat-area/src/service/init-service <-> frontend/packages/common/chat-area/chat-area/src/service/load-more <-> frontend/packages/common/chat-area/chat-area/src/service/mark-read <-> frontend/packages/common/chat-area/chat-area/src/store <-> frontend/packages/common/chat-area/chat-area/src/utils",
+   "title": "22 modules import each other; 10 imports go against the layers",
+   "at": "frontend/packages/common/chat-area/chat-area/src/hooks/context/use-chat-area-context.ts",
+   "notes": [
+    "upward import: frontend/packages/common/chat-area/chat-area/src/hooks/context/use-chat-area-context.ts -> frontend/packages/common/chat-area/chat-area/src/context/chat-area-context/context.tsx",
+    "upward import: frontend/packages/common/chat-area/chat-area/src/hooks/context/load-more/get-load-request.ts -> frontend/packages/common/chat-area/chat-area/src/service/fix-message/fix-history-message-list.ts",
+    "upward import: frontend/packages/common/chat-area/chat-area/src/hooks/init/use-create-and-update-init-service.ts -> frontend/packages/common/chat-area/chat-area/src/context/chat-area-context/default-props.ts",
+    "upward import: frontend/packages/common/chat-area/chat-area/src/hooks/public/use-delete-message-group.ts -> frontend/packages/common/chat-area/chat-area/src/hooks/messages/use-delete-message-group.ts",
+    "upward import: frontend/packages/common/chat-area/chat-area/src/service/fix-message/fix-history-message-list.ts -> frontend/packages/common/chat-area/chat-area/src/service/ignore-message/index.ts",
+    "upward import: frontend/packages/common/chat-area/chat-area/src/utils/stop-responding.ts -> frontend/packages/common/chat-area/chat-area/src/hooks/messages/use-anwer-message-helper.ts",
+    "upward import: frontend/packages/common/chat-area/chat-area/src/utils/upload.ts -> frontend/packages/common/chat-area/chat-area/src/constants/file.ts",
+    "upward import: frontend/packages/common/chat-area/chat-area/src/utils/init-plugins.ts -> frontend/packages/common/chat-area/chat-area/src/plugin/plugin-context/index.ts",
+    "upward import: frontend/packages/common/chat-area/chat-area/src/utils/upload.ts -> frontend/packages/common/chat-area/chat-area/src/store/types.ts",
+    "upward import: frontend/packages/common/chat-area/chat-area/src/utils/build-in-process-sent-message.ts -> frontend/packages/common/chat-area/chat-area/src/store/types.ts"
+   ],
+   "body": [
+    "layers, lowest first: frontend/packages/common/chat-area/chat-area/src/utils ◀ frontend/packages/common/chat-area/chat-area/src/service ◀ frontend/packages/common/chat-area/chat-area/src/service/helper ◀ frontend/packages/common/chat-area/chat-area/src/store ◀ frontend/packages/common/chat-area/chat-area/src/constants ◀ frontend/packages/common/chat-area/chat-area/src/service/load-more ◀ frontend/packages/common/chat-area/chat-area/src/context/load-more ◀ frontend/packages/common/chat-area/chat-area/src/service/mark-read ◀ frontend/packages/common/chat-area/chat-area/src/hooks/context ◀ frontend/packages/common/chat-area/chat-area/src/context/message-box ◀ frontend/packages/common/chat-area/chat-area/src/context/upload-controller-context ◀ frontend/packages/common/chat-area/chat-area/src/hooks/messages/use-send-message ◀ frontend/packages/common/chat-area/chat-area/src/hooks/context/load-more ◀ frontend/packages/common/chat-area/chat-area/src/hooks/public ◀ frontend/packages/common/chat-area/chat-area/src/service/fix-message ◀ frontend/packages/common/chat-area/chat-area/src/service/init-service ◀ frontend/packages/common/chat-area/chat-area/src/hooks/init ◀ frontend/packages/common/chat-area/chat-area/src/context/chat-area-context ◀ frontend/packages/common/chat-area/chat-area/src/service/ignore-message ◀ frontend/packages/common/chat-area/chat-area/src/hooks/messages ◀ frontend/packages/common/chat-area/chat-area/src/hooks/file ◀ frontend/packages/common/chat-area/chat-area/src/plugin/plugin-context"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/packages/common/chat-area/plugin-chat-shortcuts/src/hooks <-> frontend/packages/common/chat-area/plugin-chat-shortcuts/src/shortcut-template <-> frontend/packages/common/chat-area/plugin-chat-shortcuts/src/shortcut-tool/shortcut-edit",
+   "title": "3 modules import each other; 1 import goes against the layers",
+   "at": "frontend/packages/common/chat-area/plugin-chat-shortcuts/src/hooks/shortcut.ts",
+   "notes": [
+    "upward import: frontend/packages/common/chat-area/plugin-chat-shortcuts/src/hooks/shortcut.ts -> frontend/packages/common/chat-area/plugin-chat-shortcuts/src/shortcut-tool/shortcut-edit/method.ts"
+   ],
+   "body": [
+    "layers, lowest first: frontend/packages/common/chat-area/plugin-chat-shortcuts/src/hooks ◀ frontend/packages/common/chat-area/plugin-chat-shortcuts/src/shortcut-template ◀ frontend/packages/common/chat-area/plugin-chat-shortcuts/src/shortcut-tool/shortcut-edit"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/packages/community/explore/src/hooks <-> frontend/packages/community/explore/src/pages/search",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "frontend/packages/community/explore/src/hooks/use-entity-type.ts",
+   "notes": [
+    "upward import: frontend/packages/community/explore/src/hooks/use-entity-type.ts -> frontend/packages/community/explore/src/pages/search/config.ts"
+   ],
+   "body": [
+    "layers, lowest first: frontend/packages/community/explore/src/hooks ◀ frontend/packages/community/explore/src/pages/search"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/packages/components/resource-tree/src/components/lines-render <-> frontend/packages/components/resource-tree/src/services <-> frontend/packages/components/resource-tree/src/utils",
+   "title": "3 modules import each other; 1 import goes against the layers",
+   "at": "frontend/packages/components/resource-tree/src/utils/line.ts",
+   "notes": [
+    "upward import: frontend/packages/components/resource-tree/src/utils/line.ts -> frontend/packages/components/resource-tree/src/components/lines-render/utils.tsx"
+   ],
+   "body": [
+    "layers, lowest first: frontend/packages/components/resource-tree/src/utils ◀ frontend/packages/components/resource-tree/src/services ◀ frontend/packages/components/resource-tree/src/components/lines-render"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/packages/data/memory/database-v2-main/src/components/database-table-data <-> frontend/packages/data/memory/database-v2-main/src/components/row-edit-modal <-> frontend/packages/data/memory/database-v2-main/src/hooks <-> frontend/packages/data/memory/database-v2-main/src/utils",
+   "title": "4 modules import each other; 2 imports go against the layers",
+   "at": "frontend/packages/data/memory/database-v2-main/src/hooks/use-table-data.ts",
+   "notes": [
+    "upward import: frontend/packages/data/memory/database-v2-main/src/hooks/use-table-data.ts -> frontend/packages/data/memory/database-v2-main/src/components/database-table-data/type.ts",
+    "upward import: frontend/packages/data/memory/database-v2-main/src/utils/is-table-data-error-or-un-submit.ts -> frontend/packages/data/memory/database-v2-main/src/components/database-table-data/type.ts"
+   ],
+   "body": [
+    "layers, lowest first: frontend/packages/data/memory/database-v2-main/src/hooks ◀ frontend/packages/data/memory/database-v2-main/src/utils ◀ frontend/packages/data/memory/database-v2-main/src/components/row-edit-modal ◀ frontend/packages/data/memory/database-v2-main/src/components/database-table-data"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/packages/devops/common-modules/src/modules/query-trace/components/topology-flow/constant <-> frontend/packages/devops/common-modules/src/modules/query-trace/components/topology-flow/custom-edges <-> frontend/packages/devops/common-modules/src/modules/query-trace/components/topology-flow/custom-nodes",
+   "title": "3 modules import each other; 2 imports go against the layers",
+   "at": "frontend/packages/devops/common-modules/src/modules/query-trace/components/topology-flow/constant/flow.tsx",
+   "notes": [
+    "upward import: frontend/packages/devops/common-modules/src/modules/query-trace/components/topology-flow/constant/flow.tsx -> frontend/packages/devops/common-modules/src/modules/query-trace/components/topology-flow/custom-nodes/index.tsx",
+    "upward import: frontend/packages/devops/common-modules/src/modules/query-trace/components/topology-flow/constant/flow.tsx -> frontend/packages/devops/common-modules/src/modules/query-trace/components/topology-flow/custom-edges/index.tsx"
+   ],
+   "body": [
+    "layers, lowest first: frontend/packages/devops/common-modules/src/modules/query-trace/components/topology-flow/constant ◀ frontend/packages/devops/common-modules/src/modules/query-trace/components/topology-flow/custom-edges ◀ frontend/packages/devops/common-modules/src/modules/query-trace/components/topology-flow/custom-nodes"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/packages/project-ide/biz-workflow/src/conversation/conversation-content <-> frontend/packages/project-ide/biz-workflow/src/conversation/static-chat-list",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "frontend/packages/project-ide/biz-workflow/src/conversation/conversation-content/index.tsx",
+   "notes": [
+    "upward import: frontend/packages/project-ide/biz-workflow/src/conversation/conversation-content/index.tsx -> frontend/packages/project-ide/biz-workflow/src/conversation/static-chat-list/index.tsx"
+   ],
+   "body": [
+    "layers, lowest first: frontend/packages/project-ide/biz-workflow/src/conversation/conversation-content ◀ frontend/packages/project-ide/biz-workflow/src/conversation/static-chat-list"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/packages/project-ide/view/src/components/activity-bar <-> frontend/packages/project-ide/view/src/hooks <-> frontend/packages/project-ide/view/src/services <-> frontend/packages/project-ide/view/src/shell <-> frontend/packages/project-ide/view/src/utils <-> frontend/packages/project-ide/view/src/widget <-> frontend/packages/project-ide/view/src/widget/react-widgets <-> frontend/packages/project-ide/view/src/widget/react-widgets/activity-bar-widget",
+   "title": "8 modules import each other; 5 imports go against the layers",
+   "at": "frontend/packages/project-ide/view/src/shell/application-shell.ts",
+   "notes": [
+    "upward import: frontend/packages/project-ide/view/src/shell/application-shell.ts -> frontend/packages/project-ide/view/src/widget/react-widgets/status-bar-widget.tsx",
+    "upward import: frontend/packages/project-ide/view/src/shell/application-shell.ts -> frontend/packages/project-ide/view/src/widget/react-widgets/activity-bar-widget/index.tsx",
+    "upward import: frontend/packages/project-ide/view/src/utils/create-portal.tsx -> frontend/packages/project-ide/view/src/widget/react-widget.tsx",
+    "upward import: frontend/packages/project-ide/view/src/widget/widget-open-handler.ts -> frontend/packages/project-ide/view/src/shell/layout-restorer.ts",
+    "upward import: frontend/packages/project-ide/view/src/widget/widget-open-handler.ts -> frontend/packages/project-ide/view/src/shell/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: frontend/packages/project-ide/view/src/utils ◀ frontend/packages/project-ide/view/src/widget ◀ frontend/packages/project-ide/view/src/shell ◀ frontend/packages/project-ide/view/src/hooks ◀ frontend/packages/project-ide/view/src/widget/react-widgets ◀ frontend/packages/project-ide/view/src/services ◀ frontend/packages/project-ide/view/src/components/activity-bar ◀ frontend/packages/project-ide/view/src/widget/react-widgets/activity-bar-widget"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/packages/studio/open-platform/open-chat/src/components/conversation-list-sider <-> frontend/packages/studio/open-platform/open-chat/src/components/studio-open-chat/hooks <-> frontend/packages/studio/open-platform/open-chat/src/components/studio-open-chat/store",
+   "title": "3 modules import each other; 1 import goes against the layers",
+   "at": "frontend/packages/studio/open-platform/open-chat/src/components/studio-open-chat/store/context.tsx",
+   "notes": [
+    "upward import: frontend/packages/studio/open-platform/open-chat/src/components/studio-open-chat/store/context.tsx -> frontend/packages/studio/open-platform/open-chat/src/components/conversation-list-sider/index.tsx"
+   ],
+   "body": [
+    "layers, lowest first: frontend/packages/studio/open-platform/open-chat/src/components/studio-open-chat/store ◀ frontend/packages/studio/open-platform/open-chat/src/components/studio-open-chat/hooks ◀ frontend/packages/studio/open-platform/open-chat/src/components/conversation-list-sider"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/packages/studio/stores/bot-detail/src/save-manager/manual-save <-> frontend/packages/studio/stores/bot-detail/src/save-manager/utils <-> frontend/packages/studio/stores/bot-detail/src/store <-> frontend/packages/studio/stores/bot-detail/src/utils",
+   "title": "4 modules import each other; 10 imports go against the layers",
+   "at": "frontend/packages/studio/stores/bot-detail/src/save-manager/manual-save/multi-agent.ts",
+   "notes": [
+    "upward import: frontend/packages/studio/stores/bot-detail/src/save-manager/manual-save/multi-agent.ts -> frontend/packages/studio/stores/bot-detail/src/utils/storage.ts",
+    "upward import: frontend/packages/studio/stores/bot-detail/src/save-manager/utils/save-fetcher.ts -> frontend/packages/studio/stores/bot-detail/src/utils/storage.ts",
+    "upward import: frontend/packages/studio/stores/bot-detail/src/store/collaboration.ts -> frontend/packages/studio/stores/bot-detail/src/utils/setter-factory.ts",
+    "upward import: frontend/packages/studio/stores/bot-detail/src/store/query-collect.ts -> frontend/packages/studio/stores/bot-detail/src/utils/setter-factory.ts",
+    "upward import: frontend/packages/studio/stores/bot-detail/src/store/persona.ts -> frontend/packages/studio/stores/bot-detail/src/utils/setter-factory.ts",
+    "upward import: frontend/packages/studio/stores/bot-detail/src/store/model.ts -> frontend/packages/studio/stores/bot-detail/src/utils/setter-factory.ts",
+    "upward import: frontend/packages/studio/stores/bot-detail/src/store/audit-info.ts -> frontend/packages/studio/stores/bot-detail/src/utils/setter-factory.ts",
+    "upward import: frontend/packages/studio/stores/bot-detail/src/store/diff-task.ts -> frontend/packages/studio/stores/bot-detail/src/utils/setter-factory.ts",
+    "upward import: frontend/packages/studio/stores/bot-detail/src/store/bot-info.ts -> frontend/packages/studio/stores/bot-detail/src/utils/setter-factory.ts",
+    "upward import: frontend/packages/studio/stores/bot-detail/src/store/collaborate-quota.ts -> frontend/packages/studio/stores/bot-detail/src/utils/get-read-only.ts"
+   ],
+   "body": [
+    "layers, lowest first: frontend/packages/studio/stores/bot-detail/src/store ◀ frontend/packages/studio/stores/bot-detail/src/save-manager/utils ◀ frontend/packages/studio/stores/bot-detail/src/save-manager/manual-save ◀ frontend/packages/studio/stores/bot-detail/src/utils"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/packages/studio/workspace/project-entity-base/src/components/guide-modal <-> frontend/packages/studio/workspace/project-entity-base/src/components/project-form-modal <-> frontend/packages/studio/workspace/project-entity-base/src/components/project-template-modal <-> frontend/packages/studio/workspace/project-entity-base/src/hooks",
+   "title": "4 modules import each other; 3 imports go against the layers",
+   "at": "frontend/packages/studio/workspace/project-entity-base/src/components/guide-modal/index.tsx",
+   "notes": [
+    "upward import: frontend/packages/studio/workspace/project-entity-base/src/components/guide-modal/index.tsx -> frontend/packages/studio/workspace/project-entity-base/src/hooks/use-hidden-session.ts",
+    "upward import: frontend/packages/studio/workspace/project-entity-base/src/components/project-form-modal/index.tsx -> frontend/packages/studio/workspace/project-entity-base/src/hooks/use-project-form-submit-state.ts",
+    "upward import: frontend/packages/studio/workspace/project-entity-base/src/components/project-template-modal/index.tsx -> frontend/packages/studio/workspace/project-entity-base/src/hooks/use-project-template-copy-modal.tsx"
+   ],
+   "body": [
+    "layers, lowest first: frontend/packages/studio/workspace/project-entity-base/src/components/project-form-modal ◀ frontend/packages/studio/workspace/project-entity-base/src/components/guide-modal ◀ frontend/packages/studio/workspace/project-entity-base/src/components/project-template-modal ◀ frontend/packages/studio/workspace/project-entity-base/src/hooks"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/packages/workflow/components/src/workflow-modal/content <-> frontend/packages/workflow/components/src/workflow-modal/filter <-> frontend/packages/workflow/components/src/workflow-modal/filter-douyin <-> frontend/packages/workflow/components/src/workflow-modal/hooks <-> frontend/packages/workflow/components/src/workflow-modal/sider",
+   "title": "5 modules import each other; 4 imports go against the layers",
+   "at": "frontend/packages/workflow/components/src/workflow-modal/hooks/use-workflow-modal-parts.tsx",
+   "notes": [
+    "upward import: frontend/packages/workflow/components/src/workflow-modal/hooks/use-workflow-modal-parts.tsx -> frontend/packages/workflow/components/src/workflow-modal/sider/index.tsx",
+    "upward import: frontend/packages/workflow/components/src/workflow-modal/hooks/use-workflow-modal-parts.tsx -> frontend/packages/workflow/components/src/workflow-modal/filter-douyin/index.tsx",
+    "upward import: frontend/packages/workflow/components/src/workflow-modal/hooks/use-workflow-modal-parts.tsx -> frontend/packages/workflow/components/src/workflow-modal/filter/index.tsx",
+    "upward import: frontend/packages/workflow/components/src/workflow-modal/hooks/use-workflow-modal-parts.tsx -> frontend/packages/workflow/components/src/workflow-modal/content/index.tsx"
+   ],
+   "body": [
+    "layers, lowest first: frontend/packages/workflow/components/src/workflow-modal/hooks ◀ frontend/packages/workflow/components/src/workflow-modal/content ◀ frontend/packages/workflow/components/src/workflow-modal/sider ◀ frontend/packages/workflow/components/src/workflow-modal/filter ◀ frontend/packages/workflow/components/src/workflow-modal/filter-douyin"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/packages/workflow/fabric-canvas/src/components/setters <-> frontend/packages/workflow/fabric-canvas/src/components/topbar",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "frontend/packages/workflow/fabric-canvas/src/components/setters/uploader.tsx",
+   "notes": [
+    "upward import: frontend/packages/workflow/fabric-canvas/src/components/setters/uploader.tsx -> frontend/packages/workflow/fabric-canvas/src/components/topbar/image-upload.tsx"
+   ],
+   "body": [
+    "layers, lowest first: frontend/packages/workflow/fabric-canvas/src/components/setters ◀ frontend/packages/workflow/fabric-canvas/src/components/topbar"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/packages/workflow/feature-encapsulate/src/encapsulate <-> frontend/packages/workflow/feature-encapsulate/src/generate <-> frontend/packages/workflow/feature-encapsulate/src/validate",
+   "title": "3 modules import each other; 2 imports go against the layers",
+   "at": "frontend/packages/workflow/feature-encapsulate/src/generate/encapsulate-generate-service.ts",
+   "notes": [
+    "upward import: frontend/packages/workflow/feature-encapsulate/src/generate/encapsulate-generate-service.ts -> frontend/packages/workflow/feature-encapsulate/src/encapsulate/encapsulate-lines-service.ts",
+    "upward import: frontend/packages/workflow/feature-encapsulate/src/generate/encapsulate-generate-service.ts -> frontend/packages/workflow/feature-encapsulate/src/encapsulate/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: frontend/packages/workflow/feature-encapsulate/src/generate ◀ frontend/packages/workflow/feature-encapsulate/src/validate ◀ frontend/packages/workflow/feature-encapsulate/src/encapsulate"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/packages/workflow/nodes/src/setting-on-error <-> frontend/packages/workflow/nodes/src/utils",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "frontend/packages/workflow/nodes/src/setting-on-error/data-transformer.ts",
+   "notes": [
+    "upward import: frontend/packages/workflow/nodes/src/setting-on-error/data-transformer.ts -> frontend/packages/workflow/nodes/src/utils/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: frontend/packages/workflow/nodes/src/setting-on-error ◀ frontend/packages/workflow/nodes/src/utils"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/packages/workflow/playground/src/components/bot-project-select/bot-project-variable-select <-> frontend/packages/workflow/playground/src/components/line-add-button <-> frontend/packages/workflow/playground/src/components/node-panel <-> frontend/packages/workflow/playground/src/components/test-run/bot-project-variable-select <-> frontend/packages/workflow/playground/src/components/test-run/constants <-> frontend/packages/workflow/playground/src/components/test-run/hooks <-> frontend/packages/workflow/playground/src/components/test-run/utils <-> frontend/packages/workflow/playground/src/contexts <-> frontend/packages/workflow/playground/src/entities <-> frontend/packages/workflow/playground/src/form-extensions/components/tree-variable-selector <-> frontend/packages/workflow/playground/src/form-extensions/setters/condition/multi-condition <-> frontend/packages/workflow/playground/src/form-extensions/setters/condition/multi-condition/condition-params-item <-> frontend/packages/workflow/playground/src/form-extensions/setters/condition/multi-condition/validate <-> frontend/packages/workflow/playground/src/hooks <-> frontend/packages/workflow/playground/src/hooks/use-add-node-modal <-> frontend/packages/workflow/playground/src/node-registries/http/components/variable-support <-> frontend/packages/workflow/playground/src/node-registries/sub-workflow/services <-> frontend/packages/workflow/playground/src/services <-> frontend/packages/workflow/playground/src/typing",
+   "title": "19 modules import each other; 8 imports go against the layers",
+   "at": "frontend/packages/workflow/playground/src/components/test-run/constants/test-form.ts",
+   "notes": [
+    "upward import: frontend/packages/workflow/playground/src/components/test-run/constants/test-form.ts -> frontend/packages/workflow/playground/src/components/test-run/utils/common.ts",
+    "upward import: frontend/packages/workflow/playground/src/components/test-run/utils/generate-test-form-fields.ts -> frontend/packages/workflow/playground/src/node-registries/http/components/variable-support/utils.ts",
+    "upward import: frontend/packages/workflow/playground/src/components/test-run/utils/generate-log.ts -> frontend/packages/workflow/playground/src/form-extensions/setters/condition/multi-condition/condition-params-item/constants.ts",
+    "upward import: frontend/packages/workflow/playground/src/entities/workflow-test-form-state-entity.ts -> frontend/packages/workflow/playground/src/components/test-run/constants/index.ts",
+    "upward import: frontend/packages/workflow/playground/src/form-extensions/setters/condition/multi-condition/condition-params-item/index.tsx -> frontend/packages/workflow/playground/src/form-extensions/setters/condition/multi-condition/validate/ValidationField.tsx",
+    "upward import: frontend/packages/workflow/playground/src/hooks/use-node-render-scene.ts -> frontend/packages/workflow/playground/src/contexts/node-render-context.tsx",
+    "upward import: frontend/packages/workflow/playground/src/hooks/use-test-run.ts -> frontend/packages/workflow/playground/src/components/test-run/hooks/use-test-run-flow.tsx",
+    "upward import: frontend/packages/workflow/playground/src/services/workflow-run-service.ts -> frontend/packages/workflow/playground/src/components/test-run/constants/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: frontend/packages/workflow/playground/src/entities ◀ frontend/packages/workflow/playground/src/node-registries/sub-workflow/services ◀ frontend/packages/workflow/playground/src/typing ◀ frontend/packages/workflow/playground/src/services ◀ frontend/packages/workflow/playground/src/components/line-add-button ◀ frontend/packages/workflow/playground/src/hooks/use-add-node-modal ◀ frontend/packages/workflow/playground/src/components/node-panel ◀ frontend/packages/workflow/playground/src/hooks ◀ frontend/packages/workflow/playground/src/components/bot-project-select/bot-project-variable-select ◀ frontend/packages/workflow/playground/src/contexts ◀ frontend/packages/workflow/playground/src/form-extensions/setters/condition/multi-condition ◀ frontend/packages/workflow/playground/src/components/test-run/constants ◀ frontend/packages/workflow/playground/src/components/test-run/utils ◀ frontend/packages/workflow/playground/src/components/test-run/hooks ◀ frontend/packages/workflow/playground/src/components/test-run/bot-project-variable-select ◀ frontend/packages/workflow/playground/src/form-extensions/components/tree-variable-selector ◀ frontend/packages/workflow/playground/src/node-registries/http/components/variable-support ◀ frontend/packages/workflow/playground/src/form-extensions/setters/condition/multi-condition/condition-params-item ◀ frontend/packages/workflow/playground/src/form-extensions/setters/condition/multi-condition/validate"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/packages/workflow/playground/src/components/float-layout <-> frontend/packages/workflow/playground/src/components/template-panel",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "frontend/packages/workflow/playground/src/components/float-layout/float-layout.tsx",
+   "notes": [
+    "upward import: frontend/packages/workflow/playground/src/components/float-layout/float-layout.tsx -> frontend/packages/workflow/playground/src/components/template-panel/use-workflow-template-list.ts"
+   ],
+   "body": [
+    "layers, lowest first: frontend/packages/workflow/playground/src/components/float-layout ◀ frontend/packages/workflow/playground/src/components/template-panel"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/packages/workflow/playground/src/components/node-render/node-render-new/components/condition <-> frontend/packages/workflow/playground/src/components/node-render/node-render-new/fields <-> frontend/packages/workflow/playground/src/node-registries/common/components <-> frontend/packages/workflow/playground/src/node-registries/common/hocs <-> frontend/packages/workflow/playground/src/node-registries/end",
+   "title": "5 modules import each other; 2 imports go against the layers",
+   "at": "frontend/packages/workflow/playground/src/components/node-render/node-render-new/fields/terminate-plan.tsx",
+   "notes": [
+    "upward import: frontend/packages/workflow/playground/src/components/node-render/node-render-new/fields/terminate-plan.tsx -> frontend/packages/workflow/playground/src/node-registries/end/constants.ts",
+    "upward import: frontend/packages/workflow/playground/src/components/node-render/node-render-new/fields/condition-branch.tsx -> frontend/packages/workflow/playground/src/components/node-render/node-render-new/components/condition/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: frontend/packages/workflow/playground/src/components/node-render/node-render-new/fields ◀ frontend/packages/workflow/playground/src/components/node-render/node-render-new/components/condition ◀ frontend/packages/workflow/playground/src/node-registries/common/components ◀ frontend/packages/workflow/playground/src/node-registries/common/hocs ◀ frontend/packages/workflow/playground/src/node-registries/end"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/packages/workflow/playground/src/components/test-run/execute-result/execute-result-side-sheet/components <-> frontend/packages/workflow/playground/src/components/workflow-header <-> frontend/packages/workflow/playground/src/components/workflow-header-info <-> frontend/packages/workflow/playground/src/components/workflow-references",
+   "title": "4 modules import each other; 1 import goes against the layers",
+   "at": "frontend/packages/workflow/playground/src/components/workflow-header/index.tsx",
+   "notes": [
+    "upward import: frontend/packages/workflow/playground/src/components/workflow-header/index.tsx -> frontend/packages/workflow/playground/src/components/workflow-header-info/index.tsx"
+   ],
+   "body": [
+    "layers, lowest first: frontend/packages/workflow/playground/src/components/workflow-header ◀ frontend/packages/workflow/playground/src/components/test-run/execute-result/execute-result-side-sheet/components ◀ frontend/packages/workflow/playground/src/components/workflow-references ◀ frontend/packages/workflow/playground/src/components/workflow-header-info"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/packages/workflow/playground/src/form-extensions/components/value-expression-input <-> frontend/packages/workflow/playground/src/hooks/use-ref-input",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "frontend/packages/workflow/playground/src/form-extensions/components/value-expression-input/value-expression-input.tsx",
+   "notes": [
+    "upward import: frontend/packages/workflow/playground/src/form-extensions/components/value-expression-input/value-expression-input.tsx -> frontend/packages/workflow/playground/src/hooks/use-ref-input/index.tsx"
+   ],
+   "body": [
+    "layers, lowest first: frontend/packages/workflow/playground/src/form-extensions/components/value-expression-input ◀ frontend/packages/workflow/playground/src/hooks/use-ref-input"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/packages/workflow/test-run-next/trace/src/observation-components/trace-tree <-> frontend/packages/workflow/test-run-next/trace/src/observation-components/utils",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "frontend/packages/workflow/test-run-next/trace/src/observation-components/utils/graph.ts",
+   "notes": [
+    "upward import: frontend/packages/workflow/test-run-next/trace/src/observation-components/utils/graph.ts -> frontend/packages/workflow/test-run-next/trace/src/observation-components/trace-tree/graph-render.tsx"
+   ],
+   "body": [
+    "layers, lowest first: frontend/packages/workflow/test-run-next/trace/src/observation-components/utils ◀ frontend/packages/workflow/test-run-next/trace/src/observation-components/trace-tree"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/packages/workflow/variable/src/core <-> frontend/packages/workflow/variable/src/legacy",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "frontend/packages/workflow/variable/src/core/workflow-variable-facade.ts",
+   "notes": [
+    "upward import: frontend/packages/workflow/variable/src/core/workflow-variable-facade.ts -> frontend/packages/workflow/variable/src/legacy/variable-utils.ts"
+   ],
+   "body": [
+    "layers, lowest first: frontend/packages/workflow/variable/src/core ◀ frontend/packages/workflow/variable/src/legacy"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "frontend/packages/workflow/variable/src/core/extend-ast <-> frontend/packages/workflow/variable/src/core/utils",
+   "title": "2 modules import each other; 2 imports go against the layers",
+   "at": "frontend/packages/workflow/variable/src/core/utils/create-ast.ts",
+   "notes": [
+    "upward import: frontend/packages/workflow/variable/src/core/utils/create-ast.ts -> frontend/packages/workflow/variable/src/core/extend-ast/extend-base-type.ts",
+    "upward import: frontend/packages/workflow/variable/src/core/utils/create-ast.ts -> frontend/packages/workflow/variable/src/core/extend-ast/custom-key-path-expression.ts"
+   ],
+   "body": [
+    "layers, lowest first: frontend/packages/workflow/variable/src/core/utils ◀ frontend/packages/workflow/variable/src/core/extend-ast"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/packages/agent-ide/layout/src/components/header/index.tsx#BotHeader.deployButton",
+   "title": "`deployButton` passes through 3 components that never use it",
+   "at": "frontend/packages/agent-ide/layout/src/components/header/index.tsx:130",
+   "notes": [
+    "frontend/packages/agent-ide/layout/src/components/header/index.tsx:130: BotHeader only hands `deployButton` down",
+    "frontend/packages/agent-ide/layout/src/components/header/bot-info-card/index.tsx:144: BotInfoCard only hands `deployButton` down",
+    "frontend/packages/agent-ide/layout/src/components/header/bot-info-card/index.tsx:71: BotInfoCardContent only hands `deployButton` down"
+   ],
+   "body": [
+    "BotHeader ━▶ BotInfoCard ━▶ BotInfoCardContent ━▶ BotPublishStatus"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/packages/workflow/playground/src/form-extensions/components/level-line/level-line.tsx#LevelLine.onCollapse",
+   "title": "`onCollapse` passes through 3 components that never use it",
+   "at": "frontend/packages/workflow/playground/src/form-extensions/components/level-line/level-line.tsx:321",
+   "notes": [
+    "frontend/packages/workflow/playground/src/form-extensions/components/level-line/level-line.tsx:321: LevelLine only hands `onCollapse` down",
+    "frontend/packages/workflow/playground/src/form-extensions/components/level-line/level-line.tsx:105: HalfTopRootWithChildren only hands `onCollapse` down",
+    "frontend/packages/workflow/playground/src/form-extensions/components/level-line/level-line.tsx:88: HalfTopRoot only hands `onCollapse` down"
+   ],
+   "body": [
+    "LevelLine ━▶ HalfTopRootWithChildren ━▶ HalfTopRoot ━▶ Triangle"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/packages/workflow/playground/src/form-extensions/setters/setting-on-error/index.tsx#SettingOnErrorWithValidation.readonly",
+   "title": "`readonly` passes through 3 components that never use it",
+   "at": "frontend/packages/workflow/playground/src/form-extensions/setters/setting-on-error/index.tsx:30",
+   "notes": [
+    "frontend/packages/workflow/playground/src/form-extensions/setters/setting-on-error/index.tsx:30: SettingOnErrorWithValidation only hands `readonly` down",
+    "frontend/packages/workflow/playground/src/form-extensions/components/setting-on-error/setting-on-error.tsx:52: SettingOnError only hands `readonly` down",
+    "frontend/packages/workflow/playground/src/form-extensions/components/setting-on-error/error-form.tsx:138: ErrorForm only hands `readonly` down"
+   ],
+   "body": [
+    "SettingOnErrorWithValidation ━▶ SettingOnError ━▶ ErrorForm ━▶ ErrorFormCard"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/packages/workflow/playground/src/node-registries/batch/fields/batch-outputs/index.tsx#BatchOutputsField.title",
+   "title": "`title` passes through 3 components that never use it",
+   "at": "frontend/packages/workflow/playground/src/node-registries/batch/fields/batch-outputs/index.tsx:40",
+   "notes": [
+    "frontend/packages/workflow/playground/src/node-registries/batch/fields/batch-outputs/index.tsx:40: BatchOutputsField only hands `title` down",
+    "frontend/packages/workflow/playground/src/node-registries/common/fields/loop-outputs-field/loop-outputs-field.tsx:58: LoopOutputsField only hands `title` down",
+    "frontend/packages/workflow/playground/src/form/components/section.tsx:73: Section only hands `title` down"
+   ],
+   "body": [
+    "BatchOutputsField ━▶ LoopOutputsField ━▶ Section ━▶ FormCard"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/packages/workflow/playground/src/node-registries/batch/fields/batch-outputs/index.tsx#BatchOutputsField.tooltip",
+   "title": "`tooltip` passes through 3 components that never use it",
+   "at": "frontend/packages/workflow/playground/src/node-registries/batch/fields/batch-outputs/index.tsx:41",
+   "notes": [
+    "frontend/packages/workflow/playground/src/node-registries/batch/fields/batch-outputs/index.tsx:41: BatchOutputsField only hands `tooltip` down",
+    "frontend/packages/workflow/playground/src/node-registries/common/fields/loop-outputs-field/loop-outputs-field.tsx:59: LoopOutputsField only hands `tooltip` down",
+    "frontend/packages/workflow/playground/src/form/components/section.tsx:74: Section only hands `tooltip` down"
+   ],
+   "body": [
+    "BatchOutputsField ━▶ LoopOutputsField ━▶ Section ━▶ FormCard"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/packages/workflow/playground/src/node-registries/common/components/node-config-form.tsx#NodeConfigForm.batchModePath",
+   "title": "`batchModePath` passes through 3 components that never use it",
+   "at": "frontend/packages/workflow/playground/src/node-registries/common/components/node-config-form.tsx:61",
+   "notes": [
+    "frontend/packages/workflow/playground/src/node-registries/common/components/node-config-form.tsx:61: NodeConfigForm only hands `batchModePath` down",
+    "frontend/packages/workflow/playground/src/node-registries/common/fields/setting-on-error/index.tsx:27: SettingOnError only hands `batchModePath` down",
+    "frontend/packages/workflow/playground/src/node-registries/common/fields/setting-on-error/setting-on-error-field.tsx:38: SettingOnErrorField only hands `batchModePath` down"
+   ],
+   "body": [
+    "NodeConfigForm ━▶ SettingOnError ━▶ SettingOnErrorField ━▶ SettingOnError"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/packages/workflow/playground/src/node-registries/common/components/node-config-form.tsx#NodeConfigForm.extraOperation",
+   "title": "`extraOperation` passes through 3 components that never use it",
+   "at": "frontend/packages/workflow/playground/src/node-registries/common/components/node-config-form.tsx:53",
+   "notes": [
+    "frontend/packages/workflow/playground/src/node-registries/common/components/node-config-form.tsx:53: NodeConfigForm only hands `extraOperation` down",
+    "frontend/packages/workflow/playground/src/node-registries/common/components/header.tsx:66: Header only hands `extraOperation` down",
+    "frontend/packages/workflow/playground/src/nodes-v2/components/node-header/index.tsx:92: NodeHeader only hands `extraOperation` down"
+   ],
+   "body": [
+    "NodeConfigForm ━▶ Header ━▶ NodeHeader ━▶ NodeHeader"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/packages/workflow/playground/src/node-registries/common/components/node-config-form.tsx#NodeConfigForm.nodeDisabled",
+   "title": "`nodeDisabled` passes through 3 components that never use it",
+   "at": "frontend/packages/workflow/playground/src/node-registries/common/components/node-config-form.tsx:54",
+   "notes": [
+    "frontend/packages/workflow/playground/src/node-registries/common/components/node-config-form.tsx:54: NodeConfigForm only hands `nodeDisabled` down",
+    "frontend/packages/workflow/playground/src/node-registries/common/components/header.tsx:67: Header only hands `nodeDisabled` down",
+    "frontend/packages/workflow/playground/src/nodes-v2/components/node-header/index.tsx:94: NodeHeader only hands `nodeDisabled` down"
+   ],
+   "body": [
+    "NodeConfigForm ━▶ Header ━▶ NodeHeader ━▶ NodeHeader"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/packages/workflow/playground/src/node-registries/common/fields/inputs-parameters-field/index.tsx#InputsParametersField.title",
+   "title": "`title` passes through 3 components that never use it",
+   "at": "frontend/packages/workflow/playground/src/node-registries/common/fields/inputs-parameters-field/index.tsx:70",
+   "notes": [
+    "frontend/packages/workflow/playground/src/node-registries/common/fields/inputs-parameters-field/index.tsx:70: InputsParametersField only hands `title` down",
+    "frontend/packages/workflow/playground/src/node-registries/common/fields/inputs-parameters-field/inputs-field.tsx:86: InputsField only hands `title` down",
+    "frontend/packages/workflow/playground/src/form/components/section.tsx:73: Section only hands `title` down"
+   ],
+   "body": [
+    "InputsParametersField ━▶ InputsField ━▶ Section ━▶ FormCard"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/packages/workflow/playground/src/node-registries/common/fields/inputs-parameters-field/index.tsx#InputsParametersField.tooltip",
+   "title": "`tooltip` passes through 3 components that never use it",
+   "at": "frontend/packages/workflow/playground/src/node-registries/common/fields/inputs-parameters-field/index.tsx:71",
+   "notes": [
+    "frontend/packages/workflow/playground/src/node-registries/common/fields/inputs-parameters-field/index.tsx:71: InputsParametersField only hands `tooltip` down",
+    "frontend/packages/workflow/playground/src/node-registries/common/fields/inputs-parameters-field/inputs-field.tsx:87: InputsField only hands `tooltip` down",
+    "frontend/packages/workflow/playground/src/form/components/section.tsx:74: Section only hands `tooltip` down"
+   ],
+   "body": [
+    "InputsParametersField ━▶ InputsField ━▶ Section ━▶ FormCard"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/packages/workflow/playground/src/node-registries/common/fields/setting-on-error/index.tsx#SettingOnError.noPadding",
+   "title": "`noPadding` passes through 5 components that never use it",
+   "at": "frontend/packages/workflow/playground/src/node-registries/common/fields/setting-on-error/index.tsx:29",
+   "notes": [
+    "frontend/packages/workflow/playground/src/node-registries/common/fields/setting-on-error/index.tsx:29: SettingOnError only hands `noPadding` down",
+    "frontend/packages/workflow/playground/src/node-registries/common/fields/setting-on-error/setting-on-error-field.tsx:40: SettingOnErrorField only hands `noPadding` down",
+    "frontend/packages/workflow/playground/src/form-extensions/components/setting-on-error/setting-on-error.tsx:52: SettingOnError only hands `noPadding` down",
+    "frontend/packages/workflow/playground/src/form-extensions/components/setting-on-error/error-form.tsx:141: ErrorForm only hands `noPadding` down",
+    "frontend/packages/workflow/playground/src/form-extensions/components/setting-on-error/error-form.tsx:55: ErrorFormCard only hands `noPadding` down"
+   ],
+   "body": [
+    "SettingOnError ━▶ SettingOnErrorField ━▶ SettingOnError ━▶ ErrorForm ━▶ ErrorFormCard ━▶ FormCard"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/packages/workflow/playground/src/node-registries/loop/loop-fields/loop-outputs/index.tsx#LoopOutputsField.title",
+   "title": "`title` passes through 3 components that never use it",
+   "at": "frontend/packages/workflow/playground/src/node-registries/loop/loop-fields/loop-outputs/index.tsx:41",
+   "notes": [
+    "frontend/packages/workflow/playground/src/node-registries/loop/loop-fields/loop-outputs/index.tsx:41: LoopOutputsField only hands `title` down",
+    "frontend/packages/workflow/playground/src/node-registries/common/fields/loop-outputs-field/loop-outputs-field.tsx:58: LoopOutputsField only hands `title` down",
+    "frontend/packages/workflow/playground/src/form/components/section.tsx:73: Section only hands `title` down"
+   ],
+   "body": [
+    "LoopOutputsField ━▶ LoopOutputsField ━▶ Section ━▶ FormCard"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/packages/workflow/playground/src/node-registries/loop/loop-fields/loop-outputs/index.tsx#LoopOutputsField.tooltip",
+   "title": "`tooltip` passes through 3 components that never use it",
+   "at": "frontend/packages/workflow/playground/src/node-registries/loop/loop-fields/loop-outputs/index.tsx:42",
+   "notes": [
+    "frontend/packages/workflow/playground/src/node-registries/loop/loop-fields/loop-outputs/index.tsx:42: LoopOutputsField only hands `tooltip` down",
+    "frontend/packages/workflow/playground/src/node-registries/common/fields/loop-outputs-field/loop-outputs-field.tsx:59: LoopOutputsField only hands `tooltip` down",
+    "frontend/packages/workflow/playground/src/form/components/section.tsx:74: Section only hands `tooltip` down"
+   ],
+   "body": [
+    "LoopOutputsField ━▶ LoopOutputsField ━▶ Section ━▶ FormCard"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/packages/workflow/playground/src/node-registries/question/components/answer-option-field/index.tsx#AnswerOptionField.optionPlaceholder",
+   "title": "`optionPlaceholder` passes through 3 components that never use it",
+   "at": "frontend/packages/workflow/playground/src/node-registries/question/components/answer-option-field/index.tsx:266",
+   "notes": [
+    "frontend/packages/workflow/playground/src/node-registries/question/components/answer-option-field/index.tsx:266: AnswerOptionField only hands `optionPlaceholder` down",
+    "frontend/packages/workflow/playground/src/node-registries/question/components/answer-option-field/index.tsx:211: AnswerOption only hands `optionPlaceholder` down",
+    "frontend/packages/workflow/playground/src/node-registries/question/components/answer-option-field/answer-item.tsx:97: AnswerItemField only hands `optionPlaceholder` down"
+   ],
+   "body": [
+    "AnswerOptionField ━▶ AnswerOption ━▶ AnswerItemField ━▶ ExpressionEditor"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "frontend/packages/common/chat-area/chat-core/src/chat-sdk/index.ts",
+   "title": "`frontend/packages/common/chat-area/chat-core/src/chat-sdk/index.ts` has 13 functions that only pass their arguments on",
+   "at": "frontend/packages/common/chat-area/chat-core/src/chat-sdk/index.ts:435",
+   "notes": [
+    "frontend/packages/common/chat-area/chat-core/src/chat-sdk/index.ts:435: ChatSDK.createImageMessage ━▶ this.createMessageService.createImageMessage (frontend/packages/common/chat-area/chat-core/src/chat-sdk/services/create-message-service.ts)",
+    "frontend/packages/common/chat-area/chat-core/src/chat-sdk/index.ts:442: ChatSDK.createFileMessage ━▶ this.createMessageService.createFileMessage (frontend/packages/common/chat-area/chat-core/src/chat-sdk/services/create-message-service.ts)",
+    "frontend/packages/common/chat-area/chat-core/src/chat-sdk/index.ts:455: ChatSDK.createNormalizedPayloadMessage ━▶ this.createMessageService.createNormalizedPayloadMessage (frontend/packages/common/chat-area/chat-core/src/chat-sdk/services/create-message-service.ts)",
+    "frontend/packages/common/chat-area/chat-core/src/chat-sdk/index.ts:465: ChatSDK.resumeMessage ━▶ this.sendMessageService.resumeMessage (frontend/packages/common/chat-area/chat-core/src/chat-sdk/services/send-message-service.ts)",
+    "frontend/packages/common/chat-area/chat-core/src/chat-sdk/index.ts:469: ChatSDK.sendMessage ━▶ this.sendMessageService.sendMessage (frontend/packages/common/chat-area/chat-core/src/chat-sdk/services/send-message-service.ts)",
+    "frontend/packages/common/chat-area/chat-core/src/chat-sdk/index.ts:476: ChatSDK.registerPlugin ━▶ this.pluginsService.registerPlugin (frontend/packages/common/chat-area/chat-core/src/chat-sdk/services/plugins-service.ts)",
+    "frontend/packages/common/chat-area/chat-core/src/chat-sdk/index.ts:484: ChatSDK.checkPluginIsRegistered ━▶ this.pluginsService.checkPluginIsRegistered (frontend/packages/common/chat-area/chat-core/src/chat-sdk/services/plugins-service.ts)",
+    "frontend/packages/common/chat-area/chat-core/src/chat-sdk/index.ts:488: ChatSDK.getRegisteredPlugin ━▶ this.pluginsService.getRegisteredPlugin (frontend/packages/common/chat-area/chat-core/src/chat-sdk/services/plugins-service.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "frontend/packages/workflow/variable/src/legacy/workflow-variable-service.ts",
+   "title": "`frontend/packages/workflow/variable/src/legacy/workflow-variable-service.ts` has 4 functions that only pass their arguments on",
+   "at": "frontend/packages/workflow/variable/src/legacy/workflow-variable-service.ts:179",
+   "notes": [
+    "frontend/packages/workflow/variable/src/legacy/workflow-variable-service.ts:179: WorkflowVariableService.getWorkflowVariableByKeyPath ━▶ this.variableFacadeService.getVariableFacadeByKeyPath (frontend/packages/workflow/variable/src/core/workflow-variable-facade-service.ts)",
+    "frontend/packages/workflow/variable/src/legacy/workflow-variable-service.ts:192: WorkflowVariableService.onListenVariableTypeChange ━▶ this.variableFacadeService.listenKeyPathTypeChange (frontend/packages/workflow/variable/src/core/workflow-variable-facade-service.ts)",
+    "frontend/packages/workflow/variable/src/legacy/workflow-variable-service.ts:209: WorkflowVariableService.onListenVariableDispose ━▶ this.variableFacadeService.listenKeyPathDispose (frontend/packages/workflow/variable/src/core/workflow-variable-facade-service.ts)",
+    "frontend/packages/workflow/variable/src/legacy/workflow-variable-service.ts:223: WorkflowVariableService.onListenVariableChange ━▶ this.variableFacadeService.listenKeyPathVarChange (frontend/packages/workflow/variable/src/core/workflow-variable-facade-service.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "frontend/packages/common/chat-area/chat-area/src/service/load-more/helper/load-lock-error-helper.ts#LoadLockErrorHelper ~ frontend/packages/common/chat-area/chat-area/src/service/load-more/load-more-env-tools.ts#LoadMoreEnvTools",
+   "title": "`LoadLockErrorHelper` and `LoadMoreEnvTools` know each other",
+   "at": "frontend/packages/common/chat-area/chat-area/src/service/load-more/helper/load-lock-error-helper.ts:82",
+   "notes": [
+    "frontend/packages/common/chat-area/chat-area/src/service/load-more/helper/load-lock-error-helper.ts:82: LoadLockErrorHelper uses LoadMoreEnvTools",
+    "frontend/packages/common/chat-area/chat-area/src/service/load-more/load-more-env-tools.ts:107: LoadMoreEnvTools uses LoadLockErrorHelper"
+   ],
+   "body": [
+    "LoadLockErrorHelper (frontend/packages/common/chat-area/chat-area/src/service/load-more/helper/load-lock-error-helper.ts) ◀━━▶ LoadMoreEnvTools (frontend/packages/common/chat-area/chat-area/src/service/load-more/load-more-env-tools.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "frontend/packages/common/chat-area/chat-area/src/service/load-more/helper/message-index-helper.ts#MessageIndexHelper ~ frontend/packages/common/chat-area/chat-area/src/service/load-more/load-more-env-tools.ts#LoadMoreEnvTools",
+   "title": "`MessageIndexHelper` and `LoadMoreEnvTools` know each other",
+   "at": "frontend/packages/common/chat-area/chat-area/src/service/load-more/helper/message-index-helper.ts:195",
+   "notes": [
+    "frontend/packages/common/chat-area/chat-area/src/service/load-more/helper/message-index-helper.ts:195: MessageIndexHelper uses LoadMoreEnvTools",
+    "frontend/packages/common/chat-area/chat-area/src/service/load-more/load-more-env-tools.ts:108: LoadMoreEnvTools uses MessageIndexHelper"
+   ],
+   "body": [
+    "MessageIndexHelper (frontend/packages/common/chat-area/chat-area/src/service/load-more/helper/message-index-helper.ts) ◀━━▶ LoadMoreEnvTools (frontend/packages/common/chat-area/chat-area/src/service/load-more/load-more-env-tools.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "frontend/packages/project-ide/view/src/lumino/widgets/layout.ts#Layout ~ frontend/packages/project-ide/view/src/lumino/widgets/widget.ts#Widget",
+   "title": "`Layout` and `Widget` know each other",
+   "at": "frontend/packages/project-ide/view/src/lumino/widgets/layout.ts:102",
+   "notes": [
+    "frontend/packages/project-ide/view/src/lumino/widgets/layout.ts:102: Layout uses Widget",
+    "frontend/packages/project-ide/view/src/lumino/widgets/widget.ts:84: Widget uses Layout"
+   ],
+   "body": [
+    "Layout (frontend/packages/project-ide/view/src/lumino/widgets/layout.ts) ◀━━▶ Widget (frontend/packages/project-ide/view/src/lumino/widgets/widget.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "frontend/packages/workflow/variable/src/core/workflow-variable-facade-service.ts#WorkflowVariableFacadeService ~ frontend/packages/workflow/variable/src/core/workflow-variable-facade.ts#WorkflowVariableFacade",
+   "title": "`WorkflowVariableFacade` and `WorkflowVariableFacadeService` know each other",
+   "at": "frontend/packages/workflow/variable/src/core/workflow-variable-facade.ts:90",
+   "notes": [
+    "frontend/packages/workflow/variable/src/core/workflow-variable-facade.ts:90: WorkflowVariableFacade uses WorkflowVariableFacadeService",
+    "frontend/packages/workflow/variable/src/core/workflow-variable-facade-service.ts:95: WorkflowVariableFacadeService uses WorkflowVariableFacade"
+   ],
+   "body": [
+    "WorkflowVariableFacade (frontend/packages/workflow/variable/src/core/workflow-variable-facade.ts) ◀━━▶ WorkflowVariableFacadeService (frontend/packages/workflow/variable/src/core/workflow-variable-facade-service.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "frontend/packages/agent-ide",
+   "title": "`frontend/packages/agent-ide/` is wide: it holds 49 files and directories, more than 40",
+   "at": "frontend/packages/agent-ide",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "frontend/packages/arch/bot-api/src",
+   "title": "`frontend/packages/arch/bot-api/src/` is wide: it holds 45 files and directories, more than 40",
+   "at": "frontend/packages/arch/bot-api/src/app-builder-api.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "frontend/packages/arch/idl/src/auto-generated",
+   "title": "`frontend/packages/arch/idl/src/auto-generated/` is wide: it holds 67 files and directories, more than 40",
+   "at": "frontend/packages/arch/idl/src/auto-generated",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "frontend/packages/arch/idl/src/auto-generated/bytefaas_api/namespaces",
+   "title": "`frontend/packages/arch/idl/src/auto-generated/bytefaas_api/namespaces/` is wide: it holds 47 files and directories, more than 40",
+   "at": "frontend/packages/arch/idl/src/auto-generated/bytefaas_api/namespaces/admin.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "frontend/packages/arch/idl/src/auto-generated/fornax_api/namespaces",
+   "title": "`frontend/packages/arch/idl/src/auto-generated/fornax_api/namespaces/` is wide: it holds 42 files and directories, more than 40",
+   "at": "frontend/packages/arch/idl/src/auto-generated/fornax_api/namespaces/agent.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "frontend/packages/arch/idl/src/auto-generated/fornax_api2/namespaces",
+   "title": "`frontend/packages/arch/idl/src/auto-generated/fornax_api2/namespaces/` is wide: it holds 42 files and directories, more than 40",
+   "at": "frontend/packages/arch/idl/src/auto-generated/fornax_api2/namespaces/agent.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "frontend/packages/components/bot-semi/src/semi",
+   "title": "`frontend/packages/components/bot-semi/src/semi/` is wide: it holds 67 files and directories, more than 40",
+   "at": "frontend/packages/components/bot-semi/src/semi/anchor.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "frontend/packages/workflow/playground/src/components",
+   "title": "`frontend/packages/workflow/playground/src/components/` is wide: it holds 47 files and directories, more than 40",
+   "at": "frontend/packages/workflow/playground/src/components/node-context-provider.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "frontend/packages/workflow/playground/src/form-extensions/setters",
+   "title": "`frontend/packages/workflow/playground/src/form-extensions/setters/` is wide: it holds 57 files and directories, more than 40",
+   "at": "frontend/packages/workflow/playground/src/form-extensions/setters/helper.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "frontend/packages/workflow/playground/src/hooks",
+   "title": "`frontend/packages/workflow/playground/src/hooks/` is wide: it holds 50 files and directories, more than 40",
+   "at": "frontend/packages/workflow/playground/src/hooks/index.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

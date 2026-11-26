@@ -1,0 +1,580 @@
+{
+ "repo": "rowboatlabs/rowboat",
+ "stars": 18319,
+ "sizeKb": 160397,
+ "created": "2025-01-13",
+ "pushed": "2026-11-25",
+ "desc": "Your agent team, in one group chat.",
+ "measuredAt": "2026-11-26T08:39:35.970Z",
+ "commit": "03a81c2e223660b4dce7ca9c96d49b998635ed66",
+ "seconds": 13.4,
+ "files": 1248,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "apps/harbor/packages/server/src/core/kernel.ts#Kernel.readOnly",
+   "title": "`Kernel.readOnly` is changed outside `Kernel`: 1 file in 1 module",
+   "at": "apps/harbor/packages/server/src/core/kernel.ts:50",
+   "notes": [
+    "apps/harbor/packages/server/src/service.ts:180"
+   ],
+   "body": [
+    "Kernel.readOnly ◀━ apps/harbor/packages/server/src"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/x/apps/main/src/ipc.ts <-> apps/x/apps/main/src/notification/electron-notification-service.ts <-> apps/x/apps/main/src/rpc-forwarder.ts <-> apps/x/apps/main/src/server-host.ts",
+   "title": "4 files import each other",
+   "at": "apps/x/apps/main/src/ipc.ts",
+   "notes": [
+    "apps/x/apps/main/src/ipc.ts imports apps/x/apps/main/src/server-host.ts",
+    "apps/x/apps/main/src/server-host.ts imports apps/x/apps/main/src/ipc.ts"
+   ],
+   "body": [
+    "in the cycle: apps/x/apps/main/src/ipc.ts, apps/x/apps/main/src/notification/electron-notification-service.ts, apps/x/apps/main/src/rpc-forwarder.ts, apps/x/apps/main/src/server-host.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/x/apps/renderer/src/components/sub-agent-block.tsx <-> apps/x/apps/renderer/src/components/turn-conversation.tsx",
+   "title": "2 files import each other",
+   "at": "apps/x/apps/renderer/src/components/sub-agent-block.tsx",
+   "notes": [
+    "apps/x/apps/renderer/src/components/sub-agent-block.tsx imports apps/x/apps/renderer/src/components/turn-conversation.tsx",
+    "apps/x/apps/renderer/src/components/turn-conversation.tsx imports apps/x/apps/renderer/src/components/sub-agent-block.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/x/packages/shared/src/pptx/geometry.ts <-> apps/x/packages/shared/src/pptx/parse.ts <-> apps/x/packages/shared/src/pptx/textstyle.ts <-> apps/x/packages/shared/src/pptx/theme.ts",
+   "title": "4 files import each other",
+   "at": "apps/x/packages/shared/src/pptx/geometry.ts",
+   "notes": [
+    "apps/x/packages/shared/src/pptx/geometry.ts imports apps/x/packages/shared/src/pptx/parse.ts",
+    "apps/x/packages/shared/src/pptx/parse.ts imports apps/x/packages/shared/src/pptx/geometry.ts"
+   ],
+   "body": [
+    "in the cycle: apps/x/packages/shared/src/pptx/geometry.ts, apps/x/packages/shared/src/pptx/parse.ts, apps/x/packages/shared/src/pptx/textstyle.ts, apps/x/packages/shared/src/pptx/theme.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/harbor/packages/server/src/pg-store.ts",
+   "title": "`apps/harbor/packages/server/src/pg-store.ts` is long: it has 2246 lines, more than 1500",
+   "at": "apps/harbor/packages/server/src/pg-store.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/x/apps/main/src/ipc.ts",
+   "title": "`apps/x/apps/main/src/ipc.ts` is long: it has 2958 lines, more than 1500",
+   "at": "apps/x/apps/main/src/ipc.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/x/apps/renderer/src/App.tsx",
+   "title": "`apps/x/apps/renderer/src/App.tsx` is long: it has 7858 lines, more than 1500",
+   "at": "apps/x/apps/renderer/src/App.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/x/apps/renderer/src/components/ai-elements/prompt-input.tsx",
+   "title": "`apps/x/apps/renderer/src/components/ai-elements/prompt-input.tsx` is long: it has 1595 lines, more than 1500",
+   "at": "apps/x/apps/renderer/src/components/ai-elements/prompt-input.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/x/apps/renderer/src/components/bg-tasks-view.tsx",
+   "title": "`apps/x/apps/renderer/src/components/bg-tasks-view.tsx` is long: it has 1888 lines, more than 1500",
+   "at": "apps/x/apps/renderer/src/components/bg-tasks-view.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/x/apps/renderer/src/components/dock-sidebar.tsx",
+   "title": "`apps/x/apps/renderer/src/components/dock-sidebar.tsx` is long: it has 1997 lines, more than 1500",
+   "at": "apps/x/apps/renderer/src/components/dock-sidebar.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/x/apps/renderer/src/components/email-view.tsx",
+   "title": "`apps/x/apps/renderer/src/components/email-view.tsx` is long: it has 3705 lines, more than 1500",
+   "at": "apps/x/apps/renderer/src/components/email-view.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/x/apps/renderer/src/components/pptx-editor.tsx",
+   "title": "`apps/x/apps/renderer/src/components/pptx-editor.tsx` is long: it has 1624 lines, more than 1500",
+   "at": "apps/x/apps/renderer/src/components/pptx-editor.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/x/apps/renderer/src/components/settings-dialog.tsx",
+   "title": "`apps/x/apps/renderer/src/components/settings-dialog.tsx` is long: it has 1940 lines, more than 1500",
+   "at": "apps/x/apps/renderer/src/components/settings-dialog.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/x/apps/renderer/src/components/todo-view.tsx",
+   "title": "`apps/x/apps/renderer/src/components/todo-view.tsx` is long: it has 1550 lines, more than 1500",
+   "at": "apps/x/apps/renderer/src/components/todo-view.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/x/apps/server/src/core-deps.ts",
+   "title": "`apps/x/apps/server/src/core-deps.ts` is long: it has 1579 lines, more than 1500",
+   "at": "apps/x/apps/server/src/core-deps.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/x/packages/core/src/knowledge/sync_gmail.ts",
+   "title": "`apps/x/packages/core/src/knowledge/sync_gmail.ts` is long: it has 1797 lines, more than 1500",
+   "at": "apps/x/packages/core/src/knowledge/sync_gmail.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/x/packages/core/src/runtime/assembly/skills/pdf-slides/skill.ts",
+   "title": "`apps/x/packages/core/src/runtime/assembly/skills/pdf-slides/skill.ts` is long: it has 2753 lines, more than 1500",
+   "at": "apps/x/packages/core/src/runtime/assembly/skills/pdf-slides/skill.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/x/packages/core/src/runtime/turns/runtime.ts",
+   "title": "`apps/x/packages/core/src/runtime/turns/runtime.ts` is long: it has 1534 lines, more than 1500",
+   "at": "apps/x/packages/core/src/runtime/turns/runtime.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/x/packages/shared/src/ipc.ts",
+   "title": "`apps/x/packages/shared/src/ipc.ts` is long: it has 3995 lines, more than 1500",
+   "at": "apps/x/packages/shared/src/ipc.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/x/packages/shared/src/pptx/serialize.ts",
+   "title": "`apps/x/packages/shared/src/pptx/serialize.ts` is long: it has 1559 lines, more than 1500",
+   "at": "apps/x/packages/shared/src/pptx/serialize.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/x/apps/mobile/src/components <-> apps/x/apps/mobile/src/lib",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/x/apps/mobile/src/lib/use-parent-header.tsx",
+   "notes": [
+    "upward import: apps/x/apps/mobile/src/lib/use-parent-header.tsx -> apps/x/apps/mobile/src/components/header-avatar.tsx"
+   ],
+   "body": [
+    "layers, lowest first: apps/x/apps/mobile/src/lib ◀ apps/x/apps/mobile/src/components"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/x/apps/renderer/src/components <-> apps/x/apps/renderer/src/extensions",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/x/apps/renderer/src/extensions/mermaid-block.tsx",
+   "notes": [
+    "upward import: apps/x/apps/renderer/src/extensions/mermaid-block.tsx -> apps/x/apps/renderer/src/components/mermaid-renderer.tsx"
+   ],
+   "body": [
+    "layers, lowest first: apps/x/apps/renderer/src/extensions ◀ apps/x/apps/renderer/src/components"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/x/apps/renderer/src/components/ai-elements <-> apps/x/apps/renderer/src/components/spaces <-> apps/x/apps/renderer/src/components/ui <-> apps/x/apps/renderer/src/contexts <-> apps/x/apps/renderer/src/hooks <-> apps/x/apps/renderer/src/lib",
+   "title": "6 modules import each other; 13 imports go against the layers",
+   "at": "apps/x/apps/renderer/src/lib/markdown-render.ts",
+   "notes": [
+    "upward import: apps/x/apps/renderer/src/lib/markdown-render.ts -> apps/x/apps/renderer/src/components/ai-elements/markdown-code-override.tsx",
+    "upward import: apps/x/apps/renderer/src/lib/spaces-unfurl.ts -> apps/x/apps/renderer/src/components/spaces/space-markdown.tsx",
+    "upward import: apps/x/apps/renderer/src/lib/spaces-access.tsx -> apps/x/apps/renderer/src/hooks/use-space-members.ts",
+    "upward import: apps/x/apps/renderer/src/lib/spaces-link-open.ts -> apps/x/apps/renderer/src/hooks/use-space-directory.ts",
+    "upward import: apps/x/apps/renderer/src/lib/spaces-link-open.ts -> apps/x/apps/renderer/src/hooks/use-spaces.ts",
+    "upward import: apps/x/apps/renderer/src/lib/spaces-invites.ts -> apps/x/apps/renderer/src/hooks/use-spaces.ts",
+    "upward import: apps/x/apps/renderer/src/lib/spaces-invites.ts -> apps/x/apps/renderer/src/hooks/use-space-directory.ts",
+    "upward import: apps/x/apps/renderer/src/lib/spaces-auto-route.ts -> apps/x/apps/renderer/src/hooks/use-space-chat.ts",
+    "upward import: apps/x/apps/renderer/src/lib/spaces-auto-route.ts -> apps/x/apps/renderer/src/hooks/use-spaces.ts",
+    "upward import: apps/x/apps/renderer/src/lib/spaces-corpus.ts -> apps/x/apps/renderer/src/hooks/use-spaces.ts",
+    "upward import: apps/x/apps/renderer/src/lib/spaces-post.ts -> apps/x/apps/renderer/src/hooks/use-space-chat.ts",
+    "upward import: apps/x/apps/renderer/src/lib/spaces-post.ts -> apps/x/apps/renderer/src/hooks/use-space-invocations.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/x/apps/renderer/src/lib ◀ apps/x/apps/renderer/src/contexts ◀ apps/x/apps/renderer/src/components/ui ◀ apps/x/apps/renderer/src/hooks ◀ apps/x/apps/renderer/src/components/ai-elements ◀ apps/x/apps/renderer/src/components/spaces"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/x/packages/core/src/account <-> apps/x/packages/core/src/agent-schedule <-> apps/x/packages/core/src/analytics <-> apps/x/packages/core/src/application/browser-skills <-> apps/x/packages/core/src/application/lib <-> apps/x/packages/core/src/application/notification <-> apps/x/packages/core/src/apps <-> apps/x/packages/core/src/auth <-> apps/x/packages/core/src/background-tasks <-> apps/x/packages/core/src/billing <-> apps/x/packages/core/src/channels <-> apps/x/packages/core/src/code-mode <-> apps/x/packages/core/src/code-mode/acp <-> apps/x/packages/core/src/code-mode/projects <-> apps/x/packages/core/src/code-mode/sessions <-> apps/x/packages/core/src/composio <-> apps/x/packages/core/src/config <-> apps/x/packages/core/src/di <-> apps/x/packages/core/src/events <-> apps/x/packages/core/src/filesystem <-> apps/x/packages/core/src/home <-> apps/x/packages/core/src/knowledge <-> apps/x/packages/core/src/knowledge/email <-> apps/x/packages/core/src/knowledge/granola <-> apps/x/packages/core/src/knowledge/live-note <-> apps/x/packages/core/src/knowledge/sources <-> apps/x/packages/core/src/mcp <-> apps/x/packages/core/src/models <-> apps/x/packages/core/src/runtime/assembly <-> apps/x/packages/core/src/runtime/assembly/copilot <-> apps/x/packages/core/src/runtime/assembly/skills <-> apps/x/packages/core/src/runtime/legacy <-> apps/x/packages/core/src/runtime/sessions <-> apps/x/packages/core/src/runtime/tools <-> apps/x/packages/core/src/runtime/tools/domains <-> apps/x/packages/core/src/runtime/turns <-> apps/x/packages/core/src/runtime/turns/bridges <-> apps/x/packages/core/src/security <-> apps/x/packages/core/src/services <-> apps/x/packages/core/src/slack <-> apps/x/packages/core/src/spaces <-> apps/x/packages/core/src/spreadsheet <-> apps/x/packages/core/src/todo <-> apps/x/packages/core/src/voice <-> apps/x/packages/core/src/workspace",
+   "title": "45 modules import each other; 77 imports go against the layers",
+   "at": "apps/x/packages/core/src/analytics/identify.ts",
+   "notes": [
+    "upward import: apps/x/packages/core/src/analytics/identify.ts -> apps/x/packages/core/src/account/account.ts",
+    "upward import: apps/x/packages/core/src/analytics/identify.ts -> apps/x/packages/core/src/billing/billing.ts",
+    "upward import: apps/x/packages/core/src/application/lib/command-executor.ts -> apps/x/packages/core/src/runtime/assembly/copilot/runtime-context.ts",
+    "upward import: apps/x/packages/core/src/auth/oauth-flows.ts -> apps/x/packages/core/src/runtime/assembly/copilot/instructions.ts",
+    "upward import: apps/x/packages/core/src/auth/oauth-flows.ts -> apps/x/packages/core/src/account/account.ts",
+    "upward import: apps/x/packages/core/src/composio/flows.ts -> apps/x/packages/core/src/runtime/assembly/copilot/instructions.ts",
+    "upward import: apps/x/packages/core/src/config/initConfigs.ts -> apps/x/packages/core/src/di/container.ts",
+    "upward import: apps/x/packages/core/src/di/container.ts -> apps/x/packages/core/src/mcp/repo.ts",
+    "upward import: apps/x/packages/core/src/di/container.ts -> apps/x/packages/core/src/knowledge/granola/repo.ts",
+    "upward import: apps/x/packages/core/src/di/container.ts -> apps/x/packages/core/src/channels/repo.ts",
+    "upward import: apps/x/packages/core/src/filesystem/files.ts -> apps/x/packages/core/src/workspace/wiki-link-rewrite.ts",
+    "upward import: apps/x/packages/core/src/knowledge/google_docs.ts -> apps/x/packages/core/src/workspace/workspace.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/x/packages/core/src/config ◀ apps/x/packages/core/src/application/browser-skills ◀ apps/x/packages/core/src/application/notification ◀ apps/x/packages/core/src/code-mode/acp ◀ apps/x/packages/core/src/slack ◀ apps/x/packages/core/src/models ◀ apps/x/packages/core/src/analytics ◀ apps/x/packages/core/src/security ◀ apps/x/packages/core/src/application/lib ◀ apps/x/packages/core/src/services ◀ apps/x/packages/core/src/runtime/assembly ◀ apps/x/packages/core/src/runtime/turns ◀ apps/x/packages/core/src/runtime/sessions ◀ apps/x/packages/core/src/auth ◀ apps/x/packages/core/src/code-mode ◀ apps/x/packages/core/src/spaces ◀ apps/x/packages/core/src/runtime/tools ◀ apps/x/packages/core/src/knowledge ◀ apps/x/packages/core/src/code-mode/projects ◀ apps/x/packages/core/src/code-mode/sessions ◀ apps/x/packages/core/src/filesystem ◀ apps/x/packages/core/src/spreadsheet ◀ apps/x/packages/core/src/workspace ◀ apps/x/packages/core/src/runtime/turns/bridges ◀ apps/x/packages/core/src/di ◀ apps/x/packages/core/src/account ◀ apps/x/packages/core/src/agent-schedule ◀ apps/x/packages/core/src/channels ◀ apps/x/packages/core/src/events ◀ apps/x/packages/core/src/background-tasks ◀ apps/x/packages/core/src/knowledge/email ◀ apps/x/packages/core/src/knowledge/granola ◀ apps/x/packages/core/src/knowledge/sources ◀ apps/x/packages/core/src/mcp ◀ apps/x/packages/core/src/runtime/legacy ◀ apps/x/packages/core/src/todo ◀ apps/x/packages/core/src/home ◀ apps/x/packages/core/src/voice ◀ apps/x/packages/core/src/composio ◀ apps/x/packages/core/src/apps ◀ apps/x/packages/core/src/runtime/tools/domains ◀ apps/x/packages/core/src/runtime/assembly/copilot ◀ apps/x/packages/core/src/runtime/assembly/skills ◀ apps/x/packages/core/src/billing ◀ apps/x/packages/core/src/knowledge/live-note"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/x/apps/renderer/src/components/bg-tasks-view.tsx#ControlSidebar.onSave",
+   "title": "`onSave` passes through 3 components that never use it",
+   "at": "apps/x/apps/renderer/src/components/bg-tasks-view.tsx:1353",
+   "notes": [
+    "apps/x/apps/renderer/src/components/bg-tasks-view.tsx:1353: ControlSidebar only hands `onSave` down",
+    "apps/x/apps/renderer/src/components/bg-tasks-view.tsx:926: SetupTab only hands `onSave` down",
+    "apps/x/apps/renderer/src/components/bg-tasks-view.tsx:854: InstructionsBlock only hands `onSave` down"
+   ],
+   "body": [
+    "ControlSidebar ━▶ SetupTab ━▶ InstructionsBlock ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/x/apps/renderer/src/components/chat-sidebar.tsx#ChatSidebar.callOnThisChat",
+   "title": "`callOnThisChat` passes through 3 components that never use it",
+   "at": "apps/x/apps/renderer/src/components/chat-sidebar.tsx:619",
+   "notes": [
+    "apps/x/apps/renderer/src/components/chat-sidebar.tsx:619: ChatSidebar only hands `callOnThisChat` down",
+    "apps/x/apps/renderer/src/components/chat-session.tsx:449: ChatSessionComposer only hands `callOnThisChat` down",
+    "apps/x/apps/renderer/src/components/chat-input-with-mentions.tsx:1401: ChatInputWithMentions only hands `callOnThisChat` down"
+   ],
+   "body": [
+    "ChatSidebar ━▶ ChatSessionComposer ━▶ ChatInputWithMentions ━▶ ChatInputInner"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/x/apps/renderer/src/components/chat-sidebar.tsx#ChatSidebar.inCall",
+   "title": "`inCall` passes through 3 components that never use it",
+   "at": "apps/x/apps/renderer/src/components/chat-sidebar.tsx:618",
+   "notes": [
+    "apps/x/apps/renderer/src/components/chat-sidebar.tsx:618: ChatSidebar only hands `inCall` down",
+    "apps/x/apps/renderer/src/components/chat-session.tsx:448: ChatSessionComposer only hands `inCall` down",
+    "apps/x/apps/renderer/src/components/chat-input-with-mentions.tsx:1400: ChatInputWithMentions only hands `inCall` down"
+   ],
+   "body": [
+    "ChatSidebar ━▶ ChatSessionComposer ━▶ ChatInputWithMentions ━▶ ChatInputInner"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/x/apps/renderer/src/components/chat-sidebar.tsx#ChatSidebar.knowledgeFiles",
+   "title": "`knowledgeFiles` passes through 3 components that never use it",
+   "at": "apps/x/apps/renderer/src/components/chat-sidebar.tsx:585",
+   "notes": [
+    "apps/x/apps/renderer/src/components/chat-sidebar.tsx:585: ChatSidebar only hands `knowledgeFiles` down",
+    "apps/x/apps/renderer/src/components/chat-session.tsx:412: ChatSessionComposer only hands `knowledgeFiles` down",
+    "apps/x/apps/renderer/src/components/chat-input-with-mentions.tsx:1374: ChatInputWithMentions only hands `knowledgeFiles` down"
+   ],
+   "body": [
+    "ChatSidebar ━▶ ChatSessionComposer ━▶ ChatInputWithMentions ━▶ PromptInputProvider"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/x/apps/renderer/src/components/chat-sidebar.tsx#ChatSidebar.onStop",
+   "title": "`onStop` passes through 4 components that never use it",
+   "at": "apps/x/apps/renderer/src/components/chat-sidebar.tsx:589",
+   "notes": [
+    "apps/x/apps/renderer/src/components/chat-sidebar.tsx:589: ChatSidebar only hands `onStop` down",
+    "apps/x/apps/renderer/src/components/chat-session.tsx:416: ChatSessionComposer only hands `onStop` down",
+    "apps/x/apps/renderer/src/components/chat-input-with-mentions.tsx:1382: ChatInputWithMentions only hands `onStop` down",
+    "apps/x/apps/renderer/src/components/chat-input-with-mentions.tsx:1146: ChatInputInner only hands `onStop` down"
+   ],
+   "body": [
+    "ChatSidebar ━▶ ChatSessionComposer ━▶ ChatInputWithMentions ━▶ ChatInputInner ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/x/apps/renderer/src/components/chat-sidebar.tsx#ChatSidebar.onSubmit",
+   "title": "`onSubmit` passes through 3 components that never use it",
+   "at": "apps/x/apps/renderer/src/components/chat-sidebar.tsx:588",
+   "notes": [
+    "apps/x/apps/renderer/src/components/chat-sidebar.tsx:588: ChatSidebar only hands `onSubmit` down",
+    "apps/x/apps/renderer/src/components/chat-session.tsx:415: ChatSessionComposer only hands `onSubmit` down",
+    "apps/x/apps/renderer/src/components/chat-input-with-mentions.tsx:1381: ChatInputWithMentions only hands `onSubmit` down"
+   ],
+   "body": [
+    "ChatSidebar ━▶ ChatSessionComposer ━▶ ChatInputWithMentions ━▶ ChatInputInner"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/x/apps/renderer/src/components/chat-sidebar.tsx#ChatSidebar.recentFiles",
+   "title": "`recentFiles` passes through 3 components that never use it",
+   "at": "apps/x/apps/renderer/src/components/chat-sidebar.tsx:586",
+   "notes": [
+    "apps/x/apps/renderer/src/components/chat-sidebar.tsx:586: ChatSidebar only hands `recentFiles` down",
+    "apps/x/apps/renderer/src/components/chat-session.tsx:413: ChatSessionComposer only hands `recentFiles` down",
+    "apps/x/apps/renderer/src/components/chat-input-with-mentions.tsx:1375: ChatInputWithMentions only hands `recentFiles` down"
+   ],
+   "body": [
+    "ChatSidebar ━▶ ChatSessionComposer ━▶ ChatInputWithMentions ━▶ PromptInputProvider"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/x/apps/renderer/src/components/chat-sidebar.tsx#ChatSidebar.visibleFiles",
+   "title": "`visibleFiles` passes through 3 components that never use it",
+   "at": "apps/x/apps/renderer/src/components/chat-sidebar.tsx:587",
+   "notes": [
+    "apps/x/apps/renderer/src/components/chat-sidebar.tsx:587: ChatSidebar only hands `visibleFiles` down",
+    "apps/x/apps/renderer/src/components/chat-session.tsx:414: ChatSessionComposer only hands `visibleFiles` down",
+    "apps/x/apps/renderer/src/components/chat-input-with-mentions.tsx:1376: ChatInputWithMentions only hands `visibleFiles` down"
+   ],
+   "body": [
+    "ChatSidebar ━▶ ChatSessionComposer ━▶ ChatInputWithMentions ━▶ PromptInputProvider"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/x/apps/renderer/src/components/meetings-view.tsx#UpcomingEvents.captureDisabled",
+   "title": "`captureDisabled` passes through 4 components that never use it",
+   "at": "apps/x/apps/renderer/src/components/meetings-view.tsx:758",
+   "notes": [
+    "apps/x/apps/renderer/src/components/meetings-view.tsx:758: UpcomingEvents only hands `captureDisabled` down",
+    "apps/x/apps/renderer/src/components/meetings-view.tsx:806: UpcomingDayCard only hands `captureDisabled` down",
+    "apps/x/apps/renderer/src/components/meetings-view.tsx:840: UpcomingEventItem only hands `captureDisabled` down",
+    "apps/x/apps/renderer/src/components/meeting-context-menu.tsx:29: MeetingEventContextMenu only hands `captureDisabled` down"
+   ],
+   "body": [
+    "UpcomingEvents ━▶ UpcomingDayCard ━▶ UpcomingEventItem ━▶ MeetingEventContextMenu ━▶ ContextMenuItem"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/x/apps/renderer/src/components/meetings-view.tsx#UpcomingEvents.onOpenNote",
+   "title": "`onOpenNote` passes through 3 components that never use it",
+   "at": "apps/x/apps/renderer/src/components/meetings-view.tsx:757",
+   "notes": [
+    "apps/x/apps/renderer/src/components/meetings-view.tsx:757: UpcomingEvents only hands `onOpenNote` down",
+    "apps/x/apps/renderer/src/components/meetings-view.tsx:805: UpcomingDayCard only hands `onOpenNote` down",
+    "apps/x/apps/renderer/src/components/meetings-view.tsx:911: UpcomingEventItem only hands `onOpenNote` down"
+   ],
+   "body": [
+    "UpcomingEvents ━▶ UpcomingDayCard ━▶ UpcomingEventItem ━▶ InlineMeetingPrep"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/x/apps/renderer/src/components/spaces-view.tsx#SpacesView.onOpenActivity",
+   "title": "`onOpenActivity` passes through 3 components that never use it",
+   "at": "apps/x/apps/renderer/src/components/spaces-view.tsx:259",
+   "notes": [
+    "apps/x/apps/renderer/src/components/spaces-view.tsx:259: SpacesView only hands `onOpenActivity` down",
+    "apps/x/apps/renderer/src/components/spaces/space-rail.tsx:48: SpaceRail only hands `onOpenActivity` down",
+    "apps/x/apps/renderer/src/components/spaces-sidebar-section.tsx:502: ServerSpaceNavigation only hands `onOpenActivity` down"
+   ],
+   "body": [
+    "SpacesView ━▶ SpaceRail ━▶ ServerSpaceNavigation ━▶ ChatList"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/x/apps/renderer/src/components/spaces-view.tsx#SpacesView.onOpenAgents",
+   "title": "`onOpenAgents` passes through 3 components that never use it",
+   "at": "apps/x/apps/renderer/src/components/spaces-view.tsx:258",
+   "notes": [
+    "apps/x/apps/renderer/src/components/spaces-view.tsx:258: SpacesView only hands `onOpenAgents` down",
+    "apps/x/apps/renderer/src/components/spaces/space-rail.tsx:49: SpaceRail only hands `onOpenAgents` down",
+    "apps/x/apps/renderer/src/components/spaces-sidebar-section.tsx:502: ServerSpaceNavigation only hands `onOpenAgents` down"
+   ],
+   "body": [
+    "SpacesView ━▶ SpaceRail ━▶ ServerSpaceNavigation ━▶ ChatList"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/x/apps/renderer/src/components/spaces-view.tsx#SpacesView.onOpenThreads",
+   "title": "`onOpenThreads` passes through 3 components that never use it",
+   "at": "apps/x/apps/renderer/src/components/spaces-view.tsx:257",
+   "notes": [
+    "apps/x/apps/renderer/src/components/spaces-view.tsx:257: SpacesView only hands `onOpenThreads` down",
+    "apps/x/apps/renderer/src/components/spaces/space-rail.tsx:49: SpaceRail only hands `onOpenThreads` down",
+    "apps/x/apps/renderer/src/components/spaces-sidebar-section.tsx:502: ServerSpaceNavigation only hands `onOpenThreads` down"
+   ],
+   "body": [
+    "SpacesView ━▶ SpaceRail ━▶ ServerSpaceNavigation ━▶ ChatList"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/x/apps/renderer/src/components/spaces/space-rail.tsx#SpaceRail.threadsActive",
+   "title": "`threadsActive` passes through 3 components that never use it",
+   "at": "apps/x/apps/renderer/src/components/spaces/space-rail.tsx:49",
+   "notes": [
+    "apps/x/apps/renderer/src/components/spaces/space-rail.tsx:49: SpaceRail only hands `threadsActive` down",
+    "apps/x/apps/renderer/src/components/spaces-sidebar-section.tsx:502: ServerSpaceNavigation only hands `threadsActive` down",
+    "apps/x/apps/renderer/src/components/spaces-sidebar-section.tsx:355: ChatList only hands `threadsActive` down"
+   ],
+   "body": [
+    "SpaceRail ━▶ ServerSpaceNavigation ━▶ ChatList ━▶ ThreadsRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "apps/harbor/packages/server/src/service.ts",
+   "title": "`apps/harbor/packages/server/src/service.ts` has 145 functions that only pass their arguments on",
+   "at": "apps/harbor/packages/server/src/service.ts:136",
+   "notes": [
+    "apps/harbor/packages/server/src/service.ts:136: HarborService.attachConnectors ━▶ this.agents.attachConnectors (apps/harbor/packages/server/src/core/agents.ts)",
+    "apps/harbor/packages/server/src/service.ts:141: HarborService.attachHosting ━▶ this.hosting.attach (apps/harbor/packages/server/src/core/hosting.ts)",
+    "apps/harbor/packages/server/src/service.ts:145: HarborService.startHosting ━▶ this.hosting.start (apps/harbor/packages/server/src/core/hosting.ts)",
+    "apps/harbor/packages/server/src/service.ts:153: HarborService.attachGraph ━▶ this.graph.attach (apps/harbor/packages/server/src/core/graph.ts)",
+    "apps/harbor/packages/server/src/service.ts:163: HarborService.setSpaceGraph ━▶ this.graph.setEnabled (apps/harbor/packages/server/src/core/graph.ts)",
+    "apps/harbor/packages/server/src/service.ts:166: HarborService.getSpaceGraph ━▶ this.graph.read (apps/harbor/packages/server/src/core/graph.ts)",
+    "apps/harbor/packages/server/src/service.ts:184: HarborService.requireMember ━▶ this.k.requireMember (apps/harbor/packages/server/src/core/kernel.ts)",
+    "apps/harbor/packages/server/src/service.ts:189: HarborService.me ━▶ this.spaces.me (apps/harbor/packages/server/src/core/spaces.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/harbor/packages/server/src",
+   "title": "`apps/harbor/packages/server/src/` is wide: it holds 44 files and directories, more than 40",
+   "at": "apps/harbor/packages/server/src/activity-sort.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/x/apps/renderer/src/components",
+   "title": "`apps/x/apps/renderer/src/components/` is wide: it holds 110 files and directories, more than 40",
+   "at": "apps/x/apps/renderer/src/components/about-dialog.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/x/apps/renderer/src/components/spaces",
+   "title": "`apps/x/apps/renderer/src/components/spaces/` is wide: it holds 92 files and directories, more than 40",
+   "at": "apps/x/apps/renderer/src/components/spaces/account-menu.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/x/apps/renderer/src/hooks",
+   "title": "`apps/x/apps/renderer/src/hooks/` is wide: it holds 48 files and directories, more than 40",
+   "at": "apps/x/apps/renderer/src/hooks/use-agent-run-transcript.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/x/apps/renderer/src/lib",
+   "title": "`apps/x/apps/renderer/src/lib/` is wide: it holds 111 files and directories, more than 40",
+   "at": "apps/x/apps/renderer/src/lib/active-markdown-external-change.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/x/packages/core/src/knowledge",
+   "title": "`apps/x/packages/core/src/knowledge/` is wide: it holds 56 files and directories, more than 40",
+   "at": "apps/x/packages/core/src/knowledge/agent_notes.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/x/packages/shared/src",
+   "title": "`apps/x/packages/shared/src/` is wide: it holds 53 files and directories, more than 40",
+   "at": "apps/x/packages/shared/src/agent-schedule-state.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

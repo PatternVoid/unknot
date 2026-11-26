@@ -1,0 +1,752 @@
+{
+ "repo": "corsairdev/corsair",
+ "stars": 15620,
+ "sizeKb": 135813,
+ "created": "2025-10-14",
+ "pushed": "2026-11-26",
+ "desc": "Connect your users to their apps",
+ "measuredAt": "2026-11-26T08:41:30.085Z",
+ "commit": "778f5969a5042ac9593aebab42df44bad7c74b31",
+ "seconds": 101.6,
+ "files": 13208,
+ "findings": [
+  {
+   "rule": "import-cycle",
+   "key": "packages/studio/src/server/handlers/auth.ts <-> packages/studio/src/server/handlers/chat.ts <-> packages/studio/src/server/handlers/credentials.ts <-> packages/studio/src/server/handlers/db.ts <-> packages/studio/src/server/handlers/operations.ts <-> packages/studio/src/server/handlers/plugin-setup.ts <-> packages/studio/src/server/handlers/tenants.ts <-> packages/studio/src/server/router.ts",
+   "title": "8 files import each other",
+   "at": "packages/studio/src/server/handlers/auth.ts",
+   "notes": [
+    "packages/studio/src/server/handlers/auth.ts imports packages/studio/src/server/router.ts",
+    "packages/studio/src/server/router.ts imports packages/studio/src/server/handlers/auth.ts"
+   ],
+   "body": [
+    "in the cycle: packages/studio/src/server/handlers/auth.ts, packages/studio/src/server/handlers/chat.ts, packages/studio/src/server/handlers/credentials.ts, packages/studio/src/server/handlers/db.ts, packages/studio/src/server/handlers/operations.ts, packages/studio/src/server/handlers/plugin-setup.ts, packages/studio/src/server/handlers/tenants.ts, and 1 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "www/src/server/api/root.ts <-> www/src/server/api/routers/admin.ts <-> www/src/server/api/routers/contact.ts <-> www/src/server/api/routers/contributors.ts <-> www/src/server/api/routers/integrations.ts <-> www/src/server/corsair.ts <-> www/src/server/enterprise-contact.ts <-> www/src/server/github-users.ts <-> www/src/server/integration-cache.ts <-> www/src/server/oss-public-cache.ts",
+   "title": "10 files import each other",
+   "at": "www/src/server/api/root.ts",
+   "notes": [
+    "www/src/server/api/root.ts imports www/src/server/api/routers/admin.ts",
+    "www/src/server/api/routers/admin.ts imports www/src/server/github-users.ts",
+    "www/src/server/github-users.ts imports www/src/server/corsair.ts",
+    "www/src/server/corsair.ts imports www/src/server/integration-cache.ts",
+    "www/src/server/integration-cache.ts imports www/src/server/api/root.ts"
+   ],
+   "body": [
+    "in the cycle: www/src/server/api/root.ts, www/src/server/api/routers/admin.ts, www/src/server/api/routers/contact.ts, www/src/server/api/routers/contributors.ts, www/src/server/api/routers/integrations.ts, www/src/server/corsair.ts, www/src/server/enterprise-contact.ts, and 3 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "demo/sdk/github/models.ts",
+   "title": "`demo/sdk/github/models.ts` is long: it has 2017 lines, more than 1500",
+   "at": "demo/sdk/github/models.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "demo/sdk/unified-sdk/models/github.ts",
+   "title": "`demo/sdk/unified-sdk/models/github.ts` is long: it has 2017 lines, more than 1500",
+   "at": "demo/sdk/unified-sdk/models/github.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ahrefs/endpoints/types.ts",
+   "title": "`packages/ahrefs/endpoints/types.ts` is long: it has 3567 lines, more than 1500",
+   "at": "packages/ahrefs/endpoints/types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/amika/endpoints/operation-types.ts",
+   "title": "`packages/amika/endpoints/operation-types.ts` is long: it has 1588 lines, more than 1500",
+   "at": "packages/amika/endpoints/operation-types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/apininjas/endpoints/types.ts",
+   "title": "`packages/apininjas/endpoints/types.ts` is long: it has 2608 lines, more than 1500",
+   "at": "packages/apininjas/endpoints/types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/attio/endpoints/generated.ts",
+   "title": "`packages/attio/endpoints/generated.ts` is long: it has 2287 lines, more than 1500",
+   "at": "packages/attio/endpoints/generated.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/benchmarkemail/endpoints/types.ts",
+   "title": "`packages/benchmarkemail/endpoints/types.ts` is long: it has 2857 lines, more than 1500",
+   "at": "packages/benchmarkemail/endpoints/types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/datarobot/endpoints/types.ts",
+   "title": "`packages/datarobot/endpoints/types.ts` is long: it has 2152 lines, more than 1500",
+   "at": "packages/datarobot/endpoints/types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/deployhq/endpoints/openapi-schemas.ts",
+   "title": "`packages/deployhq/endpoints/openapi-schemas.ts` is long: it has 3067 lines, more than 1500",
+   "at": "packages/deployhq/endpoints/openapi-schemas.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/dialpad/endpoints/handlers.ts",
+   "title": "`packages/dialpad/endpoints/handlers.ts` is long: it has 10074 lines, more than 1500",
+   "at": "packages/dialpad/endpoints/handlers.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/dialpad/endpoints/types.ts",
+   "title": "`packages/dialpad/endpoints/types.ts` is long: it has 35920 lines, more than 1500",
+   "at": "packages/dialpad/endpoints/types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/digicert/endpoints/generated-docs.ts",
+   "title": "`packages/digicert/endpoints/generated-docs.ts` is long: it has 8418 lines, more than 1500",
+   "at": "packages/digicert/endpoints/generated-docs.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/digicert/endpoints/generated-openapi-schemas-a.ts",
+   "title": "`packages/digicert/endpoints/generated-openapi-schemas-a.ts` is long: it has 17457 lines, more than 1500",
+   "at": "packages/digicert/endpoints/generated-openapi-schemas-a.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/digicert/endpoints/generated-openapi-schemas-b.ts",
+   "title": "`packages/digicert/endpoints/generated-openapi-schemas-b.ts` is long: it has 17889 lines, more than 1500",
+   "at": "packages/digicert/endpoints/generated-openapi-schemas-b.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/dnsfilter/endpoints/types.ts",
+   "title": "`packages/dnsfilter/endpoints/types.ts` is long: it has 1517 lines, more than 1500",
+   "at": "packages/dnsfilter/endpoints/types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/documenso/endpoints/operations.ts",
+   "title": "`packages/documenso/endpoints/operations.ts` is long: it has 1855 lines, more than 1500",
+   "at": "packages/documenso/endpoints/operations.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/documenso/endpoints/types.ts",
+   "title": "`packages/documenso/endpoints/types.ts` is long: it has 20576 lines, more than 1500",
+   "at": "packages/documenso/endpoints/types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/elorus/endpoints/types.ts",
+   "title": "`packages/elorus/endpoints/types.ts` is long: it has 15622 lines, more than 1500",
+   "at": "packages/elorus/endpoints/types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/encodian/schema/openapi.ts",
+   "title": "`packages/encodian/schema/openapi.ts` is long: it has 13814 lines, more than 1500",
+   "at": "packages/encodian/schema/openapi.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/etermin/endpoints/types.ts",
+   "title": "`packages/etermin/endpoints/types.ts` is long: it has 3952 lines, more than 1500",
+   "at": "packages/etermin/endpoints/types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/felt/endpoints/types.ts",
+   "title": "`packages/felt/endpoints/types.ts` is long: it has 1518 lines, more than 1500",
+   "at": "packages/felt/endpoints/types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/forcemanager/endpoints/types.ts",
+   "title": "`packages/forcemanager/endpoints/types.ts` is long: it has 1703 lines, more than 1500",
+   "at": "packages/forcemanager/endpoints/types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/freshdesk/endpoints/index.ts",
+   "title": "`packages/freshdesk/endpoints/index.ts` is long: it has 2055 lines, more than 1500",
+   "at": "packages/freshdesk/endpoints/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/getprospect/schema/api.ts",
+   "title": "`packages/getprospect/schema/api.ts` is long: it has 7771 lines, more than 1500",
+   "at": "packages/getprospect/schema/api.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/googleclassroom/endpoints/models.ts",
+   "title": "`packages/googleclassroom/endpoints/models.ts` is long: it has 4715 lines, more than 1500",
+   "at": "packages/googleclassroom/endpoints/models.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/googleclassroom/endpoints/types.ts",
+   "title": "`packages/googleclassroom/endpoints/types.ts` is long: it has 5033 lines, more than 1500",
+   "at": "packages/googleclassroom/endpoints/types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/gorgias/endpoints/types.ts",
+   "title": "`packages/gorgias/endpoints/types.ts` is long: it has 15113 lines, more than 1500",
+   "at": "packages/gorgias/endpoints/types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/hex/endpoints/types.ts",
+   "title": "`packages/hex/endpoints/types.ts` is long: it has 3905 lines, more than 1500",
+   "at": "packages/hex/endpoints/types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/hunterio/endpoints/types.ts",
+   "title": "`packages/hunterio/endpoints/types.ts` is long: it has 2501 lines, more than 1500",
+   "at": "packages/hunterio/endpoints/types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/inkbox/endpoints/operation-types.ts",
+   "title": "`packages/inkbox/endpoints/operation-types.ts` is long: it has 7900 lines, more than 1500",
+   "at": "packages/inkbox/endpoints/operation-types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/instantly/endpoints/types-extended.ts",
+   "title": "`packages/instantly/endpoints/types-extended.ts` is long: it has 3380 lines, more than 1500",
+   "at": "packages/instantly/endpoints/types-extended.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/interzoid/endpoints/types.ts",
+   "title": "`packages/interzoid/endpoints/types.ts` is long: it has 1971 lines, more than 1500",
+   "at": "packages/interzoid/endpoints/types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/jumpcloud/endpoints/types.ts",
+   "title": "`packages/jumpcloud/endpoints/types.ts` is long: it has 3905 lines, more than 1500",
+   "at": "packages/jumpcloud/endpoints/types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/kernel/endpoints/operation-types.ts",
+   "title": "`packages/kernel/endpoints/operation-types.ts` is long: it has 5481 lines, more than 1500",
+   "at": "packages/kernel/endpoints/operation-types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/litescrape/endpoints/operation-types.ts",
+   "title": "`packages/litescrape/endpoints/operation-types.ts` is long: it has 10822 lines, more than 1500",
+   "at": "packages/litescrape/endpoints/operation-types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/metaads/endpoints/resources.ts",
+   "title": "`packages/metaads/endpoints/resources.ts` is long: it has 1771 lines, more than 1500",
+   "at": "packages/metaads/endpoints/resources.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/metaads/endpoints/types.ts",
+   "title": "`packages/metaads/endpoints/types.ts` is long: it has 2035 lines, more than 1500",
+   "at": "packages/metaads/endpoints/types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/metabase/endpoints/openapi-endpoints.ts",
+   "title": "`packages/metabase/endpoints/openapi-endpoints.ts` is long: it has 18179 lines, more than 1500",
+   "at": "packages/metabase/endpoints/openapi-endpoints.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/metabase/endpoints/openapi-schemas.ts",
+   "title": "`packages/metabase/endpoints/openapi-schemas.ts` is long: it has 41736 lines, more than 1500",
+   "at": "packages/metabase/endpoints/openapi-schemas.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/moco/endpoints/operation-types.ts",
+   "title": "`packages/moco/endpoints/operation-types.ts` is long: it has 4701 lines, more than 1500",
+   "at": "packages/moco/endpoints/operation-types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/mondaymcp/endpoints/types.ts",
+   "title": "`packages/mondaymcp/endpoints/types.ts` is long: it has 1799 lines, more than 1500",
+   "at": "packages/mondaymcp/endpoints/types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/moz/endpoints/schemas.ts",
+   "title": "`packages/moz/endpoints/schemas.ts` is long: it has 7476 lines, more than 1500",
+   "at": "packages/moz/endpoints/schemas.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/nutshell/endpoints/types.ts",
+   "title": "`packages/nutshell/endpoints/types.ts` is long: it has 7419 lines, more than 1500",
+   "at": "packages/nutshell/endpoints/types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/openseo/endpoints/operation-types.ts",
+   "title": "`packages/openseo/endpoints/operation-types.ts` is long: it has 3343 lines, more than 1500",
+   "at": "packages/openseo/endpoints/operation-types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/pipedrive/endpoints/catalog-schemas.ts",
+   "title": "`packages/pipedrive/endpoints/catalog-schemas.ts` is long: it has 30203 lines, more than 1500",
+   "at": "packages/pipedrive/endpoints/catalog-schemas.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/quickbooks/endpoints/catalog-cases.ts",
+   "title": "`packages/quickbooks/endpoints/catalog-cases.ts` is long: it has 6785 lines, more than 1500",
+   "at": "packages/quickbooks/endpoints/catalog-cases.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/quickbooks/endpoints/catalog.ts",
+   "title": "`packages/quickbooks/endpoints/catalog.ts` is long: it has 7544 lines, more than 1500",
+   "at": "packages/quickbooks/endpoints/catalog.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/quickbooks/endpoints/models.ts",
+   "title": "`packages/quickbooks/endpoints/models.ts` is long: it has 4685 lines, more than 1500",
+   "at": "packages/quickbooks/endpoints/models.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/quickbooks/endpoints/special.ts",
+   "title": "`packages/quickbooks/endpoints/special.ts` is long: it has 2426 lines, more than 1500",
+   "at": "packages/quickbooks/endpoints/special.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/salesforce/endpoints/types.ts",
+   "title": "`packages/salesforce/endpoints/types.ts` is long: it has 1977 lines, more than 1500",
+   "at": "packages/salesforce/endpoints/types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/sevdesk/endpoints/types.ts",
+   "title": "`packages/sevdesk/endpoints/types.ts` is long: it has 6258 lines, more than 1500",
+   "at": "packages/sevdesk/endpoints/types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/shipengine/endpoints/types.ts",
+   "title": "`packages/shipengine/endpoints/types.ts` is long: it has 2589 lines, more than 1500",
+   "at": "packages/shipengine/endpoints/types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/shortcut/endpoints/operations.ts",
+   "title": "`packages/shortcut/endpoints/operations.ts` is long: it has 2106 lines, more than 1500",
+   "at": "packages/shortcut/endpoints/operations.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/shortcut/endpoints/types.ts",
+   "title": "`packages/shortcut/endpoints/types.ts` is long: it has 3721 lines, more than 1500",
+   "at": "packages/shortcut/endpoints/types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/simlacom/endpoints/operation-io-types.ts",
+   "title": "`packages/simlacom/endpoints/operation-io-types.ts` is long: it has 8973 lines, more than 1500",
+   "at": "packages/simlacom/endpoints/operation-io-types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/surf/endpoints/types.ts",
+   "title": "`packages/surf/endpoints/types.ts` is long: it has 1870 lines, more than 1500",
+   "at": "packages/surf/endpoints/types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/svix/endpoints/types.ts",
+   "title": "`packages/svix/endpoints/types.ts` is long: it has 1685 lines, more than 1500",
+   "at": "packages/svix/endpoints/types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/teamwork/endpoints/operation-types-v1.ts",
+   "title": "`packages/teamwork/endpoints/operation-types-v1.ts` is long: it has 2637 lines, more than 1500",
+   "at": "packages/teamwork/endpoints/operation-types-v1.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/teamwork/endpoints/operation-types-v3.ts",
+   "title": "`packages/teamwork/endpoints/operation-types-v3.ts` is long: it has 13084 lines, more than 1500",
+   "at": "packages/teamwork/endpoints/operation-types-v3.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/twitter/endpoints/operation-types.ts",
+   "title": "`packages/twitter/endpoints/operation-types.ts` is long: it has 10825 lines, more than 1500",
+   "at": "packages/twitter/endpoints/operation-types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/corsair/core <-> packages/corsair/core/auth <-> packages/corsair/core/connect <-> packages/corsair/core/connect-request <-> packages/corsair/core/management <-> packages/corsair/core/permissions <-> packages/corsair/core/utils <-> packages/corsair/db <-> packages/corsair/db/kysely <-> packages/corsair/hub <-> packages/corsair/hub/internal <-> packages/corsair/oauth <-> packages/corsair/plugins/utils <-> packages/corsair/tunnel <-> packages/corsair/webhooks <-> packages/corsair/workflows",
+   "title": "16 modules import each other; 9 imports go against the layers",
+   "at": "packages/corsair/core/index.ts",
+   "notes": [
+    "upward import: packages/corsair/core/index.ts -> packages/corsair/plugins/utils/events.ts",
+    "upward import: packages/corsair/core/auth/key-manager.ts -> packages/corsair/db/data-at-rest.ts",
+    "upward import: packages/corsair/core/utils/plugin-auth.ts -> packages/corsair/core/auth/types.ts",
+    "upward import: packages/corsair/hub/managed-oauth.ts -> packages/corsair/oauth/subscribe-and-store.ts",
+    "upward import: packages/corsair/hub/delivery.ts -> packages/corsair/tunnel/browser-delivery.ts",
+    "upward import: packages/corsair/core/auth/auth-missing-message.ts -> packages/corsair/hub/connect.ts",
+    "upward import: packages/corsair/core/auth/oauth-access.ts -> packages/corsair/hub/oauth-refresh.ts",
+    "upward import: packages/corsair/hub/connections-sync-delivery.ts -> packages/corsair/core/management/operations.ts",
+    "upward import: packages/corsair/hub/delivery.ts -> packages/corsair/core/management/body-limit.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/corsair/core/utils ◀ packages/corsair/core/auth ◀ packages/corsair/db/kysely ◀ packages/corsair/core ◀ packages/corsair/db ◀ packages/corsair/core/connect-request ◀ packages/corsair/hub/internal ◀ packages/corsair/plugins/utils ◀ packages/corsair/webhooks ◀ packages/corsair/hub ◀ packages/corsair/core/permissions ◀ packages/corsair/oauth ◀ packages/corsair/core/connect ◀ packages/corsair/core/management ◀ packages/corsair/workflows ◀ packages/corsair/tunnel"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/instagram/endpoints <-> packages/instagram/schema",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/instagram/endpoints/types.ts",
+   "notes": [
+    "upward import: packages/instagram/endpoints/types.ts -> packages/instagram/schema/database.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/instagram/endpoints ◀ packages/instagram/schema"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/instantly/endpoints <-> packages/instantly/webhooks",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/instantly/webhooks/events.ts",
+   "notes": [
+    "upward import: packages/instantly/webhooks/events.ts -> packages/instantly/endpoints/call.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/instantly/webhooks ◀ packages/instantly/endpoints"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/revai/endpoints <-> packages/revai/schema",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/revai/endpoints/jobs.ts",
+   "notes": [
+    "upward import: packages/revai/endpoints/jobs.ts -> packages/revai/schema/database.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/revai/endpoints ◀ packages/revai/schema"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "www/src/components/integrations/combo <-> www/src/components/integrations/detail",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "www/src/components/integrations/combo/combo-page.tsx",
+   "notes": [
+    "upward import: www/src/components/integrations/combo/combo-page.tsx -> www/src/components/integrations/detail/integration-faq-accordion.tsx"
+   ],
+   "body": [
+    "layers, lowest first: www/src/components/integrations/combo ◀ www/src/components/integrations/detail"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "www/src/db <-> www/src/lib <-> www/src/server <-> www/src/server/api <-> www/src/server/oss-connect",
+   "title": "5 modules import each other; 4 imports go against the layers",
+   "at": "www/src/lib/combined-integrations.ts",
+   "notes": [
+    "upward import: www/src/lib/combined-integrations.ts -> www/src/server/catalog-combo-cache.ts",
+    "upward import: www/src/lib/current-user-server.ts -> www/src/server/api/caller.ts",
+    "upward import: www/src/db/integration-status.ts -> www/src/lib/integration-claim-limits.ts",
+    "upward import: www/src/db/integration-status.ts -> www/src/lib/integration-phases.ts"
+   ],
+   "body": [
+    "layers, lowest first: www/src/db ◀ www/src/server/oss-connect ◀ www/src/lib ◀ www/src/server ◀ www/src/server/api"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "packages/corsair/hub/signing/connect-token.ts",
+   "title": "`packages/corsair/hub/signing/connect-token.ts` has 3 functions that only pass their arguments on",
+   "at": "packages/corsair/hub/signing/connect-token.ts:74",
+   "notes": [
+    "packages/corsair/hub/signing/connect-token.ts:74: verifyConnectToken ━▶ verifySignedToken (packages/corsair/hub/signing/signed-token.ts)",
+    "packages/corsair/hub/signing/connect-token.ts:82: encodeConnectTokenForPath ━▶ encodeTokenForPath (packages/corsair/hub/signing/signed-token.ts)",
+    "packages/corsair/hub/signing/connect-token.ts:87: decodeConnectTokenFromPath ━▶ decodeTokenFromPath (packages/corsair/hub/signing/signed-token.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages",
+   "title": "`packages/` is wide: it holds 791 files and directories, more than 40",
+   "at": "packages",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/cloudinary/endpoints",
+   "title": "`packages/cloudinary/endpoints/` is wide: it holds 48 files and directories, more than 40",
+   "at": "packages/cloudinary/endpoints/adaptive.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/hunterio/endpoints",
+   "title": "`packages/hunterio/endpoints/` is wide: it holds 45 files and directories, more than 40",
+   "at": "packages/hunterio/endpoints/account-stats.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/mixmax/endpoints",
+   "title": "`packages/mixmax/endpoints/` is wide: it holds 44 files and directories, more than 40",
+   "at": "packages/mixmax/endpoints/calendar-types.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/zohobooks/openapi",
+   "title": "`packages/zohobooks/openapi/` is wide: it holds 45 files and directories, more than 40",
+   "at": "packages/zohobooks/openapi/bank-accounts.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "www/src/app/oss",
+   "title": "`www/src/app/oss/` is wide: it holds 42 files and directories, more than 40",
+   "at": "www/src/app/oss/active-claim-deadline-banner.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "www/src/lib",
+   "title": "`www/src/lib/` is wide: it holds 56 files and directories, more than 40",
+   "at": "www/src/lib/action-errors.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

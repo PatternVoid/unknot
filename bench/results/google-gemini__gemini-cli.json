@@ -1,0 +1,850 @@
+{
+ "repo": "google-gemini/gemini-cli",
+ "stars": 109148,
+ "sizeKb": 105838,
+ "created": "2025-04-17",
+ "pushed": "2026-11-26",
+ "desc": "An open-source AI agent that brings the power of Gemini directly into your terminal.",
+ "measuredAt": "2026-11-26T08:12:24.963Z",
+ "commit": "60f8082b14ffa7f10b608270232f3f57b5abbec8",
+ "seconds": 27.2,
+ "files": 1209,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "packages/a2a-server/src/agent/task.ts#Task.eventBus",
+   "title": "`Task.eventBus` is changed outside `Task`: 1 file in 1 module",
+   "at": "packages/a2a-server/src/agent/task.ts:84",
+   "notes": [
+    "packages/a2a-server/src/agent/executor.ts:600"
+   ],
+   "body": [
+    "Task.eventBus ◀━ packages/a2a-server/src/agent",
+    "also changed outside: taskState",
+    "kept: id, contextId, scheduler, config, geminiClient, pendingToolConfirmationDetails, pendingCorrelationIds, completedToolCalls, processedToolCallIds, skipFinalTrueAfterInlineEdit, modelInfo, currentPromptId, currentAgentMessageId, promptCount, autoExecute, usageMetadata"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/a2a-server/src/agent/task.ts#Task.taskState",
+   "title": "`Task.taskState` is changed outside `Task`: 1 file in 1 module",
+   "at": "packages/a2a-server/src/agent/task.ts:83",
+   "notes": [
+    "packages/a2a-server/src/agent/executor.ts:229"
+   ],
+   "body": [
+    "Task.taskState ◀━ packages/a2a-server/src/agent",
+    "also changed outside: eventBus",
+    "kept: id, contextId, scheduler, config, geminiClient, pendingToolConfirmationDetails, pendingCorrelationIds, completedToolCalls, processedToolCallIds, skipFinalTrueAfterInlineEdit, modelInfo, currentPromptId, currentAgentMessageId, promptCount, autoExecute, usageMetadata"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/core/src/telemetry/types.ts#ApiResponseEvent.usage",
+   "title": "`ApiResponseEvent.usage` is changed outside `ApiResponseEvent`: 1 file in 1 module",
+   "at": "packages/core/src/telemetry/types.ts:664",
+   "notes": [
+    "packages/core/src/core/loggingContentGenerator.ts:278"
+   ],
+   "body": [
+    "ApiResponseEvent.usage ◀━ packages/core/src/core",
+    "kept: status_code, duration_ms, response_text, auth_type, model, prompt, response, finish_reasons, role"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/cli/src/acp/acpRpcDispatcher.ts <-> packages/cli/src/acp/acpSessionManager.ts <-> packages/cli/src/acp/acpStdioTransport.ts <-> packages/cli/src/commands/extensions.tsx <-> packages/cli/src/commands/gemma.ts <-> packages/cli/src/commands/hooks.tsx <-> packages/cli/src/commands/mcp.ts <-> packages/cli/src/commands/models.ts <-> packages/cli/src/commands/models/list.ts <-> packages/cli/src/commands/skills.tsx <-> packages/cli/src/commands/skills/list.ts <-> packages/cli/src/config/config.ts <-> packages/cli/src/gemini.tsx",
+   "title": "13 files import each other",
+   "at": "packages/cli/src/commands/models/list.ts",
+   "notes": [
+    "packages/cli/src/commands/models/list.ts imports packages/cli/src/gemini.tsx",
+    "packages/cli/src/gemini.tsx imports packages/cli/src/commands/models/list.ts"
+   ],
+   "body": [
+    "in the cycle: packages/cli/src/acp/acpRpcDispatcher.ts, packages/cli/src/acp/acpSessionManager.ts, packages/cli/src/acp/acpStdioTransport.ts, packages/cli/src/commands/extensions.tsx, packages/cli/src/commands/gemma.ts, packages/cli/src/commands/hooks.tsx, packages/cli/src/commands/mcp.ts, and 6 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/cli/src/ui/components/shared/text-buffer.ts <-> packages/cli/src/ui/components/shared/vim-buffer-actions.ts",
+   "title": "2 files import each other",
+   "at": "packages/cli/src/ui/components/shared/text-buffer.ts",
+   "notes": [
+    "packages/cli/src/ui/components/shared/text-buffer.ts imports packages/cli/src/ui/components/shared/vim-buffer-actions.ts",
+    "packages/cli/src/ui/components/shared/vim-buffer-actions.ts imports packages/cli/src/ui/components/shared/text-buffer.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/cli/src/ui/hooks/shell-completions/gitProvider.ts <-> packages/cli/src/ui/hooks/shell-completions/index.ts <-> packages/cli/src/ui/hooks/shell-completions/npmProvider.ts <-> packages/cli/src/ui/hooks/useShellCompletion.ts",
+   "title": "4 files import each other",
+   "at": "packages/cli/src/ui/hooks/shell-completions/gitProvider.ts",
+   "notes": [
+    "packages/cli/src/ui/hooks/shell-completions/gitProvider.ts imports packages/cli/src/ui/hooks/useShellCompletion.ts",
+    "packages/cli/src/ui/hooks/useShellCompletion.ts imports packages/cli/src/ui/hooks/shell-completions/index.ts",
+    "packages/cli/src/ui/hooks/shell-completions/index.ts imports packages/cli/src/ui/hooks/shell-completions/gitProvider.ts"
+   ],
+   "body": [
+    "in the cycle: packages/cli/src/ui/hooks/shell-completions/gitProvider.ts, packages/cli/src/ui/hooks/shell-completions/index.ts, packages/cli/src/ui/hooks/shell-completions/npmProvider.ts, packages/cli/src/ui/hooks/useShellCompletion.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/vscode-ide-companion/src/diff-manager.ts <-> packages/vscode-ide-companion/src/extension.ts",
+   "title": "2 files import each other",
+   "at": "packages/vscode-ide-companion/src/diff-manager.ts",
+   "notes": [
+    "packages/vscode-ide-companion/src/diff-manager.ts imports packages/vscode-ide-companion/src/extension.ts",
+    "packages/vscode-ide-companion/src/extension.ts imports packages/vscode-ide-companion/src/diff-manager.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/cli/src/acp/acpSession.ts",
+   "title": "`packages/cli/src/acp/acpSession.ts` is long: it has 1550 lines, more than 1500",
+   "at": "packages/cli/src/acp/acpSession.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/cli/src/config/extension-manager.ts",
+   "title": "`packages/cli/src/config/extension-manager.ts` is long: it has 1507 lines, more than 1500",
+   "at": "packages/cli/src/config/extension-manager.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/cli/src/config/settings.ts",
+   "title": "`packages/cli/src/config/settings.ts` is long: it has 1944 lines, more than 1500",
+   "at": "packages/cli/src/config/settings.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/cli/src/ui/AppContainer.tsx",
+   "title": "`packages/cli/src/ui/AppContainer.tsx` is long: it has 3104 lines, more than 1500",
+   "at": "packages/cli/src/ui/AppContainer.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/cli/src/ui/components/InputPrompt.tsx",
+   "title": "`packages/cli/src/ui/components/InputPrompt.tsx` is long: it has 1889 lines, more than 1500",
+   "at": "packages/cli/src/ui/components/InputPrompt.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/cli/src/ui/components/shared/text-buffer.ts",
+   "title": "`packages/cli/src/ui/components/shared/text-buffer.ts` is long: it has 3434 lines, more than 1500",
+   "at": "packages/cli/src/ui/components/shared/text-buffer.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/cli/src/ui/components/shared/vim-buffer-actions.ts",
+   "title": "`packages/cli/src/ui/components/shared/vim-buffer-actions.ts` is long: it has 1602 lines, more than 1500",
+   "at": "packages/cli/src/ui/components/shared/vim-buffer-actions.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/cli/src/ui/hooks/useGeminiStream.ts",
+   "title": "`packages/cli/src/ui/hooks/useGeminiStream.ts` is long: it has 2450 lines, more than 1500",
+   "at": "packages/cli/src/ui/hooks/useGeminiStream.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/cli/src/utils/sandbox.ts",
+   "title": "`packages/cli/src/utils/sandbox.ts` is long: it has 1510 lines, more than 1500",
+   "at": "packages/cli/src/utils/sandbox.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/core/src/agents/local-executor.ts",
+   "title": "`packages/core/src/agents/local-executor.ts` is long: it has 1513 lines, more than 1500",
+   "at": "packages/core/src/agents/local-executor.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/core/src/config/config.ts",
+   "title": "`packages/core/src/config/config.ts` is long: it has 3989 lines, more than 1500",
+   "at": "packages/core/src/config/config.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/core/src/core/geminiChat.ts",
+   "title": "`packages/core/src/core/geminiChat.ts` is long: it has 1871 lines, more than 1500",
+   "at": "packages/core/src/core/geminiChat.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/core/src/services/chatRecordingService.ts",
+   "title": "`packages/core/src/services/chatRecordingService.ts` is long: it has 1751 lines, more than 1500",
+   "at": "packages/core/src/services/chatRecordingService.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/core/src/services/shellExecutionService.ts",
+   "title": "`packages/core/src/services/shellExecutionService.ts` is long: it has 2134 lines, more than 1500",
+   "at": "packages/core/src/services/shellExecutionService.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/core/src/telemetry/clearcut-logger/clearcut-logger.ts",
+   "title": "`packages/core/src/telemetry/clearcut-logger/clearcut-logger.ts` is long: it has 2108 lines, more than 1500",
+   "at": "packages/core/src/telemetry/clearcut-logger/clearcut-logger.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/core/src/telemetry/types.ts",
+   "title": "`packages/core/src/telemetry/types.ts` is long: it has 2170 lines, more than 1500",
+   "at": "packages/core/src/telemetry/types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/core/src/tools/mcp-client.ts",
+   "title": "`packages/core/src/tools/mcp-client.ts` is long: it has 2191 lines, more than 1500",
+   "at": "packages/core/src/tools/mcp-client.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/core/src/utils/shell-utils.ts",
+   "title": "`packages/core/src/utils/shell-utils.ts` is long: it has 3944 lines, more than 1500",
+   "at": "packages/core/src/utils/shell-utils.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/devtools/client/src/App.tsx",
+   "title": "`packages/devtools/client/src/App.tsx` is long: it has 1847 lines, more than 1500",
+   "at": "packages/devtools/client/src/App.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/test-utils/src/test-rig.ts",
+   "title": "`packages/test-utils/src/test-rig.ts` is long: it has 1669 lines, more than 1500",
+   "at": "packages/test-utils/src/test-rig.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/a2a-server/src/agent <-> packages/a2a-server/src/http",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/a2a-server/src/agent/executor.ts",
+   "notes": [
+    "upward import: packages/a2a-server/src/agent/executor.ts -> packages/a2a-server/src/http/requestStorage.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/a2a-server/src/agent ◀ packages/a2a-server/src/http"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/cli/src/commands <-> packages/cli/src/commands/extensions <-> packages/cli/src/commands/gemma <-> packages/cli/src/config <-> packages/cli/src/config/extensions <-> packages/cli/src/services <-> packages/cli/src/ui <-> packages/cli/src/ui/auth <-> packages/cli/src/ui/commands <-> packages/cli/src/ui/components <-> packages/cli/src/ui/components/messages <-> packages/cli/src/ui/components/shared <-> packages/cli/src/ui/components/triage <-> packages/cli/src/ui/components/views <-> packages/cli/src/ui/contexts <-> packages/cli/src/ui/hooks <-> packages/cli/src/ui/privacy <-> packages/cli/src/ui/utils <-> packages/cli/src/utils",
+   "title": "19 modules import each other; 80 imports go against the layers",
+   "at": "packages/cli/src/config/extension-manager.ts",
+   "notes": [
+    "upward import: packages/cli/src/config/extension-manager.ts -> packages/cli/src/commands/extensions/utils.ts",
+    "upward import: packages/cli/src/ui/auth/AuthInProgress.tsx -> packages/cli/src/ui/components/CliSpinner.tsx",
+    "upward import: packages/cli/src/ui/commands/commandsCommand.ts -> packages/cli/src/services/FileCommandLoader.ts",
+    "upward import: packages/cli/src/ui/hooks/useExtensionUpdates.ts -> packages/cli/src/config/extensions/update.ts",
+    "upward import: packages/cli/src/ui/hooks/useGeminiStream.ts -> packages/cli/src/ui/components/messages/ToolGroupMessage.tsx",
+    "upward import: packages/cli/src/ui/utils/borderStyles.ts -> packages/cli/src/ui/components/messages/ToolShared.tsx",
+    "upward import: packages/cli/src/ui/utils/terminalSetup.ts -> packages/cli/src/utils/persistentState.ts",
+    "upward import: packages/cli/src/ui/utils/terminalSetup.ts -> packages/cli/src/config/extensions/consent.ts",
+    "upward import: packages/cli/src/utils/skillUtils.ts -> packages/cli/src/config/extensions/github.ts",
+    "upward import: packages/cli/src/ui/contexts/SettingsContext.tsx -> packages/cli/src/config/settings.ts",
+    "upward import: packages/cli/src/ui/contexts/VimModeContext.tsx -> packages/cli/src/config/settings.ts",
+    "upward import: packages/cli/src/ui/contexts/KeypressContext.tsx -> packages/cli/src/ui/hooks/useFocus.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/cli/src/ui/contexts ◀ packages/cli/src/ui/utils ◀ packages/cli/src/ui/hooks ◀ packages/cli/src/utils ◀ packages/cli/src/commands ◀ packages/cli/src/config/extensions ◀ packages/cli/src/ui/components/shared ◀ packages/cli/src/ui/components/triage ◀ packages/cli/src/ui/privacy ◀ packages/cli/src/config ◀ packages/cli/src/commands/extensions ◀ packages/cli/src/commands/gemma ◀ packages/cli/src/ui/components/views ◀ packages/cli/src/ui/commands ◀ packages/cli/src/services ◀ packages/cli/src/ui/auth ◀ packages/cli/src/ui/components ◀ packages/cli/src/ui ◀ packages/cli/src/ui/components/messages"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/core/src/agent <-> packages/core/src/agents <-> packages/core/src/availability <-> packages/core/src/billing <-> packages/core/src/code_assist <-> packages/core/src/code_assist/admin <-> packages/core/src/code_assist/experiments <-> packages/core/src/config <-> packages/core/src/confirmation-bus <-> packages/core/src/context <-> packages/core/src/core <-> packages/core/src/fallback <-> packages/core/src/hooks <-> packages/core/src/ide <-> packages/core/src/mcp <-> packages/core/src/mcp/token-storage <-> packages/core/src/output <-> packages/core/src/policy <-> packages/core/src/prompts <-> packages/core/src/routing <-> packages/core/src/safety <-> packages/core/src/safety/conseca <-> packages/core/src/sandbox/linux <-> packages/core/src/sandbox/macos <-> packages/core/src/sandbox/utils <-> packages/core/src/sandbox/windows <-> packages/core/src/scheduler <-> packages/core/src/services <-> packages/core/src/skills <-> packages/core/src/telemetry <-> packages/core/src/test-utils <-> packages/core/src/tools <-> packages/core/src/tools/definitions <-> packages/core/src/utils",
+   "title": "34 modules import each other; 134 imports go against the layers",
+   "at": "packages/core/src/agent/legacy-agent-session.ts",
+   "notes": [
+    "upward import: packages/core/src/agent/legacy-agent-session.ts -> packages/core/src/scheduler/scheduler.ts",
+    "upward import: packages/core/src/config/config.ts -> packages/core/src/prompts/prompt-registry.ts",
+    "upward import: packages/core/src/config/config.ts -> packages/core/src/availability/modelAvailabilityService.ts",
+    "upward import: packages/core/src/config/config.ts -> packages/core/src/hooks/index.ts",
+    "upward import: packages/core/src/config/config.ts -> packages/core/src/code_assist/codeAssist.ts",
+    "upward import: packages/core/src/config/config.ts -> packages/core/src/skills/skillManager.ts",
+    "upward import: packages/core/src/config/config.ts -> packages/core/src/code_assist/admin/admin_controls.ts",
+    "upward import: packages/core/src/config/config.ts -> packages/core/src/safety/conseca/conseca.ts",
+    "upward import: packages/core/src/core/geminiChat.ts -> packages/core/src/scheduler/types.ts",
+    "upward import: packages/core/src/core/turn.ts -> packages/core/src/agent/tool-display-utils.ts",
+    "upward import: packages/core/src/core/coreToolHookTriggers.ts -> packages/core/src/hooks/types.ts",
+    "upward import: packages/core/src/core/apiKeyCredentialStorage.ts -> packages/core/src/mcp/token-storage/hybrid-token-storage.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/core/src/utils ◀ packages/core/src/code_assist/experiments ◀ packages/core/src/ide ◀ packages/core/src/output ◀ packages/core/src/sandbox/utils ◀ packages/core/src/telemetry ◀ packages/core/src/routing ◀ packages/core/src/tools ◀ packages/core/src/policy ◀ packages/core/src/confirmation-bus ◀ packages/core/src/safety ◀ packages/core/src/config ◀ packages/core/src/availability ◀ packages/core/src/billing ◀ packages/core/src/code_assist/admin ◀ packages/core/src/fallback ◀ packages/core/src/safety/conseca ◀ packages/core/src/skills ◀ packages/core/src/tools/definitions ◀ packages/core/src/core ◀ packages/core/src/services ◀ packages/core/src/hooks ◀ packages/core/src/context ◀ packages/core/src/mcp/token-storage ◀ packages/core/src/code_assist ◀ packages/core/src/sandbox/linux ◀ packages/core/src/sandbox/macos ◀ packages/core/src/sandbox/windows ◀ packages/core/src/agent ◀ packages/core/src/scheduler ◀ packages/core/src/prompts ◀ packages/core/src/agents ◀ packages/core/src/mcp ◀ packages/core/src/test-utils"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/core/src/context/graph <-> packages/core/src/context/pipeline <-> packages/core/src/context/utils",
+   "title": "3 modules import each other; 2 imports go against the layers",
+   "at": "packages/core/src/context/graph/render.ts",
+   "notes": [
+    "upward import: packages/core/src/context/graph/render.ts -> packages/core/src/context/pipeline/contextWorkingBuffer.ts",
+    "upward import: packages/core/src/context/utils/snapshotGenerator.ts -> packages/core/src/context/graph/types.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/core/src/context/utils ◀ packages/core/src/context/graph ◀ packages/core/src/context/pipeline"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "packages/core/src/core/prompts.ts",
+   "title": "`packages/core/src/core/prompts.ts` has 3 functions that only pass their arguments on",
+   "at": "packages/core/src/core/prompts.ts:16",
+   "notes": [
+    "packages/core/src/core/prompts.ts:16: resolvePathFromEnv ━▶ resolvePathFromEnvImpl (packages/core/src/prompts/utils.ts)",
+    "packages/core/src/core/prompts.ts:23: getCoreSystemPrompt ━▶ new PromptProvider().getCoreSystemPrompt (packages/core/src/prompts/promptProvider.ts)",
+    "packages/core/src/core/prompts.ts:40: getCompressionPrompt ━▶ new PromptProvider().getCompressionPrompt (packages/core/src/prompts/promptProvider.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/core/src/agents/a2a-client-manager.ts#A2AClientManager ~ packages/core/src/config/config.ts#Config",
+   "title": "`A2AClientManager` and `Config` know each other",
+   "at": "packages/core/src/agents/a2a-client-manager.ts:61",
+   "notes": [
+    "packages/core/src/agents/a2a-client-manager.ts:61: A2AClientManager uses Config",
+    "packages/core/src/config/config.ts:1446: Config uses A2AClientManager"
+   ],
+   "body": [
+    "A2AClientManager (packages/core/src/agents/a2a-client-manager.ts) ◀━━▶ Config (packages/core/src/config/config.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/core/src/agents/agent-tool.ts#AgentTool ~ packages/core/src/agents/registry.ts#AgentRegistry",
+   "title": "`AgentTool` and `AgentRegistry` know each other",
+   "at": "packages/core/src/agents/agent-tool.ts:87",
+   "notes": [
+    "packages/core/src/agents/agent-tool.ts:87: AgentTool uses AgentRegistry",
+    "packages/core/src/agents/registry.ts:428: AgentRegistry uses AgentTool"
+   ],
+   "body": [
+    "AgentTool (packages/core/src/agents/agent-tool.ts) ◀━━▶ AgentRegistry (packages/core/src/agents/registry.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/core/src/agents/agent-tool.ts#AgentTool ~ packages/core/src/config/config.ts#Config",
+   "title": "`AgentTool` and `Config` know each other",
+   "at": "packages/core/src/agents/agent-tool.ts:86",
+   "notes": [
+    "packages/core/src/agents/agent-tool.ts:86: AgentTool uses Config",
+    "packages/core/src/config/config.ts:4161: Config uses AgentTool"
+   ],
+   "body": [
+    "AgentTool (packages/core/src/agents/agent-tool.ts) ◀━━▶ Config (packages/core/src/config/config.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/core/src/agents/registry.ts#AgentRegistry ~ packages/core/src/config/config.ts#Config",
+   "title": "`AgentRegistry` and `Config` know each other",
+   "at": "packages/core/src/agents/registry.ts:92",
+   "notes": [
+    "packages/core/src/agents/registry.ts:92: AgentRegistry uses Config",
+    "packages/core/src/config/config.ts:1517: Config uses AgentRegistry"
+   ],
+   "body": [
+    "AgentRegistry (packages/core/src/agents/registry.ts) ◀━━▶ Config (packages/core/src/config/config.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/core/src/code_assist/server.ts#CodeAssistServer ~ packages/core/src/config/config.ts#Config",
+   "title": "`CodeAssistServer` and `Config` know each other",
+   "at": "packages/core/src/code_assist/server.ts:90",
+   "notes": [
+    "packages/core/src/code_assist/server.ts:90: CodeAssistServer uses Config",
+    "packages/core/src/config/config.ts:1635: Config uses CodeAssistServer"
+   ],
+   "body": [
+    "CodeAssistServer (packages/core/src/code_assist/server.ts) ◀━━▶ Config (packages/core/src/config/config.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/core/src/config/config.ts#Config ~ packages/core/src/context/memoryContextManager.ts#MemoryContextManager",
+   "title": "`MemoryContextManager` and `Config` know each other",
+   "at": "packages/core/src/context/memoryContextManager.ts:53",
+   "notes": [
+    "packages/core/src/context/memoryContextManager.ts:53: MemoryContextManager uses Config",
+    "packages/core/src/config/config.ts:1577: Config uses MemoryContextManager"
+   ],
+   "body": [
+    "MemoryContextManager (packages/core/src/context/memoryContextManager.ts) ◀━━▶ Config (packages/core/src/config/config.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/core/src/config/config.ts#Config ~ packages/core/src/core/baseLlmClient.ts#BaseLlmClient",
+   "title": "`BaseLlmClient` and `Config` know each other",
+   "at": "packages/core/src/core/baseLlmClient.ts:146",
+   "notes": [
+    "packages/core/src/core/baseLlmClient.ts:146: BaseLlmClient uses Config",
+    "packages/core/src/config/config.ts:1662: Config uses BaseLlmClient"
+   ],
+   "body": [
+    "BaseLlmClient (packages/core/src/core/baseLlmClient.ts) ◀━━▶ Config (packages/core/src/config/config.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/core/src/config/config.ts#Config ~ packages/core/src/core/client.ts#GeminiClient",
+   "title": "`GeminiClient` and `Config` know each other",
+   "at": "packages/core/src/core/client.ts:124",
+   "notes": [
+    "packages/core/src/core/client.ts:124: GeminiClient uses Config",
+    "packages/core/src/config/config.ts:1445: Config uses GeminiClient"
+   ],
+   "body": [
+    "GeminiClient (packages/core/src/core/client.ts) ◀━━▶ Config (packages/core/src/config/config.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/core/src/config/config.ts#Config ~ packages/core/src/core/localLiteRtLmClient.ts#LocalLiteRtLmClient",
+   "title": "`LocalLiteRtLmClient` and `Config` know each other",
+   "at": "packages/core/src/core/localLiteRtLmClient.ts:21",
+   "notes": [
+    "packages/core/src/core/localLiteRtLmClient.ts:21: LocalLiteRtLmClient uses Config",
+    "packages/core/src/config/config.ts:1752: Config uses LocalLiteRtLmClient"
+   ],
+   "body": [
+    "LocalLiteRtLmClient (packages/core/src/core/localLiteRtLmClient.ts) ◀━━▶ Config (packages/core/src/config/config.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/core/src/config/config.ts#Config ~ packages/core/src/routing/modelRouterService.ts#ModelRouterService",
+   "title": "`ModelRouterService` and `Config` know each other",
+   "at": "packages/core/src/routing/modelRouterService.ts:50",
+   "notes": [
+    "packages/core/src/routing/modelRouterService.ts:50: ModelRouterService uses Config",
+    "packages/core/src/config/config.ts:1447: Config uses ModelRouterService"
+   ],
+   "body": [
+    "ModelRouterService (packages/core/src/routing/modelRouterService.ts) ◀━━▶ Config (packages/core/src/config/config.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/core/src/config/config.ts#Config ~ packages/core/src/safety/checker-runner.ts#CheckerRunner",
+   "title": "`CheckerRunner` and `Config` know each other",
+   "at": "packages/core/src/safety/checker-runner.ts:171",
+   "notes": [
+    "packages/core/src/safety/checker-runner.ts:171: CheckerRunner uses Config",
+    "packages/core/src/config/config.ts:1341: Config uses CheckerRunner"
+   ],
+   "body": [
+    "CheckerRunner (packages/core/src/safety/checker-runner.ts) ◀━━▶ Config (packages/core/src/config/config.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/core/src/config/config.ts#Config ~ packages/core/src/safety/conseca/conseca.ts#ConsecaSafetyChecker",
+   "title": "`ConsecaSafetyChecker` and `Config` know each other",
+   "at": "packages/core/src/safety/conseca/conseca.ts:71",
+   "notes": [
+    "packages/core/src/safety/conseca/conseca.ts:71: ConsecaSafetyChecker uses Config",
+    "packages/core/src/config/config.ts:1367: Config uses ConsecaSafetyChecker"
+   ],
+   "body": [
+    "ConsecaSafetyChecker (packages/core/src/safety/conseca/conseca.ts) ◀━━▶ Config (packages/core/src/config/config.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/core/src/config/config.ts#Config ~ packages/core/src/safety/context-builder.ts#ContextBuilder",
+   "title": "`ContextBuilder` and `Config` know each other",
+   "at": "packages/core/src/safety/context-builder.ts:36",
+   "notes": [
+    "packages/core/src/safety/context-builder.ts:36: ContextBuilder uses Config",
+    "packages/core/src/config/config.ts:1337: Config uses ContextBuilder"
+   ],
+   "body": [
+    "ContextBuilder (packages/core/src/safety/context-builder.ts) ◀━━▶ Config (packages/core/src/config/config.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/core/src/config/config.ts#Config ~ packages/core/src/tools/activate-skill.ts#ActivateSkillTool",
+   "title": "`ActivateSkillTool` and `Config` know each other",
+   "at": "packages/core/src/tools/activate-skill.ts:170",
+   "notes": [
+    "packages/core/src/tools/activate-skill.ts:170: ActivateSkillTool uses Config",
+    "packages/core/src/config/config.ts:1563: Config uses ActivateSkillTool"
+   ],
+   "body": [
+    "ActivateSkillTool (packages/core/src/tools/activate-skill.ts) ◀━━▶ Config (packages/core/src/config/config.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/core/src/config/config.ts#Config ~ packages/core/src/tools/edit.ts#EditTool",
+   "title": "`EditTool` and `Config` know each other",
+   "at": "packages/core/src/tools/edit.ts:1199",
+   "notes": [
+    "packages/core/src/tools/edit.ts:1199: EditTool uses Config",
+    "packages/core/src/config/config.ts:4089: Config uses EditTool"
+   ],
+   "body": [
+    "EditTool (packages/core/src/tools/edit.ts) ◀━━▶ Config (packages/core/src/config/config.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/core/src/config/config.ts#Config ~ packages/core/src/tools/exit-plan-mode.ts#ExitPlanModeTool",
+   "title": "`ExitPlanModeTool` and `Config` know each other",
+   "at": "packages/core/src/tools/exit-plan-mode.ts:68",
+   "notes": [
+    "packages/core/src/tools/exit-plan-mode.ts:68: ExitPlanModeTool uses Config",
+    "packages/core/src/config/config.ts:4129: Config uses ExitPlanModeTool"
+   ],
+   "body": [
+    "ExitPlanModeTool (packages/core/src/tools/exit-plan-mode.ts) ◀━━▶ Config (packages/core/src/config/config.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/core/src/config/config.ts#Config ~ packages/core/src/tools/glob.ts#GlobTool",
+   "title": "`GlobTool` and `Config` know each other",
+   "at": "packages/core/src/tools/glob.ts:355",
+   "notes": [
+    "packages/core/src/tools/glob.ts:355: GlobTool uses Config",
+    "packages/core/src/config/config.ts:4083: Config uses GlobTool"
+   ],
+   "body": [
+    "GlobTool (packages/core/src/tools/glob.ts) ◀━━▶ Config (packages/core/src/config/config.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/core/src/config/config.ts#Config ~ packages/core/src/tools/grep.ts#GrepTool",
+   "title": "`GrepTool` and `Config` know each other",
+   "at": "packages/core/src/tools/grep.ts:747",
+   "notes": [
+    "packages/core/src/tools/grep.ts:747: GrepTool uses Config",
+    "packages/core/src/config/config.ts:4073: Config uses GrepTool"
+   ],
+   "body": [
+    "GrepTool (packages/core/src/tools/grep.ts) ◀━━▶ Config (packages/core/src/config/config.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/core/src/config/config.ts#Config ~ packages/core/src/tools/ls.ts#LSTool",
+   "title": "`LSTool` and `Config` know each other",
+   "at": "packages/core/src/tools/ls.ts:349",
+   "notes": [
+    "packages/core/src/tools/ls.ts:349: LSTool uses Config",
+    "packages/core/src/config/config.ts:4051: Config uses LSTool"
+   ],
+   "body": [
+    "LSTool (packages/core/src/tools/ls.ts) ◀━━▶ Config (packages/core/src/config/config.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/core/src/config/config.ts#Config ~ packages/core/src/tools/mcp-client-manager.ts#McpClientManager",
+   "title": "`McpClientManager` and `Config` know each other",
+   "at": "packages/core/src/tools/mcp-client-manager.ts:261",
+   "notes": [
+    "packages/core/src/tools/mcp-client-manager.ts:261: McpClientManager uses Config",
+    "packages/core/src/config/config.ts:1524: Config uses McpClientManager"
+   ],
+   "body": [
+    "McpClientManager (packages/core/src/tools/mcp-client-manager.ts) ◀━━▶ Config (packages/core/src/config/config.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/core/src/config/config.ts#Config ~ packages/core/src/tools/read-file.ts#ReadFileTool",
+   "title": "`ReadFileTool` and `Config` know each other",
+   "at": "packages/core/src/tools/read-file.ts:269",
+   "notes": [
+    "packages/core/src/tools/read-file.ts:269: ReadFileTool uses Config",
+    "packages/core/src/config/config.ts:4054: Config uses ReadFileTool"
+   ],
+   "body": [
+    "ReadFileTool (packages/core/src/tools/read-file.ts) ◀━━▶ Config (packages/core/src/config/config.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/core/src/config/config.ts#Config ~ packages/core/src/tools/ripGrep.ts#RipGrepTool",
+   "title": "`RipGrepTool` and `Config` know each other",
+   "at": "packages/core/src/tools/ripGrep.ts:642",
+   "notes": [
+    "packages/core/src/tools/ripGrep.ts:642: RipGrepTool uses Config",
+    "packages/core/src/config/config.ts:4067: Config uses RipGrepTool"
+   ],
+   "body": [
+    "RipGrepTool (packages/core/src/tools/ripGrep.ts) ◀━━▶ Config (packages/core/src/config/config.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/core/src/config/config.ts#Config ~ packages/core/src/tools/shell.ts#ShellTool",
+   "title": "`ShellTool` and `Config` know each other",
+   "at": "packages/core/src/tools/shell.ts:1470",
+   "notes": [
+    "packages/core/src/tools/shell.ts:1470: ShellTool uses Config",
+    "packages/core/src/config/config.ts:4104: Config uses ShellTool"
+   ],
+   "body": [
+    "ShellTool (packages/core/src/tools/shell.ts) ◀━━▶ Config (packages/core/src/config/config.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/core/src/config/config.ts#Config ~ packages/core/src/tools/tool-registry.ts#ToolRegistry",
+   "title": "`ToolRegistry` and `Config` know each other",
+   "at": "packages/core/src/tools/tool-registry.ts:377",
+   "notes": [
+    "packages/core/src/tools/tool-registry.ts:377: ToolRegistry uses Config",
+    "packages/core/src/config/config.ts:1563: Config uses ToolRegistry"
+   ],
+   "body": [
+    "ToolRegistry (packages/core/src/tools/tool-registry.ts) ◀━━▶ Config (packages/core/src/config/config.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/core/src/config/config.ts#Config ~ packages/core/src/tools/web-fetch.ts#WebFetchTool",
+   "title": "`WebFetchTool` and `Config` know each other",
+   "at": "packages/core/src/tools/web-fetch.ts:928",
+   "notes": [
+    "packages/core/src/tools/web-fetch.ts:928: WebFetchTool uses Config",
+    "packages/core/src/config/config.ts:4095: Config uses WebFetchTool"
+   ],
+   "body": [
+    "WebFetchTool (packages/core/src/tools/web-fetch.ts) ◀━━▶ Config (packages/core/src/config/config.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/core/src/config/config.ts#Config ~ packages/core/src/tools/write-file.ts#WriteFileTool",
+   "title": "`WriteFileTool` and `Config` know each other",
+   "at": "packages/core/src/tools/write-file.ts:663",
+   "notes": [
+    "packages/core/src/tools/write-file.ts:663: WriteFileTool uses Config",
+    "packages/core/src/config/config.ts:4092: Config uses WriteFileTool"
+   ],
+   "body": [
+    "WriteFileTool (packages/core/src/tools/write-file.ts) ◀━━▶ Config (packages/core/src/config/config.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/core/src/config/config.ts#Config ~ packages/core/src/utils/extensionLoader.ts#ExtensionLoader",
+   "title": "`ExtensionLoader` and `Config` know each other",
+   "at": "packages/core/src/utils/extensionLoader.ts:74",
+   "notes": [
+    "packages/core/src/utils/extensionLoader.ts:74: ExtensionLoader uses Config",
+    "packages/core/src/config/config.ts:1538: Config uses ExtensionLoader"
+   ],
+   "body": [
+    "ExtensionLoader (packages/core/src/utils/extensionLoader.ts) ◀━━▶ Config (packages/core/src/config/config.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/core/src/config/config.ts#Config ~ packages/core/src/utils/ignorePatterns.ts#FileExclusions",
+   "title": "`Config` and `FileExclusions` know each other",
+   "at": "packages/core/src/config/config.ts:1332",
+   "notes": [
+    "packages/core/src/config/config.ts:1332: Config uses FileExclusions",
+    "packages/core/src/utils/ignorePatterns.ts:171: FileExclusions uses Config"
+   ],
+   "body": [
+    "Config (packages/core/src/config/config.ts) ◀━━▶ FileExclusions (packages/core/src/utils/ignorePatterns.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "packages/core/src/core/client.ts#GeminiClient ~ packages/core/src/services/loopDetectionService.ts#LoopDetectionService",
+   "title": "`LoopDetectionService` and `GeminiClient` know each other",
+   "at": "packages/core/src/services/loopDetectionService.ts:569",
+   "notes": [
+    "packages/core/src/services/loopDetectionService.ts:569: LoopDetectionService uses GeminiClient",
+    "packages/core/src/core/client.ts:121: GeminiClient uses LoopDetectionService"
+   ],
+   "body": [
+    "LoopDetectionService (packages/core/src/services/loopDetectionService.ts) ◀━━▶ GeminiClient (packages/core/src/core/client.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "evals",
+   "title": "`evals/` is wide: it holds 44 files and directories, more than 40",
+   "at": "evals/answer-vs-act.eval.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/cli/src/ui/commands",
+   "title": "`packages/cli/src/ui/commands/` is wide: it holds 48 files and directories, more than 40",
+   "at": "packages/cli/src/ui/commands/aboutCommand.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/cli/src/ui/components",
+   "title": "`packages/cli/src/ui/components/` is wide: it holds 97 files and directories, more than 40",
+   "at": "packages/cli/src/ui/components/AboutBox.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/cli/src/ui/hooks",
+   "title": "`packages/cli/src/ui/hooks/` is wide: it holds 84 files and directories, more than 40",
+   "at": "packages/cli/src/ui/hooks/atCommandProcessor.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/cli/src/ui/utils",
+   "title": "`packages/cli/src/ui/utils/` is wide: it holds 41 files and directories, more than 40",
+   "at": "packages/cli/src/ui/utils/CodeColorizer.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/cli/src/utils",
+   "title": "`packages/cli/src/utils/` is wide: it holds 50 files and directories, more than 40",
+   "at": "packages/cli/src/utils/activityLogger.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/core/src/utils",
+   "title": "`packages/core/src/utils/` is wide: it holds 100 files and directories, more than 40",
+   "at": "packages/core/src/utils/agent-sanitization-utils.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

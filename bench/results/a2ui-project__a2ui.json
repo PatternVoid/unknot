@@ -1,0 +1,204 @@
+{
+ "repo": "a2ui-project/a2ui",
+ "stars": 18691,
+ "sizeKb": 315187,
+ "created": "2025-09-24",
+ "pushed": "2026-11-26",
+ "desc": "Open-source generative UI framework: agents stream layout data, and apps render it with native components in React, Angular, Lit, Flutter, S",
+ "measuredAt": "2026-11-26T08:39:04.173Z",
+ "commit": "36725eee042da90c526f469f94246f96e16fdc35",
+ "seconds": 10,
+ "files": 754,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "typescript/agents/a2ui_agent/src/inference-formats/express/compiler.ts#ExpressScopeSession.supersededComponents",
+   "title": "`ExpressScopeSession.supersededComponents` is changed outside `ExpressScopeSession`: 1 file in 1 module",
+   "at": "typescript/agents/a2ui_agent/src/inference-formats/express/compiler.ts:679",
+   "notes": [
+    "typescript/agents/a2ui_agent/src/inference-formats/express/response-stream.ts:1078"
+   ],
+   "body": [
+    "ExpressScopeSession.supersededComponents ◀━ typescript/agents/a2ui_agent/src/inference-formats/express",
+    "kept: hasEmitted"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "typescript/renderers/angular/a2ui_explorer/src/app/examples_injector.ts <-> typescript/renderers/angular/a2ui_explorer/src/app/types.ts <-> typescript/renderers/angular/a2ui_explorer/src/app/version_injector.ts",
+   "title": "3 files import each other",
+   "at": "typescript/renderers/angular/a2ui_explorer/src/app/examples_injector.ts",
+   "notes": [
+    "typescript/renderers/angular/a2ui_explorer/src/app/examples_injector.ts imports typescript/renderers/angular/a2ui_explorer/src/app/types.ts",
+    "typescript/renderers/angular/a2ui_explorer/src/app/types.ts imports typescript/renderers/angular/a2ui_explorer/src/app/examples_injector.ts"
+   ],
+   "body": [
+    "in the cycle: typescript/renderers/angular/a2ui_explorer/src/app/examples_injector.ts, typescript/renderers/angular/a2ui_explorer/src/app/types.ts, typescript/renderers/angular/a2ui_explorer/src/app/version_injector.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "typescript/renderers/lit/src/0.8/index.ts <-> typescript/renderers/lit/src/0.8/ui/image.ts <-> typescript/renderers/lit/src/0.8/ui/tabs.ts <-> typescript/renderers/lit/src/0.8/ui/text.ts <-> typescript/renderers/lit/src/0.8/ui/ui.ts",
+   "title": "5 files import each other",
+   "at": "typescript/renderers/lit/src/0.8/index.ts",
+   "notes": [
+    "typescript/renderers/lit/src/0.8/index.ts imports typescript/renderers/lit/src/0.8/ui/ui.ts",
+    "typescript/renderers/lit/src/0.8/ui/ui.ts imports typescript/renderers/lit/src/0.8/ui/image.ts",
+    "typescript/renderers/lit/src/0.8/ui/image.ts imports typescript/renderers/lit/src/0.8/index.ts"
+   ],
+   "body": [
+    "in the cycle: typescript/renderers/lit/src/0.8/index.ts, typescript/renderers/lit/src/0.8/ui/image.ts, typescript/renderers/lit/src/0.8/ui/tabs.ts, typescript/renderers/lit/src/0.8/ui/text.ts, typescript/renderers/lit/src/0.8/ui/ui.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "typescript/agents/a2ui_agent/src/inference-formats/express/compiler.ts",
+   "title": "`typescript/agents/a2ui_agent/src/inference-formats/express/compiler.ts` is long: it has 2950 lines, more than 1500",
+   "at": "typescript/agents/a2ui_agent/src/inference-formats/express/compiler.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "typescript/core/web_core/src/processing/message-processor.ts",
+   "title": "`typescript/core/web_core/src/processing/message-processor.ts` is long: it has 1783 lines, more than 1500",
+   "at": "typescript/core/web_core/src/processing/message-processor.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "typescript/core/web_core/src/resolution/data-context.ts",
+   "title": "`typescript/core/web_core/src/resolution/data-context.ts` is long: it has 1584 lines, more than 1500",
+   "at": "typescript/core/web_core/src/resolution/data-context.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "typescript/core/web_core/src/resolution/generic-binder.ts",
+   "title": "`typescript/core/web_core/src/resolution/generic-binder.ts` is long: it has 1576 lines, more than 1500",
+   "at": "typescript/core/web_core/src/resolution/generic-binder.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "samples/client/angular/projects/lib/src/catalog <-> samples/client/angular/projects/lib/src/core",
+   "title": "2 modules import each other; 2 imports go against the layers",
+   "at": "samples/client/angular/projects/lib/src/catalog/angular_wc_host.ts",
+   "notes": [
+    "upward import: samples/client/angular/projects/lib/src/catalog/angular_wc_host.ts -> samples/client/angular/projects/lib/src/core/accessibility.ts",
+    "upward import: samples/client/angular/projects/lib/src/catalog/angular_wc_host.ts -> samples/client/angular/projects/lib/src/core/component-binder.service.ts"
+   ],
+   "body": [
+    "layers, lowest first: samples/client/angular/projects/lib/src/catalog ◀ samples/client/angular/projects/lib/src/core"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "samples/community/client/angular/projects/a2a-chat-canvas/src/lib/interfaces <-> samples/community/client/angular/projects/a2a-chat-canvas/src/lib/services",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "samples/community/client/angular/projects/a2a-chat-canvas/src/lib/interfaces/markdown-renderer-service.ts",
+   "notes": [
+    "upward import: samples/community/client/angular/projects/a2a-chat-canvas/src/lib/interfaces/markdown-renderer-service.ts -> samples/community/client/angular/projects/a2a-chat-canvas/src/lib/services/sanitizer-markdown-renderer-service.ts"
+   ],
+   "body": [
+    "layers, lowest first: samples/community/client/angular/projects/a2a-chat-canvas/src/lib/interfaces ◀ samples/community/client/angular/projects/a2a-chat-canvas/src/lib/services"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "typescript/agents/a2ui_agent/src/inference-formats/express <-> typescript/agents/a2ui_agent/src/parser <-> typescript/agents/a2ui_agent/src/processor <-> typescript/agents/a2ui_agent/src/utils",
+   "title": "4 modules import each other; 3 imports go against the layers",
+   "at": "typescript/agents/a2ui_agent/src/utils/envelope-validation.ts",
+   "notes": [
+    "upward import: typescript/agents/a2ui_agent/src/utils/envelope-validation.ts -> typescript/agents/a2ui_agent/src/parser/constants.ts",
+    "upward import: typescript/agents/a2ui_agent/src/utils/catalog-resolver.ts -> typescript/agents/a2ui_agent/src/processor/catalog-providers.ts",
+    "upward import: typescript/agents/a2ui_agent/src/utils/renderer-capabilities.ts -> typescript/agents/a2ui_agent/src/processor/catalog-providers.ts"
+   ],
+   "body": [
+    "layers, lowest first: typescript/agents/a2ui_agent/src/utils ◀ typescript/agents/a2ui_agent/src/parser ◀ typescript/agents/a2ui_agent/src/inference-formats/express ◀ typescript/agents/a2ui_agent/src/processor"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "typescript/core/web_core/src/catalog <-> typescript/core/web_core/src/catalogs/basic/v1 <-> typescript/core/web_core/src/catalogs/basic/v1/functions <-> typescript/core/web_core/src/common <-> typescript/core/web_core/src/processing <-> typescript/core/web_core/src/processing/adapters <-> typescript/core/web_core/src/resolution <-> typescript/core/web_core/src/rpc <-> typescript/core/web_core/src/state <-> typescript/core/web_core/src/types <-> typescript/core/web_core/src/universal <-> typescript/core/web_core/src/v0_8 <-> typescript/core/web_core/src/v0_9 <-> typescript/core/web_core/src/v0_9/basic_catalog/functions <-> typescript/core/web_core/src/v0_9/schema <-> typescript/core/web_core/src/v1_0 <-> typescript/core/web_core/src/v1_0/functions <-> typescript/core/web_core/src/v1_0/schema <-> typescript/core/web_core/src/validation",
+   "title": "19 modules import each other; 29 imports go against the layers",
+   "at": "typescript/core/web_core/src/catalog/types.ts",
+   "notes": [
+    "upward import: typescript/core/web_core/src/catalog/types.ts -> typescript/core/web_core/src/v1_0/functions/system_functions.ts",
+    "upward import: typescript/core/web_core/src/common/basic_functions.ts -> typescript/core/web_core/src/resolution/data-context-internal.ts",
+    "upward import: typescript/core/web_core/src/common/basic_functions.ts -> typescript/core/web_core/src/v0_9/basic_catalog/functions/safe_regex.ts",
+    "upward import: typescript/core/web_core/src/resolution/data-context.ts -> typescript/core/web_core/src/v1_0/functions/system_functions.ts",
+    "upward import: typescript/core/web_core/src/v1_0/functions/validation_functions_api.ts -> typescript/core/web_core/src/catalogs/basic/v1/functions/basic_functions_api.ts",
+    "upward import: typescript/core/web_core/src/validation/integrity-checker.ts -> typescript/core/web_core/src/v0_9/standard_defs.ts",
+    "upward import: typescript/core/web_core/src/validation/integrity-checker.ts -> typescript/core/web_core/src/v1_0/standard_defs.ts",
+    "upward import: typescript/core/web_core/src/validation/payload-validator.ts -> typescript/core/web_core/src/processing/format-zod-issue.ts",
+    "upward import: typescript/core/web_core/src/catalog/spec_shape.ts -> typescript/core/web_core/src/v0_8/standard_defs.ts",
+    "upward import: typescript/core/web_core/src/catalog/types.ts -> typescript/core/web_core/src/v0_8/standard_defs.ts",
+    "upward import: typescript/core/web_core/src/catalog/spec_shape.ts -> typescript/core/web_core/src/v0_9/standard_defs.ts",
+    "upward import: typescript/core/web_core/src/catalog/types.ts -> typescript/core/web_core/src/v0_9/standard_defs.ts"
+   ],
+   "body": [
+    "layers, lowest first: typescript/core/web_core/src/common ◀ typescript/core/web_core/src/types ◀ typescript/core/web_core/src/v0_9/schema ◀ typescript/core/web_core/src/v1_0/schema ◀ typescript/core/web_core/src/processing/adapters ◀ typescript/core/web_core/src/state ◀ typescript/core/web_core/src/resolution ◀ typescript/core/web_core/src/universal ◀ typescript/core/web_core/src/catalog ◀ typescript/core/web_core/src/catalogs/basic/v1 ◀ typescript/core/web_core/src/v0_9/basic_catalog/functions ◀ typescript/core/web_core/src/v0_8 ◀ typescript/core/web_core/src/v1_0/functions ◀ typescript/core/web_core/src/catalogs/basic/v1/functions ◀ typescript/core/web_core/src/validation ◀ typescript/core/web_core/src/rpc ◀ typescript/core/web_core/src/processing ◀ typescript/core/web_core/src/v0_9 ◀ typescript/core/web_core/src/v1_0"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "typescript/renderers/angular/src/catalog <-> typescript/renderers/angular/src/core",
+   "title": "2 modules import each other; 2 imports go against the layers",
+   "at": "typescript/renderers/angular/src/catalog/angular_wc_host.ts",
+   "notes": [
+    "upward import: typescript/renderers/angular/src/catalog/angular_wc_host.ts -> typescript/renderers/angular/src/core/accessibility.ts",
+    "upward import: typescript/renderers/angular/src/catalog/angular_wc_host.ts -> typescript/renderers/angular/src/core/component-binder.service.ts"
+   ],
+   "body": [
+    "layers, lowest first: typescript/renderers/angular/src/catalog ◀ typescript/renderers/angular/src/core"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "typescript/renderers/react/src/v0_8/components/content <-> typescript/renderers/react/src/v0_8/components/interactive <-> typescript/renderers/react/src/v0_8/components/layout <-> typescript/renderers/react/src/v0_8/core <-> typescript/renderers/react/src/v0_8/hooks <-> typescript/renderers/react/src/v0_8/registry",
+   "title": "6 modules import each other; 5 imports go against the layers",
+   "at": "typescript/renderers/react/src/v0_8/components/interactive/Button.tsx",
+   "notes": [
+    "upward import: typescript/renderers/react/src/v0_8/components/interactive/Button.tsx -> typescript/renderers/react/src/v0_8/core/ComponentNode.tsx",
+    "upward import: typescript/renderers/react/src/v0_8/core/ComponentNode.tsx -> typescript/renderers/react/src/v0_8/registry/ComponentRegistry.ts",
+    "upward import: typescript/renderers/react/src/v0_8/core/A2UIProvider.tsx -> typescript/renderers/react/src/v0_8/registry/defaultCatalog.ts",
+    "upward import: typescript/renderers/react/src/v0_8/hooks/useA2UIComponent.ts -> typescript/renderers/react/src/v0_8/core/A2UIProvider.tsx",
+    "upward import: typescript/renderers/react/src/v0_8/hooks/useA2UI.ts -> typescript/renderers/react/src/v0_8/core/A2UIProvider.tsx"
+   ],
+   "body": [
+    "layers, lowest first: typescript/renderers/react/src/v0_8/hooks ◀ typescript/renderers/react/src/v0_8/components/content ◀ typescript/renderers/react/src/v0_8/components/interactive ◀ typescript/renderers/react/src/v0_8/core ◀ typescript/renderers/react/src/v0_8/components/layout ◀ typescript/renderers/react/src/v0_8/registry"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "typescript/core/web_core/src/universal/a2ui-controller.ts#A2uiController ~ typescript/core/web_core/src/universal/a2ui-lit-element.ts#A2uiLitElement",
+   "title": "`A2uiController` and `A2uiLitElement` know each other",
+   "at": "typescript/core/web_core/src/universal/a2ui-controller.ts:112",
+   "notes": [
+    "typescript/core/web_core/src/universal/a2ui-controller.ts:112: A2uiController uses A2uiLitElement",
+    "typescript/core/web_core/src/universal/a2ui-lit-element.ts:155: A2uiLitElement uses A2uiController"
+   ],
+   "body": [
+    "A2uiController (typescript/core/web_core/src/universal/a2ui-controller.ts) ◀━━▶ A2uiLitElement (typescript/core/web_core/src/universal/a2ui-lit-element.ts)"
+   ],
+   "status": "new"
+  }
+ ]
+}

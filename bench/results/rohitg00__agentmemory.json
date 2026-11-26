@@ -1,0 +1,110 @@
+{
+ "repo": "rohitg00/agentmemory",
+ "stars": 30599,
+ "sizeKb": 42888,
+ "created": "2026-02-25",
+ "pushed": "2026-11-26",
+ "desc": "#1 Persistent memory for AI coding agents based on real-world benchmarks",
+ "measuredAt": "2026-11-26T08:25:09.801Z",
+ "commit": "5c9e2e698bda138dcb7de50ee4dd3260ee4fb8eb",
+ "seconds": 3.6,
+ "files": 294,
+ "findings": [
+  {
+   "rule": "import-cycle",
+   "key": "src/functions/compress.ts <-> src/functions/compression-recovery.ts",
+   "title": "2 files import each other",
+   "at": "src/functions/compress.ts",
+   "notes": [
+    "src/functions/compress.ts imports src/functions/compression-recovery.ts",
+    "src/functions/compression-recovery.ts imports src/functions/compress.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/state/graph-generation.ts <-> src/state/graph-retrieval-index.ts",
+   "title": "2 files import each other",
+   "at": "src/state/graph-generation.ts",
+   "notes": [
+    "src/state/graph-generation.ts imports src/state/graph-retrieval-index.ts",
+    "src/state/graph-retrieval-index.ts imports src/state/graph-generation.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/triggers/api.ts <-> src/triggers/compression.ts",
+   "title": "2 files import each other",
+   "at": "src/triggers/api.ts",
+   "notes": [
+    "src/triggers/api.ts imports src/triggers/compression.ts",
+    "src/triggers/compression.ts imports src/triggers/api.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/cli.ts",
+   "title": "`src/cli.ts` is long: it has 3439 lines, more than 1500",
+   "at": "src/cli.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/mcp/server.ts",
+   "title": "`src/mcp/server.ts` is long: it has 1802 lines, more than 1500",
+   "at": "src/mcp/server.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/triggers/api.ts",
+   "title": "`src/triggers/api.ts` is long: it has 4307 lines, more than 1500",
+   "at": "src/triggers/api.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/capture <-> src/cli <-> src/eval <-> src/functions <-> src/health <-> src/hooks <-> src/mcp <-> src/replay <-> src/state <-> src/triggers",
+   "title": "10 modules import each other; 23 imports go against the layers",
+   "at": "src/functions/remember.ts",
+   "notes": [
+    "upward import: src/functions/remember.ts -> src/mcp/remember-arguments.ts",
+    "upward import: src/functions/claude-bridge.ts -> src/hooks/_project.ts",
+    "upward import: src/mcp/server.ts -> src/triggers/api.ts",
+    "upward import: src/functions/audit.ts -> src/cli/engine-launch.ts",
+    "upward import: src/functions/audit.ts -> src/cli/engine-config.ts",
+    "upward import: src/functions/capture.ts -> src/cli/engine-launch.ts",
+    "upward import: src/functions/capture.ts -> src/cli/engine-config.ts",
+    "upward import: src/state/graph-index-migration.ts -> src/functions/audit.ts",
+    "upward import: src/state/index-persistence.ts -> src/functions/audit.ts",
+    "upward import: src/state/hybrid-search.ts -> src/functions/graph-retrieval.ts",
+    "upward import: src/state/hybrid-search.ts -> src/functions/query-expansion.ts",
+    "upward import: src/functions/compression-state.ts -> src/capture/event-id.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/state ◀ src/eval ◀ src/health ◀ src/replay ◀ src/functions ◀ src/capture ◀ src/cli ◀ src/hooks ◀ src/mcp ◀ src/triggers"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/functions",
+   "title": "`src/functions/` is wide: it holds 83 files and directories, more than 40",
+   "at": "src/functions/access-tracker.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

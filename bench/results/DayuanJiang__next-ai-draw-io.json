@@ -1,0 +1,90 @@
+{
+ "repo": "DayuanJiang/next-ai-draw-io",
+ "stars": 37192,
+ "sizeKb": 13509,
+ "created": "2025-03-23",
+ "pushed": "2026-11-26",
+ "desc": "Draw and edit draw.io diagrams by chatting with an AI. Web app, desktop app, and an MCP server for Claude Code, Cursor, Codex and VS Code.",
+ "measuredAt": "2026-11-26T08:23:12.000Z",
+ "commit": "9534a668e3bd53f9c08aa5b8d2d77f409ccd09d4",
+ "seconds": 4.4,
+ "files": 265,
+ "findings": [
+  {
+   "rule": "long-file",
+   "key": "components/chat/chat-engine.tsx",
+   "title": "`components/chat/chat-engine.tsx` is long: it has 2428 lines, more than 1500",
+   "at": "components/chat/chat-engine.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "components/model-config-dialog.tsx",
+   "title": "`components/model-config-dialog.tsx` is long: it has 1532 lines, more than 1500",
+   "at": "components/model-config-dialog.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/mcp-server/src/diagram-types/line-repair.ts",
+   "title": "`packages/mcp-server/src/diagram-types/line-repair.ts` is long: it has 2119 lines, more than 1500",
+   "at": "packages/mcp-server/src/diagram-types/line-repair.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/mcp-server/src/index.ts",
+   "title": "`packages/mcp-server/src/index.ts` is long: it has 1789 lines, more than 1500",
+   "at": "packages/mcp-server/src/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "components <-> hooks <-> lib <-> stores",
+   "title": "4 modules import each other; 3 imports go against the layers",
+   "at": "lib/client-error-report.ts",
+   "notes": [
+    "upward import: lib/client-error-report.ts -> stores/ui-store.ts",
+    "upward import: lib/use-quota-manager.tsx -> components/quota-limit-toast.tsx",
+    "upward import: lib/use-quota-manager.tsx -> hooks/use-dictionary.ts"
+   ],
+   "body": [
+    "layers, lowest first: lib ◀ stores ◀ hooks ◀ components"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "components/canvas <-> components/chat <-> components/workspace",
+   "title": "3 modules import each other; 4 imports go against the layers",
+   "at": "components/canvas/selection-ask.tsx",
+   "notes": [
+    "upward import: components/canvas/selection-ask.tsx -> components/workspace/icon-button.tsx",
+    "upward import: components/chat/composer.tsx -> components/workspace/icon-button.tsx",
+    "upward import: components/chat/chat-panel.tsx -> components/workspace/brand-mark.tsx",
+    "upward import: components/chat/chat-panel.tsx -> components/workspace/icon-button.tsx"
+   ],
+   "body": [
+    "layers, lowest first: components/canvas ◀ components/chat ◀ components/workspace"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "lib",
+   "title": "`lib/` is wide: it holds 54 files and directories, more than 40",
+   "at": "lib/access-code.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

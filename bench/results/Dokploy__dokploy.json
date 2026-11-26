@@ -1,0 +1,194 @@
+{
+ "repo": "Dokploy/dokploy",
+ "stars": 38719,
+ "sizeKb": 33064,
+ "created": "2024-04-19",
+ "pushed": "2026-11-26",
+ "desc": "Open Source Alternative to Vercel, Netlify and Heroku.",
+ "measuredAt": "2026-11-26T08:22:12.489Z",
+ "commit": "6b02c8d541ec2f6d58994af01b556a8e9f4a8c55",
+ "seconds": 27,
+ "files": 1001,
+ "findings": [
+  {
+   "rule": "import-cycle",
+   "key": "apps/dokploy/components/dashboard/monitoring/free/container/docker-memory-chart.tsx <-> apps/dokploy/components/dashboard/monitoring/free/container/show-free-container-monitoring.tsx",
+   "title": "2 files import each other",
+   "at": "apps/dokploy/components/dashboard/monitoring/free/container/docker-memory-chart.tsx",
+   "notes": [
+    "apps/dokploy/components/dashboard/monitoring/free/container/docker-memory-chart.tsx imports apps/dokploy/components/dashboard/monitoring/free/container/show-free-container-monitoring.tsx",
+    "apps/dokploy/components/dashboard/monitoring/free/container/show-free-container-monitoring.tsx imports apps/dokploy/components/dashboard/monitoring/free/container/docker-memory-chart.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/dokploy/server/api/root.ts <-> apps/dokploy/server/api/routers/settings.ts",
+   "title": "2 files import each other",
+   "at": "apps/dokploy/server/api/root.ts",
+   "notes": [
+    "apps/dokploy/server/api/root.ts imports apps/dokploy/server/api/routers/settings.ts",
+    "apps/dokploy/server/api/routers/settings.ts imports apps/dokploy/server/api/root.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/server/src/db/schema/account.ts <-> packages/server/src/db/schema/ai.ts <-> packages/server/src/db/schema/application.ts <-> packages/server/src/db/schema/audit-log.ts <-> packages/server/src/db/schema/backups.ts <-> packages/server/src/db/schema/bitbucket.ts <-> packages/server/src/db/schema/certificate.ts <-> packages/server/src/db/schema/compose.ts <-> packages/server/src/db/schema/deployment.ts <-> packages/server/src/db/schema/destination.ts <-> packages/server/src/db/schema/dns-provider.ts <-> packages/server/src/db/schema/domain.ts <-> packages/server/src/db/schema/environment.ts <-> packages/server/src/db/schema/forward-auth.ts <-> packages/server/src/db/schema/git-provider.ts <-> packages/server/src/db/schema/gitea.ts <-> packages/server/src/db/schema/github.ts <-> packages/server/src/db/schema/gitlab.ts <-> packages/server/src/db/schema/index.ts <-> packages/server/src/db/schema/libsql.ts <-> packages/server/src/db/schema/mariadb.ts <-> packages/server/src/db/schema/mongo.ts <-> packages/server/src/db/schema/mount.ts <-> packages/server/src/db/schema/mysql.ts <-> packages/server/src/db/schema/network.ts <-> packages/server/src/db/schema/notification.ts <-> packages/server/src/db/schema/patch.ts <-> packages/server/src/db/schema/port.ts <-> packages/server/src/db/schema/postgres.ts <-> packages/server/src/db/schema/preview-deployments.ts <-> packages/server/src/db/schema/project.ts <-> packages/server/src/db/schema/redirects.ts <-> packages/server/src/db/schema/redis.ts <-> packages/server/src/db/schema/registry.ts <-> packages/server/src/db/schema/rollbacks.ts <-> packages/server/src/db/schema/sandbox.ts <-> packages/server/src/db/schema/schedule.ts <-> packages/server/src/db/schema/scim.ts <-> packages/server/src/db/schema/security.ts <-> packages/server/src/db/schema/server.ts <-> packages/server/src/db/schema/session.ts <-> packages/server/src/db/schema/ssh-key.ts <-> packages/server/src/db/schema/sso.ts <-> packages/server/src/db/schema/tag.ts <-> packages/server/src/db/schema/telemetry-provider.ts <-> packages/server/src/db/schema/transfer.ts <-> packages/server/src/db/schema/user.ts <-> packages/server/src/db/schema/vault-provider.ts <-> packages/server/src/db/schema/volume-backups.ts <-> packages/server/src/db/schema/web-server-settings.ts",
+   "title": "50 files import each other",
+   "at": "packages/server/src/db/schema/account.ts",
+   "notes": [
+    "packages/server/src/db/schema/account.ts imports packages/server/src/db/schema/network.ts",
+    "packages/server/src/db/schema/network.ts imports packages/server/src/db/schema/account.ts"
+   ],
+   "body": [
+    "in the cycle: packages/server/src/db/schema/account.ts, packages/server/src/db/schema/ai.ts, packages/server/src/db/schema/application.ts, packages/server/src/db/schema/audit-log.ts, packages/server/src/db/schema/backups.ts, packages/server/src/db/schema/bitbucket.ts, packages/server/src/db/schema/certificate.ts, and 43 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/server/src/index.ts <-> packages/server/src/utils/volume-backups/index.ts <-> packages/server/src/utils/volume-backups/restore.ts",
+   "title": "3 files import each other",
+   "at": "packages/server/src/index.ts",
+   "notes": [
+    "packages/server/src/index.ts imports packages/server/src/utils/volume-backups/index.ts",
+    "packages/server/src/utils/volume-backups/index.ts imports packages/server/src/utils/volume-backups/restore.ts",
+    "packages/server/src/utils/volume-backups/restore.ts imports packages/server/src/index.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/server/src/utils/backups/compose.ts <-> packages/server/src/utils/backups/index.ts <-> packages/server/src/utils/backups/libsql.ts <-> packages/server/src/utils/backups/mariadb.ts <-> packages/server/src/utils/backups/mongo.ts <-> packages/server/src/utils/backups/mysql.ts <-> packages/server/src/utils/backups/postgres.ts <-> packages/server/src/utils/backups/utils.ts <-> packages/server/src/utils/backups/web-server.ts",
+   "title": "9 files import each other",
+   "at": "packages/server/src/utils/backups/compose.ts",
+   "notes": [
+    "packages/server/src/utils/backups/compose.ts imports packages/server/src/utils/backups/utils.ts",
+    "packages/server/src/utils/backups/utils.ts imports packages/server/src/utils/backups/compose.ts"
+   ],
+   "body": [
+    "in the cycle: packages/server/src/utils/backups/compose.ts, packages/server/src/utils/backups/index.ts, packages/server/src/utils/backups/libsql.ts, packages/server/src/utils/backups/mariadb.ts, packages/server/src/utils/backups/mongo.ts, packages/server/src/utils/backups/mysql.ts, packages/server/src/utils/backups/postgres.ts, and 2 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/dokploy/components/dashboard/settings/notifications/handle-notifications.tsx",
+   "title": "`apps/dokploy/components/dashboard/settings/notifications/handle-notifications.tsx` is long: it has 1914 lines, more than 1500",
+   "at": "apps/dokploy/components/dashboard/settings/notifications/handle-notifications.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/dokploy/pages/dashboard/project/[projectId]/environment/[environmentId].tsx",
+   "title": "`apps/dokploy/pages/dashboard/project/[projectId]/environment/[environmentId].tsx` is long: it has 1935 lines, more than 1500",
+   "at": "apps/dokploy/pages/dashboard/project/[projectId]/environment/[environmentId].tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/dokploy/components/dashboard/docker/logs <-> apps/dokploy/components/dashboard/settings/tags <-> apps/dokploy/components/shared <-> apps/dokploy/components/ui",
+   "title": "4 modules import each other; 5 imports go against the layers",
+   "at": "apps/dokploy/components/shared/drawer-logs.tsx",
+   "notes": [
+    "upward import: apps/dokploy/components/shared/drawer-logs.tsx -> apps/dokploy/components/dashboard/docker/logs/virtual-log-list.tsx",
+    "upward import: apps/dokploy/components/shared/tag-selector.tsx -> apps/dokploy/components/dashboard/settings/tags/handle-tag.tsx",
+    "upward import: apps/dokploy/components/shared/tag-filter.tsx -> apps/dokploy/components/dashboard/settings/tags/handle-tag.tsx",
+    "upward import: apps/dokploy/components/ui/secrets.tsx -> apps/dokploy/components/shared/code-editor.tsx",
+    "upward import: apps/dokploy/components/ui/secrets.tsx -> apps/dokploy/components/shared/vault-import-dialog.tsx"
+   ],
+   "body": [
+    "layers, lowest first: apps/dokploy/components/ui ◀ apps/dokploy/components/shared ◀ apps/dokploy/components/dashboard/docker/logs ◀ apps/dokploy/components/dashboard/settings/tags"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/dokploy/server/api/utils <-> apps/dokploy/server/utils <-> apps/dokploy/server/wss",
+   "title": "3 modules import each other; 2 imports go against the layers",
+   "at": "apps/dokploy/server/api/utils/monitoring-access.ts",
+   "notes": [
+    "upward import: apps/dokploy/server/api/utils/monitoring-access.ts -> apps/dokploy/server/wss/container-ownership.ts",
+    "upward import: apps/dokploy/server/utils/connect-server.ts -> apps/dokploy/server/api/utils/audit.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/dokploy/server/utils ◀ apps/dokploy/server/api/utils ◀ apps/dokploy/server/wss"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/server/src/db/schema <-> packages/server/src/lib <-> packages/server/src/services <-> packages/server/src/services/logs-and-metrics <-> packages/server/src/services/proprietary <-> packages/server/src/setup <-> packages/server/src/templates <-> packages/server/src/utils/ai <-> packages/server/src/utils/builders <-> packages/server/src/utils/cluster <-> packages/server/src/utils/databases <-> packages/server/src/utils/dns <-> packages/server/src/utils/docker <-> packages/server/src/utils/filesystem <-> packages/server/src/utils/notifications <-> packages/server/src/utils/process <-> packages/server/src/utils/providers <-> packages/server/src/utils/sandbox <-> packages/server/src/utils/servers <-> packages/server/src/utils/tracking <-> packages/server/src/utils/traefik <-> packages/server/src/utils/vault <-> packages/server/src/verification",
+   "title": "23 modules import each other; 47 imports go against the layers",
+   "at": "packages/server/src/db/schema/utils.ts",
+   "notes": [
+    "upward import: packages/server/src/db/schema/utils.ts -> packages/server/src/lib/encryption.ts",
+    "upward import: packages/server/src/db/schema/utils.ts -> packages/server/src/templates/index.ts",
+    "upward import: packages/server/src/services/rollbacks.ts -> packages/server/src/utils/cluster/upload.ts",
+    "upward import: packages/server/src/services/ai.ts -> packages/server/src/utils/ai/select-ai-provider.ts",
+    "upward import: packages/server/src/services/logs-and-metrics/vector-agent.ts -> packages/server/src/setup/vector-setup.ts",
+    "upward import: packages/server/src/services/proprietary/forward-auth.ts -> packages/server/src/setup/forward-auth-setup.ts",
+    "upward import: packages/server/src/templates/github.ts -> packages/server/src/services/logs-and-metrics/provider-fetch.ts",
+    "upward import: packages/server/src/utils/docker/utils.ts -> packages/server/src/lib/encryption.ts",
+    "upward import: packages/server/src/utils/docker/utils.ts -> packages/server/src/utils/servers/remote-docker.ts",
+    "upward import: packages/server/src/utils/notifications/utils.ts -> packages/server/src/services/logs-and-metrics/provider-fetch.ts",
+    "upward import: packages/server/src/utils/servers/remote-docker.ts -> packages/server/src/services/server.ts",
+    "upward import: packages/server/src/utils/traefik/forward-auth.ts -> packages/server/src/setup/forward-auth-setup.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/server/src/db/schema ◀ packages/server/src/utils/dns ◀ packages/server/src/utils/tracking ◀ packages/server/src/utils/vault ◀ packages/server/src/utils/process ◀ packages/server/src/utils/filesystem ◀ packages/server/src/utils/docker ◀ packages/server/src/utils/servers ◀ packages/server/src/utils/traefik ◀ packages/server/src/utils/providers ◀ packages/server/src/templates ◀ packages/server/src/utils/notifications ◀ packages/server/src/verification ◀ packages/server/src/services ◀ packages/server/src/utils/cluster ◀ packages/server/src/utils/builders ◀ packages/server/src/utils/databases ◀ packages/server/src/utils/sandbox ◀ packages/server/src/services/logs-and-metrics ◀ packages/server/src/services/proprietary ◀ packages/server/src/lib ◀ packages/server/src/setup ◀ packages/server/src/utils/ai"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/dokploy/components/dashboard/compose/containers/show-compose-containers.tsx#ShowComposeContainers.serviceId",
+   "title": "`serviceId` passes through 3 components that never use it",
+   "at": "apps/dokploy/components/dashboard/compose/containers/show-compose-containers.tsx:129",
+   "notes": [
+    "apps/dokploy/components/dashboard/compose/containers/show-compose-containers.tsx:129: ShowComposeContainers only hands `serviceId` down",
+    "apps/dokploy/components/dashboard/compose/containers/show-compose-containers.tsx:257: ContainerRow only hands `serviceId` down",
+    "apps/dokploy/components/dashboard/docker/terminal/docker-terminal-modal.tsx:79: DockerTerminalModal only hands `serviceId` down"
+   ],
+   "body": [
+    "ShowComposeContainers ━▶ ContainerRow ━▶ DockerTerminalModal ━▶ Terminal"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/dokploy/server/api/routers",
+   "title": "`apps/dokploy/server/api/routers/` is wide: it holds 58 files and directories, more than 40",
+   "at": "apps/dokploy/server/api/routers/admin.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/server/src/db/schema",
+   "title": "`packages/server/src/db/schema/` is wide: it holds 54 files and directories, more than 40",
+   "at": "packages/server/src/db/schema/account.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/server/src/services",
+   "title": "`packages/server/src/services/` is wide: it holds 63 files and directories, more than 40",
+   "at": "packages/server/src/services/account-deletion.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

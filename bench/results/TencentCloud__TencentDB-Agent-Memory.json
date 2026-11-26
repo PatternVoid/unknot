@@ -1,0 +1,183 @@
+{
+ "repo": "TencentCloud/TencentDB-Agent-Memory",
+ "stars": 31198,
+ "sizeKb": 66476,
+ "created": "2026-04-07",
+ "pushed": "2026-11-26",
+ "desc": "TencentDB Agent Memory is a team-level memory hub for AI Agents — turning conversations, docs, and code into four reusable memory assets (Ch",
+ "measuredAt": "2026-11-26T08:24:03.004Z",
+ "commit": "3eb5b04fcf6a19d9690467cbce0dbd515b239040",
+ "seconds": 4.2,
+ "files": 678,
+ "findings": [
+  {
+   "rule": "import-cycle",
+   "key": "MemoryProxy/src/pipeline/runners/openai-chat.ts <-> MemoryProxy/src/pipeline/stages/system-user.ts <-> MemoryProxy/src/systemUserPassthrough.ts",
+   "title": "3 files import each other",
+   "at": "MemoryProxy/src/pipeline/runners/openai-chat.ts",
+   "notes": [
+    "MemoryProxy/src/pipeline/runners/openai-chat.ts imports MemoryProxy/src/pipeline/stages/system-user.ts",
+    "MemoryProxy/src/pipeline/stages/system-user.ts imports MemoryProxy/src/systemUserPassthrough.ts",
+    "MemoryProxy/src/systemUserPassthrough.ts imports MemoryProxy/src/pipeline/runners/openai-chat.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "MemoryCore/src/core/store/sqlite/memory-store.ts",
+   "title": "`MemoryCore/src/core/store/sqlite/memory-store.ts` is long: it has 3547 lines, more than 1500",
+   "at": "MemoryCore/src/core/store/sqlite/memory-store.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "MemoryCore/src/core/store/tcvdb/memory-store.ts",
+   "title": "`MemoryCore/src/core/store/tcvdb/memory-store.ts` is long: it has 2430 lines, more than 1500",
+   "at": "MemoryCore/src/core/store/tcvdb/memory-store.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "MemoryPanel/src/panel/http/routes/chat-memory.ts",
+   "title": "`MemoryPanel/src/panel/http/routes/chat-memory.ts` is long: it has 1875 lines, more than 1500",
+   "at": "MemoryPanel/src/panel/http/routes/chat-memory.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "MemoryProxy/src/clickhouse.ts",
+   "title": "`MemoryProxy/src/clickhouse.ts` is long: it has 1851 lines, more than 1500",
+   "at": "MemoryProxy/src/clickhouse.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "MemoryProxy/src/pipeline/runners/anthropic.ts",
+   "title": "`MemoryProxy/src/pipeline/runners/anthropic.ts` is long: it has 2033 lines, more than 1500",
+   "at": "MemoryProxy/src/pipeline/runners/anthropic.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "MemoryProxy/src/pipeline/runners/codex.ts",
+   "title": "`MemoryProxy/src/pipeline/runners/codex.ts` is long: it has 1571 lines, more than 1500",
+   "at": "MemoryProxy/src/pipeline/runners/codex.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "MemoryProxy/src/pipeline/runners/openai-chat.ts",
+   "title": "`MemoryProxy/src/pipeline/runners/openai-chat.ts` is long: it has 2051 lines, more than 1500",
+   "at": "MemoryProxy/src/pipeline/runners/openai-chat.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "MemoryProxy/src/session/codebuddy/init.ts",
+   "title": "`MemoryProxy/src/session/codebuddy/init.ts` is long: it has 1969 lines, more than 1500",
+   "at": "MemoryProxy/src/session/codebuddy/init.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "MemoryCore/src/core/profile <-> MemoryCore/src/core/scene <-> MemoryCore/src/core/storage",
+   "title": "3 modules import each other; 3 imports go against the layers",
+   "at": "MemoryCore/src/core/profile/profile-sync.ts",
+   "notes": [
+    "upward import: MemoryCore/src/core/profile/profile-sync.ts -> MemoryCore/src/core/storage/types.ts",
+    "upward import: MemoryCore/src/core/scene/scene-index.ts -> MemoryCore/src/core/storage/types.ts",
+    "upward import: MemoryCore/src/core/scene/scene-derive.ts -> MemoryCore/src/core/profile/profile-scope.ts"
+   ],
+   "body": [
+    "layers, lowest first: MemoryCore/src/core/scene ◀ MemoryCore/src/core/profile ◀ MemoryCore/src/core/storage"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "MemoryPanel/web/src/components <-> MemoryPanel/web/src/services <-> MemoryPanel/web/src/stores",
+   "title": "3 modules import each other; 2 imports go against the layers",
+   "at": "MemoryPanel/web/src/services/backendStore.ts",
+   "notes": [
+    "upward import: MemoryPanel/web/src/services/backendStore.ts -> MemoryPanel/web/src/stores/backend.ts",
+    "upward import: MemoryPanel/web/src/services/useCurrentRole.ts -> MemoryPanel/web/src/stores/auth.ts"
+   ],
+   "body": [
+    "layers, lowest first: MemoryPanel/web/src/services ◀ MemoryPanel/web/src/components ◀ MemoryPanel/web/src/stores"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "MemoryProxy/src/injection/injectors <-> MemoryProxy/src/memory <-> MemoryProxy/src/routes <-> MemoryProxy/src/skill",
+   "title": "4 modules import each other; 1 import goes against the layers",
+   "at": "MemoryProxy/src/memory/memory-bridge.ts",
+   "notes": [
+    "upward import: MemoryProxy/src/memory/memory-bridge.ts -> MemoryProxy/src/injection/injectors/tdai-fixed-asset.ts"
+   ],
+   "body": [
+    "layers, lowest first: MemoryProxy/src/memory ◀ MemoryProxy/src/skill ◀ MemoryProxy/src/routes ◀ MemoryProxy/src/injection/injectors"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "MemoryKnowledge/src/store/code-graph-service.ts",
+   "title": "`MemoryKnowledge/src/store/code-graph-service.ts` has 6 functions that only pass their arguments on",
+   "at": "MemoryKnowledge/src/store/code-graph-service.ts:239",
+   "notes": [
+    "MemoryKnowledge/src/store/code-graph-service.ts:239: CodeGraphService.updateMeta ━▶ this.store.updateCodeGraphMeta (MemoryKnowledge/src/store/types.ts)",
+    "MemoryKnowledge/src/store/code-graph-service.ts:308: CodeGraphService.get ━▶ this.store.getCodeGraph (MemoryKnowledge/src/store/types.ts)",
+    "MemoryKnowledge/src/store/code-graph-service.ts:313: CodeGraphService.getById ━▶ this.store.getCodeGraphById (MemoryKnowledge/src/store/types.ts)",
+    "MemoryKnowledge/src/store/code-graph-service.ts:317: CodeGraphService.list ━▶ this.store.listCodeGraphs (MemoryKnowledge/src/store/types.ts)",
+    "MemoryKnowledge/src/store/code-graph-service.ts:321: CodeGraphService.count ━▶ this.store.countCodeGraphs (MemoryKnowledge/src/store/types.ts)",
+    "MemoryKnowledge/src/store/code-graph-service.ts:545: CodeGraphService.onIdle ━▶ this.queue.onIdle (MemoryKnowledge/src/store/build-queue.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "MemoryProxy/src/pipeline/runners/workbuddy.ts",
+   "title": "`MemoryProxy/src/pipeline/runners/workbuddy.ts` has 3 functions that only pass their arguments on",
+   "at": "MemoryProxy/src/pipeline/runners/workbuddy.ts:211",
+   "notes": [
+    "MemoryProxy/src/pipeline/runners/workbuddy.ts:211: extractWorkbuddySessionId ━▶ extractSessionId (MemoryProxy/src/session/session-key.ts)",
+    "MemoryProxy/src/pipeline/runners/workbuddy.ts:340: createWorkbuddyTdaiClient ━▶ buildTdaiClientForRequest (MemoryProxy/src/tdai/client.ts)",
+    "MemoryProxy/src/pipeline/runners/workbuddy.ts:436: buildWorkbuddyLangfuseInput ━▶ buildSafeTraceRequestBody (MemoryProxy/src/requestLog.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "MemoryProxy/src",
+   "title": "`MemoryProxy/src/` is wide: it holds 56 files and directories, more than 40",
+   "at": "MemoryProxy/src/accessKeys.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

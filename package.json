@@ -1,0 +1,67 @@
+{
+  "name": "unknot",
+  "version": "0.1.0",
+  "description": "Architecture guard for TypeScript codebases written with AI agents: finds the knots (import cycles, tangled classes, leaked state, pass-through code, prop drilling) and makes the agent untie them.",
+  "keywords": [
+    "lint",
+    "architecture",
+    "typescript",
+    "nestjs",
+    "react",
+    "vue",
+    "angular",
+    "svelte",
+    "astro",
+    "import-cycle",
+    "circular-dependency",
+    "prop-drilling",
+    "ai",
+    "agents",
+    "claude-code",
+    "architecture-guard",
+    "codex",
+    "cursor",
+    "code-quality"
+  ],
+  "license": "MIT",
+  "author": "Pattern Void",
+  "homepage": "https://github.com/PatternVoid/unknot#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PatternVoid/unknot.git"
+  },
+  "bugs": {
+    "url": "https://github.com/PatternVoid/unknot/issues"
+  },
+  "type": "module",
+  "bin": {
+    "unknot": "bin/unknot.mjs"
+  },
+  "files": [
+    "bin/unknot.mjs",
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test test/*.test.ts",
+    "check": "tsc --noEmit -p tsconfig.json && node --test test/*.test.ts && node bin/unknot.mjs .",
+    "prepare": "tsc -p tsconfig.json",
+    "prepublishOnly": "npm run check"
+  },
+  "dependencies": {
+    "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

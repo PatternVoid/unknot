@@ -1,0 +1,71 @@
+{
+ "repo": "miuuyy/codex-chatgpt-web",
+ "stars": 15929,
+ "sizeKb": 28805,
+ "created": "2026-07-26",
+ "pushed": "2026-11-25",
+ "desc": "Use ChatGPT Web (including Pro) as a native model in Codex — with context, tools, streaming and images, without using Codex quota.",
+ "measuredAt": "2026-11-26T08:41:11.239Z",
+ "commit": "065a478e380c75080d2d304db5db46915a160a92",
+ "seconds": 2.5,
+ "files": 118,
+ "findings": [
+  {
+   "rule": "import-cycle",
+   "key": "src/adapters/chatgpt-web/input-tokens.ts <-> src/adapters/chatgpt-web/prompt.ts",
+   "title": "2 files import each other",
+   "at": "src/adapters/chatgpt-web/input-tokens.ts",
+   "notes": [
+    "src/adapters/chatgpt-web/input-tokens.ts imports src/adapters/chatgpt-web/prompt.ts",
+    "src/adapters/chatgpt-web/prompt.ts imports src/adapters/chatgpt-web/input-tokens.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "launcher/src/App.tsx",
+   "title": "`launcher/src/App.tsx` is long: it has 2759 lines, more than 1500",
+   "at": "launcher/src/App.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/adapters/chatgpt-web/browser-worker.ts",
+   "title": "`src/adapters/chatgpt-web/browser-worker.ts` is long: it has 5353 lines, more than 1500",
+   "at": "src/adapters/chatgpt-web/browser-worker.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/adapters/chatgpt-web/index.ts",
+   "title": "`src/adapters/chatgpt-web/index.ts` is long: it has 1523 lines, more than 1500",
+   "at": "src/adapters/chatgpt-web/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/adapters/chatgpt-web/turn-broker.ts",
+   "title": "`src/adapters/chatgpt-web/turn-broker.ts` is long: it has 1551 lines, more than 1500",
+   "at": "src/adapters/chatgpt-web/turn-broker.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/adapters/chatgpt-web",
+   "title": "`src/adapters/chatgpt-web/` is wide: it holds 41 files and directories, more than 40",
+   "at": "src/adapters/chatgpt-web/adapter-error.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

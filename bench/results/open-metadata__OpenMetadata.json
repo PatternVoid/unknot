@@ -1,0 +1,1044 @@
+{
+ "repo": "open-metadata/OpenMetadata",
+ "stars": 15876,
+ "sizeKb": 3776122,
+ "created": "2021-08-01",
+ "pushed": "2026-11-26",
+ "desc": "The Open Context Layer for Data and AI ,  OpenMetadata is the open platform for building trusted data context and business semantics for hum",
+ "measuredAt": "2026-11-26T08:41:17.202Z",
+ "commit": "b1739c107bab492faa97c23b3bf00764d33e4ac0",
+ "seconds": 23.6,
+ "files": 6215,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "openmetadata-ui/src/main/resources/ui/playwright/support/domain/DataProduct.ts#DataProduct.responseData",
+   "title": "`DataProduct.responseData` is changed outside `DataProduct`: 1 file in 1 module",
+   "at": "openmetadata-ui/src/main/resources/ui/playwright/support/domain/DataProduct.ts:68",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/playwright/support/entity/EntityDataClass.ts:590"
+   ],
+   "body": [
+    "DataProduct.responseData ◀━ openmetadata-ui/src/main/resources/ui/playwright/support/entity",
+    "kept: id, data, createDomain"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "openmetadata-ui/src/main/resources/ui/playwright/support/domain/Domain.ts#Domain.responseData",
+   "title": "`Domain.responseData` is changed outside `Domain`: 1 file in 1 module",
+   "at": "openmetadata-ui/src/main/resources/ui/playwright/support/domain/Domain.ts:51",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/playwright/support/entity/EntityDataClass.ts:542"
+   ],
+   "body": [
+    "Domain.responseData ◀━ openmetadata-ui/src/main/resources/ui/playwright/support/entity",
+    "kept: data"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "openmetadata-ui/src/main/resources/ui/playwright/support/entity/FileClass.ts#FileClass.entity",
+   "title": "`FileClass.entity` is changed outside `FileClass`: 1 file in 1 module",
+   "at": "openmetadata-ui/src/main/resources/ui/playwright/support/entity/FileClass.ts:54",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/playwright/utils/nestedColumnUpdatesUtils.ts:1079"
+   ],
+   "body": [
+    "FileClass.entity ◀━ openmetadata-ui/src/main/resources/ui/playwright/utils",
+    "kept: service, children, serviceResponseData, directoryResponseData, entityResponseData"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "openmetadata-ui/src/main/resources/ui/playwright/support/entity/WorksheetClass.ts#WorksheetClass.entity",
+   "title": "`WorksheetClass.entity` is changed outside `WorksheetClass`: 1 file in 1 module",
+   "at": "openmetadata-ui/src/main/resources/ui/playwright/support/entity/WorksheetClass.ts:55",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/playwright/utils/nestedColumnUpdatesUtils.ts:1011"
+   ],
+   "body": [
+    "WorksheetClass.entity ◀━ openmetadata-ui/src/main/resources/ui/playwright/utils",
+    "kept: service, children, serviceResponseData, entityResponseData, spreadsheetResponseData"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "openmetadata-ui/src/main/resources/ui/playwright/support/glossary/Glossary.ts#Glossary.responseData",
+   "title": "`Glossary.responseData` is changed outside `Glossary`: 1 file in 1 module",
+   "at": "openmetadata-ui/src/main/resources/ui/playwright/support/glossary/Glossary.ts:35",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/playwright/support/entity/EntityDataClass.ts:548"
+   ],
+   "body": [
+    "Glossary.responseData ◀━ openmetadata-ui/src/main/resources/ui/playwright/support/entity",
+    "kept: data"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "openmetadata-ui/src/main/resources/ui/playwright/support/glossary/GlossaryTerm.ts#GlossaryTerm.responseData",
+   "title": "`GlossaryTerm.responseData` is changed outside `GlossaryTerm`: 1 file in 1 module",
+   "at": "openmetadata-ui/src/main/resources/ui/playwright/support/glossary/GlossaryTerm.ts:36",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/playwright/support/entity/EntityDataClass.ts:554"
+   ],
+   "body": [
+    "GlossaryTerm.responseData ◀━ openmetadata-ui/src/main/resources/ui/playwright/support/entity",
+    "kept: randomName, data, glossary, createGlossary"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "openmetadata-ui/src/main/resources/ui/playwright/support/tag/ClassificationClass.ts#ClassificationClass.responseData",
+   "title": "`ClassificationClass.responseData` is changed outside `ClassificationClass`: 1 file in 1 module",
+   "at": "openmetadata-ui/src/main/resources/ui/playwright/support/tag/ClassificationClass.ts:37",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/playwright/support/entity/EntityDataClass.ts:584"
+   ],
+   "body": [
+    "ClassificationClass.responseData ◀━ openmetadata-ui/src/main/resources/ui/playwright/support/entity",
+    "kept: randomName, data"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "openmetadata-ui/src/main/resources/ui/playwright/support/tag/TagClass.ts#TagClass.responseData",
+   "title": "`TagClass.responseData` is changed outside `TagClass`: 1 file in 1 module",
+   "at": "openmetadata-ui/src/main/resources/ui/playwright/support/tag/TagClass.ts:56",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/playwright/support/entity/EntityDataClass.ts:575"
+   ],
+   "body": [
+    "TagClass.responseData ◀━ openmetadata-ui/src/main/resources/ui/playwright/support/entity",
+    "kept: randomName, data"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "openmetadata-ui/src/main/resources/ui/playwright/support/team/TeamClass.ts#TeamClass.responseData",
+   "title": "`TeamClass.responseData` is changed outside `TeamClass`: 1 file in 1 module",
+   "at": "openmetadata-ui/src/main/resources/ui/playwright/support/team/TeamClass.ts:45",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/playwright/support/entity/EntityDataClass.ts:569"
+   ],
+   "body": [
+    "TeamClass.responseData ◀━ openmetadata-ui/src/main/resources/ui/playwright/support/entity",
+    "kept: data"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "openmetadata-ui/src/main/resources/ui/playwright/support/user/UserClass.ts#UserClass.responseData",
+   "title": "`UserClass.responseData` is changed outside `UserClass`: 1 file in 1 module",
+   "at": "openmetadata-ui/src/main/resources/ui/playwright/support/user/UserClass.ts:51",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/playwright/support/entity/EntityDataClass.ts:560"
+   ],
+   "body": [
+    "UserClass.responseData ◀━ openmetadata-ui/src/main/resources/ui/playwright/support/entity",
+    "kept: data, isUserDataSteward, isAdmin"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "openmetadata-ui-core-components/src/main/resources/ui/src/components/base/select/combobox.tsx <-> openmetadata-ui-core-components/src/main/resources/ui/src/components/base/select/select-item.tsx <-> openmetadata-ui-core-components/src/main/resources/ui/src/components/base/select/select.tsx",
+   "title": "3 files import each other",
+   "at": "openmetadata-ui-core-components/src/main/resources/ui/src/components/base/select/combobox.tsx",
+   "notes": [
+    "openmetadata-ui-core-components/src/main/resources/ui/src/components/base/select/combobox.tsx imports openmetadata-ui-core-components/src/main/resources/ui/src/components/base/select/select.tsx",
+    "openmetadata-ui-core-components/src/main/resources/ui/src/components/base/select/select.tsx imports openmetadata-ui-core-components/src/main/resources/ui/src/components/base/select/combobox.tsx"
+   ],
+   "body": [
+    "in the cycle: openmetadata-ui-core-components/src/main/resources/ui/src/components/base/select/combobox.tsx, openmetadata-ui-core-components/src/main/resources/ui/src/components/base/select/select-item.tsx, openmetadata-ui-core-components/src/main/resources/ui/src/components/base/select/select.tsx"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "openmetadata-ui/src/main/resources/ui/playwright/utils/alert.ts <-> openmetadata-ui/src/main/resources/ui/playwright/utils/notificationAlert.ts <-> openmetadata-ui/src/main/resources/ui/playwright/utils/observabilityAlert.ts",
+   "title": "3 files import each other",
+   "at": "openmetadata-ui/src/main/resources/ui/playwright/utils/alert.ts",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/playwright/utils/alert.ts imports openmetadata-ui/src/main/resources/ui/playwright/utils/notificationAlert.ts",
+    "openmetadata-ui/src/main/resources/ui/playwright/utils/notificationAlert.ts imports openmetadata-ui/src/main/resources/ui/playwright/utils/alert.ts"
+   ],
+   "body": [
+    "in the cycle: openmetadata-ui/src/main/resources/ui/playwright/utils/alert.ts, openmetadata-ui/src/main/resources/ui/playwright/utils/notificationAlert.ts, openmetadata-ui/src/main/resources/ui/playwright/utils/observabilityAlert.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "openmetadata-ui/src/main/resources/ui/playwright/utils/common.ts <-> openmetadata-ui/src/main/resources/ui/playwright/utils/entity.ts <-> openmetadata-ui/src/main/resources/ui/playwright/utils/entityPanel.ts <-> openmetadata-ui/src/main/resources/ui/playwright/utils/explore.ts <-> openmetadata-ui/src/main/resources/ui/playwright/utils/glossaryPicker.ts <-> openmetadata-ui/src/main/resources/ui/playwright/utils/polling.ts <-> openmetadata-ui/src/main/resources/ui/playwright/utils/sidebar.ts",
+   "title": "7 files import each other",
+   "at": "openmetadata-ui/src/main/resources/ui/playwright/utils/common.ts",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/playwright/utils/common.ts imports openmetadata-ui/src/main/resources/ui/playwright/utils/entity.ts",
+    "openmetadata-ui/src/main/resources/ui/playwright/utils/entity.ts imports openmetadata-ui/src/main/resources/ui/playwright/utils/common.ts"
+   ],
+   "body": [
+    "in the cycle: openmetadata-ui/src/main/resources/ui/playwright/utils/common.ts, openmetadata-ui/src/main/resources/ui/playwright/utils/entity.ts, openmetadata-ui/src/main/resources/ui/playwright/utils/entityPanel.ts, openmetadata-ui/src/main/resources/ui/playwright/utils/explore.ts, openmetadata-ui/src/main/resources/ui/playwright/utils/glossaryPicker.ts, openmetadata-ui/src/main/resources/ui/playwright/utils/polling.ts, openmetadata-ui/src/main/resources/ui/playwright/utils/sidebar.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/Extensions/File/AttachmentComponents/AttachmentPlaceholder.tsx <-> openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/Extensions/File/FileNode.ts <-> openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/Extensions/File/FileNodeView.tsx <-> openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/Extensions/image/ImageClassBase.ts <-> openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/Extensions/image/UploadFile/UploadFileTab.tsx <-> openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/Extensions/slash-command/SlashCommandList.tsx <-> openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/Extensions/slash-command/renderItems.ts <-> openmetadata-ui/src/main/resources/ui/src/components/common/EntityDescription/EntityAttachmentProvider/EntityAttachmentProvider.tsx <-> openmetadata-ui/src/main/resources/ui/src/utils/BlockEditorExtensionsClassBase.ts <-> openmetadata-ui/src/main/resources/ui/src/utils/BlockEditorUtils.ts",
+   "title": "10 files import each other",
+   "at": "openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/Extensions/image/ImageClassBase.ts",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/Extensions/image/ImageClassBase.ts imports openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/Extensions/image/UploadFile/UploadFileTab.tsx",
+    "openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/Extensions/image/UploadFile/UploadFileTab.tsx imports openmetadata-ui/src/main/resources/ui/src/components/common/EntityDescription/EntityAttachmentProvider/EntityAttachmentProvider.tsx",
+    "openmetadata-ui/src/main/resources/ui/src/components/common/EntityDescription/EntityAttachmentProvider/EntityAttachmentProvider.tsx imports openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/Extensions/image/ImageClassBase.ts"
+   ],
+   "body": [
+    "in the cycle: openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/Extensions/File/AttachmentComponents/AttachmentPlaceholder.tsx, openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/Extensions/File/FileNode.ts, openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/Extensions/File/FileNodeView.tsx, openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/Extensions/image/ImageClassBase.ts, openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/Extensions/image/UploadFile/UploadFileTab.tsx, openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/Extensions/slash-command/SlashCommandList.tsx, openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/Extensions/slash-command/renderItems.ts, and 3 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "openmetadata-ui/src/main/resources/ui/src/pages/DataInsightPage/DataInsightClassBase.ts <-> openmetadata-ui/src/main/resources/ui/src/pages/DataInsightPage/DataInsightLeftPanel/DataInsightLeftPanel.tsx",
+   "title": "2 files import each other",
+   "at": "openmetadata-ui/src/main/resources/ui/src/pages/DataInsightPage/DataInsightClassBase.ts",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/src/pages/DataInsightPage/DataInsightClassBase.ts imports openmetadata-ui/src/main/resources/ui/src/pages/DataInsightPage/DataInsightLeftPanel/DataInsightLeftPanel.tsx",
+    "openmetadata-ui/src/main/resources/ui/src/pages/DataInsightPage/DataInsightLeftPanel/DataInsightLeftPanel.tsx imports openmetadata-ui/src/main/resources/ui/src/pages/DataInsightPage/DataInsightClassBase.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "openmetadata-ui/src/main/resources/ui/src/utils/CSV/CSV.utils.tsx <-> openmetadata-ui/src/main/resources/ui/src/utils/CSV/CSVUtilsClassBase.tsx",
+   "title": "2 files import each other",
+   "at": "openmetadata-ui/src/main/resources/ui/src/utils/CSV/CSV.utils.tsx",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/src/utils/CSV/CSV.utils.tsx imports openmetadata-ui/src/main/resources/ui/src/utils/CSV/CSVUtilsClassBase.tsx",
+    "openmetadata-ui/src/main/resources/ui/src/utils/CSV/CSVUtilsClassBase.tsx imports openmetadata-ui/src/main/resources/ui/src/utils/CSV/CSV.utils.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "openmetadata-ui/src/main/resources/ui/src/utils/EntityLink.ts <-> openmetadata-ui/src/main/resources/ui/src/utils/EntityPureUtils.ts",
+   "title": "2 files import each other",
+   "at": "openmetadata-ui/src/main/resources/ui/src/utils/EntityLink.ts",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/src/utils/EntityLink.ts imports openmetadata-ui/src/main/resources/ui/src/utils/EntityPureUtils.ts",
+    "openmetadata-ui/src/main/resources/ui/src/utils/EntityPureUtils.ts imports openmetadata-ui/src/main/resources/ui/src/utils/EntityLink.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "openmetadata-ui/src/main/resources/ui/src/utils/i18next/LocalUtil.tsx <-> openmetadata-ui/src/main/resources/ui/src/utils/i18next/LocalUtilClassBase.ts",
+   "title": "2 files import each other",
+   "at": "openmetadata-ui/src/main/resources/ui/src/utils/i18next/LocalUtil.tsx",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/src/utils/i18next/LocalUtil.tsx imports openmetadata-ui/src/main/resources/ui/src/utils/i18next/LocalUtilClassBase.ts",
+    "openmetadata-ui/src/main/resources/ui/src/utils/i18next/LocalUtilClassBase.ts imports openmetadata-ui/src/main/resources/ui/src/utils/i18next/LocalUtil.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "openmetadata-ui/src/main/resources/ui/playwright/utils/domain.ts",
+   "title": "`openmetadata-ui/src/main/resources/ui/playwright/utils/domain.ts` is long: it has 2035 lines, more than 1500",
+   "at": "openmetadata-ui/src/main/resources/ui/playwright/utils/domain.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "openmetadata-ui/src/main/resources/ui/playwright/utils/entity.ts",
+   "title": "`openmetadata-ui/src/main/resources/ui/playwright/utils/entity.ts` is long: it has 1971 lines, more than 1500",
+   "at": "openmetadata-ui/src/main/resources/ui/playwright/utils/entity.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "openmetadata-ui/src/main/resources/ui/playwright/utils/glossary.ts",
+   "title": "`openmetadata-ui/src/main/resources/ui/playwright/utils/glossary.ts` is long: it has 1744 lines, more than 1500",
+   "at": "openmetadata-ui/src/main/resources/ui/playwright/utils/glossary.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "openmetadata-ui/src/main/resources/ui/playwright/utils/visualData.ts",
+   "title": "`openmetadata-ui/src/main/resources/ui/playwright/utils/visualData.ts` is long: it has 2180 lines, more than 1500",
+   "at": "openmetadata-ui/src/main/resources/ui/playwright/utils/visualData.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components/common/Table/TableV2.tsx",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/components/common/Table/TableV2.tsx` is long: it has 1865 lines, more than 1500",
+   "at": "openmetadata-ui/src/main/resources/ui/src/components/common/Table/TableV2.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components/Entity/Task/TaskTab/TaskTabNew.component.tsx",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/components/Entity/Task/TaskTab/TaskTabNew.component.tsx` is long: it has 2132 lines, more than 1500",
+   "at": "openmetadata-ui/src/main/resources/ui/src/components/Entity/Task/TaskTab/TaskTabNew.component.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components/Glossary/GlossaryTermTab/GlossaryTermTab.component.tsx",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/components/Glossary/GlossaryTermTab/GlossaryTermTab.component.tsx` is long: it has 2137 lines, more than 1500",
+   "at": "openmetadata-ui/src/main/resources/ui/src/components/Glossary/GlossaryTermTab/GlossaryTermTab.component.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components/Lineage/Lineage/Lineage.tsx",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/components/Lineage/Lineage/Lineage.tsx` is long: it has 2209 lines, more than 1500",
+   "at": "openmetadata-ui/src/main/resources/ui/src/components/Lineage/Lineage/Lineage.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components/Lineage/LineageMap/LineageMap.component.tsx",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/components/Lineage/LineageMap/LineageMap.component.tsx` is long: it has 2120 lines, more than 1500",
+   "at": "openmetadata-ui/src/main/resources/ui/src/components/Lineage/LineageMap/LineageMap.component.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components/OntologyExplorer/hooks/useGraphData.ts",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/components/OntologyExplorer/hooks/useGraphData.ts` is long: it has 1680 lines, more than 1500",
+   "at": "openmetadata-ui/src/main/resources/ui/src/components/OntologyExplorer/hooks/useGraphData.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components/OntologyExplorer/hooks/useOntologyExplorer.ts",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/components/OntologyExplorer/hooks/useOntologyExplorer.ts` is long: it has 1546 lines, more than 1500",
+   "at": "openmetadata-ui/src/main/resources/ui/src/components/OntologyExplorer/hooks/useOntologyExplorer.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components/OntologyExplorer/hooks/useOntologyGraph.ts",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/components/OntologyExplorer/hooks/useOntologyGraph.ts` is long: it has 2313 lines, more than 1500",
+   "at": "openmetadata-ui/src/main/resources/ui/src/components/OntologyExplorer/hooks/useOntologyGraph.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components/OntologyExplorer/OntologyDataGraph.tsx",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/components/OntologyExplorer/OntologyDataGraph.tsx` is long: it has 1915 lines, more than 1500",
+   "at": "openmetadata-ui/src/main/resources/ui/src/components/OntologyExplorer/OntologyDataGraph.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "openmetadata-ui/src/main/resources/ui/src/generated/api/services/ingestionPipelines/createIngestionPipeline.ts",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/generated/api/services/ingestionPipelines/createIngestionPipeline.ts` is long: it has 2071 lines, more than 1500",
+   "at": "openmetadata-ui/src/main/resources/ui/src/generated/api/services/ingestionPipelines/createIngestionPipeline.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "openmetadata-ui/src/main/resources/ui/src/generated/entity/automations/workflow.ts",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/generated/entity/automations/workflow.ts` is long: it has 1554 lines, more than 1500",
+   "at": "openmetadata-ui/src/main/resources/ui/src/generated/entity/automations/workflow.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "openmetadata-ui/src/main/resources/ui/src/generated/entity/services/ingestionPipelines/ingestionPipeline.ts",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/generated/entity/services/ingestionPipelines/ingestionPipeline.ts` is long: it has 2208 lines, more than 1500",
+   "at": "openmetadata-ui/src/main/resources/ui/src/generated/entity/services/ingestionPipelines/ingestionPipeline.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "openmetadata-ui/src/main/resources/ui/src/generated/entity/services/ingestionPipelines/serviceProgressEvent.ts",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/generated/entity/services/ingestionPipelines/serviceProgressEvent.ts` is long: it has 2247 lines, more than 1500",
+   "at": "openmetadata-ui/src/main/resources/ui/src/generated/entity/services/ingestionPipelines/serviceProgressEvent.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "openmetadata-ui/src/main/resources/ui/src/generated/metadataIngestion/workflow.ts",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/generated/metadataIngestion/workflow.ts` is long: it has 2109 lines, more than 1500",
+   "at": "openmetadata-ui/src/main/resources/ui/src/generated/metadataIngestion/workflow.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "openmetadata-ui/src/main/resources/ui/src/pages/ColumnBulkOperations/ColumnGrid/ColumnGrid.component.tsx",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/pages/ColumnBulkOperations/ColumnGrid/ColumnGrid.component.tsx` is long: it has 2699 lines, more than 1500",
+   "at": "openmetadata-ui/src/main/resources/ui/src/pages/ColumnBulkOperations/ColumnGrid/ColumnGrid.component.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "openmetadata-ui/src/main/resources/ui/src/pages/EntityImport/BulkEntityImportPage/BulkEntityImportPage.tsx",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/pages/EntityImport/BulkEntityImportPage/BulkEntityImportPage.tsx` is long: it has 2195 lines, more than 1500",
+   "at": "openmetadata-ui/src/main/resources/ui/src/pages/EntityImport/BulkEntityImportPage/BulkEntityImportPage.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "openmetadata-ui/src/main/resources/ui/src/pages/MetricsPage/MetricListPage/MetricListPage.tsx",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/pages/MetricsPage/MetricListPage/MetricListPage.tsx` is long: it has 1699 lines, more than 1500",
+   "at": "openmetadata-ui/src/main/resources/ui/src/pages/MetricsPage/MetricListPage/MetricListPage.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "openmetadata-ui/src/main/resources/ui/src/pages/ServiceDetailsPage/ServiceDetailsPage.tsx",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/pages/ServiceDetailsPage/ServiceDetailsPage.tsx` is long: it has 2123 lines, more than 1500",
+   "at": "openmetadata-ui/src/main/resources/ui/src/pages/ServiceDetailsPage/ServiceDetailsPage.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "openmetadata-ui/src/main/resources/ui/src/utils/AdvancedSearchClassBase.ts",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/utils/AdvancedSearchClassBase.ts` is long: it has 1595 lines, more than 1500",
+   "at": "openmetadata-ui/src/main/resources/ui/src/utils/AdvancedSearchClassBase.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "openmetadata-ui/src/main/resources/ui/src/utils/CSV/CSVUtilsClassBase.tsx",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/utils/CSV/CSVUtilsClassBase.tsx` is long: it has 2687 lines, more than 1500",
+   "at": "openmetadata-ui/src/main/resources/ui/src/utils/CSV/CSVUtilsClassBase.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "openmetadata-ui/src/main/resources/ui/src/utils/QueryBuilderPureUtils.ts",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/utils/QueryBuilderPureUtils.ts` is long: it has 1743 lines, more than 1500",
+   "at": "openmetadata-ui/src/main/resources/ui/src/utils/QueryBuilderPureUtils.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "openmetadata-ui-core-components/src/main/resources/ui/src/components/application/filter-select <-> openmetadata-ui-core-components/src/main/resources/ui/src/components/application/tree-select",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "openmetadata-ui-core-components/src/main/resources/ui/src/components/application/filter-select/filter-select.tsx",
+   "notes": [
+    "upward import: openmetadata-ui-core-components/src/main/resources/ui/src/components/application/filter-select/filter-select.tsx -> openmetadata-ui-core-components/src/main/resources/ui/src/components/application/tree-select/tree-select.tsx"
+   ],
+   "body": [
+    "layers, lowest first: openmetadata-ui-core-components/src/main/resources/ui/src/components/application/filter-select ◀ openmetadata-ui-core-components/src/main/resources/ui/src/components/application/tree-select"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "openmetadata-ui-core-components/src/main/resources/ui/src/components/application/form-field <-> openmetadata-ui-core-components/src/main/resources/ui/src/components/base/form",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "openmetadata-ui-core-components/src/main/resources/ui/src/components/application/form-field/form-field.tsx",
+   "notes": [
+    "upward import: openmetadata-ui-core-components/src/main/resources/ui/src/components/application/form-field/form-field.tsx -> openmetadata-ui-core-components/src/main/resources/ui/src/components/base/form/hook-form.tsx"
+   ],
+   "body": [
+    "layers, lowest first: openmetadata-ui-core-components/src/main/resources/ui/src/components/application/form-field ◀ openmetadata-ui-core-components/src/main/resources/ui/src/components/base/form"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "openmetadata-ui-core-components/src/main/resources/ui/src/components/application/owner <-> openmetadata-ui-core-components/src/main/resources/ui/src/components/base/avatar",
+   "title": "2 modules import each other; 2 imports go against the layers",
+   "at": "openmetadata-ui-core-components/src/main/resources/ui/src/components/application/owner/owner-chip.tsx",
+   "notes": [
+    "upward import: openmetadata-ui-core-components/src/main/resources/ui/src/components/application/owner/owner-chip.tsx -> openmetadata-ui-core-components/src/main/resources/ui/src/components/base/avatar/avatar.tsx",
+    "upward import: openmetadata-ui-core-components/src/main/resources/ui/src/components/application/owner/owner-avatar-stack.tsx -> openmetadata-ui-core-components/src/main/resources/ui/src/components/base/avatar/avatar-group.tsx"
+   ],
+   "body": [
+    "layers, lowest first: openmetadata-ui-core-components/src/main/resources/ui/src/components/application/owner ◀ openmetadata-ui-core-components/src/main/resources/ui/src/components/base/avatar"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "openmetadata-ui-core-components/src/main/resources/ui/src/components/base/input <-> openmetadata-ui-core-components/src/main/resources/ui/src/components/base/textarea",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "openmetadata-ui-core-components/src/main/resources/ui/src/components/base/input/password-input.tsx",
+   "notes": [
+    "upward import: openmetadata-ui-core-components/src/main/resources/ui/src/components/base/input/password-input.tsx -> openmetadata-ui-core-components/src/main/resources/ui/src/components/base/textarea/textarea.tsx"
+   ],
+   "body": [
+    "layers, lowest first: openmetadata-ui-core-components/src/main/resources/ui/src/components/base/input ◀ openmetadata-ui-core-components/src/main/resources/ui/src/components/base/textarea"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "openmetadata-ui/src/main/resources/ui/playwright/constant <-> openmetadata-ui/src/main/resources/ui/playwright/support/access-control <-> openmetadata-ui/src/main/resources/ui/playwright/support/domain <-> openmetadata-ui/src/main/resources/ui/playwright/support/entity <-> openmetadata-ui/src/main/resources/ui/playwright/support/entity/service <-> openmetadata-ui/src/main/resources/ui/playwright/support/glossary <-> openmetadata-ui/src/main/resources/ui/playwright/support/tag <-> openmetadata-ui/src/main/resources/ui/playwright/support/team <-> openmetadata-ui/src/main/resources/ui/playwright/support/user <-> openmetadata-ui/src/main/resources/ui/playwright/utils",
+   "title": "10 modules import each other; 152 imports go against the layers",
+   "at": "openmetadata-ui/src/main/resources/ui/playwright/constant/conditionalPermissions.ts",
+   "notes": [
+    "upward import: openmetadata-ui/src/main/resources/ui/playwright/constant/conditionalPermissions.ts -> openmetadata-ui/src/main/resources/ui/playwright/support/user/UserClass.ts",
+    "upward import: openmetadata-ui/src/main/resources/ui/playwright/constant/conditionalPermissions.ts -> openmetadata-ui/src/main/resources/ui/playwright/support/access-control/PoliciesClass.ts",
+    "upward import: openmetadata-ui/src/main/resources/ui/playwright/constant/conditionalPermissions.ts -> openmetadata-ui/src/main/resources/ui/playwright/support/access-control/RolesClass.ts",
+    "upward import: openmetadata-ui/src/main/resources/ui/playwright/support/entity/EntityDataClass.ts -> openmetadata-ui/src/main/resources/ui/playwright/support/domain/DataProduct.ts",
+    "upward import: openmetadata-ui/src/main/resources/ui/playwright/support/entity/EntityDataClass.ts -> openmetadata-ui/src/main/resources/ui/playwright/support/domain/Domain.ts",
+    "upward import: openmetadata-ui/src/main/resources/ui/playwright/utils/domain.ts -> openmetadata-ui/src/main/resources/ui/playwright/support/team/TeamClass.ts",
+    "upward import: openmetadata-ui/src/main/resources/ui/playwright/utils/glossary.ts -> openmetadata-ui/src/main/resources/ui/playwright/support/team/TeamClass.ts",
+    "upward import: openmetadata-ui/src/main/resources/ui/playwright/utils/aiProfile.ts -> openmetadata-ui/src/main/resources/ui/playwright/support/team/TeamClass.ts",
+    "upward import: openmetadata-ui/src/main/resources/ui/playwright/utils/glossary.ts -> openmetadata-ui/src/main/resources/ui/playwright/support/tag/ClassificationClass.ts",
+    "upward import: openmetadata-ui/src/main/resources/ui/playwright/utils/glossary.ts -> openmetadata-ui/src/main/resources/ui/playwright/support/tag/TagClass.ts",
+    "upward import: openmetadata-ui/src/main/resources/ui/playwright/utils/reviewerWorkflow.utils.ts -> openmetadata-ui/src/main/resources/ui/playwright/support/tag/TagClass.ts",
+    "upward import: openmetadata-ui/src/main/resources/ui/playwright/support/entity/EntityDataClass.ts -> openmetadata-ui/src/main/resources/ui/playwright/support/glossary/Glossary.ts"
+   ],
+   "body": [
+    "layers, lowest first: openmetadata-ui/src/main/resources/ui/playwright/constant ◀ openmetadata-ui/src/main/resources/ui/playwright/utils ◀ openmetadata-ui/src/main/resources/ui/playwright/support/access-control ◀ openmetadata-ui/src/main/resources/ui/playwright/support/entity/service ◀ openmetadata-ui/src/main/resources/ui/playwright/support/tag ◀ openmetadata-ui/src/main/resources/ui/playwright/support/team ◀ openmetadata-ui/src/main/resources/ui/playwright/support/user ◀ openmetadata-ui/src/main/resources/ui/playwright/support/entity ◀ openmetadata-ui/src/main/resources/ui/playwright/support/domain ◀ openmetadata-ui/src/main/resources/ui/playwright/support/glossary"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedCard/FeedCardBody <-> openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedCardNew <-> openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedCardV2/FeedCardFooter <-> openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedCardV2/FeedCardReplyButton <-> openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedEditor <-> openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedList <-> openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedPanel <-> openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedProvider <-> openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedTab <-> openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityThreadPanel <-> openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/Reactions <-> openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/Shared <-> openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/Shared/FeedFieldPath <-> openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/TaskFeedCard <-> openmetadata-ui/src/main/resources/ui/src/components/Alerts/AlertPendingEvents <-> openmetadata-ui/src/main/resources/ui/src/components/Announcement <-> openmetadata-ui/src/main/resources/ui/src/components/AppBar <-> openmetadata-ui/src/main/resources/ui/src/components/AppContainer <-> openmetadata-ui/src/main/resources/ui/src/components/AppModeSwitcher <-> openmetadata-ui/src/main/resources/ui/src/components/AppRouter <-> openmetadata-ui/src/main/resources/ui/src/components/AppSidebar <-> openmetadata-ui/src/main/resources/ui/src/components/AuditLog <-> openmetadata-ui/src/main/resources/ui/src/components/Auth/AppAuthenticators <-> openmetadata-ui/src/main/resources/ui/src/components/Auth/AuthProviders <-> openmetadata-ui/src/main/resources/ui/src/components/BlockEditor <-> openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/Extensions <-> openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/Extensions/Callout <-> openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/Extensions/CodeBlock <-> openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/Extensions/File <-> openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/Extensions/hashtag <-> openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/Extensions/image <-> openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/Extensions/mention <-> openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/Extensions/slash-command <-> openmetadata-ui/src/main/resources/ui/src/components/Certification <-> openmetadata-ui/src/main/resources/ui/src/components/Classifications/TagUsageCount <-> openmetadata-ui/src/main/resources/ui/src/components/Container/ContainerWidget <-> openmetadata-ui/src/main/resources/ui/src/components/Customization/GenericProvider <-> openmetadata-ui/src/main/resources/ui/src/components/Customization/GenericTab <-> openmetadata-ui/src/main/resources/ui/src/components/Dashboard/DataModel/DataModels <-> openmetadata-ui/src/main/resources/ui/src/components/DataAssetSummaryPanelV1 <-> openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetsSelectionModal <-> openmetadata-ui/src/main/resources/ui/src/components/DataAssets/CommonWidgets <-> openmetadata-ui/src/main/resources/ui/src/components/DataAssets/DataAssetAsyncSelectList <-> openmetadata-ui/src/main/resources/ui/src/components/DataAssets/DataAssetSelectList <-> openmetadata-ui/src/main/resources/ui/src/components/DataAssets/DataAssetsHeader <-> openmetadata-ui/src/main/resources/ui/src/components/DataAssets/DomainAssetDryRunModal <-> openmetadata-ui/src/main/resources/ui/src/components/DataContract/ContractLatestResultBadge <-> openmetadata-ui/src/main/resources/ui/src/components/DataMarketplace/MarketplaceSearchInput <-> openmetadata-ui/src/main/resources/ui/src/components/DataMarketplace/MarketplaceSearchResults <-> openmetadata-ui/src/main/resources/ui/src/components/DataProducts/DataProductDomainWidget <-> openmetadata-ui/src/main/resources/ui/src/components/DataProducts/DataProductsContainer <-> openmetadata-ui/src/main/resources/ui/src/components/DataProducts/DataProductsSelectList <-> openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddDataQualityTest/components <-> openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddTestCaseList <-> openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddToBundleSuiteModal <-> openmetadata-ui/src/main/resources/ui/src/components/DataQuality/BundleSuiteForm <-> openmetadata-ui/src/main/resources/ui/src/components/DataQuality/ChartWidgets/DataAssetsCoveragePieChartWidget <-> openmetadata-ui/src/main/resources/ui/src/components/DataQuality/ChartWidgets/EntityHealthStatusPieChartWidget <-> openmetadata-ui/src/main/resources/ui/src/components/DataQuality/ChartWidgets/IncidentTimeChartWidget <-> openmetadata-ui/src/main/resources/ui/src/components/DataQuality/ChartWidgets/IncidentTypeAreaChartWidget <-> openmetadata-ui/src/main/resources/ui/src/components/DataQuality/ChartWidgets/StatusByDimensionCardWidget <-> openmetadata-ui/src/main/resources/ui/src/components/DataQuality/ChartWidgets/StatusCardWidget <-> openmetadata-ui/src/main/resources/ui/src/components/DataQuality/ChartWidgets/TestCaseStatusAreaChartWidget <-> openmetadata-ui/src/main/resources/ui/src/components/DataQuality/ChartWidgets/TestCaseStatusPieChartWidget <-> openmetadata-ui/src/main/resources/ui/src/components/DataQuality/DataQualityDashboard <-> openmetadata-ui/src/main/resources/ui/src/components/DataQuality/IncidentManager/IncidentManagerPageHeader <-> openmetadata-ui/src/main/resources/ui/src/components/DataQuality/IncidentManager/RunDetailsCard <-> openmetadata-ui/src/main/resources/ui/src/components/DataQuality/IncidentManager/RunExecutionError <-> openmetadata-ui/src/main/resources/ui/src/components/DataQuality/IncidentManager/Severity <-> openmetadata-ui/src/main/resources/ui/src/components/DataQuality/IncidentManager/TestCaseStatus <-> openmetadata-ui/src/main/resources/ui/src/components/DataQuality/SummaryPannel <-> openmetadata-ui/src/main/resources/ui/src/components/DataQuality/TestCaseStatusModal <-> openmetadata-ui/src/main/resources/ui/src/components/DataQuality/TestCases <-> openmetadata-ui/src/main/resources/ui/src/components/DataQuality/TestSuite/TestSuiteList <-> openmetadata-ui/src/main/resources/ui/src/components/Database/Profiler/DataQualityTab <-> openmetadata-ui/src/main/resources/ui/src/components/Database/Profiler/TableProfiler/ProfilerProgressWidget <-> openmetadata-ui/src/main/resources/ui/src/components/Database/Profiler/TableProfiler/ProfilerSettingsModal <-> openmetadata-ui/src/main/resources/ui/src/components/Database/Profiler/TestSummary <-> openmetadata-ui/src/main/resources/ui/src/components/Database/Profiler/TestSummaryCustomTooltip <-> openmetadata-ui/src/main/resources/ui/src/components/Database/RetentionPeriod <-> openmetadata-ui/src/main/resources/ui/src/components/Database/SchemaEditor <-> openmetadata-ui/src/main/resources/ui/src/components/Database/StoredProcedureCodeCard <-> openmetadata-ui/src/main/resources/ui/src/components/Database/TableDataCardBody <-> openmetadata-ui/src/main/resources/ui/src/components/Database/TableTags <-> openmetadata-ui/src/main/resources/ui/src/components/Domain/AddDomainForm <-> openmetadata-ui/src/main/resources/ui/src/components/Domain/DomainDetailPage <-> openmetadata-ui/src/main/resources/ui/src/components/Domain/DomainDetails <-> openmetadata-ui/src/main/resources/ui/src/components/DomainListing <-> openmetadata-ui/src/main/resources/ui/src/components/DomainListing/components <-> openmetadata-ui/src/main/resources/ui/src/components/DriveService/File/FilesTable <-> openmetadata-ui/src/main/resources/ui/src/components/DriveService/Spreadsheet/SpreadsheetsTable <-> openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityExportModalProvider <-> openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityHeader <-> openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityHeaderTitle <-> openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityInfoDrawer <-> openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityLineage <-> openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityLineage/AppPipelineModel <-> openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityLineage/LineageControlButtons <-> openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityLineage/LineageLayers <-> openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityPageTitle <-> openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityRightPanel <-> openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityStatusBadge <-> openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityVersionTimeLine <-> openmetadata-ui/src/main/resources/ui/src/components/Entity/Task/MetadataCompletionTask <-> openmetadata-ui/src/main/resources/ui/src/components/Entity/Task/TaskReviewVotes <-> openmetadata-ui/src/main/resources/ui/src/components/Entity/Voting <-> openmetadata-ui/src/main/resources/ui/src/components/Explore <-> openmetadata-ui/src/main/resources/ui/src/components/Explore/AdvanceSearchProvider <-> openmetadata-ui/src/main/resources/ui/src/components/Explore/EntitySummaryPanel <-> openmetadata-ui/src/main/resources/ui/src/components/ExploreV1/ExploreSearchCard <-> openmetadata-ui/src/main/resources/ui/src/components/GlobalSearchBar <-> openmetadata-ui/src/main/resources/ui/src/components/Glossary/GlossaryTermBadges <-> openmetadata-ui/src/main/resources/ui/src/components/Glossary/GlossaryTerms/tabs <-> openmetadata-ui/src/main/resources/ui/src/components/Glossary/GlossaryTerms/tabs/WorkFlowTab <-> openmetadata-ui/src/main/resources/ui/src/components/IncidentManager <-> openmetadata-ui/src/main/resources/ui/src/components/Layout/CarouselLayout <-> openmetadata-ui/src/main/resources/ui/src/components/Learning/LearningIcon <-> openmetadata-ui/src/main/resources/ui/src/components/Learning/ResourcePlayer <-> openmetadata-ui/src/main/resources/ui/src/components/Lineage/Edges/CanvasLayerWrapper <-> openmetadata-ui/src/main/resources/ui/src/components/Lineage/Lineage <-> openmetadata-ui/src/main/resources/ui/src/components/Lineage/LineageMap <-> openmetadata-ui/src/main/resources/ui/src/components/Lineage/LineageOverlays <-> openmetadata-ui/src/main/resources/ui/src/components/LineageTable <-> openmetadata-ui/src/main/resources/ui/src/components/Modals/AnnouncementModal <-> openmetadata-ui/src/main/resources/ui/src/components/Modals/EntityNameModal <-> openmetadata-ui/src/main/resources/ui/src/components/Modals/ModalWithCustomProperty <-> openmetadata-ui/src/main/resources/ui/src/components/Modals/ProfileEditModal <-> openmetadata-ui/src/main/resources/ui/src/components/Modals/SchemaModal <-> openmetadata-ui/src/main/resources/ui/src/components/Modals/StopScheduleRun <-> openmetadata-ui/src/main/resources/ui/src/components/Modals/WhatsNewModal/WhatsNewAlert <-> openmetadata-ui/src/main/resources/ui/src/components/MyData/GithubStarCard <-> openmetadata-ui/src/main/resources/ui/src/components/MyData/LeftSidebar <-> openmetadata-ui/src/main/resources/ui/src/components/MyData/Widgets/Common/TopicWidget <-> openmetadata-ui/src/main/resources/ui/src/components/MyData/Widgets/Common/WidgetWrapper <-> openmetadata-ui/src/main/resources/ui/src/components/MyData/Widgets/CuratedAssetsWidget <-> openmetadata-ui/src/main/resources/ui/src/components/MyData/Widgets/MyTasksWidget <-> openmetadata-ui/src/main/resources/ui/src/components/MyData/Widgets/PlatformHealthWidget <-> openmetadata-ui/src/main/resources/ui/src/components/NavBar <-> openmetadata-ui/src/main/resources/ui/src/components/NotificationBox <-> openmetadata-ui/src/main/resources/ui/src/components/OntologyExplorer <-> openmetadata-ui/src/main/resources/ui/src/components/PageHeader <-> openmetadata-ui/src/main/resources/ui/src/components/PageLayoutV1 <-> openmetadata-ui/src/main/resources/ui/src/components/PendingChanges <-> openmetadata-ui/src/main/resources/ui/src/components/ProductTour <-> openmetadata-ui/src/main/resources/ui/src/components/ProfileCard <-> openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/components <-> openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/hooks <-> openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/utils <-> openmetadata-ui/src/main/resources/ui/src/components/ServiceInsights <-> openmetadata-ui/src/main/resources/ui/src/components/Settings/Applications/AppDetails <-> openmetadata-ui/src/main/resources/ui/src/components/Settings/Applications/AppLiveIndexing <-> openmetadata-ui/src/main/resources/ui/src/components/Settings/Applications/AppLogo <-> openmetadata-ui/src/main/resources/ui/src/components/Settings/Applications/AppLogsViewer <-> openmetadata-ui/src/main/resources/ui/src/components/Settings/Applications/AppRunsHistory <-> openmetadata-ui/src/main/resources/ui/src/components/Settings/Applications/AppSchedule <-> openmetadata-ui/src/main/resources/ui/src/components/Settings/Applications/ApplicationsProvider <-> openmetadata-ui/src/main/resources/ui/src/components/Settings/Applications/MarketPlaceAppDetails <-> openmetadata-ui/src/main/resources/ui/src/components/Settings/Applications/McpApplicationConfiguration <-> openmetadata-ui/src/main/resources/ui/src/components/Settings/CustomProperty <-> openmetadata-ui/src/main/resources/ui/src/components/Settings/CustomProperty/CustomPropertyEditForm <-> openmetadata-ui/src/main/resources/ui/src/components/Settings/Services/AddIngestion/Steps <-> openmetadata-ui/src/main/resources/ui/src/components/Settings/Services/Ingestion <-> openmetadata-ui/src/main/resources/ui/src/components/Settings/Services/ServiceConnectionDetails <-> openmetadata-ui/src/main/resources/ui/src/components/Settings/Users <-> openmetadata-ui/src/main/resources/ui/src/components/Settings/Users/AdminPermissionDebugger <-> openmetadata-ui/src/main/resources/ui/src/components/Settings/Users/UserProfileIcon <-> openmetadata-ui/src/main/resources/ui/src/components/Sidebar <-> openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsAlert <-> openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider <-> openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsSlider <-> openmetadata-ui/src/main/resources/ui/src/components/Tag/TagSelector <-> openmetadata-ui/src/main/resources/ui/src/components/Tag/TagsContainerV2 <-> openmetadata-ui/src/main/resources/ui/src/components/Tag/TagsViewer <-> openmetadata-ui/src/main/resources/ui/src/components/Visualisations/Chart <-> openmetadata-ui/src/main/resources/ui/src/components/WebAnalytics <-> openmetadata-ui/src/main/resources/ui/src/components/common <-> openmetadata-ui/src/main/resources/ui/src/components/common/AirflowMessageBanner <-> openmetadata-ui/src/main/resources/ui/src/components/common/AnnouncementsWidget <-> openmetadata-ui/src/main/resources/ui/src/components/common/AsyncSelectList <-> openmetadata-ui/src/main/resources/ui/src/components/common/AvatarCarousel <-> openmetadata-ui/src/main/resources/ui/src/components/common/AvatarCarouselItem <-> openmetadata-ui/src/main/resources/ui/src/components/common/BrandImage <-> openmetadata-ui/src/main/resources/ui/src/components/common/CertificationTag <-> openmetadata-ui/src/main/resources/ui/src/components/common/ClassificationTagPicker <-> openmetadata-ui/src/main/resources/ui/src/components/common/CommentComposer <-> openmetadata-ui/src/main/resources/ui/src/components/common/CopyButton <-> openmetadata-ui/src/main/resources/ui/src/components/common/CoverImage <-> openmetadata-ui/src/main/resources/ui/src/components/common/CustomPropertyTable <-> openmetadata-ui/src/main/resources/ui/src/components/common/CustomPropertyTable/CustomPropertiesWidget <-> openmetadata-ui/src/main/resources/ui/src/components/common/CustomPropertyTable/CustomPropertyCard <-> openmetadata-ui/src/main/resources/ui/src/components/common/CustomPropertyTable/CustomPropertyCard/renderers <-> openmetadata-ui/src/main/resources/ui/src/components/common/CustomPropertyTypeBadge <-> openmetadata-ui/src/main/resources/ui/src/components/common/DataProductsSection <-> openmetadata-ui/src/main/resources/ui/src/components/common/DataQualitySection <-> openmetadata-ui/src/main/resources/ui/src/components/common/DatePickerMenu <-> openmetadata-ui/src/main/resources/ui/src/components/common/DateRangeFilter <-> openmetadata-ui/src/main/resources/ui/src/components/common/DateTimeDisplay <-> openmetadata-ui/src/main/resources/ui/src/components/common/DeleteWidget <-> openmetadata-ui/src/main/resources/ui/src/components/common/DescriptionSection <-> openmetadata-ui/src/main/resources/ui/src/components/common/DescriptionSourceBadge <-> openmetadata-ui/src/main/resources/ui/src/components/common/DisplayName <-> openmetadata-ui/src/main/resources/ui/src/components/common/DocumentTitle <-> openmetadata-ui/src/main/resources/ui/src/components/common/DomainFilterChip <-> openmetadata-ui/src/main/resources/ui/src/components/common/DomainLabel <-> openmetadata-ui/src/main/resources/ui/src/components/common/DomainMismatchAlert <-> openmetadata-ui/src/main/resources/ui/src/components/common/DomainScopeControl <-> openmetadata-ui/src/main/resources/ui/src/components/common/DomainSelect <-> openmetadata-ui/src/main/resources/ui/src/components/common/DomainSelectableList <-> openmetadata-ui/src/main/resources/ui/src/components/common/DomainTags <-> openmetadata-ui/src/main/resources/ui/src/components/common/DomainsSection <-> openmetadata-ui/src/main/resources/ui/src/components/common/Draggable <-> openmetadata-ui/src/main/resources/ui/src/components/common/EntityDescription <-> openmetadata-ui/src/main/resources/ui/src/components/common/EntityDescription/EntityAttachmentProvider <-> openmetadata-ui/src/main/resources/ui/src/components/common/EntityDetailsSection <-> openmetadata-ui/src/main/resources/ui/src/components/common/EntityImport/CsvCellPreview <-> openmetadata-ui/src/main/resources/ui/src/components/common/EntityImport/CsvJobsTray <-> openmetadata-ui/src/main/resources/ui/src/components/common/EntityImport/ExpressionCodeCell <-> openmetadata-ui/src/main/resources/ui/src/components/common/EntityPageInfos/AnnouncementDrawer <-> openmetadata-ui/src/main/resources/ui/src/components/common/EntityPageInfos/ManageButton <-> openmetadata-ui/src/main/resources/ui/src/components/common/EntitySummaryDetails <-> openmetadata-ui/src/main/resources/ui/src/components/common/EntityTitleSection <-> openmetadata-ui/src/main/resources/ui/src/components/common/FieldCard <-> openmetadata-ui/src/main/resources/ui/src/components/common/FilterSelectDropdown <-> openmetadata-ui/src/main/resources/ui/src/components/common/FormBuilderV1 <-> openmetadata-ui/src/main/resources/ui/src/components/common/FormBuilderV1/templates <-> openmetadata-ui/src/main/resources/ui/src/components/common/GlossaryTermPicker <-> openmetadata-ui/src/main/resources/ui/src/components/common/GlossaryTermsSection <-> openmetadata-ui/src/main/resources/ui/src/components/common/HeaderBreadcrumb <-> openmetadata-ui/src/main/resources/ui/src/components/common/LimitBanner <-> openmetadata-ui/src/main/resources/ui/src/components/common/LineageSection <-> openmetadata-ui/src/main/resources/ui/src/components/common/LogViewerModal <-> openmetadata-ui/src/main/resources/ui/src/components/common/ManageMenuButton <-> openmetadata-ui/src/main/resources/ui/src/components/common/NextPrevious <-> openmetadata-ui/src/main/resources/ui/src/components/common/OverviewSection <-> openmetadata-ui/src/main/resources/ui/src/components/common/PersonaSelect <-> openmetadata-ui/src/main/resources/ui/src/components/common/PopOverCard <-> openmetadata-ui/src/main/resources/ui/src/components/common/ProfilePicture <-> openmetadata-ui/src/main/resources/ui/src/components/common/QueryBuilder <-> openmetadata-ui/src/main/resources/ui/src/components/common/QueryCount <-> openmetadata-ui/src/main/resources/ui/src/components/common/ResizablePanels <-> openmetadata-ui/src/main/resources/ui/src/components/common/RichTextEditor <-> openmetadata-ui/src/main/resources/ui/src/components/common/SelectableList <-> openmetadata-ui/src/main/resources/ui/src/components/common/ServiceDocPanel <-> openmetadata-ui/src/main/resources/ui/src/components/common/Skeleton/MyData/EntityListSkeleton <-> openmetadata-ui/src/main/resources/ui/src/components/common/Skeleton/SummaryPanelSkeleton <-> openmetadata-ui/src/main/resources/ui/src/components/common/StatusBadge <-> openmetadata-ui/src/main/resources/ui/src/components/common/Table <-> openmetadata-ui/src/main/resources/ui/src/components/common/TableDataCardV2 <-> openmetadata-ui/src/main/resources/ui/src/components/common/TabsLabel <-> openmetadata-ui/src/main/resources/ui/src/components/common/TagSuggestion <-> openmetadata-ui/src/main/resources/ui/src/components/common/TagsSection <-> openmetadata-ui/src/main/resources/ui/src/components/common/TestConnection <-> openmetadata-ui/src/main/resources/ui/src/components/common/TierCard <-> openmetadata-ui/src/main/resources/ui/src/components/common/TierSection <-> openmetadata-ui/src/main/resources/ui/src/components/common/TitleBreadcrumb <-> openmetadata-ui/src/main/resources/ui/src/components/common/UserTag <-> openmetadata-ui/src/main/resources/ui/src/components/common/UserTeamSelectableList <-> openmetadata-ui/src/main/resources/ui/src/components/common/atoms/actions <-> openmetadata-ui/src/main/resources/ui/src/components/common/atoms/domain/ui <-> openmetadata-ui/src/main/resources/ui/src/components/common/atoms/drawer <-> openmetadata-ui/src/main/resources/ui/src/components/common/atoms/drawer/formHint <-> openmetadata-ui/src/main/resources/ui/src/components/common/atoms/filters <-> openmetadata-ui/src/main/resources/ui/src/components/common/atoms/navigation <-> openmetadata-ui/src/main/resources/ui/src/components/discovery/context-center <-> openmetadata-ui/src/main/resources/ui/src/components/discovery/entity <-> openmetadata-ui/src/main/resources/ui/src/components/discovery/explore <-> openmetadata-ui/src/main/resources/ui/src/components/discovery/explore/ExploreHeader <-> openmetadata-ui/src/main/resources/ui/src/components/discovery/home <-> openmetadata-ui/src/main/resources/ui/src/components/discovery/lineage <-> openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space <-> openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/AIUserMenu <-> openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/InboxIconButton <-> openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/InboxPage <-> openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/InboxPage/components <-> openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/InboxPage/tabs <-> openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/components <-> openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/customProperties <-> openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/access-control <-> openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/applications <-> openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/custom-properties <-> openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/governance <-> openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/members <-> openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/personas <-> openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/UserAssets <-> openmetadata-ui/src/main/resources/ui/src/components/governance/govern <-> openmetadata-ui/src/main/resources/ui/src/components/governance/marketplace <-> openmetadata-ui/src/main/resources/ui/src/components/integration <-> openmetadata-ui/src/main/resources/ui/src/components/integration/ConnectionServiceDetailsPage <-> openmetadata-ui/src/main/resources/ui/src/components/integration/ConnectionsPage <-> openmetadata-ui/src/main/resources/ui/src/components/observability/ObservabilityModule <-> openmetadata-ui/src/main/resources/ui/src/components/observability/TestCaseDetail/RunTestCaseButton <-> openmetadata-ui/src/main/resources/ui/src/components/observability/profiler/ExecutionSource <-> openmetadata-ui/src/main/resources/ui/src/components/platform/ai-shell <-> openmetadata-ui/src/main/resources/ui/src/components/platform/ai-shell/PermissionedLiveRoute <-> openmetadata-ui/src/main/resources/ui/src/components/platform/ai-shell/Sidebar <-> openmetadata-ui/src/main/resources/ui/src/components/platform/ai-shell/state <-> openmetadata-ui/src/main/resources/ui/src/components/platform/persona/PersonaLandingRedirect <-> openmetadata-ui/src/main/resources/ui/src/components/platform/settings/SettingsSourceBanner <-> openmetadata-ui/src/main/resources/ui/src/components/platform/settings/mcp/McpClientsTable <-> openmetadata-ui/src/main/resources/ui/src/constants <-> openmetadata-ui/src/main/resources/ui/src/context/AirflowStatusProvider <-> openmetadata-ui/src/main/resources/ui/src/context/AsyncDeleteProvider <-> openmetadata-ui/src/main/resources/ui/src/context/LimitsProvider <-> openmetadata-ui/src/main/resources/ui/src/context/PermissionProvider <-> openmetadata-ui/src/main/resources/ui/src/context/RuleEnforcementProvider <-> openmetadata-ui/src/main/resources/ui/src/context/UntitledUIThemeProvider <-> openmetadata-ui/src/main/resources/ui/src/context/WebSocketProvider <-> openmetadata-ui/src/main/resources/ui/src/contexts <-> openmetadata-ui/src/main/resources/ui/src/hoc <-> openmetadata-ui/src/main/resources/ui/src/hooks <-> openmetadata-ui/src/main/resources/ui/src/hooks/currentUserStore <-> openmetadata-ui/src/main/resources/ui/src/hooks/discovery/personal-space <-> openmetadata-ui/src/main/resources/ui/src/hooks/governance/domain <-> openmetadata-ui/src/main/resources/ui/src/hooks/observability/data-quality <-> openmetadata-ui/src/main/resources/ui/src/hooks/paging <-> openmetadata-ui/src/main/resources/ui/src/hooks/platform <-> openmetadata-ui/src/main/resources/ui/src/hooks/popover <-> openmetadata-ui/src/main/resources/ui/src/hooks/useCustomLocation <-> openmetadata-ui/src/main/resources/ui/src/hooks/useEntityPermissions <-> openmetadata-ui/src/main/resources/ui/src/hooks/user-profile <-> openmetadata-ui/src/main/resources/ui/src/pages/DataQuality <-> openmetadata-ui/src/main/resources/ui/src/pages/GlossaryTermRelationSettings <-> openmetadata-ui/src/main/resources/ui/src/pages/IncidentManager <-> openmetadata-ui/src/main/resources/ui/src/pages/IncidentManager/IncidentManagerDetailPage <-> openmetadata-ui/src/main/resources/ui/src/pages/IntakeForms <-> openmetadata-ui/src/main/resources/ui/src/pages/LoginPage <-> openmetadata-ui/src/main/resources/ui/src/pages/ProfilerConfigurationPage <-> openmetadata-ui/src/main/resources/ui/src/pages/ServiceDetailsPage <-> openmetadata-ui/src/main/resources/ui/src/pages/TableDetailsPageV1/PartitionedKeys <-> openmetadata-ui/src/main/resources/ui/src/pages/TableDetailsPageV1/Sharding <-> openmetadata-ui/src/main/resources/ui/src/pages/TasksPage/EntityTasks <-> openmetadata-ui/src/main/resources/ui/src/pages/TasksPage/shared <-> openmetadata-ui/src/main/resources/ui/src/rest <-> openmetadata-ui/src/main/resources/ui/src/rest/queries <-> openmetadata-ui/src/main/resources/ui/src/services <-> openmetadata-ui/src/main/resources/ui/src/utils <-> openmetadata-ui/src/main/resources/ui/src/utils/APICollection <-> openmetadata-ui/src/main/resources/ui/src/utils/APIEndpoints <-> openmetadata-ui/src/main/resources/ui/src/utils/Alerts <-> openmetadata-ui/src/main/resources/ui/src/utils/Assets <-> openmetadata-ui/src/main/resources/ui/src/utils/CSV <-> openmetadata-ui/src/main/resources/ui/src/utils/CommonWidget <-> openmetadata-ui/src/main/resources/ui/src/utils/CustomizeDetailPage <-> openmetadata-ui/src/main/resources/ui/src/utils/CustomizeGlossaryTerm <-> openmetadata-ui/src/main/resources/ui/src/utils/CustomizePage <-> openmetadata-ui/src/main/resources/ui/src/utils/DataContract <-> openmetadata-ui/src/main/resources/ui/src/utils/DataMarketplace <-> openmetadata-ui/src/main/resources/ui/src/utils/DataProduct <-> openmetadata-ui/src/main/resources/ui/src/utils/DataQuality <-> openmetadata-ui/src/main/resources/ui/src/utils/Database <-> openmetadata-ui/src/main/resources/ui/src/utils/DeleteWidget <-> openmetadata-ui/src/main/resources/ui/src/utils/Domain <-> openmetadata-ui/src/main/resources/ui/src/utils/EntityBulkEdit <-> openmetadata-ui/src/main/resources/ui/src/utils/Export <-> openmetadata-ui/src/main/resources/ui/src/utils/GlossaryTerm <-> openmetadata-ui/src/main/resources/ui/src/utils/IngestionLogs <-> openmetadata-ui/src/main/resources/ui/src/utils/Lineage <-> openmetadata-ui/src/main/resources/ui/src/utils/Lineage/Layout <-> openmetadata-ui/src/main/resources/ui/src/utils/Lineage/handlers <-> openmetadata-ui/src/main/resources/ui/src/utils/MetricEntityUtils <-> openmetadata-ui/src/main/resources/ui/src/utils/MlModel <-> openmetadata-ui/src/main/resources/ui/src/utils/Persona <-> openmetadata-ui/src/main/resources/ui/src/utils/Query <-> openmetadata-ui/src/main/resources/ui/src/utils/date-time <-> openmetadata-ui/src/main/resources/ui/src/utils/platform <-> openmetadata-ui/src/main/resources/ui/src/utils/queryBuilder <-> openmetadata-ui/src/main/resources/ui/src/utils/queryBuilderWidgets <-> openmetadata-ui/src/main/resources/ui/src/utils/tasks",
+   "title": "368 modules import each other; 610 imports go against the layers",
+   "at": "openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedCardV2/FeedCardFooter/FeedCardFooterNew.tsx",
+   "notes": [
+    "upward import: openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedCardV2/FeedCardFooter/FeedCardFooterNew.tsx -> openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedCardV2/FeedCardReplyButton/FeedCardReplyButton.tsx",
+    "upward import: openmetadata-ui/src/main/resources/ui/src/components/Alerts/AlertPendingEvents/AlertPendingEvents.tsx -> openmetadata-ui/src/main/resources/ui/src/utils/Alerts/AlertsUtilPure.ts",
+    "upward import: openmetadata-ui/src/main/resources/ui/src/components/AppRouter/withActivityFeed.tsx -> openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedProvider/ActivityFeedProvider.tsx",
+    "upward import: openmetadata-ui/src/main/resources/ui/src/components/AppRouter/DomainRouter.tsx -> openmetadata-ui/src/main/resources/ui/src/components/Domain/DomainDetailPage/DomainDetailPage.component.tsx",
+    "upward import: openmetadata-ui/src/main/resources/ui/src/components/AppRouter/DomainRouter.tsx -> openmetadata-ui/src/main/resources/ui/src/components/DomainListing/DomainListPage.tsx",
+    "upward import: openmetadata-ui/src/main/resources/ui/src/components/AppRouter/AuthenticatedApp.tsx -> openmetadata-ui/src/main/resources/ui/src/context/AsyncDeleteProvider/AsyncDeleteProvider.tsx",
+    "upward import: openmetadata-ui/src/main/resources/ui/src/components/AppRouter/AuthenticatedApp.tsx -> openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityExportModalProvider/EntityExportModalProvider.component.tsx",
+    "upward import: openmetadata-ui/src/main/resources/ui/src/components/AppRouter/AuthenticatedApp.tsx -> openmetadata-ui/src/main/resources/ui/src/components/platform/persona/PersonaLandingRedirect/PersonaLandingRedirect.tsx",
+    "upward import: openmetadata-ui/src/main/resources/ui/src/components/AppRouter/AuthenticatedApp.tsx -> openmetadata-ui/src/main/resources/ui/src/components/ProductTour/ProductTour.tsx",
+    "upward import: openmetadata-ui/src/main/resources/ui/src/components/AppRouter/AuthenticatedRoutes.tsx -> openmetadata-ui/src/main/resources/ui/src/components/AppContainer/AppContainer.tsx",
+    "upward import: openmetadata-ui/src/main/resources/ui/src/components/Auth/AuthProviders/AuthProvider.tsx -> openmetadata-ui/src/main/resources/ui/src/components/Auth/AppAuthenticators/LazyAuthenticators.tsx",
+    "upward import: openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/BlockEditor.tsx -> openmetadata-ui/src/main/resources/ui/src/components/common/EntityDescription/EntityAttachmentProvider/EntityAttachmentProvider.tsx"
+   ],
+   "body": [
+    "layers, lowest first: openmetadata-ui/src/main/resources/ui/src/utils ◀ openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/Shared/FeedFieldPath ◀ openmetadata-ui/src/main/resources/ui/src/components/DataAssets/DomainAssetDryRunModal ◀ openmetadata-ui/src/main/resources/ui/src/components/DataProducts/DataProductsSelectList ◀ openmetadata-ui/src/main/resources/ui/src/components/DataQuality/SummaryPannel ◀ openmetadata-ui/src/main/resources/ui/src/components/Database/Profiler/TableProfiler/ProfilerProgressWidget ◀ openmetadata-ui/src/main/resources/ui/src/components/Modals/ProfileEditModal ◀ openmetadata-ui/src/main/resources/ui/src/components/Settings/Services/ServiceConnectionDetails ◀ openmetadata-ui/src/main/resources/ui/src/components/Tag/TagSelector ◀ openmetadata-ui/src/main/resources/ui/src/components/common ◀ openmetadata-ui/src/main/resources/ui/src/components/common/CertificationTag ◀ openmetadata-ui/src/main/resources/ui/src/components/common/ClassificationTagPicker ◀ openmetadata-ui/src/main/resources/ui/src/components/common/CustomPropertyTypeBadge ◀ openmetadata-ui/src/main/resources/ui/src/components/common/EntityDetailsSection ◀ openmetadata-ui/src/main/resources/ui/src/components/common/FormBuilderV1 ◀ openmetadata-ui/src/main/resources/ui/src/components/common/Skeleton/MyData/EntityListSkeleton ◀ openmetadata-ui/src/main/resources/ui/src/components/MyData/Widgets/Common/WidgetWrapper ◀ openmetadata-ui/src/main/resources/ui/src/components/common/Skeleton/SummaryPanelSkeleton ◀ openmetadata-ui/src/main/resources/ui/src/components/common/TabsLabel ◀ openmetadata-ui/src/main/resources/ui/src/components/common/atoms/drawer ◀ openmetadata-ui/src/main/resources/ui/src/hooks/useCustomLocation ◀ openmetadata-ui/src/main/resources/ui/src/constants ◀ openmetadata-ui/src/main/resources/ui/src/components/Database/RetentionPeriod ◀ openmetadata-ui/src/main/resources/ui/src/components/Modals/EntityNameModal ◀ openmetadata-ui/src/main/resources/ui/src/components/Tag/TagsViewer ◀ openmetadata-ui/src/main/resources/ui/src/components/common/AsyncSelectList ◀ openmetadata-ui/src/main/resources/ui/src/components/common/DataQualitySection ◀ openmetadata-ui/src/main/resources/ui/src/components/common/DocumentTitle ◀ openmetadata-ui/src/main/resources/ui/src/components/PageLayoutV1 ◀ openmetadata-ui/src/main/resources/ui/src/components/common/Draggable ◀ openmetadata-ui/src/main/resources/ui/src/components/common/EntityImport/CsvCellPreview ◀ openmetadata-ui/src/main/resources/ui/src/components/common/FilterSelectDropdown ◀ openmetadata-ui/src/main/resources/ui/src/components/common/HeaderBreadcrumb ◀ openmetadata-ui/src/main/resources/ui/src/components/common/NextPrevious ◀ openmetadata-ui/src/main/resources/ui/src/components/common/OverviewSection ◀ openmetadata-ui/src/main/resources/ui/src/components/common/StatusBadge ◀ openmetadata-ui/src/main/resources/ui/src/components/common/TitleBreadcrumb ◀ openmetadata-ui/src/main/resources/ui/src/pages/TasksPage/EntityTasks ◀ openmetadata-ui/src/main/resources/ui/src/utils/CustomizeDetailPage ◀ openmetadata-ui/src/main/resources/ui/src/utils/Export ◀ openmetadata-ui/src/main/resources/ui/src/utils/platform ◀ openmetadata-ui/src/main/resources/ui/src/rest ◀ openmetadata-ui/src/main/resources/ui/src/components/AppBar ◀ openmetadata-ui/src/main/resources/ui/src/components/Certification ◀ openmetadata-ui/src/main/resources/ui/src/components/DataAssets/DataAssetSelectList ◀ openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddToBundleSuiteModal ◀ openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityLineage/AppPipelineModel ◀ openmetadata-ui/src/main/resources/ui/src/components/Modals/AnnouncementModal ◀ openmetadata-ui/src/main/resources/ui/src/components/Modals/StopScheduleRun ◀ openmetadata-ui/src/main/resources/ui/src/components/common/EntityTitleSection ◀ openmetadata-ui/src/main/resources/ui/src/components/common/GlossaryTermPicker ◀ openmetadata-ui/src/main/resources/ui/src/components/common/LineageSection ◀ openmetadata-ui/src/main/resources/ui/src/components/common/PersonaSelect ◀ openmetadata-ui/src/main/resources/ui/src/components/common/TagSuggestion ◀ openmetadata-ui/src/main/resources/ui/src/components/common/atoms/actions ◀ openmetadata-ui/src/main/resources/ui/src/components/platform/settings/SettingsSourceBanner ◀ openmetadata-ui/src/main/resources/ui/src/context/LimitsProvider ◀ openmetadata-ui/src/main/resources/ui/src/components/common/LimitBanner ◀ openmetadata-ui/src/main/resources/ui/src/components/common/ManageMenuButton ◀ openmetadata-ui/src/main/resources/ui/src/context/RuleEnforcementProvider ◀ openmetadata-ui/src/main/resources/ui/src/hooks/currentUserStore ◀ openmetadata-ui/src/main/resources/ui/src/hooks/observability/data-quality ◀ openmetadata-ui/src/main/resources/ui/src/hooks/paging ◀ openmetadata-ui/src/main/resources/ui/src/hooks/popover ◀ openmetadata-ui/src/main/resources/ui/src/hooks/useEntityPermissions ◀ openmetadata-ui/src/main/resources/ui/src/hooks/discovery/personal-space ◀ openmetadata-ui/src/main/resources/ui/src/hooks/user-profile ◀ openmetadata-ui/src/main/resources/ui/src/services ◀ openmetadata-ui/src/main/resources/ui/src/utils/Assets ◀ openmetadata-ui/src/main/resources/ui/src/utils/DeleteWidget ◀ openmetadata-ui/src/main/resources/ui/src/utils/tasks ◀ openmetadata-ui/src/main/resources/ui/src/hooks ◀ openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/Reactions ◀ openmetadata-ui/src/main/resources/ui/src/components/AppModeSwitcher ◀ openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/Extensions/image ◀ openmetadata-ui/src/main/resources/ui/src/components/DataMarketplace/MarketplaceSearchResults ◀ openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityLineage/LineageControlButtons ◀ openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityLineage/LineageLayers ◀ openmetadata-ui/src/main/resources/ui/src/components/GlobalSearchBar ◀ openmetadata-ui/src/main/resources/ui/src/components/Glossary/GlossaryTermBadges ◀ openmetadata-ui/src/main/resources/ui/src/components/MyData/GithubStarCard ◀ openmetadata-ui/src/main/resources/ui/src/components/PendingChanges ◀ openmetadata-ui/src/main/resources/ui/src/components/WebAnalytics ◀ openmetadata-ui/src/main/resources/ui/src/components/common/CopyButton ◀ openmetadata-ui/src/main/resources/ui/src/components/Database/SchemaEditor ◀ openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityHeaderTitle ◀ openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityHeader ◀ openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityPageTitle ◀ openmetadata-ui/src/main/resources/ui/src/components/common/CoverImage ◀ openmetadata-ui/src/main/resources/ui/src/components/common/DomainFilterChip ◀ openmetadata-ui/src/main/resources/ui/src/components/common/DomainMismatchAlert ◀ openmetadata-ui/src/main/resources/ui/src/components/common/EntityImport/ExpressionCodeCell ◀ openmetadata-ui/src/main/resources/ui/src/components/common/GlossaryTermsSection ◀ openmetadata-ui/src/main/resources/ui/src/components/common/LogViewerModal ◀ openmetadata-ui/src/main/resources/ui/src/components/common/SelectableList ◀ openmetadata-ui/src/main/resources/ui/src/components/common/TagsSection ◀ openmetadata-ui/src/main/resources/ui/src/components/common/UserTeamSelectableList ◀ openmetadata-ui/src/main/resources/ui/src/components/discovery/explore/ExploreHeader ◀ openmetadata-ui/src/main/resources/ui/src/context/AirflowStatusProvider ◀ openmetadata-ui/src/main/resources/ui/src/context/PermissionProvider ◀ openmetadata-ui/src/main/resources/ui/src/components/DataQuality/IncidentManager/Severity ◀ openmetadata-ui/src/main/resources/ui/src/components/Settings/Applications/ApplicationsProvider ◀ openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsProvider ◀ openmetadata-ui/src/main/resources/ui/src/components/common/ProfilePicture ◀ openmetadata-ui/src/main/resources/ui/src/components/DataAssets/DataAssetAsyncSelectList ◀ openmetadata-ui/src/main/resources/ui/src/components/Entity/Task/TaskReviewVotes ◀ openmetadata-ui/src/main/resources/ui/src/components/common/EntitySummaryDetails ◀ openmetadata-ui/src/main/resources/ui/src/components/common/UserTag ◀ openmetadata-ui/src/main/resources/ui/src/components/observability/TestCaseDetail/RunTestCaseButton ◀ openmetadata-ui/src/main/resources/ui/src/components/DataQuality/IncidentManager/RunExecutionError ◀ openmetadata-ui/src/main/resources/ui/src/context/UntitledUIThemeProvider ◀ openmetadata-ui/src/main/resources/ui/src/components/common/BrandImage ◀ openmetadata-ui/src/main/resources/ui/src/components/Sidebar ◀ openmetadata-ui/src/main/resources/ui/src/context/WebSocketProvider ◀ openmetadata-ui/src/main/resources/ui/src/components/common/EntityImport/CsvJobsTray ◀ openmetadata-ui/src/main/resources/ui/src/contexts ◀ openmetadata-ui/src/main/resources/ui/src/hoc ◀ openmetadata-ui/src/main/resources/ui/src/utils/IngestionLogs ◀ openmetadata-ui/src/main/resources/ui/src/utils/Lineage/Layout ◀ openmetadata-ui/src/main/resources/ui/src/utils/date-time ◀ openmetadata-ui/src/main/resources/ui/src/components/Modals/WhatsNewModal/WhatsNewAlert ◀ openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/utils ◀ openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/hooks ◀ openmetadata-ui/src/main/resources/ui/src/components/Settings/Services/AddIngestion/Steps ◀ openmetadata-ui/src/main/resources/ui/src/components/common/DatePickerMenu ◀ openmetadata-ui/src/main/resources/ui/src/components/AuditLog ◀ openmetadata-ui/src/main/resources/ui/src/components/common/DateRangeFilter ◀ openmetadata-ui/src/main/resources/ui/src/components/common/DateTimeDisplay ◀ openmetadata-ui/src/main/resources/ui/src/components/observability/profiler/ExecutionSource ◀ openmetadata-ui/src/main/resources/ui/src/components/platform/settings/mcp/McpClientsTable ◀ openmetadata-ui/src/main/resources/ui/src/components/common/RichTextEditor ◀ openmetadata-ui/src/main/resources/ui/src/components/Database/TableDataCardBody ◀ openmetadata-ui/src/main/resources/ui/src/components/Learning/ResourcePlayer ◀ openmetadata-ui/src/main/resources/ui/src/components/Settings/CustomProperty/CustomPropertyEditForm ◀ openmetadata-ui/src/main/resources/ui/src/components/common/AirflowMessageBanner ◀ openmetadata-ui/src/main/resources/ui/src/components/common/TableDataCardV2 ◀ openmetadata-ui/src/main/resources/ui/src/components/common/TierCard ◀ openmetadata-ui/src/main/resources/ui/src/components/common/TierSection ◀ openmetadata-ui/src/main/resources/ui/src/components/common/atoms/drawer/formHint ◀ openmetadata-ui/src/main/resources/ui/src/components/AppRouter ◀ openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedEditor ◀ openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedProvider ◀ openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/Shared ◀ openmetadata-ui/src/main/resources/ui/src/components/Layout/CarouselLayout ◀ openmetadata-ui/src/main/resources/ui/src/components/Learning/LearningIcon ◀ openmetadata-ui/src/main/resources/ui/src/components/Modals/SchemaModal ◀ openmetadata-ui/src/main/resources/ui/src/components/PageHeader ◀ openmetadata-ui/src/main/resources/ui/src/components/ProductTour ◀ openmetadata-ui/src/main/resources/ui/src/components/common/CommentComposer ◀ openmetadata-ui/src/main/resources/ui/src/components/common/CustomPropertyTable/CustomPropertyCard/renderers ◀ openmetadata-ui/src/main/resources/ui/src/components/common/PopOverCard ◀ openmetadata-ui/src/main/resources/ui/src/components/Announcement ◀ openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityVersionTimeLine ◀ openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsAlert ◀ openmetadata-ui/src/main/resources/ui/src/components/common/AnnouncementsWidget ◀ openmetadata-ui/src/main/resources/ui/src/components/common/DescriptionSourceBadge ◀ openmetadata-ui/src/main/resources/ui/src/components/common/EntityPageInfos/AnnouncementDrawer ◀ openmetadata-ui/src/main/resources/ui/src/components/common/ResizablePanels ◀ openmetadata-ui/src/main/resources/ui/src/components/common/ServiceDocPanel ◀ openmetadata-ui/src/main/resources/ui/src/components/common/atoms/navigation ◀ openmetadata-ui/src/main/resources/ui/src/components/DataMarketplace/MarketplaceSearchInput ◀ openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space ◀ openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/InboxPage/components ◀ openmetadata-ui/src/main/resources/ui/src/pages/IntakeForms ◀ openmetadata-ui/src/main/resources/ui/src/components/Entity/Task/MetadataCompletionTask ◀ openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/InboxPage ◀ openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedCard/FeedCardBody ◀ openmetadata-ui/src/main/resources/ui/src/utils/CommonWidget ◀ openmetadata-ui/src/main/resources/ui/src/utils/DataQuality ◀ openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddTestCaseList ◀ openmetadata-ui/src/main/resources/ui/src/components/DataQuality/BundleSuiteForm ◀ openmetadata-ui/src/main/resources/ui/src/components/DataQuality/ChartWidgets/StatusCardWidget ◀ openmetadata-ui/src/main/resources/ui/src/components/Database/Profiler/TestSummaryCustomTooltip ◀ openmetadata-ui/src/main/resources/ui/src/components/Visualisations/Chart ◀ openmetadata-ui/src/main/resources/ui/src/components/DataQuality/ChartWidgets/EntityHealthStatusPieChartWidget ◀ openmetadata-ui/src/main/resources/ui/src/components/DataQuality/ChartWidgets/IncidentTimeChartWidget ◀ openmetadata-ui/src/main/resources/ui/src/components/DataQuality/ChartWidgets/IncidentTypeAreaChartWidget ◀ openmetadata-ui/src/main/resources/ui/src/components/DataQuality/ChartWidgets/TestCaseStatusAreaChartWidget ◀ openmetadata-ui/src/main/resources/ui/src/components/DataQuality/ChartWidgets/TestCaseStatusPieChartWidget ◀ openmetadata-ui/src/main/resources/ui/src/components/Customization/GenericProvider ◀ openmetadata-ui/src/main/resources/ui/src/components/DataAssets/CommonWidgets ◀ openmetadata-ui/src/main/resources/ui/src/components/OntologyExplorer ◀ openmetadata-ui/src/main/resources/ui/src/components/Tag/TagsContainerV2 ◀ openmetadata-ui/src/main/resources/ui/src/components/Database/TableTags ◀ openmetadata-ui/src/main/resources/ui/src/components/common/CustomPropertyTable ◀ openmetadata-ui/src/main/resources/ui/src/components/common/Table ◀ openmetadata-ui/src/main/resources/ui/src/components/Settings/Applications/AppLiveIndexing ◀ openmetadata-ui/src/main/resources/ui/src/components/Settings/Applications/AppLogsViewer ◀ openmetadata-ui/src/main/resources/ui/src/components/integration/ConnectionsPage ◀ openmetadata-ui/src/main/resources/ui/src/pages/TableDetailsPageV1/PartitionedKeys ◀ openmetadata-ui/src/main/resources/ui/src/components/common/CustomPropertyTable/CustomPropertyCard ◀ openmetadata-ui/src/main/resources/ui/src/components/Settings/CustomProperty ◀ openmetadata-ui/src/main/resources/ui/src/components/common/CustomPropertyTable/CustomPropertiesWidget ◀ openmetadata-ui/src/main/resources/ui/src/components/MyData/Widgets/Common/TopicWidget ◀ openmetadata-ui/src/main/resources/ui/src/components/MyData/Widgets/PlatformHealthWidget ◀ openmetadata-ui/src/main/resources/ui/src/rest/queries ◀ openmetadata-ui/src/main/resources/ui/src/hooks/governance/domain ◀ openmetadata-ui/src/main/resources/ui/src/components/DataProducts/DataProductsContainer ◀ openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityRightPanel ◀ openmetadata-ui/src/main/resources/ui/src/components/common/DataProductsSection ◀ openmetadata-ui/src/main/resources/ui/src/components/common/DomainSelect ◀ openmetadata-ui/src/main/resources/ui/src/components/common/DomainSelectableList ◀ openmetadata-ui/src/main/resources/ui/src/components/common/DomainTags ◀ openmetadata-ui/src/main/resources/ui/src/components/common/DomainLabel ◀ openmetadata-ui/src/main/resources/ui/src/components/common/DomainsSection ◀ openmetadata-ui/src/main/resources/ui/src/utils/GlossaryTerm ◀ openmetadata-ui/src/main/resources/ui/src/components/Glossary/GlossaryTerms/tabs/WorkFlowTab ◀ openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityStatusBadge ◀ openmetadata-ui/src/main/resources/ui/src/components/ExploreV1/ExploreSearchCard ◀ openmetadata-ui/src/main/resources/ui/src/pages/TasksPage/shared ◀ openmetadata-ui/src/main/resources/ui/src/components/DataQuality/TestCaseStatusModal ◀ openmetadata-ui/src/main/resources/ui/src/components/DataQuality/IncidentManager/TestCaseStatus ◀ openmetadata-ui/src/main/resources/ui/src/components/IncidentManager ◀ openmetadata-ui/src/main/resources/ui/src/pages/IncidentManager ◀ openmetadata-ui/src/main/resources/ui/src/utils/CustomizeGlossaryTerm ◀ openmetadata-ui/src/main/resources/ui/src/components/Auth/AuthProviders ◀ openmetadata-ui/src/main/resources/ui/src/pages/LoginPage ◀ openmetadata-ui/src/main/resources/ui/src/components/Auth/AppAuthenticators ◀ openmetadata-ui/src/main/resources/ui/src/components/common/DeleteWidget ◀ openmetadata-ui/src/main/resources/ui/src/context/AsyncDeleteProvider ◀ openmetadata-ui/src/main/resources/ui/src/components/common/EntityPageInfos/ManageButton ◀ openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/components ◀ openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/custom-properties ◀ openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/customProperties ◀ openmetadata-ui/src/main/resources/ui/src/utils/CustomizePage ◀ openmetadata-ui/src/main/resources/ui/src/components/Customization/GenericTab ◀ openmetadata-ui/src/main/resources/ui/src/hooks/platform ◀ openmetadata-ui/src/main/resources/ui/src/utils/DataMarketplace ◀ openmetadata-ui/src/main/resources/ui/src/utils/DataProduct ◀ openmetadata-ui/src/main/resources/ui/src/utils/Domain ◀ openmetadata-ui/src/main/resources/ui/src/utils/MlModel ◀ openmetadata-ui/src/main/resources/ui/src/pages/DataQuality ◀ openmetadata-ui/src/main/resources/ui/src/components/DataQuality/ChartWidgets/DataAssetsCoveragePieChartWidget ◀ openmetadata-ui/src/main/resources/ui/src/components/DataQuality/ChartWidgets/StatusByDimensionCardWidget ◀ openmetadata-ui/src/main/resources/ui/src/components/DataQuality/DataQualityDashboard ◀ openmetadata-ui/src/main/resources/ui/src/components/DataQuality/TestSuite/TestSuiteList ◀ openmetadata-ui/src/main/resources/ui/src/utils/EntityBulkEdit ◀ openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityExportModalProvider ◀ openmetadata-ui/src/main/resources/ui/src/utils/queryBuilder ◀ openmetadata-ui/src/main/resources/ui/src/components/Explore/AdvanceSearchProvider ◀ openmetadata-ui/src/main/resources/ui/src/components/common/QueryBuilder ◀ openmetadata-ui/src/main/resources/ui/src/components/Explore ◀ openmetadata-ui/src/main/resources/ui/src/utils/queryBuilderWidgets ◀ openmetadata-ui/src/main/resources/ui/src/utils/DataContract ◀ openmetadata-ui/src/main/resources/ui/src/components/DataContract/ContractLatestResultBadge ◀ openmetadata-ui/src/main/resources/ui/src/components/Database/Profiler/TestSummary ◀ openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedCardNew ◀ openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedPanel ◀ openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/TaskFeedCard ◀ openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedList ◀ openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedTab ◀ openmetadata-ui/src/main/resources/ui/src/components/DataAssets/DataAssetsHeader ◀ openmetadata-ui/src/main/resources/ui/src/components/NotificationBox ◀ openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/InboxPage/tabs ◀ openmetadata-ui/src/main/resources/ui/src/utils/MetricEntityUtils ◀ openmetadata-ui/src/main/resources/ui/src/components/Glossary/GlossaryTerms/tabs ◀ openmetadata-ui/src/main/resources/ui/src/utils/Lineage ◀ openmetadata-ui/src/main/resources/ui/src/components/DataQuality/IncidentManager/IncidentManagerPageHeader ◀ openmetadata-ui/src/main/resources/ui/src/components/DataQuality/IncidentManager/RunDetailsCard ◀ openmetadata-ui/src/main/resources/ui/src/components/Lineage/Lineage ◀ openmetadata-ui/src/main/resources/ui/src/pages/IncidentManager/IncidentManagerDetailPage ◀ openmetadata-ui/src/main/resources/ui/src/components/DataQuality/AddDataQualityTest/components ◀ openmetadata-ui/src/main/resources/ui/src/utils/Lineage/handlers ◀ openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedCardV2/FeedCardFooter ◀ openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityFeedCardV2/FeedCardReplyButton ◀ openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityLineage ◀ openmetadata-ui/src/main/resources/ui/src/components/Lineage/Edges/CanvasLayerWrapper ◀ openmetadata-ui/src/main/resources/ui/src/components/Lineage/LineageMap ◀ openmetadata-ui/src/main/resources/ui/src/components/LineageTable ◀ openmetadata-ui/src/main/resources/ui/src/components/Explore/EntitySummaryPanel ◀ openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/UserAssets ◀ openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/components ◀ openmetadata-ui/src/main/resources/ui/src/components/Settings/Services/Ingestion ◀ openmetadata-ui/src/main/resources/ui/src/components/Settings/Applications/AppLogo ◀ openmetadata-ui/src/main/resources/ui/src/components/Settings/Applications/AppRunsHistory ◀ openmetadata-ui/src/main/resources/ui/src/components/Settings/Users ◀ openmetadata-ui/src/main/resources/ui/src/components/MyData/Widgets/MyTasksWidget ◀ openmetadata-ui/src/main/resources/ui/src/components/ProfileCard ◀ openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/members ◀ openmetadata-ui/src/main/resources/ui/src/components/Alerts/AlertPendingEvents ◀ openmetadata-ui/src/main/resources/ui/src/utils/Alerts ◀ openmetadata-ui/src/main/resources/ui/src/components/BlockEditor ◀ openmetadata-ui/src/main/resources/ui/src/components/common/EntityDescription/EntityAttachmentProvider ◀ openmetadata-ui/src/main/resources/ui/src/components/Modals/ModalWithCustomProperty ◀ openmetadata-ui/src/main/resources/ui/src/utils/CSV ◀ openmetadata-ui/src/main/resources/ui/src/components/Settings/Applications/AppDetails ◀ openmetadata-ui/src/main/resources/ui/src/components/Settings/Applications/AppSchedule ◀ openmetadata-ui/src/main/resources/ui/src/components/Settings/Applications/MarketPlaceAppDetails ◀ openmetadata-ui/src/main/resources/ui/src/components/Settings/Applications/McpApplicationConfiguration ◀ openmetadata-ui/src/main/resources/ui/src/components/Settings/Users/AdminPermissionDebugger ◀ openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/access-control ◀ openmetadata-ui/src/main/resources/ui/src/components/common/DescriptionSection ◀ openmetadata-ui/src/main/resources/ui/src/components/DataAssetSummaryPanelV1 ◀ openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityInfoDrawer ◀ openmetadata-ui/src/main/resources/ui/src/components/Lineage/LineageOverlays ◀ openmetadata-ui/src/main/resources/ui/src/components/Database/Profiler/DataQualityTab ◀ openmetadata-ui/src/main/resources/ui/src/components/DataQuality/TestCases ◀ openmetadata-ui/src/main/resources/ui/src/utils/Database ◀ openmetadata-ui/src/main/resources/ui/src/utils/APIEndpoints ◀ openmetadata-ui/src/main/resources/ui/src/utils/APICollection ◀ openmetadata-ui/src/main/resources/ui/src/components/ActivityFeed/ActivityThreadPanel ◀ openmetadata-ui/src/main/resources/ui/src/components/platform/persona/PersonaLandingRedirect ◀ openmetadata-ui/src/main/resources/ui/src/components/common/atoms/filters ◀ openmetadata-ui/src/main/resources/ui/src/components/Entity/Voting ◀ openmetadata-ui/src/main/resources/ui/src/components/Domain/AddDomainForm ◀ openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetsSelectionModal ◀ openmetadata-ui/src/main/resources/ui/src/components/Domain/DomainDetails ◀ openmetadata-ui/src/main/resources/ui/src/components/DomainListing/components ◀ openmetadata-ui/src/main/resources/ui/src/components/common/atoms/domain/ui ◀ openmetadata-ui/src/main/resources/ui/src/components/Settings/Users/UserProfileIcon ◀ openmetadata-ui/src/main/resources/ui/src/components/NavBar ◀ openmetadata-ui/src/main/resources/ui/src/components/MyData/LeftSidebar ◀ openmetadata-ui/src/main/resources/ui/src/components/DomainListing ◀ openmetadata-ui/src/main/resources/ui/src/components/Domain/DomainDetailPage ◀ openmetadata-ui/src/main/resources/ui/src/components/AppSidebar ◀ openmetadata-ui/src/main/resources/ui/src/components/AppContainer ◀ openmetadata-ui/src/main/resources/ui/src/components/MyData/Widgets/CuratedAssetsWidget ◀ openmetadata-ui/src/main/resources/ui/src/utils/Query ◀ openmetadata-ui/src/main/resources/ui/src/components/platform/ai-shell/state ◀ openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/InboxIconButton ◀ openmetadata-ui/src/main/resources/ui/src/components/common/DomainScopeControl ◀ openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/AIUserMenu ◀ openmetadata-ui/src/main/resources/ui/src/components/platform/ai-shell/Sidebar ◀ openmetadata-ui/src/main/resources/ui/src/utils/Persona ◀ openmetadata-ui/src/main/resources/ui/src/pages/TableDetailsPageV1/Sharding ◀ openmetadata-ui/src/main/resources/ui/src/components/common/TestConnection ◀ openmetadata-ui/src/main/resources/ui/src/components/common/AvatarCarouselItem ◀ openmetadata-ui/src/main/resources/ui/src/components/common/AvatarCarousel ◀ openmetadata-ui/src/main/resources/ui/src/components/Suggestions/SuggestionsSlider ◀ openmetadata-ui/src/main/resources/ui/src/components/common/EntityDescription ◀ openmetadata-ui/src/main/resources/ui/src/components/ServiceInsights ◀ openmetadata-ui/src/main/resources/ui/src/components/DriveService/Spreadsheet/SpreadsheetsTable ◀ openmetadata-ui/src/main/resources/ui/src/components/DriveService/File/FilesTable ◀ openmetadata-ui/src/main/resources/ui/src/components/Dashboard/DataModel/DataModels ◀ openmetadata-ui/src/main/resources/ui/src/pages/ServiceDetailsPage ◀ openmetadata-ui/src/main/resources/ui/src/components/Database/Profiler/TableProfiler/ProfilerSettingsModal ◀ openmetadata-ui/src/main/resources/ui/src/pages/ProfilerConfigurationPage ◀ openmetadata-ui/src/main/resources/ui/src/pages/GlossaryTermRelationSettings ◀ openmetadata-ui/src/main/resources/ui/src/components/platform/ai-shell/PermissionedLiveRoute ◀ openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/personas ◀ openmetadata-ui/src/main/resources/ui/src/components/platform/ai-shell ◀ openmetadata-ui/src/main/resources/ui/src/components/observability/ObservabilityModule ◀ openmetadata-ui/src/main/resources/ui/src/components/integration/ConnectionServiceDetailsPage ◀ openmetadata-ui/src/main/resources/ui/src/components/integration ◀ openmetadata-ui/src/main/resources/ui/src/components/governance/marketplace ◀ openmetadata-ui/src/main/resources/ui/src/components/governance/govern ◀ openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/governance ◀ openmetadata-ui/src/main/resources/ui/src/components/common/FormBuilderV1/templates ◀ openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/applications ◀ openmetadata-ui/src/main/resources/ui/src/components/discovery/lineage ◀ openmetadata-ui/src/main/resources/ui/src/components/discovery/home ◀ openmetadata-ui/src/main/resources/ui/src/components/discovery/explore ◀ openmetadata-ui/src/main/resources/ui/src/components/discovery/entity ◀ openmetadata-ui/src/main/resources/ui/src/components/discovery/context-center ◀ openmetadata-ui/src/main/resources/ui/src/components/common/QueryCount ◀ openmetadata-ui/src/main/resources/ui/src/components/common/FieldCard ◀ openmetadata-ui/src/main/resources/ui/src/components/common/DisplayName ◀ openmetadata-ui/src/main/resources/ui/src/components/Database/StoredProcedureCodeCard ◀ openmetadata-ui/src/main/resources/ui/src/components/DataProducts/DataProductDomainWidget ◀ openmetadata-ui/src/main/resources/ui/src/components/Container/ContainerWidget ◀ openmetadata-ui/src/main/resources/ui/src/components/Classifications/TagUsageCount ◀ openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/Extensions/slash-command ◀ openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/Extensions/mention ◀ openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/Extensions/hashtag ◀ openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/Extensions/File ◀ openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/Extensions/CodeBlock ◀ openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/Extensions/Callout ◀ openmetadata-ui/src/main/resources/ui/src/components/BlockEditor/Extensions"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components/Customization/CustomizeTabWidget <-> openmetadata-ui/src/main/resources/ui/src/components/MyData/CustomizableComponents/AllWidgetsContent <-> openmetadata-ui/src/main/resources/ui/src/components/MyData/CustomizableComponents/CustomiseHomeModal <-> openmetadata-ui/src/main/resources/ui/src/components/MyData/CustomizableComponents/CustomizablePageHeader <-> openmetadata-ui/src/main/resources/ui/src/components/MyData/CustomizableComponents/CustomizeMyData <-> openmetadata-ui/src/main/resources/ui/src/components/MyData/CustomizableComponents/WidgetCard <-> openmetadata-ui/src/main/resources/ui/src/pages/CustomizableDataMarketplacePage <-> openmetadata-ui/src/main/resources/ui/src/pages/CustomizableDataProductPage <-> openmetadata-ui/src/main/resources/ui/src/pages/CustomizableDomainPage <-> openmetadata-ui/src/main/resources/ui/src/pages/CustomizablePage <-> openmetadata-ui/src/main/resources/ui/src/pages/CustomizeDetailsPage <-> openmetadata-ui/src/main/resources/ui/src/pages/SettingsNavigationPage",
+   "title": "12 modules import each other; 8 imports go against the layers",
+   "at": "openmetadata-ui/src/main/resources/ui/src/components/Customization/CustomizeTabWidget/CustomizeTabWidget.tsx",
+   "notes": [
+    "upward import: openmetadata-ui/src/main/resources/ui/src/components/Customization/CustomizeTabWidget/CustomizeTabWidget.tsx -> openmetadata-ui/src/main/resources/ui/src/pages/CustomizeDetailsPage/CustomizeDetailPage.interface.ts",
+    "upward import: openmetadata-ui/src/main/resources/ui/src/components/MyData/CustomizableComponents/CustomizablePageHeader/CustomizablePageHeader.tsx -> openmetadata-ui/src/main/resources/ui/src/pages/CustomizablePage/CustomizeStore.ts",
+    "upward import: openmetadata-ui/src/main/resources/ui/src/pages/CustomizablePage/CustomizablePage.tsx -> openmetadata-ui/src/main/resources/ui/src/components/MyData/CustomizableComponents/CustomizeMyData/CustomizeMyData.tsx",
+    "upward import: openmetadata-ui/src/main/resources/ui/src/pages/CustomizablePage/CustomizablePage.tsx -> openmetadata-ui/src/main/resources/ui/src/pages/CustomizableDataMarketplacePage/CustomizableDataMarketplacePage.tsx",
+    "upward import: openmetadata-ui/src/main/resources/ui/src/pages/CustomizablePage/CustomizablePage.tsx -> openmetadata-ui/src/main/resources/ui/src/pages/CustomizableDataProductPage/CustomizableDataProductPage.tsx",
+    "upward import: openmetadata-ui/src/main/resources/ui/src/pages/CustomizablePage/CustomizablePage.tsx -> openmetadata-ui/src/main/resources/ui/src/pages/CustomizableDomainPage/CustomizableDomainPage.tsx",
+    "upward import: openmetadata-ui/src/main/resources/ui/src/pages/CustomizablePage/CustomizablePage.tsx -> openmetadata-ui/src/main/resources/ui/src/pages/CustomizeDetailsPage/CustomizeDetailsPage.tsx",
+    "upward import: openmetadata-ui/src/main/resources/ui/src/pages/CustomizablePage/CustomizablePage.tsx -> openmetadata-ui/src/main/resources/ui/src/pages/SettingsNavigationPage/SettingsNavigationPage.tsx"
+   ],
+   "body": [
+    "layers, lowest first: openmetadata-ui/src/main/resources/ui/src/components/MyData/CustomizableComponents/CustomizablePageHeader ◀ openmetadata-ui/src/main/resources/ui/src/pages/CustomizablePage ◀ openmetadata-ui/src/main/resources/ui/src/components/MyData/CustomizableComponents/WidgetCard ◀ openmetadata-ui/src/main/resources/ui/src/components/MyData/CustomizableComponents/AllWidgetsContent ◀ openmetadata-ui/src/main/resources/ui/src/components/MyData/CustomizableComponents/CustomiseHomeModal ◀ openmetadata-ui/src/main/resources/ui/src/components/MyData/CustomizableComponents/CustomizeMyData ◀ openmetadata-ui/src/main/resources/ui/src/pages/CustomizableDataMarketplacePage ◀ openmetadata-ui/src/main/resources/ui/src/pages/SettingsNavigationPage ◀ openmetadata-ui/src/main/resources/ui/src/components/Customization/CustomizeTabWidget ◀ openmetadata-ui/src/main/resources/ui/src/pages/CustomizeDetailsPage ◀ openmetadata-ui/src/main/resources/ui/src/pages/CustomizableDomainPage ◀ openmetadata-ui/src/main/resources/ui/src/pages/CustomizableDataProductPage"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components/discovery/context-center/MemoryConflictCompare <-> openmetadata-ui/src/main/resources/ui/src/components/discovery/context-center/MemoryConflictReviews",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "openmetadata-ui/src/main/resources/ui/src/components/discovery/context-center/MemoryConflictReviews/MemoryConflictReviews.tsx",
+   "notes": [
+    "upward import: openmetadata-ui/src/main/resources/ui/src/components/discovery/context-center/MemoryConflictReviews/MemoryConflictReviews.tsx -> openmetadata-ui/src/main/resources/ui/src/components/discovery/context-center/MemoryConflictCompare/MemoryConflictCompare.tsx"
+   ],
+   "body": [
+    "layers, lowest first: openmetadata-ui/src/main/resources/ui/src/components/discovery/context-center/MemoryConflictReviews ◀ openmetadata-ui/src/main/resources/ui/src/components/discovery/context-center/MemoryConflictCompare"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components/discovery/knowledge-graph <-> openmetadata-ui/src/main/resources/ui/src/hooks/discovery/knowledge-graph <-> openmetadata-ui/src/main/resources/ui/src/utils/discovery/knowledge-graph",
+   "title": "3 modules import each other; 4 imports go against the layers",
+   "at": "openmetadata-ui/src/main/resources/ui/src/utils/discovery/knowledge-graph/knowledge-graph.utils.ts",
+   "notes": [
+    "upward import: openmetadata-ui/src/main/resources/ui/src/utils/discovery/knowledge-graph/knowledge-graph.utils.ts -> openmetadata-ui/src/main/resources/ui/src/components/discovery/knowledge-graph/KnowledgeGraph.relations.ts",
+    "upward import: openmetadata-ui/src/main/resources/ui/src/utils/discovery/knowledge-graph/knowledgeGraphPresentation.utils.ts -> openmetadata-ui/src/main/resources/ui/src/components/discovery/knowledge-graph/KnowledgeGraph.relations.ts",
+    "upward import: openmetadata-ui/src/main/resources/ui/src/utils/discovery/knowledge-graph/knowledgeGraphExport.utils.ts -> openmetadata-ui/src/main/resources/ui/src/components/discovery/knowledge-graph/KnowledgeGraph.relations.ts",
+    "upward import: openmetadata-ui/src/main/resources/ui/src/utils/discovery/knowledge-graph/knowledgeGraphRelationshipGroups.ts -> openmetadata-ui/src/main/resources/ui/src/components/discovery/knowledge-graph/KnowledgeGraph.relations.ts"
+   ],
+   "body": [
+    "layers, lowest first: openmetadata-ui/src/main/resources/ui/src/utils/discovery/knowledge-graph ◀ openmetadata-ui/src/main/resources/ui/src/hooks/discovery/knowledge-graph ◀ openmetadata-ui/src/main/resources/ui/src/components/discovery/knowledge-graph"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components/Glossary/AddGlossary <-> openmetadata-ui/src/main/resources/ui/src/components/Glossary/hooks",
+   "title": "2 modules import each other; 2 imports go against the layers",
+   "at": "openmetadata-ui/src/main/resources/ui/src/components/Glossary/AddGlossary/AddGlossary.component.tsx",
+   "notes": [
+    "upward import: openmetadata-ui/src/main/resources/ui/src/components/Glossary/AddGlossary/AddGlossary.component.tsx -> openmetadata-ui/src/main/resources/ui/src/components/Glossary/hooks/useEntityReferenceOptions.tsx",
+    "upward import: openmetadata-ui/src/main/resources/ui/src/components/Glossary/AddGlossary/AddGlossary.component.tsx -> openmetadata-ui/src/main/resources/ui/src/components/Glossary/hooks/useGlossaryFormFields.ts"
+   ],
+   "body": [
+    "layers, lowest first: openmetadata-ui/src/main/resources/ui/src/components/Glossary/AddGlossary ◀ openmetadata-ui/src/main/resources/ui/src/components/Glossary/hooks"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components/Settings/Bot/BotDetails <-> openmetadata-ui/src/main/resources/ui/src/components/Settings/Users/AccessTokenCard",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "openmetadata-ui/src/main/resources/ui/src/components/Settings/Bot/BotDetails/BotDetails.component.tsx",
+   "notes": [
+    "upward import: openmetadata-ui/src/main/resources/ui/src/components/Settings/Bot/BotDetails/BotDetails.component.tsx -> openmetadata-ui/src/main/resources/ui/src/components/Settings/Users/AccessTokenCard/AccessTokenCard.component.tsx"
+   ],
+   "body": [
+    "layers, lowest first: openmetadata-ui/src/main/resources/ui/src/components/Settings/Bot/BotDetails ◀ openmetadata-ui/src/main/resources/ui/src/components/Settings/Users/AccessTokenCard"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components/Announcement/AnnouncementThreadBody.component.tsx#AnnouncementThreadBody.editPermission",
+   "title": "`editPermission` passes through 3 components that never use it",
+   "at": "openmetadata-ui/src/main/resources/ui/src/components/Announcement/AnnouncementThreadBody.component.tsx:156",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/src/components/Announcement/AnnouncementThreadBody.component.tsx:156: AnnouncementThreadBody only hands `editPermission` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/Announcement/AnnouncementThreads.tsx:29: AnnouncementThreads only hands `editPermission` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/Announcement/AnnouncementFeedCard.component.tsx:40: AnnouncementFeedCard only hands `editPermission` down"
+   ],
+   "body": [
+    "AnnouncementThreadBody ━▶ AnnouncementThreads ━▶ AnnouncementFeedCard ━▶ AnnouncementFeedCardBody"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components/ContextCenter/CreateMemoryModal/CreateMemoryModal.component.tsx#MemoryMetadataSection.isViewOnly",
+   "title": "`isViewOnly` passes through 3 components that never use it",
+   "at": "openmetadata-ui/src/main/resources/ui/src/components/ContextCenter/CreateMemoryModal/CreateMemoryModal.component.tsx:914",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/src/components/ContextCenter/CreateMemoryModal/CreateMemoryModal.component.tsx:914: MemoryMetadataSection only hands `isViewOnly` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/ContextCenter/CreateMemoryModal/CreateMemoryModal.component.tsx:826: MemoryMetadataExtraRows only hands `isViewOnly` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/ContextCenter/CreateMemoryModal/CreateMemoryModal.component.tsx:797: MemoryLifecycleRows only hands `isViewOnly` down"
+   ],
+   "body": [
+    "MemoryMetadataSection ━▶ MemoryMetadataExtraRows ━▶ MemoryLifecycleRows ━▶ MemorySuccessor"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components/ContextCenter/DocumentsView/DocumentsView.component.tsx#DocumentsView.hasMoreFolders",
+   "title": "`hasMoreFolders` passes through 3 components that never use it",
+   "at": "openmetadata-ui/src/main/resources/ui/src/components/ContextCenter/DocumentsView/DocumentsView.component.tsx:949",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/src/components/ContextCenter/DocumentsView/DocumentsView.component.tsx:949: DocumentsView only hands `hasMoreFolders` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/ContextCenter/DocumentsView/DocumentsView.component.tsx:800: FileRow only hands `hasMoreFolders` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/ContextCenter/DocumentsView/DocumentsView.component.tsx:426: FileActions only hands `hasMoreFolders` down"
+   ],
+   "body": [
+    "DocumentsView ━▶ FileRow ━▶ FileActions ━▶ FolderPickerMenu"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components/ContextCenter/DocumentsView/DocumentsView.component.tsx#DocumentsView.isLoadingMoreFolders",
+   "title": "`isLoadingMoreFolders` passes through 3 components that never use it",
+   "at": "openmetadata-ui/src/main/resources/ui/src/components/ContextCenter/DocumentsView/DocumentsView.component.tsx:951",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/src/components/ContextCenter/DocumentsView/DocumentsView.component.tsx:951: DocumentsView only hands `isLoadingMoreFolders` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/ContextCenter/DocumentsView/DocumentsView.component.tsx:801: FileRow only hands `isLoadingMoreFolders` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/ContextCenter/DocumentsView/DocumentsView.component.tsx:427: FileActions only hands `isLoadingMoreFolders` down"
+   ],
+   "body": [
+    "DocumentsView ━▶ FileRow ━▶ FileActions ━▶ FolderPickerMenu"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components/ContextCenter/DocumentsView/DocumentsView.component.tsx#DocumentsView.onLoadMoreFolders",
+   "title": "`onLoadMoreFolders` passes through 3 components that never use it",
+   "at": "openmetadata-ui/src/main/resources/ui/src/components/ContextCenter/DocumentsView/DocumentsView.component.tsx:959",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/src/components/ContextCenter/DocumentsView/DocumentsView.component.tsx:959: DocumentsView only hands `onLoadMoreFolders` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/ContextCenter/DocumentsView/DocumentsView.component.tsx:806: FileRow only hands `onLoadMoreFolders` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/ContextCenter/DocumentsView/DocumentsView.component.tsx:428: FileActions only hands `onLoadMoreFolders` down"
+   ],
+   "body": [
+    "DocumentsView ━▶ FileRow ━▶ FileActions ━▶ FolderPickerMenu"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components/ContextCenter/MemoriesView/MemoriesView.component.tsx#MemoriesView.onDeleteMemory",
+   "title": "`onDeleteMemory` passes through 3 components that never use it",
+   "at": "openmetadata-ui/src/main/resources/ui/src/components/ContextCenter/MemoriesView/MemoriesView.component.tsx:661",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/src/components/ContextCenter/MemoriesView/MemoriesView.component.tsx:661: MemoriesView only hands `onDeleteMemory` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/ContextCenter/MemoriesView/MemoriesView.component.tsx:582: MemoryRow only hands `onDeleteMemory` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/ContextCenter/MemoriesView/MemoriesView.component.tsx:384: MemoryRowActions only hands `onDeleteMemory` down"
+   ],
+   "body": [
+    "MemoriesView ━▶ MemoryRow ━▶ MemoryRowActions ━▶ MemoryActions"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetsSelectionModal/AssetSelectionDrawer.tsx#AssetSelectionDrawer.emptyPlaceHolderText",
+   "title": "`emptyPlaceHolderText` passes through 3 components that never use it",
+   "at": "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetsSelectionModal/AssetSelectionDrawer.tsx:88",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetsSelectionModal/AssetSelectionDrawer.tsx:88: AssetSelectionDrawer only hands `emptyPlaceHolderText` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetsSelectionModal/AssetSelectionContentBody.tsx:328: AssetSelectionContentBody only hands `emptyPlaceHolderText` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetsSelectionModal/AssetSelectionContentBody.tsx:262: AssetSelectionList only hands `emptyPlaceHolderText` down"
+   ],
+   "body": [
+    "AssetSelectionDrawer ━▶ AssetSelectionContentBody ━▶ AssetSelectionList ━▶ NoDataPlaceholder"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetsSelectionModal/AssetSelectionModal.tsx#AssetSelectionModal.emptyPlaceHolderText",
+   "title": "`emptyPlaceHolderText` passes through 3 components that never use it",
+   "at": "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetsSelectionModal/AssetSelectionModal.tsx:64",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetsSelectionModal/AssetSelectionModal.tsx:64: AssetSelectionModal only hands `emptyPlaceHolderText` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetsSelectionModal/AssetSelectionContentBody.tsx:328: AssetSelectionContentBody only hands `emptyPlaceHolderText` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/AssetsSelectionModal/AssetSelectionContentBody.tsx:262: AssetSelectionList only hands `emptyPlaceHolderText` down"
+   ],
+   "body": [
+    "AssetSelectionModal ━▶ AssetSelectionContentBody ━▶ AssetSelectionList ━▶ NoDataPlaceholder"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/MyData/MyData.tsx#MyDataPage.cardVariant",
+   "title": "`cardVariant` passes through 3 components that never use it",
+   "at": "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/MyData/MyData.tsx:58",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/MyData/MyData.tsx:58: MyDataPage only hands `cardVariant` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/UserAssets/UserAssetsView.tsx:71: UserAssetsView only hands `cardVariant` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/UserAssets/UserAssetStats.tsx:100: UserAssetStats only hands `cardVariant` down"
+   ],
+   "body": [
+    "MyDataPage ━▶ UserAssetsView ━▶ UserAssetStats ━▶ StatCard"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/members/UserDetailTabContent.tsx#UserDetailTabContent.canEditAll",
+   "title": "`canEditAll` passes through 3 components that never use it",
+   "at": "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/members/UserDetailTabContent.tsx:46",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/members/UserDetailTabContent.tsx:46: UserDetailTabContent only hands `canEditAll` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/PermissionsTab.tsx:181: PermissionsTab only hands `canEditTeams` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/permissions/MembershipSection.tsx:49: MembershipSection only hands `canEditTeams` down"
+   ],
+   "body": [
+    "UserDetailTabContent ━▶ PermissionsTab ━▶ MembershipSection ━▶ TeamsRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/members/UserDetailTabContent.tsx#UserDetailTabContent.updateUserDetails",
+   "title": "`updateUserDetails` passes through 3 components that never use it",
+   "at": "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/members/UserDetailTabContent.tsx:47",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/members/UserDetailTabContent.tsx:47: UserDetailTabContent only hands `updateUserDetails` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/PermissionsTab.tsx:182: PermissionsTab only hands `updateUserDetails` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/permissions/MembershipSection.tsx:50: MembershipSection only hands `updateUserDetails` down"
+   ],
+   "body": [
+    "UserDetailTabContent ━▶ PermissionsTab ━▶ MembershipSection ━▶ TeamsRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/components/AgentGroup.component.tsx#AgentGroup.allowedActions",
+   "title": "`allowedActions` passes through 3 components that never use it",
+   "at": "openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/components/AgentGroup.component.tsx:121",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/components/AgentGroup.component.tsx:121: AgentGroup only hands `allowedActions` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/components/AgentCard.component.tsx:476: AgentCard only hands `allowedActions` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/components/AgentCard.component.tsx:419: AgentActionsBlock only hands `allowedActions` down"
+   ],
+   "body": [
+    "AgentGroup ━▶ AgentCard ━▶ AgentActionsBlock ━▶ AgentOverflowMenu"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/components/AgentGroup.component.tsx#AgentGroup.onRunDetails",
+   "title": "`onRunDetails` passes through 3 components that never use it",
+   "at": "openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/components/AgentGroup.component.tsx:127",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/components/AgentGroup.component.tsx:127: AgentGroup only hands `onRunDetails` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/components/AgentCard.component.tsx:471: AgentCard only hands `onRunDetails` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/ServiceAgents/components/AgentCard.component.tsx:293: AgentLiveStatusZone only hands `onRunDetails` down"
+   ],
+   "body": [
+    "AgentGroup ━▶ AgentCard ━▶ AgentLiveStatusZone ━▶ RecentRunsSection"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "openmetadata-ui/src/main/resources/ui/src/pages/TasksPage/shared/TagsTaskFromTask.tsx#TagsTaskFromTask.onChange",
+   "title": "`onChange` passes through 3 components that never use it",
+   "at": "openmetadata-ui/src/main/resources/ui/src/pages/TasksPage/shared/TagsTaskFromTask.tsx:171",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/src/pages/TasksPage/shared/TagsTaskFromTask.tsx:171: TagsTaskFromTask only hands `onChange` down",
+    "openmetadata-ui/src/main/resources/ui/src/pages/TasksPage/shared/TagsTaskFromTask.tsx:71: OpenTaskTags only hands `onChange` down",
+    "openmetadata-ui/src/main/resources/ui/src/pages/TasksPage/shared/TagsTabs.tsx:80: TagsTabs only hands `onChange` down"
+   ],
+   "body": [
+    "TagsTaskFromTask ━▶ OpenTaskTags ━▶ TagsTabs ━▶ TagSuggestion"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "openmetadata-ui/src/main/resources/ui/src/utils/FeedUtilsPure.ts",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/utils/FeedUtilsPure.ts` has 3 functions that only pass their arguments on",
+   "at": "openmetadata-ui/src/main/resources/ui/src/utils/FeedUtilsPure.ts:49",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/src/utils/FeedUtilsPure.ts:49: getEntityType ━▶ EntityLink.getEntityType (openmetadata-ui/src/main/resources/ui/src/utils/EntityLink.ts)",
+    "openmetadata-ui/src/main/resources/ui/src/utils/FeedUtilsPure.ts:53: getEntityFQN ━▶ EntityLink.getEntityFqn (openmetadata-ui/src/main/resources/ui/src/utils/EntityLink.ts)",
+    "openmetadata-ui/src/main/resources/ui/src/utils/FeedUtilsPure.ts:57: getEntityColumnFQN ━▶ EntityLink.getEntityColumnFqn (openmetadata-ui/src/main/resources/ui/src/utils/EntityLink.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "openmetadata-ui/src/main/resources/ui/playwright/support/entity/EntityDataClass.ts#EntityDataClass ~ openmetadata-ui/src/main/resources/ui/playwright/support/entity/TableClass.ts#TableClass",
+   "title": "`EntityDataClass` and `TableClass` know each other",
+   "at": "openmetadata-ui/src/main/resources/ui/playwright/support/entity/EntityDataClass.ts:124",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/playwright/support/entity/EntityDataClass.ts:124: EntityDataClass uses TableClass",
+    "openmetadata-ui/src/main/resources/ui/playwright/support/entity/TableClass.ts:368: TableClass uses EntityDataClass"
+   ],
+   "body": [
+    "EntityDataClass (openmetadata-ui/src/main/resources/ui/playwright/support/entity/EntityDataClass.ts) ◀━━▶ TableClass (openmetadata-ui/src/main/resources/ui/playwright/support/entity/TableClass.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "openmetadata-ui-core-components/src/main/resources/ui/src/icons",
+   "title": "`openmetadata-ui-core-components/src/main/resources/ui/src/icons/` is wide: it holds 789 files and directories, more than 40",
+   "at": "openmetadata-ui-core-components/src/main/resources/ui/src/icons/AbortedTests.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "openmetadata-ui/src/main/resources/ui/playwright/utils",
+   "title": "`openmetadata-ui/src/main/resources/ui/playwright/utils/` is wide: it holds 131 files and directories, more than 40",
+   "at": "openmetadata-ui/src/main/resources/ui/playwright/utils/AutoPilot.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/components/` is wide: it holds 84 files and directories, more than 40",
+   "at": "openmetadata-ui/src/main/resources/ui/src/components",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components/common",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/components/common/` is wide: it holds 137 files and directories, more than 40",
+   "at": "openmetadata-ui/src/main/resources/ui/src/components/common/TierTag.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/platform-settings",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/platform-settings/` is wide: it holds 50 files and directories, more than 40",
+   "at": "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/platform-settings/AppModeSettings.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "openmetadata-ui/src/main/resources/ui/src/constants",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/constants/` is wide: it holds 104 files and directories, more than 40",
+   "at": "openmetadata-ui/src/main/resources/ui/src/constants/APICollection.constants.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "openmetadata-ui/src/main/resources/ui/src/generated/api/data",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/generated/api/data/` is wide: it holds 127 files and directories, more than 40",
+   "at": "openmetadata-ui/src/main/resources/ui/src/generated/api/data/acquireOntologyEditLock.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "openmetadata-ui/src/main/resources/ui/src/generated/configuration",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/generated/configuration/` is wide: it holds 47 files and directories, more than 40",
+   "at": "openmetadata-ui/src/main/resources/ui/src/generated/configuration/adminOpsConfiguration.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "openmetadata-ui/src/main/resources/ui/src/generated/entity/data",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/generated/entity/data/` is wide: it holds 41 files and directories, more than 40",
+   "at": "openmetadata-ui/src/main/resources/ui/src/generated/entity/data/apiCollection.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "openmetadata-ui/src/main/resources/ui/src/generated/entity/services/connections/database",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/generated/entity/services/connections/database/` is wide: it holds 68 files and directories, more than 40",
+   "at": "openmetadata-ui/src/main/resources/ui/src/generated/entity/services/connections/database/athenaConnection.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "openmetadata-ui/src/main/resources/ui/src/generated/type",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/generated/type/` is wide: it holds 135 files and directories, more than 40",
+   "at": "openmetadata-ui/src/main/resources/ui/src/generated/type/aiCompliance.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "openmetadata-ui/src/main/resources/ui/src/hooks",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/hooks/` is wide: it holds 113 files and directories, more than 40",
+   "at": "openmetadata-ui/src/main/resources/ui/src/hooks/authHooks.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "openmetadata-ui/src/main/resources/ui/src/mocks",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/mocks/` is wide: it holds 49 files and directories, more than 40",
+   "at": "openmetadata-ui/src/main/resources/ui/src/mocks/ActivityFeedProvider.mock.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "openmetadata-ui/src/main/resources/ui/src/pages",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/pages/` is wide: it holds 111 files and directories, more than 40",
+   "at": "openmetadata-ui/src/main/resources/ui/src/pages",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "openmetadata-ui/src/main/resources/ui/src/rest",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/rest/` is wide: it holds 94 files and directories, more than 40",
+   "at": "openmetadata-ui/src/main/resources/ui/src/rest/DataInsightAPI.interface.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "openmetadata-ui/src/main/resources/ui/src/utils",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/utils/` is wide: it holds 395 files and directories, more than 40",
+   "at": "openmetadata-ui/src/main/resources/ui/src/utils/APIServiceUtils.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

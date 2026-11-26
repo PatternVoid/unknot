@@ -1,0 +1,1860 @@
+{
+ "repo": "pingdotgg/t3code",
+ "stars": 79909,
+ "sizeKb": 1088158,
+ "created": "2026-02-08",
+ "pushed": "2026-11-26",
+ "desc": "The best way to control Claude Code, Codex and more from any computer or phone",
+ "measuredAt": "2026-11-26T08:16:13.089Z",
+ "commit": "852d86ee56a4ccf033d399775990972ac97265e0",
+ "seconds": 91,
+ "files": 4967,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "apps/server/src/orchestration-v2/Adapters/OpenCodeAdapterV2.testkit.ts#OpenCodeReplayController.exited",
+   "title": "`OpenCodeReplayController.exited` is changed outside `OpenCodeReplayController`: 1 file in 1 module",
+   "at": "apps/server/src/orchestration-v2/Adapters/OpenCodeAdapterV2.testkit.ts:134",
+   "notes": [
+    "apps/server/src/orchestration-v2/Adapters/OpenCode2AdapterV2.testkit.ts:180"
+   ],
+   "body": [
+    "OpenCodeReplayController.exited ◀━ apps/server/src/orchestration-v2/Adapters"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "infra/task-cache/vendor/vite-plus-remote-cache-cloudflare/src/observations.ts#Observations.r2_operations",
+   "title": "`Observations.r2_operations` is changed outside `Observations`: 2 files in 1 module",
+   "at": "infra/task-cache/vendor/vite-plus-remote-cache-cloudflare/src/observations.ts:9",
+   "notes": [
+    "infra/task-cache/vendor/vite-plus-remote-cache-cloudflare/src/fetch.ts:33",
+    "infra/task-cache/vendor/vite-plus-remote-cache-cloudflare/src/store.ts:37"
+   ],
+   "body": [
+    "Observations.r2_operations ◀━ infra/task-cache/vendor/vite-plus-remote-cache-cloudflare/src",
+    "also changed outside: request_bytes",
+    "kept: d1_rows_read, d1_rows_written, d1_ms, d1_queries, d1_storage_bytes"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "infra/task-cache/vendor/vite-plus-remote-cache-cloudflare/src/observations.ts#Observations.request_bytes",
+   "title": "`Observations.request_bytes` is changed outside `Observations`: 2 files in 1 module",
+   "at": "infra/task-cache/vendor/vite-plus-remote-cache-cloudflare/src/observations.ts:3",
+   "notes": [
+    "infra/task-cache/vendor/vite-plus-remote-cache-cloudflare/src/fetch.ts:22",
+    "infra/task-cache/vendor/vite-plus-remote-cache-cloudflare/src/store.ts:128"
+   ],
+   "body": [
+    "Observations.request_bytes ◀━ infra/task-cache/vendor/vite-plus-remote-cache-cloudflare/src",
+    "also changed outside: r2_operations",
+    "kept: d1_rows_read, d1_rows_written, d1_ms, d1_queries, d1_storage_bytes"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/server/src/auth/EnvironmentAuth.ts <-> apps/server/src/auth/dpop.ts",
+   "title": "2 files import each other",
+   "at": "apps/server/src/auth/EnvironmentAuth.ts",
+   "notes": [
+    "apps/server/src/auth/EnvironmentAuth.ts imports apps/server/src/auth/dpop.ts",
+    "apps/server/src/auth/dpop.ts imports apps/server/src/auth/EnvironmentAuth.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/server/src/mcp/linkOrigin.ts <-> apps/server/src/mcp/threadAccess.ts",
+   "title": "2 files import each other",
+   "at": "apps/server/src/mcp/linkOrigin.ts",
+   "notes": [
+    "apps/server/src/mcp/linkOrigin.ts imports apps/server/src/mcp/threadAccess.ts",
+    "apps/server/src/mcp/threadAccess.ts imports apps/server/src/mcp/linkOrigin.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/server/src/orchestration-v2/ProjectionStore.ts <-> apps/server/src/orchestration-v2/ThreadFind.ts",
+   "title": "2 files import each other",
+   "at": "apps/server/src/orchestration-v2/ProjectionStore.ts",
+   "notes": [
+    "apps/server/src/orchestration-v2/ProjectionStore.ts imports apps/server/src/orchestration-v2/ThreadFind.ts",
+    "apps/server/src/orchestration-v2/ThreadFind.ts imports apps/server/src/orchestration-v2/ProjectionStore.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/web/src/closedViewStore.ts <-> apps/web/src/rightPanelStore.ts",
+   "title": "2 files import each other",
+   "at": "apps/web/src/closedViewStore.ts",
+   "notes": [
+    "apps/web/src/closedViewStore.ts imports apps/web/src/rightPanelStore.ts",
+    "apps/web/src/rightPanelStore.ts imports apps/web/src/closedViewStore.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/web/src/components/chat/ComposerControl.tsx <-> apps/web/src/components/chat/TraitsPicker.tsx <-> apps/web/src/components/chat/composerProviderState.tsx <-> apps/web/src/components/ui/badge.tsx <-> apps/web/src/components/ui/button.tsx <-> apps/web/src/components/ui/input.tsx <-> apps/web/src/components/ui/menu.tsx <-> apps/web/src/components/ui/shared-tooltip.tsx <-> apps/web/src/components/ui/spinner.tsx <-> apps/web/src/components/ui/tooltip.tsx <-> apps/web/src/composerDraftStore.ts <-> apps/web/src/lib/utils.ts <-> apps/web/src/lib/windowControlsOverlay.ts <-> apps/web/src/modelSelection.ts",
+   "title": "14 files import each other",
+   "at": "apps/web/src/components/chat/TraitsPicker.tsx",
+   "notes": [
+    "apps/web/src/components/chat/TraitsPicker.tsx imports apps/web/src/composerDraftStore.ts",
+    "apps/web/src/composerDraftStore.ts imports apps/web/src/modelSelection.ts",
+    "apps/web/src/modelSelection.ts imports apps/web/src/components/chat/composerProviderState.tsx",
+    "apps/web/src/components/chat/composerProviderState.tsx imports apps/web/src/components/chat/TraitsPicker.tsx"
+   ],
+   "body": [
+    "in the cycle: apps/web/src/components/chat/ComposerControl.tsx, apps/web/src/components/chat/TraitsPicker.tsx, apps/web/src/components/chat/composerProviderState.tsx, apps/web/src/components/ui/badge.tsx, apps/web/src/components/ui/button.tsx, apps/web/src/components/ui/input.tsx, apps/web/src/components/ui/menu.tsx, and 7 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/web/src/components/ChatView.tsx <-> apps/web/src/components/ThreadRouteView.tsx <-> apps/web/src/components/chat/RightPanelSurfaceContent.tsx <-> apps/web/src/components/chat/SideThreadPane.tsx",
+   "title": "4 files import each other",
+   "at": "apps/web/src/components/ChatView.tsx",
+   "notes": [
+    "apps/web/src/components/ChatView.tsx imports apps/web/src/components/chat/RightPanelSurfaceContent.tsx",
+    "apps/web/src/components/chat/RightPanelSurfaceContent.tsx imports apps/web/src/components/chat/SideThreadPane.tsx",
+    "apps/web/src/components/chat/SideThreadPane.tsx imports apps/web/src/components/ChatView.tsx"
+   ],
+   "body": [
+    "in the cycle: apps/web/src/components/ChatView.tsx, apps/web/src/components/ThreadRouteView.tsx, apps/web/src/components/chat/RightPanelSurfaceContent.tsx, apps/web/src/components/chat/SideThreadPane.tsx"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/web/src/components/usage/UsageLimits.tsx <-> apps/web/src/components/usage/UsageLimitsPooled.tsx",
+   "title": "2 files import each other",
+   "at": "apps/web/src/components/usage/UsageLimits.tsx",
+   "notes": [
+    "apps/web/src/components/usage/UsageLimits.tsx imports apps/web/src/components/usage/UsageLimitsPooled.tsx",
+    "apps/web/src/components/usage/UsageLimitsPooled.tsx imports apps/web/src/components/usage/UsageLimits.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/web/src/themeBackground.ts <-> apps/web/src/themePalette.ts",
+   "title": "2 files import each other",
+   "at": "apps/web/src/themeBackground.ts",
+   "notes": [
+    "apps/web/src/themeBackground.ts imports apps/web/src/themePalette.ts",
+    "apps/web/src/themePalette.ts imports apps/web/src/themeBackground.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/client-runtime/src/state/projectEntities.ts <-> packages/client-runtime/src/state/projects.ts",
+   "title": "2 files import each other",
+   "at": "packages/client-runtime/src/state/projectEntities.ts",
+   "notes": [
+    "packages/client-runtime/src/state/projectEntities.ts imports packages/client-runtime/src/state/projects.ts",
+    "packages/client-runtime/src/state/projects.ts imports packages/client-runtime/src/state/projectEntities.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/desktop/src/preview/Manager.ts",
+   "title": "`apps/desktop/src/preview/Manager.ts` is long: it has 3877 lines, more than 1500",
+   "at": "apps/desktop/src/preview/Manager.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/desktop/src/preview/PickPreload.ts",
+   "title": "`apps/desktop/src/preview/PickPreload.ts` is long: it has 1838 lines, more than 1500",
+   "at": "apps/desktop/src/preview/PickPreload.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/desktop/src/snapShot/DesktopSnapShot.ts",
+   "title": "`apps/desktop/src/snapShot/DesktopSnapShot.ts` is long: it has 1731 lines, more than 1500",
+   "at": "apps/desktop/src/snapShot/DesktopSnapShot.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/mobile/src/features/projects/AddProjectScreen.tsx",
+   "title": "`apps/mobile/src/features/projects/AddProjectScreen.tsx` is long: it has 1638 lines, more than 1500",
+   "at": "apps/mobile/src/features/projects/AddProjectScreen.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/mobile/src/features/pull-requests/PullRequestRouteScreen.tsx",
+   "title": "`apps/mobile/src/features/pull-requests/PullRequestRouteScreen.tsx` is long: it has 1506 lines, more than 1500",
+   "at": "apps/mobile/src/features/pull-requests/PullRequestRouteScreen.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/mobile/src/features/settings/SettingsScheduledTasksRouteScreen.tsx",
+   "title": "`apps/mobile/src/features/settings/SettingsScheduledTasksRouteScreen.tsx` is long: it has 1735 lines, more than 1500",
+   "at": "apps/mobile/src/features/settings/SettingsScheduledTasksRouteScreen.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/mobile/src/features/threads/thread-list-v2-items.tsx",
+   "title": "`apps/mobile/src/features/threads/thread-list-v2-items.tsx` is long: it has 1639 lines, more than 1500",
+   "at": "apps/mobile/src/features/threads/thread-list-v2-items.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/mobile/src/features/threads/thread-work-log.tsx",
+   "title": "`apps/mobile/src/features/threads/thread-work-log.tsx` is long: it has 1652 lines, more than 1500",
+   "at": "apps/mobile/src/features/threads/thread-work-log.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/mobile/src/features/threads/ThreadDetailScreen.tsx",
+   "title": "`apps/mobile/src/features/threads/ThreadDetailScreen.tsx` is long: it has 1971 lines, more than 1500",
+   "at": "apps/mobile/src/features/threads/ThreadDetailScreen.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/mobile/src/features/threads/ThreadFeed.tsx",
+   "title": "`apps/mobile/src/features/threads/ThreadFeed.tsx` is long: it has 4343 lines, more than 1500",
+   "at": "apps/mobile/src/features/threads/ThreadFeed.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/mobile/src/features/threads/ThreadSettingsSheet.tsx",
+   "title": "`apps/mobile/src/features/threads/ThreadSettingsSheet.tsx` is long: it has 1520 lines, more than 1500",
+   "at": "apps/mobile/src/features/threads/ThreadSettingsSheet.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/mobile/src/lib/threadActivity.ts",
+   "title": "`apps/mobile/src/lib/threadActivity.ts` is long: it has 2643 lines, more than 1500",
+   "at": "apps/mobile/src/lib/threadActivity.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/mobile/src/state/threadOutboxDelivery.ts",
+   "title": "`apps/mobile/src/state/threadOutboxDelivery.ts` is long: it has 1504 lines, more than 1500",
+   "at": "apps/mobile/src/state/threadOutboxDelivery.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/mobile/src/state/use-composer-drafts.ts",
+   "title": "`apps/mobile/src/state/use-composer-drafts.ts` is long: it has 1986 lines, more than 1500",
+   "at": "apps/mobile/src/state/use-composer-drafts.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/server/scripts/acp-mock-agent.ts",
+   "title": "`apps/server/scripts/acp-mock-agent.ts` is long: it has 2252 lines, more than 1500",
+   "at": "apps/server/scripts/acp-mock-agent.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/server/src/auth/EnvironmentAuth.ts",
+   "title": "`apps/server/src/auth/EnvironmentAuth.ts` is long: it has 1673 lines, more than 1500",
+   "at": "apps/server/src/auth/EnvironmentAuth.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/server/src/cloud/bootService.ts",
+   "title": "`apps/server/src/cloud/bootService.ts` is long: it has 1563 lines, more than 1500",
+   "at": "apps/server/src/cloud/bootService.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/server/src/cloud/CloudLink.ts",
+   "title": "`apps/server/src/cloud/CloudLink.ts` is long: it has 1646 lines, more than 1500",
+   "at": "apps/server/src/cloud/CloudLink.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/server/src/device/DeviceService.ts",
+   "title": "`apps/server/src/device/DeviceService.ts` is long: it has 1632 lines, more than 1500",
+   "at": "apps/server/src/device/DeviceService.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/server/src/git/GitManager.ts",
+   "title": "`apps/server/src/git/GitManager.ts` is long: it has 4304 lines, more than 1500",
+   "at": "apps/server/src/git/GitManager.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/server/src/mcp/OrchestratorMcpService.ts",
+   "title": "`apps/server/src/mcp/OrchestratorMcpService.ts` is long: it has 3852 lines, more than 1500",
+   "at": "apps/server/src/mcp/OrchestratorMcpService.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.testkit.ts",
+   "title": "`apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.testkit.ts` is long: it has 2712 lines, more than 1500",
+   "at": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.testkit.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts",
+   "title": "`apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts` is long: it has 15035 lines, more than 1500",
+   "at": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts",
+   "title": "`apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts` is long: it has 9305 lines, more than 1500",
+   "at": "apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/server/src/orchestration-v2/Orchestrator.ts",
+   "title": "`apps/server/src/orchestration-v2/Orchestrator.ts` is long: it has 17454 lines, more than 1500",
+   "at": "apps/server/src/orchestration-v2/Orchestrator.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/server/src/orchestration-v2/ProjectionStore.ts",
+   "title": "`apps/server/src/orchestration-v2/ProjectionStore.ts` is long: it has 9739 lines, more than 1500",
+   "at": "apps/server/src/orchestration-v2/ProjectionStore.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/server/src/orchestration-v2/ProviderSessionManager.ts",
+   "title": "`apps/server/src/orchestration-v2/ProviderSessionManager.ts` is long: it has 3651 lines, more than 1500",
+   "at": "apps/server/src/orchestration-v2/ProviderSessionManager.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/server/src/orchestration-v2/ProviderTurnStartService.ts",
+   "title": "`apps/server/src/orchestration-v2/ProviderTurnStartService.ts` is long: it has 2556 lines, more than 1500",
+   "at": "apps/server/src/orchestration-v2/ProviderTurnStartService.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/server/src/orchestration-v2/RunExecutionService.ts",
+   "title": "`apps/server/src/orchestration-v2/RunExecutionService.ts` is long: it has 2323 lines, more than 1500",
+   "at": "apps/server/src/orchestration-v2/RunExecutionService.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/server/src/orchestration-v2/ThreadLaunchService.ts",
+   "title": "`apps/server/src/orchestration-v2/ThreadLaunchService.ts` is long: it has 1807 lines, more than 1500",
+   "at": "apps/server/src/orchestration-v2/ThreadLaunchService.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/server/src/orchestration-v2/ThreadManagementService.ts",
+   "title": "`apps/server/src/orchestration-v2/ThreadManagementService.ts` is long: it has 1930 lines, more than 1500",
+   "at": "apps/server/src/orchestration-v2/ThreadManagementService.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/server/src/preview/ServerBrowser.ts",
+   "title": "`apps/server/src/preview/ServerBrowser.ts` is long: it has 3502 lines, more than 1500",
+   "at": "apps/server/src/preview/ServerBrowser.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/server/src/project/AgentSessionScanner.ts",
+   "title": "`apps/server/src/project/AgentSessionScanner.ts` is long: it has 2254 lines, more than 1500",
+   "at": "apps/server/src/project/AgentSessionScanner.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/server/src/pullRequest/PullRequestService.ts",
+   "title": "`apps/server/src/pullRequest/PullRequestService.ts` is long: it has 4157 lines, more than 1500",
+   "at": "apps/server/src/pullRequest/PullRequestService.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/server/src/scheduledTasks/ScheduledTaskService.ts",
+   "title": "`apps/server/src/scheduledTasks/ScheduledTaskService.ts` is long: it has 2641 lines, more than 1500",
+   "at": "apps/server/src/scheduledTasks/ScheduledTaskService.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/server/src/storageCleanup.ts",
+   "title": "`apps/server/src/storageCleanup.ts` is long: it has 2308 lines, more than 1500",
+   "at": "apps/server/src/storageCleanup.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/server/src/terminal/Manager.ts",
+   "title": "`apps/server/src/terminal/Manager.ts` is long: it has 4022 lines, more than 1500",
+   "at": "apps/server/src/terminal/Manager.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/server/src/vcs/GitVcsDriver.ts",
+   "title": "`apps/server/src/vcs/GitVcsDriver.ts` is long: it has 2680 lines, more than 1500",
+   "at": "apps/server/src/vcs/GitVcsDriver.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/server/src/vcs/GitVcsDriverCore.ts",
+   "title": "`apps/server/src/vcs/GitVcsDriverCore.ts` is long: it has 7638 lines, more than 1500",
+   "at": "apps/server/src/vcs/GitVcsDriverCore.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/server/src/workflows/WorkflowStore.ts",
+   "title": "`apps/server/src/workflows/WorkflowStore.ts` is long: it has 1502 lines, more than 1500",
+   "at": "apps/server/src/workflows/WorkflowStore.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/server/src/workspace/TaskFolders.ts",
+   "title": "`apps/server/src/workspace/TaskFolders.ts` is long: it has 1616 lines, more than 1500",
+   "at": "apps/server/src/workspace/TaskFolders.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/server/src/ws.ts",
+   "title": "`apps/server/src/ws.ts` is long: it has 3886 lines, more than 1500",
+   "at": "apps/server/src/ws.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/components/chat/ChatComposer.tsx",
+   "title": "`apps/web/src/components/chat/ChatComposer.tsx` is long: it has 4167 lines, more than 1500",
+   "at": "apps/web/src/components/chat/ChatComposer.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/components/chat/MessagesTimeline.logic.ts",
+   "title": "`apps/web/src/components/chat/MessagesTimeline.logic.ts` is long: it has 2774 lines, more than 1500",
+   "at": "apps/web/src/components/chat/MessagesTimeline.logic.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/components/chat/MessagesTimeline.tsx",
+   "title": "`apps/web/src/components/chat/MessagesTimeline.tsx` is long: it has 1877 lines, more than 1500",
+   "at": "apps/web/src/components/chat/MessagesTimeline.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/components/chat/useComposerSend.ts",
+   "title": "`apps/web/src/components/chat/useComposerSend.ts` is long: it has 1784 lines, more than 1500",
+   "at": "apps/web/src/components/chat/useComposerSend.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/components/ChatMarkdown.tsx",
+   "title": "`apps/web/src/components/ChatMarkdown.tsx` is long: it has 2002 lines, more than 1500",
+   "at": "apps/web/src/components/ChatMarkdown.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/components/ChatView.logic.ts",
+   "title": "`apps/web/src/components/ChatView.logic.ts` is long: it has 1558 lines, more than 1500",
+   "at": "apps/web/src/components/ChatView.logic.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/components/ChatView.tsx",
+   "title": "`apps/web/src/components/ChatView.tsx` is long: it has 4300 lines, more than 1500",
+   "at": "apps/web/src/components/ChatView.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/components/CommandPalette.tsx",
+   "title": "`apps/web/src/components/CommandPalette.tsx` is long: it has 3201 lines, more than 1500",
+   "at": "apps/web/src/components/CommandPalette.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/components/ComposerPromptEditorTiptap.tsx",
+   "title": "`apps/web/src/components/ComposerPromptEditorTiptap.tsx` is long: it has 2065 lines, more than 1500",
+   "at": "apps/web/src/components/ComposerPromptEditorTiptap.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/components/DiffPanel.tsx",
+   "title": "`apps/web/src/components/DiffPanel.tsx` is long: it has 1785 lines, more than 1500",
+   "at": "apps/web/src/components/DiffPanel.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/components/files/FilePreviewPanel.tsx",
+   "title": "`apps/web/src/components/files/FilePreviewPanel.tsx` is long: it has 2021 lines, more than 1500",
+   "at": "apps/web/src/components/files/FilePreviewPanel.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/components/GitActionsControl.tsx",
+   "title": "`apps/web/src/components/GitActionsControl.tsx` is long: it has 2083 lines, more than 1500",
+   "at": "apps/web/src/components/GitActionsControl.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/components/onboarding/WelcomePage.tsx",
+   "title": "`apps/web/src/components/onboarding/WelcomePage.tsx` is long: it has 1911 lines, more than 1500",
+   "at": "apps/web/src/components/onboarding/WelcomePage.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/components/pullRequest/PullRequestCodeTab.tsx",
+   "title": "`apps/web/src/components/pullRequest/PullRequestCodeTab.tsx` is long: it has 2085 lines, more than 1500",
+   "at": "apps/web/src/components/pullRequest/PullRequestCodeTab.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/components/pullRequest/pullRequestDetail.logic.ts",
+   "title": "`apps/web/src/components/pullRequest/pullRequestDetail.logic.ts` is long: it has 1583 lines, more than 1500",
+   "at": "apps/web/src/components/pullRequest/pullRequestDetail.logic.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/components/pullRequest/PullRequestDetailPanel.tsx",
+   "title": "`apps/web/src/components/pullRequest/PullRequestDetailPanel.tsx` is long: it has 2284 lines, more than 1500",
+   "at": "apps/web/src/components/pullRequest/PullRequestDetailPanel.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/components/pullRequest/PullRequestsPage.tsx",
+   "title": "`apps/web/src/components/pullRequest/PullRequestsPage.tsx` is long: it has 1705 lines, more than 1500",
+   "at": "apps/web/src/components/pullRequest/PullRequestsPage.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/components/RightPanelTabs.tsx",
+   "title": "`apps/web/src/components/RightPanelTabs.tsx` is long: it has 1602 lines, more than 1500",
+   "at": "apps/web/src/components/RightPanelTabs.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/components/settings/ConnectionsSettings.tsx",
+   "title": "`apps/web/src/components/settings/ConnectionsSettings.tsx` is long: it has 1897 lines, more than 1500",
+   "at": "apps/web/src/components/settings/ConnectionsSettings.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/components/settings/environmentsMap.logic.ts",
+   "title": "`apps/web/src/components/settings/environmentsMap.logic.ts` is long: it has 1632 lines, more than 1500",
+   "at": "apps/web/src/components/settings/environmentsMap.logic.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/components/settings/EnvironmentsMap.tsx",
+   "title": "`apps/web/src/components/settings/EnvironmentsMap.tsx` is long: it has 2136 lines, more than 1500",
+   "at": "apps/web/src/components/settings/EnvironmentsMap.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/components/settings/IntegrationsSettings.tsx",
+   "title": "`apps/web/src/components/settings/IntegrationsSettings.tsx` is long: it has 1650 lines, more than 1500",
+   "at": "apps/web/src/components/settings/IntegrationsSettings.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/components/settings/KeybindingsSettings.tsx",
+   "title": "`apps/web/src/components/settings/KeybindingsSettings.tsx` is long: it has 1688 lines, more than 1500",
+   "at": "apps/web/src/components/settings/KeybindingsSettings.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/components/settings/ScheduledTasksSettings.tsx",
+   "title": "`apps/web/src/components/settings/ScheduledTasksSettings.tsx` is long: it has 2285 lines, more than 1500",
+   "at": "apps/web/src/components/settings/ScheduledTasksSettings.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/components/settings/SettingsPanels.tsx",
+   "title": "`apps/web/src/components/settings/SettingsPanels.tsx` is long: it has 2494 lines, more than 1500",
+   "at": "apps/web/src/components/settings/SettingsPanels.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/components/settings/VoiceSettingsPanel.tsx",
+   "title": "`apps/web/src/components/settings/VoiceSettingsPanel.tsx` is long: it has 1879 lines, more than 1500",
+   "at": "apps/web/src/components/settings/VoiceSettingsPanel.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/components/Sidebar.tsx",
+   "title": "`apps/web/src/components/Sidebar.tsx` is long: it has 3712 lines, more than 1500",
+   "at": "apps/web/src/components/Sidebar.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/components/sidebar/SidebarThreadRow.tsx",
+   "title": "`apps/web/src/components/sidebar/SidebarThreadRow.tsx` is long: it has 1879 lines, more than 1500",
+   "at": "apps/web/src/components/sidebar/SidebarThreadRow.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/components/ThreadTerminalDrawer.tsx",
+   "title": "`apps/web/src/components/ThreadTerminalDrawer.tsx` is long: it has 1925 lines, more than 1500",
+   "at": "apps/web/src/components/ThreadTerminalDrawer.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/components/workflows/WorkflowRunFeed.tsx",
+   "title": "`apps/web/src/components/workflows/WorkflowRunFeed.tsx` is long: it has 1916 lines, more than 1500",
+   "at": "apps/web/src/components/workflows/WorkflowRunFeed.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/composer-rich-text-doc.ts",
+   "title": "`apps/web/src/composer-rich-text-doc.ts` is long: it has 1716 lines, more than 1500",
+   "at": "apps/web/src/composer-rich-text-doc.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/composerDraftStore.ts",
+   "title": "`apps/web/src/composerDraftStore.ts` is long: it has 4566 lines, more than 1500",
+   "at": "apps/web/src/composerDraftStore.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/terminal/ghostty/surface.ts",
+   "title": "`apps/web/src/terminal/ghostty/surface.ts` is long: it has 2292 lines, more than 1500",
+   "at": "apps/web/src/terminal/ghostty/surface.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/web/src/themePalette.ts",
+   "title": "`apps/web/src/themePalette.ts` is long: it has 1541 lines, more than 1500",
+   "at": "apps/web/src/themePalette.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "evals/mcp-tool-use/run.ts",
+   "title": "`evals/mcp-tool-use/run.ts` is long: it has 2850 lines, more than 1500",
+   "at": "evals/mcp-tool-use/run.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "evals/mcp-tool-use/secret-grading.ts",
+   "title": "`evals/mcp-tool-use/secret-grading.ts` is long: it has 1869 lines, more than 1500",
+   "at": "evals/mcp-tool-use/secret-grading.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "infra/relay/src/environments/ManagedEndpointProvider.ts",
+   "title": "`infra/relay/src/environments/ManagedEndpointProvider.ts` is long: it has 1641 lines, more than 1500",
+   "at": "infra/relay/src/environments/ManagedEndpointProvider.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "infra/relay/src/http/Api.ts",
+   "title": "`infra/relay/src/http/Api.ts` is long: it has 1685 lines, more than 1500",
+   "at": "infra/relay/src/http/Api.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/client-runtime/src/state/server.ts",
+   "title": "`packages/client-runtime/src/state/server.ts` is long: it has 1966 lines, more than 1500",
+   "at": "packages/client-runtime/src/state/server.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/client-runtime/src/t3ToolSummary.ts",
+   "title": "`packages/client-runtime/src/t3ToolSummary.ts` is long: it has 1795 lines, more than 1500",
+   "at": "packages/client-runtime/src/t3ToolSummary.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/contracts/src/rpc.ts",
+   "title": "`packages/contracts/src/rpc.ts` is long: it has 2170 lines, more than 1500",
+   "at": "packages/contracts/src/rpc.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/effect-acp/src/_generated/schema-v1.gen.ts",
+   "title": "`packages/effect-acp/src/_generated/schema-v1.gen.ts` is long: it has 1677 lines, more than 1500",
+   "at": "packages/effect-acp/src/_generated/schema-v1.gen.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/effect-acp/src/_generated/schema.gen.ts",
+   "title": "`packages/effect-acp/src/_generated/schema.gen.ts` is long: it has 1749 lines, more than 1500",
+   "at": "packages/effect-acp/src/_generated/schema.gen.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/effect-codex-app-server/src/_generated/schema.gen.ts",
+   "title": "`packages/effect-codex-app-server/src/_generated/schema.gen.ts` is long: it has 15440 lines, more than 1500",
+   "at": "packages/effect-codex-app-server/src/_generated/schema.gen.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/issue-tracker-linear/schema/linear.graphql.ts",
+   "title": "`packages/issue-tracker-linear/schema/linear.graphql.ts` is long: it has 3505 lines, more than 1500",
+   "at": "packages/issue-tracker-linear/schema/linear.graphql.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/provider-acp-registry/src/server/AcpRegistrySupport.ts",
+   "title": "`packages/provider-acp-registry/src/server/AcpRegistrySupport.ts` is long: it has 2273 lines, more than 1500",
+   "at": "packages/provider-acp-registry/src/server/AcpRegistrySupport.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/provider-acp/src/server/AcpSessionRuntime.ts",
+   "title": "`packages/provider-acp/src/server/AcpSessionRuntime.ts` is long: it has 3140 lines, more than 1500",
+   "at": "packages/provider-acp/src/server/AcpSessionRuntime.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/provider-acp/src/server/adapter.ts",
+   "title": "`packages/provider-acp/src/server/adapter.ts` is long: it has 10917 lines, more than 1500",
+   "at": "packages/provider-acp/src/server/adapter.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/provider-acp/src/server/runtimeModel.ts",
+   "title": "`packages/provider-acp/src/server/runtimeModel.ts` is long: it has 1662 lines, more than 1500",
+   "at": "packages/provider-acp/src/server/runtimeModel.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/provider-cursor/src/server/adapter.ts",
+   "title": "`packages/provider-cursor/src/server/adapter.ts` is long: it has 3562 lines, more than 1500",
+   "at": "packages/provider-cursor/src/server/adapter.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/provider-muse/src/server/adapter.ts",
+   "title": "`packages/provider-muse/src/server/adapter.ts` is long: it has 2413 lines, more than 1500",
+   "at": "packages/provider-muse/src/server/adapter.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/provider-opencode/src/server/adapter.ts",
+   "title": "`packages/provider-opencode/src/server/adapter.ts` is long: it has 4265 lines, more than 1500",
+   "at": "packages/provider-opencode/src/server/adapter.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/provider-opencode/src/server/v2/adapter.ts",
+   "title": "`packages/provider-opencode/src/server/v2/adapter.ts` is long: it has 5409 lines, more than 1500",
+   "at": "packages/provider-opencode/src/server/v2/adapter.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/provider-pi/src/server/adapter.ts",
+   "title": "`packages/provider-pi/src/server/adapter.ts` is long: it has 4732 lines, more than 1500",
+   "at": "packages/provider-pi/src/server/adapter.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/source-control-github/src/server/GitHubPullRequestApi.ts",
+   "title": "`packages/source-control-github/src/server/GitHubPullRequestApi.ts` is long: it has 3179 lines, more than 1500",
+   "at": "packages/source-control-github/src/server/GitHubPullRequestApi.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/source-control-github/src/server/gitHubPullRequestJson.ts",
+   "title": "`packages/source-control-github/src/server/gitHubPullRequestJson.ts` is long: it has 1710 lines, more than 1500",
+   "at": "packages/source-control-github/src/server/gitHubPullRequestJson.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/source-control-gitlab/src/server/GitLabPullRequestCli.ts",
+   "title": "`packages/source-control-gitlab/src/server/GitLabPullRequestCli.ts` is long: it has 2935 lines, more than 1500",
+   "at": "packages/source-control-gitlab/src/server/GitLabPullRequestCli.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "scripts/build-desktop-artifact.ts",
+   "title": "`scripts/build-desktop-artifact.ts` is long: it has 3691 lines, more than 1500",
+   "at": "scripts/build-desktop-artifact.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "scripts/metrics/server/server-metrics.ts",
+   "title": "`scripts/metrics/server/server-metrics.ts` is long: it has 2018 lines, more than 1500",
+   "at": "scripts/metrics/server/server-metrics.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "scripts/mobile-showcase.ts",
+   "title": "`scripts/mobile-showcase.ts` is long: it has 1554 lines, more than 1500",
+   "at": "scripts/mobile-showcase.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/desktop/src/app <-> apps/desktop/src/backend <-> apps/desktop/src/electron <-> apps/desktop/src/i18n <-> apps/desktop/src/ipc <-> apps/desktop/src/permissions <-> apps/desktop/src/preview <-> apps/desktop/src/settings <-> apps/desktop/src/shell <-> apps/desktop/src/snapShot <-> apps/desktop/src/ssh <-> apps/desktop/src/telemetry <-> apps/desktop/src/updates <-> apps/desktop/src/window <-> apps/desktop/src/wsl",
+   "title": "15 modules import each other; 29 imports go against the layers",
+   "at": "apps/desktop/src/app/DesktopApp.ts",
+   "notes": [
+    "upward import: apps/desktop/src/app/DesktopApp.ts -> apps/desktop/src/preview/Passkeys.ts",
+    "upward import: apps/desktop/src/app/DesktopApp.ts -> apps/desktop/src/shell/DesktopShellEnvironment.ts",
+    "upward import: apps/desktop/src/app/DesktopApp.ts -> apps/desktop/src/snapShot/DesktopSnapShot.ts",
+    "upward import: apps/desktop/src/app/DesktopApp.ts -> apps/desktop/src/wsl/DesktopWslBackend.ts",
+    "upward import: apps/desktop/src/app/DesktopApp.ts -> apps/desktop/src/telemetry/DesktopRendererHistory.ts",
+    "upward import: apps/desktop/src/backend/DesktopBackendPool.ts -> apps/desktop/src/window/DesktopWindow.ts",
+    "upward import: apps/desktop/src/electron/ElectronShell.ts -> apps/desktop/src/permissions/MacPermission.ts",
+    "upward import: apps/desktop/src/settings/DesktopAppSettings.ts -> apps/desktop/src/wsl/wslPathParsing.ts",
+    "upward import: apps/desktop/src/app/DesktopEnvironment.ts -> apps/desktop/src/settings/DesktopAppSettings.ts",
+    "upward import: apps/desktop/src/app/DesktopConnectionCatalogStore.ts -> apps/desktop/src/settings/DesktopSavedEnvironments.ts",
+    "upward import: apps/desktop/src/app/DesktopApp.ts -> apps/desktop/src/settings/DesktopAppSettings.ts",
+    "upward import: apps/desktop/src/app/DesktopEnvironment.ts -> apps/desktop/src/updates/updateChannels.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/desktop/src/electron ◀ apps/desktop/src/i18n ◀ apps/desktop/src/ipc ◀ apps/desktop/src/ssh ◀ apps/desktop/src/app ◀ apps/desktop/src/permissions ◀ apps/desktop/src/shell ◀ apps/desktop/src/telemetry ◀ apps/desktop/src/preview ◀ apps/desktop/src/settings ◀ apps/desktop/src/backend ◀ apps/desktop/src/updates ◀ apps/desktop/src/window ◀ apps/desktop/src/wsl ◀ apps/desktop/src/snapShot"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/mobile/src/components <-> apps/mobile/src/components/ui <-> apps/mobile/src/connection <-> apps/mobile/src/features/agent-awareness <-> apps/mobile/src/features/archive <-> apps/mobile/src/features/browser <-> apps/mobile/src/features/cloud <-> apps/mobile/src/features/connection <-> apps/mobile/src/features/development <-> apps/mobile/src/features/devices <-> apps/mobile/src/features/diffs <-> apps/mobile/src/features/files <-> apps/mobile/src/features/home <-> apps/mobile/src/features/issues <-> apps/mobile/src/features/keyboard <-> apps/mobile/src/features/layout <-> apps/mobile/src/features/layout/workspace <-> apps/mobile/src/features/observability <-> apps/mobile/src/features/projects <-> apps/mobile/src/features/prompt-links <-> apps/mobile/src/features/pull-requests <-> apps/mobile/src/features/review <-> apps/mobile/src/features/settings <-> apps/mobile/src/features/settings/appearance <-> apps/mobile/src/features/settings/components <-> apps/mobile/src/features/sharing <-> apps/mobile/src/features/showcase <-> apps/mobile/src/features/terminal <-> apps/mobile/src/features/threads <-> apps/mobile/src/features/triage <-> apps/mobile/src/features/updates <-> apps/mobile/src/features/usage <-> apps/mobile/src/features/voice-input <-> apps/mobile/src/features/workflows <-> apps/mobile/src/i18n <-> apps/mobile/src/lib <-> apps/mobile/src/native <-> apps/mobile/src/persistence <-> apps/mobile/src/state <-> apps/mobile/src/widgets",
+   "title": "40 modules import each other; 394 imports go against the layers",
+   "at": "apps/mobile/src/components/ComposerContextSheet.tsx",
+   "notes": [
+    "upward import: apps/mobile/src/components/ComposerContextSheet.tsx -> apps/mobile/src/features/terminal/terminalTheme.ts",
+    "upward import: apps/mobile/src/components/ComposerSurface.tsx -> apps/mobile/src/features/layout/AdaptiveWorkspaceLayout.tsx",
+    "upward import: apps/mobile/src/components/ComposerSurface.tsx -> apps/mobile/src/features/layout/workspace/useSystemWorkspaceTabBar.ts",
+    "upward import: apps/mobile/src/features/browser/useOpenLocalPreview.ts -> apps/mobile/src/features/threads/thread-inspector-navigation.ts",
+    "upward import: apps/mobile/src/features/cloud/cloudAccountService.ts -> apps/mobile/src/features/agent-awareness/remoteRegistration.ts",
+    "upward import: apps/mobile/src/features/cloud/ConnectOnboardingRouteScreen.tsx -> apps/mobile/src/features/observability/ConnectionTracesSwitch.tsx",
+    "upward import: apps/mobile/src/features/connection/LinkSeveralEnvironments.tsx -> apps/mobile/src/features/threads/LinkRequestCard.tsx",
+    "upward import: apps/mobile/src/features/home/useThreadListActions.ts -> apps/mobile/src/features/archive/useArchivedThreadSnapshots.ts",
+    "upward import: apps/mobile/src/features/layout/AdaptiveWorkspaceLayout.tsx -> apps/mobile/src/features/keyboard/hardwareKeyboardCommands.ts",
+    "upward import: apps/mobile/src/features/layout/AdaptiveWorkspaceLayout.tsx -> apps/mobile/src/features/threads/new-task-project-selection.ts",
+    "upward import: apps/mobile/src/features/layout/createWorkspaceStackNavigator.ios.tsx -> apps/mobile/src/features/issues/issueParams.ts",
+    "upward import: apps/mobile/src/features/layout/workspace/workspace-selection-store.ts -> apps/mobile/src/connection/catalog.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/mobile/src/components/ui ◀ apps/mobile/src/state ◀ apps/mobile/src/i18n ◀ apps/mobile/src/features/updates ◀ apps/mobile/src/lib ◀ apps/mobile/src/features/prompt-links ◀ apps/mobile/src/native ◀ apps/mobile/src/features/diffs ◀ apps/mobile/src/components ◀ apps/mobile/src/features/settings/appearance ◀ apps/mobile/src/features/development ◀ apps/mobile/src/features/devices ◀ apps/mobile/src/features/layout/workspace ◀ apps/mobile/src/features/triage ◀ apps/mobile/src/features/pull-requests ◀ apps/mobile/src/features/voice-input ◀ apps/mobile/src/connection ◀ apps/mobile/src/persistence ◀ apps/mobile/src/features/connection ◀ apps/mobile/src/features/layout ◀ apps/mobile/src/features/cloud ◀ apps/mobile/src/features/agent-awareness ◀ apps/mobile/src/features/settings/components ◀ apps/mobile/src/features/usage ◀ apps/mobile/src/features/browser ◀ apps/mobile/src/features/terminal ◀ apps/mobile/src/features/threads ◀ apps/mobile/src/features/sharing ◀ apps/mobile/src/features/settings ◀ apps/mobile/src/features/keyboard ◀ apps/mobile/src/features/showcase ◀ apps/mobile/src/features/home ◀ apps/mobile/src/features/archive ◀ apps/mobile/src/features/review ◀ apps/mobile/src/features/files ◀ apps/mobile/src/features/projects ◀ apps/mobile/src/widgets ◀ apps/mobile/src/features/observability ◀ apps/mobile/src/features/workflows ◀ apps/mobile/src/features/issues"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/server/src/assets <-> apps/server/src/auth <-> apps/server/src/background <-> apps/server/src/checkpointing <-> apps/server/src/cli <-> apps/server/src/cloud <-> apps/server/src/device <-> apps/server/src/environment <-> apps/server/src/feedback <-> apps/server/src/git <-> apps/server/src/guest <-> apps/server/src/htmlRender <-> apps/server/src/issue <-> apps/server/src/mcp <-> apps/server/src/mcp/toolkits/attachment <-> apps/server/src/mcp/toolkits/project <-> apps/server/src/mcpApps <-> apps/server/src/milestones <-> apps/server/src/orchestration-v2 <-> apps/server/src/orchestration-v2/Adapters <-> apps/server/src/orchestration-v2/legacy <-> apps/server/src/orchestration-v2/testkit <-> apps/server/src/peer <-> apps/server/src/persistence <-> apps/server/src/policy <-> apps/server/src/preview <-> apps/server/src/process <-> apps/server/src/project <-> apps/server/src/provider <-> apps/server/src/provider/Drivers <-> apps/server/src/pullRequest <-> apps/server/src/relay <-> apps/server/src/scheduledTasks <-> apps/server/src/secrets <-> apps/server/src/sourceControl <-> apps/server/src/speech <-> apps/server/src/telemetry <-> apps/server/src/terminal <-> apps/server/src/textGeneration <-> apps/server/src/triage <-> apps/server/src/usage <-> apps/server/src/vcs <-> apps/server/src/workflows <-> apps/server/src/workspace",
+   "title": "44 modules import each other; 176 imports go against the layers",
+   "at": "apps/server/src/auth/serverInternalPaths.ts",
+   "notes": [
+    "upward import: apps/server/src/auth/serverInternalPaths.ts -> apps/server/src/workspace/KnownWorkspaces.ts",
+    "upward import: apps/server/src/auth/RpcAuthorization.ts -> apps/server/src/orchestration-v2/CommandPolicy.ts",
+    "upward import: apps/server/src/auth/McpOAuth.ts -> apps/server/src/mcp/McpHttpServer.ts",
+    "upward import: apps/server/src/cloud/CliTokenManager.ts -> apps/server/src/process/externalLauncher.ts",
+    "upward import: apps/server/src/cloud/CloudLink.ts -> apps/server/src/environment/ServerEnvironment.ts",
+    "upward import: apps/server/src/environment/ServerEnvironment.ts -> apps/server/src/cli/invocation.ts",
+    "upward import: apps/server/src/environment/ServerEnvironment.ts -> apps/server/src/speech/platform.ts",
+    "upward import: apps/server/src/mcp/WorktreeMcpService.ts -> apps/server/src/git/GitWorkflowService.ts",
+    "upward import: apps/server/src/mcp/McpHttpServer.ts -> apps/server/src/htmlRender/HtmlRender.ts",
+    "upward import: apps/server/src/mcp/McpHttpServer.ts -> apps/server/src/milestones/MilestoneEvents.ts",
+    "upward import: apps/server/src/orchestration-v2/ProviderEventIngestor.ts -> apps/server/src/usage/UsageLimitSources.ts",
+    "upward import: apps/server/src/orchestration-v2/ResourceCleanupService.ts -> apps/server/src/device/DeviceService.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/server/src/provider ◀ apps/server/src/auth ◀ apps/server/src/policy ◀ apps/server/src/vcs ◀ apps/server/src/sourceControl ◀ apps/server/src/orchestration-v2/legacy ◀ apps/server/src/cloud ◀ apps/server/src/triage ◀ apps/server/src/project ◀ apps/server/src/persistence ◀ apps/server/src/background ◀ apps/server/src/issue ◀ apps/server/src/workspace ◀ apps/server/src/orchestration-v2 ◀ apps/server/src/assets ◀ apps/server/src/checkpointing ◀ apps/server/src/mcp/toolkits/attachment ◀ apps/server/src/mcp/toolkits/project ◀ apps/server/src/mcpApps ◀ apps/server/src/secrets ◀ apps/server/src/device ◀ apps/server/src/telemetry ◀ apps/server/src/feedback ◀ apps/server/src/guest ◀ apps/server/src/environment ◀ apps/server/src/process ◀ apps/server/src/mcp ◀ apps/server/src/milestones ◀ apps/server/src/peer ◀ apps/server/src/textGeneration ◀ apps/server/src/speech ◀ apps/server/src/preview ◀ apps/server/src/orchestration-v2/testkit ◀ apps/server/src/provider/Drivers ◀ apps/server/src/orchestration-v2/Adapters ◀ apps/server/src/usage ◀ apps/server/src/pullRequest ◀ apps/server/src/git ◀ apps/server/src/scheduledTasks ◀ apps/server/src/workflows ◀ apps/server/src/cli ◀ apps/server/src/htmlRender ◀ apps/server/src/terminal ◀ apps/server/src/relay"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/server/src/observability <-> apps/server/src/resourceTelemetry",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/server/src/observability/Observability.ts",
+   "notes": [
+    "upward import: apps/server/src/observability/Observability.ts -> apps/server/src/resourceTelemetry/ResourceAttribution.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/server/src/observability ◀ apps/server/src/resourceTelemetry"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/web/src/assets <-> apps/web/src/browser <-> apps/web/src/cloud <-> apps/web/src/components <-> apps/web/src/components/auth <-> apps/web/src/components/chat <-> apps/web/src/components/clerk <-> apps/web/src/components/cloud <-> apps/web/src/components/desktop <-> apps/web/src/components/device <-> apps/web/src/components/diffs <-> apps/web/src/components/files <-> apps/web/src/components/issue <-> apps/web/src/components/mcp <-> apps/web/src/components/media <-> apps/web/src/components/permissions <-> apps/web/src/components/preview <-> apps/web/src/components/promptLinks <-> apps/web/src/components/pullRequest <-> apps/web/src/components/pullRequest/guide <-> apps/web/src/components/settings <-> apps/web/src/components/sidebar <-> apps/web/src/components/terminal <-> apps/web/src/components/ui <-> apps/web/src/components/usage <-> apps/web/src/components/workflows <-> apps/web/src/connection <-> apps/web/src/environments/primary <-> apps/web/src/hooks <-> apps/web/src/i18n <-> apps/web/src/lib <-> apps/web/src/markdown <-> apps/web/src/observability <-> apps/web/src/onboarding <-> apps/web/src/shortcuts <-> apps/web/src/speech <-> apps/web/src/state <-> apps/web/src/terminal/ghostty",
+   "title": "38 modules import each other; 275 imports go against the layers",
+   "at": "apps/web/src/browser/ServerBrowserSurface.tsx",
+   "notes": [
+    "upward import: apps/web/src/browser/ServerBrowserSurface.tsx -> apps/web/src/components/CommandBlock.tsx",
+    "upward import: apps/web/src/components/chat/LinkRequestCard.tsx -> apps/web/src/components/auth/ConnectAgentSurface.tsx",
+    "upward import: apps/web/src/components/chat/ChatOverlayHosts.tsx -> apps/web/src/components/device/DeviceSetup.tsx",
+    "upward import: apps/web/src/components/chat/ComposerUsageLimits.tsx -> apps/web/src/components/usage/UsageLimits.tsx",
+    "upward import: apps/web/src/components/device/DevicePanel.tsx -> apps/web/src/components/preview/PreviewPanelShell.tsx",
+    "upward import: apps/web/src/components/issue/IssueDetailPanel.tsx -> apps/web/src/components/workflows/WorkflowRunsAbout.tsx",
+    "upward import: apps/web/src/components/media/OpenMediaLink.tsx -> apps/web/src/components/chat/externalLinkContextMenu.ts",
+    "upward import: apps/web/src/components/pullRequest/PullRequestMarkdown.tsx -> apps/web/src/components/media/MediaVideoPlayer.tsx",
+    "upward import: apps/web/src/components/pullRequest/PullRequestCodeTab.tsx -> apps/web/src/components/files/FileExplorerPane.tsx",
+    "upward import: apps/web/src/components/pullRequest/PullRequestSummaryTab.tsx -> apps/web/src/components/workflows/WorkflowRunsAbout.tsx",
+    "upward import: apps/web/src/components/pullRequest/PullRequestsPage.tsx -> apps/web/src/shortcuts/dispatcher.ts",
+    "upward import: apps/web/src/components/settings/KeybindingsSettings.logic.ts -> apps/web/src/components/usage/usageShortcuts.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/web/src/components/ui ◀ apps/web/src/state ◀ apps/web/src/assets ◀ apps/web/src/lib ◀ apps/web/src/hooks ◀ apps/web/src/components/terminal ◀ apps/web/src/i18n ◀ apps/web/src/components/permissions ◀ apps/web/src/environments/primary ◀ apps/web/src/connection ◀ apps/web/src/cloud ◀ apps/web/src/onboarding ◀ apps/web/src/terminal/ghostty ◀ apps/web/src/browser ◀ apps/web/src/components/pullRequest ◀ apps/web/src/components/promptLinks ◀ apps/web/src/speech ◀ apps/web/src/components/media ◀ apps/web/src/components/chat ◀ apps/web/src/components/desktop ◀ apps/web/src/markdown ◀ apps/web/src/components/clerk ◀ apps/web/src/components/auth ◀ apps/web/src/components/device ◀ apps/web/src/components/preview ◀ apps/web/src/components/sidebar ◀ apps/web/src/components/files ◀ apps/web/src/components/diffs ◀ apps/web/src/components/settings ◀ apps/web/src/components/cloud ◀ apps/web/src/components/mcp ◀ apps/web/src/components/usage ◀ apps/web/src/components ◀ apps/web/src/shortcuts ◀ apps/web/src/components/issue ◀ apps/web/src/components/workflows ◀ apps/web/src/observability ◀ apps/web/src/components/pullRequest/guide"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/client-runtime/src/authorization <-> packages/client-runtime/src/connection <-> packages/client-runtime/src/environment <-> packages/client-runtime/src/operations <-> packages/client-runtime/src/platform <-> packages/client-runtime/src/relay <-> packages/client-runtime/src/rpc <-> packages/client-runtime/src/state",
+   "title": "8 modules import each other; 30 imports go against the layers",
+   "at": "packages/client-runtime/src/connection/outdatedHostUpdate.ts",
+   "notes": [
+    "upward import: packages/client-runtime/src/connection/outdatedHostUpdate.ts -> packages/client-runtime/src/state/server.ts",
+    "upward import: packages/client-runtime/src/platform/storageDocument.ts -> packages/client-runtime/src/authorization/tokenStore.ts",
+    "upward import: packages/client-runtime/src/relay/cloudAccountService.ts -> packages/client-runtime/src/state/runtime.ts",
+    "upward import: packages/client-runtime/src/rpc/session.ts -> packages/client-runtime/src/state/serverConfigProjection.ts",
+    "upward import: packages/client-runtime/src/operations/commands.ts -> packages/client-runtime/src/state/threadRepositories.ts",
+    "upward import: packages/client-runtime/src/operations/projects.ts -> packages/client-runtime/src/state/projects.ts",
+    "upward import: packages/client-runtime/src/connection/errors.ts -> packages/client-runtime/src/relay/errorPresentation.ts",
+    "upward import: packages/client-runtime/src/connection/onboarding.ts -> packages/client-runtime/src/relay/managedRelay.ts",
+    "upward import: packages/client-runtime/src/connection/layer.ts -> packages/client-runtime/src/relay/discovery.ts",
+    "upward import: packages/client-runtime/src/connection/outdatedHostUpdate.ts -> packages/client-runtime/src/relay/discovery.ts",
+    "upward import: packages/client-runtime/src/connection/driver.ts -> packages/client-runtime/src/rpc/session.ts",
+    "upward import: packages/client-runtime/src/connection/supervisor.ts -> packages/client-runtime/src/rpc/session.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/client-runtime/src/connection ◀ packages/client-runtime/src/rpc ◀ packages/client-runtime/src/environment ◀ packages/client-runtime/src/platform ◀ packages/client-runtime/src/relay ◀ packages/client-runtime/src/authorization ◀ packages/client-runtime/src/operations ◀ packages/client-runtime/src/state"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/mobile/src/features/threads/thread-handoff-row.tsx#ThreadModelSwitchDivider.iconColor",
+   "title": "`iconColor` passes through 7 components that never use it",
+   "at": "apps/mobile/src/features/threads/thread-handoff-row.tsx:77",
+   "notes": [
+    "apps/mobile/src/features/threads/thread-handoff-row.tsx:77: ThreadModelSwitchDivider only hands `iconColor` down",
+    "apps/mobile/src/features/threads/thread-context-divider.tsx:30: ThreadContextDivider only hands `iconColor` down",
+    "apps/mobile/src/features/threads/thread-work-log.tsx:325: ShimmeringWorkContent only hands `iconSubtleColor` down",
+    "apps/mobile/src/features/threads/thread-work-log.tsx:238: ShimmerWorkContent only hands `iconSubtleColor` down",
+    "apps/mobile/src/features/threads/thread-work-log.tsx:1610: ToolActivityIconView only hands `fallbackColor` down",
+    "apps/mobile/src/features/threads/thread-work-log.tsx:1632: NativeAppToolActivityIcon only hands `color` down",
+    "apps/mobile/src/features/threads/thread-work-log.tsx:1650: ToolActivityImage only hands `color` down"
+   ],
+   "body": [
+    "ThreadModelSwitchDivider ━▶ ThreadContextDivider ━▶ ShimmeringWorkContent ━▶ ShimmerWorkContent ━▶ ToolActivityIconView ━▶ NativeAppToolActivityIcon ━▶ ToolActivityImage ━▶ WorkLogIcon"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/mobile/src/features/threads/thread-work-log.tsx#ShimmeringWorkContent.icon",
+   "title": "`icon` passes through 5 components that never use it",
+   "at": "apps/mobile/src/features/threads/thread-work-log.tsx:323",
+   "notes": [
+    "apps/mobile/src/features/threads/thread-work-log.tsx:323: ShimmeringWorkContent only hands `icon` down",
+    "apps/mobile/src/features/threads/thread-work-log.tsx:237: ShimmerWorkContent only hands `icon` down",
+    "apps/mobile/src/features/threads/thread-work-log.tsx:1609: ToolActivityIconView only hands `fallback` down",
+    "apps/mobile/src/features/threads/thread-work-log.tsx:1631: NativeAppToolActivityIcon only hands `fallback` down",
+    "apps/mobile/src/features/threads/thread-work-log.tsx:1650: ToolActivityImage only hands `fallback` down"
+   ],
+   "body": [
+    "ShimmeringWorkContent ━▶ ShimmerWorkContent ━▶ ToolActivityIconView ━▶ NativeAppToolActivityIcon ━▶ ToolActivityImage ━▶ WorkLogIcon"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/mobile/src/features/threads/thread-work-log.tsx#ThreadThinkingRow.iconSubtleColor",
+   "title": "`iconSubtleColor` passes through 6 components that never use it",
+   "at": "apps/mobile/src/features/threads/thread-work-log.tsx:1558",
+   "notes": [
+    "apps/mobile/src/features/threads/thread-work-log.tsx:1558: ThreadThinkingRow only hands `iconSubtleColor` down",
+    "apps/mobile/src/features/threads/thread-work-log.tsx:325: ShimmeringWorkContent only hands `iconSubtleColor` down",
+    "apps/mobile/src/features/threads/thread-work-log.tsx:238: ShimmerWorkContent only hands `iconSubtleColor` down",
+    "apps/mobile/src/features/threads/thread-work-log.tsx:1610: ToolActivityIconView only hands `fallbackColor` down",
+    "apps/mobile/src/features/threads/thread-work-log.tsx:1632: NativeAppToolActivityIcon only hands `color` down",
+    "apps/mobile/src/features/threads/thread-work-log.tsx:1650: ToolActivityImage only hands `color` down"
+   ],
+   "body": [
+    "ThreadThinkingRow ━▶ ShimmeringWorkContent ━▶ ShimmerWorkContent ━▶ ToolActivityIconView ━▶ NativeAppToolActivityIcon ━▶ ToolActivityImage ━▶ WorkLogIcon"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/mobile/src/features/threads/thread-work-log.tsx#ThreadWorkGroupToggle.iconSubtleColor",
+   "title": "`iconSubtleColor` passes through 6 components that never use it",
+   "at": "apps/mobile/src/features/threads/thread-work-log.tsx:1497",
+   "notes": [
+    "apps/mobile/src/features/threads/thread-work-log.tsx:1497: ThreadWorkGroupToggle only hands `iconSubtleColor` down",
+    "apps/mobile/src/features/threads/thread-work-log.tsx:325: ShimmeringWorkContent only hands `iconSubtleColor` down",
+    "apps/mobile/src/features/threads/thread-work-log.tsx:238: ShimmerWorkContent only hands `iconSubtleColor` down",
+    "apps/mobile/src/features/threads/thread-work-log.tsx:1610: ToolActivityIconView only hands `fallbackColor` down",
+    "apps/mobile/src/features/threads/thread-work-log.tsx:1632: NativeAppToolActivityIcon only hands `color` down",
+    "apps/mobile/src/features/threads/thread-work-log.tsx:1650: ToolActivityImage only hands `color` down"
+   ],
+   "body": [
+    "ThreadWorkGroupToggle ━▶ ShimmeringWorkContent ━▶ ShimmerWorkContent ━▶ ToolActivityIconView ━▶ NativeAppToolActivityIcon ━▶ ToolActivityImage ━▶ WorkLogIcon"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/web/src/components/chat/MarkdownCodeBlock.tsx#MarkdownCodeBlock.theme",
+   "title": "`theme` passes through 3 components that never use it",
+   "at": "apps/web/src/components/chat/MarkdownCodeBlock.tsx:220",
+   "notes": [
+    "apps/web/src/components/chat/MarkdownCodeBlock.tsx:220: MarkdownCodeBlock only hands `theme` down",
+    "apps/web/src/components/chat/MarkdownCodeBlock.tsx:83: MarkdownCodeBlockFrame only hands `theme` down",
+    "apps/web/src/components/chat/MarkdownCodeBlock.tsx:107: MarkdownCodeBlockTitleContent only hands `theme` down"
+   ],
+   "body": [
+    "MarkdownCodeBlock ━▶ MarkdownCodeBlockFrame ━▶ MarkdownCodeBlockTitleContent ━▶ PierreEntryIcon"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/web/src/components/chat/MarkdownFileLink.tsx#MarkdownFileLink.theme",
+   "title": "`theme` passes through 3 components that never use it",
+   "at": "apps/web/src/components/chat/MarkdownFileLink.tsx:374",
+   "notes": [
+    "apps/web/src/components/chat/MarkdownFileLink.tsx:374: MarkdownFileLink only hands `theme` down",
+    "apps/web/src/components/chat/FileTagChip.tsx:21: FileTagChipContent only hands `theme` down",
+    "apps/web/src/components/chat/WorkspaceEntryIcon.tsx:20: WorkspaceEntryIcon only hands `theme` down"
+   ],
+   "body": [
+    "MarkdownFileLink ━▶ FileTagChipContent ━▶ WorkspaceEntryIcon ━▶ PierreEntryIcon"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/web/src/components/chat/TimelineWorkGroupRows.tsx#WorkGroupHeader.iconName",
+   "title": "`iconName` passes through 4 components that never use it",
+   "at": "apps/web/src/components/chat/TimelineWorkGroupRows.tsx:761",
+   "notes": [
+    "apps/web/src/components/chat/TimelineWorkGroupRows.tsx:761: WorkGroupHeader only hands `iconName` down",
+    "apps/web/src/components/chat/TimelineToolActivityIcon.tsx:124: ToolActivityIconView only hands `fallbackName` down",
+    "apps/web/src/components/chat/TimelineToolActivityIcon.tsx:160: NativeAppToolActivityIcon only hands `fallbackName` down",
+    "apps/web/src/components/chat/TimelineToolActivityIcon.tsx:190: ToolActivityImageIcon only hands `fallbackName` down"
+   ],
+   "body": [
+    "WorkGroupHeader ━▶ ToolActivityIconView ━▶ NativeAppToolActivityIcon ━▶ ToolActivityImageIcon ━▶ WorkEntryIcon"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/web/src/components/chat/UserMessageContextChips.tsx#UserMessageSkillChip.copyMarkdown",
+   "title": "`copyMarkdown` passes through 3 components that never use it",
+   "at": "apps/web/src/components/chat/UserMessageContextChips.tsx:129",
+   "notes": [
+    "apps/web/src/components/chat/UserMessageContextChips.tsx:129: UserMessageSkillChip only hands `copyMarkdown` down",
+    "apps/web/src/components/chat/SkillInlineText.tsx:135: SkillChipPopover only hands `copyMarkdown` down",
+    "apps/web/src/components/contextChipParts.tsx:82: ContextChipPopover only hands `copyMarkdown` down"
+   ],
+   "body": [
+    "UserMessageSkillChip ━▶ SkillChipPopover ━▶ ContextChipPopover ━▶ ContextChip"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/web/src/components/chat/V2ItemInspector.tsx#FetchedToolOutput.onImageExpand",
+   "title": "`onImageExpand` passes through 3 components that never use it",
+   "at": "apps/web/src/components/chat/V2ItemInspector.tsx:200",
+   "notes": [
+    "apps/web/src/components/chat/V2ItemInspector.tsx:200: FetchedToolOutput only hands `onImageExpand` down",
+    "apps/web/src/components/chat/V2ItemInspector.tsx:164: ToolOutputImages only hands `onImageExpand` down",
+    "apps/web/src/components/chat/ChatMarkdownMedia.tsx:519: ChatMarkdownAssetImage only hands `onImageExpand` down"
+   ],
+   "body": [
+    "FetchedToolOutput ━▶ ToolOutputImages ━▶ ChatMarkdownAssetImage ━▶ ChatMarkdownImage"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/web/src/components/composerContextPresentation.tsx#ReviewCommentContextChip.kind",
+   "title": "`kind` passes through 3 components that never use it",
+   "at": "apps/web/src/components/composerContextPresentation.tsx:361",
+   "notes": [
+    "apps/web/src/components/composerContextPresentation.tsx:361: ReviewCommentContextChip only hands `kind` down",
+    "apps/web/src/components/composerContextPresentation.tsx:209: ContextChip only hands `kind` down",
+    "apps/web/src/components/contextChipParts.tsx:74: ContextChipPopover only hands `kind` down"
+   ],
+   "body": [
+    "ReviewCommentContextChip ━▶ ContextChip ━▶ ContextChipPopover ━▶ ContextChip"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/web/src/components/files/BrowserDocumentFrame.tsx#BrowserDocumentFrame.pdfActions",
+   "title": "`pdfActions` passes through 3 components that never use it",
+   "at": "apps/web/src/components/files/BrowserDocumentFrame.tsx:175",
+   "notes": [
+    "apps/web/src/components/files/BrowserDocumentFrame.tsx:175: BrowserDocumentFrame only hands `pdfActions` down",
+    "apps/web/src/components/files/BrowserDocumentFrame.tsx:102: PdfDocument only hands `actions` down",
+    "apps/web/src/components/files/BrowserDocumentFrame.tsx:144: PdfDocumentRevision only hands `actions` down"
+   ],
+   "body": [
+    "BrowserDocumentFrame ━▶ PdfDocument ━▶ PdfDocumentRevision ━▶ PdfViewer"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/web/src/components/files/FilePreviewPanel.tsx#FilePreviewPanel.projectId",
+   "title": "`projectId` passes through 3 components that never use it",
+   "at": "apps/web/src/components/files/FilePreviewPanel.tsx:1914",
+   "notes": [
+    "apps/web/src/components/files/FilePreviewPanel.tsx:1914: FilePreviewPanel only hands `projectId` down",
+    "apps/web/src/components/files/FilePreviewPanel.tsx:1146: EditableFileSurface only hands `projectId` down",
+    "apps/web/src/components/diffs/DiffCommentAnnotation.tsx:206: DiffCommentAnnotation only hands `projectId` down"
+   ],
+   "body": [
+    "FilePreviewPanel ━▶ EditableFileSurface ━▶ DiffCommentAnnotation ━▶ SpeechTextField"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/web/src/components/files/FilePreviewPanel.tsx#WorkspaceBrowserPreview.title",
+   "title": "`title` passes through 3 components that never use it",
+   "at": "apps/web/src/components/files/FilePreviewPanel.tsx:355",
+   "notes": [
+    "apps/web/src/components/files/FilePreviewPanel.tsx:355: WorkspaceBrowserPreview only hands `title` down",
+    "apps/web/src/components/files/BrowserDocumentFrame.tsx:173: BrowserDocumentFrame only hands `title` down",
+    "apps/web/src/components/files/BrowserDocumentFrame.tsx:97: PdfDocument only hands `title` down"
+   ],
+   "body": [
+    "WorkspaceBrowserPreview ━▶ BrowserDocumentFrame ━▶ PdfDocument ━▶ PdfDocumentRevision"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/web/src/components/PersistentThreadTerminals.tsx#PersistentThreadTerminalDrawer.keybindings",
+   "title": "`keybindings` passes through 3 components that never use it",
+   "at": "apps/web/src/components/PersistentThreadTerminals.tsx:233",
+   "notes": [
+    "apps/web/src/components/PersistentThreadTerminals.tsx:233: PersistentThreadTerminalDrawer only hands `keybindings` down",
+    "apps/web/src/components/ThreadTerminalDrawer.tsx:2011: ThreadTerminalDrawer only hands `keybindings` down",
+    "apps/web/src/components/ThreadTerminalDrawer.tsx:1456: TerminalSplitPanes only hands `keybindings` down"
+   ],
+   "body": [
+    "PersistentThreadTerminalDrawer ━▶ ThreadTerminalDrawer ━▶ TerminalSplitPanes ━▶ TerminalViewport"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/web/src/components/PersistentThreadTerminals.tsx#PersistentThreadTerminalPanel.keybindings",
+   "title": "`keybindings` passes through 3 components that never use it",
+   "at": "apps/web/src/components/PersistentThreadTerminals.tsx:374",
+   "notes": [
+    "apps/web/src/components/PersistentThreadTerminals.tsx:374: PersistentThreadTerminalPanel only hands `keybindings` down",
+    "apps/web/src/components/ThreadTerminalDrawer.tsx:2011: ThreadTerminalDrawer only hands `keybindings` down",
+    "apps/web/src/components/ThreadTerminalDrawer.tsx:1456: TerminalSplitPanes only hands `keybindings` down"
+   ],
+   "body": [
+    "PersistentThreadTerminalPanel ━▶ ThreadTerminalDrawer ━▶ TerminalSplitPanes ━▶ TerminalViewport"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/web/src/components/PersistentThreadTerminals.tsx#PersistentThreadTerminalPanel.onAddTerminalContext",
+   "title": "`onAddTerminalContext` passes through 3 components that never use it",
+   "at": "apps/web/src/components/PersistentThreadTerminals.tsx:371",
+   "notes": [
+    "apps/web/src/components/PersistentThreadTerminals.tsx:371: PersistentThreadTerminalPanel only hands `onAddTerminalContext` down",
+    "apps/web/src/components/ThreadTerminalDrawer.tsx:2009: ThreadTerminalDrawer only hands `onAddTerminalContext` down",
+    "apps/web/src/components/ThreadTerminalDrawer.tsx:1454: TerminalSplitPanes only hands `onAddTerminalContext` down"
+   ],
+   "body": [
+    "PersistentThreadTerminalPanel ━▶ ThreadTerminalDrawer ━▶ TerminalSplitPanes ━▶ TerminalViewport"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/web/src/components/pullRequest/guide/GuideTour.tsx#GuideTour.commenting",
+   "title": "`commenting` passes through 3 components that never use it",
+   "at": "apps/web/src/components/pullRequest/guide/GuideTour.tsx:150",
+   "notes": [
+    "apps/web/src/components/pullRequest/guide/GuideTour.tsx:150: GuideTour only hands `commenting` down",
+    "apps/web/src/components/pullRequest/guide/GuideStop.tsx:171: GuideStop only hands `commenting` down",
+    "apps/web/src/components/pullRequest/guide/GuideExcerpt.tsx:139: GuideExcerpt only hands `commenting` down"
+   ],
+   "body": [
+    "GuideTour ━▶ GuideStop ━▶ GuideExcerpt ━▶ ExcerptDiff"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/web/src/components/pullRequest/PullRequestGuideTab.tsx#PullRequestGuideTab.onOpenFile",
+   "title": "`onOpenFile` passes through 3 components that never use it",
+   "at": "apps/web/src/components/pullRequest/PullRequestGuideTab.tsx:190",
+   "notes": [
+    "apps/web/src/components/pullRequest/PullRequestGuideTab.tsx:190: PullRequestGuideTab only hands `onOpenFile` down",
+    "apps/web/src/components/pullRequest/guide/GuideTour.tsx:161: GuideTour only hands `onOpenFile` down",
+    "apps/web/src/components/pullRequest/guide/GuideStop.tsx:173: GuideStop only hands `onOpenFile` down"
+   ],
+   "body": [
+    "PullRequestGuideTab ━▶ GuideTour ━▶ GuideStop ━▶ GuideExcerpt"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/web/src/components/pullRequest/PullRequestReviewAnnotation.tsx#ReviewThreadCard.workspaceRoot",
+   "title": "`workspaceRoot` passes through 3 components that never use it",
+   "at": "apps/web/src/components/pullRequest/PullRequestReviewAnnotation.tsx:398",
+   "notes": [
+    "apps/web/src/components/pullRequest/PullRequestReviewAnnotation.tsx:398: ReviewThreadCard only hands `workspaceRoot` down",
+    "apps/web/src/components/pullRequest/PullRequestMarkdownEditor.tsx:112: PullRequestMarkdownEditor only hands `cwd` down",
+    "apps/web/src/components/pullRequest/PullRequestMarkdown.tsx:226: PullRequestMarkdown only hands `cwd` down"
+   ],
+   "body": [
+    "ReviewThreadCard ━▶ PullRequestMarkdownEditor ━▶ PullRequestMarkdown ━▶ PullRequestBodySegmentView"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/web/src/components/pullRequest/PullRequestTimelineTab.tsx#ConversationGroup.cwd",
+   "title": "`cwd` passes through 4 components that never use it",
+   "at": "apps/web/src/components/pullRequest/PullRequestTimelineTab.tsx:471",
+   "notes": [
+    "apps/web/src/components/pullRequest/PullRequestTimelineTab.tsx:471: ConversationGroup only hands `cwd` down",
+    "apps/web/src/components/pullRequest/PullRequestTimelineTab.tsx:364: ConversationCard only hands `cwd` down",
+    "apps/web/src/components/pullRequest/PullRequestMarkdownEditor.tsx:112: PullRequestMarkdownEditor only hands `cwd` down",
+    "apps/web/src/components/pullRequest/PullRequestMarkdown.tsx:226: PullRequestMarkdown only hands `cwd` down"
+   ],
+   "body": [
+    "ConversationGroup ━▶ ConversationCard ━▶ PullRequestMarkdownEditor ━▶ PullRequestMarkdown ━▶ PullRequestBodySegmentView"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/web/src/components/pullRequest/PullRequestTimelineTab.tsx#ReviewThreadEvent.cwd",
+   "title": "`cwd` passes through 4 components that never use it",
+   "at": "apps/web/src/components/pullRequest/PullRequestTimelineTab.tsx:583",
+   "notes": [
+    "apps/web/src/components/pullRequest/PullRequestTimelineTab.tsx:583: ReviewThreadEvent only hands `cwd` down",
+    "apps/web/src/components/pullRequest/PullRequestTimelineTab.tsx:364: ConversationCard only hands `cwd` down",
+    "apps/web/src/components/pullRequest/PullRequestMarkdownEditor.tsx:112: PullRequestMarkdownEditor only hands `cwd` down",
+    "apps/web/src/components/pullRequest/PullRequestMarkdown.tsx:226: PullRequestMarkdown only hands `cwd` down"
+   ],
+   "body": [
+    "ReviewThreadEvent ━▶ ConversationCard ━▶ PullRequestMarkdownEditor ━▶ PullRequestMarkdown ━▶ PullRequestBodySegmentView"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/web/src/components/pullRequest/PullRequestTimelineTab.tsx#ReviewVerdictEvent.cwd",
+   "title": "`cwd` passes through 3 components that never use it",
+   "at": "apps/web/src/components/pullRequest/PullRequestTimelineTab.tsx:817",
+   "notes": [
+    "apps/web/src/components/pullRequest/PullRequestTimelineTab.tsx:817: ReviewVerdictEvent only hands `cwd` down",
+    "apps/web/src/components/pullRequest/PullRequestTimelineTab.tsx:109: TimelineBody only hands `cwd` down",
+    "apps/web/src/components/pullRequest/PullRequestMarkdown.tsx:226: PullRequestMarkdown only hands `cwd` down"
+   ],
+   "body": [
+    "ReviewVerdictEvent ━▶ TimelineBody ━▶ PullRequestMarkdown ━▶ PullRequestBodySegmentView"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/web/src/components/settings/KeybindingsSettings.tsx#KeybindingRowWhen.variables",
+   "title": "`variables` passes through 4 components that never use it",
+   "at": "apps/web/src/components/settings/KeybindingsSettings.tsx:1100",
+   "notes": [
+    "apps/web/src/components/settings/KeybindingsSettings.tsx:1100: KeybindingRowWhen only hands `variables` down",
+    "apps/web/src/components/settings/KeybindingsSettings.tsx:993: WhenClauseControl only hands `variables` down",
+    "apps/web/src/components/settings/KeybindingsSettings.tsx:701: WhenExpressionBuilder only hands `variables` down",
+    "apps/web/src/components/settings/KeybindingsSettings.tsx:416: WhenExpressionNodeEditor only hands `variables` down"
+   ],
+   "body": [
+    "KeybindingRowWhen ━▶ WhenClauseControl ━▶ WhenExpressionBuilder ━▶ WhenExpressionNodeEditor ━▶ WhenVariableSelect"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/web/src/components/settings/KeybindingsSettings.tsx#NewKeybindingWhen.variables",
+   "title": "`variables` passes through 4 components that never use it",
+   "at": "apps/web/src/components/settings/KeybindingsSettings.tsx:1369",
+   "notes": [
+    "apps/web/src/components/settings/KeybindingsSettings.tsx:1369: NewKeybindingWhen only hands `variables` down",
+    "apps/web/src/components/settings/KeybindingsSettings.tsx:993: WhenClauseControl only hands `variables` down",
+    "apps/web/src/components/settings/KeybindingsSettings.tsx:701: WhenExpressionBuilder only hands `variables` down",
+    "apps/web/src/components/settings/KeybindingsSettings.tsx:416: WhenExpressionNodeEditor only hands `variables` down"
+   ],
+   "body": [
+    "NewKeybindingWhen ━▶ WhenClauseControl ━▶ WhenExpressionBuilder ━▶ WhenExpressionNodeEditor ━▶ WhenVariableSelect"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/web/src/components/settings/ProviderSettingsPanel.tsx#RemoteSessionGatedProviderSettings.deviceTabs",
+   "title": "`deviceTabs` passes through 3 components that never use it",
+   "at": "apps/web/src/components/settings/ProviderSettingsPanel.tsx:515",
+   "notes": [
+    "apps/web/src/components/settings/ProviderSettingsPanel.tsx:515: RemoteSessionGatedProviderSettings only hands `deviceTabs` down",
+    "apps/web/src/components/settings/ProviderSettingsPanel.tsx:545: AccessGatedProviderSettings only hands `deviceTabs` down",
+    "apps/web/src/components/settings/ProviderSettingsPanel.tsx:307: EnvironmentUnavailablePlaceholder only hands `deviceTabs` down"
+   ],
+   "body": [
+    "RemoteSessionGatedProviderSettings ━▶ AccessGatedProviderSettings ━▶ EnvironmentUnavailablePlaceholder ━▶ ProviderSettingsPlaceholder"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/mobile/src/features/layout/workspace",
+   "title": "`apps/mobile/src/features/layout/workspace/` is wide: it holds 45 files and directories, more than 40",
+   "at": "apps/mobile/src/features/layout/workspace/AndroidWorkspaceNavigation.android.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/mobile/src/features/pull-requests",
+   "title": "`apps/mobile/src/features/pull-requests/` is wide: it holds 80 files and directories, more than 40",
+   "at": "apps/mobile/src/features/pull-requests/PullRequestActivityFilters.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/mobile/src/features/settings",
+   "title": "`apps/mobile/src/features/settings/` is wide: it holds 52 files and directories, more than 40",
+   "at": "apps/mobile/src/features/settings/ClaudeAccounts.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/mobile/src/features/threads",
+   "title": "`apps/mobile/src/features/threads/` is wide: it holds 172 files and directories, more than 40",
+   "at": "apps/mobile/src/features/threads/BrowserAppIcon.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/mobile/src/lib",
+   "title": "`apps/mobile/src/lib/` is wide: it holds 128 files and directories, more than 40",
+   "at": "apps/mobile/src/lib/android-workspace-navigation.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/mobile/src/native",
+   "title": "`apps/mobile/src/native/` is wide: it holds 54 files and directories, more than 40",
+   "at": "apps/mobile/src/native/AndroidHingeObserver.android.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/mobile/src/state",
+   "title": "`apps/mobile/src/state/` is wide: it holds 101 files and directories, more than 40",
+   "at": "apps/mobile/src/state/acknowledged-thread-messages.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/server/src",
+   "title": "`apps/server/src/` is wide: it holds 94 files and directories, more than 40",
+   "at": "apps/server/src/attachmentPaths.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/server/src/orchestration-v2",
+   "title": "`apps/server/src/orchestration-v2/` is wide: it holds 94 files and directories, more than 40",
+   "at": "apps/server/src/orchestration-v2/AttachmentClaims.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/server/src/persistence/Migrations",
+   "title": "`apps/server/src/persistence/Migrations/` is wide: it holds 121 files and directories, more than 40",
+   "at": "apps/server/src/persistence/Migrations/001_OrchestrationEvents.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/server/src/provider",
+   "title": "`apps/server/src/provider/` is wide: it holds 66 files and directories, more than 40",
+   "at": "apps/server/src/provider/AcpRegistrySessions.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/web/src",
+   "title": "`apps/web/src/` is wide: it holds 129 files and directories, more than 40",
+   "at": "apps/web/src/AppRoot.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/web/src/components",
+   "title": "`apps/web/src/components/` is wide: it holds 157 files and directories, more than 40",
+   "at": "apps/web/src/components/AddProjectToMachineDialog.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/web/src/components/chat",
+   "title": "`apps/web/src/components/chat/` is wide: it holds 292 files and directories, more than 40",
+   "at": "apps/web/src/components/chat/AgentElapsed.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/web/src/components/files",
+   "title": "`apps/web/src/components/files/` is wide: it holds 67 files and directories, more than 40",
+   "at": "apps/web/src/components/files/AttachmentFilePreview.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/web/src/components/pullRequest",
+   "title": "`apps/web/src/components/pullRequest/` is wide: it holds 82 files and directories, more than 40",
+   "at": "apps/web/src/components/pullRequest/ChangeBreakdownGrid.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/web/src/components/settings",
+   "title": "`apps/web/src/components/settings/` is wide: it holds 184 files and directories, more than 40",
+   "at": "apps/web/src/components/settings/AboutVersionTitle.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/web/src/hooks",
+   "title": "`apps/web/src/hooks/` is wide: it holds 61 files and directories, more than 40",
+   "at": "apps/web/src/hooks/FileMetadataThreadProvider.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/web/src/lib",
+   "title": "`apps/web/src/lib/` is wide: it holds 82 files and directories, more than 40",
+   "at": "apps/web/src/lib/accessibilityAnnouncements.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/web/src/routes",
+   "title": "`apps/web/src/routes/` is wide: it holds 47 files and directories, more than 40",
+   "at": "apps/web/src/routes/__root.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/web/src/state",
+   "title": "`apps/web/src/state/` is wide: it holds 62 files and directories, more than 40",
+   "at": "apps/web/src/state/agentSessions.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/client-runtime/src",
+   "title": "`packages/client-runtime/src/` is wide: it holds 84 files and directories, more than 40",
+   "at": "packages/client-runtime/src/assemblyHighlighting.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/client-runtime/src/state",
+   "title": "`packages/client-runtime/src/state/` is wide: it holds 114 files and directories, more than 40",
+   "at": "packages/client-runtime/src/state/archivedThreads.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/contracts/src",
+   "title": "`packages/contracts/src/` is wide: it holds 83 files and directories, more than 40",
+   "at": "packages/contracts/src/acpRegistry.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/provider-core/src/server",
+   "title": "`packages/provider-core/src/server/` is wide: it holds 45 files and directories, more than 40",
+   "at": "packages/provider-core/src/server/IdAllocator.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/shared/src",
+   "title": "`packages/shared/src/` is wide: it holds 171 files and directories, more than 40",
+   "at": "packages/shared/src/AgentScope.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "scripts",
+   "title": "`scripts/` is wide: it holds 47 files and directories, more than 40",
+   "at": "scripts/apply-web-brand-assets.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

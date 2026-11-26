@@ -1,0 +1,157 @@
+{
+ "repo": "thesysdev/openui",
+ "stars": 15510,
+ "sizeKb": 477778,
+ "created": "2024-12-02",
+ "pushed": "2026-11-26",
+ "desc": "The Open Standard for Generative UI",
+ "measuredAt": "2026-11-26T08:42:53.956Z",
+ "commit": "7ce17a1181ebf3a8ba53191ec570e1949e20ae7c",
+ "seconds": 5.5,
+ "files": 3053,
+ "findings": [
+  {
+   "rule": "module-cycle",
+   "key": "docs/app/(home)/openclaw-os <-> docs/app/(home)/sections/StuckInChatSection",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "docs/app/(home)/openclaw-os/page.tsx",
+   "notes": [
+    "upward import: docs/app/(home)/openclaw-os/page.tsx -> docs/app/(home)/sections/StuckInChatSection/StuckInChatSection.tsx"
+   ],
+   "body": [
+    "layers, lowest first: docs/app/(home)/openclaw-os ◀ docs/app/(home)/sections/StuckInChatSection"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/openui-cli/src/commands/create/lib <-> packages/openui-cli/src/lib/scaffold",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/openui-cli/src/commands/create/lib/create-example.ts",
+   "notes": [
+    "upward import: packages/openui-cli/src/commands/create/lib/create-example.ts -> packages/openui-cli/src/lib/scaffold/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/openui-cli/src/commands/create/lib ◀ packages/openui-cli/src/lib/scaffold"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "docs/app/(home)/sections/HeroSection/HeroSection.tsx#DesktopGithubButton.href",
+   "title": "`href` passes through 3 components that never use it",
+   "at": "docs/app/(home)/sections/HeroSection/HeroSection.tsx:301",
+   "notes": [
+    "docs/app/(home)/sections/HeroSection/HeroSection.tsx:301: DesktopGithubButton only hands `href` down",
+    "docs/app/(home)/components/GitHubButton/GitHubButton.tsx:84: GitHubButton only hands `href` down",
+    "docs/app/(home)/components/GitHubButton/GitHubButton.tsx:107: DesktopPillVariant only hands `href` down"
+   ],
+   "body": [
+    "DesktopGithubButton ━▶ GitHubButton ━▶ DesktopPillVariant ━▶ PillLink"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "docs/app/(home)/sections/HeroSection/HeroSection.tsx#DesktopGithubStarButton.href",
+   "title": "`href` passes through 3 components that never use it",
+   "at": "docs/app/(home)/sections/HeroSection/HeroSection.tsx:311",
+   "notes": [
+    "docs/app/(home)/sections/HeroSection/HeroSection.tsx:311: DesktopGithubStarButton only hands `href` down",
+    "docs/app/(home)/components/GitHubButton/GitHubButton.tsx:84: GitHubButton only hands `href` down",
+    "docs/app/(home)/components/GitHubButton/GitHubButton.tsx:107: DesktopPillVariant only hands `href` down"
+   ],
+   "body": [
+    "DesktopGithubStarButton ━▶ GitHubButton ━▶ DesktopPillVariant ━▶ PillLink"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "docs/app/(home)/sections/HeroSection/HeroSection.tsx#HeroSection.githubButtonLabel",
+   "title": "`githubButtonLabel` passes through 4 components that never use it",
+   "at": "docs/app/(home)/sections/HeroSection/HeroSection.tsx:846",
+   "notes": [
+    "docs/app/(home)/sections/HeroSection/HeroSection.tsx:846: HeroSection only hands `githubButtonLabel` down",
+    "docs/app/(home)/sections/HeroSection/HeroSection.tsx:451: DesktopHero only hands `githubButtonLabel` down",
+    "docs/app/(home)/sections/HeroSection/HeroSection.tsx:302: DesktopGithubButton only hands `label` down",
+    "docs/app/(home)/components/GitHubButton/GitHubButton.tsx:84: GitHubButton only hands `label` down"
+   ],
+   "body": [
+    "HeroSection ━▶ DesktopHero ━▶ DesktopGithubButton ━▶ GitHubButton ━▶ DesktopPillVariant"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "docs/app/(home)/sections/HeroSection/HeroSection.tsx#HeroSection.githubRepoUrl",
+   "title": "`githubRepoUrl` passes through 5 components that never use it",
+   "at": "docs/app/(home)/sections/HeroSection/HeroSection.tsx:864",
+   "notes": [
+    "docs/app/(home)/sections/HeroSection/HeroSection.tsx:864: HeroSection only hands `githubRepoUrl` down",
+    "docs/app/(home)/sections/HeroSection/HeroSection.tsx:567: MobileHero only hands `githubRepoUrl` down",
+    "docs/app/(home)/sections/HeroSection/HeroSection.tsx:326: GitHubBanner only hands `href` down",
+    "docs/app/(home)/components/GitHubButton/GitHubButton.tsx:84: GitHubButton only hands `href` down",
+    "docs/app/(home)/components/GitHubButton/GitHubButton.tsx:107: DesktopPillVariant only hands `href` down"
+   ],
+   "body": [
+    "HeroSection ━▶ MobileHero ━▶ GitHubBanner ━▶ GitHubButton ━▶ DesktopPillVariant ━▶ PillLink"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "docs/components",
+   "title": "`docs/components/` is wide: it holds 42 files and directories, more than 40",
+   "at": "docs/components/C1DocsDialog.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/libraries/intelligent-ui/src/lib",
+   "title": "`packages/libraries/intelligent-ui/src/lib/` is wide: it holds 48 files and directories, more than 40",
+   "at": "packages/libraries/intelligent-ui/src/lib/controls.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/react-components/src/components",
+   "title": "`packages/react-components/src/components/` is wide: it holds 70 files and directories, more than 40",
+   "at": "packages/react-components/src/components",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/react-email/src/components",
+   "title": "`packages/react-email/src/components/` is wide: it holds 44 files and directories, more than 40",
+   "at": "packages/react-email/src/components/Article.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/react-ui/src/components",
+   "title": "`packages/react-ui/src/components/` is wide: it holds 75 files and directories, more than 40",
+   "at": "packages/react-ui/src/components",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/react-ui/src/genui-lib",
+   "title": "`packages/react-ui/src/genui-lib/` is wide: it holds 71 files and directories, more than 40",
+   "at": "packages/react-ui/src/genui-lib/cardActionUtils.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

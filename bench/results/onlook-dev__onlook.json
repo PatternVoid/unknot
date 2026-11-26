@@ -1,0 +1,272 @@
+{
+ "repo": "onlook-dev/onlook",
+ "stars": 27957,
+ "sizeKb": 92056,
+ "created": "2024-06-25",
+ "pushed": "2026-11-26",
+ "desc": "The Developer Tool for Designers • An Open-Source AI-First Design tool • Visually build, style, and edit your code with AI • World's best, t",
+ "measuredAt": "2026-11-26T08:31:54.302Z",
+ "commit": "1648c3a307911af76a7e3013941399424080a159",
+ "seconds": 18.6,
+ "files": 1365,
+ "findings": [
+  {
+   "rule": "long-file",
+   "key": "apps/studio/src/main/agent-host/index.ts",
+   "title": "`apps/studio/src/main/agent-host/index.ts` is long: it has 1791 lines, more than 1500",
+   "at": "apps/studio/src/main/agent-host/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/chat-ui/src/ChatPanel.tsx",
+   "title": "`packages/chat-ui/src/ChatPanel.tsx` is long: it has 1532 lines, more than 1500",
+   "at": "packages/chat-ui/src/ChatPanel.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/studio/src/main/agent-host <-> apps/studio/src/main/agent-host/appserver <-> apps/studio/src/main/artifacts <-> apps/studio/src/main/canvas <-> apps/studio/src/main/canvas/thumbnail <-> apps/studio/src/main/claude <-> apps/studio/src/main/cloud <-> apps/studio/src/main/code <-> apps/studio/src/main/codex <-> apps/studio/src/main/diagnostics <-> apps/studio/src/main/drafts <-> apps/studio/src/main/errors <-> apps/studio/src/main/frames <-> apps/studio/src/main/git-status <-> apps/studio/src/main/github-import <-> apps/studio/src/main/identity <-> apps/studio/src/main/images <-> apps/studio/src/main/ipc <-> apps/studio/src/main/location <-> apps/studio/src/main/notifications <-> apps/studio/src/main/onboarding <-> apps/studio/src/main/panels <-> apps/studio/src/main/perf <-> apps/studio/src/main/project-setup <-> apps/studio/src/main/server <-> apps/studio/src/main/settings <-> apps/studio/src/main/sidebar-layout <-> apps/studio/src/main/starter <-> apps/studio/src/main/tabs <-> apps/studio/src/main/telemetry <-> apps/studio/src/main/window <-> apps/studio/src/main/workspace",
+   "title": "32 modules import each other; 119 imports go against the layers",
+   "at": "apps/studio/src/main/agent-host/delete-project-file.ts",
+   "notes": [
+    "upward import: apps/studio/src/main/agent-host/delete-project-file.ts -> apps/studio/src/main/code/scope.ts",
+    "upward import: apps/studio/src/main/agent-host/index.ts -> apps/studio/src/main/canvas/thumbnail/compose.ts",
+    "upward import: apps/studio/src/main/agent-host/index.ts -> apps/studio/src/main/codex/index.ts",
+    "upward import: apps/studio/src/main/agent-host/index.ts -> apps/studio/src/main/settings/changed.ts",
+    "upward import: apps/studio/src/main/agent-host/index.ts -> apps/studio/src/main/notifications/index.ts",
+    "upward import: apps/studio/src/main/agent-host/index.ts -> apps/studio/src/main/drafts/state.ts",
+    "upward import: apps/studio/src/main/agent-host/appserver/session.ts -> apps/studio/src/main/project-setup/approval.ts",
+    "upward import: apps/studio/src/main/agent-host/appserver/index.ts -> apps/studio/src/main/settings/resolve.ts",
+    "upward import: apps/studio/src/main/artifacts/grants.ts -> apps/studio/src/main/agent-host/harness.ts",
+    "upward import: apps/studio/src/main/canvas/cdp.ts -> apps/studio/src/main/errors/message.ts",
+    "upward import: apps/studio/src/main/canvas/cdp.ts -> apps/studio/src/main/perf/probe.ts",
+    "upward import: apps/studio/src/main/diagnostics/index.ts -> apps/studio/src/main/identity/ipc.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/studio/src/main/telemetry ◀ apps/studio/src/main/ipc ◀ apps/studio/src/main/canvas ◀ apps/studio/src/main/server ◀ apps/studio/src/main/starter ◀ apps/studio/src/main/workspace ◀ apps/studio/src/main/git-status ◀ apps/studio/src/main/sidebar-layout ◀ apps/studio/src/main/diagnostics ◀ apps/studio/src/main/window ◀ apps/studio/src/main/tabs ◀ apps/studio/src/main/errors ◀ apps/studio/src/main/identity ◀ apps/studio/src/main/cloud ◀ apps/studio/src/main/github-import ◀ apps/studio/src/main/panels ◀ apps/studio/src/main/images ◀ apps/studio/src/main/artifacts ◀ apps/studio/src/main/frames ◀ apps/studio/src/main/agent-host/appserver ◀ apps/studio/src/main/onboarding ◀ apps/studio/src/main/agent-host ◀ apps/studio/src/main/claude ◀ apps/studio/src/main/code ◀ apps/studio/src/main/codex ◀ apps/studio/src/main/drafts ◀ apps/studio/src/main/perf ◀ apps/studio/src/main/canvas/thumbnail ◀ apps/studio/src/main/project-setup ◀ apps/studio/src/main/settings ◀ apps/studio/src/main/notifications ◀ apps/studio/src/main/location"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/studio/src/main/env <-> apps/studio/src/main/log <-> apps/studio/src/main/state",
+   "title": "3 modules import each other; 1 import goes against the layers",
+   "at": "apps/studio/src/main/env/shell-env.ts",
+   "notes": [
+    "upward import: apps/studio/src/main/env/shell-env.ts -> apps/studio/src/main/log/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/studio/src/main/env ◀ apps/studio/src/main/state ◀ apps/studio/src/main/log"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/studio/src/renderer/src/activation <-> apps/studio/src/renderer/src/agent-setup <-> apps/studio/src/renderer/src/agentStatus <-> apps/studio/src/renderer/src/canvas <-> apps/studio/src/renderer/src/canvas/artifact <-> apps/studio/src/renderer/src/canvas/frame <-> apps/studio/src/renderer/src/canvas/image <-> apps/studio/src/renderer/src/canvas/inspire <-> apps/studio/src/renderer/src/canvas/menu <-> apps/studio/src/renderer/src/chat <-> apps/studio/src/renderer/src/chrome <-> apps/studio/src/renderer/src/chrome/tabs <-> apps/studio/src/renderer/src/cloud <-> apps/studio/src/renderer/src/code <-> apps/studio/src/renderer/src/create <-> apps/studio/src/renderer/src/diagnostics <-> apps/studio/src/renderer/src/github-import <-> apps/studio/src/renderer/src/login <-> apps/studio/src/renderer/src/notifications <-> apps/studio/src/renderer/src/onboarding <-> apps/studio/src/renderer/src/panels <-> apps/studio/src/renderer/src/perf <-> apps/studio/src/renderer/src/project-setup <-> apps/studio/src/renderer/src/projects <-> apps/studio/src/renderer/src/rail <-> apps/studio/src/renderer/src/reorder <-> apps/studio/src/renderer/src/server <-> apps/studio/src/renderer/src/settings <-> apps/studio/src/renderer/src/sidebar <-> apps/studio/src/renderer/src/tips <-> apps/studio/src/renderer/src/topbar <-> apps/studio/src/renderer/src/tour <-> apps/studio/src/renderer/src/workspace",
+   "title": "33 modules import each other; 75 imports go against the layers",
+   "at": "apps/studio/src/renderer/src/agent-setup/strings.ts",
+   "notes": [
+    "upward import: apps/studio/src/renderer/src/agent-setup/strings.ts -> apps/studio/src/renderer/src/chat/limitCopy.ts",
+    "upward import: apps/studio/src/renderer/src/agent-setup/ConnectStep.tsx -> apps/studio/src/renderer/src/settings/store.ts",
+    "upward import: apps/studio/src/renderer/src/agentStatus/lines.ts -> apps/studio/src/renderer/src/chat/workingRow.ts",
+    "upward import: apps/studio/src/renderer/src/agentStatus/useStatusLines.ts -> apps/studio/src/renderer/src/sidebar/designRow.ts",
+    "upward import: apps/studio/src/renderer/src/canvas/store.ts -> apps/studio/src/renderer/src/settings/store.ts",
+    "upward import: apps/studio/src/renderer/src/canvas/Canvas.tsx -> apps/studio/src/renderer/src/code/selectionMapping.ts",
+    "upward import: apps/studio/src/renderer/src/canvas/ConnectFlow.tsx -> apps/studio/src/renderer/src/onboarding/ImportSourceChooser.tsx",
+    "upward import: apps/studio/src/renderer/src/canvas/CanvasCorner.tsx -> apps/studio/src/renderer/src/notifications/foot.ts",
+    "upward import: apps/studio/src/renderer/src/canvas/CanvasCorner.tsx -> apps/studio/src/renderer/src/tips/TipsButton.tsx",
+    "upward import: apps/studio/src/renderer/src/canvas/artifact/ArtifactNode.tsx -> apps/studio/src/renderer/src/diagnostics/registry.ts",
+    "upward import: apps/studio/src/renderer/src/canvas/artifact/ArtifactNode.tsx -> apps/studio/src/renderer/src/canvas/menu/CanvasNodeMenu.tsx",
+    "upward import: apps/studio/src/renderer/src/canvas/artifact/ArtifactList.tsx -> apps/studio/src/renderer/src/projects/gridTrack.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/studio/src/renderer/src/workspace ◀ apps/studio/src/renderer/src/canvas/inspire ◀ apps/studio/src/renderer/src/panels ◀ apps/studio/src/renderer/src/canvas ◀ apps/studio/src/renderer/src/activation ◀ apps/studio/src/renderer/src/perf ◀ apps/studio/src/renderer/src/topbar ◀ apps/studio/src/renderer/src/tips ◀ apps/studio/src/renderer/src/agent-setup ◀ apps/studio/src/renderer/src/settings ◀ apps/studio/src/renderer/src/tour ◀ apps/studio/src/renderer/src/login ◀ apps/studio/src/renderer/src/rail ◀ apps/studio/src/renderer/src/chrome ◀ apps/studio/src/renderer/src/create ◀ apps/studio/src/renderer/src/server ◀ apps/studio/src/renderer/src/canvas/frame ◀ apps/studio/src/renderer/src/canvas/artifact ◀ apps/studio/src/renderer/src/reorder ◀ apps/studio/src/renderer/src/github-import ◀ apps/studio/src/renderer/src/projects ◀ apps/studio/src/renderer/src/chrome/tabs ◀ apps/studio/src/renderer/src/code ◀ apps/studio/src/renderer/src/diagnostics ◀ apps/studio/src/renderer/src/project-setup ◀ apps/studio/src/renderer/src/agentStatus ◀ apps/studio/src/renderer/src/canvas/menu ◀ apps/studio/src/renderer/src/notifications ◀ apps/studio/src/renderer/src/sidebar ◀ apps/studio/src/renderer/src/chat ◀ apps/studio/src/renderer/src/canvas/image ◀ apps/studio/src/renderer/src/onboarding ◀ apps/studio/src/renderer/src/cloud"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/studio/src/renderer/src/dev/showroom/artifacts.tsx#CanvasTitleState.isWorking",
+   "title": "`isWorking` passes through 3 components that never use it",
+   "at": "apps/studio/src/renderer/src/dev/showroom/artifacts.tsx:141",
+   "notes": [
+    "apps/studio/src/renderer/src/dev/showroom/artifacts.tsx:141: CanvasTitleState only hands `isWorking` down",
+    "apps/studio/src/renderer/src/canvas/artifact/ArtifactNode.tsx:181: ArtifactNodeSurface only hands `isWorking` down",
+    "apps/studio/src/renderer/src/canvas/artifact/ArtifactTitle.tsx:85: ArtifactTitle only hands `isShimmering` down"
+   ],
+   "body": [
+    "CanvasTitleState ━▶ ArtifactNodeSurface ━▶ ArtifactTitle ━▶ TitleInk"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/studio/src/renderer/src/dev/showroom/canvas.tsx#QuotedArtifact.isWorking",
+   "title": "`isWorking` passes through 3 components that never use it",
+   "at": "apps/studio/src/renderer/src/dev/showroom/canvas.tsx:764",
+   "notes": [
+    "apps/studio/src/renderer/src/dev/showroom/canvas.tsx:764: QuotedArtifact only hands `isWorking` down",
+    "apps/studio/src/renderer/src/canvas/artifact/ArtifactNode.tsx:181: ArtifactNodeSurface only hands `isWorking` down",
+    "apps/studio/src/renderer/src/canvas/artifact/ArtifactTitle.tsx:85: ArtifactTitle only hands `isShimmering` down"
+   ],
+   "body": [
+    "QuotedArtifact ━▶ ArtifactNodeSurface ━▶ ArtifactTitle ━▶ TitleInk"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/chat-ui/src/ChatPanel.tsx#ChatPanel.chevronIcon",
+   "title": "`chevronIcon` passes through 5 components that never use it",
+   "at": "packages/chat-ui/src/ChatPanel.tsx:725",
+   "notes": [
+    "packages/chat-ui/src/ChatPanel.tsx:725: ChatPanel only hands `chevronIcon` down",
+    "packages/chat-ui/src/ChatPanel.tsx:1525: TranscriptRow only hands `chevronIcon` down",
+    "packages/chat-ui/src/ToolCalls.tsx:155: ToolCalls only hands `chevronIcon` down",
+    "packages/chat-ui/src/ToolApproval.tsx:86: ApprovalRequest only hands `chevronIcon` down",
+    "packages/chat-ui/src/tool-rows/ToolRow.tsx:94: ToolRow only hands `chevronIcon` down"
+   ],
+   "body": [
+    "ChatPanel ━▶ TranscriptRow ━▶ ToolCalls ━▶ ApprovalRequest ━▶ ToolRow ━▶ RowChevron"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/chat-ui/src/ChatPanel.tsx#ChatPanel.onRespond",
+   "title": "`onRespond` passes through 4 components that never use it",
+   "at": "packages/chat-ui/src/ChatPanel.tsx:715",
+   "notes": [
+    "packages/chat-ui/src/ChatPanel.tsx:715: ChatPanel only hands `onRespond` down",
+    "packages/chat-ui/src/ChatPanel.tsx:1526: TranscriptRow only hands `onRespond` down",
+    "packages/chat-ui/src/ToolCalls.tsx:156: ToolCalls only hands `onRespond` down",
+    "packages/chat-ui/src/ToolApproval.tsx:95: ApprovalRequest only hands `onRespond` down"
+   ],
+   "body": [
+    "ChatPanel ━▶ TranscriptRow ━▶ ToolCalls ━▶ ApprovalRequest ━▶ PermissionActions"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/chat-ui/src/ChatPanel.tsx#ChatPanel.resolveImage",
+   "title": "`resolveImage` passes through 3 components that never use it",
+   "at": "packages/chat-ui/src/ChatPanel.tsx:726",
+   "notes": [
+    "packages/chat-ui/src/ChatPanel.tsx:726: ChatPanel only hands `resolveImage` down",
+    "packages/chat-ui/src/ChatPanel.tsx:1383: TranscriptRow only hands `resolveImage` down",
+    "packages/chat-ui/src/SubmittedAttachments.tsx:268: SubmittedAttachments only hands `resolveImage` down"
+   ],
+   "body": [
+    "ChatPanel ━▶ TranscriptRow ━▶ SubmittedAttachments ━▶ SubmittedImage"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "apps/studio/src/main/tabs/host.ts",
+   "title": "`apps/studio/src/main/tabs/host.ts` has 35 functions that only pass their arguments on",
+   "at": "apps/studio/src/main/tabs/host.ts:66",
+   "notes": [
+    "apps/studio/src/main/tabs/host.ts:66: TabHost.isBandContents ━▶ this.pieces.window.isBandContents (apps/studio/src/main/tabs/window.ts)",
+    "apps/studio/src/main/tabs/host.ts:70: TabHost.expand ━▶ this.pieces.window.expand (apps/studio/src/main/tabs/window.ts)",
+    "apps/studio/src/main/tabs/host.ts:82: TabHost.previewOf ━▶ this.pieces.strip.previewOf (apps/studio/src/main/tabs/strip.ts)",
+    "apps/studio/src/main/tabs/host.ts:86: TabHost.rename ━▶ this.pieces.strip.rename (apps/studio/src/main/tabs/strip.ts)",
+    "apps/studio/src/main/tabs/host.ts:90: TabHost.reorder ━▶ this.pieces.strip.reorder (apps/studio/src/main/tabs/strip.ts)",
+    "apps/studio/src/main/tabs/host.ts:94: TabHost.noteContext ━▶ this.pieces.strip.noteContext (apps/studio/src/main/tabs/strip.ts)",
+    "apps/studio/src/main/tabs/host.ts:98: TabHost.noteWorking ━▶ this.pieces.strip.noteWorking (apps/studio/src/main/tabs/strip.ts)",
+    "apps/studio/src/main/tabs/host.ts:102: TabHost.noteStatus ━▶ this.pieces.strip.noteStatus (apps/studio/src/main/tabs/strip.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/studio/src/main",
+   "title": "`apps/studio/src/main/` is wide: it holds 54 files and directories, more than 40",
+   "at": "apps/studio/src/main/build-info.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/studio/src/main/agent-host",
+   "title": "`apps/studio/src/main/agent-host/` is wide: it holds 70 files and directories, more than 40",
+   "at": "apps/studio/src/main/agent-host/app-return.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/studio/src/main/tabs",
+   "title": "`apps/studio/src/main/tabs/` is wide: it holds 66 files and directories, more than 40",
+   "at": "apps/studio/src/main/tabs/activation.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/studio/src/renderer/src",
+   "title": "`apps/studio/src/renderer/src/` is wide: it holds 69 files and directories, more than 40",
+   "at": "apps/studio/src/renderer/src/App.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/studio/src/renderer/src/canvas",
+   "title": "`apps/studio/src/renderer/src/canvas/` is wide: it holds 81 files and directories, more than 40",
+   "at": "apps/studio/src/renderer/src/canvas/Canvas.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/studio/src/renderer/src/chat",
+   "title": "`apps/studio/src/renderer/src/chat/` is wide: it holds 66 files and directories, more than 40",
+   "at": "apps/studio/src/renderer/src/chat/AttachmentChips.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/studio/src/renderer/src/dev/showroom",
+   "title": "`apps/studio/src/renderer/src/dev/showroom/` is wide: it holds 48 files and directories, more than 40",
+   "at": "apps/studio/src/renderer/src/dev/showroom/Showroom.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/chat-ui/src",
+   "title": "`packages/chat-ui/src/` is wide: it holds 51 files and directories, more than 40",
+   "at": "packages/chat-ui/src/AnsweredQuestions.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/events/src",
+   "title": "`packages/events/src/` is wide: it holds 72 files and directories, more than 40",
+   "at": "packages/events/src/app-commands.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

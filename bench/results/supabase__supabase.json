@@ -1,0 +1,628 @@
+{
+ "repo": "supabase/supabase",
+ "stars": 115525,
+ "sizeKb": 2545693,
+ "created": "2019-10-12",
+ "pushed": "2026-11-26",
+ "desc": "The Postgres development platform. Supabase gives you a dedicated Postgres database to build your web, mobile, and AI applications.",
+ "measuredAt": "2026-11-26T08:10:52.915Z",
+ "commit": "5d897958ec4895281fd2b482091ed45ed019ed40",
+ "seconds": 29.9,
+ "files": 7609,
+ "findings": [
+  {
+   "rule": "import-cycle",
+   "key": "apps/docs/components/Navigation/NavigationMenu/NavigationMenu.tsx <-> apps/docs/components/Navigation/NavigationMenu/NavigationMenuGuideList.tsx",
+   "title": "2 files import each other",
+   "at": "apps/docs/components/Navigation/NavigationMenu/NavigationMenu.tsx",
+   "notes": [
+    "apps/docs/components/Navigation/NavigationMenu/NavigationMenu.tsx imports apps/docs/components/Navigation/NavigationMenu/NavigationMenuGuideList.tsx",
+    "apps/docs/components/Navigation/NavigationMenu/NavigationMenuGuideList.tsx imports apps/docs/components/Navigation/NavigationMenu/NavigationMenu.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/studio/components/interfaces/Database/Schemas/SchemaTableNode.tsx <-> apps/studio/components/interfaces/Database/Schemas/Schemas.utils.ts",
+   "title": "2 files import each other",
+   "at": "apps/studio/components/interfaces/Database/Schemas/SchemaTableNode.tsx",
+   "notes": [
+    "apps/studio/components/interfaces/Database/Schemas/SchemaTableNode.tsx imports apps/studio/components/interfaces/Database/Schemas/Schemas.utils.ts",
+    "apps/studio/components/interfaces/Database/Schemas/Schemas.utils.ts imports apps/studio/components/interfaces/Database/Schemas/SchemaTableNode.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/studio/components/interfaces/Integrations/Queues/QueueCells.tsx <-> apps/studio/components/interfaces/Integrations/Queues/Queues.utils.tsx",
+   "title": "2 files import each other",
+   "at": "apps/studio/components/interfaces/Integrations/Queues/QueueCells.tsx",
+   "notes": [
+    "apps/studio/components/interfaces/Integrations/Queues/QueueCells.tsx imports apps/studio/components/interfaces/Integrations/Queues/Queues.utils.tsx",
+    "apps/studio/components/interfaces/Integrations/Queues/Queues.utils.tsx imports apps/studio/components/interfaces/Integrations/Queues/QueueCells.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/studio/components/interfaces/Realtime/Inspector/MessagesTable.tsx <-> apps/studio/components/interfaces/Realtime/Inspector/RealtimeMessageColumnRenderer.tsx",
+   "title": "2 files import each other",
+   "at": "apps/studio/components/interfaces/Realtime/Inspector/MessagesTable.tsx",
+   "notes": [
+    "apps/studio/components/interfaces/Realtime/Inspector/MessagesTable.tsx imports apps/studio/components/interfaces/Realtime/Inspector/RealtimeMessageColumnRenderer.tsx",
+    "apps/studio/components/interfaces/Realtime/Inspector/RealtimeMessageColumnRenderer.tsx imports apps/studio/components/interfaces/Realtime/Inspector/MessagesTable.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/studio/components/interfaces/Settings/Integrations/AWSPrivateLink/AWSPrivateLinkSection.tsx <-> apps/studio/components/interfaces/Settings/Integrations/GithubIntegration/GithubSection.tsx <-> apps/studio/components/interfaces/Settings/Integrations/IntegrationsSettings.tsx <-> apps/studio/components/interfaces/Settings/Integrations/VercelIntegration/VercelSection.tsx",
+   "title": "4 files import each other",
+   "at": "apps/studio/components/interfaces/Settings/Integrations/AWSPrivateLink/AWSPrivateLinkSection.tsx",
+   "notes": [
+    "apps/studio/components/interfaces/Settings/Integrations/AWSPrivateLink/AWSPrivateLinkSection.tsx imports apps/studio/components/interfaces/Settings/Integrations/IntegrationsSettings.tsx",
+    "apps/studio/components/interfaces/Settings/Integrations/IntegrationsSettings.tsx imports apps/studio/components/interfaces/Settings/Integrations/AWSPrivateLink/AWSPrivateLinkSection.tsx"
+   ],
+   "body": [
+    "in the cycle: apps/studio/components/interfaces/Settings/Integrations/AWSPrivateLink/AWSPrivateLinkSection.tsx, apps/studio/components/interfaces/Settings/Integrations/GithubIntegration/GithubSection.tsx, apps/studio/components/interfaces/Settings/Integrations/IntegrationsSettings.tsx, apps/studio/components/interfaces/Settings/Integrations/VercelIntegration/VercelSection.tsx"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/studio/components/ui/PartnerIcon.tsx <-> apps/studio/components/ui/PartnerManagedResource.tsx",
+   "title": "2 files import each other",
+   "at": "apps/studio/components/ui/PartnerIcon.tsx",
+   "notes": [
+    "apps/studio/components/ui/PartnerIcon.tsx imports apps/studio/components/ui/PartnerManagedResource.tsx",
+    "apps/studio/components/ui/PartnerManagedResource.tsx imports apps/studio/components/ui/PartnerIcon.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/www/components/LaunchWeek/7/Releases/Day5.tsx <-> apps/www/components/LaunchWeek/7/Releases/index.tsx",
+   "title": "2 files import each other",
+   "at": "apps/www/components/LaunchWeek/7/Releases/Day5.tsx",
+   "notes": [
+    "apps/www/components/LaunchWeek/7/Releases/Day5.tsx imports apps/www/components/LaunchWeek/7/Releases/index.tsx",
+    "apps/www/components/LaunchWeek/7/Releases/index.tsx imports apps/www/components/LaunchWeek/7/Releases/Day5.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/studio/routeTree.gen.ts",
+   "title": "`apps/studio/routeTree.gen.ts` is long: it has 6892 lines, more than 1500",
+   "at": "apps/studio/routeTree.gen.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/studio/state/storage-explorer.tsx",
+   "title": "`apps/studio/state/storage-explorer.tsx` is long: it has 2231 lines, more than 1500",
+   "at": "apps/studio/state/storage-explorer.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/common/telemetry-constants.ts",
+   "title": "`packages/common/telemetry-constants.ts` is long: it has 2248 lines, more than 1500",
+   "at": "packages/common/telemetry-constants.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/pg-meta/src/sql/studio/advisor/lints.ts",
+   "title": "`packages/pg-meta/src/sql/studio/advisor/lints.ts` is long: it has 1745 lines, more than 1500",
+   "at": "packages/pg-meta/src/sql/studio/advisor/lints.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/docs/features/docs <-> apps/docs/features/ui",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/docs/features/ui/Tabs.tsx",
+   "notes": [
+    "upward import: apps/docs/features/ui/Tabs.tsx -> apps/docs/features/docs/GuidesMdx.state.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/docs/features/ui ◀ apps/docs/features/docs"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/docs/resources/globalSearch <-> apps/docs/resources/guide <-> apps/docs/resources/reference <-> apps/docs/resources/troubleshooting",
+   "title": "4 modules import each other; 5 imports go against the layers",
+   "at": "apps/docs/resources/globalSearch/globalSearchModel.ts",
+   "notes": [
+    "upward import: apps/docs/resources/globalSearch/globalSearchModel.ts -> apps/docs/resources/guide/guideModel.ts",
+    "upward import: apps/docs/resources/globalSearch/globalSearchModel.ts -> apps/docs/resources/troubleshooting/troubleshootingModel.ts",
+    "upward import: apps/docs/resources/globalSearch/globalSearchModel.ts -> apps/docs/resources/reference/referenceCLIModel.ts",
+    "upward import: apps/docs/resources/globalSearch/globalSearchModel.ts -> apps/docs/resources/reference/referenceManagementApiModel.ts",
+    "upward import: apps/docs/resources/globalSearch/globalSearchModel.ts -> apps/docs/resources/reference/referenceSDKModel.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/docs/resources/globalSearch ◀ apps/docs/resources/guide ◀ apps/docs/resources/reference ◀ apps/docs/resources/troubleshooting"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/studio/components/grid/components/formatter <-> apps/studio/components/grid/components/grid <-> apps/studio/components/grid/components/menu <-> apps/studio/components/grid/utils",
+   "title": "4 modules import each other; 9 imports go against the layers",
+   "at": "apps/studio/components/grid/components/menu/RowContextMenu.tsx",
+   "notes": [
+    "upward import: apps/studio/components/grid/components/menu/RowContextMenu.tsx -> apps/studio/components/grid/utils/common.ts",
+    "upward import: apps/studio/components/grid/components/grid/ColumnOverlayItem.tsx -> apps/studio/components/grid/utils/gridColumns.tsx",
+    "upward import: apps/studio/components/grid/components/grid/Grid.utils.tsx -> apps/studio/components/grid/utils/queueOperationUtils.ts",
+    "upward import: apps/studio/components/grid/components/formatter/BinaryFormatter.tsx -> apps/studio/components/grid/utils/sensitive-data.ts",
+    "upward import: apps/studio/components/grid/components/formatter/BooleanFormatter.tsx -> apps/studio/components/grid/utils/sensitive-data.ts",
+    "upward import: apps/studio/components/grid/components/formatter/DefaultFormatter.tsx -> apps/studio/components/grid/utils/sensitive-data.ts",
+    "upward import: apps/studio/components/grid/components/formatter/CellContextMenuWrapper.tsx -> apps/studio/components/grid/utils/common.ts",
+    "upward import: apps/studio/components/grid/components/formatter/JsonFormatter.tsx -> apps/studio/components/grid/utils/sensitive-data.ts",
+    "upward import: apps/studio/components/grid/components/formatter/ForeignKeyFormatter.tsx -> apps/studio/components/grid/utils/sensitive-data.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/studio/components/grid/components/menu ◀ apps/studio/components/grid/components/formatter ◀ apps/studio/components/grid/components/grid ◀ apps/studio/components/grid/utils"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/studio/components/interfaces/Auth/EmailTemplates <-> apps/studio/components/interfaces/Auth/SmtpForm",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/studio/components/interfaces/Auth/EmailTemplates/EmailTemplates.utils.ts",
+   "notes": [
+    "upward import: apps/studio/components/interfaces/Auth/EmailTemplates/EmailTemplates.utils.ts -> apps/studio/components/interfaces/Auth/SmtpForm/SmtpForm.utils.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/studio/components/interfaces/Auth/EmailTemplates ◀ apps/studio/components/interfaces/Auth/SmtpForm"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/studio/components/interfaces/ConnectSheet <-> apps/studio/components/interfaces/Integrations/Warehouse",
+   "title": "2 modules import each other; 2 imports go against the layers",
+   "at": "apps/studio/components/interfaces/ConnectSheet/WarehouseTab.tsx",
+   "notes": [
+    "upward import: apps/studio/components/interfaces/ConnectSheet/WarehouseTab.tsx -> apps/studio/components/interfaces/Integrations/Warehouse/Warehouse.utils.ts",
+    "upward import: apps/studio/components/interfaces/ConnectSheet/WarehouseTab.tsx -> apps/studio/components/interfaces/Integrations/Warehouse/WarehouseConnectSection.tsx"
+   ],
+   "body": [
+    "layers, lowest first: apps/studio/components/interfaces/ConnectSheet ◀ apps/studio/components/interfaces/Integrations/Warehouse"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/studio/components/interfaces/Database/Replication/CreatePipeline <-> apps/studio/components/interfaces/Database/Replication/DestinationPanel <-> apps/studio/components/interfaces/Database/Replication/DestinationPanel/DestinationForm",
+   "title": "3 modules import each other; 7 imports go against the layers",
+   "at": "apps/studio/components/interfaces/Database/Replication/CreatePipeline/PipelineCreationFlow.tsx",
+   "notes": [
+    "upward import: apps/studio/components/interfaces/Database/Replication/CreatePipeline/PipelineCreationFlow.tsx -> apps/studio/components/interfaces/Database/Replication/DestinationPanel/DestinationPanel.constants.ts",
+    "upward import: apps/studio/components/interfaces/Database/Replication/DestinationPanel/DestinationForm/index.tsx -> apps/studio/components/interfaces/Database/Replication/CreatePipeline/PipelineConnectionSection.tsx",
+    "upward import: apps/studio/components/interfaces/Database/Replication/DestinationPanel/DestinationForm/index.tsx -> apps/studio/components/interfaces/Database/Replication/CreatePipeline/PipelineDataReview.tsx",
+    "upward import: apps/studio/components/interfaces/Database/Replication/DestinationPanel/DestinationForm/index.tsx -> apps/studio/components/interfaces/Database/Replication/CreatePipeline/PipelineDataSection.tsx",
+    "upward import: apps/studio/components/interfaces/Database/Replication/DestinationPanel/DestinationForm/index.tsx -> apps/studio/components/interfaces/Database/Replication/CreatePipeline/PipelineDestinationReview.tsx",
+    "upward import: apps/studio/components/interfaces/Database/Replication/DestinationPanel/DestinationForm/index.tsx -> apps/studio/components/interfaces/Database/Replication/CreatePipeline/PipelineReviewCosts.tsx",
+    "upward import: apps/studio/components/interfaces/Database/Replication/DestinationPanel/DestinationForm/index.tsx -> apps/studio/components/interfaces/Database/Replication/CreatePipeline/PipelineValidationAdmonition.tsx"
+   ],
+   "body": [
+    "layers, lowest first: apps/studio/components/interfaces/Database/Replication/DestinationPanel/DestinationForm ◀ apps/studio/components/interfaces/Database/Replication/CreatePipeline ◀ apps/studio/components/interfaces/Database/Replication/DestinationPanel"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/studio/components/interfaces/Integrations/Landing <-> apps/studio/components/interfaces/Integrations/Queues <-> apps/studio/components/interfaces/Integrations/Wrappers",
+   "title": "3 modules import each other; 3 imports go against the layers",
+   "at": "apps/studio/components/interfaces/Integrations/Landing/Integrations.constants.tsx",
+   "notes": [
+    "upward import: apps/studio/components/interfaces/Integrations/Landing/Integrations.constants.tsx -> apps/studio/components/interfaces/Integrations/Queues/UpgradeDatabaseAlert.tsx",
+    "upward import: apps/studio/components/interfaces/Integrations/Landing/Integrations.constants.tsx -> apps/studio/components/interfaces/Integrations/Wrappers/Wrappers.constants.ts",
+    "upward import: apps/studio/components/interfaces/Integrations/Landing/Landing.utils.ts -> apps/studio/components/interfaces/Integrations/Wrappers/Wrappers.utils.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/studio/components/interfaces/Integrations/Landing ◀ apps/studio/components/interfaces/Integrations/Queues ◀ apps/studio/components/interfaces/Integrations/Wrappers"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/studio/components/interfaces/QueryInsights/QueryInsightsHealth <-> apps/studio/components/interfaces/QueryInsights/QueryInsightsTable <-> apps/studio/components/interfaces/QueryInsights/hooks",
+   "title": "3 modules import each other; 5 imports go against the layers",
+   "at": "apps/studio/components/interfaces/QueryInsights/QueryInsightsTable/QueryInsightsTable.tsx",
+   "notes": [
+    "upward import: apps/studio/components/interfaces/QueryInsights/QueryInsightsTable/QueryInsightsTable.tsx -> apps/studio/components/interfaces/QueryInsights/hooks/useQueryInsightsIssues.ts",
+    "upward import: apps/studio/components/interfaces/QueryInsights/QueryInsightsTable/QueryInsightsTable.tsx -> apps/studio/components/interfaces/QueryInsights/hooks/useQueryInsightsTableColumns.tsx",
+    "upward import: apps/studio/components/interfaces/QueryInsights/QueryInsightsHealth/QueryInsightsHealth.tsx -> apps/studio/components/interfaces/QueryInsights/hooks/useQueryInsightsIssues.ts",
+    "upward import: apps/studio/components/interfaces/QueryInsights/QueryInsightsHealth/QueryInsightsHealth.tsx -> apps/studio/components/interfaces/QueryInsights/hooks/useQueryInsightsMetrics.ts",
+    "upward import: apps/studio/components/interfaces/QueryInsights/QueryInsightsHealth/QueryInsightsHealth.tsx -> apps/studio/components/interfaces/QueryInsights/hooks/useQueryInsightsScore.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/studio/components/interfaces/QueryInsights/QueryInsightsTable ◀ apps/studio/components/interfaces/QueryInsights/QueryInsightsHealth ◀ apps/studio/components/interfaces/QueryInsights/hooks"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/studio/components/interfaces/Storage/FilesBuckets <-> apps/studio/components/interfaces/Storage/StorageExplorer",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/studio/components/interfaces/Storage/FilesBuckets/index.tsx",
+   "notes": [
+    "upward import: apps/studio/components/interfaces/Storage/FilesBuckets/index.tsx -> apps/studio/components/interfaces/Storage/StorageExplorer/useStoragePreference.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/studio/components/interfaces/Storage/FilesBuckets ◀ apps/studio/components/interfaces/Storage/StorageExplorer"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/studio/components/interfaces/TableGridEditor/SidePanelEditor/ColumnEditor <-> apps/studio/components/interfaces/TableGridEditor/SidePanelEditor/ForeignKeySelector <-> apps/studio/components/interfaces/TableGridEditor/SidePanelEditor/TableEditor/ForeignKeysManagement",
+   "title": "3 modules import each other; 2 imports go against the layers",
+   "at": "apps/studio/components/interfaces/TableGridEditor/SidePanelEditor/ForeignKeySelector/ForeignKeySelector.utils.tsx",
+   "notes": [
+    "upward import: apps/studio/components/interfaces/TableGridEditor/SidePanelEditor/ForeignKeySelector/ForeignKeySelector.utils.tsx -> apps/studio/components/interfaces/TableGridEditor/SidePanelEditor/ColumnEditor/ColumnEditor.utils.ts",
+    "upward import: apps/studio/components/interfaces/TableGridEditor/SidePanelEditor/ForeignKeySelector/ForeignKeySelector.tsx -> apps/studio/components/interfaces/TableGridEditor/SidePanelEditor/ColumnEditor/ColumnEditor.utils.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/studio/components/interfaces/TableGridEditor/SidePanelEditor/ForeignKeySelector ◀ apps/studio/components/interfaces/TableGridEditor/SidePanelEditor/TableEditor/ForeignKeysManagement ◀ apps/studio/components/interfaces/TableGridEditor/SidePanelEditor/ColumnEditor"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/studio/components/layouts/ProjectLayout <-> apps/studio/components/layouts/Tabs <-> apps/studio/components/layouts/editors",
+   "title": "3 modules import each other; 3 imports go against the layers",
+   "at": "apps/studio/components/layouts/editors/EditorBaseLayout.tsx",
+   "notes": [
+    "upward import: apps/studio/components/layouts/editors/EditorBaseLayout.tsx -> apps/studio/components/layouts/ProjectLayout/index.tsx",
+    "upward import: apps/studio/components/layouts/editors/EditorBaseLayout.tsx -> apps/studio/components/layouts/Tabs/CollapseButton.tsx",
+    "upward import: apps/studio/components/layouts/editors/EditorBaseLayout.tsx -> apps/studio/components/layouts/Tabs/Tabs.tsx"
+   ],
+   "body": [
+    "layers, lowest first: apps/studio/components/layouts/editors ◀ apps/studio/components/layouts/ProjectLayout ◀ apps/studio/components/layouts/Tabs"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/studio/hooks/misc <-> apps/studio/hooks/ui",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/studio/hooks/misc/useDataApiRevokeOnCreateDefault.ts",
+   "notes": [
+    "upward import: apps/studio/hooks/misc/useDataApiRevokeOnCreateDefault.ts -> apps/studio/hooks/ui/useFlag.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/studio/hooks/misc ◀ apps/studio/hooks/ui"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/ui-library/lib <-> apps/ui-library/registry",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/ui-library/lib/markdown-schema.ts",
+   "notes": [
+    "upward import: apps/ui-library/lib/markdown-schema.ts -> apps/ui-library/registry/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/ui-library/lib ◀ apps/ui-library/registry"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/www/components/LaunchWeek/15/Ticketing <-> apps/www/components/LaunchWeek/15/hooks",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/www/components/LaunchWeek/15/hooks/use-registration.ts",
+   "notes": [
+    "upward import: apps/www/components/LaunchWeek/15/hooks/use-registration.ts -> apps/www/components/LaunchWeek/15/Ticketing/colors.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/www/components/LaunchWeek/15/hooks ◀ apps/www/components/LaunchWeek/15/Ticketing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/ui-patterns/src/CommandMenu/api/hooks <-> packages/ui-patterns/src/CommandMenu/internal",
+   "title": "2 modules import each other; 4 imports go against the layers",
+   "at": "packages/ui-patterns/src/CommandMenu/api/hooks/viewHooks.ts",
+   "notes": [
+    "upward import: packages/ui-patterns/src/CommandMenu/api/hooks/viewHooks.ts -> packages/ui-patterns/src/CommandMenu/internal/Context.tsx",
+    "upward import: packages/ui-patterns/src/CommandMenu/api/hooks/queryHooks.ts -> packages/ui-patterns/src/CommandMenu/internal/Context.tsx",
+    "upward import: packages/ui-patterns/src/CommandMenu/api/hooks/pagesHooks.ts -> packages/ui-patterns/src/CommandMenu/internal/Context.tsx",
+    "upward import: packages/ui-patterns/src/CommandMenu/api/hooks/commandsHooks.ts -> packages/ui-patterns/src/CommandMenu/internal/Context.tsx"
+   ],
+   "body": [
+    "layers, lowest first: packages/ui-patterns/src/CommandMenu/api/hooks ◀ packages/ui-patterns/src/CommandMenu/internal"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/studio/components/interfaces/Account/AccessTokens/Scoped/TokenCapabilities/CapabilitiesSection.tsx#CapabilitiesSection.accessEntries",
+   "title": "`accessEntries` passes through 3 components that never use it",
+   "at": "apps/studio/components/interfaces/Account/AccessTokens/Scoped/TokenCapabilities/CapabilitiesSection.tsx:50",
+   "notes": [
+    "apps/studio/components/interfaces/Account/AccessTokens/Scoped/TokenCapabilities/CapabilitiesSection.tsx:50: CapabilitiesSection only hands `accessEntries` down",
+    "apps/studio/components/interfaces/Account/AccessTokens/Scoped/TokenCapabilities/DenseCapabilities.tsx:44: DenseCapabilities only hands `accessEntries` down",
+    "apps/studio/components/interfaces/Account/AccessTokens/Scoped/TokenCapabilities/CapabilityCard.tsx:62: CapabilityCard only hands `accessEntries` down"
+   ],
+   "body": [
+    "CapabilitiesSection ━▶ DenseCapabilities ━▶ CapabilityCard ━▶ CapabilityCardHeader"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components/PostgresFlowDetail.tsx#PostgresFlowDetail.filterFields",
+   "title": "`filterFields` passes through 3 components that never use it",
+   "at": "apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components/PostgresFlowDetail.tsx:60",
+   "notes": [
+    "apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components/PostgresFlowDetail.tsx:60: PostgresFlowDetail only hands `filterFields` down",
+    "apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components/shared/ConfiguredDetailRow.tsx:20: ConfiguredDetailRow only hands `filterFields` down",
+    "apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components/shared/DetailRow.tsx:42: DetailRow only hands `filterFields` down"
+   ],
+   "body": [
+    "PostgresFlowDetail ━▶ ConfiguredDetailRow ━▶ DetailRow ━▶ LogFieldRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components/PostgresFlowDetail.tsx#PostgresFlowDetail.table",
+   "title": "`table` passes through 3 components that never use it",
+   "at": "apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components/PostgresFlowDetail.tsx:61",
+   "notes": [
+    "apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components/PostgresFlowDetail.tsx:61: PostgresFlowDetail only hands `table` down",
+    "apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components/shared/ConfiguredDetailRow.tsx:21: ConfiguredDetailRow only hands `table` down",
+    "apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components/shared/DetailRow.tsx:43: DetailRow only hands `table` down"
+   ],
+   "body": [
+    "PostgresFlowDetail ━▶ ConfiguredDetailRow ━▶ DetailRow ━▶ LogFieldRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/studio/components/ui/AIAssistantPanel/NotebookProposalRenderer.tsx#CreateNotebookProposal.confirmState",
+   "title": "`confirmState` passes through 3 components that never use it",
+   "at": "apps/studio/components/ui/AIAssistantPanel/NotebookProposalRenderer.tsx:283",
+   "notes": [
+    "apps/studio/components/ui/AIAssistantPanel/NotebookProposalRenderer.tsx:283: CreateNotebookProposal only hands `confirmState` down",
+    "apps/studio/components/ui/AIAssistantPanel/NotebookProposalRenderer.tsx:251: NotebookParseFailure only hands `confirmState` down",
+    "apps/studio/components/ui/AIAssistantPanel/NotebookProposalRenderer.tsx:225: NotebookConfirm only hands `confirmState` down"
+   ],
+   "body": [
+    "CreateNotebookProposal ━▶ NotebookParseFailure ━▶ NotebookConfirm ━▶ Confirm"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/studio/components/ui/AIAssistantPanel/NotebookProposalRenderer.tsx#CreateNotebookProposal.footerAction",
+   "title": "`footerAction` passes through 3 components that never use it",
+   "at": "apps/studio/components/ui/AIAssistantPanel/NotebookProposalRenderer.tsx:302",
+   "notes": [
+    "apps/studio/components/ui/AIAssistantPanel/NotebookProposalRenderer.tsx:302: CreateNotebookProposal only hands `footerAction` down",
+    "apps/studio/components/ui/AIAssistantPanel/NotebookProposalRenderer.tsx:233: NotebookConfirm only hands `footerAction` down",
+    "apps/studio/components/ui/AIAssistantPanel/Confirm.tsx:171: Confirm only hands `footerAction` down"
+   ],
+   "body": [
+    "CreateNotebookProposal ━▶ NotebookConfirm ━▶ Confirm ━▶ ConfirmFooter"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/studio/components/ui/AIAssistantPanel/NotebookProposalRenderer.tsx#CreateNotebookProposal.onDeny",
+   "title": "`onDeny` passes through 4 components that never use it",
+   "at": "apps/studio/components/ui/AIAssistantPanel/NotebookProposalRenderer.tsx:285",
+   "notes": [
+    "apps/studio/components/ui/AIAssistantPanel/NotebookProposalRenderer.tsx:285: CreateNotebookProposal only hands `onDeny` down",
+    "apps/studio/components/ui/AIAssistantPanel/NotebookProposalRenderer.tsx:251: NotebookParseFailure only hands `onDeny` down",
+    "apps/studio/components/ui/AIAssistantPanel/NotebookProposalRenderer.tsx:236: NotebookConfirm only hands `onDeny` down",
+    "apps/studio/components/ui/AIAssistantPanel/Confirm.tsx:173: Confirm only hands `onCancel` down"
+   ],
+   "body": [
+    "CreateNotebookProposal ━▶ NotebookParseFailure ━▶ NotebookConfirm ━▶ Confirm ━▶ ConfirmFooter"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/studio/components/ui/AIAssistantPanel/NotebookProposalRenderer.tsx#UpdateNotebookProposal.footerAction",
+   "title": "`footerAction` passes through 4 components that never use it",
+   "at": "apps/studio/components/ui/AIAssistantPanel/NotebookProposalRenderer.tsx:497",
+   "notes": [
+    "apps/studio/components/ui/AIAssistantPanel/NotebookProposalRenderer.tsx:497: UpdateNotebookProposal only hands `footerAction` down",
+    "apps/studio/components/ui/AIAssistantPanel/NotebookProposalRenderer.tsx:355: UnapplyableNotebookUpdateNotice only hands `footerAction` down",
+    "apps/studio/components/ui/AIAssistantPanel/NotebookProposalRenderer.tsx:233: NotebookConfirm only hands `footerAction` down",
+    "apps/studio/components/ui/AIAssistantPanel/Confirm.tsx:171: Confirm only hands `footerAction` down"
+   ],
+   "body": [
+    "UpdateNotebookProposal ━▶ UnapplyableNotebookUpdateNotice ━▶ NotebookConfirm ━▶ Confirm ━▶ ConfirmFooter"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/marketing/src/go/templates/GoPageRenderer.tsx#GoPageRenderer.customRenderers",
+   "title": "`customRenderers` passes through 3 components that never use it",
+   "at": "packages/marketing/src/go/templates/GoPageRenderer.tsx:28",
+   "notes": [
+    "packages/marketing/src/go/templates/GoPageRenderer.tsx:28: GoPageRenderer only hands `customRenderers` down",
+    "packages/marketing/src/go/templates/GoPageRenderer.tsx:15: TemplateSwitch only hands `customRenderers` down",
+    "packages/marketing/src/go/templates/LeadGenTemplate.tsx:20: LeadGenTemplate only hands `customRenderers` down"
+   ],
+   "body": [
+    "GoPageRenderer ━▶ TemplateSwitch ━▶ LeadGenTemplate ━▶ SectionRenderer"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/design-system/registry/default/example",
+   "title": "`apps/design-system/registry/default/example/` is wide: it holds 348 files and directories, more than 40",
+   "at": "apps/design-system/registry/default/example/accordion-demo.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/docs/components",
+   "title": "`apps/docs/components/` is wide: it holds 46 files and directories, more than 40",
+   "at": "apps/docs/components/AiTools.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/studio/components/interfaces",
+   "title": "`apps/studio/components/interfaces/` is wide: it holds 64 files and directories, more than 40",
+   "at": "apps/studio/components/interfaces/DevToolbarMenuGroup.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/studio/components/interfaces/Storage/StorageExplorer",
+   "title": "`apps/studio/components/interfaces/Storage/StorageExplorer/` is wide: it holds 44 files and directories, more than 40",
+   "at": "apps/studio/components/interfaces/Storage/StorageExplorer/ArchivedFilePreviewPane.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/studio/components/ui/AIAssistantPanel",
+   "title": "`apps/studio/components/ui/AIAssistantPanel/` is wide: it holds 41 files and directories, more than 40",
+   "at": "apps/studio/components/ui/AIAssistantPanel/AIAssistant.prompts.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/studio/data",
+   "title": "`apps/studio/data/` is wide: it holds 107 files and directories, more than 40",
+   "at": "apps/studio/data/common.types.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/studio/data/storage",
+   "title": "`apps/studio/data/storage/` is wide: it holds 50 files and directories, more than 40",
+   "at": "apps/studio/data/storage/analytics-bucket-create-mutation.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/studio/hooks/misc",
+   "title": "`apps/studio/hooks/misc/` is wide: it holds 53 files and directories, more than 40",
+   "at": "apps/studio/hooks/misc/useAccountRecovery.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/studio/lib",
+   "title": "`apps/studio/lib/` is wide: it holds 84 files and directories, more than 40",
+   "at": "apps/studio/lib/auth.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/studio/lib/ai/tools",
+   "title": "`apps/studio/lib/ai/tools/` is wide: it holds 69 files and directories, more than 40",
+   "at": "apps/studio/lib/ai/tools/approval-gate.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/www/components",
+   "title": "`apps/www/components/` is wide: it holds 93 files and directories, more than 40",
+   "at": "apps/www/components/AiTools.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/www/lib",
+   "title": "`apps/www/lib/` is wide: it holds 42 files and directories, more than 40",
+   "at": "apps/www/lib/addenda-utils.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "examples/edge-functions/supabase/functions",
+   "title": "`examples/edge-functions/supabase/functions/` is wide: it holds 42 files and directories, more than 40",
+   "at": "examples/edge-functions/supabase/functions",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/icons/src/icons",
+   "title": "`packages/icons/src/icons/` is wide: it holds 41 files and directories, more than 40",
+   "at": "packages/icons/src/icons/REST-api.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/ui-patterns/src",
+   "title": "`packages/ui-patterns/src/` is wide: it holds 61 files and directories, more than 40",
+   "at": "packages/ui-patterns/src/CollapsibleCardSection.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/ui/src/components/shadcn/ui",
+   "title": "`packages/ui/src/components/shadcn/ui/` is wide: it holds 52 files and directories, more than 40",
+   "at": "packages/ui/src/components/shadcn/ui/accordion.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

@@ -1,0 +1,596 @@
+{
+ "repo": "voyager-crew/voyager",
+ "stars": 20731,
+ "sizeKb": 87456,
+ "created": "2025-10-04",
+ "pushed": "2026-11-26",
+ "desc": "Enhancement suite for Gemini, AI Studio, Claude, ChatGPT & DeepSeek — plus a prompt manager for any website, DeepSeek Harness included. / 面向",
+ "measuredAt": "2026-11-26T08:37:48.830Z",
+ "commit": "74a411daea52c08cf4fec9fd8d59f9966561ce2b",
+ "seconds": 12.1,
+ "files": 1949,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "src/features/timeline/TimelineHierarchyGeometry.ts#TimelineHierarchyGeometry.markerLevelEnabled",
+   "title": "`TimelineHierarchyGeometry.markerLevelEnabled` is changed outside `TimelineHierarchyGeometry`: 1 file in 1 module",
+   "at": "src/features/timeline/TimelineHierarchyGeometry.ts:5",
+   "notes": [
+    "src/features/timeline/TimelineEngine.ts:191"
+   ],
+   "body": [
+    "TimelineHierarchyGeometry.markerLevelEnabled ◀━ src/features/timeline"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/features/timeline/TimelineNavigation.ts#TimelineNavigation.activeTurnId",
+   "title": "`TimelineNavigation.activeTurnId` is changed outside `TimelineNavigation`: 1 file in 1 module",
+   "at": "src/features/timeline/TimelineNavigation.ts:75",
+   "notes": [
+    "src/features/timeline/TimelineEngine.ts:369"
+   ],
+   "body": [
+    "TimelineNavigation.activeTurnId ◀━ src/features/timeline",
+    "also changed outside: mode"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/features/timeline/TimelineNavigation.ts#TimelineNavigation.mode",
+   "title": "`TimelineNavigation.mode` is changed outside `TimelineNavigation`: 1 file in 1 module",
+   "at": "src/features/timeline/TimelineNavigation.ts:76",
+   "notes": [
+    "src/features/timeline/TimelineEngine.ts:128"
+   ],
+   "body": [
+    "TimelineNavigation.mode ◀━ src/features/timeline",
+    "also changed outside: activeTurnId"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/features/timeline/TimelineView.ts#TimelineView.hideContainer",
+   "title": "`TimelineView.hideContainer` is changed outside `TimelineView`: 1 file in 1 module",
+   "at": "src/features/timeline/TimelineView.ts:51",
+   "notes": [
+    "src/features/timeline/TimelineEngine.ts:134"
+   ],
+   "body": [
+    "TimelineView.hideContainer ◀━ src/features/timeline",
+    "also changed outside: timelineStyle, rtl",
+    "kept: ui, previewPanel"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/features/timeline/TimelineView.ts#TimelineView.rtl",
+   "title": "`TimelineView.rtl` is changed outside `TimelineView`: 1 file in 1 module",
+   "at": "src/features/timeline/TimelineView.ts:63",
+   "notes": [
+    "src/features/timeline/TimelineEngine.ts:256"
+   ],
+   "body": [
+    "TimelineView.rtl ◀━ src/features/timeline",
+    "also changed outside: timelineStyle, hideContainer",
+    "kept: ui, previewPanel"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/features/timeline/TimelineView.ts#TimelineView.timelineStyle",
+   "title": "`TimelineView.timelineStyle` is changed outside `TimelineView`: 1 file in 1 module",
+   "at": "src/features/timeline/TimelineView.ts:49",
+   "notes": [
+    "src/features/timeline/TimelineEngine.ts:130"
+   ],
+   "body": [
+    "TimelineView.timelineStyle ◀━ src/features/timeline",
+    "also changed outside: hideContainer, rtl",
+    "kept: ui, previewPanel"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/pages/content/folder/FolderDataSession.ts#FolderDataSession.accountScope",
+   "title": "`FolderDataSession.accountScope` is changed outside `FolderDataSession`: 1 file in 1 module",
+   "at": "src/pages/content/folder/FolderDataSession.ts:48",
+   "notes": [
+    "src/pages/content/folder/FolderRepository.ts:208"
+   ],
+   "body": [
+    "FolderDataSession.accountScope ◀━ src/pages/content/folder",
+    "also changed outside: data, storageChangedDuringRead, reconcilePending, reconcileAttempted, replacingData, loadVersion, activeSave, baseline, pendingSave, pendingSaveCompletion, saveInProgress, writeGen, failedEditGen, loadsInFlight, readFailed, ready",
+    "kept: debouncePending"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/pages/content/folder/FolderDataSession.ts#FolderDataSession.activeSave",
+   "title": "`FolderDataSession.activeSave` is changed outside `FolderDataSession`: 3 files in 1 module",
+   "at": "src/pages/content/folder/FolderDataSession.ts:18",
+   "notes": [
+    "src/pages/content/folder/FolderRepositorySaves.ts:104",
+    "src/pages/content/folder/FolderRepositoryUndo.ts:93",
+    "src/pages/content/folder/FolderRepositoryLoads.ts:212"
+   ],
+   "body": [
+    "FolderDataSession.activeSave ◀━ src/pages/content/folder",
+    "also changed outside: data, storageChangedDuringRead, reconcilePending, reconcileAttempted, replacingData, loadVersion, baseline, pendingSave, pendingSaveCompletion, saveInProgress, writeGen, failedEditGen, loadsInFlight, readFailed, ready, accountScope",
+    "kept: debouncePending"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/pages/content/folder/FolderDataSession.ts#FolderDataSession.baseline",
+   "title": "`FolderDataSession.baseline` is changed outside `FolderDataSession`: 2 files in 1 module",
+   "at": "src/pages/content/folder/FolderDataSession.ts:35",
+   "notes": [
+    "src/pages/content/folder/FolderRepositorySaves.ts:115",
+    "src/pages/content/folder/FolderRepositoryLoads.ts:92"
+   ],
+   "body": [
+    "FolderDataSession.baseline ◀━ src/pages/content/folder",
+    "also changed outside: data, storageChangedDuringRead, reconcilePending, reconcileAttempted, replacingData, loadVersion, activeSave, pendingSave, pendingSaveCompletion, saveInProgress, writeGen, failedEditGen, loadsInFlight, readFailed, ready, accountScope",
+    "kept: debouncePending"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/pages/content/folder/FolderDataSession.ts#FolderDataSession.data",
+   "title": "`FolderDataSession.data` is changed outside `FolderDataSession`: 3 files in 1 module",
+   "at": "src/pages/content/folder/FolderDataSession.ts:8",
+   "notes": [
+    "src/pages/content/folder/FolderRepositoryState.ts:103",
+    "src/pages/content/folder/FolderRepositorySaves.ts:114",
+    "src/pages/content/folder/FolderRepositoryLoads.ts:209"
+   ],
+   "body": [
+    "FolderDataSession.data ◀━ src/pages/content/folder",
+    "also changed outside: storageChangedDuringRead, reconcilePending, reconcileAttempted, replacingData, loadVersion, activeSave, baseline, pendingSave, pendingSaveCompletion, saveInProgress, writeGen, failedEditGen, loadsInFlight, readFailed, ready, accountScope",
+    "kept: debouncePending"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/pages/content/folder/FolderDataSession.ts#FolderDataSession.failedEditGen",
+   "title": "`FolderDataSession.failedEditGen` is changed outside `FolderDataSession`: 2 files in 1 module",
+   "at": "src/pages/content/folder/FolderDataSession.ts:31",
+   "notes": [
+    "src/pages/content/folder/FolderRepositorySaves.ts:288",
+    "src/pages/content/folder/FolderRepositoryLoads.ts:340"
+   ],
+   "body": [
+    "FolderDataSession.failedEditGen ◀━ src/pages/content/folder",
+    "also changed outside: data, storageChangedDuringRead, reconcilePending, reconcileAttempted, replacingData, loadVersion, activeSave, baseline, pendingSave, pendingSaveCompletion, saveInProgress, writeGen, loadsInFlight, readFailed, ready, accountScope",
+    "kept: debouncePending"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/pages/content/folder/FolderDataSession.ts#FolderDataSession.loadsInFlight",
+   "title": "`FolderDataSession.loadsInFlight` is changed outside `FolderDataSession`: 1 file in 1 module",
+   "at": "src/pages/content/folder/FolderDataSession.ts:16",
+   "notes": [
+    "src/pages/content/folder/FolderRepositoryLoads.ts:57"
+   ],
+   "body": [
+    "FolderDataSession.loadsInFlight ◀━ src/pages/content/folder",
+    "also changed outside: data, storageChangedDuringRead, reconcilePending, reconcileAttempted, replacingData, loadVersion, activeSave, baseline, pendingSave, pendingSaveCompletion, saveInProgress, writeGen, failedEditGen, readFailed, ready, accountScope",
+    "kept: debouncePending"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/pages/content/folder/FolderDataSession.ts#FolderDataSession.loadVersion",
+   "title": "`FolderDataSession.loadVersion` is changed outside `FolderDataSession`: 4 files in 1 module",
+   "at": "src/pages/content/folder/FolderDataSession.ts:15",
+   "notes": [
+    "src/pages/content/folder/FolderRepositorySaves.ts:94",
+    "src/pages/content/folder/FolderRepositoryUndo.ts:82",
+    "src/pages/content/folder/FolderRepositoryLoads.ts:49",
+    "src/pages/content/folder/FolderRepository.ts:285"
+   ],
+   "body": [
+    "FolderDataSession.loadVersion ◀━ src/pages/content/folder",
+    "also changed outside: data, storageChangedDuringRead, reconcilePending, reconcileAttempted, replacingData, activeSave, baseline, pendingSave, pendingSaveCompletion, saveInProgress, writeGen, failedEditGen, loadsInFlight, readFailed, ready, accountScope",
+    "kept: debouncePending"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/pages/content/folder/FolderDataSession.ts#FolderDataSession.pendingSave",
+   "title": "`FolderDataSession.pendingSave` is changed outside `FolderDataSession`: 1 file in 1 module",
+   "at": "src/pages/content/folder/FolderDataSession.ts:20",
+   "notes": [
+    "src/pages/content/folder/FolderRepositorySaves.ts:155"
+   ],
+   "body": [
+    "FolderDataSession.pendingSave ◀━ src/pages/content/folder",
+    "also changed outside: data, storageChangedDuringRead, reconcilePending, reconcileAttempted, replacingData, loadVersion, activeSave, baseline, pendingSaveCompletion, saveInProgress, writeGen, failedEditGen, loadsInFlight, readFailed, ready, accountScope",
+    "kept: debouncePending"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/pages/content/folder/FolderDataSession.ts#FolderDataSession.pendingSaveCompletion",
+   "title": "`FolderDataSession.pendingSaveCompletion` is changed outside `FolderDataSession`: 1 file in 1 module",
+   "at": "src/pages/content/folder/FolderDataSession.ts:36",
+   "notes": [
+    "src/pages/content/folder/FolderRepositorySaves.ts:162"
+   ],
+   "body": [
+    "FolderDataSession.pendingSaveCompletion ◀━ src/pages/content/folder",
+    "also changed outside: data, storageChangedDuringRead, reconcilePending, reconcileAttempted, replacingData, loadVersion, activeSave, baseline, pendingSave, saveInProgress, writeGen, failedEditGen, loadsInFlight, readFailed, ready, accountScope",
+    "kept: debouncePending"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/pages/content/folder/FolderDataSession.ts#FolderDataSession.readFailed",
+   "title": "`FolderDataSession.readFailed` is changed outside `FolderDataSession`: 1 file in 1 module",
+   "at": "src/pages/content/folder/FolderDataSession.ts:14",
+   "notes": [
+    "src/pages/content/folder/FolderRepositoryLoads.ts:86"
+   ],
+   "body": [
+    "FolderDataSession.readFailed ◀━ src/pages/content/folder",
+    "also changed outside: data, storageChangedDuringRead, reconcilePending, reconcileAttempted, replacingData, loadVersion, activeSave, baseline, pendingSave, pendingSaveCompletion, saveInProgress, writeGen, failedEditGen, loadsInFlight, ready, accountScope",
+    "kept: debouncePending"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/pages/content/folder/FolderDataSession.ts#FolderDataSession.ready",
+   "title": "`FolderDataSession.ready` is changed outside `FolderDataSession`: 1 file in 1 module",
+   "at": "src/pages/content/folder/FolderDataSession.ts:9",
+   "notes": [
+    "src/pages/content/folder/FolderRepository.ts:53"
+   ],
+   "body": [
+    "FolderDataSession.ready ◀━ src/pages/content/folder",
+    "also changed outside: data, storageChangedDuringRead, reconcilePending, reconcileAttempted, replacingData, loadVersion, activeSave, baseline, pendingSave, pendingSaveCompletion, saveInProgress, writeGen, failedEditGen, loadsInFlight, readFailed, accountScope",
+    "kept: debouncePending"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/pages/content/folder/FolderDataSession.ts#FolderDataSession.reconcileAttempted",
+   "title": "`FolderDataSession.reconcileAttempted` is changed outside `FolderDataSession`: 2 files in 1 module",
+   "at": "src/pages/content/folder/FolderDataSession.ts:33",
+   "notes": [
+    "src/pages/content/folder/FolderRepositorySaves.ts:51",
+    "src/pages/content/folder/FolderRepositoryLoads.ts:59"
+   ],
+   "body": [
+    "FolderDataSession.reconcileAttempted ◀━ src/pages/content/folder",
+    "also changed outside: data, storageChangedDuringRead, reconcilePending, replacingData, loadVersion, activeSave, baseline, pendingSave, pendingSaveCompletion, saveInProgress, writeGen, failedEditGen, loadsInFlight, readFailed, ready, accountScope",
+    "kept: debouncePending"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/pages/content/folder/FolderDataSession.ts#FolderDataSession.reconcilePending",
+   "title": "`FolderDataSession.reconcilePending` is changed outside `FolderDataSession`: 3 files in 1 module",
+   "at": "src/pages/content/folder/FolderDataSession.ts:22",
+   "notes": [
+    "src/pages/content/folder/FolderRepositorySaves.ts:50",
+    "src/pages/content/folder/FolderRepositoryLoads.ts:46",
+    "src/pages/content/folder/FolderRepository.ts:54"
+   ],
+   "body": [
+    "FolderDataSession.reconcilePending ◀━ src/pages/content/folder",
+    "also changed outside: data, storageChangedDuringRead, reconcileAttempted, replacingData, loadVersion, activeSave, baseline, pendingSave, pendingSaveCompletion, saveInProgress, writeGen, failedEditGen, loadsInFlight, readFailed, ready, accountScope",
+    "kept: debouncePending"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/pages/content/folder/FolderDataSession.ts#FolderDataSession.replacingData",
+   "title": "`FolderDataSession.replacingData` is changed outside `FolderDataSession`: 2 files in 1 module",
+   "at": "src/pages/content/folder/FolderDataSession.ts:19",
+   "notes": [
+    "src/pages/content/folder/FolderRepositorySaves.ts:93",
+    "src/pages/content/folder/FolderRepositoryUndo.ts:81"
+   ],
+   "body": [
+    "FolderDataSession.replacingData ◀━ src/pages/content/folder",
+    "also changed outside: data, storageChangedDuringRead, reconcilePending, reconcileAttempted, loadVersion, activeSave, baseline, pendingSave, pendingSaveCompletion, saveInProgress, writeGen, failedEditGen, loadsInFlight, readFailed, ready, accountScope",
+    "kept: debouncePending"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/pages/content/folder/FolderDataSession.ts#FolderDataSession.saveInProgress",
+   "title": "`FolderDataSession.saveInProgress` is changed outside `FolderDataSession`: 2 files in 1 module",
+   "at": "src/pages/content/folder/FolderDataSession.ts:17",
+   "notes": [
+    "src/pages/content/folder/FolderRepositorySaves.ts:212",
+    "src/pages/content/folder/FolderRepositoryUndo.ts:91"
+   ],
+   "body": [
+    "FolderDataSession.saveInProgress ◀━ src/pages/content/folder",
+    "also changed outside: data, storageChangedDuringRead, reconcilePending, reconcileAttempted, replacingData, loadVersion, activeSave, baseline, pendingSave, pendingSaveCompletion, writeGen, failedEditGen, loadsInFlight, readFailed, ready, accountScope",
+    "kept: debouncePending"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/pages/content/folder/FolderDataSession.ts#FolderDataSession.storageChangedDuringRead",
+   "title": "`FolderDataSession.storageChangedDuringRead` is changed outside `FolderDataSession`: 2 files in 1 module",
+   "at": "src/pages/content/folder/FolderDataSession.ts:24",
+   "notes": [
+    "src/pages/content/folder/FolderRepositorySaves.ts:49",
+    "src/pages/content/folder/FolderRepositoryLoads.ts:58"
+   ],
+   "body": [
+    "FolderDataSession.storageChangedDuringRead ◀━ src/pages/content/folder",
+    "also changed outside: data, reconcilePending, reconcileAttempted, replacingData, loadVersion, activeSave, baseline, pendingSave, pendingSaveCompletion, saveInProgress, writeGen, failedEditGen, loadsInFlight, readFailed, ready, accountScope",
+    "kept: debouncePending"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/pages/content/folder/FolderDataSession.ts#FolderDataSession.writeGen",
+   "title": "`FolderDataSession.writeGen` is changed outside `FolderDataSession`: 1 file in 1 module",
+   "at": "src/pages/content/folder/FolderDataSession.ts:26",
+   "notes": [
+    "src/pages/content/folder/FolderRepositorySaves.ts:213"
+   ],
+   "body": [
+    "FolderDataSession.writeGen ◀━ src/pages/content/folder",
+    "also changed outside: data, storageChangedDuringRead, reconcilePending, reconcileAttempted, replacingData, loadVersion, activeSave, baseline, pendingSave, pendingSaveCompletion, saveInProgress, failedEditGen, loadsInFlight, readFailed, ready, accountScope",
+    "kept: debouncePending"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/core/gemini/content/reads.ts <-> src/core/gemini/selectors/index.ts <-> src/core/gemini/selectors/service.ts <-> src/core/gemini/turnIntegrity.ts",
+   "title": "4 files import each other",
+   "at": "src/core/gemini/content/reads.ts",
+   "notes": [
+    "src/core/gemini/content/reads.ts imports src/core/gemini/selectors/index.ts",
+    "src/core/gemini/selectors/index.ts imports src/core/gemini/selectors/service.ts",
+    "src/core/gemini/selectors/service.ts imports src/core/gemini/turnIntegrity.ts",
+    "src/core/gemini/turnIntegrity.ts imports src/core/gemini/content/reads.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/core/services/GoogleDriveFiles.ts <-> src/core/services/GoogleDriveHistoryFiles.ts",
+   "title": "2 files import each other",
+   "at": "src/core/services/GoogleDriveFiles.ts",
+   "notes": [
+    "src/core/services/GoogleDriveFiles.ts imports src/core/services/GoogleDriveHistoryFiles.ts",
+    "src/core/services/GoogleDriveHistoryFiles.ts imports src/core/services/GoogleDriveFiles.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/features/timeline/timelineStyleCoachmark.ts <-> src/features/timeline/timelineStyleCoachmarkDebug.ts",
+   "title": "2 files import each other",
+   "at": "src/features/timeline/timelineStyleCoachmark.ts",
+   "notes": [
+    "src/features/timeline/timelineStyleCoachmark.ts imports src/features/timeline/timelineStyleCoachmarkDebug.ts",
+    "src/features/timeline/timelineStyleCoachmarkDebug.ts imports src/features/timeline/timelineStyleCoachmark.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/pages/content/gemsSidebar/catalog.ts <-> src/pages/content/gemsSidebar/selectorQueries.ts",
+   "title": "2 files import each other",
+   "at": "src/pages/content/gemsSidebar/catalog.ts",
+   "notes": [
+    "src/pages/content/gemsSidebar/catalog.ts imports src/pages/content/gemsSidebar/selectorQueries.ts",
+    "src/pages/content/gemsSidebar/selectorQueries.ts imports src/pages/content/gemsSidebar/catalog.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/contexts <-> src/core/gemini <-> src/core/gemini/code <-> src/core/gemini/composer <-> src/core/gemini/content <-> src/core/gemini/math <-> src/core/gemini/selectors <-> src/core/gemini/sidebar <-> src/core/selectors <-> src/core/selectors/contracts <-> src/core/services <-> src/core/services/composer <-> src/core/services/composer/sendKeys <-> src/core/types <-> src/core/ui <-> src/core/utils <-> src/features/announcements <-> src/features/backup/services <-> src/features/export/services <-> src/features/export/ui <-> src/features/folder <-> src/features/folder/model <-> src/features/folder/owner <-> src/features/folder/services <-> src/features/folder/sites <-> src/features/formulaCopy <-> src/features/onboarding <-> src/features/panel <-> src/features/plugins <-> src/features/plugins/builtin <-> src/features/plugins/builtin/chatgptLocalBridge <-> src/features/plugins/builtin/chatgptModelSelect <-> src/features/plugins/builtin/chatgptProUsage <-> src/features/plugins/builtin/chatgptResponseNotification <-> src/features/plugins/builtin/chatgptTemporaryHandoff <-> src/features/plugins/catalog/sites <-> src/features/plugins/local <-> src/features/plugins/local/authoring <-> src/features/plugins/local/creation <-> src/features/plugins/manifest <-> src/features/plugins/remote <-> src/features/plugins/responseNotification <-> src/features/plugins/runtime <-> src/features/plugins/scripted <-> src/features/plugins/sends <-> src/features/plugins/sites <-> src/features/plugins/sites/adapters <-> src/features/plugins/sites/sections <-> src/features/plugins/sources <-> src/features/plugins/storage <-> src/features/plugins/verbs <-> src/features/plugins/verbs/conversationExport <-> src/features/plugins/verbs/draftSave <-> src/features/plugins/verbs/folders <-> src/features/plugins/verbs/turnNavigator <-> src/features/prompt/library <-> src/features/researchPack/services <-> src/features/savedLibrary <-> src/features/storage <-> src/features/storageQuotaWarning <-> src/features/timeline <-> src/features/timeline/adapters/catalog <-> src/features/timeline/adapters/gemini <-> src/pages/background <-> src/pages/content/batchDelete <-> src/pages/content/canvasExport <-> src/pages/content/changelog <-> src/pages/content/chatInput <-> src/pages/content/coachmark <-> src/pages/content/createMode <-> src/pages/content/defaultModel <-> src/pages/content/draftSave <-> src/pages/content/echarts <-> src/pages/content/export <-> src/pages/content/export/adapter <-> src/pages/content/export/adapter/platform <-> src/pages/content/export/sites <-> src/pages/content/folder <-> src/pages/content/folder/floatingTree <-> src/pages/content/folder/folderHeader <-> src/pages/content/folder/folderSettings <-> src/pages/content/folder/session <-> src/pages/content/folder/storage <-> src/pages/content/folderProject <-> src/pages/content/fork <-> src/pages/content/inputCollapse <-> src/pages/content/mermaid <-> src/pages/content/nativeHealth <-> src/pages/content/panelShell <-> src/pages/content/platformTheme <-> src/pages/content/prompt <-> src/pages/content/selectionToolbar <-> src/pages/content/sendBehavior <-> src/pages/content/sidebarAutoHide <-> src/pages/content/timeline <-> src/pages/content/timestamp <-> src/pages/content/utils <-> src/pages/mermaidRenderer <-> src/utils",
+   "title": "99 modules import each other; 213 imports go against the layers",
+   "at": "src/core/gemini/composer/send.ts",
+   "notes": [
+    "upward import: src/core/gemini/composer/send.ts -> src/core/services/composer/sendKeys/sendKeyDom.ts",
+    "upward import: src/core/gemini/composer/send.ts -> src/pages/content/sendBehavior/sendButton.ts",
+    "upward import: src/core/selectors/siteSemantics.ts -> src/features/plugins/verbs/diagramExportRegistry.ts",
+    "upward import: src/core/services/cloudSyncFolderProjection.ts -> src/features/folder/sites/folderSiteTable.ts",
+    "upward import: src/core/services/CloudSyncDownloadService.ts -> src/pages/content/fork/ForkNodesService.ts",
+    "upward import: src/core/services/CloudSyncTransferContext.ts -> src/pages/content/timeline/hierarchyStorage.ts",
+    "upward import: src/core/services/DiagnosticsExportService.ts -> src/core/gemini/nativeHealth.ts",
+    "upward import: src/core/services/DiagnosticsExportService.ts -> src/features/plugins/catalog/sites/index.ts",
+    "upward import: src/core/services/DiagnosticsExportService.ts -> src/features/plugins/sites/matchPattern.ts",
+    "upward import: src/core/services/DiagnosticsExportService.ts -> src/features/plugins/verbs/contracts.ts",
+    "upward import: src/core/types/highlight.ts -> src/features/plugins/sites/hostPolicy.ts",
+    "upward import: src/core/utils/selectors.ts -> src/core/gemini/turnSelectors.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/core/utils ◀ src/core/types ◀ src/features/onboarding ◀ src/pages/content/coachmark ◀ src/core/services ◀ src/features/backup/services ◀ src/features/plugins ◀ src/features/storage ◀ src/utils ◀ src/contexts ◀ src/features/announcements ◀ src/features/prompt/library ◀ src/features/plugins/sites ◀ src/features/plugins/catalog/sites ◀ src/features/folder ◀ src/features/plugins/sites/adapters ◀ src/features/researchPack/services ◀ src/features/storageQuotaWarning ◀ src/core/gemini/selectors ◀ src/core/gemini/math ◀ src/core/selectors/contracts ◀ src/features/formulaCopy ◀ src/core/selectors ◀ src/core/gemini/code ◀ src/features/plugins/sites/sections ◀ src/features/folder/model ◀ src/core/services/composer ◀ src/pages/content/utils ◀ src/core/gemini/composer ◀ src/core/gemini/sidebar ◀ src/pages/content/inputCollapse ◀ src/features/export/services ◀ src/core/gemini ◀ src/core/gemini/content ◀ src/features/export/ui ◀ src/pages/content/canvasExport ◀ src/pages/content/export/adapter/platform ◀ src/pages/content/nativeHealth ◀ src/pages/content/chatInput ◀ src/pages/content/selectionToolbar ◀ src/features/folder/owner ◀ src/pages/content/folder/storage ◀ src/features/plugins/storage ◀ src/features/plugins/runtime ◀ src/features/folder/services ◀ src/features/plugins/responseNotification ◀ src/pages/content/defaultModel ◀ src/core/ui ◀ src/pages/content/folder/folderHeader ◀ src/pages/content/folder/folderSettings ◀ src/features/savedLibrary ◀ src/pages/content/export/adapter ◀ src/features/plugins/builtin/chatgptTemporaryHandoff ◀ src/features/timeline ◀ src/features/plugins/manifest ◀ src/pages/mermaidRenderer ◀ src/pages/content/folder ◀ src/pages/content/batchDelete ◀ src/features/plugins/local/creation ◀ src/core/services/composer/sendKeys ◀ src/pages/content/folder/floatingTree ◀ src/pages/content/sendBehavior ◀ src/features/plugins/sends ◀ src/pages/content/folderProject ◀ src/features/plugins/local ◀ src/features/plugins/scripted ◀ src/features/panel ◀ src/features/folder/sites ◀ src/features/plugins/builtin/chatgptResponseNotification ◀ src/features/plugins/builtin/chatgptLocalBridge ◀ src/features/plugins/builtin/chatgptModelSelect ◀ src/features/plugins/builtin/chatgptProUsage ◀ src/features/plugins/remote ◀ src/pages/content/fork ◀ src/pages/content/timestamp ◀ src/features/timeline/adapters/catalog ◀ src/features/plugins/verbs ◀ src/features/plugins/builtin ◀ src/features/plugins/local/authoring ◀ src/features/plugins/sources ◀ src/pages/content/changelog ◀ src/pages/content/platformTheme ◀ src/pages/content/prompt ◀ src/pages/content/panelShell ◀ src/pages/content/createMode ◀ src/pages/content/draftSave ◀ src/features/plugins/verbs/draftSave ◀ src/pages/content/timeline ◀ src/features/timeline/adapters/gemini ◀ src/features/plugins/verbs/turnNavigator ◀ src/features/plugins/verbs/folders ◀ src/pages/content/folder/session ◀ src/pages/content/export/sites ◀ src/pages/content/export ◀ src/features/plugins/verbs/conversationExport ◀ src/pages/background ◀ src/pages/content/sidebarAutoHide ◀ src/pages/content/mermaid ◀ src/pages/content/echarts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/pages/panel/components <-> src/pages/panel/create",
+   "title": "2 modules import each other; 2 imports go against the layers",
+   "at": "src/pages/panel/components/CreationRow.tsx",
+   "notes": [
+    "upward import: src/pages/panel/components/CreationRow.tsx -> src/pages/panel/create/scriptedLook.ts",
+    "upward import: src/pages/panel/components/FeaturesView.tsx -> src/pages/panel/create/scriptedLook.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/pages/panel/components ◀ src/pages/panel/create"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/pages/panel/hooks <-> src/pages/panel/sync",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "src/pages/panel/hooks/pageFact.ts",
+   "notes": [
+    "upward import: src/pages/panel/hooks/pageFact.ts -> src/pages/panel/sync/useMachine.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/pages/panel/hooks ◀ src/pages/panel/sync"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/pages/popup/components <-> src/pages/popup/hooks <-> src/pages/popup/officialPlugins",
+   "title": "3 modules import each other; 7 imports go against the layers",
+   "at": "src/pages/popup/hooks/usePopupPlugins.ts",
+   "notes": [
+    "upward import: src/pages/popup/hooks/usePopupPlugins.ts -> src/pages/popup/officialPlugins/officialPluginRegistry.ts",
+    "upward import: src/pages/popup/components/PopupToc.tsx -> src/pages/popup/officialPlugins/officialPluginRegistry.ts",
+    "upward import: src/pages/popup/components/FolderSettingsCard.tsx -> src/pages/popup/officialPlugins/officialPluginRegistry.ts",
+    "upward import: src/pages/popup/components/pluginBlockedNote.ts -> src/pages/popup/officialPlugins/officialPluginRegistry.ts",
+    "upward import: src/pages/popup/hooks/usePromptDataTransfer.ts -> src/pages/popup/components/useCloudSyncUndo.ts",
+    "upward import: src/pages/popup/hooks/useSiteAccess.ts -> src/pages/popup/components/PluginIdentity.tsx",
+    "upward import: src/pages/popup/hooks/usePopupOpenCard.ts -> src/pages/popup/components/PopupToc.tsx"
+   ],
+   "body": [
+    "layers, lowest first: src/pages/popup/hooks ◀ src/pages/popup/components ◀ src/pages/popup/officialPlugins"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/pages/panel/components/FeaturesView.tsx#FeaturesView.shell",
+   "title": "`shell` passes through 4 components that never use it",
+   "at": "src/pages/panel/components/FeaturesView.tsx:46",
+   "notes": [
+    "src/pages/panel/components/FeaturesView.tsx:46: FeaturesView only hands `shell` down",
+    "src/pages/panel/components/CreationRow.tsx:147: CreationRow only hands `shell` down",
+    "src/pages/panel/components/FeatureRow.tsx:174: FeatureRow only hands `shell` down",
+    "src/pages/panel/components/FeatureRow.tsx:57: RowOptions only hands `shell` down"
+   ],
+   "body": [
+    "FeaturesView ━▶ CreationRow ━▶ FeatureRow ━▶ RowOptions ━▶ RangeControl"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/core/services",
+   "title": "`src/core/services/` is wide: it holds 101 files and directories, more than 40",
+   "at": "src/core/services/AccountIsolationService.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/core/utils",
+   "title": "`src/core/utils/` is wide: it holds 52 files and directories, more than 40",
+   "at": "src/core/utils/aistudioSidebarWidthValues.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/features/plugins/builtin",
+   "title": "`src/features/plugins/builtin/` is wide: it holds 45 files and directories, more than 40",
+   "at": "src/features/plugins/builtin/aistudioBatchDeleteManifest.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/features/timeline",
+   "title": "`src/features/timeline/` is wide: it holds 55 files and directories, more than 40",
+   "at": "src/features/timeline/TimelineAdapter.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/pages/background",
+   "title": "`src/pages/background/` is wide: it holds 65 files and directories, more than 40",
+   "at": "src/pages/background/allTranslations.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/pages/content",
+   "title": "`src/pages/content/` is wide: it holds 94 files and directories, more than 40",
+   "at": "src/pages/content/aistudioFolderStartup.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/pages/content/export",
+   "title": "`src/pages/content/export/` is wide: it holds 54 files and directories, more than 40",
+   "at": "src/pages/content/export/assistantExportElement.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/pages/content/folder",
+   "title": "`src/pages/content/folder/` is wide: it holds 104 files and directories, more than 40",
+   "at": "src/pages/content/folder/FolderDataSession.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/pages/content/prompt",
+   "title": "`src/pages/content/prompt/` is wide: it holds 56 files and directories, more than 40",
+   "at": "src/pages/content/prompt/PromptTemplateFill.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/pages/popup/components",
+   "title": "`src/pages/popup/components/` is wide: it holds 68 files and directories, more than 40",
+   "at": "src/pages/popup/components/AiStudioEnableCard.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

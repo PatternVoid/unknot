@@ -1,0 +1,56 @@
+{
+ "repo": "ChatGPTNextWeb/NextChat",
+ "stars": 88985,
+ "sizeKb": 23969,
+ "created": "2023-03-10",
+ "pushed": "2026-10-20",
+ "desc": "✨ Zero-config AI chat assistant. No API key needed — sign up and instantly chat with GPT-5, Claude 4, Gemini 2.5, DeepSeek & 100+ top models",
+ "measuredAt": "2026-11-26T08:15:11.381Z",
+ "commit": "1d3dc331512929a4b1d3e82354e72acce33b5c7a",
+ "seconds": 2.5,
+ "files": 148,
+ "findings": [
+  {
+   "rule": "long-file",
+   "key": "app/components/chat.tsx",
+   "title": "`app/components/chat.tsx` is long: it has 2012 lines, more than 1500",
+   "at": "app/components/chat.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "app/components/settings.tsx",
+   "title": "`app/components/settings.tsx` is long: it has 1905 lines, more than 1500",
+   "at": "app/components/settings.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "app/client <-> app/components <-> app/components/sd <-> app/config <-> app/locales <-> app/store <-> app/utils",
+   "title": "7 modules import each other; 32 imports go against the layers",
+   "at": "app/config/server.ts",
+   "notes": [
+    "upward import: app/config/server.ts -> app/utils/model.ts",
+    "upward import: app/locales/index.ts -> app/utils/merge.ts",
+    "upward import: app/store/sd.ts -> app/components/sd/sd-panel.tsx",
+    "upward import: app/store/chat.ts -> app/components/ui-lib.tsx",
+    "upward import: app/store/sync.ts -> app/components/ui-lib.tsx",
+    "upward import: app/store/access.ts -> app/client/api.ts",
+    "upward import: app/store/chat.ts -> app/client/api.ts",
+    "upward import: app/store/chat.ts -> app/client/controller.ts",
+    "upward import: app/store/update.ts -> app/client/api.ts",
+    "upward import: app/store/sd.ts -> app/client/api.ts",
+    "upward import: app/store/mask.ts -> app/locales/index.ts",
+    "upward import: app/store/chat.ts -> app/locales/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: app/config ◀ app/store ◀ app/client ◀ app/locales ◀ app/utils ◀ app/components/sd ◀ app/components"
+   ],
+   "status": "new"
+  }
+ ]
+}

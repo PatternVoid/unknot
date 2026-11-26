@@ -1,0 +1,189 @@
+{
+ "repo": "reactive-resume/reactive-resume",
+ "stars": 46115,
+ "sizeKb": 2373150,
+ "created": "2020-03-25",
+ "pushed": "2026-11-20",
+ "desc": "A one-of-a-kind resume builder that keeps your privacy in mind. Completely secure, customizable, portable, open-source and free forever. Try",
+ "measuredAt": "2026-11-26T08:19:53.546Z",
+ "commit": "897bcf8e740a4ee918ac27d0dc17e1edd105446a",
+ "seconds": 9.9,
+ "files": 1494,
+ "findings": [
+  {
+   "rule": "import-cycle",
+   "key": "apps/web/src/features/career/workspace/fit-local.tsx <-> apps/web/src/features/career/workspace/fit.tsx",
+   "title": "2 files import each other",
+   "at": "apps/web/src/features/career/workspace/fit-local.tsx",
+   "notes": [
+    "apps/web/src/features/career/workspace/fit-local.tsx imports apps/web/src/features/career/workspace/fit.tsx",
+    "apps/web/src/features/career/workspace/fit.tsx imports apps/web/src/features/career/workspace/fit-local.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/db/src/schema/applications.ts <-> packages/db/src/schema/cover-letter.ts <-> packages/db/src/schema/resume.ts",
+   "title": "3 files import each other",
+   "at": "packages/db/src/schema/applications.ts",
+   "notes": [
+    "packages/db/src/schema/applications.ts imports packages/db/src/schema/cover-letter.ts",
+    "packages/db/src/schema/cover-letter.ts imports packages/db/src/schema/applications.ts"
+   ],
+   "body": [
+    "in the cycle: packages/db/src/schema/applications.ts, packages/db/src/schema/cover-letter.ts, packages/db/src/schema/resume.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/api/src/features/agent/service.ts",
+   "title": "`packages/api/src/features/agent/service.ts` is long: it has 2170 lines, more than 1500",
+   "at": "packages/api/src/features/agent/service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/api/src/features/applications/service.ts",
+   "title": "`packages/api/src/features/applications/service.ts` is long: it has 1532 lines, more than 1500",
+   "at": "packages/api/src/features/applications/service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/api/src/features/career/service.ts",
+   "title": "`packages/api/src/features/career/service.ts` is long: it has 1993 lines, more than 1500",
+   "at": "packages/api/src/features/career/service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/import/src/pdf-lines.ts",
+   "title": "`packages/import/src/pdf-lines.ts` is long: it has 1976 lines, more than 1500",
+   "at": "packages/import/src/pdf-lines.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/pdf/src/templates/shared/sections.tsx",
+   "title": "`packages/pdf/src/templates/shared/sections.tsx` is long: it has 1597 lines, more than 1500",
+   "at": "packages/pdf/src/templates/shared/sections.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/mobile/src/features/builder/download <-> apps/mobile/src/features/builder/share <-> apps/mobile/src/features/builder/shared",
+   "title": "3 modules import each other; 2 imports go against the layers",
+   "at": "apps/mobile/src/features/builder/download/download-screen.tsx",
+   "notes": [
+    "upward import: apps/mobile/src/features/builder/download/download-screen.tsx -> apps/mobile/src/features/builder/share/document.tsx",
+    "upward import: apps/mobile/src/features/builder/shared/page-band.tsx -> apps/mobile/src/features/builder/share/document.tsx"
+   ],
+   "body": [
+    "layers, lowest first: apps/mobile/src/features/builder/shared ◀ apps/mobile/src/features/builder/download ◀ apps/mobile/src/features/builder/share"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/server/src/http <-> apps/server/src/mcp <-> apps/server/src/openapi <-> apps/server/src/rpc",
+   "title": "4 modules import each other; 3 imports go against the layers",
+   "at": "apps/server/src/openapi/handler.ts",
+   "notes": [
+    "upward import: apps/server/src/openapi/handler.ts -> apps/server/src/http/headers.ts",
+    "upward import: apps/server/src/rpc/handler.ts -> apps/server/src/http/error-log.ts",
+    "upward import: apps/server/src/rpc/handler.ts -> apps/server/src/http/headers.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/server/src/rpc ◀ apps/server/src/mcp ◀ apps/server/src/openapi ◀ apps/server/src/http"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/api/src/dto <-> packages/api/src/features/agent <-> packages/api/src/features/ai <-> packages/api/src/features/ai-providers <-> packages/api/src/features/application-profile <-> packages/api/src/features/applications <-> packages/api/src/features/career <-> packages/api/src/features/cover-letters <-> packages/api/src/features/custom-domain <-> packages/api/src/features/documents <-> packages/api/src/features/resume <-> packages/api/src/features/storage <-> packages/api/src/features/web-access",
+   "title": "13 modules import each other; 34 imports go against the layers",
+   "at": "packages/api/src/dto/web-access.ts",
+   "notes": [
+    "upward import: packages/api/src/dto/web-access.ts -> packages/api/src/features/web-access/contracts.ts",
+    "upward import: packages/api/src/features/ai/service.ts -> packages/api/src/features/resume/pdf-analysis.ts",
+    "upward import: packages/api/src/features/ai/router.ts -> packages/api/src/features/applications/service.ts",
+    "upward import: packages/api/src/features/cover-letters/service.ts -> packages/api/src/features/agent/proposal-applications.ts",
+    "upward import: packages/api/src/features/resume/service.ts -> packages/api/src/features/agent/proposal-applications.ts",
+    "upward import: packages/api/src/features/resume/service.ts -> packages/api/src/features/cover-letters/embedded.ts",
+    "upward import: packages/api/src/features/web-access/regions.ts -> packages/api/src/features/career/service.ts",
+    "upward import: packages/api/src/features/agent/service.ts -> packages/api/src/features/career/service.ts",
+    "upward import: packages/api/src/features/agent/service.ts -> packages/api/src/features/career/tools.ts",
+    "upward import: packages/api/src/features/ai/usage.ts -> packages/api/src/features/ai-providers/identity.ts",
+    "upward import: packages/api/src/features/ai/router.ts -> packages/api/src/features/ai-providers/service.ts",
+    "upward import: packages/api/src/features/applications/service.ts -> packages/api/src/features/agent/cancellation.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/api/src/features/ai ◀ packages/api/src/dto ◀ packages/api/src/features/documents ◀ packages/api/src/features/ai-providers ◀ packages/api/src/features/application-profile ◀ packages/api/src/features/storage ◀ packages/api/src/features/web-access ◀ packages/api/src/features/resume ◀ packages/api/src/features/custom-domain ◀ packages/api/src/features/cover-letters ◀ packages/api/src/features/applications ◀ packages/api/src/features/agent ◀ packages/api/src/features/career"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/pdf/src/semantic <-> packages/pdf/src/templates/azurill <-> packages/pdf/src/templates/bronzor <-> packages/pdf/src/templates/chikorita <-> packages/pdf/src/templates/ditgar <-> packages/pdf/src/templates/ditto <-> packages/pdf/src/templates/gengar <-> packages/pdf/src/templates/glalie <-> packages/pdf/src/templates/kakuna <-> packages/pdf/src/templates/lapras <-> packages/pdf/src/templates/leafish <-> packages/pdf/src/templates/meowth <-> packages/pdf/src/templates/onyx <-> packages/pdf/src/templates/persian <-> packages/pdf/src/templates/pikachu <-> packages/pdf/src/templates/porygon <-> packages/pdf/src/templates/rhyhorn <-> packages/pdf/src/templates/scizor <-> packages/pdf/src/templates/shared <-> packages/pdf/src/templates/smeargle",
+   "title": "20 modules import each other; 36 imports go against the layers",
+   "at": "packages/pdf/src/semantic/template-manifest.ts",
+   "notes": [
+    "upward import: packages/pdf/src/semantic/template-manifest.ts -> packages/pdf/src/templates/azurill/semantic.ts",
+    "upward import: packages/pdf/src/semantic/template-manifest.ts -> packages/pdf/src/templates/bronzor/semantic.ts",
+    "upward import: packages/pdf/src/semantic/template-manifest.ts -> packages/pdf/src/templates/chikorita/semantic.ts",
+    "upward import: packages/pdf/src/semantic/template-manifest.ts -> packages/pdf/src/templates/ditgar/semantic.ts",
+    "upward import: packages/pdf/src/semantic/template-manifest.ts -> packages/pdf/src/templates/ditto/semantic.ts",
+    "upward import: packages/pdf/src/semantic/template-manifest.ts -> packages/pdf/src/templates/gengar/semantic.ts",
+    "upward import: packages/pdf/src/semantic/template-manifest.ts -> packages/pdf/src/templates/glalie/semantic.ts",
+    "upward import: packages/pdf/src/semantic/template-manifest.ts -> packages/pdf/src/templates/kakuna/semantic.ts",
+    "upward import: packages/pdf/src/semantic/template-manifest.ts -> packages/pdf/src/templates/lapras/semantic.ts",
+    "upward import: packages/pdf/src/semantic/template-manifest.ts -> packages/pdf/src/templates/leafish/semantic.ts",
+    "upward import: packages/pdf/src/semantic/template-manifest.ts -> packages/pdf/src/templates/meowth/semantic.ts",
+    "upward import: packages/pdf/src/semantic/template-manifest.ts -> packages/pdf/src/templates/onyx/semantic.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/pdf/src/templates/shared ◀ packages/pdf/src/semantic ◀ packages/pdf/src/templates/azurill ◀ packages/pdf/src/templates/bronzor ◀ packages/pdf/src/templates/chikorita ◀ packages/pdf/src/templates/ditgar ◀ packages/pdf/src/templates/ditto ◀ packages/pdf/src/templates/gengar ◀ packages/pdf/src/templates/glalie ◀ packages/pdf/src/templates/kakuna ◀ packages/pdf/src/templates/lapras ◀ packages/pdf/src/templates/leafish ◀ packages/pdf/src/templates/meowth ◀ packages/pdf/src/templates/onyx ◀ packages/pdf/src/templates/persian ◀ packages/pdf/src/templates/pikachu ◀ packages/pdf/src/templates/porygon ◀ packages/pdf/src/templates/rhyhorn ◀ packages/pdf/src/templates/scizor ◀ packages/pdf/src/templates/smeargle"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/mobile/src/data",
+   "title": "`apps/mobile/src/data/` is wide: it holds 58 files and directories, more than 40",
+   "at": "apps/mobile/src/data/account.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/mobile/src/ui",
+   "title": "`apps/mobile/src/ui/` is wide: it holds 47 files and directories, more than 40",
+   "at": "apps/mobile/src/ui/BoardDrag.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/ui/src/components",
+   "title": "`packages/ui/src/components/` is wide: it holds 43 files and directories, more than 40",
+   "at": "packages/ui/src/components/accordion.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

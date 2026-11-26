@@ -1,0 +1,77 @@
+{
+ "repo": "nanobrowser/nanobrowser",
+ "stars": 14394,
+ "sizeKb": 2468,
+ "created": "2024-12-31",
+ "pushed": "2026-11-23",
+ "desc": "Open-source AI agent for web automation. Use your real, logged-in browser to automate daily tasks.",
+ "measuredAt": "2026-11-26T08:44:19.617Z",
+ "commit": "f24c0cb72049b8ad476b6d6b0fc68501759af390",
+ "seconds": 2.5,
+ "files": 285,
+ "findings": [
+  {
+   "rule": "import-cycle",
+   "key": "src/agent/compaction.ts <-> src/agent/context.ts <-> src/agent/run.ts",
+   "title": "3 files import each other",
+   "at": "src/agent/compaction.ts",
+   "notes": [
+    "src/agent/compaction.ts imports src/agent/context.ts",
+    "src/agent/context.ts imports src/agent/compaction.ts"
+   ],
+   "body": [
+    "in the cycle: src/agent/compaction.ts, src/agent/context.ts, src/agent/run.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/browser-control/core/controller.ts <-> src/browser-control/core/interaction/actionability.ts <-> src/browser-control/core/tools/act.ts <-> src/browser-control/core/tools/dialog.ts <-> src/browser-control/core/tools/fill.ts <-> src/browser-control/core/tools/index.ts <-> src/browser-control/core/tools/navigate.ts <-> src/browser-control/core/tools/tabs.ts <-> src/browser-control/core/tools/text.ts <-> src/browser-control/core/tools/upload.ts <-> src/browser-control/core/tools/wait.ts",
+   "title": "11 files import each other",
+   "at": "src/browser-control/core/controller.ts",
+   "notes": [
+    "src/browser-control/core/controller.ts imports src/browser-control/core/interaction/actionability.ts",
+    "src/browser-control/core/interaction/actionability.ts imports src/browser-control/core/controller.ts"
+   ],
+   "body": [
+    "in the cycle: src/browser-control/core/controller.ts, src/browser-control/core/interaction/actionability.ts, src/browser-control/core/tools/act.ts, src/browser-control/core/tools/dialog.ts, src/browser-control/core/tools/fill.ts, src/browser-control/core/tools/index.ts, src/browser-control/core/tools/navigate.ts, and 4 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/background/checks <-> src/background/scenarios",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "src/background/checks/scenarios.ts",
+   "notes": [
+    "upward import: src/background/checks/scenarios.ts -> src/background/scenarios/registry.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/background/checks ◀ src/background/scenarios"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/browser-control/core/interaction <-> src/browser-control/core/tools",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "src/browser-control/core/interaction/resolve.ts",
+   "notes": [
+    "upward import: src/browser-control/core/interaction/resolve.ts -> src/browser-control/core/tools/observe.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/browser-control/core/interaction ◀ src/browser-control/core/tools"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/background/checks",
+   "title": "`src/background/checks/` is wide: it holds 56 files and directories, more than 40",
+   "at": "src/background/checks/analytics.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

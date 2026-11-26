@@ -1,0 +1,352 @@
+[
+  {
+    "repo": "promptfoo/promptfoo",
+    "rule": "field-leak",
+    "at": "src/models/eval.ts:363",
+    "verdict": "true",
+    "reason": "Verified: src/share.ts:779 `evalRecord.author = email` and src/server/routes/eval.ts:283 `eval_.author = author`, each followed by save(); Eval (src/models/eval.ts:360) has ~30 methods. Active-record style, but a setAuthor() is clearly missing next to setVars/setDurationMs."
+  },
+  {
+    "repo": "promptfoo/promptfoo",
+    "rule": "field-leak",
+    "at": "src/models/modelAudit.ts:59",
+    "verdict": "true",
+    "reason": "src/commands/modelScan.ts:553-580 assigns ~15 fields of a fetched ModelAudit (results, checks, issues, hasErrors, ...) then saves; the class has create/save/delete but no update method. Factually exact."
+  },
+  {
+    "repo": "promptfoo/promptfoo",
+    "rule": "long-file",
+    "at": "src/providers/google/util.ts:1",
+    "verdict": "true",
+    "reason": "File has 2485 physical lines, ~2074 non-blank non-comment lines, hand-written provider utilities, not generated or data."
+  },
+  {
+    "repo": "promptfoo/promptfoo",
+    "rule": "long-file",
+    "at": "src/evaluator/runEval.ts:1",
+    "verdict": "debatable",
+    "reason": "File has 1643 physical lines but only ~1455 non-blank, non-comment lines; the reported 1551 counts blank lines and comments inside statements, so by a strict 'lines of code' reading it is under the 1500 limit."
+  },
+  {
+    "repo": "promptfoo/promptfoo",
+    "rule": "module-cycle",
+    "at": "src/app/src/components/ui/copy-button.tsx",
+    "verdict": "true",
+    "reason": "All 10 cited imports are runtime value imports (e.g. copy-button.tsx:4, utils/api.ts:1, stores/evalConfig.ts -> pages/redteam/setup/components/Targets/helpers). Closed loops confirmed: ui->hooks->stores->Targets->ui; hooks->components->hooks; setup/hooks->setup/utils->Targets->setup/hooks."
+  },
+  {
+    "repo": "promptfoo/promptfoo",
+    "rule": "module-cycle",
+    "at": "src/database/index.ts",
+    "verdict": "true",
+    "reason": "All 12 cited imports exist as runtime imports (e.g. database/index.ts:10 -> util/config/manage, evaluator/engine.ts:30 -> providers/azure/warnings, matchers/search.ts:3). Reverse edges confirmed: util -> database/models/providers/assertions/redteam, models <-> evaluator, node <-> evaluator, redteam -> node."
+  },
+  {
+    "repo": "promptfoo/promptfoo",
+    "rule": "prop-drilling",
+    "at": "src/app/src/pages/redteam/report/components/FrameworkCompliance.tsx:199",
+    "verdict": "true",
+    "reason": "FrameworkCompliance.tsx:30/199, FrameworkCard.tsx:160/328, FrameworkPluginSection FrameworkCard.tsx:119/137 reference `evalId` only in props destructuring and in the JSX hand-down."
+  },
+  {
+    "repo": "promptfoo/promptfoo",
+    "rule": "prop-drilling",
+    "at": "src/app/src/pages/redteam/setup/components/Targets/ProviderConfigEditor.tsx:641",
+    "verdict": "true",
+    "reason": "`onSessionTested` appears only in props and one JSX pass in ProviderConfigEditor.tsx:86/641, HttpEndpointConfiguration.tsx:88/958, HttpAdvancedConfiguration.tsx:38/60 (renamed to onTestComplete for SessionsTab)."
+  },
+  {
+    "repo": "promptfoo/promptfoo",
+    "rule": "wide-directory",
+    "at": "src/providers/openai/agents-api.ts",
+    "verdict": "true",
+    "reason": "src/providers/openai holds 45 entries, none of them tests; hand-written provider code."
+  },
+  {
+    "repo": "promptfoo/promptfoo",
+    "rule": "wide-directory",
+    "at": "src/assertions/agentRubric.ts",
+    "verdict": "true",
+    "reason": "src/assertions holds 61 entries on disk (60 source), no tests among them; one assertion type per file."
+  },
+  {
+    "repo": "docmost/docmost",
+    "rule": "field-leak",
+    "at": "packages/editor-ext/src/lib/prosemirror-docx/serializer.ts:538",
+    "verdict": "debatable",
+    "reason": "Factually correct: schema.ts:292 writes `state.footnotes[number] = ...` on the class at serializer.ts:538. But the folder is a vendored fork of curvenote/prosemirror-docx (upstream README inside) where node handlers mutating the serializer state is the library's design; also the same class is reported twice (footnotes, $footnoteCounter)."
+  },
+  {
+    "repo": "docmost/docmost",
+    "rule": "field-leak",
+    "at": "packages/editor-ext/src/lib/prosemirror-docx/serializer.ts:837",
+    "verdict": "debatable",
+    "reason": "Factually correct: schema.ts:288 `state.$footnoteCounter = Math.max(...)`. Same vendored prosemirror-docx fork and the same class as the previous finding - a duplicate of one issue."
+  },
+  {
+    "repo": "docmost/docmost",
+    "rule": "forward-ref",
+    "at": "apps/server/src/core/group/services/group.service.ts:31",
+    "verdict": "true",
+    "reason": "group.service.ts:31 `@Inject(forwardRef(() => GroupUserService))`; GroupService calls groupUserService at :78/:186/:192/:199 and GroupUserService calls groupService at :53/:71/:121. Real mutual dependency."
+  },
+  {
+    "repo": "docmost/docmost",
+    "rule": "forward-ref",
+    "at": "apps/server/src/core/group/services/group-user.service.ts:36",
+    "verdict": "true",
+    "reason": "group-user.service.ts:36 `@Inject(forwardRef(() => GroupService))`, used at :53/:71/:121. Same pair as the previous finding (mirror of one issue)."
+  },
+  {
+    "repo": "docmost/docmost",
+    "rule": "import-cycle",
+    "at": "apps/server/src/core/group/services/group-user.service.ts",
+    "verdict": "true",
+    "reason": "group-user.service.ts:9 and group.service.ts:16 import each other as values (used inside forwardRef and as DI constructor types). Same underlying issue as the two forward-ref findings and the tangle."
+  },
+  {
+    "repo": "docmost/docmost",
+    "rule": "import-cycle",
+    "at": "packages/editor-ext/src/lib/comment/comment-decoration.ts",
+    "verdict": "true",
+    "reason": "comment.ts:2 imports commentDecoration (called at :215); comment-decoration.ts:3 imports the constants commentDecorationMetaKey/commentMarkClass from comment.ts (used at :15/:19). Runtime cycle both ways."
+  },
+  {
+    "repo": "docmost/docmost",
+    "rule": "module-cycle",
+    "at": "apps/client/src/ee/announcement/queries/announcement-query.ts",
+    "verdict": "true",
+    "reason": "announcement-query.ts:15 imports the component AnnouncementConflictSummary (createElement at :181) while announcement-banners.tsx:24 imports the query back; cloud-login-form.tsx:24 imports AuthLayout while auth/components/login-form.tsx:20 imports ee/components/sso-login and auth-layout.tsx:4 imports ee/announcement/components."
+  },
+  {
+    "repo": "docmost/docmost",
+    "rule": "module-cycle",
+    "at": "apps/client/src/features/page/components/move-page-modal.tsx",
+    "verdict": "true",
+    "reason": "move-page-modal.tsx:8 and copy-page-modal.tsx:8 import SpaceSelect from space/components/sidebar; space-sidebar.tsx:39 imports SpaceTree from page/tree/components; space-tree-node-menu.tsx:19-20 imports MovePageModal/CopyPageModal. Closed runtime loop."
+  },
+  {
+    "repo": "docmost/docmost",
+    "rule": "prop-drilling",
+    "at": "apps/client/src/ee/base/components/form/form-fill.tsx:332",
+    "verdict": "true",
+    "reason": "`users` occurs only in props and one JSX pass in FormFill (form-fill.tsx:65/332), FormQuestion (:392/415) and FormFieldControl (form-field-control.tsx:117/416, as knownUsers)."
+  },
+  {
+    "repo": "docmost/docmost",
+    "rule": "prop-drilling",
+    "at": "apps/client/src/ee/base/components/property/property-options.tsx:72",
+    "verdict": "true",
+    "reason": "All six components (property-options.tsx:58/72, :263/290; choice-editor.tsx:110/277, :379/415, :433/479, :503/595) only destructure and re-pass `dropdownPortalTarget`; ColorDot uses it at choice-editor.tsx:631."
+  },
+  {
+    "repo": "docmost/docmost",
+    "rule": "shallow-module",
+    "at": "apps/server/src/integrations/storage/storage.service.ts:28",
+    "verdict": "debatable",
+    "reason": "The 7 methods (storage.service.ts:28-57) are exact one-line forwards, but StorageService is the injectable facade over a driver interface chosen at runtime via STORAGE_DRIVER_TOKEN (local/S3), and 3 sibling methods add logging; 'call the target directly' is not available to callers without the token."
+  },
+  {
+    "repo": "docmost/docmost",
+    "rule": "shallow-module",
+    "at": "apps/server/src/core/watcher/watcher.service.ts:57",
+    "verdict": "true",
+    "reason": "The 7 methods (watcher.service.ts:57-126) are exact one-line forwards to WatcherRepo with identical arguments; conventional Nest service-over-repo layering, but the claim is exact."
+  },
+  {
+    "repo": "docmost/docmost",
+    "rule": "tangle",
+    "at": "apps/server/src/core/group/services/group-user.service.ts:36",
+    "verdict": "true",
+    "reason": "Both services inject and call each other at runtime (group.service.ts:78/186/192/199, group-user.service.ts:53/71/121). Fourth report of the same GroupService/GroupUserService issue."
+  },
+  {
+    "repo": "docmost/docmost",
+    "rule": "wide-directory",
+    "at": "packages/editor-ext/src/lib/date.ts",
+    "verdict": "true",
+    "reason": "packages/editor-ext/src/lib holds 50 entries (one folder per editor extension plus loose files), hand-written."
+  },
+  {
+    "repo": "docmost/docmost",
+    "rule": "wide-directory",
+    "at": "apps/server/src/database/migrations/20240324T085400-uuid_v7_fn.ts",
+    "verdict": "false",
+    "reason": "64 entries is correct, but this is a Kysely migrations folder: timestamped append-only files that the migration runner expects in one flat directory. Not a module anyone can regroup; a tooling artefact."
+  },
+  {
+    "repo": "docmost/docmost",
+    "rule": "wide-injection",
+    "at": "apps/server/src/core/attachment/attachment.controller.ts:88",
+    "verdict": "true",
+    "reason": "Constructor at attachment.controller.ts:88-103 takes 14 parameters; the linter lists 13 because it drops `@Inject(AUDIT_SERVICE) auditService: IAuditService` (interface type). Over the limit either way."
+  },
+  {
+    "repo": "docmost/docmost",
+    "rule": "wide-injection",
+    "at": "apps/server/src/core/group/services/group-user.service.ts:32",
+    "verdict": "true",
+    "reason": "Constructor at group-user.service.ts:32-45 takes 11 parameters; the linter lists 10 (again drops the token-injected IAuditService, and counts the KyselyDB handle). Over the limit either way."
+  },
+  {
+    "repo": "dyad-sh/dyad",
+    "rule": "import-cycle",
+    "at": "src/prompts/local_agent_prompt.ts",
+    "verdict": "true",
+    "reason": "local_agent_prompt.ts:13 imports AGENT_TEST_WRITING_GUIDANCE/getImplementerTestWritingGuidance (used :675/:718/:920); system_prompt.ts:5 imports constructLocalAgentPrompt/constructBuildAgentPrompt (called :846/:870). Runtime both ways."
+  },
+  {
+    "repo": "dyad-sh/dyad",
+    "rule": "import-cycle",
+    "at": "src/components/chat/DyadCompaction.tsx",
+    "verdict": "true",
+    "reason": "DyadMarkdownParser.tsx:24/36/48/62/67 imports DyadThink, DyadSecurityFinding, DyadWebSearchResult, DyadCompaction, DyadAppBlueprintCard; each of them (or AppBlueprintDesignDirection.tsx:3) imports VanillaMarkdownParser back from DyadMarkdownParser. All value imports."
+  },
+  {
+    "repo": "dyad-sh/dyad",
+    "rule": "long-file",
+    "at": "src/main.ts:1",
+    "verdict": "true",
+    "reason": "src/main.ts has 1878 physical lines and ~1515 non-blank non-comment lines; hand-written Electron main entry. Over the limit, though the reported 1764 includes blank/comment lines inside statements."
+  },
+  {
+    "repo": "dyad-sh/dyad",
+    "rule": "long-file",
+    "at": "src/pro/main/ipc/handlers/local_agent/subagents/subagent_manager.ts:1",
+    "verdict": "true",
+    "reason": "2726 physical lines, ~2577 code lines, hand-written."
+  },
+  {
+    "repo": "dyad-sh/dyad",
+    "rule": "module-cycle",
+    "at": "packages/ts-pg-schema-diff/src/plan/generate.ts",
+    "verdict": "true",
+    "reason": "plan/generate.ts:2 imports generateStatements from generators/schema; generators/schema.ts:31-40 and generators/column.ts:8-12 import runtime constants (statementTimeoutDefaultMs, lockTimeoutDefaultMs, ...) from plan/types. Real, if mild (constants living in a types file)."
+  },
+  {
+    "repo": "dyad-sh/dyad",
+    "rule": "module-cycle",
+    "at": "src/chat_stream/definition.ts",
+    "verdict": "true",
+    "reason": "All 12 cited imports are runtime value imports (e.g. chat_stream/definition.ts:9 -> ipc/handlers, db/index.ts:11 -> paths). Reverse edges confirmed: ipc/handlers -> chat_stream, paths -> main -> db, lib/toast.tsx -> components, components -> hooks -> components/chat -> components."
+  },
+  {
+    "repo": "dyad-sh/dyad",
+    "rule": "shallow-module",
+    "at": "src/components/chat/chatAnnotationDom.ts:30",
+    "verdict": "debatable",
+    "reason": "Literally correct, but 2 of the 3 wrappers call methods of a module-local instance built by createAnnotationDom({...}) with chat-specific config (chatAnnotationDom.ts:12-25), i.e. partial application that hides the configuration, not a pass-through to src/lib/annotationDom.ts; only findOverlappingChatAnnotation is a pure forward."
+  },
+  {
+    "repo": "dyad-sh/dyad",
+    "rule": "shallow-module",
+    "at": "src/components/preview_panel/plan/planAnnotationDom.ts:27",
+    "verdict": "debatable",
+    "reason": "Same pattern: all 3 wrappers call methods of the locally configured `planAnnotationDom` instance (planAnnotationDom.ts:12-21); the linter attributes the target to the factory's file. Could be replaced by exporting the instance, but 'hides nothing' is not accurate."
+  },
+  {
+    "repo": "dyad-sh/dyad",
+    "rule": "wide-directory",
+    "at": "scaffold/src/components/ui/accordion.tsx",
+    "verdict": "false",
+    "reason": "49 entries is correct, but `scaffold/` is the starter app template dyad copies into user projects, and src/components/ui is stock shadcn/ui output (scaffold/components.json present). Vendored generated boilerplate, not dyad's own module structure."
+  },
+  {
+    "repo": "dyad-sh/dyad",
+    "rule": "wide-directory",
+    "at": "src/components/preview_panel/AgentModeRequiredDialog.tsx",
+    "verdict": "true",
+    "reason": "98 entries on disk, 62 after removing 36 test files; hand-written components."
+  },
+  {
+    "repo": "LibreChat-AI/LibreChat",
+    "rule": "field-leak",
+    "at": "packages/chat/src/core/resumable/run.ts:39",
+    "verdict": "true",
+    "reason": "8 sibling files assign run.reconnectAttempt (all cited lines verified, e.g. terminal.ts:217 `run.reconnectAttempt = 0`); ResumableRun (run.ts:34) has 5 methods. Intentional shared state record, but the retry counter is written from 8 places."
+  },
+  {
+    "repo": "LibreChat-AI/LibreChat",
+    "rule": "field-leak",
+    "at": "packages/chat/src/core/resumable/run.ts:81",
+    "verdict": "true",
+    "reason": "sync.ts:52, frames.ts:147, mount.ts:215 assign run.identityConfirmed. Correct, but it is the same class as the previous finding - one issue reported once per field."
+  },
+  {
+    "repo": "LibreChat-AI/LibreChat",
+    "rule": "import-cycle",
+    "at": "client/src/components/Share/Message.tsx",
+    "verdict": "debatable",
+    "reason": "Share/Message.tsx:21/154 renders MultiMessage and Share/MultiMessage.tsx:7/44 renders Message: a real runtime cycle, but it is plain mutual recursion of two React components rendering a message tree, resolved at render time."
+  },
+  {
+    "repo": "LibreChat-AI/LibreChat",
+    "rule": "import-cycle",
+    "at": "client/src/components/Chat/Messages/Content/Parts/OpenAIImageGen/OpenAIImageGen.tsx",
+    "verdict": "true",
+    "reason": "index.ts re-exports OpenAIImageGen and defines AGENT_STYLE_TOOLS; OpenAIImageGen.tsx:2 and ProgressText.tsx:1 import that constant from '.', and OpenAIImageGen.tsx:14 imports ProgressText. Classic barrel cycle with a runtime value."
+  },
+  {
+    "repo": "LibreChat-AI/LibreChat",
+    "rule": "long-file",
+    "at": "packages/api/src/middleware/modelBoundContent.ts:1",
+    "verdict": "true",
+    "reason": "3928 physical lines, ~3720 code lines, hand-written middleware."
+  },
+  {
+    "repo": "LibreChat-AI/LibreChat",
+    "rule": "long-file",
+    "at": "packages/api/src/admin/secrets.ts:1",
+    "verdict": "true",
+    "reason": "2034 physical lines, ~1511 non-blank non-comment lines, hand-written. Just over the limit (reported 1531 includes blanks/comments inside statements)."
+  },
+  {
+    "repo": "LibreChat-AI/LibreChat",
+    "rule": "module-cycle",
+    "at": "packages/api/src/agents/compaction.ts",
+    "verdict": "true",
+    "reason": "All 12 cited imports have a runtime value import (where an `import type` line exists there is a separate value import, e.g. agents/compaction.ts:24, auth/openidRoleSync.ts:4; `new AccessControlService` at code/environments.ts:223). Reverse edges confirmed: conversations -> agents, mcp <-> schedules, admin <-> app, cdn <-> storage/s3, acl <-> admin."
+  },
+  {
+    "repo": "LibreChat-AI/LibreChat",
+    "rule": "module-cycle",
+    "at": "packages/chat/src/components/parts/SteerPart.tsx",
+    "verdict": "true",
+    "reason": "parts/SteerPart.tsx:6/10 and parts/ProgressText.tsx:17/19 import from ../messages; messages/ContentRender.tsx:9-10, PendingSteers.tsx:21, PendingTurn.tsx:14 import from ../parts. Runtime both ways."
+  },
+  {
+    "repo": "LibreChat-AI/LibreChat",
+    "rule": "prop-drilling",
+    "at": "client/src/components/SidePanel/Agents/Tools/SkillsDialog.tsx:302",
+    "verdict": "true",
+    "reason": "SkillsDialog.tsx:47/302, ItemDialog.tsx:15/58, ItemDialogBody.tsx:15/22/39, BuiltinSection.tsx:155/170-191 and OrchestrationHub.tsx:14/29/43 reference the id only in props and in JSX hand-downs."
+  },
+  {
+    "repo": "LibreChat-AI/LibreChat",
+    "rule": "prop-drilling",
+    "at": "client/src/components/Prompts/dialogs/PreviewPrompt.tsx:32",
+    "verdict": "true",
+    "reason": "`chatIndex` occurs only in props and one JSX pass in PreviewPrompt.tsx:8/32, PromptDetails.tsx:27/76 and PromptActions.tsx:26/38."
+  },
+  {
+    "repo": "LibreChat-AI/LibreChat",
+    "rule": "shallow-module",
+    "at": "packages/api/src/stream/SteeringLifecycle.ts:138",
+    "verdict": "true",
+    "reason": "13+ methods (SteeringLifecycle.ts:138-290) return this.store.<sameOperation>(same args) unchanged; only enqueue, park and the owner-unpacking methods add anything. Intentional narrow facade over IJobStore, but the claim is exact."
+  },
+  {
+    "repo": "LibreChat-AI/LibreChat",
+    "rule": "wide-directory",
+    "at": "packages/api/src/mcp/ConnectionsRepository.ts",
+    "verdict": "true",
+    "reason": "63 entries on disk, 43 after removing 20 test files; hand-written."
+  },
+  {
+    "repo": "LibreChat-AI/LibreChat",
+    "rule": "wide-directory",
+    "at": "packages/api/src/utils/author.ts",
+    "verdict": "true",
+    "reason": "87 entries on disk, 46 after removing 41 test files; a grab-bag utils folder."
+  }
+]

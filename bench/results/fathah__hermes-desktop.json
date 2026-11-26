@@ -1,0 +1,118 @@
+{
+ "repo": "fathah/hermes-desktop",
+ "stars": 14633,
+ "sizeKb": 38495,
+ "created": "2026-04-02",
+ "pushed": "2026-11-18",
+ "desc": "Desktop Companion for Hermes Agent",
+ "measuredAt": "2026-11-26T08:44:15.746Z",
+ "commit": "adae3ce001b49d14130f9ed7f37e6dc871c2f05b",
+ "seconds": 3.4,
+ "files": 625,
+ "findings": [
+  {
+   "rule": "import-cycle",
+   "key": "src/main/agent-config-providers.ts <-> src/main/config.ts <-> src/main/installer.ts <-> src/main/models.ts <-> src/main/secrets/commandProvider.ts <-> src/main/secrets/envProvider.ts <-> src/main/secrets/index.ts <-> src/main/utils.ts",
+   "title": "8 files import each other",
+   "at": "src/main/config.ts",
+   "notes": [
+    "src/main/config.ts imports src/main/installer.ts",
+    "src/main/installer.ts imports src/main/config.ts"
+   ],
+   "body": [
+    "in the cycle: src/main/agent-config-providers.ts, src/main/config.ts, src/main/installer.ts, src/main/models.ts, src/main/secrets/commandProvider.ts, src/main/secrets/envProvider.ts, src/main/secrets/index.ts, and 1 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/main/config.ts",
+   "title": "`src/main/config.ts` is long: it has 1826 lines, more than 1500",
+   "at": "src/main/config.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/main/hermes.ts",
+   "title": "`src/main/hermes.ts` is long: it has 4221 lines, more than 1500",
+   "at": "src/main/hermes.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/main/ipc/register.ts",
+   "title": "`src/main/ipc/register.ts` is long: it has 3952 lines, more than 1500",
+   "at": "src/main/ipc/register.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/main/ssh-remote.ts",
+   "title": "`src/main/ssh-remote.ts` is long: it has 2839 lines, more than 1500",
+   "at": "src/main/ssh-remote.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/preload/index.ts",
+   "title": "`src/preload/index.ts` is long: it has 1780 lines, more than 1500",
+   "at": "src/preload/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/renderer/src/screens/Chat/hooks/useDashboardChatTransport.ts",
+   "title": "`src/renderer/src/screens/Chat/hooks/useDashboardChatTransport.ts` is long: it has 2470 lines, more than 1500",
+   "at": "src/renderer/src/screens/Chat/hooks/useDashboardChatTransport.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/renderer/src/components <-> src/renderer/src/components/pet <-> src/renderer/src/components/profile <-> src/renderer/src/components/settings <-> src/renderer/src/screens/Agents <-> src/renderer/src/screens/BotGroups <-> src/renderer/src/screens/Chat <-> src/renderer/src/screens/Discover <-> src/renderer/src/screens/Gateway <-> src/renderer/src/screens/Kanban <-> src/renderer/src/screens/Layout <-> src/renderer/src/screens/Memory <-> src/renderer/src/screens/Providers <-> src/renderer/src/screens/Schedules <-> src/renderer/src/screens/Sessions <-> src/renderer/src/screens/Settings <-> src/renderer/src/screens/Skills <-> src/renderer/src/screens/Soul <-> src/renderer/src/screens/Tools",
+   "title": "19 modules import each other; 2 imports go against the layers",
+   "at": "src/renderer/src/components/AgentMarkdown.tsx",
+   "notes": [
+    "upward import: src/renderer/src/components/AgentMarkdown.tsx -> src/renderer/src/screens/Chat/mediaUtils.ts",
+    "upward import: src/renderer/src/screens/Chat/Chat.tsx -> src/renderer/src/screens/Layout/sessionUsage.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/renderer/src/components ◀ src/renderer/src/screens/BotGroups ◀ src/renderer/src/screens/Discover ◀ src/renderer/src/screens/Gateway ◀ src/renderer/src/screens/Kanban ◀ src/renderer/src/screens/Providers ◀ src/renderer/src/screens/Schedules ◀ src/renderer/src/screens/Sessions ◀ src/renderer/src/screens/Settings ◀ src/renderer/src/screens/Skills ◀ src/renderer/src/screens/Soul ◀ src/renderer/src/screens/Memory ◀ src/renderer/src/components/profile ◀ src/renderer/src/screens/Agents ◀ src/renderer/src/screens/Tools ◀ src/renderer/src/screens/Chat ◀ src/renderer/src/components/pet ◀ src/renderer/src/components/settings ◀ src/renderer/src/screens/Layout"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/renderer/src/screens/Office/office3d/interactions <-> src/renderer/src/screens/Office/office3d/objects",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "src/renderer/src/screens/Office/office3d/interactions/proximity.ts",
+   "notes": [
+    "upward import: src/renderer/src/screens/Office/office3d/interactions/proximity.ts -> src/renderer/src/screens/Office/office3d/objects/CarShowroom.tsx"
+   ],
+   "body": [
+    "layers, lowest first: src/renderer/src/screens/Office/office3d/interactions ◀ src/renderer/src/screens/Office/office3d/objects"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/main",
+   "title": "`src/main/` is wide: it holds 115 files and directories, more than 40",
+   "at": "src/main/account-store.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

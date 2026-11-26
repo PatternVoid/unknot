@@ -1,0 +1,1991 @@
+{
+ "repo": "paperclipai/paperclip",
+ "stars": 117158,
+ "sizeKb": 579744,
+ "created": "2026-03-02",
+ "pushed": "2026-11-26",
+ "desc": "The open-source app everyone uses to manage agents at work",
+ "measuredAt": "2026-11-26T08:10:33.948Z",
+ "commit": "85ad16b47eab2caed981d4b662ab44b0255f83be",
+ "seconds": 445,
+ "files": 6055,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "server/src/services/native-runtime/native-execution-context.ts#NativeExecutionContext.pluginSupported",
+   "title": "`NativeExecutionContext.pluginSupported` is changed outside `NativeExecutionContext`: 1 file in 1 module",
+   "at": "server/src/services/native-runtime/native-execution-context.ts:19",
+   "notes": [
+    "server/src/services/native-runtime/native-session-executor.ts:12375"
+   ],
+   "body": [
+    "NativeExecutionContext.pluginSupported ◀━ server/src/services/native-runtime"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "server/src/services/photon/adapter.ts#PhotonChatAdapter.typingGuard",
+   "title": "`PhotonChatAdapter.typingGuard` is changed outside `PhotonChatAdapter`: 1 file in 1 module",
+   "at": "server/src/services/photon/adapter.ts:108",
+   "notes": [
+    "server/src/services/chat-sdk-runtime.ts:2302"
+   ],
+   "body": [
+    "PhotonChatAdapter.typingGuard ◀━ server/src/services"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/db/src/schema/execution_workspaces.ts <-> packages/db/src/schema/heartbeat_runs.ts <-> packages/db/src/schema/issue_comments.ts <-> packages/db/src/schema/issue_thread_interactions.ts <-> packages/db/src/schema/issues.ts <-> packages/db/src/schema/project_workspaces.ts <-> packages/db/src/schema/projects.ts <-> packages/db/src/schema/tool_access.ts",
+   "title": "8 files import each other",
+   "at": "packages/db/src/schema/execution_workspaces.ts",
+   "notes": [
+    "packages/db/src/schema/execution_workspaces.ts imports packages/db/src/schema/issues.ts",
+    "packages/db/src/schema/issues.ts imports packages/db/src/schema/execution_workspaces.ts"
+   ],
+   "body": [
+    "in the cycle: packages/db/src/schema/execution_workspaces.ts, packages/db/src/schema/heartbeat_runs.ts, packages/db/src/schema/issue_comments.ts, packages/db/src/schema/issue_thread_interactions.ts, packages/db/src/schema/issues.ts, packages/db/src/schema/project_workspaces.ts, packages/db/src/schema/projects.ts, and 1 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/kv-demo-mcp-server/src/http.ts <-> packages/kv-demo-mcp-server/src/index.ts",
+   "title": "2 files import each other",
+   "at": "packages/kv-demo-mcp-server/src/http.ts",
+   "notes": [
+    "packages/kv-demo-mcp-server/src/http.ts imports packages/kv-demo-mcp-server/src/index.ts",
+    "packages/kv-demo-mcp-server/src/index.ts imports packages/kv-demo-mcp-server/src/http.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/plugins/sandbox-providers/daytona/src/file-sync.ts <-> packages/plugins/sandbox-providers/daytona/src/plugin.ts",
+   "title": "2 files import each other",
+   "at": "packages/plugins/sandbox-providers/daytona/src/file-sync.ts",
+   "notes": [
+    "packages/plugins/sandbox-providers/daytona/src/file-sync.ts imports packages/plugins/sandbox-providers/daytona/src/plugin.ts",
+    "packages/plugins/sandbox-providers/daytona/src/plugin.ts imports packages/plugins/sandbox-providers/daytona/src/file-sync.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "server/src/services/approval-work-notifications.ts <-> server/src/services/issue-review-state-notifications.ts <-> server/src/services/native-status-reassessment-notifications.ts <-> server/src/services/retention-work-notifications.ts",
+   "title": "4 files import each other",
+   "at": "server/src/services/approval-work-notifications.ts",
+   "notes": [
+    "server/src/services/approval-work-notifications.ts imports server/src/services/issue-review-state-notifications.ts",
+    "server/src/services/issue-review-state-notifications.ts imports server/src/services/native-status-reassessment-notifications.ts",
+    "server/src/services/native-status-reassessment-notifications.ts imports server/src/services/retention-work-notifications.ts",
+    "server/src/services/retention-work-notifications.ts imports server/src/services/approval-work-notifications.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "server/src/services/cloud-trial-inference.ts <-> server/src/services/cloud-trial-migration.ts <-> server/src/services/heartbeat.ts <-> server/src/services/heartbeat/execution-configuration.ts <-> server/src/services/heartbeat/run-completion.ts",
+   "title": "5 files import each other",
+   "at": "server/src/services/cloud-trial-inference.ts",
+   "notes": [
+    "server/src/services/cloud-trial-inference.ts imports server/src/services/cloud-trial-migration.ts",
+    "server/src/services/cloud-trial-migration.ts imports server/src/services/heartbeat.ts",
+    "server/src/services/heartbeat.ts imports server/src/services/heartbeat/execution-configuration.ts",
+    "server/src/services/heartbeat/execution-configuration.ts imports server/src/services/cloud-trial-inference.ts"
+   ],
+   "body": [
+    "in the cycle: server/src/services/cloud-trial-inference.ts, server/src/services/cloud-trial-migration.ts, server/src/services/heartbeat.ts, server/src/services/heartbeat/execution-configuration.ts, server/src/services/heartbeat/run-completion.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "server/src/services/heartbeat/queue.ts <-> server/src/services/heartbeat/recovery.ts <-> server/src/services/heartbeat/run-lifecycle.ts",
+   "title": "3 files import each other",
+   "at": "server/src/services/heartbeat/recovery.ts",
+   "notes": [
+    "server/src/services/heartbeat/recovery.ts imports server/src/services/heartbeat/run-lifecycle.ts",
+    "server/src/services/heartbeat/run-lifecycle.ts imports server/src/services/heartbeat/recovery.ts"
+   ],
+   "body": [
+    "in the cycle: server/src/services/heartbeat/queue.ts, server/src/services/heartbeat/recovery.ts, server/src/services/heartbeat/run-lifecycle.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "server/src/services/legacy-workspace-recovery-migration.ts <-> server/src/services/native-runtime/native-workspace-sync.ts",
+   "title": "2 files import each other",
+   "at": "server/src/services/legacy-workspace-recovery-migration.ts",
+   "notes": [
+    "server/src/services/legacy-workspace-recovery-migration.ts imports server/src/services/native-runtime/native-workspace-sync.ts",
+    "server/src/services/native-runtime/native-workspace-sync.ts imports server/src/services/legacy-workspace-recovery-migration.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "server/src/services/native-runtime/native-controller-archive-source.ts <-> server/src/services/native-runtime/native-controller-migration.ts",
+   "title": "2 files import each other",
+   "at": "server/src/services/native-runtime/native-controller-archive-source.ts",
+   "notes": [
+    "server/src/services/native-runtime/native-controller-archive-source.ts imports server/src/services/native-runtime/native-controller-migration.ts",
+    "server/src/services/native-runtime/native-controller-migration.ts imports server/src/services/native-runtime/native-controller-archive-source.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "server/src/services/recovery/ownership-registry.ts <-> server/src/services/recovery/wake-request-claimed-settlement.ts",
+   "title": "2 files import each other",
+   "at": "server/src/services/recovery/ownership-registry.ts",
+   "notes": [
+    "server/src/services/recovery/ownership-registry.ts imports server/src/services/recovery/wake-request-claimed-settlement.ts",
+    "server/src/services/recovery/wake-request-claimed-settlement.ts imports server/src/services/recovery/ownership-registry.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "server/src/services/skill-package-cache.ts <-> server/src/services/skill-package-store.ts <-> server/src/services/skill-version-cache.ts",
+   "title": "3 files import each other",
+   "at": "server/src/services/skill-package-store.ts",
+   "notes": [
+    "server/src/services/skill-package-store.ts imports server/src/services/skill-version-cache.ts",
+    "server/src/services/skill-version-cache.ts imports server/src/services/skill-package-store.ts"
+   ],
+   "body": [
+    "in the cycle: server/src/services/skill-package-cache.ts, server/src/services/skill-package-store.ts, server/src/services/skill-version-cache.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "ui/src/lib/issue-chat-bootstrap.ts <-> ui/src/lib/issue-chat-history-queries.ts <-> ui/src/lib/issue-comment-window-query.ts <-> ui/src/lib/issueChatBootstrapCache.ts <-> ui/src/lib/issueDetailCache.ts",
+   "title": "5 files import each other",
+   "at": "ui/src/lib/issue-chat-bootstrap.ts",
+   "notes": [
+    "ui/src/lib/issue-chat-bootstrap.ts imports ui/src/lib/issueChatBootstrapCache.ts",
+    "ui/src/lib/issueChatBootstrapCache.ts imports ui/src/lib/issueDetailCache.ts",
+    "ui/src/lib/issueDetailCache.ts imports ui/src/lib/issue-chat-bootstrap.ts"
+   ],
+   "body": [
+    "in the cycle: ui/src/lib/issue-chat-bootstrap.ts, ui/src/lib/issue-chat-history-queries.ts, ui/src/lib/issue-comment-window-query.ts, ui/src/lib/issueChatBootstrapCache.ts, ui/src/lib/issueDetailCache.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "cli/src/commands/client/company.ts",
+   "title": "`cli/src/commands/client/company.ts` is long: it has 1881 lines, more than 1500",
+   "at": "cli/src/commands/client/company.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "cli/src/commands/worktree.ts",
+   "title": "`cli/src/commands/worktree.ts` is long: it has 4300 lines, more than 1500",
+   "at": "cli/src/commands/worktree.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/adapter-utils/src/acpx-engine/execute.ts",
+   "title": "`packages/adapter-utils/src/acpx-engine/execute.ts` is long: it has 4901 lines, more than 1500",
+   "at": "packages/adapter-utils/src/acpx-engine/execute.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/adapter-utils/src/execution-target.ts",
+   "title": "`packages/adapter-utils/src/execution-target.ts` is long: it has 3467 lines, more than 1500",
+   "at": "packages/adapter-utils/src/execution-target.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/adapter-utils/src/sandbox-callback-bridge.ts",
+   "title": "`packages/adapter-utils/src/sandbox-callback-bridge.ts` is long: it has 2140 lines, more than 1500",
+   "at": "packages/adapter-utils/src/sandbox-callback-bridge.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/adapter-utils/src/sandbox-managed-runtime.ts",
+   "title": "`packages/adapter-utils/src/sandbox-managed-runtime.ts` is long: it has 1928 lines, more than 1500",
+   "at": "packages/adapter-utils/src/sandbox-managed-runtime.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/adapter-utils/src/server-utils.ts",
+   "title": "`packages/adapter-utils/src/server-utils.ts` is long: it has 4642 lines, more than 1500",
+   "at": "packages/adapter-utils/src/server-utils.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/adapter-utils/src/ssh.ts",
+   "title": "`packages/adapter-utils/src/ssh.ts` is long: it has 2106 lines, more than 1500",
+   "at": "packages/adapter-utils/src/ssh.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/adapters/codex-local/src/server/execute.ts",
+   "title": "`packages/adapters/codex-local/src/server/execute.ts` is long: it has 1702 lines, more than 1500",
+   "at": "packages/adapters/codex-local/src/server/execute.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/paperclip-runner/src/cli/acpx-runtime-sidecar.ts",
+   "title": "`packages/paperclip-runner/src/cli/acpx-runtime-sidecar.ts` is long: it has 1997 lines, more than 1500",
+   "at": "packages/paperclip-runner/src/cli/acpx-runtime-sidecar.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/paperclip-runner/src/control-plane/durable-prp-control-plane.ts",
+   "title": "`packages/paperclip-runner/src/control-plane/durable-prp-control-plane.ts` is long: it has 5036 lines, more than 1500",
+   "at": "packages/paperclip-runner/src/control-plane/durable-prp-control-plane.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/paperclip-runner/src/drivers/acpx/acpx-runtime-adapter.ts",
+   "title": "`packages/paperclip-runner/src/drivers/acpx/acpx-runtime-adapter.ts` is long: it has 2449 lines, more than 1500",
+   "at": "packages/paperclip-runner/src/drivers/acpx/acpx-runtime-adapter.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/paperclip-runner/src/drivers/acpx/codex-acpx-driver.ts",
+   "title": "`packages/paperclip-runner/src/drivers/acpx/codex-acpx-driver.ts` is long: it has 2594 lines, more than 1500",
+   "at": "packages/paperclip-runner/src/drivers/acpx/codex-acpx-driver.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/paperclip-runner/src/drivers/acpx/installation-integrity.ts",
+   "title": "`packages/paperclip-runner/src/drivers/acpx/installation-integrity.ts` is long: it has 1885 lines, more than 1500",
+   "at": "packages/paperclip-runner/src/drivers/acpx/installation-integrity.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/paperclip-runner/src/drivers/opencode/opencode-server-driver.ts",
+   "title": "`packages/paperclip-runner/src/drivers/opencode/opencode-server-driver.ts` is long: it has 3252 lines, more than 1500",
+   "at": "packages/paperclip-runner/src/drivers/opencode/opencode-server-driver.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/paperclip-runner/src/live/live-session.ts",
+   "title": "`packages/paperclip-runner/src/live/live-session.ts` is long: it has 3005 lines, more than 1500",
+   "at": "packages/paperclip-runner/src/live/live-session.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/paperclip-runner/src/live/runnerd-codex-transport.ts",
+   "title": "`packages/paperclip-runner/src/live/runnerd-codex-transport.ts` is long: it has 9465 lines, more than 1500",
+   "at": "packages/paperclip-runner/src/live/runnerd-codex-transport.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/paperclip-runner/src/mock-core/capability-mock-control-plane-adapter.ts",
+   "title": "`packages/paperclip-runner/src/mock-core/capability-mock-control-plane-adapter.ts` is long: it has 2126 lines, more than 1500",
+   "at": "packages/paperclip-runner/src/mock-core/capability-mock-control-plane-adapter.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/paperclip-runner/src/native-session-runtime.ts",
+   "title": "`packages/paperclip-runner/src/native-session-runtime.ts` is long: it has 3594 lines, more than 1500",
+   "at": "packages/paperclip-runner/src/native-session-runtime.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/paperclip-runner/src/provider-events.ts",
+   "title": "`packages/paperclip-runner/src/provider-events.ts` is long: it has 1615 lines, more than 1500",
+   "at": "packages/paperclip-runner/src/provider-events.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/paperclip-runner/src/tools/capability-semantic-tool-runtime.ts",
+   "title": "`packages/paperclip-runner/src/tools/capability-semantic-tool-runtime.ts` is long: it has 1705 lines, more than 1500",
+   "at": "packages/paperclip-runner/src/tools/capability-semantic-tool-runtime.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plugins/examples/plugin-kitchen-sink-example/src/ui/index.tsx",
+   "title": "`packages/plugins/examples/plugin-kitchen-sink-example/src/ui/index.tsx` is long: it has 2309 lines, more than 1500",
+   "at": "packages/plugins/examples/plugin-kitchen-sink-example/src/ui/index.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plugins/plugin-llm-wiki/src/ui/app.tsx",
+   "title": "`packages/plugins/plugin-llm-wiki/src/ui/app.tsx` is long: it has 6513 lines, more than 1500",
+   "at": "packages/plugins/plugin-llm-wiki/src/ui/app.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plugins/plugin-llm-wiki/src/wiki/core.ts",
+   "title": "`packages/plugins/plugin-llm-wiki/src/wiki/core.ts` is long: it has 4688 lines, more than 1500",
+   "at": "packages/plugins/plugin-llm-wiki/src/wiki/core.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plugins/sandbox-providers/daytona/src/plugin.ts",
+   "title": "`packages/plugins/sandbox-providers/daytona/src/plugin.ts` is long: it has 3510 lines, more than 1500",
+   "at": "packages/plugins/sandbox-providers/daytona/src/plugin.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plugins/sdk/src/protocol.ts",
+   "title": "`packages/plugins/sdk/src/protocol.ts` is long: it has 1697 lines, more than 1500",
+   "at": "packages/plugins/sdk/src/protocol.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plugins/sdk/src/testing.ts",
+   "title": "`packages/plugins/sdk/src/testing.ts` is long: it has 2831 lines, more than 1500",
+   "at": "packages/plugins/sdk/src/testing.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/plugins/sdk/src/worker-rpc-host.ts",
+   "title": "`packages/plugins/sdk/src/worker-rpc-host.ts` is long: it has 2436 lines, more than 1500",
+   "at": "packages/plugins/sdk/src/worker-rpc-host.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/shared/src/index.ts",
+   "title": "`packages/shared/src/index.ts` is long: it has 3108 lines, more than 1500",
+   "at": "packages/shared/src/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/shared/src/types/issue.ts",
+   "title": "`packages/shared/src/types/issue.ts` is long: it has 1633 lines, more than 1500",
+   "at": "packages/shared/src/types/issue.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/shared/src/types/tool-access.ts",
+   "title": "`packages/shared/src/types/tool-access.ts` is long: it has 1608 lines, more than 1500",
+   "at": "packages/shared/src/types/tool-access.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/shared/src/validators/issue.ts",
+   "title": "`packages/shared/src/validators/issue.ts` is long: it has 1523 lines, more than 1500",
+   "at": "packages/shared/src/validators/issue.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/index.ts",
+   "title": "`server/src/index.ts` is long: it has 2494 lines, more than 1500",
+   "at": "server/src/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/modules/run-dispatch/adapters/postgres.ts",
+   "title": "`server/src/modules/run-dispatch/adapters/postgres.ts` is long: it has 1593 lines, more than 1500",
+   "at": "server/src/modules/run-dispatch/adapters/postgres.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/modules/wake-queue/adapters/postgres.ts",
+   "title": "`server/src/modules/wake-queue/adapters/postgres.ts` is long: it has 1684 lines, more than 1500",
+   "at": "server/src/modules/wake-queue/adapters/postgres.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/routes/access.ts",
+   "title": "`server/src/routes/access.ts` is long: it has 4326 lines, more than 1500",
+   "at": "server/src/routes/access.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/routes/agents.ts",
+   "title": "`server/src/routes/agents.ts` is long: it has 7830 lines, more than 1500",
+   "at": "server/src/routes/agents.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/routes/cases.ts",
+   "title": "`server/src/routes/cases.ts` is long: it has 1684 lines, more than 1500",
+   "at": "server/src/routes/cases.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/routes/company-skills.ts",
+   "title": "`server/src/routes/company-skills.ts` is long: it has 1897 lines, more than 1500",
+   "at": "server/src/routes/company-skills.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/routes/issues.ts",
+   "title": "`server/src/routes/issues.ts` is long: it has 20662 lines, more than 1500",
+   "at": "server/src/routes/issues.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/routes/openapi.ts",
+   "title": "`server/src/routes/openapi.ts` is long: it has 12788 lines, more than 1500",
+   "at": "server/src/routes/openapi.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/routes/plugins.ts",
+   "title": "`server/src/routes/plugins.ts` is long: it has 2934 lines, more than 1500",
+   "at": "server/src/routes/plugins.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/routes/tool-access.ts",
+   "title": "`server/src/routes/tool-access.ts` is long: it has 3198 lines, more than 1500",
+   "at": "server/src/routes/tool-access.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/attention.ts",
+   "title": "`server/src/services/attention.ts` is long: it has 3002 lines, more than 1500",
+   "at": "server/src/services/attention.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/authorization.ts",
+   "title": "`server/src/services/authorization.ts` is long: it has 3087 lines, more than 1500",
+   "at": "server/src/services/authorization.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/browser-use.ts",
+   "title": "`server/src/services/browser-use.ts` is long: it has 1658 lines, more than 1500",
+   "at": "server/src/services/browser-use.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/built-in-agents.ts",
+   "title": "`server/src/services/built-in-agents.ts` is long: it has 1896 lines, more than 1500",
+   "at": "server/src/services/built-in-agents.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/chat-channels.ts",
+   "title": "`server/src/services/chat-channels.ts` is long: it has 3556 lines, more than 1500",
+   "at": "server/src/services/chat-channels.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/chat-channels/failed-run-retry.ts",
+   "title": "`server/src/services/chat-channels/failed-run-retry.ts` is long: it has 2150 lines, more than 1500",
+   "at": "server/src/services/chat-channels/failed-run-retry.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/chat-channels/github/webhook-ingress.ts",
+   "title": "`server/src/services/chat-channels/github/webhook-ingress.ts` is long: it has 1634 lines, more than 1500",
+   "at": "server/src/services/chat-channels/github/webhook-ingress.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/chat-channels/interactions/callbacks.ts",
+   "title": "`server/src/services/chat-channels/interactions/callbacks.ts` is long: it has 2052 lines, more than 1500",
+   "at": "server/src/services/chat-channels/interactions/callbacks.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/chat-github-reviews.ts",
+   "title": "`server/src/services/chat-github-reviews.ts` is long: it has 1602 lines, more than 1500",
+   "at": "server/src/services/chat-github-reviews.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/chat-github-wizard.ts",
+   "title": "`server/src/services/chat-github-wizard.ts` is long: it has 1570 lines, more than 1500",
+   "at": "server/src/services/chat-github-wizard.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/chat-sdk-runtime.ts",
+   "title": "`server/src/services/chat-sdk-runtime.ts` is long: it has 3074 lines, more than 1500",
+   "at": "server/src/services/chat-sdk-runtime.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/company-portability.ts",
+   "title": "`server/src/services/company-portability.ts` is long: it has 6219 lines, more than 1500",
+   "at": "server/src/services/company-portability.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/company-skills.ts",
+   "title": "`server/src/services/company-skills.ts` is long: it has 7294 lines, more than 1500",
+   "at": "server/src/services/company-skills.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/connection-intents.ts",
+   "title": "`server/src/services/connection-intents.ts` is long: it has 1653 lines, more than 1500",
+   "at": "server/src/services/connection-intents.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/email-channels.ts",
+   "title": "`server/src/services/email-channels.ts` is long: it has 2811 lines, more than 1500",
+   "at": "server/src/services/email-channels.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/environment-runtime.ts",
+   "title": "`server/src/services/environment-runtime.ts` is long: it has 4016 lines, more than 1500",
+   "at": "server/src/services/environment-runtime.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/environments.ts",
+   "title": "`server/src/services/environments.ts` is long: it has 1780 lines, more than 1500",
+   "at": "server/src/services/environments.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/execution-workspaces.ts",
+   "title": "`server/src/services/execution-workspaces.ts` is long: it has 5538 lines, more than 1500",
+   "at": "server/src/services/execution-workspaces.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/feedback.ts",
+   "title": "`server/src/services/feedback.ts` is long: it has 2064 lines, more than 1500",
+   "at": "server/src/services/feedback.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/heartbeat.ts",
+   "title": "`server/src/services/heartbeat.ts` is long: it has 4563 lines, more than 1500",
+   "at": "server/src/services/heartbeat.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/heartbeat/queue.ts",
+   "title": "`server/src/services/heartbeat/queue.ts` is long: it has 5805 lines, more than 1500",
+   "at": "server/src/services/heartbeat/queue.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/heartbeat/recovery.ts",
+   "title": "`server/src/services/heartbeat/recovery.ts` is long: it has 3144 lines, more than 1500",
+   "at": "server/src/services/heartbeat/recovery.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/heartbeat/retries.ts",
+   "title": "`server/src/services/heartbeat/retries.ts` is long: it has 2102 lines, more than 1500",
+   "at": "server/src/services/heartbeat/retries.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/heartbeat/run-completion.ts",
+   "title": "`server/src/services/heartbeat/run-completion.ts` is long: it has 1916 lines, more than 1500",
+   "at": "server/src/services/heartbeat/run-completion.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/heartbeat/run-control.ts",
+   "title": "`server/src/services/heartbeat/run-control.ts` is long: it has 1942 lines, more than 1500",
+   "at": "server/src/services/heartbeat/run-control.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/heartbeat/run-lifecycle.ts",
+   "title": "`server/src/services/heartbeat/run-lifecycle.ts` is long: it has 3131 lines, more than 1500",
+   "at": "server/src/services/heartbeat/run-lifecycle.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/heartbeat/run-preparation.ts",
+   "title": "`server/src/services/heartbeat/run-preparation.ts` is long: it has 3121 lines, more than 1500",
+   "at": "server/src/services/heartbeat/run-preparation.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/heartbeat/run-state.ts",
+   "title": "`server/src/services/heartbeat/run-state.ts` is long: it has 1657 lines, more than 1500",
+   "at": "server/src/services/heartbeat/run-state.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/heartbeat/workspace-preparation.ts",
+   "title": "`server/src/services/heartbeat/workspace-preparation.ts` is long: it has 1810 lines, more than 1500",
+   "at": "server/src/services/heartbeat/workspace-preparation.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/heartbeat/workspaces.ts",
+   "title": "`server/src/services/heartbeat/workspaces.ts` is long: it has 3201 lines, more than 1500",
+   "at": "server/src/services/heartbeat/workspaces.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/issue-thread-interactions.ts",
+   "title": "`server/src/services/issue-thread-interactions.ts` is long: it has 6773 lines, more than 1500",
+   "at": "server/src/services/issue-thread-interactions.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/issues.ts",
+   "title": "`server/src/services/issues.ts` is long: it has 14376 lines, more than 1500",
+   "at": "server/src/services/issues.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/native-runtime/chat-attachment-reuse.ts",
+   "title": "`server/src/services/native-runtime/chat-attachment-reuse.ts` is long: it has 1611 lines, more than 1500",
+   "at": "server/src/services/native-runtime/chat-attachment-reuse.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/native-runtime/native-restart-recovery.ts",
+   "title": "`server/src/services/native-runtime/native-restart-recovery.ts` is long: it has 2114 lines, more than 1500",
+   "at": "server/src/services/native-runtime/native-restart-recovery.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/native-runtime/native-run-finalizer.ts",
+   "title": "`server/src/services/native-runtime/native-run-finalizer.ts` is long: it has 2143 lines, more than 1500",
+   "at": "server/src/services/native-runtime/native-run-finalizer.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/native-runtime/native-session-executor.ts",
+   "title": "`server/src/services/native-runtime/native-session-executor.ts` is long: it has 18509 lines, more than 1500",
+   "at": "server/src/services/native-runtime/native-session-executor.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/native-runtime/paperclip-runner-tool-authority.ts",
+   "title": "`server/src/services/native-runtime/paperclip-runner-tool-authority.ts` is long: it has 3447 lines, more than 1500",
+   "at": "server/src/services/native-runtime/paperclip-runner-tool-authority.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/native-runtime/status-decision-committer.ts",
+   "title": "`server/src/services/native-runtime/status-decision-committer.ts` is long: it has 2738 lines, more than 1500",
+   "at": "server/src/services/native-runtime/status-decision-committer.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/plugin-host-services.ts",
+   "title": "`server/src/services/plugin-host-services.ts` is long: it has 3513 lines, more than 1500",
+   "at": "server/src/services/plugin-host-services.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/plugin-loader.ts",
+   "title": "`server/src/services/plugin-loader.ts` is long: it has 2135 lines, more than 1500",
+   "at": "server/src/services/plugin-loader.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/plugin-worker-manager.ts",
+   "title": "`server/src/services/plugin-worker-manager.ts` is long: it has 3193 lines, more than 1500",
+   "at": "server/src/services/plugin-worker-manager.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/recovery/service.ts",
+   "title": "`server/src/services/recovery/service.ts` is long: it has 6791 lines, more than 1500",
+   "at": "server/src/services/recovery/service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/responsibilities.ts",
+   "title": "`server/src/services/responsibilities.ts` is long: it has 1645 lines, more than 1500",
+   "at": "server/src/services/responsibilities.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/routines.ts",
+   "title": "`server/src/services/routines.ts` is long: it has 3557 lines, more than 1500",
+   "at": "server/src/services/routines.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/secrets.ts",
+   "title": "`server/src/services/secrets.ts` is long: it has 5627 lines, more than 1500",
+   "at": "server/src/services/secrets.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/task-watchdogs.ts",
+   "title": "`server/src/services/task-watchdogs.ts` is long: it has 1853 lines, more than 1500",
+   "at": "server/src/services/task-watchdogs.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/tool-access-policy.ts",
+   "title": "`server/src/services/tool-access-policy.ts` is long: it has 2322 lines, more than 1500",
+   "at": "server/src/services/tool-access-policy.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/tool-access.ts",
+   "title": "`server/src/services/tool-access.ts` is long: it has 4940 lines, more than 1500",
+   "at": "server/src/services/tool-access.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/tool-gateway.ts",
+   "title": "`server/src/services/tool-gateway.ts` is long: it has 14629 lines, more than 1500",
+   "at": "server/src/services/tool-gateway.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/workspace-file-resources.ts",
+   "title": "`server/src/services/workspace-file-resources.ts` is long: it has 1825 lines, more than 1500",
+   "at": "server/src/services/workspace-file-resources.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "server/src/services/workspace-runtime.ts",
+   "title": "`server/src/services/workspace-runtime.ts` is long: it has 8343 lines, more than 1500",
+   "at": "server/src/services/workspace-runtime.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ui/src/components/AgentConfigForm.tsx",
+   "title": "`ui/src/components/AgentConfigForm.tsx` is long: it has 4122 lines, more than 1500",
+   "at": "ui/src/components/AgentConfigForm.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ui/src/components/issue-properties/IssueProperties.tsx",
+   "title": "`ui/src/components/issue-properties/IssueProperties.tsx` is long: it has 3263 lines, more than 1500",
+   "at": "ui/src/components/issue-properties/IssueProperties.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ui/src/components/IssueChatThread.tsx",
+   "title": "`ui/src/components/IssueChatThread.tsx` is long: it has 6605 lines, more than 1500",
+   "at": "ui/src/components/IssueChatThread.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ui/src/components/IssueDocumentsSection.tsx",
+   "title": "`ui/src/components/IssueDocumentsSection.tsx` is long: it has 1621 lines, more than 1500",
+   "at": "ui/src/components/IssueDocumentsSection.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ui/src/components/IssuesList.tsx",
+   "title": "`ui/src/components/IssuesList.tsx` is long: it has 2544 lines, more than 1500",
+   "at": "ui/src/components/IssuesList.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ui/src/components/IssueThreadInteractionCard.tsx",
+   "title": "`ui/src/components/IssueThreadInteractionCard.tsx` is long: it has 4430 lines, more than 1500",
+   "at": "ui/src/components/IssueThreadInteractionCard.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ui/src/components/LegacyIssuesList.tsx",
+   "title": "`ui/src/components/LegacyIssuesList.tsx` is long: it has 2344 lines, more than 1500",
+   "at": "ui/src/components/LegacyIssuesList.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ui/src/components/MarkdownEditor.tsx",
+   "title": "`ui/src/components/MarkdownEditor.tsx` is long: it has 1609 lines, more than 1500",
+   "at": "ui/src/components/MarkdownEditor.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ui/src/components/new-agent/NewAgentSetup.tsx",
+   "title": "`ui/src/components/new-agent/NewAgentSetup.tsx` is long: it has 1569 lines, more than 1500",
+   "at": "ui/src/components/new-agent/NewAgentSetup.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ui/src/components/NewIssueDialog.tsx",
+   "title": "`ui/src/components/NewIssueDialog.tsx` is long: it has 1802 lines, more than 1500",
+   "at": "ui/src/components/NewIssueDialog.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ui/src/components/OnboardingWizard.tsx",
+   "title": "`ui/src/components/OnboardingWizard.tsx` is long: it has 3332 lines, more than 1500",
+   "at": "ui/src/components/OnboardingWizard.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ui/src/components/task-chat/TaskChatCompactInteractionCard.tsx",
+   "title": "`ui/src/components/task-chat/TaskChatCompactInteractionCard.tsx` is long: it has 2052 lines, more than 1500",
+   "at": "ui/src/components/task-chat/TaskChatCompactInteractionCard.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ui/src/components/task-chat/TaskChatComposer.tsx",
+   "title": "`ui/src/components/task-chat/TaskChatComposer.tsx` is long: it has 1732 lines, more than 1500",
+   "at": "ui/src/components/task-chat/TaskChatComposer.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ui/src/components/task-chat/transcript-adapter.ts",
+   "title": "`ui/src/components/task-chat/transcript-adapter.ts` is long: it has 2256 lines, more than 1500",
+   "at": "ui/src/components/task-chat/transcript-adapter.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ui/src/components/TaskChatThread.tsx",
+   "title": "`ui/src/components/TaskChatThread.tsx` is long: it has 3661 lines, more than 1500",
+   "at": "ui/src/components/TaskChatThread.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ui/src/components/transcript/RunTranscriptView.tsx",
+   "title": "`ui/src/components/transcript/RunTranscriptView.tsx` is long: it has 1830 lines, more than 1500",
+   "at": "ui/src/components/transcript/RunTranscriptView.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ui/src/context/LiveUpdatesProvider.tsx",
+   "title": "`ui/src/context/LiveUpdatesProvider.tsx` is long: it has 2290 lines, more than 1500",
+   "at": "ui/src/context/LiveUpdatesProvider.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ui/src/features/connections/ConnectionSetupFlow.tsx",
+   "title": "`ui/src/features/connections/ConnectionSetupFlow.tsx` is long: it has 4556 lines, more than 1500",
+   "at": "ui/src/features/connections/ConnectionSetupFlow.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ui/src/pages/AgentDetail.production.tsx",
+   "title": "`ui/src/pages/AgentDetail.production.tsx` is long: it has 3255 lines, more than 1500",
+   "at": "ui/src/pages/AgentDetail.production.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ui/src/pages/AgentDetail.tsx",
+   "title": "`ui/src/pages/AgentDetail.tsx` is long: it has 3576 lines, more than 1500",
+   "at": "ui/src/pages/AgentDetail.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ui/src/pages/apps/Browse.tsx",
+   "title": "`ui/src/pages/apps/Browse.tsx` is long: it has 1773 lines, more than 1500",
+   "at": "ui/src/pages/apps/Browse.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ui/src/pages/apps/chat/ChatEndpointSetup.tsx",
+   "title": "`ui/src/pages/apps/chat/ChatEndpointSetup.tsx` is long: it has 1966 lines, more than 1500",
+   "at": "ui/src/pages/apps/chat/ChatEndpointSetup.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ui/src/pages/CompanyEnvironments.tsx",
+   "title": "`ui/src/pages/CompanyEnvironments.tsx` is long: it has 2624 lines, more than 1500",
+   "at": "ui/src/pages/CompanyEnvironments.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ui/src/pages/CompanyImport.tsx",
+   "title": "`ui/src/pages/CompanyImport.tsx` is long: it has 2179 lines, more than 1500",
+   "at": "ui/src/pages/CompanyImport.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ui/src/pages/CompanySkills.production.tsx",
+   "title": "`ui/src/pages/CompanySkills.production.tsx` is long: it has 5441 lines, more than 1500",
+   "at": "ui/src/pages/CompanySkills.production.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ui/src/pages/CompanySkills.tsx",
+   "title": "`ui/src/pages/CompanySkills.tsx` is long: it has 5435 lines, more than 1500",
+   "at": "ui/src/pages/CompanySkills.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ui/src/pages/DesignGuide.tsx",
+   "title": "`ui/src/pages/DesignGuide.tsx` is long: it has 2453 lines, more than 1500",
+   "at": "ui/src/pages/DesignGuide.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ui/src/pages/ExecutionWorkspaceDetail.tsx",
+   "title": "`ui/src/pages/ExecutionWorkspaceDetail.tsx` is long: it has 1565 lines, more than 1500",
+   "at": "ui/src/pages/ExecutionWorkspaceDetail.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ui/src/pages/Inbox.tsx",
+   "title": "`ui/src/pages/Inbox.tsx` is long: it has 3653 lines, more than 1500",
+   "at": "ui/src/pages/Inbox.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ui/src/pages/IssueDetail.tsx",
+   "title": "`ui/src/pages/IssueDetail.tsx` is long: it has 9117 lines, more than 1500",
+   "at": "ui/src/pages/IssueDetail.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ui/src/pages/LegacyInbox.tsx",
+   "title": "`ui/src/pages/LegacyInbox.tsx` is long: it has 3155 lines, more than 1500",
+   "at": "ui/src/pages/LegacyInbox.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ui/src/pages/Secrets.tsx",
+   "title": "`ui/src/pages/Secrets.tsx` is long: it has 4806 lines, more than 1500",
+   "at": "ui/src/pages/Secrets.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ui/src/pages/SkillStudio.tsx",
+   "title": "`ui/src/pages/SkillStudio.tsx` is long: it has 3489 lines, more than 1500",
+   "at": "ui/src/pages/SkillStudio.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ui/src/pages/TeamCatalog.tsx",
+   "title": "`ui/src/pages/TeamCatalog.tsx` is long: it has 2402 lines, more than 1500",
+   "at": "ui/src/pages/TeamCatalog.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "ui/storybook/prototypes/github-chat/GitHubChatPreview.tsx",
+   "title": "`ui/storybook/prototypes/github-chat/GitHubChatPreview.tsx` is long: it has 1986 lines, more than 1500",
+   "at": "ui/storybook/prototypes/github-chat/GitHubChatPreview.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "cli/src/config <-> cli/src/utils",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "cli/src/config/secrets-key.ts",
+   "notes": [
+    "upward import: cli/src/config/secrets-key.ts -> cli/src/utils/path-resolver.ts"
+   ],
+   "body": [
+    "layers, lowest first: cli/src/config ◀ cli/src/utils"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/paperclip-runner/src/backends <-> packages/paperclip-runner/src/drivers/dot <-> packages/paperclip-runner/src/drivers/external <-> packages/paperclip-runner/src/drivers/muse",
+   "title": "4 modules import each other; 2 imports go against the layers",
+   "at": "packages/paperclip-runner/src/drivers/dot/runnerd-dot-driver.ts",
+   "notes": [
+    "upward import: packages/paperclip-runner/src/drivers/dot/runnerd-dot-driver.ts -> packages/paperclip-runner/src/drivers/external/runnerd-external-driver.ts",
+    "upward import: packages/paperclip-runner/src/drivers/muse/runnerd-muse-driver.ts -> packages/paperclip-runner/src/drivers/external/runnerd-external-driver.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/paperclip-runner/src/drivers/dot ◀ packages/paperclip-runner/src/drivers/muse ◀ packages/paperclip-runner/src/backends ◀ packages/paperclip-runner/src/drivers/external"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/paperclip-runner/src/catalog <-> packages/paperclip-runner/src/contracts <-> packages/paperclip-runner/src/control-plane <-> packages/paperclip-runner/src/drivers <-> packages/paperclip-runner/src/drivers/acpx <-> packages/paperclip-runner/src/drivers/codex <-> packages/paperclip-runner/src/drivers/opencode <-> packages/paperclip-runner/src/live <-> packages/paperclip-runner/src/mock-core <-> packages/paperclip-runner/src/protocol <-> packages/paperclip-runner/src/scenarios <-> packages/paperclip-runner/src/semantic-tools <-> packages/paperclip-runner/src/test-support",
+   "title": "13 modules import each other; 24 imports go against the layers",
+   "at": "packages/paperclip-runner/src/contracts/external-provider.ts",
+   "notes": [
+    "upward import: packages/paperclip-runner/src/contracts/external-provider.ts -> packages/paperclip-runner/src/semantic-tools/receipts.ts",
+    "upward import: packages/paperclip-runner/src/drivers/acpx/antigravity-local-links.ts -> packages/paperclip-runner/src/live/workspace-file-reference.ts",
+    "upward import: packages/paperclip-runner/src/drivers/acpx/native-distribution-integrity.test-support.ts -> packages/paperclip-runner/src/test-support/owned-node-runtime.ts",
+    "upward import: packages/paperclip-runner/src/drivers/codex/codex-session-notifications.ts -> packages/paperclip-runner/src/live/workspace-file-reference.ts",
+    "upward import: packages/paperclip-runner/src/drivers/codex/codex-app-server-driver.test-support.ts -> packages/paperclip-runner/src/mock-core/codex-runner.ts",
+    "upward import: packages/paperclip-runner/src/drivers/opencode/opencode-server-driver.ts -> packages/paperclip-runner/src/live/workspace-file-reference.ts",
+    "upward import: packages/paperclip-runner/src/protocol/live-console-fixture.ts -> packages/paperclip-runner/src/drivers/codex/codex-question-adapter.ts",
+    "upward import: packages/paperclip-runner/src/drivers/acpx/profile-extensions.ts -> packages/paperclip-runner/src/protocol/replay-contract.ts",
+    "upward import: packages/paperclip-runner/src/drivers/acpx/codex-acpx-driver.ts -> packages/paperclip-runner/src/protocol/replay-contract.ts",
+    "upward import: packages/paperclip-runner/src/drivers/acpx/permission-policy.ts -> packages/paperclip-runner/src/catalog/semantic-action-catalog.ts",
+    "upward import: packages/paperclip-runner/src/drivers/acpx/permission-policy.ts -> packages/paperclip-runner/src/catalog/canonical-operations.ts",
+    "upward import: packages/paperclip-runner/src/semantic-tools/paperclip-discovery.ts -> packages/paperclip-runner/src/catalog/semantic-action-catalog.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/paperclip-runner/src/contracts ◀ packages/paperclip-runner/src/drivers ◀ packages/paperclip-runner/src/drivers/acpx ◀ packages/paperclip-runner/src/test-support ◀ packages/paperclip-runner/src/protocol ◀ packages/paperclip-runner/src/control-plane ◀ packages/paperclip-runner/src/drivers/codex ◀ packages/paperclip-runner/src/mock-core ◀ packages/paperclip-runner/src/scenarios ◀ packages/paperclip-runner/src/semantic-tools ◀ packages/paperclip-runner/src/catalog ◀ packages/paperclip-runner/src/drivers/opencode ◀ packages/paperclip-runner/src/live"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "server/src/adapters <-> server/src/auth <-> server/src/http <-> server/src/lib <-> server/src/middleware <-> server/src/modules/external-agents <-> server/src/realtime <-> server/src/routes <-> server/src/services <-> server/src/services/chat-channels <-> server/src/services/chat-channels/discord <-> server/src/services/chat-channels/github <-> server/src/services/chat-channels/imessage-photon <-> server/src/services/chat-channels/inbound <-> server/src/services/chat-channels/microsoft-teams <-> server/src/services/chat-channels/runtime <-> server/src/services/chat-channels/slack <-> server/src/services/chat-channels/telegram <-> server/src/services/connectors <-> server/src/services/connectors/slack <-> server/src/services/grok-bot <-> server/src/services/heartbeat <-> server/src/services/native-runtime <-> server/src/services/photon <-> server/src/services/public-mcp <-> server/src/services/recovery <-> server/src/services/tool-access/catalog <-> server/src/services/tool-access/connections <-> server/src/services/tool-access/oauth <-> server/src/services/voice",
+   "title": "30 modules import each other; 301 imports go against the layers",
+   "at": "server/src/middleware/error-handler.ts",
+   "notes": [
+    "upward import: server/src/middleware/error-handler.ts -> server/src/routes/company-import-paths.ts",
+    "upward import: server/src/middleware/auth.ts -> server/src/modules/external-agents/index.ts",
+    "upward import: server/src/middleware/runner-call-outcome.ts -> server/src/services/native-runtime/runner-api-client.ts",
+    "upward import: server/src/middleware/chat-webhook-body.ts -> server/src/http/body-limits.ts",
+    "upward import: server/src/services/cloud-runtime-identity.ts -> server/src/http/body-limits.ts",
+    "upward import: server/src/services/connectors/paperclip-defined-tools.ts -> server/src/services/tool-access/catalog/descriptors.ts",
+    "upward import: server/src/services/connectors/slack-authority.ts -> server/src/services/chat-channels/run-origin.ts",
+    "upward import: server/src/services/native-runtime/runtime-context.ts -> server/src/services/connectors/rest-registry.ts",
+    "upward import: server/src/services/native-runtime/external-chat-question-response.ts -> server/src/services/photon/interactions.ts",
+    "upward import: server/src/services/recovery/service.ts -> server/src/modules/external-agents/index.ts",
+    "upward import: server/src/services/tool-access/connections/removal.ts -> server/src/services/voice/voice-recovery-notifications.ts",
+    "upward import: server/src/services/voice/voice-inbound-service.ts -> server/src/routes/environment-selection.ts"
+   ],
+   "body": [
+    "layers, lowest first: server/src/services ◀ server/src/lib ◀ server/src/middleware ◀ server/src/auth ◀ server/src/services/chat-channels/runtime ◀ server/src/services/chat-channels/discord ◀ server/src/services/connectors/slack ◀ server/src/services/native-runtime ◀ server/src/adapters ◀ server/src/realtime ◀ server/src/http ◀ server/src/services/photon ◀ server/src/services/chat-channels/imessage-photon ◀ server/src/services/recovery ◀ server/src/services/public-mcp ◀ server/src/services/grok-bot ◀ server/src/modules/external-agents ◀ server/src/services/connectors ◀ server/src/services/chat-channels/slack ◀ server/src/services/tool-access/connections ◀ server/src/services/voice ◀ server/src/services/chat-channels ◀ server/src/services/chat-channels/telegram ◀ server/src/services/chat-channels/github ◀ server/src/services/chat-channels/microsoft-teams ◀ server/src/services/chat-channels/inbound ◀ server/src/services/tool-access/catalog ◀ server/src/services/tool-access/oauth ◀ server/src/services/heartbeat ◀ server/src/routes"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "ui/src/adapters <-> ui/src/adapters/claude-local <-> ui/src/adapters/codex-local <-> ui/src/adapters/paperclip-runner <-> ui/src/api <-> ui/src/components <-> ui/src/components/access <-> ui/src/components/actions <-> ui/src/components/agent-detail <-> ui/src/components/agents <-> ui/src/components/ai-connections <-> ui/src/components/artifacts <-> ui/src/components/artifacts/v1 <-> ui/src/components/cases <-> ui/src/components/chat <-> ui/src/components/coordinator <-> ui/src/components/decision-models <-> ui/src/components/environment-variables-editor <-> ui/src/components/fast-responses <-> ui/src/components/folders <-> ui/src/components/interrupt-handoff <-> ui/src/components/issue-output <-> ui/src/components/issue-properties <-> ui/src/components/mcp-app <-> ui/src/components/new-agent <-> ui/src/components/observability <-> ui/src/components/onboarding <-> ui/src/components/primary-agent <-> ui/src/components/prompt-injection-prevention <-> ui/src/components/responsibilities <-> ui/src/components/routine-page <-> ui/src/components/routine-triggers <-> ui/src/components/run-log <-> ui/src/components/search <-> ui/src/components/side-panel <-> ui/src/components/skill-studio <-> ui/src/components/skills <-> ui/src/components/task-chat <-> ui/src/components/task-detail <-> ui/src/components/task-side-panel <-> ui/src/components/timeline <-> ui/src/components/transcript <-> ui/src/components/ui <-> ui/src/components/voice <-> ui/src/context <-> ui/src/features/connections <-> ui/src/features/connections/remote-mcp <-> ui/src/hooks <-> ui/src/lib <-> ui/src/lib/agent-configuration <-> ui/src/pages <-> ui/src/pages/apps <-> ui/src/pages/apps/app-detail <-> ui/src/pages/secrets <-> ui/src/pages/skills <-> ui/src/pages/tools <-> ui/src/plugins",
+   "title": "57 modules import each other; 160 imports go against the layers",
+   "at": "ui/src/components/AgentConfigForm.tsx",
+   "notes": [
+    "upward import: ui/src/components/AgentConfigForm.tsx -> ui/src/adapters/claude-local/config-fields.tsx",
+    "upward import: ui/src/components/SkillsContextualSidebar.tsx -> ui/src/pages/skills/skills-navigation.ts",
+    "upward import: ui/src/components/RunnerInspector.tsx -> ui/src/adapters/paperclip-runner/index.ts",
+    "upward import: ui/src/components/ai-connections/AiConnectionCredentialStep.tsx -> ui/src/components/new-agent/AgentProviderConnection.tsx",
+    "upward import: ui/src/components/ai-connections/AiConnectionAccountControls.tsx -> ui/src/pages/apps/app-detail/IdentitiesSection.tsx",
+    "upward import: ui/src/components/artifacts/IssueArtifactCard.tsx -> ui/src/components/task-chat/RichWorkProductCard.tsx",
+    "upward import: ui/src/components/onboarding/OnboardingGatewaySetup.tsx -> ui/src/components/ai-connections/AiProviderSetup.tsx",
+    "upward import: ui/src/components/responsibilities/ResponsibilitySkillsAndArtifacts.tsx -> ui/src/components/artifacts/ArtifactCard.tsx",
+    "upward import: ui/src/components/responsibilities/DashboardChatComposer.tsx -> ui/src/components/task-chat/TaskChatComposer.tsx",
+    "upward import: ui/src/components/responsibilities/ResponsibilityOneScreenV2.tsx -> ui/src/pages/agent-detail-navigation.ts",
+    "upward import: ui/src/components/task-chat/TaskChatBubble.tsx -> ui/src/pages/agent-detail-navigation.ts",
+    "upward import: ui/src/components/task-chat/TaskChatThreadView.tsx -> ui/src/components/task-side-panel/TaskBrowserActivity.tsx"
+   ],
+   "body": [
+    "layers, lowest first: ui/src/lib ◀ ui/src/api ◀ ui/src/components/agent-detail ◀ ui/src/components/interrupt-handoff ◀ ui/src/components/timeline ◀ ui/src/components/ui ◀ ui/src/components/folders ◀ ui/src/components/issue-output ◀ ui/src/components/mcp-app ◀ ui/src/components/observability ◀ ui/src/components/primary-agent ◀ ui/src/components/routine-triggers ◀ ui/src/components/search ◀ ui/src/components/side-panel ◀ ui/src/components/task-detail ◀ ui/src/lib/agent-configuration ◀ ui/src/context ◀ ui/src/components/environment-variables-editor ◀ ui/src/components/skills ◀ ui/src/hooks ◀ ui/src/components/access ◀ ui/src/components/routine-page ◀ ui/src/components/voice ◀ ui/src/components/chat ◀ ui/src/components ◀ ui/src/adapters ◀ ui/src/adapters/claude-local ◀ ui/src/adapters/codex-local ◀ ui/src/pages/secrets ◀ ui/src/pages/skills ◀ ui/src/components/skill-studio ◀ ui/src/plugins ◀ ui/src/components/responsibilities ◀ ui/src/components/coordinator ◀ ui/src/components/artifacts ◀ ui/src/components/task-chat ◀ ui/src/components/artifacts/v1 ◀ ui/src/components/issue-properties ◀ ui/src/components/cases ◀ ui/src/components/task-side-panel ◀ ui/src/components/onboarding ◀ ui/src/components/ai-connections ◀ ui/src/components/new-agent ◀ ui/src/features/connections/remote-mcp ◀ ui/src/pages/apps ◀ ui/src/features/connections ◀ ui/src/pages/apps/app-detail ◀ ui/src/components/transcript ◀ ui/src/adapters/paperclip-runner ◀ ui/src/pages/tools ◀ ui/src/components/run-log ◀ ui/src/components/prompt-injection-prevention ◀ ui/src/components/decision-models ◀ ui/src/components/fast-responses ◀ ui/src/components/agents ◀ ui/src/components/actions ◀ ui/src/pages"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "ui/storybook/prototypes/agent-chat <-> ui/storybook/prototypes/chat-entry",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "ui/storybook/prototypes/agent-chat/AgentChatPrototype.tsx",
+   "notes": [
+    "upward import: ui/storybook/prototypes/agent-chat/AgentChatPrototype.tsx -> ui/storybook/prototypes/chat-entry/ChatEntryReview.tsx"
+   ],
+   "body": [
+    "layers, lowest first: ui/storybook/prototypes/agent-chat ◀ ui/storybook/prototypes/chat-entry"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "ui/src/components/AttentionQueueRow.tsx#AttentionQueueRow.userLabelMap",
+   "title": "`userLabelMap` passes through 3 components that never use it",
+   "at": "ui/src/components/AttentionQueueRow.tsx:400",
+   "notes": [
+    "ui/src/components/AttentionQueueRow.tsx:400: AttentionQueueRow only hands `userLabelMap` down",
+    "ui/src/components/AttentionQueueRow.tsx:732: InlineResolver only hands `userLabelMap` down",
+    "ui/src/components/AttentionInteractionResolver.tsx:180: AttentionInteractionResolver only hands `userLabelMap` down"
+   ],
+   "body": [
+    "AttentionQueueRow ━▶ InlineResolver ━▶ AttentionInteractionResolver ━▶ IssueThreadInteractionCard"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "ui/src/components/CommentThread.tsx#CommentThread.externalReferences",
+   "title": "`externalReferences` passes through 3 components that never use it",
+   "at": "ui/src/components/CommentThread.tsx:983",
+   "notes": [
+    "ui/src/components/CommentThread.tsx:983: CommentThread only hands `externalReferences` down",
+    "ui/src/components/CommentThread.tsx:712: TimelineList only hands `externalReferences` down",
+    "ui/src/components/CommentThread.tsx:401: CommentCard only hands `externalReferences` down"
+   ],
+   "body": [
+    "CommentThread ━▶ TimelineList ━▶ CommentCard ━▶ MarkdownBody"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "ui/src/components/CommentThread.tsx#CommentThread.feedbackDataSharingPreference",
+   "title": "`feedbackDataSharingPreference` passes through 3 components that never use it",
+   "at": "ui/src/components/CommentThread.tsx:978",
+   "notes": [
+    "ui/src/components/CommentThread.tsx:978: CommentThread only hands `feedbackDataSharingPreference` down",
+    "ui/src/components/CommentThread.tsx:707: TimelineList only hands `feedbackDataSharingPreference` down",
+    "ui/src/components/CommentThread.tsx:425: CommentCard only hands `feedbackDataSharingPreference` down"
+   ],
+   "body": [
+    "CommentThread ━▶ TimelineList ━▶ CommentCard ━▶ OutputFeedbackButtons"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "ui/src/components/CommentThread.tsx#CommentThread.feedbackTermsUrl",
+   "title": "`feedbackTermsUrl` passes through 3 components that never use it",
+   "at": "ui/src/components/CommentThread.tsx:982",
+   "notes": [
+    "ui/src/components/CommentThread.tsx:982: CommentThread only hands `feedbackTermsUrl` down",
+    "ui/src/components/CommentThread.tsx:708: TimelineList only hands `feedbackTermsUrl` down",
+    "ui/src/components/CommentThread.tsx:426: CommentCard only hands `feedbackTermsUrl` down"
+   ],
+   "body": [
+    "CommentThread ━▶ TimelineList ━▶ CommentCard ━▶ OutputFeedbackButtons"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "ui/src/components/DecisionShelf.tsx#AgingItemRow.agentMap",
+   "title": "`agentMap` passes through 4 components that never use it",
+   "at": "ui/src/components/DecisionShelf.tsx:119",
+   "notes": [
+    "ui/src/components/DecisionShelf.tsx:119: AgingItemRow only hands `agentMap` down",
+    "ui/src/components/AttentionQueueRow.tsx:398: AttentionQueueRow only hands `agentMap` down",
+    "ui/src/components/AttentionQueueRow.tsx:730: InlineResolver only hands `agentMap` down",
+    "ui/src/components/AttentionInteractionResolver.tsx:178: AttentionInteractionResolver only hands `agentMap` down"
+   ],
+   "body": [
+    "AgingItemRow ━▶ AttentionQueueRow ━▶ InlineResolver ━▶ AttentionInteractionResolver ━▶ IssueThreadInteractionCard"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "ui/src/components/IssueThreadInteractionCard.tsx#IssueThreadInteractionCard.externalReferences",
+   "title": "`externalReferences` passes through 3 components that never use it",
+   "at": "ui/src/components/IssueThreadInteractionCard.tsx:4505",
+   "notes": [
+    "ui/src/components/IssueThreadInteractionCard.tsx:4505: IssueThreadInteractionCard only hands `externalReferences` down",
+    "ui/src/components/IssueThreadInteractionCard.tsx:2097: RequestToolActionCard only hands `externalReferences` down",
+    "ui/src/components/IssueThreadInteractionCard.tsx:274: DecisionPanelMarkdown only hands `externalReferences` down"
+   ],
+   "body": [
+    "IssueThreadInteractionCard ━▶ RequestToolActionCard ━▶ DecisionPanelMarkdown ━▶ MarkdownBody"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "ui/src/components/responsibilities/DashboardAutomation.tsx#AutomationBody.actions",
+   "title": "`actions` passes through 3 components that never use it",
+   "at": "ui/src/components/responsibilities/DashboardAutomation.tsx:801",
+   "notes": [
+    "ui/src/components/responsibilities/DashboardAutomation.tsx:801: AutomationBody only hands `actions` down",
+    "ui/src/components/responsibilities/DashboardAutomation.tsx:640: AutomationAreaSection only hands `actions` down",
+    "ui/src/components/responsibilities/DashboardAutomation.tsx:576: AutomationRow only hands `actions` down"
+   ],
+   "body": [
+    "AutomationBody ━▶ AutomationAreaSection ━▶ AutomationRow ━▶ CandidateRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "ui/src/components/responsibilities/DashboardAutomation.tsx#AutomationBody.agentName",
+   "title": "`agentName` passes through 3 components that never use it",
+   "at": "ui/src/components/responsibilities/DashboardAutomation.tsx:799",
+   "notes": [
+    "ui/src/components/responsibilities/DashboardAutomation.tsx:799: AutomationBody only hands `agentName` down",
+    "ui/src/components/responsibilities/DashboardAutomation.tsx:638: AutomationAreaSection only hands `agentName` down",
+    "ui/src/components/responsibilities/DashboardAutomation.tsx:545: AutomationRow only hands `agentName` down"
+   ],
+   "body": [
+    "AutomationBody ━▶ AutomationAreaSection ━▶ AutomationRow ━▶ AutomationEntry"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "ui/src/components/responsibilities/DashboardAutomation.tsx#DashboardAutomation.now",
+   "title": "`now` passes through 4 components that never use it",
+   "at": "ui/src/components/responsibilities/DashboardAutomation.tsx:735",
+   "notes": [
+    "ui/src/components/responsibilities/DashboardAutomation.tsx:735: DashboardAutomation only hands `now` down",
+    "ui/src/components/responsibilities/DashboardAutomation.tsx:800: AutomationBody only hands `now` down",
+    "ui/src/components/responsibilities/DashboardAutomation.tsx:639: AutomationAreaSection only hands `now` down",
+    "ui/src/components/responsibilities/DashboardAutomation.tsx:545: AutomationRow only hands `now` down"
+   ],
+   "body": [
+    "DashboardAutomation ━▶ AutomationBody ━▶ AutomationAreaSection ━▶ AutomationRow ━▶ AutomationEntry"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "ui/src/components/responsibilities/DashboardOutlineV2.tsx#DashboardOutlineV2.agentsById",
+   "title": "`agentsById` passes through 3 components that never use it",
+   "at": "ui/src/components/responsibilities/DashboardOutlineV2.tsx:171",
+   "notes": [
+    "ui/src/components/responsibilities/DashboardOutlineV2.tsx:171: DashboardOutlineV2 only hands `agentsById` down",
+    "ui/src/components/responsibilities/DashboardEditModule.tsx:366: DashboardEditModule only hands `agentsById` down",
+    "ui/src/components/responsibilities/DashboardEditModule.tsx:189: VersionsDialog only hands `agentsById` down"
+   ],
+   "body": [
+    "DashboardOutlineV2 ━▶ DashboardEditModule ━▶ VersionsDialog ━▶ DashboardVersionList"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "ui/src/components/responsibilities/DashboardOutlineV2.tsx#DashboardOutlineV2.onAddArea",
+   "title": "`onAddArea` passes through 3 components that never use it",
+   "at": "ui/src/components/responsibilities/DashboardOutlineV2.tsx:172",
+   "notes": [
+    "ui/src/components/responsibilities/DashboardOutlineV2.tsx:172: DashboardOutlineV2 only hands `onAddArea` down",
+    "ui/src/components/responsibilities/DashboardEditModule.tsx:355: DashboardEditModule only hands `onAddArea` down",
+    "ui/src/components/responsibilities/DashboardEditModule.tsx:289: DashboardEditModuleView only hands `onAddArea` down"
+   ],
+   "body": [
+    "DashboardOutlineV2 ━▶ DashboardEditModule ━▶ DashboardEditModuleView ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "ui/src/components/task-chat/TaskChatCompactInteractionCard.tsx#TaskChatCompactInteractionCard.mentions",
+   "title": "`mentions` passes through 3 components that never use it",
+   "at": "ui/src/components/task-chat/TaskChatCompactInteractionCard.tsx:2132",
+   "notes": [
+    "ui/src/components/task-chat/TaskChatCompactInteractionCard.tsx:2132: TaskChatCompactInteractionCard only hands `mentions` down",
+    "ui/src/components/task-chat/TaskChatCompactInteractionCard.tsx:1062: ConfirmationCard only hands `mentions` down",
+    "ui/src/components/task-chat/TaskChatRichInput.tsx:106: TaskChatRichInput only hands `mentions` down"
+   ],
+   "body": [
+    "TaskChatCompactInteractionCard ━▶ ConfirmationCard ━▶ TaskChatRichInput ━▶ MarkdownEditor"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "ui/src/components/task-chat/TaskChatRunnerActivityGroup.tsx#RollingActivity.active",
+   "title": "`active` passes through 3 components that never use it",
+   "at": "ui/src/components/task-chat/TaskChatRunnerActivityGroup.tsx:384",
+   "notes": [
+    "ui/src/components/task-chat/TaskChatRunnerActivityGroup.tsx:384: RollingActivity only hands `active` down",
+    "ui/src/components/task-chat/TaskChatRunnerActivityGroup.tsx:222: ActivityContent only hands `active` down",
+    "ui/src/components/task-chat/TaskChatRunnerActivityGroup.tsx:238: TaskReferenceActivityContent only hands `active` down"
+   ],
+   "body": [
+    "RollingActivity ━▶ ActivityContent ━▶ TaskReferenceActivityContent ━▶ ActivityRowContent"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "ui/src/components/task-detail/TaskDetailTasksPanel.tsx#TaskDetailTasksPanel.issueLinkState",
+   "title": "`issueLinkState` passes through 3 components that never use it",
+   "at": "ui/src/components/task-detail/TaskDetailTasksPanel.tsx:96",
+   "notes": [
+    "ui/src/components/task-detail/TaskDetailTasksPanel.tsx:96: TaskDetailTasksPanel only hands `issueLinkState` down",
+    "ui/src/components/task-detail/TaskDetailRelationsPanel.tsx:178: TaskDetailSubtasksPanel only hands `issueLinkState` down",
+    "ui/src/components/task-detail/TaskDetailRelationsPanel.tsx:110: TaskDetailTaskList only hands `issueLinkState` down"
+   ],
+   "body": [
+    "TaskDetailTasksPanel ━▶ TaskDetailSubtasksPanel ━▶ TaskDetailTaskList ━▶ IssueRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "ui/src/components/task-side-panel/TaskSidePanel.tsx#TaskSidePanelForScope.issueLinkState",
+   "title": "`issueLinkState` passes through 4 components that never use it",
+   "at": "ui/src/components/task-side-panel/TaskSidePanel.tsx:835",
+   "notes": [
+    "ui/src/components/task-side-panel/TaskSidePanel.tsx:835: TaskSidePanelForScope only hands `issueLinkState` down",
+    "ui/src/components/issue-properties/IssueProperties.tsx:3300: IssueProperties only hands `issueLinkState` down",
+    "ui/src/components/task-detail/TaskDetailRelationsPanel.tsx:178: TaskDetailSubtasksPanel only hands `issueLinkState` down",
+    "ui/src/components/task-detail/TaskDetailRelationsPanel.tsx:110: TaskDetailTaskList only hands `issueLinkState` down"
+   ],
+   "body": [
+    "TaskSidePanelForScope ━▶ IssueProperties ━▶ TaskDetailSubtasksPanel ━▶ TaskDetailTaskList ━▶ IssueRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "ui/src/features/connections/remote-mcp/RemoteMcpConnectionSetup.tsx#RemoteMcpConnectionSetup.connectionId",
+   "title": "`connectionId` passes through 4 components that never use it",
+   "at": "ui/src/features/connections/remote-mcp/RemoteMcpConnectionSetup.tsx:148",
+   "notes": [
+    "ui/src/features/connections/remote-mcp/RemoteMcpConnectionSetup.tsx:148: RemoteMcpConnectionSetup only hands `connectionId` down",
+    "ui/src/pages/apps/app-detail/PermissionsPanel.tsx:327: ActionsSection only hands `connectionId` down",
+    "ui/src/pages/apps/app-detail/PermissionsPanel.tsx:456: ActionGroup only hands `connectionId` down",
+    "ui/src/pages/apps/app-detail/PermissionsPanel.tsx:592: ActionRow only hands `connectionId` down"
+   ],
+   "body": [
+    "RemoteMcpConnectionSetup ━▶ ActionsSection ━▶ ActionGroup ━▶ ActionRow ━▶ ActionTestDialog"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "ui/src/pages/apps/app-detail/PermissionsPanel.tsx#PermissionsPanel.appName",
+   "title": "`appName` passes through 5 components that never use it",
+   "at": "ui/src/pages/apps/app-detail/PermissionsPanel.tsx:92",
+   "notes": [
+    "ui/src/pages/apps/app-detail/PermissionsPanel.tsx:92: PermissionsPanel only hands `appName` down",
+    "ui/src/pages/apps/app-detail/PermissionsPanel.tsx:328: ActionsSection only hands `appName` down",
+    "ui/src/pages/apps/app-detail/PermissionsPanel.tsx:457: ActionGroup only hands `appName` down",
+    "ui/src/pages/apps/app-detail/PermissionsPanel.tsx:593: ActionRow only hands `appName` down",
+    "ui/src/pages/apps/app-detail/ActionTestDialog.tsx:183: ActionTestDialog only hands `appName` down"
+   ],
+   "body": [
+    "PermissionsPanel ━▶ ActionsSection ━▶ ActionGroup ━▶ ActionRow ━▶ ActionTestDialog ━▶ AgentPicker"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "ui/src/pages/apps/app-detail/PermissionsPanel.tsx#PermissionsPanel.connectionId",
+   "title": "`connectionId` passes through 4 components that never use it",
+   "at": "ui/src/pages/apps/app-detail/PermissionsPanel.tsx:91",
+   "notes": [
+    "ui/src/pages/apps/app-detail/PermissionsPanel.tsx:91: PermissionsPanel only hands `connectionId` down",
+    "ui/src/pages/apps/app-detail/PermissionsPanel.tsx:327: ActionsSection only hands `connectionId` down",
+    "ui/src/pages/apps/app-detail/PermissionsPanel.tsx:456: ActionGroup only hands `connectionId` down",
+    "ui/src/pages/apps/app-detail/PermissionsPanel.tsx:592: ActionRow only hands `connectionId` down"
+   ],
+   "body": [
+    "PermissionsPanel ━▶ ActionsSection ━▶ ActionGroup ━▶ ActionRow ━▶ ActionTestDialog"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "ui/src/pages/DecisionQueuePage.tsx#QueueItemRow.agentMap",
+   "title": "`agentMap` passes through 4 components that never use it",
+   "at": "ui/src/pages/DecisionQueuePage.tsx:524",
+   "notes": [
+    "ui/src/pages/DecisionQueuePage.tsx:524: QueueItemRow only hands `agentMap` down",
+    "ui/src/components/AttentionQueueRow.tsx:398: AttentionQueueRow only hands `agentMap` down",
+    "ui/src/components/AttentionQueueRow.tsx:730: InlineResolver only hands `agentMap` down",
+    "ui/src/components/AttentionInteractionResolver.tsx:178: AttentionInteractionResolver only hands `agentMap` down"
+   ],
+   "body": [
+    "QueueItemRow ━▶ AttentionQueueRow ━▶ InlineResolver ━▶ AttentionInteractionResolver ━▶ IssueThreadInteractionCard"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "ui/src/pages/SkillStudio.tsx#StudioShell.skillsLoading",
+   "title": "`skillsLoading` passes through 3 components that never use it",
+   "at": "ui/src/pages/SkillStudio.tsx:1073",
+   "notes": [
+    "ui/src/pages/SkillStudio.tsx:1073: StudioShell only hands `skillsLoading` down",
+    "ui/src/pages/SkillStudio.tsx:1175: StudioHeader only hands `skillsLoading` down",
+    "ui/src/pages/SkillStudio.tsx:1249: SkillSwitcher only hands `loading` down"
+   ],
+   "body": [
+    "StudioShell ━▶ StudioHeader ━▶ SkillSwitcher ━▶ SearchableSelect"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "server/src/services/responsibilities.ts",
+   "title": "`server/src/services/responsibilities.ts` has 4 functions that only pass their arguments on",
+   "at": "server/src/services/responsibilities.ts:189",
+   "notes": [
+    "server/src/services/responsibilities.ts:189: computeAttainment ━▶ directionalAttainment (packages/shared/src/responsibility-bars.ts)",
+    "server/src/services/responsibilities.ts:198: healthFromAttainment ━▶ responsibilityHealthFromAttainment (packages/shared/src/responsibility-bars.ts)",
+    "server/src/services/responsibilities.ts:253: formatMetricValue ━▶ formatResponsibilityMetricValue (packages/shared/src/responsibility-bars.ts)",
+    "server/src/services/responsibilities.ts:542: missingForActive ━▶ responsibilityBarMissingForActive (packages/shared/src/responsibility-bars.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/adapter-utils/src",
+   "title": "`packages/adapter-utils/src/` is wide: it holds 67 files and directories, more than 40",
+   "at": "packages/adapter-utils/src/agent-observability.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/db/src/schema",
+   "title": "`packages/db/src/schema/` is wide: it holds 203 files and directories, more than 40",
+   "at": "packages/db/src/schema/accounting.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/paperclip-runner/src/drivers/acpx",
+   "title": "`packages/paperclip-runner/src/drivers/acpx/` is wide: it holds 122 files and directories, more than 40",
+   "at": "packages/paperclip-runner/src/drivers/acpx/acp-edit-context.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/paperclip-runner/src/protocol-actions",
+   "title": "`packages/paperclip-runner/src/protocol-actions/` is wide: it holds 73 files and directories, more than 40",
+   "at": "packages/paperclip-runner/src/protocol-actions/administer-company.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/shared/src",
+   "title": "`packages/shared/src/` is wide: it holds 143 files and directories, more than 40",
+   "at": "packages/shared/src/account-handle.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/shared/src/types",
+   "title": "`packages/shared/src/types/` is wide: it holds 73 files and directories, more than 40",
+   "at": "packages/shared/src/types/access.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/shared/src/validators",
+   "title": "`packages/shared/src/validators/` is wide: it holds 65 files and directories, more than 40",
+   "at": "packages/shared/src/validators/access.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "server/src",
+   "title": "`server/src/` is wide: it holds 75 files and directories, more than 40",
+   "at": "server/src/agent-auth-jwt.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "server/src/routes",
+   "title": "`server/src/routes/` is wide: it holds 125 files and directories, more than 40",
+   "at": "server/src/routes/access.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "server/src/services",
+   "title": "`server/src/services/` is wide: it holds 1110 files and directories, more than 40",
+   "at": "server/src/services/access.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "server/src/services/chat-channels",
+   "title": "`server/src/services/chat-channels/` is wide: it holds 41 files and directories, more than 40",
+   "at": "server/src/services/chat-channels/activity.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "server/src/services/chat-channels/github",
+   "title": "`server/src/services/chat-channels/github/` is wide: it holds 41 files and directories, more than 40",
+   "at": "server/src/services/chat-channels/github/acknowledgement-work.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "server/src/services/chat-channels/slack",
+   "title": "`server/src/services/chat-channels/slack/` is wide: it holds 53 files and directories, more than 40",
+   "at": "server/src/services/chat-channels/slack/ack-receipt.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "server/src/services/heartbeat",
+   "title": "`server/src/services/heartbeat/` is wide: it holds 62 files and directories, more than 40",
+   "at": "server/src/services/heartbeat/agent-directory-busy.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "server/src/services/native-runtime",
+   "title": "`server/src/services/native-runtime/` is wide: it holds 309 files and directories, more than 40",
+   "at": "server/src/services/native-runtime/acpx-qualification.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "server/src/services/recovery",
+   "title": "`server/src/services/recovery/` is wide: it holds 47 files and directories, more than 40",
+   "at": "server/src/services/recovery/agent-lifecycle-lease-settlement.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "ui/src/api",
+   "title": "`ui/src/api/` is wide: it holds 96 files and directories, more than 40",
+   "at": "ui/src/api/access.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "ui/src/components",
+   "title": "`ui/src/components/` is wide: it holds 431 files and directories, more than 40",
+   "at": "ui/src/components/AccessSelectIdentity.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "ui/src/components/responsibilities",
+   "title": "`ui/src/components/responsibilities/` is wide: it holds 52 files and directories, more than 40",
+   "at": "ui/src/components/responsibilities/AddExistingWorkPicker.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "ui/src/components/task-chat",
+   "title": "`ui/src/components/task-chat/` is wide: it holds 95 files and directories, more than 40",
+   "at": "ui/src/components/task-chat/ComposerAddMenu.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "ui/src/hooks",
+   "title": "`ui/src/hooks/` is wide: it holds 110 files and directories, more than 40",
+   "at": "ui/src/hooks/useAccountBoundMutation.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "ui/src/lib",
+   "title": "`ui/src/lib/` is wide: it holds 327 files and directories, more than 40",
+   "at": "ui/src/lib/account-scope.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "ui/src/pages",
+   "title": "`ui/src/pages/` is wide: it holds 100 files and directories, more than 40",
+   "at": "ui/src/pages/AdapterManager.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

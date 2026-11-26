@@ -1,0 +1,543 @@
+{
+ "repo": "lidge-jun/opencodex",
+ "stars": 18759,
+ "sizeKb": 402152,
+ "created": "2026-06-18",
+ "pushed": "2026-11-26",
+ "desc": "Universal provider proxy for OpenAI Codex & Claude Code — use any LLM (Claude, Gemini, Grok, DeepSeek, Ollama…) with Codex CLI, App, SDK, an",
+ "measuredAt": "2026-11-26T08:38:54.972Z",
+ "commit": "8ef15263e6a4318adc15db83dd054adde07d0ee0",
+ "seconds": 25.8,
+ "files": 3387,
+ "findings": [
+  {
+   "rule": "import-cycle",
+   "key": "gui/src/remote-link-api.ts <-> gui/src/remote-link-child-ops-api.ts",
+   "title": "2 files import each other",
+   "at": "gui/src/remote-link-api.ts",
+   "notes": [
+    "gui/src/remote-link-api.ts imports gui/src/remote-link-child-ops-api.ts",
+    "gui/src/remote-link-child-ops-api.ts imports gui/src/remote-link-api.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/codex/account-lifecycle.ts <-> src/codex/main-account.ts <-> src/codex/native-profile-manager.ts <-> src/codex/native-profile-startup.ts",
+   "title": "4 files import each other",
+   "at": "src/codex/account-lifecycle.ts",
+   "notes": [
+    "src/codex/account-lifecycle.ts imports src/codex/main-account.ts",
+    "src/codex/main-account.ts imports src/codex/account-lifecycle.ts"
+   ],
+   "body": [
+    "in the cycle: src/codex/account-lifecycle.ts, src/codex/main-account.ts, src/codex/native-profile-manager.ts, src/codex/native-profile-startup.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/codex/catalog/bundled.ts <-> src/codex/catalog/metadata.ts <-> src/codex/catalog/parsing.ts",
+   "title": "3 files import each other",
+   "at": "src/codex/catalog/bundled.ts",
+   "notes": [
+    "src/codex/catalog/bundled.ts imports src/codex/catalog/parsing.ts",
+    "src/codex/catalog/parsing.ts imports src/codex/catalog/metadata.ts",
+    "src/codex/catalog/metadata.ts imports src/codex/catalog/bundled.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/codex/inject.ts <-> src/codex/inject/restore.ts <-> src/grok/inject.ts <-> src/integrations/native/ownership-preflight.ts <-> src/service.ts <-> src/service/cli.ts",
+   "title": "6 files import each other",
+   "at": "src/codex/inject/restore.ts",
+   "notes": [
+    "src/codex/inject/restore.ts imports src/integrations/native/ownership-preflight.ts",
+    "src/integrations/native/ownership-preflight.ts imports src/service.ts",
+    "src/service.ts imports src/service/cli.ts",
+    "src/service/cli.ts imports src/codex/inject/restore.ts"
+   ],
+   "body": [
+    "in the cycle: src/codex/inject.ts, src/codex/inject/restore.ts, src/grok/inject.ts, src/integrations/native/ownership-preflight.ts, src/service.ts, src/service/cli.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/codex/inject/config-write-section.ts <-> src/codex/journal.ts",
+   "title": "2 files import each other",
+   "at": "src/codex/inject/config-write-section.ts",
+   "notes": [
+    "src/codex/inject/config-write-section.ts imports src/codex/journal.ts",
+    "src/codex/journal.ts imports src/codex/inject/config-write-section.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "gui/src/pages/Models.tsx",
+   "title": "`gui/src/pages/Models.tsx` is long: it has 2702 lines, more than 1500",
+   "at": "gui/src/pages/Models.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/adapters/cursor/gen/agent_pb.ts",
+   "title": "`src/adapters/cursor/gen/agent_pb.ts` is long: it has 4372 lines, more than 1500",
+   "at": "src/adapters/cursor/gen/agent_pb.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/adapters/cursor/live-transport.ts",
+   "title": "`src/adapters/cursor/live-transport.ts` is long: it has 1551 lines, more than 1500",
+   "at": "src/adapters/cursor/live-transport.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/adapters/cursor/protobuf-request.ts",
+   "title": "`src/adapters/cursor/protobuf-request.ts` is long: it has 1624 lines, more than 1500",
+   "at": "src/adapters/cursor/protobuf-request.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/bridge/sse.ts",
+   "title": "`src/bridge/sse.ts` is long: it has 1659 lines, more than 1500",
+   "at": "src/bridge/sse.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/cli/index.ts",
+   "title": "`src/cli/index.ts` is long: it has 1829 lines, more than 1500",
+   "at": "src/cli/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/codex/native-profile-manager.ts",
+   "title": "`src/codex/native-profile-manager.ts` is long: it has 1509 lines, more than 1500",
+   "at": "src/codex/native-profile-manager.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/providers/registry/entries-extended.ts",
+   "title": "`src/providers/registry/entries-extended.ts` is long: it has 1520 lines, more than 1500",
+   "at": "src/providers/registry/entries-extended.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/server/claude-messages.ts",
+   "title": "`src/server/claude-messages.ts` is long: it has 1573 lines, more than 1500",
+   "at": "src/server/claude-messages.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/server/index/serve-options.ts",
+   "title": "`src/server/index/serve-options.ts` is long: it has 1748 lines, more than 1500",
+   "at": "src/server/index/serve-options.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/server/management/agent-settings-routes.ts",
+   "title": "`src/server/management/agent-settings-routes.ts` is long: it has 1852 lines, more than 1500",
+   "at": "src/server/management/agent-settings-routes.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/server/management/provider-routes.ts",
+   "title": "`src/server/management/provider-routes.ts` is long: it has 1870 lines, more than 1500",
+   "at": "src/server/management/provider-routes.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/server/relay.ts",
+   "title": "`src/server/relay.ts` is long: it has 1545 lines, more than 1500",
+   "at": "src/server/relay.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/server/request-log.ts",
+   "title": "`src/server/request-log.ts` is long: it has 1542 lines, more than 1500",
+   "at": "src/server/request-log.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/server/responses/adapter-dispatch.ts",
+   "title": "`src/server/responses/adapter-dispatch.ts` is long: it has 1957 lines, more than 1500",
+   "at": "src/server/responses/adapter-dispatch.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/server/responses/compact.ts",
+   "title": "`src/server/responses/compact.ts` is long: it has 1886 lines, more than 1500",
+   "at": "src/server/responses/compact.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/server/responses/core-combo.ts",
+   "title": "`src/server/responses/core-combo.ts` is long: it has 1929 lines, more than 1500",
+   "at": "src/server/responses/core-combo.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/server/responses/passthrough-delivery.ts",
+   "title": "`src/server/responses/passthrough-delivery.ts` is long: it has 1517 lines, more than 1500",
+   "at": "src/server/responses/passthrough-delivery.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/server/responses/passthrough-dispatch.ts",
+   "title": "`src/server/responses/passthrough-dispatch.ts` is long: it has 1947 lines, more than 1500",
+   "at": "src/server/responses/passthrough-dispatch.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/server/responses/request-prepare.ts",
+   "title": "`src/server/responses/request-prepare.ts` is long: it has 1958 lines, more than 1500",
+   "at": "src/server/responses/request-prepare.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/server/responses/request-transport.ts",
+   "title": "`src/server/responses/request-transport.ts` is long: it has 1790 lines, more than 1500",
+   "at": "src/server/responses/request-transport.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/update/job.ts",
+   "title": "`src/update/job.ts` is long: it has 1536 lines, more than 1500",
+   "at": "src/update/job.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/usage/summary.ts",
+   "title": "`src/usage/summary.ts` is long: it has 1627 lines, more than 1500",
+   "at": "src/usage/summary.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "gui/src/components <-> gui/src/components/apikeys-workspace <-> gui/src/components/provider-catalog <-> gui/src/components/provider-workspace <-> gui/src/components/route-board <-> gui/src/components/subagents-workspace <-> gui/src/hooks <-> gui/src/pages <-> gui/src/pages/integrations <-> gui/src/provider-workspace",
+   "title": "10 modules import each other; 29 imports go against the layers",
+   "at": "gui/src/components/integration-refresh-warning.tsx",
+   "notes": [
+    "upward import: gui/src/components/integration-refresh-warning.tsx -> gui/src/pages/integrations/refusal-copy.ts",
+    "upward import: gui/src/components/add-provider-form-pane.tsx -> gui/src/provider-workspace/subscription-cli.ts",
+    "upward import: gui/src/components/provider-workspace/ProviderSponsor.tsx -> gui/src/components/provider-catalog/provider-presets.ts",
+    "upward import: gui/src/hooks/useProviderAccountPools.ts -> gui/src/pages/providers-shared.ts",
+    "upward import: gui/src/pages/Combos.tsx -> gui/src/components/route-board/WorkspaceSuggestions.tsx",
+    "upward import: gui/src/pages/ApiKeys.tsx -> gui/src/components/apikeys-workspace/ApiKeysWorkspace.tsx",
+    "upward import: gui/src/provider-workspace/use-provider-model-visibility.ts -> gui/src/pages/models-shared.ts",
+    "upward import: gui/src/components/provider-workspace/ProviderOverview.tsx -> gui/src/pages/models-shared.ts",
+    "upward import: gui/src/components/provider-workspace/ProviderModels.tsx -> gui/src/pages/models-shared.ts",
+    "upward import: gui/src/components/provider-workspace/ProviderAuthPanel.tsx -> gui/src/pages/providers-shared.ts",
+    "upward import: gui/src/components/codex-account-pool-main-card.tsx -> gui/src/hooks/useCodexAccountPool.ts",
+    "upward import: gui/src/components/CodexAccountPool.tsx -> gui/src/hooks/useCodexAccountPool.ts"
+   ],
+   "body": [
+    "layers, lowest first: gui/src/components ◀ gui/src/provider-workspace ◀ gui/src/pages/integrations ◀ gui/src/components/subagents-workspace ◀ gui/src/hooks ◀ gui/src/components/provider-workspace ◀ gui/src/components/provider-catalog ◀ gui/src/pages ◀ gui/src/components/apikeys-workspace ◀ gui/src/components/route-board"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/adapters <-> src/adapters/agy-acp <-> src/adapters/anthropic <-> src/adapters/claude-cli <-> src/adapters/codebuddy <-> src/adapters/coding-agent <-> src/adapters/cursor <-> src/adapters/devin <-> src/adapters/devin/cloud-direct <-> src/adapters/m365-copilot <-> src/adapters/openai-chat <-> src/adapters/openai-responses <-> src/adapters/qoder <-> src/advisor <-> src/bridge <-> src/chat <-> src/chatgpt/app-server-shim <-> src/claude <-> src/claude/intercept <-> src/cli <-> src/client <-> src/clients <-> src/clients/config-export <-> src/codex <-> src/codex/catalog <-> src/codex/desktop-app <-> src/codex/desktop-compatibility <-> src/codex/inject <-> src/codex/internal <-> src/codex/routing <-> src/combos <-> src/companion <-> src/config <-> src/config/schema <-> src/desktop-update <-> src/grok <-> src/images <-> src/integrations <-> src/integrations/gateway-clients <-> src/lab/artifacts <-> src/lab/automation <-> src/lab/conformance <-> src/lab/events <-> src/lab/fabric <-> src/lab/ledger <-> src/lab/live <-> src/lab/observe <-> src/lab/projection <-> src/lab/public <-> src/lab/query <-> src/lib <-> src/link <-> src/local-credentials <-> src/messaging <-> src/oauth <-> src/oauth/account-import <-> src/oauth/devin <-> src/plugins <-> src/protocols <-> src/protocols/codecs <-> src/protocols/encoders <-> src/providers <-> src/providers/quota <-> src/providers/registry <-> src/quota <-> src/quota-pool <-> src/remote <-> src/remote-control <-> src/responses <-> src/responses/state <-> src/routing <-> src/routing/compatibility <-> src/routing/history <-> src/server <-> src/server/inference <-> src/server/management <-> src/server/responses <-> src/service <-> src/sidecar <-> src/storage <-> src/telemetry <-> src/telemetry/profile <-> src/tray <-> src/update <-> src/usage <-> src/vision <-> src/web-search",
+   "title": "87 modules import each other; 523 imports go against the layers",
+   "at": "src/adapters/anthropic.ts",
+   "notes": [
+    "upward import: src/adapters/anthropic.ts -> src/clients/reasoning-controls.ts",
+    "upward import: src/adapters/google.ts -> src/images/artifacts.ts",
+    "upward import: src/claude/inbound-model-options.ts -> src/adapters/anthropic-output-schema.ts",
+    "upward import: src/claude/subscription-reserve.ts -> src/config/schema/subscription-reserve.ts",
+    "upward import: src/cli/status.ts -> src/desktop-update/install.ts",
+    "upward import: src/client/stop-routing.ts -> src/codex/inject/bounded-config-reader.ts",
+    "upward import: src/codex/exec-boundary.ts -> src/chatgpt/app-server-shim/bundle-trust.ts",
+    "upward import: src/codex/native-profile-api.ts -> src/server/management/body.ts",
+    "upward import: src/codex/autostart-health.ts -> src/service/desktop-startup.ts",
+    "upward import: src/codex/convergence.ts -> src/config/schema/routed-catalog-defaults.ts",
+    "upward import: src/codex/auth-context.ts -> src/adapters/openai-responses.ts",
+    "upward import: src/codex/account-label.ts -> src/usage/telemetry-contract.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/lib ◀ src/oauth/devin ◀ src/responses/state ◀ src/tray ◀ src/providers ◀ src/codex ◀ src/storage ◀ src/config ◀ src/chatgpt/app-server-shim ◀ src/plugins ◀ src/quota ◀ src/remote-control ◀ src/link ◀ src/messaging ◀ src/responses ◀ src/adapters/cursor ◀ src/adapters/devin ◀ src/providers/registry ◀ src/oauth ◀ src/local-credentials ◀ src/usage ◀ src/companion ◀ src/routing/history ◀ src/claude ◀ src/combos ◀ src/grok ◀ src/adapters ◀ src/lab/conformance ◀ src/lab/events ◀ src/lab/artifacts ◀ src/lab/live ◀ src/service ◀ src/protocols ◀ src/codex/catalog ◀ src/adapters/openai-responses ◀ src/codex/internal ◀ src/server ◀ src/chat ◀ src/protocols/codecs ◀ src/client ◀ src/claude/intercept ◀ src/adapters/anthropic ◀ src/adapters/coding-agent ◀ src/adapters/codebuddy ◀ src/adapters/claude-cli ◀ src/adapters/qoder ◀ src/codex/inject ◀ src/integrations/gateway-clients ◀ src/routing ◀ src/codex/routing ◀ src/clients ◀ src/adapters/openai-chat ◀ src/adapters/devin/cloud-direct ◀ src/config/schema ◀ src/providers/quota ◀ src/oauth/account-import ◀ src/quota-pool ◀ src/integrations ◀ src/clients/config-export ◀ src/update ◀ src/sidecar ◀ src/vision ◀ src/web-search ◀ src/bridge ◀ src/protocols/encoders ◀ src/server/inference ◀ src/lab/query ◀ src/routing/compatibility ◀ src/lab/automation ◀ src/server/responses ◀ src/adapters/agy-acp ◀ src/advisor ◀ src/images ◀ src/telemetry ◀ src/codex/desktop-app ◀ src/codex/desktop-compatibility ◀ src/lab/ledger ◀ src/lab/fabric ◀ src/lab/projection ◀ src/lab/public ◀ src/server/management ◀ src/remote ◀ src/telemetry/profile ◀ src/cli ◀ src/desktop-update ◀ src/lab/observe ◀ src/adapters/m365-copilot"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "gui/src",
+   "title": "`gui/src/` is wide: it holds 112 files and directories, more than 40",
+   "at": "gui/src/App.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "gui/src/components",
+   "title": "`gui/src/components/` is wide: it holds 124 files and directories, more than 40",
+   "at": "gui/src/components/AccountAutoSwitchControl.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "gui/src/pages",
+   "title": "`gui/src/pages/` is wide: it holds 141 files and directories, more than 40",
+   "at": "gui/src/pages/AdvancedHub.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src",
+   "title": "`src/` is wide: it holds 56 files and directories, more than 40",
+   "at": "src/bridge.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/adapters",
+   "title": "`src/adapters/` is wide: it holds 106 files and directories, more than 40",
+   "at": "src/adapters/agentrouter.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/adapters/cursor",
+   "title": "`src/adapters/cursor/` is wide: it holds 51 files and directories, more than 40",
+   "at": "src/adapters/cursor/arg-codec.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/claude",
+   "title": "`src/claude/` is wide: it holds 54 files and directories, more than 40",
+   "at": "src/claude/agents-inject.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/cli",
+   "title": "`src/cli/` is wide: it holds 233 files and directories, more than 40",
+   "at": "src/cli/access-audio-input.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/client",
+   "title": "`src/client/` is wide: it holds 51 files and directories, more than 40",
+   "at": "src/client/catalog-compatibility.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/codex",
+   "title": "`src/codex/` is wide: it holds 240 files and directories, more than 40",
+   "at": "src/codex/account-auto-switch.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/codex/catalog",
+   "title": "`src/codex/catalog/` is wide: it holds 47 files and directories, more than 40",
+   "at": "src/codex/catalog/access-programs.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/config",
+   "title": "`src/config/` is wide: it holds 44 files and directories, more than 40",
+   "at": "src/config/account-auto-pause-revisions.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/integrations",
+   "title": "`src/integrations/` is wide: it holds 44 files and directories, more than 40",
+   "at": "src/integrations/aside-profile-context.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/lib",
+   "title": "`src/lib/` is wide: it holds 175 files and directories, more than 40",
+   "at": "src/lib/abort.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/link",
+   "title": "`src/link/` is wide: it holds 64 files and directories, more than 40",
+   "at": "src/link/admission-wait.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/oauth",
+   "title": "`src/oauth/` is wide: it holds 82 files and directories, more than 40",
+   "at": "src/oauth/account-auto-pause-policy.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/providers",
+   "title": "`src/providers/` is wide: it holds 144 files and directories, more than 40",
+   "at": "src/providers/account-quota-disk.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/responses",
+   "title": "`src/responses/` is wide: it holds 53 files and directories, more than 40",
+   "at": "src/responses/anthropic-progress.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/server",
+   "title": "`src/server/` is wide: it holds 163 files and directories, more than 40",
+   "at": "src/server/adapter-resolve.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/server/management",
+   "title": "`src/server/management/` is wide: it holds 108 files and directories, more than 40",
+   "at": "src/server/management/account-diagnostics-routes.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/server/responses",
+   "title": "`src/server/responses/` is wide: it holds 136 files and directories, more than 40",
+   "at": "src/server/responses/account-auto-pause-recovery.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/service",
+   "title": "`src/service/` is wide: it holds 57 files and directories, more than 40",
+   "at": "src/service/auth-preflight.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/update",
+   "title": "`src/update/` is wide: it holds 75 files and directories, more than 40",
+   "at": "src/update/async-check.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

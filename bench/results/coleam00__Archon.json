@@ -1,0 +1,292 @@
+{
+ "repo": "coleam00/Archon",
+ "stars": 24010,
+ "sizeKb": 116108,
+ "created": "2025-02-07",
+ "pushed": "2026-11-26",
+ "desc": "The first open-source harness builder for AI coding. Make AI coding deterministic and repeatable.",
+ "measuredAt": "2026-11-26T08:34:23.131Z",
+ "commit": "8b013fbaddc2b92cbbaae2a9c4a7f1407f5259c2",
+ "seconds": 14.5,
+ "files": 2279,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "packages/cli/src/utils/owned-run-lease.ts#OwnedRunLease.executionSubmitted",
+   "title": "`OwnedRunLease.executionSubmitted` is changed outside `OwnedRunLease`: 1 file in 1 module",
+   "at": "packages/cli/src/utils/owned-run-lease.ts:21",
+   "notes": [
+    "packages/cli/src/commands/workflow-run-execution.ts:440"
+   ],
+   "body": [
+    "OwnedRunLease.executionSubmitted ◀━ packages/cli/src/commands",
+    "also changed outside: setupRun"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/cli/src/utils/owned-run-lease.ts#OwnedRunLease.setupRun",
+   "title": "`OwnedRunLease.setupRun` is changed outside `OwnedRunLease`: 1 file in 1 module",
+   "at": "packages/cli/src/utils/owned-run-lease.ts:20",
+   "notes": [
+    "packages/cli/src/commands/workflow-run-launch.ts:679"
+   ],
+   "body": [
+    "OwnedRunLease.setupRun ◀━ packages/cli/src/commands",
+    "also changed outside: executionSubmitted"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/provider-contract/src/plugin/rpc.ts#PluginRpc.plugin",
+   "title": "`PluginRpc.plugin` is changed outside `PluginRpc`: 2 files in 1 module",
+   "at": "packages/provider-contract/src/plugin/rpc.ts:154",
+   "notes": [
+    "packages/provider-contract/src/plugin/serve.ts:54",
+    "packages/provider-contract/src/plugin/connect.ts:137"
+   ],
+   "body": [
+    "PluginRpc.plugin ◀━ packages/provider-contract/src/plugin"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/cli/src/triggers/native-schedule-launchd.ts <-> packages/cli/src/triggers/native-schedule-systemd.ts <-> packages/cli/src/triggers/native-schedule-task-scheduler.ts <-> packages/cli/src/triggers/native-schedule.ts",
+   "title": "4 files import each other",
+   "at": "packages/cli/src/triggers/native-schedule-launchd.ts",
+   "notes": [
+    "packages/cli/src/triggers/native-schedule-launchd.ts imports packages/cli/src/triggers/native-schedule.ts",
+    "packages/cli/src/triggers/native-schedule.ts imports packages/cli/src/triggers/native-schedule-launchd.ts"
+   ],
+   "body": [
+    "in the cycle: packages/cli/src/triggers/native-schedule-launchd.ts, packages/cli/src/triggers/native-schedule-systemd.ts, packages/cli/src/triggers/native-schedule-task-scheduler.ts, packages/cli/src/triggers/native-schedule.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/git/src/branch.ts <-> packages/git/src/remote-branches.ts <-> packages/git/src/repo.ts",
+   "title": "3 files import each other",
+   "at": "packages/git/src/remote-branches.ts",
+   "notes": [
+    "packages/git/src/remote-branches.ts imports packages/git/src/repo.ts",
+    "packages/git/src/repo.ts imports packages/git/src/remote-branches.ts"
+   ],
+   "body": [
+    "in the cycle: packages/git/src/branch.ts, packages/git/src/remote-branches.ts, packages/git/src/repo.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/providers/src/community/pi/index.ts <-> packages/providers/src/community/pi/registration.ts",
+   "title": "2 files import each other",
+   "at": "packages/providers/src/community/pi/index.ts",
+   "notes": [
+    "packages/providers/src/community/pi/index.ts imports packages/providers/src/community/pi/registration.ts",
+    "packages/providers/src/community/pi/registration.ts imports packages/providers/src/community/pi/index.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/workflows/src/child-runs.ts <-> packages/workflows/src/executor.ts <-> packages/workflows/src/parent-resume.ts <-> packages/workflows/src/run-admission.ts <-> packages/workflows/src/run-outcome.ts",
+   "title": "5 files import each other",
+   "at": "packages/workflows/src/child-runs.ts",
+   "notes": [
+    "packages/workflows/src/child-runs.ts imports packages/workflows/src/executor.ts",
+    "packages/workflows/src/executor.ts imports packages/workflows/src/child-runs.ts"
+   ],
+   "body": [
+    "in the cycle: packages/workflows/src/child-runs.ts, packages/workflows/src/executor.ts, packages/workflows/src/parent-resume.ts, packages/workflows/src/run-admission.ts, packages/workflows/src/run-outcome.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/workflows/src/dag/dispatch.ts <-> packages/workflows/src/dag/nodes/compose-fan-out/compose-fan-out-instance.ts <-> packages/workflows/src/dag/nodes/compose-fan-out/compose-fan-out.ts <-> packages/workflows/src/dag/nodes/loop-group/iteration.ts <-> packages/workflows/src/dag/nodes/loop-group/loop-group.ts <-> packages/workflows/src/dag/run-layers.ts",
+   "title": "6 files import each other",
+   "at": "packages/workflows/src/dag/dispatch.ts",
+   "notes": [
+    "packages/workflows/src/dag/dispatch.ts imports packages/workflows/src/dag/nodes/loop-group/loop-group.ts",
+    "packages/workflows/src/dag/nodes/loop-group/loop-group.ts imports packages/workflows/src/dag/nodes/loop-group/iteration.ts",
+    "packages/workflows/src/dag/nodes/loop-group/iteration.ts imports packages/workflows/src/dag/run-layers.ts",
+    "packages/workflows/src/dag/run-layers.ts imports packages/workflows/src/dag/dispatch.ts"
+   ],
+   "body": [
+    "in the cycle: packages/workflows/src/dag/dispatch.ts, packages/workflows/src/dag/nodes/compose-fan-out/compose-fan-out-instance.ts, packages/workflows/src/dag/nodes/compose-fan-out/compose-fan-out.ts, packages/workflows/src/dag/nodes/loop-group/iteration.ts, packages/workflows/src/dag/nodes/loop-group/loop-group.ts, packages/workflows/src/dag/run-layers.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/workflows/src/dag/node-output.ts <-> packages/workflows/src/dag/shell-quote.ts",
+   "title": "2 files import each other",
+   "at": "packages/workflows/src/dag/node-output.ts",
+   "notes": [
+    "packages/workflows/src/dag/node-output.ts imports packages/workflows/src/dag/shell-quote.ts",
+    "packages/workflows/src/dag/shell-quote.ts imports packages/workflows/src/dag/node-output.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/workflows/src/dry-run/nodes/loop-group.ts <-> packages/workflows/src/dry-run/simulate.ts",
+   "title": "2 files import each other",
+   "at": "packages/workflows/src/dry-run/nodes/loop-group.ts",
+   "notes": [
+    "packages/workflows/src/dry-run/nodes/loop-group.ts imports packages/workflows/src/dry-run/simulate.ts",
+    "packages/workflows/src/dry-run/simulate.ts imports packages/workflows/src/dry-run/nodes/loop-group.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/core/src/config <-> packages/core/src/credentials <-> packages/core/src/db <-> packages/core/src/github-auth <-> packages/core/src/handlers <-> packages/core/src/operations <-> packages/core/src/orchestrator/dispatch <-> packages/core/src/platforms <-> packages/core/src/services <-> packages/core/src/services/cleanup <-> packages/core/src/utils <-> packages/core/src/workflows",
+   "title": "12 modules import each other; 38 imports go against the layers",
+   "at": "packages/core/src/db/isolation-environments.ts",
+   "notes": [
+    "upward import: packages/core/src/db/isolation-environments.ts -> packages/core/src/platforms/registry.ts",
+    "upward import: packages/core/src/db/item-waits.conformance.ts -> packages/core/src/workflows/source-plugins.ts",
+    "upward import: packages/core/src/services/project-kind.ts -> packages/core/src/handlers/clone.ts",
+    "upward import: packages/core/src/utils/error-formatter.ts -> packages/core/src/operations/workflow-adoption.ts",
+    "upward import: packages/core/src/utils/error-formatter.ts -> packages/core/src/credentials/unavailable-error.ts",
+    "upward import: packages/core/src/utils/github-graphql.ts -> packages/core/src/github-auth/config.ts",
+    "upward import: packages/core/src/workflows/resource-start-lanes.ts -> packages/core/src/orchestrator/dispatch/isolation-resolver.ts",
+    "upward import: packages/core/src/workflows/resource-start-host.ts -> packages/core/src/handlers/clone.ts",
+    "upward import: packages/core/src/db/user-github-token-store.ts -> packages/core/src/github-auth/device-flow.ts",
+    "upward import: packages/core/src/db/user-github-token-store.ts -> packages/core/src/github-auth/config.ts",
+    "upward import: packages/core/src/operations/workflow-start-admission.ts -> packages/core/src/orchestrator/dispatch/gates.ts",
+    "upward import: packages/core/src/operations/workflow-start-admission.ts -> packages/core/src/orchestrator/dispatch/request.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/core/src/db ◀ packages/core/src/utils ◀ packages/core/src/credentials ◀ packages/core/src/github-auth ◀ packages/core/src/platforms ◀ packages/core/src/config ◀ packages/core/src/services/cleanup ◀ packages/core/src/services ◀ packages/core/src/workflows ◀ packages/core/src/handlers ◀ packages/core/src/operations ◀ packages/core/src/orchestrator/dispatch"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/web/src/components/auth <-> packages/web/src/experiments/console/components <-> packages/web/src/experiments/console/lib <-> packages/web/src/experiments/console/skills <-> packages/web/src/lib",
+   "title": "5 modules import each other; 5 imports go against the layers",
+   "at": "packages/web/src/experiments/console/lib/health.ts",
+   "notes": [
+    "upward import: packages/web/src/experiments/console/lib/health.ts -> packages/web/src/lib/ide-uri.ts",
+    "upward import: packages/web/src/experiments/console/lib/use-run-detail-selection.ts -> packages/web/src/experiments/console/components/StreamToolbar.tsx",
+    "upward import: packages/web/src/experiments/console/lib/health.ts -> packages/web/src/experiments/console/skills/settings.ts",
+    "upward import: packages/web/src/experiments/console/lib/web-push.ts -> packages/web/src/experiments/console/skills/webPush.ts",
+    "upward import: packages/web/src/experiments/console/lib/attention-alerts.ts -> packages/web/src/experiments/console/skills/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/web/src/experiments/console/lib ◀ packages/web/src/experiments/console/skills ◀ packages/web/src/lib ◀ packages/web/src/components/auth ◀ packages/web/src/experiments/console/components"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/workflows/src/defaults <-> packages/workflows/src/workflow-discovery <-> packages/workflows/src/workflow-source",
+   "title": "3 modules import each other; 2 imports go against the layers",
+   "at": "packages/workflows/src/defaults/bundle-inventory.ts",
+   "notes": [
+    "upward import: packages/workflows/src/defaults/bundle-inventory.ts -> packages/workflows/src/workflow-discovery/pack-layout.ts",
+    "upward import: packages/workflows/src/workflow-discovery/scopes.ts -> packages/workflows/src/workflow-source/source-pack.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/workflows/src/defaults ◀ packages/workflows/src/workflow-discovery ◀ packages/workflows/src/workflow-source"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/web/src/experiments/console/components/ActiveRunCard.tsx#PausedRunSection.actions",
+   "title": "`actions` passes through 3 components that never use it",
+   "at": "packages/web/src/experiments/console/components/ActiveRunCard.tsx:378",
+   "notes": [
+    "packages/web/src/experiments/console/components/ActiveRunCard.tsx:378: PausedRunSection only hands `actions` down",
+    "packages/web/src/experiments/console/components/ActiveRunCard.tsx:331: WaitPanel only hands `actions` down",
+    "packages/web/src/experiments/console/components/ActiveRunCard.tsx:292: AttentionRows only hands `actions` down"
+   ],
+   "body": [
+    "PausedRunSection ━▶ WaitPanel ━▶ AttentionRows ━▶ AttentionActionButtons"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/cli/src/commands",
+   "title": "`packages/cli/src/commands/` is wide: it holds 113 files and directories, more than 40",
+   "at": "packages/cli/src/commands/ai-tier-output.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/core/src/db",
+   "title": "`packages/core/src/db/` is wide: it holds 86 files and directories, more than 40",
+   "at": "packages/core/src/db/attention-wait-starts.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/providers/src/codex/protocol",
+   "title": "`packages/providers/src/codex/protocol/` is wide: it holds 79 files and directories, more than 40",
+   "at": "packages/providers/src/codex/protocol/AbsolutePathBuf.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/providers/src/codex/protocol/v2",
+   "title": "`packages/providers/src/codex/protocol/v2/` is wide: it holds 559 files and directories, more than 40",
+   "at": "packages/providers/src/codex/protocol/v2/Account.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/web/src/experiments/console/components",
+   "title": "`packages/web/src/experiments/console/components/` is wide: it holds 62 files and directories, more than 40",
+   "at": "packages/web/src/experiments/console/components/ActiveRunCard.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/workflows/src",
+   "title": "`packages/workflows/src/` is wide: it holds 183 files and directories, more than 40",
+   "at": "packages/workflows/src/artifact-pointer.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/workflows/src/schemas",
+   "title": "`packages/workflows/src/schemas/` is wide: it holds 84 files and directories, more than 40",
+   "at": "packages/workflows/src/schemas/agent-node.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "scripts",
+   "title": "`scripts/` is wide: it holds 41 files and directories, more than 40",
+   "at": "scripts/bun-test-command.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

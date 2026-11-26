@@ -1,0 +1,1079 @@
+{
+ "repo": "backnotprop/plannotator",
+ "stars": 15138,
+ "sizeKb": 443001,
+ "created": "2025-12-28",
+ "pushed": "2026-11-26",
+ "desc": "The workspace to stay in the loop and on top of agents - shape, decide, plan, annotate, review code, share with team, and send all feedback ",
+ "measuredAt": "2026-11-26T08:43:52.997Z",
+ "commit": "791ad2485a566639325164978847091ffd3b0824",
+ "seconds": 57.1,
+ "files": 3307,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "packages/diagrams/src/paint.ts#Painter.parts",
+   "title": "`Painter.parts` is changed outside `Painter`: 1 file in 1 module",
+   "at": "packages/diagrams/src/paint.ts:37",
+   "notes": [
+    "packages/diagrams/src/index.ts:157"
+   ],
+   "body": [
+    "Painter.parts ◀━ packages/diagrams/src",
+    "also changed outside: states, sections"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/diagrams/src/paint.ts#Painter.sections",
+   "title": "`Painter.sections` is changed outside `Painter`: 1 file in 1 module",
+   "at": "packages/diagrams/src/paint.ts:38",
+   "notes": [
+    "packages/diagrams/src/blocks.ts:121"
+   ],
+   "body": [
+    "Painter.sections ◀━ packages/diagrams/src",
+    "also changed outside: states, parts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/diagrams/src/paint.ts#Painter.states",
+   "title": "`Painter.states` is changed outside `Painter`: 1 file in 1 module",
+   "at": "packages/diagrams/src/paint.ts:40",
+   "notes": [
+    "packages/diagrams/src/blocks.ts:8"
+   ],
+   "body": [
+    "Painter.states ◀━ packages/diagrams/src",
+    "also changed outside: sections, parts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/server/inbox-peer-link.ts#PeerLink.agentAsked",
+   "title": "`PeerLink.agentAsked` is changed outside `PeerLink`: 1 file in 1 module",
+   "at": "packages/server/inbox-peer-link.ts:248",
+   "notes": [
+    "packages/server/inbox-machines.ts:1309"
+   ],
+   "body": [
+    "PeerLink.agentAsked ◀━ packages/server",
+    "also changed outside: asked, saidUpToDate",
+    "kept: state, since, reason, version, launch, messageDeletions, list, cards, farUpdate, canUpdate, selfUpdate, noChange, updated"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/server/inbox-peer-link.ts#PeerLink.asked",
+   "title": "`PeerLink.asked` is changed outside `PeerLink`: 1 file in 1 module",
+   "at": "packages/server/inbox-peer-link.ts:240",
+   "notes": [
+    "packages/server/inbox-machines.ts:1345"
+   ],
+   "body": [
+    "PeerLink.asked ◀━ packages/server",
+    "also changed outside: agentAsked, saidUpToDate",
+    "kept: state, since, reason, version, launch, messageDeletions, list, cards, farUpdate, canUpdate, selfUpdate, noChange, updated"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/server/inbox-peer-link.ts#PeerLink.saidUpToDate",
+   "title": "`PeerLink.saidUpToDate` is changed outside `PeerLink`: 1 file in 1 module",
+   "at": "packages/server/inbox-peer-link.ts:242",
+   "notes": [
+    "packages/server/inbox-machines.ts:1350"
+   ],
+   "body": [
+    "PeerLink.saidUpToDate ◀━ packages/server",
+    "also changed outside: agentAsked, asked",
+    "kept: state, since, reason, version, launch, messageDeletions, list, cards, farUpdate, canUpdate, selfUpdate, noChange, updated"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/inbox-attachments.ts <-> packages/core/inbox-initiatives.ts <-> packages/core/inbox-open-in.ts <-> packages/core/inbox-rows-words.ts <-> packages/core/inbox-types.ts",
+   "title": "5 files import each other",
+   "at": "packages/core/inbox-attachments.ts",
+   "notes": [
+    "packages/core/inbox-attachments.ts imports packages/core/inbox-types.ts",
+    "packages/core/inbox-types.ts imports packages/core/inbox-attachments.ts"
+   ],
+   "body": [
+    "in the cycle: packages/core/inbox-attachments.ts, packages/core/inbox-initiatives.ts, packages/core/inbox-open-in.ts, packages/core/inbox-rows-words.ts, packages/core/inbox-types.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/inbox-folding.ts <-> packages/core/inbox-reply-quote.ts <-> packages/core/inbox-row-preview.ts",
+   "title": "3 files import each other",
+   "at": "packages/core/inbox-folding.ts",
+   "notes": [
+    "packages/core/inbox-folding.ts imports packages/core/inbox-reply-quote.ts",
+    "packages/core/inbox-reply-quote.ts imports packages/core/inbox-folding.ts"
+   ],
+   "body": [
+    "in the cycle: packages/core/inbox-folding.ts, packages/core/inbox-reply-quote.ts, packages/core/inbox-row-preview.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/inbox-pull-handoff.ts <-> packages/core/inbox-ship.ts",
+   "title": "2 files import each other",
+   "at": "packages/core/inbox-pull-handoff.ts",
+   "notes": [
+    "packages/core/inbox-pull-handoff.ts imports packages/core/inbox-ship.ts",
+    "packages/core/inbox-ship.ts imports packages/core/inbox-pull-handoff.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/inbox/api.ts <-> packages/inbox/eventFrames.ts <-> packages/inbox/grid/gridOn.ts <-> packages/inbox/scheduled/client.ts <-> packages/inbox/scheduled/store.ts <-> packages/inbox/sidebarLayout.ts",
+   "title": "6 files import each other",
+   "at": "packages/inbox/api.ts",
+   "notes": [
+    "packages/inbox/api.ts imports packages/inbox/eventFrames.ts",
+    "packages/inbox/eventFrames.ts imports packages/inbox/api.ts"
+   ],
+   "body": [
+    "in the cycle: packages/inbox/api.ts, packages/inbox/eventFrames.ts, packages/inbox/grid/gridOn.ts, packages/inbox/scheduled/client.ts, packages/inbox/scheduled/store.ts, packages/inbox/sidebarLayout.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/inbox/components/AgentsSettings.tsx <-> packages/inbox/components/LaunchSettingsFile.tsx <-> packages/inbox/components/T3AgentGroup.tsx",
+   "title": "3 files import each other",
+   "at": "packages/inbox/components/AgentsSettings.tsx",
+   "notes": [
+    "packages/inbox/components/AgentsSettings.tsx imports packages/inbox/components/LaunchSettingsFile.tsx",
+    "packages/inbox/components/LaunchSettingsFile.tsx imports packages/inbox/components/AgentsSettings.tsx"
+   ],
+   "body": [
+    "in the cycle: packages/inbox/components/AgentsSettings.tsx, packages/inbox/components/LaunchSettingsFile.tsx, packages/inbox/components/T3AgentGroup.tsx"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/inbox/components/InboxList.tsx <-> packages/inbox/components/StarredPills.tsx",
+   "title": "2 files import each other",
+   "at": "packages/inbox/components/InboxList.tsx",
+   "notes": [
+    "packages/inbox/components/InboxList.tsx imports packages/inbox/components/StarredPills.tsx",
+    "packages/inbox/components/StarredPills.tsx imports packages/inbox/components/InboxList.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/inbox/components/Updates.tsx <-> packages/inbox/components/WhatsNewReleases.tsx",
+   "title": "2 files import each other",
+   "at": "packages/inbox/components/Updates.tsx",
+   "notes": [
+    "packages/inbox/components/Updates.tsx imports packages/inbox/components/WhatsNewReleases.tsx",
+    "packages/inbox/components/WhatsNewReleases.tsx imports packages/inbox/components/Updates.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/server/inbox-agents.ts <-> packages/server/inbox-qwen-trust.ts",
+   "title": "2 files import each other",
+   "at": "packages/server/inbox-agents.ts",
+   "notes": [
+    "packages/server/inbox-agents.ts imports packages/server/inbox-qwen-trust.ts",
+    "packages/server/inbox-qwen-trust.ts imports packages/server/inbox-agents.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/server/inbox-guides.ts <-> packages/server/inbox-mcp.ts",
+   "title": "2 files import each other",
+   "at": "packages/server/inbox-guides.ts",
+   "notes": [
+    "packages/server/inbox-guides.ts imports packages/server/inbox-mcp.ts",
+    "packages/server/inbox-mcp.ts imports packages/server/inbox-guides.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/system/src/node/index.ts <-> packages/system/src/node/tick.ts",
+   "title": "2 files import each other",
+   "at": "packages/system/src/node/index.ts",
+   "notes": [
+    "packages/system/src/node/index.ts imports packages/system/src/node/tick.ts",
+    "packages/system/src/node/tick.ts imports packages/system/src/node/index.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/ui/components/BlockRenderer.tsx <-> packages/ui/components/blocks/AlertBlock.tsx <-> packages/ui/components/blocks/BlockquoteBlock.tsx <-> packages/ui/components/blocks/QuestionBlock.tsx <-> packages/ui/components/blocks/QuestionContext.tsx",
+   "title": "5 files import each other",
+   "at": "packages/ui/components/BlockRenderer.tsx",
+   "notes": [
+    "packages/ui/components/BlockRenderer.tsx imports packages/ui/components/blocks/BlockquoteBlock.tsx",
+    "packages/ui/components/blocks/BlockquoteBlock.tsx imports packages/ui/components/BlockRenderer.tsx"
+   ],
+   "body": [
+    "in the cycle: packages/ui/components/BlockRenderer.tsx, packages/ui/components/blocks/AlertBlock.tsx, packages/ui/components/blocks/BlockquoteBlock.tsx, packages/ui/components/blocks/QuestionBlock.tsx, packages/ui/components/blocks/QuestionContext.tsx"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/hook/hooks/mod/controller.ts",
+   "title": "`apps/hook/hooks/mod/controller.ts` is long: it has 1737 lines, more than 1500",
+   "at": "apps/hook/hooks/mod/controller.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/hook/server/index.ts",
+   "title": "`apps/hook/server/index.ts` is long: it has 3313 lines, more than 1500",
+   "at": "apps/hook/server/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/pi-extension/index.ts",
+   "title": "`apps/pi-extension/index.ts` is long: it has 2512 lines, more than 1500",
+   "at": "apps/pi-extension/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/pi-extension/server/serverAnnotate.ts",
+   "title": "`apps/pi-extension/server/serverAnnotate.ts` is long: it has 1607 lines, more than 1500",
+   "at": "apps/pi-extension/server/serverAnnotate.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "apps/pi-extension/server/serverReview.ts",
+   "title": "`apps/pi-extension/server/serverReview.ts` is long: it has 4196 lines, more than 1500",
+   "at": "apps/pi-extension/server/serverReview.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/core/inbox-types.ts",
+   "title": "`packages/core/inbox-types.ts` is long: it has 1715 lines, more than 1500",
+   "at": "packages/core/inbox-types.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/core/question-block.ts",
+   "title": "`packages/core/question-block.ts` is long: it has 1647 lines, more than 1500",
+   "at": "packages/core/question-block.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/editor/App.tsx",
+   "title": "`packages/editor/App.tsx` is long: it has 8213 lines, more than 1500",
+   "at": "packages/editor/App.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/inbox/api.ts",
+   "title": "`packages/inbox/api.ts` is long: it has 1618 lines, more than 1500",
+   "at": "packages/inbox/api.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/inbox/App.tsx",
+   "title": "`packages/inbox/App.tsx` is long: it has 5879 lines, more than 1500",
+   "at": "packages/inbox/App.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/inbox/components/AttachmentPane.tsx",
+   "title": "`packages/inbox/components/AttachmentPane.tsx` is long: it has 2965 lines, more than 1500",
+   "at": "packages/inbox/components/AttachmentPane.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/inbox/components/Thread.tsx",
+   "title": "`packages/inbox/components/Thread.tsx` is long: it has 5565 lines, more than 1500",
+   "at": "packages/inbox/components/Thread.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/inbox/compose/ComposeDialog.tsx",
+   "title": "`packages/inbox/compose/ComposeDialog.tsx` is long: it has 1789 lines, more than 1500",
+   "at": "packages/inbox/compose/ComposeDialog.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/inbox/tour/Tour.tsx",
+   "title": "`packages/inbox/tour/Tour.tsx` is long: it has 1618 lines, more than 1500",
+   "at": "packages/inbox/tour/Tour.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/review-editor/App.tsx",
+   "title": "`packages/review-editor/App.tsx` is long: it has 6633 lines, more than 1500",
+   "at": "packages/review-editor/App.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/review-editor/components/AllFilesCodeView.tsx",
+   "title": "`packages/review-editor/components/AllFilesCodeView.tsx` is long: it has 4134 lines, more than 1500",
+   "at": "packages/review-editor/components/AllFilesCodeView.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/server/annotate.ts",
+   "title": "`packages/server/annotate.ts` is long: it has 1570 lines, more than 1500",
+   "at": "packages/server/annotate.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/server/inbox-agents.ts",
+   "title": "`packages/server/inbox-agents.ts` is long: it has 1711 lines, more than 1500",
+   "at": "packages/server/inbox-agents.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/server/inbox-devices.ts",
+   "title": "`packages/server/inbox-devices.ts` is long: it has 1815 lines, more than 1500",
+   "at": "packages/server/inbox-devices.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/server/inbox-launch.ts",
+   "title": "`packages/server/inbox-launch.ts` is long: it has 2354 lines, more than 1500",
+   "at": "packages/server/inbox-launch.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/server/inbox-pulls.ts",
+   "title": "`packages/server/inbox-pulls.ts` is long: it has 2120 lines, more than 1500",
+   "at": "packages/server/inbox-pulls.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/server/inbox.ts",
+   "title": "`packages/server/inbox.ts` is long: it has 8392 lines, more than 1500",
+   "at": "packages/server/inbox.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/server/review.ts",
+   "title": "`packages/server/review.ts` is long: it has 4377 lines, more than 1500",
+   "at": "packages/server/review.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/server/uninstall.ts",
+   "title": "`packages/server/uninstall.ts` is long: it has 2210 lines, more than 1500",
+   "at": "packages/server/uninstall.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/shared/config.ts",
+   "title": "`packages/shared/config.ts` is long: it has 1535 lines, more than 1500",
+   "at": "packages/shared/config.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/shared/inbox/store.ts",
+   "title": "`packages/shared/inbox/store.ts` is long: it has 9386 lines, more than 1500",
+   "at": "packages/shared/inbox/store.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/shared/review-core.ts",
+   "title": "`packages/shared/review-core.ts` is long: it has 2136 lines, more than 1500",
+   "at": "packages/shared/review-core.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ui/components/html-viewer/HtmlViewer.tsx",
+   "title": "`packages/ui/components/html-viewer/HtmlViewer.tsx` is long: it has 1554 lines, more than 1500",
+   "at": "packages/ui/components/html-viewer/HtmlViewer.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ui/components/Settings.tsx",
+   "title": "`packages/ui/components/Settings.tsx` is long: it has 2355 lines, more than 1500",
+   "at": "packages/ui/components/Settings.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ui/components/Viewer.tsx",
+   "title": "`packages/ui/components/Viewer.tsx` is long: it has 2084 lines, more than 1500",
+   "at": "packages/ui/components/Viewer.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ui/hooks/useAnnotationHighlighter.ts",
+   "title": "`packages/ui/hooks/useAnnotationHighlighter.ts` is long: it has 2601 lines, more than 1500",
+   "at": "packages/ui/hooks/useAnnotationHighlighter.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/ui/utils/parser.ts",
+   "title": "`packages/ui/utils/parser.ts` is long: it has 1516 lines, more than 1500",
+   "at": "packages/ui/utils/parser.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/inbox/agents <-> packages/inbox/agentsView <-> packages/inbox/app <-> packages/inbox/ask <-> packages/inbox/board <-> packages/inbox/cloud/how <-> packages/inbox/components <-> packages/inbox/compose <-> packages/inbox/data <-> packages/inbox/data/actions <-> packages/inbox/decisions <-> packages/inbox/floaters <-> packages/inbox/panes <-> packages/inbox/parts <-> packages/inbox/parts/MessageBody <-> packages/inbox/plans <-> packages/inbox/prs <-> packages/inbox/pulls <-> packages/inbox/reviewSettings <-> packages/inbox/scheduled <-> packages/inbox/search <-> packages/inbox/shortcuts <-> packages/inbox/steps <-> packages/inbox/system <-> packages/inbox/thread <-> packages/inbox/threadPulls <-> packages/inbox/tour",
+   "title": "27 modules import each other; 156 imports go against the layers",
+   "at": "packages/inbox/components/Sidebar.tsx",
+   "notes": [
+    "upward import: packages/inbox/components/Sidebar.tsx -> packages/inbox/plans/PlansNav.tsx",
+    "upward import: packages/inbox/components/OpenQuestions.tsx -> packages/inbox/decisions/entry.tsx",
+    "upward import: packages/inbox/components/Thread.tsx -> packages/inbox/floaters/model.ts",
+    "upward import: packages/inbox/components/Thread.tsx -> packages/inbox/parts/MessageBody/MessageBody.tsx",
+    "upward import: packages/inbox/components/Settings.tsx -> packages/inbox/cloud/how/CloudHowButton.tsx",
+    "upward import: packages/inbox/components/Settings.tsx -> packages/inbox/reviewSettings/ReviewsSection.tsx",
+    "upward import: packages/inbox/compose/ReviewRows.tsx -> packages/inbox/board/RefMark.tsx",
+    "upward import: packages/inbox/data/replyLaunch.ts -> packages/inbox/compose/useMachineLaunches.ts",
+    "upward import: packages/inbox/data/actions/settings.ts -> packages/inbox/scheduled/client.ts",
+    "upward import: packages/inbox/panes/ThreadPanes.tsx -> packages/inbox/thread/ThreadSlot.tsx",
+    "upward import: packages/inbox/parts/AckPill.tsx -> packages/inbox/thread/ackLine.ts",
+    "upward import: packages/inbox/pulls/OnThisComputer.tsx -> packages/inbox/agentsView/AgentsList.tsx"
+   ],
+   "body": [
+    "layers, lowest first: packages/inbox/shortcuts ◀ packages/inbox/data ◀ packages/inbox/compose ◀ packages/inbox/data/actions ◀ packages/inbox/agents ◀ packages/inbox/components ◀ packages/inbox/cloud/how ◀ packages/inbox/reviewSettings ◀ packages/inbox/search ◀ packages/inbox/board ◀ packages/inbox/tour ◀ packages/inbox/steps ◀ packages/inbox/pulls ◀ packages/inbox/prs ◀ packages/inbox/system ◀ packages/inbox/app ◀ packages/inbox/scheduled ◀ packages/inbox/panes ◀ packages/inbox/parts ◀ packages/inbox/thread ◀ packages/inbox/ask ◀ packages/inbox/parts/MessageBody ◀ packages/inbox/decisions ◀ packages/inbox/agentsView ◀ packages/inbox/threadPulls ◀ packages/inbox/plans ◀ packages/inbox/floaters"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/inbox/data/apply <-> packages/inbox/data/queries",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/inbox/data/apply/stream.ts",
+   "notes": [
+    "upward import: packages/inbox/data/apply/stream.ts -> packages/inbox/data/queries/thread.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/inbox/data/apply ◀ packages/inbox/data/queries"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/review-editor/components <-> packages/review-editor/components/callTree <-> packages/review-editor/components/image-diff <-> packages/review-editor/dock <-> packages/review-editor/dock/panels <-> packages/review-editor/edit <-> packages/review-editor/hooks <-> packages/review-editor/live <-> packages/review-editor/utils <-> packages/review-editor/workspace",
+   "title": "10 modules import each other; 9 imports go against the layers",
+   "at": "packages/review-editor/components/AnnotationToolbar.tsx",
+   "notes": [
+    "upward import: packages/review-editor/components/AnnotationToolbar.tsx -> packages/review-editor/live/commentTags.ts",
+    "upward import: packages/review-editor/components/SemanticFileBadge.tsx -> packages/review-editor/workspace/paneContext.tsx",
+    "upward import: packages/review-editor/dock/ReviewDockRightActions.tsx -> packages/review-editor/workspace/splitFallback.ts",
+    "upward import: packages/review-editor/hooks/usePierreTheme.ts -> packages/review-editor/components/tokenHoverStyles.ts",
+    "upward import: packages/review-editor/utils/prImage.ts -> packages/review-editor/dock/panels/artifactDocument.ts",
+    "upward import: packages/review-editor/utils/platformReviewSubmission.ts -> packages/review-editor/components/ReviewSubmissionDialog.tsx",
+    "upward import: packages/review-editor/workspace/useReferencesTab.tsx -> packages/review-editor/dock/panels/ReviewCodeNavPanel.tsx",
+    "upward import: packages/review-editor/components/SemanticFileBadge.tsx -> packages/review-editor/dock/panels/semanticDiffShared.tsx",
+    "upward import: packages/review-editor/components/PRDescriptionVideo.tsx -> packages/review-editor/dock/panels/artifactDocument.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/review-editor/utils ◀ packages/review-editor/components/image-diff ◀ packages/review-editor/edit ◀ packages/review-editor/hooks ◀ packages/review-editor/components/callTree ◀ packages/review-editor/dock ◀ packages/review-editor/components ◀ packages/review-editor/live ◀ packages/review-editor/workspace ◀ packages/review-editor/dock/panels"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/system/src/change <-> packages/system/src/layout",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/system/src/change/summary.ts",
+   "notes": [
+    "upward import: packages/system/src/change/summary.ts -> packages/system/src/layout/common.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/system/src/change ◀ packages/system/src/layout"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/ui/components <-> packages/ui/config <-> packages/ui/hooks <-> packages/ui/shortcuts <-> packages/ui/utils <-> packages/ui/webmcp",
+   "title": "6 modules import each other; 23 imports go against the layers",
+   "at": "packages/ui/config/settings.ts",
+   "notes": [
+    "upward import: packages/ui/config/settings.ts -> packages/ui/components/themeModes.tsx",
+    "upward import: packages/ui/hooks/useMentionAutocomplete.ts -> packages/ui/components/MentionPicker.tsx",
+    "upward import: packages/ui/hooks/useHostCommentDraft.ts -> packages/ui/components/CommentDraftHost.ts",
+    "upward import: packages/ui/hooks/useFenceTheme.ts -> packages/ui/components/ThemeProvider.tsx",
+    "upward import: packages/ui/hooks/useThemePaletteHalves.ts -> packages/ui/components/ThemeProvider.tsx",
+    "upward import: packages/ui/hooks/useDocumentTextSize.ts -> packages/ui/config/index.ts",
+    "upward import: packages/ui/hooks/useDocumentFont.ts -> packages/ui/config/index.ts",
+    "upward import: packages/ui/hooks/useDocumentSourceLineNumbers.ts -> packages/ui/config/index.ts",
+    "upward import: packages/ui/hooks/usePlanLookDialog.ts -> packages/ui/config/index.ts",
+    "upward import: packages/ui/utils/uiPreferences.ts -> packages/ui/config/index.ts",
+    "upward import: packages/ui/utils/identity.ts -> packages/ui/config/index.ts",
+    "upward import: packages/ui/utils/agentSwitch.ts -> packages/ui/config/configStore.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/ui/utils ◀ packages/ui/shortcuts ◀ packages/ui/webmcp ◀ packages/ui/hooks ◀ packages/ui/config ◀ packages/ui/components"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/inbox/agents/AgentIconDialog.tsx#AgentIconDialog.host",
+   "title": "`host` passes through 5 components that never use it",
+   "at": "packages/inbox/agents/AgentIconDialog.tsx:52",
+   "notes": [
+    "packages/inbox/agents/AgentIconDialog.tsx:52: AgentIconDialog only hands `host` down",
+    "packages/inbox/icons.tsx:35: HostMark only hands `host` down",
+    "packages/inbox/icons.tsx:61: FaceOfMark only hands `host` down",
+    "packages/inbox/agents/projectFace.tsx:183: ProjectFaceMark only hands `host` down",
+    "packages/inbox/agents/projectFace.tsx:171: ProjectTile only hands `host` down"
+   ],
+   "body": [
+    "AgentIconDialog ━▶ HostMark ━▶ FaceOfMark ━▶ ProjectFaceMark ━▶ ProjectTile ━▶ HostMark"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/inbox/components/AgentPill.tsx#AgentMark.host",
+   "title": "`host` passes through 5 components that never use it",
+   "at": "packages/inbox/components/AgentPill.tsx:113",
+   "notes": [
+    "packages/inbox/components/AgentPill.tsx:113: AgentMark only hands `host` down",
+    "packages/inbox/icons.tsx:35: HostMark only hands `host` down",
+    "packages/inbox/icons.tsx:61: FaceOfMark only hands `host` down",
+    "packages/inbox/agents/projectFace.tsx:183: ProjectFaceMark only hands `host` down",
+    "packages/inbox/agents/projectFace.tsx:171: ProjectTile only hands `host` down"
+   ],
+   "body": [
+    "AgentMark ━▶ HostMark ━▶ FaceOfMark ━▶ ProjectFaceMark ━▶ ProjectTile ━▶ HostMark"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/inbox/components/AttachmentTiles.tsx#AttachmentTiles.openIn",
+   "title": "`openIn` passes through 3 components that never use it",
+   "at": "packages/inbox/components/AttachmentTiles.tsx:269",
+   "notes": [
+    "packages/inbox/components/AttachmentTiles.tsx:269: AttachmentTiles only hands `openIn` down",
+    "packages/inbox/components/AttachmentTiles.tsx:116: ImageGallery only hands `openIn` down",
+    "packages/inbox/components/AttachmentTiles.tsx:201: GalleryImage only hands `openIn` down"
+   ],
+   "body": [
+    "AttachmentTiles ━▶ ImageGallery ━▶ GalleryImage ━▶ TileMenu"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/inbox/components/EmptyState.tsx#Mark.id",
+   "title": "`id` passes through 5 components that never use it",
+   "at": "packages/inbox/components/EmptyState.tsx:168",
+   "notes": [
+    "packages/inbox/components/EmptyState.tsx:168: Mark only hands `id` down",
+    "packages/inbox/icons.tsx:35: HostMark only hands `host` down",
+    "packages/inbox/icons.tsx:61: FaceOfMark only hands `host` down",
+    "packages/inbox/agents/projectFace.tsx:183: ProjectFaceMark only hands `host` down",
+    "packages/inbox/agents/projectFace.tsx:171: ProjectTile only hands `host` down"
+   ],
+   "body": [
+    "Mark ━▶ HostMark ━▶ FaceOfMark ━▶ ProjectFaceMark ━▶ ProjectTile ━▶ HostMark"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/inbox/components/InboxList.tsx#ListRow.pill",
+   "title": "`pill` passes through 3 components that never use it",
+   "at": "packages/inbox/components/InboxList.tsx:1274",
+   "notes": [
+    "packages/inbox/components/InboxList.tsx:1274: ListRow only hands `pill` down",
+    "packages/inbox/components/InboxList.tsx:449: WideRow only hands `pill` down",
+    "packages/inbox/components/InboxList.tsx:362: TitleCell only hands `pill` down"
+   ],
+   "body": [
+    "ListRow ━▶ WideRow ━▶ TitleCell ━▶ RowTitle"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/inbox/components/PriorityIntro.tsx#Row.project",
+   "title": "`project` passes through 3 components that never use it",
+   "at": "packages/inbox/components/PriorityIntro.tsx:82",
+   "notes": [
+    "packages/inbox/components/PriorityIntro.tsx:82: Row only hands `project` down",
+    "packages/inbox/components/InboxList.tsx:1267: ListRow only hands `project` down",
+    "packages/inbox/components/InboxList.tsx:653: PhoneRow only hands `project` down"
+   ],
+   "body": [
+    "Row ━▶ ListRow ━▶ PhoneRow ━▶ LeadLine"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/inbox/components/ReplyRecipient.tsx#StartTile.host",
+   "title": "`host` passes through 5 components that never use it",
+   "at": "packages/inbox/components/ReplyRecipient.tsx:71",
+   "notes": [
+    "packages/inbox/components/ReplyRecipient.tsx:71: StartTile only hands `host` down",
+    "packages/inbox/icons.tsx:35: HostMark only hands `host` down",
+    "packages/inbox/icons.tsx:61: FaceOfMark only hands `host` down",
+    "packages/inbox/agents/projectFace.tsx:183: ProjectFaceMark only hands `host` down",
+    "packages/inbox/agents/projectFace.tsx:171: ProjectTile only hands `host` down"
+   ],
+   "body": [
+    "StartTile ━▶ HostMark ━▶ FaceOfMark ━▶ ProjectFaceMark ━▶ ProjectTile ━▶ HostMark"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/inbox/components/SnoozeIntro.tsx#Row.project",
+   "title": "`project` passes through 3 components that never use it",
+   "at": "packages/inbox/components/SnoozeIntro.tsx:82",
+   "notes": [
+    "packages/inbox/components/SnoozeIntro.tsx:82: Row only hands `project` down",
+    "packages/inbox/components/InboxList.tsx:1267: ListRow only hands `project` down",
+    "packages/inbox/components/InboxList.tsx:653: PhoneRow only hands `project` down"
+   ],
+   "body": [
+    "Row ━▶ ListRow ━▶ PhoneRow ━▶ LeadLine"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/inbox/plans/PlanPage.tsx#DocPane.phone",
+   "title": "`phone` passes through 3 components that never use it",
+   "at": "packages/inbox/plans/PlanPage.tsx:327",
+   "notes": [
+    "packages/inbox/plans/PlanPage.tsx:327: DocPane only hands `phone` down",
+    "packages/inbox/plans/PlanPage.tsx:458: DocLoaded only hands `phone` down",
+    "packages/inbox/plans/PlanAnnotate.tsx:189: PlanAnnotate only hands `phone` down"
+   ],
+   "body": [
+    "DocPane ━▶ DocLoaded ━▶ PlanAnnotate ━▶ AttachmentPane"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/inbox/pulls/LineThreads.tsx#FileThread.headSha",
+   "title": "`headSha` passes through 4 components that never use it",
+   "at": "packages/inbox/pulls/LineThreads.tsx:263",
+   "notes": [
+    "packages/inbox/pulls/LineThreads.tsx:263: FileThread only hands `headSha` down",
+    "packages/inbox/pulls/LineThreads.tsx:170: ThreadComments only hands `headSha` down",
+    "packages/inbox/pulls/LineThreads.tsx:121: OneComment only hands `headSha` down",
+    "packages/inbox/pulls/LineThreads.tsx:93: Words only hands `headSha` down"
+   ],
+   "body": [
+    "FileThread ━▶ ThreadComments ━▶ OneComment ━▶ Words ━▶ ForgeMarkdown"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/inbox/pulls/LineThreads.tsx#LineThread.headSha",
+   "title": "`headSha` passes through 4 components that never use it",
+   "at": "packages/inbox/pulls/LineThreads.tsx:213",
+   "notes": [
+    "packages/inbox/pulls/LineThreads.tsx:213: LineThread only hands `headSha` down",
+    "packages/inbox/pulls/LineThreads.tsx:170: ThreadComments only hands `headSha` down",
+    "packages/inbox/pulls/LineThreads.tsx:121: OneComment only hands `headSha` down",
+    "packages/inbox/pulls/LineThreads.tsx:93: Words only hands `headSha` down"
+   ],
+   "body": [
+    "LineThread ━▶ ThreadComments ━▶ OneComment ━▶ Words ━▶ ForgeMarkdown"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/inbox/threadPulls/ThreadPulls.tsx#PullsCard.onRetry",
+   "title": "`onRetry` passes through 3 components that never use it",
+   "at": "packages/inbox/threadPulls/ThreadPulls.tsx:578",
+   "notes": [
+    "packages/inbox/threadPulls/ThreadPulls.tsx:578: PullsCard only hands `onRetry` down",
+    "packages/inbox/threadPulls/ThreadPulls.tsx:359: OnePull only hands `onRetry` down",
+    "packages/inbox/threadPulls/PullProblems.tsx:36: PullProblems only hands `onRetry` down"
+   ],
+   "body": [
+    "PullsCard ━▶ OnePull ━▶ PullProblems ━▶ ProblemNotice"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/inbox/threadPulls/ThreadPulls.tsx#PullsCard.retrying",
+   "title": "`retrying` passes through 3 components that never use it",
+   "at": "packages/inbox/threadPulls/ThreadPulls.tsx:578",
+   "notes": [
+    "packages/inbox/threadPulls/ThreadPulls.tsx:578: PullsCard only hands `retrying` down",
+    "packages/inbox/threadPulls/ThreadPulls.tsx:359: OnePull only hands `retrying` down",
+    "packages/inbox/threadPulls/PullProblems.tsx:36: PullProblems only hands `retrying` down"
+   ],
+   "body": [
+    "PullsCard ━▶ OnePull ━▶ PullProblems ━▶ ProblemNotice"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/inbox/tour/Fit.tsx#Session.host",
+   "title": "`host` passes through 5 components that never use it",
+   "at": "packages/inbox/tour/Fit.tsx:27",
+   "notes": [
+    "packages/inbox/tour/Fit.tsx:27: Session only hands `host` down",
+    "packages/inbox/icons.tsx:35: HostMark only hands `host` down",
+    "packages/inbox/icons.tsx:61: FaceOfMark only hands `host` down",
+    "packages/inbox/agents/projectFace.tsx:183: ProjectFaceMark only hands `host` down",
+    "packages/inbox/agents/projectFace.tsx:171: ProjectTile only hands `host` down"
+   ],
+   "body": [
+    "Session ━▶ HostMark ━▶ FaceOfMark ━▶ ProjectFaceMark ━▶ ProjectTile ━▶ HostMark"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/review-editor/components/AllFilesCodeView.tsx#AllFilesCodeViewBody.onViewAIResponse",
+   "title": "`onViewAIResponse` passes through 3 components that never use it",
+   "at": "packages/review-editor/components/AllFilesCodeView.tsx:4656",
+   "notes": [
+    "packages/review-editor/components/AllFilesCodeView.tsx:4656: AllFilesCodeViewBody only hands `onViewAIResponse` down",
+    "packages/review-editor/components/ToolbarHost.tsx:228: ToolbarHost only hands `onViewAIResponse` down",
+    "packages/review-editor/components/AnnotationToolbar.tsx:257: AnnotationToolbar only hands `onViewAIResponse` down"
+   ],
+   "body": [
+    "AllFilesCodeViewBody ━▶ ToolbarHost ━▶ AnnotationToolbar ━▶ AskAIInput"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/review-editor/components/DiffViewer.tsx#DiffViewer.onViewAIResponse",
+   "title": "`onViewAIResponse` passes through 3 components that never use it",
+   "at": "packages/review-editor/components/DiffViewer.tsx:1332",
+   "notes": [
+    "packages/review-editor/components/DiffViewer.tsx:1332: DiffViewer only hands `onViewAIResponse` down",
+    "packages/review-editor/components/ToolbarHost.tsx:228: ToolbarHost only hands `onViewAIResponse` down",
+    "packages/review-editor/components/AnnotationToolbar.tsx:257: AnnotationToolbar only hands `onViewAIResponse` down"
+   ],
+   "body": [
+    "DiffViewer ━▶ ToolbarHost ━▶ AnnotationToolbar ━▶ AskAIInput"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/review-editor/components/ExternalLineAnnotationComposer.tsx#ExternalLineAnnotationComposer.isAILoading",
+   "title": "`isAILoading` passes through 3 components that never use it",
+   "at": "packages/review-editor/components/ExternalLineAnnotationComposer.tsx:89",
+   "notes": [
+    "packages/review-editor/components/ExternalLineAnnotationComposer.tsx:89: ExternalLineAnnotationComposer only hands `isAILoading` down",
+    "packages/review-editor/components/ToolbarHost.tsx:227: ToolbarHost only hands `isAILoading` down",
+    "packages/review-editor/components/AnnotationToolbar.tsx:255: AnnotationToolbar only hands `isAILoading` down"
+   ],
+   "body": [
+    "ExternalLineAnnotationComposer ━▶ ToolbarHost ━▶ AnnotationToolbar ━▶ AskAIInput"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/review-editor/components/ExternalLineAnnotationComposer.tsx#ExternalLineAnnotationComposer.onViewAIResponse",
+   "title": "`onViewAIResponse` passes through 3 components that never use it",
+   "at": "packages/review-editor/components/ExternalLineAnnotationComposer.tsx:90",
+   "notes": [
+    "packages/review-editor/components/ExternalLineAnnotationComposer.tsx:90: ExternalLineAnnotationComposer only hands `onViewAIResponse` down",
+    "packages/review-editor/components/ToolbarHost.tsx:228: ToolbarHost only hands `onViewAIResponse` down",
+    "packages/review-editor/components/AnnotationToolbar.tsx:257: AnnotationToolbar only hands `onViewAIResponse` down"
+   ],
+   "body": [
+    "ExternalLineAnnotationComposer ━▶ ToolbarHost ━▶ AnnotationToolbar ━▶ AskAIInput"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/review-editor/components/FileCommentBanner.tsx#FileCommentBanner.explainDisabled",
+   "title": "`explainDisabled` passes through 3 components that never use it",
+   "at": "packages/review-editor/components/FileCommentBanner.tsx:219",
+   "notes": [
+    "packages/review-editor/components/FileCommentBanner.tsx:219: FileCommentBanner only hands `explainDisabled` down",
+    "packages/review-editor/components/FileCommentBanner.tsx:179: FileCommentCard only hands `explainDisabled` down",
+    "packages/review-editor/components/CommentActions.tsx:58: CommentActions only hands `explainDisabled` down"
+   ],
+   "body": [
+    "FileCommentBanner ━▶ FileCommentCard ━▶ CommentActions ━▶ ExplainButton"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/ui/components/sidebar/SidebarContainer.tsx#SidebarContainer.fileEditStatuses",
+   "title": "`fileEditStatuses` passes through 3 components that never use it",
+   "at": "packages/ui/components/sidebar/SidebarContainer.tsx:374",
+   "notes": [
+    "packages/ui/components/sidebar/SidebarContainer.tsx:374: SidebarContainer only hands `fileEditStatuses` down",
+    "packages/ui/components/sidebar/FileBrowser.tsx:643: FileBrowser only hands `editStatuses` down",
+    "packages/ui/components/sidebar/FileBrowser.tsx:457: DirSection only hands `editStatuses` down"
+   ],
+   "body": [
+    "SidebarContainer ━▶ FileBrowser ━▶ DirSection ━▶ TreeNode"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/ui/components/sidebar/SidebarContainer.tsx#SidebarContainer.highlightedFiles",
+   "title": "`highlightedFiles` passes through 3 components that never use it",
+   "at": "packages/ui/components/sidebar/SidebarContainer.tsx:373",
+   "notes": [
+    "packages/ui/components/sidebar/SidebarContainer.tsx:373: SidebarContainer only hands `highlightedFiles` down",
+    "packages/ui/components/sidebar/FileBrowser.tsx:642: FileBrowser only hands `highlightedFiles` down",
+    "packages/ui/components/sidebar/FileBrowser.tsx:456: DirSection only hands `highlightedFiles` down"
+   ],
+   "body": [
+    "SidebarContainer ━▶ FileBrowser ━▶ DirSection ━▶ TreeNode"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "apps/hook/server",
+   "title": "`apps/hook/server/` is wide: it holds 61 files and directories, more than 40",
+   "at": "apps/hook/server/annotate-command.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/core",
+   "title": "`packages/core/` is wide: it holds 157 files and directories, more than 40",
+   "at": "packages/core/agent-jobs.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/inbox",
+   "title": "`packages/inbox/` is wide: it holds 325 files and directories, more than 40",
+   "at": "packages/inbox/App.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/inbox/components",
+   "title": "`packages/inbox/components/` is wide: it holds 214 files and directories, more than 40",
+   "at": "packages/inbox/components/Accounts.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/inbox/pulls",
+   "title": "`packages/inbox/pulls/` is wide: it holds 95 files and directories, more than 40",
+   "at": "packages/inbox/pulls/Face.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/review-editor/components",
+   "title": "`packages/review-editor/components/` is wide: it holds 109 files and directories, more than 40",
+   "at": "packages/review-editor/components/AIConfigBar.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/review-editor/hooks",
+   "title": "`packages/review-editor/hooks/` is wide: it holds 44 files and directories, more than 40",
+   "at": "packages/review-editor/hooks/reviewFileFilter.worker.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/review-editor/utils",
+   "title": "`packages/review-editor/utils/` is wide: it holds 78 files and directories, more than 40",
+   "at": "packages/review-editor/utils/annotationDisplay.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/server",
+   "title": "`packages/server/` is wide: it holds 356 files and directories, more than 40",
+   "at": "packages/server/agent-files.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/shared",
+   "title": "`packages/shared/` is wide: it holds 169 files and directories, more than 40",
+   "at": "packages/shared/advertised-url.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/shared/inbox",
+   "title": "`packages/shared/inbox/` is wide: it holds 88 files and directories, more than 40",
+   "at": "packages/shared/inbox/acted.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/ui/components",
+   "title": "`packages/ui/components/` is wide: it holds 150 files and directories, more than 40",
+   "at": "packages/ui/components/AISettingsTab.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/ui/hooks",
+   "title": "`packages/ui/hooks/` is wide: it holds 71 files and directories, more than 40",
+   "at": "packages/ui/hooks/useAIChat.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/ui/utils",
+   "title": "`packages/ui/utils/` is wide: it holds 171 files and directories, more than 40",
+   "at": "packages/ui/utils/agentClosed.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

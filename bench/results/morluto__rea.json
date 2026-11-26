@@ -1,0 +1,953 @@
+{
+ "repo": "morluto/rea",
+ "stars": 478810,
+ "sizeKb": 233011,
+ "created": "2026-04-14",
+ "pushed": "2026-11-26",
+ "desc": "Reverse engineer anything with agents, from app behavior down to native binaries.",
+ "measuredAt": "2026-11-26T08:06:13.934Z",
+ "commit": "e8b257866eb3fb4b14706cd994501df4f19f4ee7",
+ "seconds": 58.3,
+ "files": 3381,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "src/application/desktop/DesktopCheckpointRecorder.ts#CheckpointRecorder.openedFiles",
+   "title": "`CheckpointRecorder.openedFiles` is changed outside `CheckpointRecorder`: 1 file in 1 module",
+   "at": "src/application/desktop/DesktopCheckpointRecorder.ts:60",
+   "notes": [
+    "src/application/desktop/DesktopApplicationCapture.ts:315"
+   ],
+   "body": [
+    "CheckpointRecorder.openedFiles ◀━ src/application/desktop"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/browser/execution/CdpRuntimeSession.ts#CdpRuntimeSession.preciseCoverageMayBeActive",
+   "title": "`CdpRuntimeSession.preciseCoverageMayBeActive` is changed outside `CdpRuntimeSession`: 1 file in 1 module",
+   "at": "src/browser/execution/CdpRuntimeSession.ts:59",
+   "notes": [
+    "src/browser/execution/CdpExecutionCapture.ts:33"
+   ],
+   "body": [
+    "CdpRuntimeSession.preciseCoverageMayBeActive ◀━ src/browser/execution"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/desktop/DesktopSessionObservations.ts#SessionObservations.announced",
+   "title": "`SessionObservations.announced` is changed outside `SessionObservations`: 1 file in 1 module",
+   "at": "src/desktop/DesktopSessionObservations.ts:105",
+   "notes": [
+    "src/desktop/DesktopApplicationSession.ts:100"
+   ],
+   "body": [
+    "SessionObservations.announced ◀━ src/desktop",
+    "also changed outside: unreadableWindowSamples",
+    "kept: firstWindowMs"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/desktop/DesktopSessionObservations.ts#SessionObservations.unreadableWindowSamples",
+   "title": "`SessionObservations.unreadableWindowSamples` is changed outside `SessionObservations`: 1 file in 1 module",
+   "at": "src/desktop/DesktopSessionObservations.ts:107",
+   "notes": [
+    "src/desktop/DesktopApplicationSession.ts:97"
+   ],
+   "body": [
+    "SessionObservations.unreadableWindowSamples ◀━ src/desktop",
+    "also changed outside: announced",
+    "kept: firstWindowMs"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/domain/analysisErrorBase.ts#AnalysisError.partialObservation",
+   "title": "`AnalysisError.partialObservation` is changed outside `AnalysisError`: 23 files in 13 modules",
+   "at": "src/domain/analysisErrorBase.ts:374",
+   "notes": [
+    "src/domain/savedAnalysisSnapshot.ts:29",
+    "src/application/ProviderOperationExecution.ts:164",
+    "src/hopper/HopperFileOffset.ts:310",
+    "src/native/LldbCallTracer.ts:907",
+    "src/domain/explicitSensitiveFailure.ts:84",
+    "src/cli/cliEvidenceCallerPath.ts:36",
+    "src/application/releaseExposure/ReleaseExposureService.ts:578",
+    "src/il2cpp/Il2cppMetadataProvider.ts:516"
+   ],
+   "body": [
+    "AnalysisError.partialObservation ◀━ src/domain, src/application, src/hopper, src/native, src/cli, src/application/releaseExposure, src/il2cpp, src/browser, src/application/javascript, src/browser/assets, src/application/playwrightTrace, src/application/apiContract, src/application/ntfs",
+    "also changed outside: sourcePublicationRecovery",
+    "kept: limit, workflowUnknownPublication"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/domain/analysisErrorBase.ts#AnalysisError.sourcePublicationRecovery",
+   "title": "`AnalysisError.sourcePublicationRecovery` is changed outside `AnalysisError`: 1 file in 1 module",
+   "at": "src/domain/analysisErrorBase.ts:380",
+   "notes": [
+    "src/application/DirectAnalysis.ts:647"
+   ],
+   "body": [
+    "AnalysisError.sourcePublicationRecovery ◀━ src/application",
+    "also changed outside: partialObservation",
+    "kept: limit, workflowUnknownPublication"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/domain/apiContract/GraphqlInventory.ts#GraphqlInventory.operations",
+   "title": "`GraphqlInventory.operations` is changed outside `GraphqlInventory`: 1 file in 1 module",
+   "at": "src/domain/apiContract/GraphqlInventory.ts:50",
+   "notes": [
+    "src/domain/apiContract/GraphqlOperationFacts.ts:147"
+   ],
+   "body": [
+    "GraphqlInventory.operations ◀━ src/domain/apiContract",
+    "also changed outside: schemaDeclarations, schemaModel, roots"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/domain/apiContract/GraphqlInventory.ts#GraphqlInventory.roots",
+   "title": "`GraphqlInventory.roots` is changed outside `GraphqlInventory`: 1 file in 1 module",
+   "at": "src/domain/apiContract/GraphqlInventory.ts:51",
+   "notes": [
+    "src/domain/apiContract/parseGraphqlContract.ts:42"
+   ],
+   "body": [
+    "GraphqlInventory.roots ◀━ src/domain/apiContract",
+    "also changed outside: schemaDeclarations, operations, schemaModel"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/domain/apiContract/GraphqlInventory.ts#GraphqlInventory.schemaDeclarations",
+   "title": "`GraphqlInventory.schemaDeclarations` is changed outside `GraphqlInventory`: 1 file in 1 module",
+   "at": "src/domain/apiContract/GraphqlInventory.ts:46",
+   "notes": [
+    "src/domain/apiContract/GraphqlSchemaFacts.ts:49"
+   ],
+   "body": [
+    "GraphqlInventory.schemaDeclarations ◀━ src/domain/apiContract",
+    "also changed outside: operations, schemaModel, roots"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/domain/apiContract/GraphqlInventory.ts#GraphqlInventory.schemaModel",
+   "title": "`GraphqlInventory.schemaModel` is changed outside `GraphqlInventory`: 1 file in 1 module",
+   "at": "src/domain/apiContract/GraphqlInventory.ts:48",
+   "notes": [
+    "src/domain/apiContract/parseGraphqlContract.ts:41"
+   ],
+   "body": [
+    "GraphqlInventory.schemaModel ◀━ src/domain/apiContract",
+    "also changed outside: schemaDeclarations, operations, roots"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/domain/javascript/javascriptSemanticGraph.ts#JavaScriptSemanticEvidenceContextRegistry.sourceLoaderCondition",
+   "title": "`JavaScriptSemanticEvidenceContextRegistry.sourceLoaderCondition` is changed outside `JavaScriptSemanticEvidenceContextRegistry`: 1 file in 1 module",
+   "at": "src/domain/javascript/javascriptSemanticGraph.ts:135",
+   "notes": [
+    "src/application/javascript/JavaScriptSemanticGraphBuilder.ts:611"
+   ],
+   "body": [
+    "JavaScriptSemanticEvidenceContextRegistry.sourceLoaderCondition ◀━ src/application/javascript"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/domain/javascript/javascriptSymbolicBindings.ts#JavaScriptSymbolicBindings.memberMutationFactsRequired",
+   "title": "`JavaScriptSymbolicBindings.memberMutationFactsRequired` is changed outside `JavaScriptSymbolicBindings`: 1 file in 1 module",
+   "at": "src/domain/javascript/javascriptSymbolicBindings.ts:221",
+   "notes": [
+    "src/domain/javascript/electronWrappedCallPaths.ts:1593"
+   ],
+   "body": [
+    "JavaScriptSymbolicBindings.memberMutationFactsRequired ◀━ src/domain/javascript",
+    "kept: unresolved, reachedElectron, unresolvedRequire, unresolvedLoader"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/jeb/JebMcpConnectionOwner.ts#JebMcpConnectionOwner.acquisition",
+   "title": "`JebMcpConnectionOwner.acquisition` is changed outside `JebMcpConnectionOwner`: 1 file in 1 module",
+   "at": "src/jeb/JebMcpConnectionOwner.ts:64",
+   "notes": [
+    "src/jeb/JebMcpConnection.ts:257"
+   ],
+   "body": [
+    "JebMcpConnectionOwner.acquisition ◀━ src/jeb",
+    "also changed outside: tools, invalidation, acquisitionFailure"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/jeb/JebMcpConnectionOwner.ts#JebMcpConnectionOwner.acquisitionFailure",
+   "title": "`JebMcpConnectionOwner.acquisitionFailure` is changed outside `JebMcpConnectionOwner`: 1 file in 1 module",
+   "at": "src/jeb/JebMcpConnectionOwner.ts:67",
+   "notes": [
+    "src/jeb/JebMcpConnection.ts:241"
+   ],
+   "body": [
+    "JebMcpConnectionOwner.acquisitionFailure ◀━ src/jeb",
+    "also changed outside: tools, invalidation, acquisition"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/jeb/JebMcpConnectionOwner.ts#JebMcpConnectionOwner.invalidation",
+   "title": "`JebMcpConnectionOwner.invalidation` is changed outside `JebMcpConnectionOwner`: 1 file in 1 module",
+   "at": "src/jeb/JebMcpConnectionOwner.ts:68",
+   "notes": [
+    "src/jeb/JebMcpConnection.ts:167"
+   ],
+   "body": [
+    "JebMcpConnectionOwner.invalidation ◀━ src/jeb",
+    "also changed outside: tools, acquisitionFailure, acquisition"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/jeb/JebMcpConnectionOwner.ts#JebMcpConnectionOwner.tools",
+   "title": "`JebMcpConnectionOwner.tools` is changed outside `JebMcpConnectionOwner`: 1 file in 1 module",
+   "at": "src/jeb/JebMcpConnectionOwner.ts:63",
+   "notes": [
+    "src/jeb/JebMcpConnection.ts:150"
+   ],
+   "body": [
+    "JebMcpConnectionOwner.tools ◀━ src/jeb",
+    "also changed outside: invalidation, acquisitionFailure, acquisition"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/native/dwarf/DwarfReader.ts#DwarfCursor.offset",
+   "title": "`DwarfCursor.offset` is changed outside `DwarfCursor`: 2 files in 1 module",
+   "at": "src/native/dwarf/DwarfReader.ts:31",
+   "notes": [
+    "src/native/dwarf/DwarfAbbrev.ts:111",
+    "src/native/dwarf/DwarfUnitParser.ts:163"
+   ],
+   "body": [
+    "DwarfCursor.offset ◀━ src/native/dwarf"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/server/EvidenceMcpServerCore.ts#EvidenceMcpServerCore.analysisSettings",
+   "title": "`EvidenceMcpServerCore.analysisSettings` is changed outside `EvidenceMcpServerCore`: 1 file in 1 module",
+   "at": "src/server/EvidenceMcpServerCore.ts:146",
+   "notes": [
+    "src/server/createServer.ts:251"
+   ],
+   "body": [
+    "EvidenceMcpServerCore.analysisSettings ◀━ src/server",
+    "also changed outside: withAdmittedAnalysis",
+    "kept: delivery"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/server/EvidenceMcpServerCore.ts#EvidenceMcpServerCore.withAdmittedAnalysis",
+   "title": "`EvidenceMcpServerCore.withAdmittedAnalysis` is changed outside `EvidenceMcpServerCore`: 1 file in 1 module",
+   "at": "src/server/EvidenceMcpServerCore.ts:148",
+   "notes": [
+    "src/server/createServer.ts:325"
+   ],
+   "body": [
+    "EvidenceMcpServerCore.withAdmittedAnalysis ◀━ src/server",
+    "also changed outside: analysisSettings",
+    "kept: delivery"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/server/McpToolRequest.ts#McpToolRequest.deliverySelection",
+   "title": "`McpToolRequest.deliverySelection` is changed outside `McpToolRequest`: 1 file in 1 module",
+   "at": "src/server/McpToolRequest.ts:46",
+   "notes": [
+    "src/server/EvidenceMcpServerCore.ts:82"
+   ],
+   "body": [
+    "McpToolRequest.deliverySelection ◀━ src/server",
+    "also changed outside: validation, projectedErrorEncoding"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/server/McpToolRequest.ts#McpToolRequest.projectedErrorEncoding",
+   "title": "`McpToolRequest.projectedErrorEncoding` is changed outside `McpToolRequest`: 1 file in 1 module",
+   "at": "src/server/McpToolRequest.ts:25",
+   "notes": [
+    "src/server/EvidenceMcpServerCore.ts:455"
+   ],
+   "body": [
+    "McpToolRequest.projectedErrorEncoding ◀━ src/server",
+    "also changed outside: validation, deliverySelection"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/server/McpToolRequest.ts#McpToolRequest.validation",
+   "title": "`McpToolRequest.validation` is changed outside `McpToolRequest`: 1 file in 1 module",
+   "at": "src/server/McpToolRequest.ts:33",
+   "notes": [
+    "src/server/EvidenceMcpServerCore.ts:75"
+   ],
+   "body": [
+    "McpToolRequest.validation ◀━ src/server",
+    "also changed outside: deliverySelection, projectedErrorEncoding"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/uefi/UefiScanContext.ts#UefiScanContext.filesDiscovered",
+   "title": "`UefiScanContext.filesDiscovered` is changed outside `UefiScanContext`: 1 file in 1 module",
+   "at": "src/uefi/UefiScanContext.ts:121",
+   "notes": [
+    "src/uefi/UefiImageScan.ts:323"
+   ],
+   "body": [
+    "UefiScanContext.filesDiscovered ◀━ src/uefi",
+    "also changed outside: incompleteFraming, volumesDiscovered",
+    "kept: decodedBytes, structuralLimitReached"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/uefi/UefiScanContext.ts#UefiScanContext.incompleteFraming",
+   "title": "`UefiScanContext.incompleteFraming` is changed outside `UefiScanContext`: 1 file in 1 module",
+   "at": "src/uefi/UefiScanContext.ts:120",
+   "notes": [
+    "src/uefi/UefiImageScan.ts:122"
+   ],
+   "body": [
+    "UefiScanContext.incompleteFraming ◀━ src/uefi",
+    "also changed outside: volumesDiscovered, filesDiscovered",
+    "kept: decodedBytes, structuralLimitReached"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/uefi/UefiScanContext.ts#UefiScanContext.volumesDiscovered",
+   "title": "`UefiScanContext.volumesDiscovered` is changed outside `UefiScanContext`: 1 file in 1 module",
+   "at": "src/uefi/UefiScanContext.ts:122",
+   "notes": [
+    "src/uefi/UefiImageScan.ts:133"
+   ],
+   "body": [
+    "UefiScanContext.volumesDiscovered ◀━ src/uefi",
+    "also changed outside: incompleteFraming, filesDiscovered",
+    "kept: decodedBytes, structuralLimitReached"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/native/AppleSwiftConformanceTypeReference.ts <-> src/native/AppleSwiftDispatchFacets.ts <-> src/native/AppleSwiftNominalTypes.ts",
+   "title": "3 files import each other",
+   "at": "src/native/AppleSwiftDispatchFacets.ts",
+   "notes": [
+    "src/native/AppleSwiftDispatchFacets.ts imports src/native/AppleSwiftNominalTypes.ts",
+    "src/native/AppleSwiftNominalTypes.ts imports src/native/AppleSwiftDispatchFacets.ts"
+   ],
+   "body": [
+    "in the cycle: src/native/AppleSwiftConformanceTypeReference.ts, src/native/AppleSwiftDispatchFacets.ts, src/native/AppleSwiftNominalTypes.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/adb/AdbProvider.ts",
+   "title": "`src/adb/AdbProvider.ts` is long: it has 2117 lines, more than 1500",
+   "at": "src/adb/AdbProvider.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/application/binary/BinarySession.ts",
+   "title": "`src/application/binary/BinarySession.ts` is long: it has 1839 lines, more than 1500",
+   "at": "src/application/binary/BinarySession.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/application/javascript/JavaScriptArtifactPathResolution.ts",
+   "title": "`src/application/javascript/JavaScriptArtifactPathResolution.ts` is long: it has 1924 lines, more than 1500",
+   "at": "src/application/javascript/JavaScriptArtifactPathResolution.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/application/reverse/ReverseEngineeringService.ts",
+   "title": "`src/application/reverse/ReverseEngineeringService.ts` is long: it has 2095 lines, more than 1500",
+   "at": "src/application/reverse/ReverseEngineeringService.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/artifacts/ReleaseExposureReader.ts",
+   "title": "`src/artifacts/ReleaseExposureReader.ts` is long: it has 2707 lines, more than 1500",
+   "at": "src/artifacts/ReleaseExposureReader.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/browser/WebSourceMapFetcher.ts",
+   "title": "`src/browser/WebSourceMapFetcher.ts` is long: it has 1800 lines, more than 1500",
+   "at": "src/browser/WebSourceMapFetcher.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/domain/apple/appleMachoFixups.ts",
+   "title": "`src/domain/apple/appleMachoFixups.ts` is long: it has 1625 lines, more than 1500",
+   "at": "src/domain/apple/appleMachoFixups.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/domain/javascript/electronWrappedCallPaths.ts",
+   "title": "`src/domain/javascript/electronWrappedCallPaths.ts` is long: it has 1607 lines, more than 1500",
+   "at": "src/domain/javascript/electronWrappedCallPaths.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/domain/javascript/javascriptRouteScan.ts",
+   "title": "`src/domain/javascript/javascriptRouteScan.ts` is long: it has 1739 lines, more than 1500",
+   "at": "src/domain/javascript/javascriptRouteScan.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/domain/javascript/javascriptSemanticAmbientWrites.ts",
+   "title": "`src/domain/javascript/javascriptSemanticAmbientWrites.ts` is long: it has 1762 lines, more than 1500",
+   "at": "src/domain/javascript/javascriptSemanticAmbientWrites.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/domain/javascript/javascriptSemanticAnalysis.ts",
+   "title": "`src/domain/javascript/javascriptSemanticAnalysis.ts` is long: it has 2435 lines, more than 1500",
+   "at": "src/domain/javascript/javascriptSemanticAnalysis.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/domain/javascript/javascriptSemanticMemberMutations.ts",
+   "title": "`src/domain/javascript/javascriptSemanticMemberMutations.ts` is long: it has 2987 lines, more than 1500",
+   "at": "src/domain/javascript/javascriptSemanticMemberMutations.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/domain/javascript/javascriptSemanticMutationInitializers.ts",
+   "title": "`src/domain/javascript/javascriptSemanticMutationInitializers.ts` is long: it has 2042 lines, more than 1500",
+   "at": "src/domain/javascript/javascriptSemanticMutationInitializers.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/domain/javascript/javascriptSemanticRequireOrigin.ts",
+   "title": "`src/domain/javascript/javascriptSemanticRequireOrigin.ts` is long: it has 1956 lines, more than 1500",
+   "at": "src/domain/javascript/javascriptSemanticRequireOrigin.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/domain/javascript/javascriptSymbolicBindings.ts",
+   "title": "`src/domain/javascript/javascriptSymbolicBindings.ts` is long: it has 2380 lines, more than 1500",
+   "at": "src/domain/javascript/javascriptSymbolicBindings.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/domain/native/nativeAotPe.ts",
+   "title": "`src/domain/native/nativeAotPe.ts` is long: it has 1880 lines, more than 1500",
+   "at": "src/domain/native/nativeAotPe.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/domain/webCaptureDiff.ts",
+   "title": "`src/domain/webCaptureDiff.ts` is long: it has 1570 lines, more than 1500",
+   "at": "src/domain/webCaptureDiff.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/gdb/GdbSessionManager.ts",
+   "title": "`src/gdb/GdbSessionManager.ts` is long: it has 2176 lines, more than 1500",
+   "at": "src/gdb/GdbSessionManager.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/ghidra/GhidraClient.ts",
+   "title": "`src/ghidra/GhidraClient.ts` is long: it has 1920 lines, more than 1500",
+   "at": "src/ghidra/GhidraClient.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/hopper/HopperClient.ts",
+   "title": "`src/hopper/HopperClient.ts` is long: it has 1548 lines, more than 1500",
+   "at": "src/hopper/HopperClient.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/javascript/analysis/JavaScriptAnalysisWorker.ts",
+   "title": "`src/javascript/analysis/JavaScriptAnalysisWorker.ts` is long: it has 1540 lines, more than 1500",
+   "at": "src/javascript/analysis/JavaScriptAnalysisWorker.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/kuna/KunaSessionClient.ts",
+   "title": "`src/kuna/KunaSessionClient.ts` is long: it has 2054 lines, more than 1500",
+   "at": "src/kuna/KunaSessionClient.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/native/elf/ElfDependencyParser.ts",
+   "title": "`src/native/elf/ElfDependencyParser.ts` is long: it has 1859 lines, more than 1500",
+   "at": "src/native/elf/ElfDependencyParser.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/native/elf/ElfUnwindTables.ts",
+   "title": "`src/native/elf/ElfUnwindTables.ts` is long: it has 2156 lines, more than 1500",
+   "at": "src/native/elf/ElfUnwindTables.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/native/LldbCallTracer.ts",
+   "title": "`src/native/LldbCallTracer.ts` is long: it has 1555 lines, more than 1500",
+   "at": "src/native/LldbCallTracer.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/native/NativeMacOSProvider.ts",
+   "title": "`src/native/NativeMacOSProvider.ts` is long: it has 1720 lines, more than 1500",
+   "at": "src/native/NativeMacOSProvider.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/process/capture/ProcessCaptureLifecycle.ts",
+   "title": "`src/process/capture/ProcessCaptureLifecycle.ts` is long: it has 1913 lines, more than 1500",
+   "at": "src/process/capture/ProcessCaptureLifecycle.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/process/ProcessOwnership.ts",
+   "title": "`src/process/ProcessOwnership.ts` is long: it has 1860 lines, more than 1500",
+   "at": "src/process/ProcessOwnership.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/process/ProcessOwnershipObservation.ts",
+   "title": "`src/process/ProcessOwnershipObservation.ts` is long: it has 1871 lines, more than 1500",
+   "at": "src/process/ProcessOwnershipObservation.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/rizin/RizinDebugSessionManager.ts",
+   "title": "`src/rizin/RizinDebugSessionManager.ts` is long: it has 1657 lines, more than 1500",
+   "at": "src/rizin/RizinDebugSessionManager.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/artifacts/apple <-> src/native",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "src/artifacts/apple/MachoSectionCarrier.fixture.ts",
+   "notes": [
+    "upward import: src/artifacts/apple/MachoSectionCarrier.fixture.ts -> src/native/BinaryInteger.fixture.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/artifacts/apple ◀ src/native"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/domain/analysisView <-> src/domain/android <-> src/domain/apiContract <-> src/domain/javascript <-> src/domain/managed",
+   "title": "5 modules import each other; 6 imports go against the layers",
+   "at": "src/domain/android/androidJniQuery.ts",
+   "notes": [
+    "upward import: src/domain/android/androidJniQuery.ts -> src/domain/analysisView/analysisViewPageFields.ts",
+    "upward import: src/domain/apiContract/graphqlContractQuery.ts -> src/domain/analysisView/analysisViewPageFields.ts",
+    "upward import: src/domain/apiContract/apiContractQuery.ts -> src/domain/analysisView/analysisViewPageFields.ts",
+    "upward import: src/domain/javascript/staticObservedEndpointSchemas.ts -> src/domain/analysisView/webNetworkRouteTemplates.ts",
+    "upward import: src/domain/javascript/staticObservedEndpoints.ts -> src/domain/analysisView/WebNetworkApiSurfaceAccumulator.ts",
+    "upward import: src/domain/javascript/staticObservedEndpoints.ts -> src/domain/analysisView/webNetworkRouteTemplates.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/domain/javascript ◀ src/domain/managed ◀ src/domain/android ◀ src/domain/apiContract ◀ src/domain/analysisView"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/domain/apkSignature <-> src/domain/zip",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "src/domain/zip/zipMemberRegion.ts",
+   "notes": [
+    "upward import: src/domain/zip/zipMemberRegion.ts -> src/domain/apkSignature/apkSigningBlock.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/domain/zip ◀ src/domain/apkSignature"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/domain/apple <-> src/domain/native",
+   "title": "2 modules import each other; 2 imports go against the layers",
+   "at": "src/domain/apple/interfaceBuilderGraph.ts",
+   "notes": [
+    "upward import: src/domain/apple/interfaceBuilderGraph.ts -> src/domain/native/nativeInvestigationGraph.ts",
+    "upward import: src/domain/apple/lipo.ts -> src/domain/native/nativeCommandOutput.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/domain/apple ◀ src/domain/native"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/domain/formatMetadata <-> src/domain/windows",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "src/domain/windows/ntfsJournalQuery.ts",
+   "notes": [
+    "upward import: src/domain/windows/ntfsJournalQuery.ts -> src/domain/formatMetadata/androidAndSystemMetadata.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/domain/windows ◀ src/domain/formatMetadata"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "src/native/pwndbg <-> src/native/pwntools",
+   "title": "2 modules import each other; 2 imports go against the layers",
+   "at": "src/native/pwndbg/PwndbgCoreContext.ts",
+   "notes": [
+    "upward import: src/native/pwndbg/PwndbgCoreContext.ts -> src/native/pwntools/PwntoolsFailures.ts",
+    "upward import: src/native/pwndbg/PwndbgCoreContext.ts -> src/native/pwntools/PwntoolsResourceLimits.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/native/pwndbg ◀ src/native/pwntools"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "scripts/lib",
+   "title": "`scripts/lib/` is wide: it holds 77 files and directories, more than 40",
+   "at": "scripts/lib/advertised-catalog-summary.d.mts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src",
+   "title": "`src/` is wide: it holds 74 files and directories, more than 40",
+   "at": "src/cli.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/application",
+   "title": "`src/application/` is wide: it holds 206 files and directories, more than 40",
+   "at": "src/application/AnalysisContextQueries.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/application/desktop",
+   "title": "`src/application/desktop/` is wide: it holds 43 files and directories, more than 40",
+   "at": "src/application/desktop/DesktopApplicationCapture.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/application/javascript",
+   "title": "`src/application/javascript/` is wide: it holds 61 files and directories, more than 40",
+   "at": "src/application/javascript/ElectronActiveEvidence.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/artifacts",
+   "title": "`src/artifacts/` is wide: it holds 65 files and directories, more than 40",
+   "at": "src/artifacts/AndroidBootImageArtifactReader.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/browser",
+   "title": "`src/browser/` is wide: it holds 86 files and directories, more than 40",
+   "at": "src/browser/BrowserScenarioPartialObservation.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/cli",
+   "title": "`src/cli/` is wide: it holds 130 files and directories, more than 40",
+   "at": "src/cli/adbCommands.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/composition",
+   "title": "`src/composition/` is wide: it holds 52 files and directories, more than 40",
+   "at": "src/composition/adb.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/config",
+   "title": "`src/config/` is wide: it holds 45 files and directories, more than 40",
+   "at": "src/config/analysisSettings.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/contracts",
+   "title": "`src/contracts/` is wide: it holds 112 files and directories, more than 40",
+   "at": "src/contracts/advertisedDialect.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/domain",
+   "title": "`src/domain/` is wide: it holds 380 files and directories, more than 40",
+   "at": "src/domain/agentBudgetOperations.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/domain/analysisView",
+   "title": "`src/domain/analysisView/` is wide: it holds 164 files and directories, more than 40",
+   "at": "src/domain/analysisView/EnvironmentManifestAccumulator.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/domain/analysisView/summarySchemas",
+   "title": "`src/domain/analysisView/summarySchemas/` is wide: it holds 52 files and directories, more than 40",
+   "at": "src/domain/analysisView/summarySchemas/androidSummarySchemas.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/domain/apple",
+   "title": "`src/domain/apple/` is wide: it holds 49 files and directories, more than 40",
+   "at": "src/domain/apple/appleApplication.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/domain/desktop",
+   "title": "`src/domain/desktop/` is wide: it holds 100 files and directories, more than 40",
+   "at": "src/domain/desktop/appBuild.fixture.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/domain/javascript",
+   "title": "`src/domain/javascript/` is wide: it holds 189 files and directories, more than 40",
+   "at": "src/domain/javascript/electronActiveObservation.fixture.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/domain/native",
+   "title": "`src/domain/native/` is wide: it holds 99 files and directories, more than 40",
+   "at": "src/domain/native/addressCoordinate.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/ghidra",
+   "title": "`src/ghidra/` is wide: it holds 74 files and directories, more than 40",
+   "at": "src/ghidra/GhidraAddressNameValues.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/native",
+   "title": "`src/native/` is wide: it holds 51 files and directories, more than 40",
+   "at": "src/native/AppleDispatchCoverage.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/ports",
+   "title": "`src/ports/` is wide: it holds 47 files and directories, more than 40",
+   "at": "src/ports/AnalysisProvider.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/process",
+   "title": "`src/process/` is wide: it holds 78 files and directories, more than 40",
+   "at": "src/process/AbortablePromise.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "src/server",
+   "title": "`src/server/` is wide: it holds 52 files and directories, more than 40",
+   "at": "src/server/DeferredEvidenceMcpServer.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

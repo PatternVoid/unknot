@@ -1,0 +1,307 @@
+{
+ "repo": "botpress/botpress",
+ "stars": 15010,
+ "sizeKb": 350743,
+ "created": "2016-11-16",
+ "pushed": "2026-11-24",
+ "desc": "The open-source hub to build & deploy GPT/LLM Agents ⚡️",
+ "measuredAt": "2026-11-26T08:44:03.850Z",
+ "commit": "5e29a779b495f6f6e134fbd8764d2b7edf38fdcc",
+ "seconds": 7.7,
+ "files": 2561,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "packages/client/src/common/http.ts#HttpClient.retry",
+   "title": "`HttpClient.retry` is changed outside `HttpClient`: 6 files in 6 modules",
+   "at": "packages/client/src/common/http.ts:101",
+   "notes": [
+    "packages/client/src/runtime/index.ts:29",
+    "packages/client/src/admin/index.ts:27",
+    "packages/client/src/billing/index.ts:27",
+    "packages/client/src/files/index.ts:35",
+    "packages/client/src/tables/index.ts:29",
+    "packages/client/src/public/index.ts:35"
+   ],
+   "body": [
+    "HttpClient.retry ◀━ packages/client/src/runtime, packages/client/src/admin, packages/client/src/billing, packages/client/src/files, packages/client/src/tables, packages/client/src/public",
+    "kept: defaults"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/llmz/src/context.ts#Iteration.builtMessages",
+   "title": "`Iteration.builtMessages` is changed outside `Iteration`: 1 file in 1 module",
+   "at": "packages/llmz/src/context.ts:476",
+   "notes": [
+    "packages/llmz/src/runtime/generate.ts:181"
+   ],
+   "body": [
+    "Iteration.builtMessages ◀━ packages/llmz/src/runtime",
+    "also changed outside: tokens, messages, llm, code, sends, next, providerTokenRatio, variables",
+    "kept: id, traces, started_ts, ended_ts, status"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/llmz/src/context.ts#Iteration.code",
+   "title": "`Iteration.code` is changed outside `Iteration`: 2 files in 1 module",
+   "at": "packages/llmz/src/context.ts:447",
+   "notes": [
+    "packages/llmz/src/runtime/generate.ts:499",
+    "packages/llmz/src/runtime/execute.ts:411"
+   ],
+   "body": [
+    "Iteration.code ◀━ packages/llmz/src/runtime",
+    "also changed outside: tokens, builtMessages, messages, llm, sends, next, providerTokenRatio, variables",
+    "kept: id, traces, started_ts, ended_ts, status"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/llmz/src/context.ts#Iteration.llm",
+   "title": "`Iteration.llm` is changed outside `Iteration`: 1 file in 1 module",
+   "at": "packages/llmz/src/context.ts:533",
+   "notes": [
+    "packages/llmz/src/runtime/generate.ts:434"
+   ],
+   "body": [
+    "Iteration.llm ◀━ packages/llmz/src/runtime",
+    "also changed outside: tokens, builtMessages, messages, code, sends, next, providerTokenRatio, variables",
+    "kept: id, traces, started_ts, ended_ts, status"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/llmz/src/context.ts#Iteration.messages",
+   "title": "`Iteration.messages` is changed outside `Iteration`: 1 file in 1 module",
+   "at": "packages/llmz/src/context.ts:446",
+   "notes": [
+    "packages/llmz/src/runtime/generate.ts:182"
+   ],
+   "body": [
+    "Iteration.messages ◀━ packages/llmz/src/runtime",
+    "also changed outside: tokens, builtMessages, llm, code, sends, next, providerTokenRatio, variables",
+    "kept: id, traces, started_ts, ended_ts, status"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/llmz/src/context.ts#Iteration.next",
+   "title": "`Iteration.next` is changed outside `Iteration`: 1 file in 1 module",
+   "at": "packages/llmz/src/context.ts:451",
+   "notes": [
+    "packages/llmz/src/runtime/generate.ts:501"
+   ],
+   "body": [
+    "Iteration.next ◀━ packages/llmz/src/runtime",
+    "also changed outside: tokens, builtMessages, messages, llm, code, sends, providerTokenRatio, variables",
+    "kept: id, traces, started_ts, ended_ts, status"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/llmz/src/context.ts#Iteration.providerTokenRatio",
+   "title": "`Iteration.providerTokenRatio` is changed outside `Iteration`: 1 file in 1 module",
+   "at": "packages/llmz/src/context.ts:463",
+   "notes": [
+    "packages/llmz/src/runtime/generate.ts:526"
+   ],
+   "body": [
+    "Iteration.providerTokenRatio ◀━ packages/llmz/src/runtime",
+    "also changed outside: tokens, builtMessages, messages, llm, code, sends, next, variables",
+    "kept: id, traces, started_ts, ended_ts, status"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/llmz/src/context.ts#Iteration.sends",
+   "title": "`Iteration.sends` is changed outside `Iteration`: 1 file in 1 module",
+   "at": "packages/llmz/src/context.ts:449",
+   "notes": [
+    "packages/llmz/src/runtime/generate.ts:500"
+   ],
+   "body": [
+    "Iteration.sends ◀━ packages/llmz/src/runtime",
+    "also changed outside: tokens, builtMessages, messages, llm, code, next, providerTokenRatio, variables",
+    "kept: id, traces, started_ts, ended_ts, status"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/llmz/src/context.ts#Iteration.tokens",
+   "title": "`Iteration.tokens` is changed outside `Iteration`: 1 file in 1 module",
+   "at": "packages/llmz/src/context.ts:460",
+   "notes": [
+    "packages/llmz/src/runtime/generate.ts:159"
+   ],
+   "body": [
+    "Iteration.tokens ◀━ packages/llmz/src/runtime",
+    "also changed outside: builtMessages, messages, llm, code, sends, next, providerTokenRatio, variables",
+    "kept: id, traces, started_ts, ended_ts, status"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/llmz/src/context.ts#Iteration.variables",
+   "title": "`Iteration.variables` is changed outside `Iteration`: 1 file in 1 module",
+   "at": "packages/llmz/src/context.ts:453",
+   "notes": [
+    "packages/llmz/src/runtime/interpret-result.ts:173"
+   ],
+   "body": [
+    "Iteration.variables ◀━ packages/llmz/src/runtime",
+    "also changed outside: tokens, builtMessages, messages, llm, code, sends, next, providerTokenRatio",
+    "kept: id, traces, started_ts, ended_ts, status"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "integrations/bigcommerce-sync/src/actions/index.ts <-> integrations/bigcommerce-sync/src/actions/sync-products.ts <-> integrations/bigcommerce-sync/src/index.ts",
+   "title": "3 files import each other",
+   "at": "integrations/bigcommerce-sync/src/actions/sync-products.ts",
+   "notes": [
+    "integrations/bigcommerce-sync/src/actions/sync-products.ts imports integrations/bigcommerce-sync/src/index.ts",
+    "integrations/bigcommerce-sync/src/index.ts imports integrations/bigcommerce-sync/src/actions/sync-products.ts"
+   ],
+   "body": [
+    "in the cycle: integrations/bigcommerce-sync/src/actions/index.ts, integrations/bigcommerce-sync/src/actions/sync-products.ts, integrations/bigcommerce-sync/src/index.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "integrations/docusign/src/docusign-api/index.ts <-> integrations/docusign/src/docusign-api/utils.ts",
+   "title": "2 files import each other",
+   "at": "integrations/docusign/src/docusign-api/index.ts",
+   "notes": [
+    "integrations/docusign/src/docusign-api/index.ts imports integrations/docusign/src/docusign-api/utils.ts",
+    "integrations/docusign/src/docusign-api/utils.ts imports integrations/docusign/src/docusign-api/index.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "integrations/hubspot/src/auth.ts <-> integrations/hubspot/src/utils.ts",
+   "title": "2 files import each other",
+   "at": "integrations/hubspot/src/auth.ts",
+   "notes": [
+    "integrations/hubspot/src/auth.ts imports integrations/hubspot/src/utils.ts",
+    "integrations/hubspot/src/utils.ts imports integrations/hubspot/src/auth.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "integrations/linear/src/misc/linear.ts <-> integrations/linear/src/misc/utils.ts",
+   "title": "2 files import each other",
+   "at": "integrations/linear/src/misc/linear.ts",
+   "notes": [
+    "integrations/linear/src/misc/linear.ts imports integrations/linear/src/misc/utils.ts",
+    "integrations/linear/src/misc/utils.ts imports integrations/linear/src/misc/linear.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "integrations/slack/src/setup.ts <-> integrations/slack/src/slack-api/index.ts <-> integrations/slack/src/slack-api/slack-client.ts <-> integrations/slack/src/slack-api/slack-manifest-client.ts",
+   "title": "4 files import each other",
+   "at": "integrations/slack/src/setup.ts",
+   "notes": [
+    "integrations/slack/src/setup.ts imports integrations/slack/src/slack-api/index.ts",
+    "integrations/slack/src/slack-api/index.ts imports integrations/slack/src/slack-api/slack-manifest-client.ts",
+    "integrations/slack/src/slack-api/slack-manifest-client.ts imports integrations/slack/src/setup.ts"
+   ],
+   "body": [
+    "in the cycle: integrations/slack/src/setup.ts, integrations/slack/src/slack-api/index.ts, integrations/slack/src/slack-api/slack-client.ts, integrations/slack/src/slack-api/slack-manifest-client.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/cli/src/consts.ts <-> packages/cli/src/errors.ts <-> packages/cli/src/root.ts <-> packages/cli/src/utils/index.ts <-> packages/cli/src/utils/tunnel-utils.ts <-> packages/cli/src/utils/vrl-utils.ts",
+   "title": "6 files import each other",
+   "at": "packages/cli/src/consts.ts",
+   "notes": [
+    "packages/cli/src/consts.ts imports packages/cli/src/root.ts",
+    "packages/cli/src/root.ts imports packages/cli/src/utils/index.ts",
+    "packages/cli/src/utils/index.ts imports packages/cli/src/utils/tunnel-utils.ts",
+    "packages/cli/src/utils/tunnel-utils.ts imports packages/cli/src/errors.ts",
+    "packages/cli/src/errors.ts imports packages/cli/src/consts.ts"
+   ],
+   "body": [
+    "in the cycle: packages/cli/src/consts.ts, packages/cli/src/errors.ts, packages/cli/src/root.ts, packages/cli/src/utils/index.ts, packages/cli/src/utils/tunnel-utils.ts, packages/cli/src/utils/vrl-utils.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/common/src/speech-to-text/index.ts <-> packages/common/src/speech-to-text/openai.ts",
+   "title": "2 files import each other",
+   "at": "packages/common/src/speech-to-text/index.ts",
+   "notes": [
+    "packages/common/src/speech-to-text/index.ts imports packages/common/src/speech-to-text/openai.ts",
+    "packages/common/src/speech-to-text/openai.ts imports packages/common/src/speech-to-text/index.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/zui/src/z/typings.ts",
+   "title": "`packages/zui/src/z/typings.ts` is long: it has 1558 lines, more than 1500",
+   "at": "packages/zui/src/z/typings.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/common/src/html-dialogs <-> packages/common/src/oauth-wizard",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/common/src/html-dialogs/index.ts",
+   "notes": [
+    "upward import: packages/common/src/html-dialogs/index.ts -> packages/common/src/oauth-wizard/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/common/src/html-dialogs ◀ packages/common/src/oauth-wizard"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/sdk/src/bot/workflow-proxy <-> packages/sdk/src/plugin",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/sdk/src/bot/workflow-proxy/proxy.ts",
+   "notes": [
+    "upward import: packages/sdk/src/bot/workflow-proxy/proxy.ts -> packages/sdk/src/plugin/tag-prefixer.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/sdk/src/bot/workflow-proxy ◀ packages/sdk/src/plugin"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "integrations",
+   "title": "`integrations/` is wide: it holds 82 files and directories, more than 40",
+   "at": "integrations",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}

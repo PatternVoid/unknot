@@ -1,0 +1,1029 @@
+{
+ "repo": "LibreChat-AI/LibreChat",
+ "stars": 47538,
+ "sizeKb": 321854,
+ "created": "2023-02-12",
+ "pushed": "2026-11-25",
+ "desc": "Enhanced ChatGPT Clone: Features Agents, MCP, Skills, DeepSeek, Anthropic, AWS, OpenAI, Responses API, Azure, Groq, o1, GPT-5, Mistral, Open",
+ "measuredAt": "2026-11-26T08:19:18.042Z",
+ "commit": "4700c44eb77c142b4f9f8b87476924f22890eb39",
+ "seconds": 34,
+ "files": 3719,
+ "findings": [
+  {
+   "rule": "field-leak",
+   "key": "client/src/components/Lia/engine/engine.ts#LiaEngine.caret",
+   "title": "`LiaEngine.caret` is changed outside `LiaEngine`: 1 file in 1 module",
+   "at": "client/src/components/Lia/engine/engine.ts:128",
+   "notes": [
+    "client/src/components/Lia/Stage.tsx:292"
+   ],
+   "body": [
+    "LiaEngine.caret ◀━ client/src/components/Lia",
+    "also changed outside: pointer",
+    "kept: scale, life"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "client/src/components/Lia/engine/engine.ts#LiaEngine.pointer",
+   "title": "`LiaEngine.pointer` is changed outside `LiaEngine`: 1 file in 1 module",
+   "at": "client/src/components/Lia/engine/engine.ts:127",
+   "notes": [
+    "client/src/components/Lia/Stage.tsx:386"
+   ],
+   "body": [
+    "LiaEngine.pointer ◀━ client/src/components/Lia",
+    "also changed outside: caret",
+    "kept: scale, life"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/channel-gateway/src/app.ts#GatewayApp.connected",
+   "title": "`GatewayApp.connected` is changed outside `GatewayApp`: 1 file in 1 module",
+   "at": "packages/channel-gateway/src/app.ts:59",
+   "notes": [
+    "packages/channel-gateway/src/socket.ts:161"
+   ],
+   "body": [
+    "GatewayApp.connected ◀━ packages/channel-gateway/src",
+    "also changed outside: ready"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/channel-gateway/src/app.ts#GatewayApp.ready",
+   "title": "`GatewayApp.ready` is changed outside `GatewayApp`: 1 file in 1 module",
+   "at": "packages/channel-gateway/src/app.ts:58",
+   "notes": [
+    "packages/channel-gateway/src/main.ts:28"
+   ],
+   "body": [
+    "GatewayApp.ready ◀━ packages/channel-gateway/src",
+    "also changed outside: connected"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/chat/src/core/resumable/run.ts#ResumableRun.editPrefixCleared",
+   "title": "`ResumableRun.editPrefixCleared` is changed outside `ResumableRun`: 1 file in 1 module",
+   "at": "packages/chat/src/core/resumable/run.ts:68",
+   "notes": [
+    "packages/chat/src/core/resumable/sync.ts:123"
+   ],
+   "body": [
+    "ResumableRun.editPrefixCleared ◀━ packages/chat/src/core/resumable",
+    "also changed outside: submission, reconnectTimeout, stream, reconnectAttempt, stopForegroundReattach, pendingActionRetry, replacementHandoff, identityConfirmed, subscribedEpoch, runEndPublished",
+    "kept: editPrefixFirstPartFolded, prefixStateGenerationId"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/chat/src/core/resumable/run.ts#ResumableRun.identityConfirmed",
+   "title": "`ResumableRun.identityConfirmed` is changed outside `ResumableRun`: 3 files in 1 module",
+   "at": "packages/chat/src/core/resumable/run.ts:81",
+   "notes": [
+    "packages/chat/src/core/resumable/sync.ts:52",
+    "packages/chat/src/core/resumable/frames.ts:147",
+    "packages/chat/src/core/resumable/mount.ts:215"
+   ],
+   "body": [
+    "ResumableRun.identityConfirmed ◀━ packages/chat/src/core/resumable",
+    "also changed outside: submission, reconnectTimeout, stream, reconnectAttempt, stopForegroundReattach, pendingActionRetry, replacementHandoff, editPrefixCleared, subscribedEpoch, runEndPublished",
+    "kept: editPrefixFirstPartFolded, prefixStateGenerationId"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/chat/src/core/resumable/run.ts#ResumableRun.pendingActionRetry",
+   "title": "`ResumableRun.pendingActionRetry` is changed outside `ResumableRun`: 1 file in 1 module",
+   "at": "packages/chat/src/core/resumable/run.ts:51",
+   "notes": [
+    "packages/chat/src/core/resumable/patches.ts:81"
+   ],
+   "body": [
+    "ResumableRun.pendingActionRetry ◀━ packages/chat/src/core/resumable",
+    "also changed outside: submission, reconnectTimeout, stream, reconnectAttempt, stopForegroundReattach, replacementHandoff, identityConfirmed, editPrefixCleared, subscribedEpoch, runEndPublished",
+    "kept: editPrefixFirstPartFolded, prefixStateGenerationId"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/chat/src/core/resumable/run.ts#ResumableRun.reconnectAttempt",
+   "title": "`ResumableRun.reconnectAttempt` is changed outside `ResumableRun`: 8 files in 1 module",
+   "at": "packages/chat/src/core/resumable/run.ts:39",
+   "notes": [
+    "packages/chat/src/core/resumable/subscription.ts:187",
+    "packages/chat/src/core/resumable/terminal.ts:217",
+    "packages/chat/src/core/resumable/reconcile.ts:59",
+    "packages/chat/src/core/resumable/ceiling.ts:65",
+    "packages/chat/src/core/resumable/missing.ts:29",
+    "packages/chat/src/core/resumable/failure.ts:120",
+    "packages/chat/src/core/resumable/frames.ts:35",
+    "packages/chat/src/core/resumable/mount.ts:27"
+   ],
+   "body": [
+    "ResumableRun.reconnectAttempt ◀━ packages/chat/src/core/resumable",
+    "also changed outside: submission, reconnectTimeout, stream, stopForegroundReattach, pendingActionRetry, replacementHandoff, identityConfirmed, editPrefixCleared, subscribedEpoch, runEndPublished",
+    "kept: editPrefixFirstPartFolded, prefixStateGenerationId"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/chat/src/core/resumable/run.ts#ResumableRun.reconnectTimeout",
+   "title": "`ResumableRun.reconnectTimeout` is changed outside `ResumableRun`: 1 file in 1 module",
+   "at": "packages/chat/src/core/resumable/run.ts:40",
+   "notes": [
+    "packages/chat/src/core/resumable/subscription.ts:120"
+   ],
+   "body": [
+    "ResumableRun.reconnectTimeout ◀━ packages/chat/src/core/resumable",
+    "also changed outside: submission, stream, reconnectAttempt, stopForegroundReattach, pendingActionRetry, replacementHandoff, identityConfirmed, editPrefixCleared, subscribedEpoch, runEndPublished",
+    "kept: editPrefixFirstPartFolded, prefixStateGenerationId"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/chat/src/core/resumable/run.ts#ResumableRun.replacementHandoff",
+   "title": "`ResumableRun.replacementHandoff` is changed outside `ResumableRun`: 3 files in 1 module",
+   "at": "packages/chat/src/core/resumable/run.ts:46",
+   "notes": [
+    "packages/chat/src/core/resumable/terminal.ts:185",
+    "packages/chat/src/core/resumable/outcomes.ts:243",
+    "packages/chat/src/core/resumable/mount.ts:277"
+   ],
+   "body": [
+    "ResumableRun.replacementHandoff ◀━ packages/chat/src/core/resumable",
+    "also changed outside: submission, reconnectTimeout, stream, reconnectAttempt, stopForegroundReattach, pendingActionRetry, identityConfirmed, editPrefixCleared, subscribedEpoch, runEndPublished",
+    "kept: editPrefixFirstPartFolded, prefixStateGenerationId"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/chat/src/core/resumable/run.ts#ResumableRun.runEndPublished",
+   "title": "`ResumableRun.runEndPublished` is changed outside `ResumableRun`: 1 file in 1 module",
+   "at": "packages/chat/src/core/resumable/run.ts:78",
+   "notes": [
+    "packages/chat/src/core/resumable/mount.ts:214"
+   ],
+   "body": [
+    "ResumableRun.runEndPublished ◀━ packages/chat/src/core/resumable",
+    "also changed outside: submission, reconnectTimeout, stream, reconnectAttempt, stopForegroundReattach, pendingActionRetry, replacementHandoff, identityConfirmed, editPrefixCleared, subscribedEpoch",
+    "kept: editPrefixFirstPartFolded, prefixStateGenerationId"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/chat/src/core/resumable/run.ts#ResumableRun.stopForegroundReattach",
+   "title": "`ResumableRun.stopForegroundReattach` is changed outside `ResumableRun`: 2 files in 1 module",
+   "at": "packages/chat/src/core/resumable/run.ts:38",
+   "notes": [
+    "packages/chat/src/core/resumable/subscription.ts:265",
+    "packages/chat/src/core/resumable/mount.ts:22"
+   ],
+   "body": [
+    "ResumableRun.stopForegroundReattach ◀━ packages/chat/src/core/resumable",
+    "also changed outside: submission, reconnectTimeout, stream, reconnectAttempt, pendingActionRetry, replacementHandoff, identityConfirmed, editPrefixCleared, subscribedEpoch, runEndPublished",
+    "kept: editPrefixFirstPartFolded, prefixStateGenerationId"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/chat/src/core/resumable/run.ts#ResumableRun.stream",
+   "title": "`ResumableRun.stream` is changed outside `ResumableRun`: 2 files in 1 module",
+   "at": "packages/chat/src/core/resumable/run.ts:35",
+   "notes": [
+    "packages/chat/src/core/resumable/subscription.ts:153",
+    "packages/chat/src/core/resumable/mount.ts:25"
+   ],
+   "body": [
+    "ResumableRun.stream ◀━ packages/chat/src/core/resumable",
+    "also changed outside: submission, reconnectTimeout, reconnectAttempt, stopForegroundReattach, pendingActionRetry, replacementHandoff, identityConfirmed, editPrefixCleared, subscribedEpoch, runEndPublished",
+    "kept: editPrefixFirstPartFolded, prefixStateGenerationId"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/chat/src/core/resumable/run.ts#ResumableRun.submission",
+   "title": "`ResumableRun.submission` is changed outside `ResumableRun`: 4 files in 1 module",
+   "at": "packages/chat/src/core/resumable/run.ts:43",
+   "notes": [
+    "packages/chat/src/core/resumable/subscription.ts:93",
+    "packages/chat/src/core/resumable/terminal.ts:218",
+    "packages/chat/src/core/resumable/outcomes.ts:129",
+    "packages/chat/src/core/resumable/mount.ts:28"
+   ],
+   "body": [
+    "ResumableRun.submission ◀━ packages/chat/src/core/resumable",
+    "also changed outside: reconnectTimeout, stream, reconnectAttempt, stopForegroundReattach, pendingActionRetry, replacementHandoff, identityConfirmed, editPrefixCleared, subscribedEpoch, runEndPublished",
+    "kept: editPrefixFirstPartFolded, prefixStateGenerationId"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/chat/src/core/resumable/run.ts#ResumableRun.subscribedEpoch",
+   "title": "`ResumableRun.subscribedEpoch` is changed outside `ResumableRun`: 2 files in 1 module",
+   "at": "packages/chat/src/core/resumable/run.ts:75",
+   "notes": [
+    "packages/chat/src/core/resumable/attach.ts:28",
+    "packages/chat/src/core/resumable/mount.ts:216"
+   ],
+   "body": [
+    "ResumableRun.subscribedEpoch ◀━ packages/chat/src/core/resumable",
+    "also changed outside: submission, reconnectTimeout, stream, reconnectAttempt, stopForegroundReattach, pendingActionRetry, replacementHandoff, identityConfirmed, editPrefixCleared, runEndPublished",
+    "kept: editPrefixFirstPartFolded, prefixStateGenerationId"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/chat/src/core/resumable/subscription.ts#ResumableSubscription.finalReceived",
+   "title": "`ResumableSubscription.finalReceived` is changed outside `ResumableSubscription`: 2 files in 1 module",
+   "at": "packages/chat/src/core/resumable/subscription.ts:42",
+   "notes": [
+    "packages/chat/src/core/resumable/failure.ts:27",
+    "packages/chat/src/core/resumable/frames.ts:43"
+   ],
+   "body": [
+    "ResumableSubscription.finalReceived ◀━ packages/chat/src/core/resumable",
+    "also changed outside: retired, userMessage, textIndex",
+    "kept: submission, connection"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/chat/src/core/resumable/subscription.ts#ResumableSubscription.retired",
+   "title": "`ResumableSubscription.retired` is changed outside `ResumableSubscription`: 3 files in 1 module",
+   "at": "packages/chat/src/core/resumable/subscription.ts:49",
+   "notes": [
+    "packages/chat/src/core/resumable/ceiling.ts:165",
+    "packages/chat/src/core/resumable/missing.ts:171",
+    "packages/chat/src/core/resumable/attach.ts:110"
+   ],
+   "body": [
+    "ResumableSubscription.retired ◀━ packages/chat/src/core/resumable",
+    "also changed outside: finalReceived, userMessage, textIndex",
+    "kept: submission, connection"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/chat/src/core/resumable/subscription.ts#ResumableSubscription.textIndex",
+   "title": "`ResumableSubscription.textIndex` is changed outside `ResumableSubscription`: 1 file in 1 module",
+   "at": "packages/chat/src/core/resumable/subscription.ts:41",
+   "notes": [
+    "packages/chat/src/core/resumable/frames.ts:272"
+   ],
+   "body": [
+    "ResumableSubscription.textIndex ◀━ packages/chat/src/core/resumable",
+    "also changed outside: retired, finalReceived, userMessage",
+    "kept: submission, connection"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/chat/src/core/resumable/subscription.ts#ResumableSubscription.userMessage",
+   "title": "`ResumableSubscription.userMessage` is changed outside `ResumableSubscription`: 2 files in 1 module",
+   "at": "packages/chat/src/core/resumable/subscription.ts:40",
+   "notes": [
+    "packages/chat/src/core/resumable/sync.ts:50",
+    "packages/chat/src/core/resumable/frames.ts:132"
+   ],
+   "body": [
+    "ResumableSubscription.userMessage ◀━ packages/chat/src/core/resumable",
+    "also changed outside: retired, finalReceived, textIndex",
+    "kept: submission, connection"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "client/src/components/Chat/Messages/Content/Parts/OpenAIImageGen/OpenAIImageGen.tsx <-> client/src/components/Chat/Messages/Content/Parts/OpenAIImageGen/ProgressText.tsx <-> client/src/components/Chat/Messages/Content/Parts/OpenAIImageGen/index.ts",
+   "title": "3 files import each other",
+   "at": "client/src/components/Chat/Messages/Content/Parts/OpenAIImageGen/OpenAIImageGen.tsx",
+   "notes": [
+    "client/src/components/Chat/Messages/Content/Parts/OpenAIImageGen/OpenAIImageGen.tsx imports client/src/components/Chat/Messages/Content/Parts/OpenAIImageGen/index.ts",
+    "client/src/components/Chat/Messages/Content/Parts/OpenAIImageGen/index.ts imports client/src/components/Chat/Messages/Content/Parts/OpenAIImageGen/OpenAIImageGen.tsx"
+   ],
+   "body": [
+    "in the cycle: client/src/components/Chat/Messages/Content/Parts/OpenAIImageGen/OpenAIImageGen.tsx, client/src/components/Chat/Messages/Content/Parts/OpenAIImageGen/ProgressText.tsx, client/src/components/Chat/Messages/Content/Parts/OpenAIImageGen/index.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "client/src/components/Share/Message.tsx <-> client/src/components/Share/MultiMessage.tsx",
+   "title": "2 files import each other",
+   "at": "client/src/components/Share/Message.tsx",
+   "notes": [
+    "client/src/components/Share/Message.tsx imports client/src/components/Share/MultiMessage.tsx",
+    "client/src/components/Share/MultiMessage.tsx imports client/src/components/Share/Message.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "client/src/components/Chat/Messages/Content/ContentParts.tsx",
+   "title": "`client/src/components/Chat/Messages/Content/ContentParts.tsx` is long: it has 1614 lines, more than 1500",
+   "at": "client/src/components/Chat/Messages/Content/ContentParts.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "client/src/data-provider/mutations.ts",
+   "title": "`client/src/data-provider/mutations.ts` is long: it has 1759 lines, more than 1500",
+   "at": "client/src/data-provider/mutations.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/api/src/admin/config.ts",
+   "title": "`packages/api/src/admin/config.ts` is long: it has 4362 lines, more than 1500",
+   "at": "packages/api/src/admin/config.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/api/src/agents/background.ts",
+   "title": "`packages/api/src/agents/background.ts` is long: it has 2826 lines, more than 1500",
+   "at": "packages/api/src/agents/background.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/api/src/agents/handlers.ts",
+   "title": "`packages/api/src/agents/handlers.ts` is long: it has 6946 lines, more than 1500",
+   "at": "packages/api/src/agents/handlers.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/api/src/agents/initialize.ts",
+   "title": "`packages/api/src/agents/initialize.ts` is long: it has 2552 lines, more than 1500",
+   "at": "packages/api/src/agents/initialize.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/api/src/agents/run.ts",
+   "title": "`packages/api/src/agents/run.ts` is long: it has 2728 lines, more than 1500",
+   "at": "packages/api/src/agents/run.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/api/src/agents/subagentThreads.ts",
+   "title": "`packages/api/src/agents/subagentThreads.ts` is long: it has 4248 lines, more than 1500",
+   "at": "packages/api/src/agents/subagentThreads.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/api/src/auth/openid/session.ts",
+   "title": "`packages/api/src/auth/openid/session.ts` is long: it has 2037 lines, more than 1500",
+   "at": "packages/api/src/auth/openid/session.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/api/src/mcp/connection.ts",
+   "title": "`packages/api/src/mcp/connection.ts` is long: it has 3115 lines, more than 1500",
+   "at": "packages/api/src/mcp/connection.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/api/src/mcp/MCPConnectionFactory.ts",
+   "title": "`packages/api/src/mcp/MCPConnectionFactory.ts` is long: it has 2564 lines, more than 1500",
+   "at": "packages/api/src/mcp/MCPConnectionFactory.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/api/src/mcp/MCPManager.ts",
+   "title": "`packages/api/src/mcp/MCPManager.ts` is long: it has 2724 lines, more than 1500",
+   "at": "packages/api/src/mcp/MCPManager.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/api/src/mcp/oauth/handler.ts",
+   "title": "`packages/api/src/mcp/oauth/handler.ts` is long: it has 2285 lines, more than 1500",
+   "at": "packages/api/src/mcp/oauth/handler.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/api/src/mcp/oauth/tokens.ts",
+   "title": "`packages/api/src/mcp/oauth/tokens.ts` is long: it has 2019 lines, more than 1500",
+   "at": "packages/api/src/mcp/oauth/tokens.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/api/src/mcp/UserConnectionManager.ts",
+   "title": "`packages/api/src/mcp/UserConnectionManager.ts` is long: it has 1651 lines, more than 1500",
+   "at": "packages/api/src/mcp/UserConnectionManager.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/api/src/middleware/modelBoundContent.ts",
+   "title": "`packages/api/src/middleware/modelBoundContent.ts` is long: it has 3694 lines, more than 1500",
+   "at": "packages/api/src/middleware/modelBoundContent.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/api/src/protection/adapters/submissions.ts",
+   "title": "`packages/api/src/protection/adapters/submissions.ts` is long: it has 2158 lines, more than 1500",
+   "at": "packages/api/src/protection/adapters/submissions.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/api/src/schedules/service.ts",
+   "title": "`packages/api/src/schedules/service.ts` is long: it has 2340 lines, more than 1500",
+   "at": "packages/api/src/schedules/service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/api/src/skills/sync/github.ts",
+   "title": "`packages/api/src/skills/sync/github.ts` is long: it has 2108 lines, more than 1500",
+   "at": "packages/api/src/skills/sync/github.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/api/src/stream/GenerationJobManager.ts",
+   "title": "`packages/api/src/stream/GenerationJobManager.ts` is long: it has 9831 lines, more than 1500",
+   "at": "packages/api/src/stream/GenerationJobManager.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/api/src/stream/implementations/InMemoryJobStore.ts",
+   "title": "`packages/api/src/stream/implementations/InMemoryJobStore.ts` is long: it has 2949 lines, more than 1500",
+   "at": "packages/api/src/stream/implementations/InMemoryJobStore.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/api/src/stream/implementations/RedisEventTransport.ts",
+   "title": "`packages/api/src/stream/implementations/RedisEventTransport.ts` is long: it has 1872 lines, more than 1500",
+   "at": "packages/api/src/stream/implementations/RedisEventTransport.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/api/src/stream/implementations/RedisJobStore.ts",
+   "title": "`packages/api/src/stream/implementations/RedisJobStore.ts` is long: it has 5638 lines, more than 1500",
+   "at": "packages/api/src/stream/implementations/RedisJobStore.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/chat/src/components/messages/MessageNav.tsx",
+   "title": "`packages/chat/src/components/messages/MessageNav.tsx` is long: it has 1597 lines, more than 1500",
+   "at": "packages/chat/src/components/messages/MessageNav.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/chat/src/components/subagents/panel.tsx",
+   "title": "`packages/chat/src/components/subagents/panel.tsx` is long: it has 1822 lines, more than 1500",
+   "at": "packages/chat/src/components/subagents/panel.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/chat/src/core/chat.ts",
+   "title": "`packages/chat/src/core/chat.ts` is long: it has 2558 lines, more than 1500",
+   "at": "packages/chat/src/core/chat.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/data-provider/src/config.ts",
+   "title": "`packages/data-provider/src/config.ts` is long: it has 2620 lines, more than 1500",
+   "at": "packages/data-provider/src/config.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/data-provider/src/data-service.ts",
+   "title": "`packages/data-provider/src/data-service.ts` is long: it has 1855 lines, more than 1500",
+   "at": "packages/data-provider/src/data-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/data-schemas/src/app/resolution.ts",
+   "title": "`packages/data-schemas/src/app/resolution.ts` is long: it has 2345 lines, more than 1500",
+   "at": "packages/data-schemas/src/app/resolution.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/data-schemas/src/methods/agent.ts",
+   "title": "`packages/data-schemas/src/methods/agent.ts` is long: it has 2481 lines, more than 1500",
+   "at": "packages/data-schemas/src/methods/agent.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/data-schemas/src/methods/conversation.ts",
+   "title": "`packages/data-schemas/src/methods/conversation.ts` is long: it has 4600 lines, more than 1500",
+   "at": "packages/data-schemas/src/methods/conversation.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/data-schemas/src/methods/file.ts",
+   "title": "`packages/data-schemas/src/methods/file.ts` is long: it has 1842 lines, more than 1500",
+   "at": "packages/data-schemas/src/methods/file.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/data-schemas/src/methods/mcpAuthority.ts",
+   "title": "`packages/data-schemas/src/methods/mcpAuthority.ts` is long: it has 1739 lines, more than 1500",
+   "at": "packages/data-schemas/src/methods/mcpAuthority.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/data-schemas/src/methods/message.ts",
+   "title": "`packages/data-schemas/src/methods/message.ts` is long: it has 4298 lines, more than 1500",
+   "at": "packages/data-schemas/src/methods/message.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/data-schemas/src/methods/queuedTurn.ts",
+   "title": "`packages/data-schemas/src/methods/queuedTurn.ts` is long: it has 3101 lines, more than 1500",
+   "at": "packages/data-schemas/src/methods/queuedTurn.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/data-schemas/src/methods/schedule.ts",
+   "title": "`packages/data-schemas/src/methods/schedule.ts` is long: it has 2159 lines, more than 1500",
+   "at": "packages/data-schemas/src/methods/schedule.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/data-schemas/src/methods/share.ts",
+   "title": "`packages/data-schemas/src/methods/share.ts` is long: it has 1523 lines, more than 1500",
+   "at": "packages/data-schemas/src/methods/share.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/data-schemas/src/methods/skill.ts",
+   "title": "`packages/data-schemas/src/methods/skill.ts` is long: it has 1876 lines, more than 1500",
+   "at": "packages/data-schemas/src/methods/skill.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "packages/data-schemas/src/methods/triggerDelivery.ts",
+   "title": "`packages/data-schemas/src/methods/triggerDelivery.ts` is long: it has 4769 lines, more than 1500",
+   "at": "packages/data-schemas/src/methods/triggerDelivery.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "client/src/components/Auth <-> client/src/components/Nav/SettingsTabs/Account <-> client/src/components/Nav/SettingsTabs/Account/TwoFactorPhases",
+   "title": "3 modules import each other; 2 imports go against the layers",
+   "at": "client/src/components/Auth/TwoFactorSetupScreen.tsx",
+   "notes": [
+    "upward import: client/src/components/Auth/TwoFactorSetupScreen.tsx -> client/src/components/Nav/SettingsTabs/Account/TwoFactorPhases/index.ts",
+    "upward import: client/src/components/Auth/TwoFactorSetupScreen.tsx -> client/src/components/Nav/SettingsTabs/Account/errors.ts"
+   ],
+   "body": [
+    "layers, lowest first: client/src/components/Auth ◀ client/src/components/Nav/SettingsTabs/Account ◀ client/src/components/Nav/SettingsTabs/Account/TwoFactorPhases"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "client/src/Providers <-> client/src/components/Agents <-> client/src/components/Appearance <-> client/src/components/Artifacts <-> client/src/components/Audio <-> client/src/components/Balance <-> client/src/components/Bookmarks <-> client/src/components/Channels <-> client/src/components/Chat <-> client/src/components/Chat/Input <-> client/src/components/Chat/Input/Composer <-> client/src/components/Chat/Input/Files <-> client/src/components/Chat/Input/TokenUsage <-> client/src/components/Chat/Menus <-> client/src/components/Chat/Menus/Endpoints <-> client/src/components/Chat/Menus/Endpoints/components <-> client/src/components/Chat/Messages <-> client/src/components/Chat/Messages/Content <-> client/src/components/Chat/Messages/Content/Parts <-> client/src/components/Chat/Messages/Content/ToolOutput <-> client/src/components/Chat/PullRequest <-> client/src/components/Chat/Side <-> client/src/components/Chat/Subagents <-> client/src/components/Chat/approval <-> client/src/components/Conversations <-> client/src/components/Conversations/ConvoOptions <-> client/src/components/Endpoints <-> client/src/components/Input/SetKeyDialog <-> client/src/components/Lia <-> client/src/components/MCP <-> client/src/components/MCPUIResource <-> client/src/components/Messages/Content <-> client/src/components/Messages/Content/Error <-> client/src/components/Messages/Content/Mermaid <-> client/src/components/Nav <-> client/src/components/Nav/ExportConversation <-> client/src/components/Nav/Favorites <-> client/src/components/Nav/SettingsTabs/Data <-> client/src/components/Nav/SettingsTabs/ProviderKeys <-> client/src/components/Plugins/Store <-> client/src/components/Projects <-> client/src/components/Prompts/dialogs <-> client/src/components/Prompts/display <-> client/src/components/Prompts/editor <-> client/src/components/Prompts/fields <-> client/src/components/Prompts/forms <-> client/src/components/Prompts/lists <-> client/src/components/Prompts/utils <-> client/src/components/Share <-> client/src/components/SharePoint <-> client/src/components/Sharing <-> client/src/components/Sharing/PeoplePicker <-> client/src/components/SidePanel <-> client/src/components/SidePanel/Agents <-> client/src/components/SidePanel/Agents/Search <-> client/src/components/SidePanel/Agents/Tools <-> client/src/components/SidePanel/Builder <-> client/src/components/SidePanel/Parameters <-> client/src/components/Skills/dialogs <-> client/src/components/System <-> client/src/components/Tools <-> client/src/components/UnifiedSidebar <-> client/src/components/Variables <-> client/src/components/Web <-> client/src/components/ui <-> client/src/data-provider <-> client/src/data-provider/Endpoints <-> client/src/data-provider/Files <-> client/src/data-provider/Messages <-> client/src/data-provider/Projects <-> client/src/data-provider/PullRequest <-> client/src/data-provider/SSE <-> client/src/hooks <-> client/src/hooks/Agents <-> client/src/hooks/Artifacts <-> client/src/hooks/Assistants <-> client/src/hooks/Audio <-> client/src/hooks/Chat <-> client/src/hooks/Config <-> client/src/hooks/Conversations <-> client/src/hooks/Endpoint <-> client/src/hooks/Files <-> client/src/hooks/Input <-> client/src/hooks/MCP <-> client/src/hooks/Messages <-> client/src/hooks/Nav <-> client/src/hooks/Plugins <-> client/src/hooks/Prompts <-> client/src/hooks/SSE <-> client/src/hooks/Sharing <-> client/src/lib/rum <-> client/src/store <-> client/src/utils",
+   "title": "93 modules import each other; 138 imports go against the layers",
+   "at": "client/src/Providers/AgentPanelContext.tsx",
+   "notes": [
+    "upward import: client/src/Providers/AgentPanelContext.tsx -> client/src/components/MCP/mcpServerUtils.ts",
+    "upward import: client/src/Providers/AgentPanelContext.tsx -> client/src/hooks/Nav/useRevealChat.ts",
+    "upward import: client/src/Providers/ToolCallsMapContext.tsx -> client/src/hooks/Plugins/useToolCallsMap.ts",
+    "upward import: client/src/Providers/MessagePartsHostContext.tsx -> client/src/components/Chat/Messages/Content/ToolOutput/ToolIcon.tsx",
+    "upward import: client/src/Providers/FilesHostContext.tsx -> client/src/components/Endpoints/index.ts",
+    "upward import: client/src/Providers/MessagesHostContext.tsx -> client/src/components/Chat/Menus/Endpoints/shown.ts",
+    "upward import: client/src/Providers/SideChatHostContext.tsx -> client/src/components/Chat/Side/Surface.tsx",
+    "upward import: client/src/Providers/ComposerHostContext.tsx -> client/src/hooks/Input/useComposerBindings.ts",
+    "upward import: client/src/Providers/ComposerHostContext.tsx -> client/src/components/Chat/Input/CommandList.tsx",
+    "upward import: client/src/Providers/ChatHostContext.tsx -> client/src/hooks/Chat/services.ts",
+    "upward import: client/src/components/Channels/Links.tsx -> client/src/components/SidePanel/Agents/DeleteChannelDialog.tsx",
+    "upward import: client/src/components/Chat/Input/Composer/Catalog.tsx -> client/src/components/SidePanel/Agents/Tools/MarketplaceCatalog.tsx"
+   ],
+   "body": [
+    "layers, lowest first: client/src/utils ◀ client/src/components/Prompts/utils ◀ client/src/data-provider/Messages ◀ client/src/hooks ◀ client/src/components/Balance ◀ client/src/components/Input/SetKeyDialog ◀ client/src/components/Nav/ExportConversation ◀ client/src/components/Plugins/Store ◀ client/src/components/SharePoint ◀ client/src/components/Sharing/PeoplePicker ◀ client/src/components/Variables ◀ client/src/data-provider ◀ client/src/components/Chat/Subagents ◀ client/src/components/SidePanel/Agents/Search ◀ client/src/components/Skills/dialogs ◀ client/src/components/Tools ◀ client/src/hooks/Endpoint ◀ client/src/lib/rum ◀ client/src/Providers ◀ client/src/components/Bookmarks ◀ client/src/components/Prompts/fields ◀ client/src/store ◀ client/src/components/Appearance ◀ client/src/components/Audio ◀ client/src/components/Chat/Input/Files ◀ client/src/components/Lia ◀ client/src/data-provider/Endpoints ◀ client/src/components/Endpoints ◀ client/src/components/Chat/Messages ◀ client/src/components/Nav/SettingsTabs/ProviderKeys ◀ client/src/data-provider/Files ◀ client/src/data-provider/Projects ◀ client/src/data-provider/PullRequest ◀ client/src/components/Chat/PullRequest ◀ client/src/data-provider/SSE ◀ client/src/hooks/MCP ◀ client/src/hooks/Plugins ◀ client/src/hooks/Prompts ◀ client/src/hooks/Nav ◀ client/src/components/SidePanel ◀ client/src/components/SidePanel/Parameters ◀ client/src/components/ui ◀ client/src/components/Chat/Menus/Endpoints/components ◀ client/src/components/MCP ◀ client/src/components/Sharing ◀ client/src/hooks/Agents ◀ client/src/hooks/Files ◀ client/src/hooks/Input ◀ client/src/hooks/Conversations ◀ client/src/components/Nav/SettingsTabs/Data ◀ client/src/components/MCPUIResource ◀ client/src/components/Web ◀ client/src/components/Chat/Messages/Content/ToolOutput ◀ client/src/components/Prompts/display ◀ client/src/hooks/Chat ◀ client/src/components/Chat/Input/TokenUsage ◀ client/src/components/Messages/Content/Error ◀ client/src/hooks/SSE ◀ client/src/hooks/Config ◀ client/src/components/System ◀ client/src/hooks/Messages ◀ client/src/components/Conversations/ConvoOptions ◀ client/src/components/Chat/Messages/Content ◀ client/src/components/Prompts/editor ◀ client/src/hooks/Sharing ◀ client/src/components/Chat/Menus ◀ client/src/components/Agents ◀ client/src/components/Chat/Messages/Content/Parts ◀ client/src/components/Messages/Content/Mermaid ◀ client/src/components/Prompts/dialogs ◀ client/src/components/Prompts/lists ◀ client/src/components/Prompts/forms ◀ client/src/components/Channels ◀ client/src/components/Chat/Input/Composer ◀ client/src/components/Nav/Favorites ◀ client/src/hooks/Artifacts ◀ client/src/components/Artifacts ◀ client/src/components/Conversations ◀ client/src/components/Projects ◀ client/src/components/SidePanel/Agents ◀ client/src/components/SidePanel/Builder ◀ client/src/components/SidePanel/Agents/Tools ◀ client/src/components/Chat ◀ client/src/components/Share ◀ client/src/components/Messages/Content ◀ client/src/hooks/Audio ◀ client/src/hooks/Assistants ◀ client/src/components/Chat/approval ◀ client/src/components/Chat/Input ◀ client/src/components/Nav ◀ client/src/components/UnifiedSidebar ◀ client/src/components/Chat/Side ◀ client/src/components/Chat/Menus/Endpoints"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/api/src/acl <-> packages/api/src/actions <-> packages/api/src/admin <-> packages/api/src/agents <-> packages/api/src/agents/activityLabels <-> packages/api/src/agents/authority <-> packages/api/src/agents/checkpoints <-> packages/api/src/agents/files <-> packages/api/src/agents/hitl <-> packages/api/src/agents/instructions <-> packages/api/src/agents/triggers <-> packages/api/src/app <-> packages/api/src/auth <-> packages/api/src/cache <-> packages/api/src/cdn <-> packages/api/src/cluster <-> packages/api/src/code <-> packages/api/src/conversations <-> packages/api/src/endpoints <-> packages/api/src/endpoints/anthropic <-> packages/api/src/endpoints/bedrock <-> packages/api/src/endpoints/config <-> packages/api/src/endpoints/custom <-> packages/api/src/endpoints/google <-> packages/api/src/endpoints/openai <-> packages/api/src/files <-> packages/api/src/files/code <-> packages/api/src/files/documents <-> packages/api/src/files/encode <-> packages/api/src/files/provision <-> packages/api/src/files/upload <-> packages/api/src/flow <-> packages/api/src/langfuse <-> packages/api/src/mcp <-> packages/api/src/mcp/oauth <-> packages/api/src/mcp/registry <-> packages/api/src/memory <-> packages/api/src/messages <-> packages/api/src/middleware <-> packages/api/src/modelSpecs <-> packages/api/src/oauth <-> packages/api/src/projects <-> packages/api/src/prompts <-> packages/api/src/protection <-> packages/api/src/protection/adapters <-> packages/api/src/pulls <-> packages/api/src/schedules <-> packages/api/src/schedules/authorization <-> packages/api/src/skills <-> packages/api/src/storage <-> packages/api/src/storage/s3 <-> packages/api/src/stream <-> packages/api/src/telemetry <-> packages/api/src/tools <-> packages/api/src/user <-> packages/api/src/utils",
+   "title": "56 modules import each other; 104 imports go against the layers",
+   "at": "packages/api/src/agents/compaction.ts",
+   "notes": [
+    "upward import: packages/api/src/agents/compaction.ts -> packages/api/src/conversations/announce.ts",
+    "upward import: packages/api/src/agents/authority/context.ts -> packages/api/src/schedules/trigger.ts",
+    "upward import: packages/api/src/agents/hitl/protection.ts -> packages/api/src/agents/files/delivery.ts",
+    "upward import: packages/api/src/agents/instructions/linked.ts -> packages/api/src/prompts/protection.ts",
+    "upward import: packages/api/src/app/rebinding.ts -> packages/api/src/mcp/registry/binding.ts",
+    "upward import: packages/api/src/app/invalidation.ts -> packages/api/src/cache/redisUtils.ts",
+    "upward import: packages/api/src/app/checks.ts -> packages/api/src/auth/hashing.ts",
+    "upward import: packages/api/src/app/runtime.ts -> packages/api/src/telemetry/digest.ts",
+    "upward import: packages/api/src/app/migrations.ts -> packages/api/src/prompts/migration.ts",
+    "upward import: packages/api/src/auth/openidRoleSync.ts -> packages/api/src/admin/audit.ts",
+    "upward import: packages/api/src/cdn/cloudfront-cookies.ts -> packages/api/src/storage/s3/s3Config.ts",
+    "upward import: packages/api/src/code/environments.ts -> packages/api/src/acl/accessControlService.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/api/src/utils ◀ packages/api/src/endpoints/bedrock ◀ packages/api/src/endpoints/google ◀ packages/api/src/protection/adapters ◀ packages/api/src/protection ◀ packages/api/src/middleware ◀ packages/api/src/actions ◀ packages/api/src/memory ◀ packages/api/src/app ◀ packages/api/src/cache ◀ packages/api/src/cluster ◀ packages/api/src/flow ◀ packages/api/src/messages ◀ packages/api/src/modelSpecs ◀ packages/api/src/telemetry ◀ packages/api/src/mcp ◀ packages/api/src/langfuse ◀ packages/api/src/auth ◀ packages/api/src/endpoints/anthropic ◀ packages/api/src/oauth ◀ packages/api/src/pulls ◀ packages/api/src/storage ◀ packages/api/src/files ◀ packages/api/src/endpoints/openai ◀ packages/api/src/files/code ◀ packages/api/src/mcp/oauth ◀ packages/api/src/mcp/registry ◀ packages/api/src/code ◀ packages/api/src/tools ◀ packages/api/src/endpoints/custom ◀ packages/api/src/stream ◀ packages/api/src/agents/checkpoints ◀ packages/api/src/agents/triggers ◀ packages/api/src/user ◀ packages/api/src/projects ◀ packages/api/src/admin ◀ packages/api/src/acl ◀ packages/api/src/endpoints ◀ packages/api/src/endpoints/config ◀ packages/api/src/agents/authority ◀ packages/api/src/files/encode ◀ packages/api/src/skills ◀ packages/api/src/agents/instructions ◀ packages/api/src/prompts ◀ packages/api/src/agents/hitl ◀ packages/api/src/schedules/authorization ◀ packages/api/src/agents ◀ packages/api/src/conversations ◀ packages/api/src/cdn ◀ packages/api/src/storage/s3 ◀ packages/api/src/files/documents ◀ packages/api/src/files/upload ◀ packages/api/src/files/provision ◀ packages/api/src/agents/files ◀ packages/api/src/schedules ◀ packages/api/src/agents/activityLabels"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/chat/src/components/messages <-> packages/chat/src/components/parts",
+   "title": "2 modules import each other; 4 imports go against the layers",
+   "at": "packages/chat/src/components/parts/SteerPart.tsx",
+   "notes": [
+    "upward import: packages/chat/src/components/parts/SteerPart.tsx -> packages/chat/src/components/messages/MessageTimestamp.tsx",
+    "upward import: packages/chat/src/components/parts/SteerPart.tsx -> packages/chat/src/components/messages/Files.tsx",
+    "upward import: packages/chat/src/components/parts/ProgressText.tsx -> packages/chat/src/components/messages/duration.ts",
+    "upward import: packages/chat/src/components/parts/ProgressText.tsx -> packages/chat/src/components/messages/Elapsed.tsx"
+   ],
+   "body": [
+    "layers, lowest first: packages/chat/src/components/parts ◀ packages/chat/src/components/messages"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/chat/src/react/chat <-> packages/chat/src/react/messages <-> packages/chat/src/react/stream <-> packages/chat/src/react/stream/resume <-> packages/chat/src/react/subagents",
+   "title": "5 modules import each other; 2 imports go against the layers",
+   "at": "packages/chat/src/react/chat/session.tsx",
+   "notes": [
+    "upward import: packages/chat/src/react/chat/session.tsx -> packages/chat/src/react/stream/resume/load.ts",
+    "upward import: packages/chat/src/react/stream/step.ts -> packages/chat/src/react/subagents/state.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/chat/src/react/stream ◀ packages/chat/src/react/chat ◀ packages/chat/src/react/stream/resume ◀ packages/chat/src/react/messages ◀ packages/chat/src/react/subagents"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/data-schemas/src/config <-> packages/data-schemas/src/models/plugins <-> packages/data-schemas/src/tenant <-> packages/data-schemas/src/utils",
+   "title": "4 modules import each other; 3 imports go against the layers",
+   "at": "packages/data-schemas/src/config/parsers.ts",
+   "notes": [
+    "upward import: packages/data-schemas/src/config/parsers.ts -> packages/data-schemas/src/utils/object-traverse.ts",
+    "upward import: packages/data-schemas/src/models/plugins/tenantIsolation.ts -> packages/data-schemas/src/tenant/policy.ts",
+    "upward import: packages/data-schemas/src/utils/tenantBulkWrite.ts -> packages/data-schemas/src/tenant/policy.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/data-schemas/src/config ◀ packages/data-schemas/src/utils ◀ packages/data-schemas/src/models/plugins ◀ packages/data-schemas/src/tenant"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/data-schemas/src/migrations <-> packages/data-schemas/src/models",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/data-schemas/src/migrations/tenantIndexes.ts",
+   "notes": [
+    "upward import: packages/data-schemas/src/migrations/tenantIndexes.ts -> packages/data-schemas/src/models/mcpName.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/data-schemas/src/migrations ◀ packages/data-schemas/src/models"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "client/src/components/Prompts/dialogs/PreviewPrompt.tsx#PreviewPrompt.chatIndex",
+   "title": "`chatIndex` passes through 3 components that never use it",
+   "at": "client/src/components/Prompts/dialogs/PreviewPrompt.tsx:32",
+   "notes": [
+    "client/src/components/Prompts/dialogs/PreviewPrompt.tsx:32: PreviewPrompt only hands `chatIndex` down",
+    "client/src/components/Prompts/display/PromptDetails.tsx:76: PromptDetails only hands `chatIndex` down",
+    "client/src/components/Prompts/display/PromptActions.tsx:38: PromptActions only hands `chatIndex` down"
+   ],
+   "body": [
+    "PreviewPrompt ━▶ PromptDetails ━▶ PromptActions ━▶ UsePromptButton"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "client/src/components/SidePanel/Agents/Tools/SkillsDialog.tsx#SkillsDialog.agentId",
+   "title": "`agentId` passes through 5 components that never use it",
+   "at": "client/src/components/SidePanel/Agents/Tools/SkillsDialog.tsx:302",
+   "notes": [
+    "client/src/components/SidePanel/Agents/Tools/SkillsDialog.tsx:302: SkillsDialog only hands `agentId` down",
+    "client/src/components/SidePanel/Agents/Tools/ItemDialog/ItemDialog.tsx:58: ItemDialog only hands `agentId` down",
+    "client/src/components/SidePanel/Agents/Tools/ItemDialog/ItemDialogBody.tsx:22: ItemDialogBody only hands `agentId` down",
+    "client/src/components/SidePanel/Agents/Tools/ItemDialog/sections/BuiltinSection.tsx:170: BuiltinSection only hands `agentId` down",
+    "client/src/components/SidePanel/Agents/Advanced/OrchestrationHub.tsx:29: OrchestrationHub only hands `currentAgentId` down"
+   ],
+   "body": [
+    "SkillsDialog ━▶ ItemDialog ━▶ ItemDialogBody ━▶ BuiltinSection ━▶ OrchestrationHub ━▶ AgentSubagents"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "packages/api/src/stream/SteeringLifecycle.ts",
+   "title": "`packages/api/src/stream/SteeringLifecycle.ts` has 13 functions that only pass their arguments on",
+   "at": "packages/api/src/stream/SteeringLifecycle.ts:138",
+   "notes": [
+    "packages/api/src/stream/SteeringLifecycle.ts:138: SteeringLifecycle.enqueueVersioned ━▶ this.store.enqueueSteerVersioned (packages/api/src/stream/interfaces/IJobStore.ts)",
+    "packages/api/src/stream/SteeringLifecycle.ts:147: SteeringLifecycle.enqueueWithReceipt ━▶ this.store.enqueueSteerWithReceipt (packages/api/src/stream/interfaces/IJobStore.ts)",
+    "packages/api/src/stream/SteeringLifecycle.ts:163: SteeringLifecycle.getReceipt ━▶ this.store.getSteerReceipt (packages/api/src/stream/interfaces/IJobStore.ts)",
+    "packages/api/src/stream/SteeringLifecycle.ts:169: SteeringLifecycle.drain ━▶ this.store.drainSteers (packages/api/src/stream/interfaces/IJobStore.ts)",
+    "packages/api/src/stream/SteeringLifecycle.ts:173: SteeringLifecycle.restoreClaimed ━▶ this.store.restoreClaimedSteers (packages/api/src/stream/interfaces/IJobStore.ts)",
+    "packages/api/src/stream/SteeringLifecycle.ts:181: SteeringLifecycle.admitTerminal ━▶ this.store.admitTerminalSteers (packages/api/src/stream/interfaces/IJobStore.ts)",
+    "packages/api/src/stream/SteeringLifecycle.ts:198: SteeringLifecycle.closeAndDrain ━▶ this.store.closeAndDrainSteers (packages/api/src/stream/interfaces/IJobStore.ts)",
+    "packages/api/src/stream/SteeringLifecycle.ts:203: SteeringLifecycle.peek ━▶ this.store.peekSteers (packages/api/src/stream/interfaces/IJobStore.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "client/src/components/Chat/Messages/Content",
+   "title": "`client/src/components/Chat/Messages/Content/` is wide: it holds 47 files and directories, more than 40",
+   "at": "client/src/components/Chat/Messages/Content/ActivityPhaseGroup.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "client/src/components/SidePanel/Agents",
+   "title": "`client/src/components/SidePanel/Agents/` is wide: it holds 48 files and directories, more than 40",
+   "at": "client/src/components/SidePanel/Agents/ActionsInput.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "client/src/hooks",
+   "title": "`client/src/hooks/` is wide: it holds 52 files and directories, more than 40",
+   "at": "client/src/hooks/ApiErrorBoundaryContext.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "client/src/Providers",
+   "title": "`client/src/Providers/` is wide: it holds 47 files and directories, more than 40",
+   "at": "client/src/Providers/ActivePanelContext.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "client/src/utils",
+   "title": "`client/src/utils/` is wide: it holds 82 files and directories, more than 40",
+   "at": "client/src/utils/agentModelSelection.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/api/src",
+   "title": "`packages/api/src/` is wide: it holds 57 files and directories, more than 40",
+   "at": "packages/api/src/credentials.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/api/src/agents",
+   "title": "`packages/api/src/agents/` is wide: it holds 133 files and directories, more than 40",
+   "at": "packages/api/src/agents/activity.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/api/src/auth",
+   "title": "`packages/api/src/auth/` is wide: it holds 44 files and directories, more than 40",
+   "at": "packages/api/src/auth/agent.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/api/src/mcp",
+   "title": "`packages/api/src/mcp/` is wide: it holds 43 files and directories, more than 40",
+   "at": "packages/api/src/mcp/ConnectionsRepository.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/api/src/utils",
+   "title": "`packages/api/src/utils/` is wide: it holds 46 files and directories, more than 40",
+   "at": "packages/api/src/utils/author.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/chat/src/components/parts",
+   "title": "`packages/chat/src/components/parts/` is wide: it holds 43 files and directories, more than 40",
+   "at": "packages/chat/src/components/parts/ActionButton.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/client/src/components",
+   "title": "`packages/client/src/components/` is wide: it holds 66 files and directories, more than 40",
+   "at": "packages/client/src/components/Alert.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/client/src/svgs",
+   "title": "`packages/client/src/svgs/` is wide: it holds 90 files and directories, more than 40",
+   "at": "packages/client/src/svgs/AnthropicIcon.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/data-provider/src",
+   "title": "`packages/data-provider/src/` is wide: it holds 61 files and directories, more than 40",
+   "at": "packages/data-provider/src/accessPermissions.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/data-schemas/src/methods",
+   "title": "`packages/data-schemas/src/methods/` is wide: it holds 88 files and directories, more than 40",
+   "at": "packages/data-schemas/src/methods/accessRole.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/data-schemas/src/models",
+   "title": "`packages/data-schemas/src/models/` is wide: it holds 63 files and directories, more than 40",
+   "at": "packages/data-schemas/src/models/accessRole.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/data-schemas/src/schema",
+   "title": "`packages/data-schemas/src/schema/` is wide: it holds 56 files and directories, more than 40",
+   "at": "packages/data-schemas/src/schema/accessRole.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "packages/data-schemas/src/types",
+   "title": "`packages/data-schemas/src/types/` is wide: it holds 49 files and directories, more than 40",
+   "at": "packages/data-schemas/src/types/accessRole.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  }
+ ]
+}
