@@ -1,5 +1,13 @@
 # Changelog
 
+## Claude Code plugin 1.0.1
+
+- Runs `unknot@0.1.2`.
+
+## 0.1.2
+
+- `import-cycle`: a cycle that closes only through a barrel (`index.ts`) is marked, with the direct imports that remove it.
+
 ## Claude Code plugin 1.0.0
 
 - `/plugin install unknot --marketplace PatternVoid/unknot`: a Stop hook for every project and the skills `/unknot:untie`, `/unknot:check` and `/unknot:score`.

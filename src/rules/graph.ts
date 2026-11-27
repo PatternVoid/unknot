@@ -149,8 +149,19 @@ function shortestLoop(comp: string[], edges: Map<string, Set<string>>) {
   return best ?? comp;
 }
 
+function withoutBarrels(model: Model) {
+  const edges = new Map<string, Set<string>>();
+  for (const [from, targets] of model.imports) {
+    const direct = new Set<string>();
+    for (const to of targets) for (const home of model.barrels.get(from)?.get(to) ?? [to]) direct.add(home);
+    edges.set(from, direct);
+  }
+  return new Set(stronglyConnected([...model.files].sort(), edges).flat());
+}
+
 function importCycles(model: Model): Finding[] {
   const out: Finding[] = [];
+  const stillLooped = model.barrels.size ? withoutBarrels(model) : null;
   for (const comp of stronglyConnected([...model.files].sort(), model.imports)) {
     const inside = new Set(comp);
     const folders = new Map<string, Set<string>>();
@@ -163,13 +174,17 @@ function importCycles(model: Model): Finding[] {
     }
     if (stronglyConnected([...folders.keys()], folders).length) continue;
     const loop = shortestLoop(comp, model.imports);
+    const detours = stillLooped && !comp.some((f) => stillLooped.has(f)) ? comp.flatMap((from) => [...(model.barrels.get(from) ?? [])].filter(([barrel]) => inside.has(barrel)).map(([barrel, homes]) => `${from} imports ${barrel}: import ${homes.join(', ')} directly`)) : [];
     out.push({
       rule: 'import-cycle',
       key: comp.join(SEPARATOR),
       title: `${plural(comp.length, 'file', 'files')} import each other`,
       at: loop[0]!,
       notes: loop.map((f, i) => `${f} imports ${loop[(i + 1) % loop.length]}`),
-      body: comp.length > loop.length ? [`in the cycle: ${comp.slice(0, 7).join(', ')}${comp.length > 7 ? `, and ${comp.length - 7} more` : ''}`] : [],
+      body: [
+        ...(comp.length > loop.length ? [`in the cycle: ${comp.slice(0, 7).join(', ')}${comp.length > 7 ? `, and ${comp.length - 7} more` : ''}`] : []),
+        ...(detours.length ? ['closes only through a barrel, the cheap fix:', ...detours.slice(0, 8).map((d) => `  ${d}`), ...(detours.length > 8 ? [`  and ${detours.length - 8} more`] : [])] : []),
+      ],
     });
   }
   return out;

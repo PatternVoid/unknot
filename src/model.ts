@@ -15,6 +15,7 @@ export interface Model {
   root: string;
   files: Set<string>;
   imports: Map<string, Set<string>>;
+  barrels: Map<string, Map<string, string[]>>;
   classes: Map<string, ClassInfo>;
   fieldUses: Map<string, Map<string, Map<string, number>>>;
   classRefs: Map<string, Map<string, { file: string; line: number }>>;
@@ -48,7 +49,7 @@ export interface ComponentInfo {
 }
 
 export function emptyModel(root: string): Model {
-  return { root, files: new Set(), imports: new Map(), classes: new Map(), fieldUses: new Map(), classRefs: new Map(), forwards: new Map(), lines: new Map(), injections: [], forwardRefs: [], components: new Map() };
+  return { root, files: new Set(), imports: new Map(), barrels: new Map(), classes: new Map(), fieldUses: new Map(), classRefs: new Map(), forwards: new Map(), lines: new Map(), injections: [], forwardRefs: [], components: new Map() };
 }
 
 const hasModifier = (node: ts.Node, kind: ts.SyntaxKind) => !!ts.canHaveModifiers(node) && !!ts.getModifiers(node)?.some((m) => m.kind === kind);
@@ -232,6 +233,7 @@ function typeOnlyImport(node: ts.ImportDeclaration | ts.ExportDeclaration) {
   return !!named && ts.isNamedImports(named) && named.elements.length > 0 && named.elements.every((e) => e.isTypeOnly);
 }
 
+const BARREL = /^index\.[cm]?[jt]sx?$/;
 const GENERATED_HEADER = /@generated|do not edit|auto-?generated/i;
 const EVENT_ATTR = /^on[A-Z]/;
 const generated = (sf: ts.SourceFile) => (ts.getLeadingCommentRanges(sf.text, ts.getShebang(sf.text)?.length ?? 0) ?? []).some((c) => c.pos < 500 && GENERATED_HEADER.test(sf.text.slice(c.pos, c.end)));
@@ -496,5 +498,17 @@ export function collect(model: Model, program: ts.Program, accept: (file: string
 
     each(sf, visit);
     for (const imp of pending) if (imp.always || imp.bindings.some((b) => valueUsed.has(b))) edge(imp.target);
+    const behind = new Map<string, Set<string> | null>();
+    for (const imp of pending) {
+      if (!BARREL.test(path.basename(imp.target)) || !inScope.has(imp.target) || imp.target === sf.fileName) continue;
+      const used = imp.always ? imp.bindings : imp.bindings.filter((b) => valueUsed.has(b));
+      if (!imp.always && !used.length) continue;
+      const homes = used.map((b) => (b.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(b) : b).declarations?.[0]?.getSourceFile().fileName);
+      const direct = used.length > 0 && homes.every((h) => !!h && h !== imp.target && inScope.has(h));
+      const known = behind.get(imp.target);
+      if (!direct || known === null) behind.set(imp.target, null);
+      else behind.set(imp.target, new Set([...(known ?? []), ...(homes as string[])]));
+    }
+    for (const [barrel, homes] of behind) if (homes) bump(model.barrels, file, () => new Map<string, string[]>()).set(rel(barrel), [...homes].filter((h) => h !== sf.fileName).map(rel).sort());
   }
 }

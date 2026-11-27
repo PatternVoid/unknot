@@ -395,3 +395,21 @@ test('a dictionary with a few formatter functions is still data, not a long file
   const handlers = `export const handlers = {\n${Array.from({ length: 20 }, (_, i) => `  h${i}(a) {\n    return a + ${i};\n  },`).join('\n')}\n};\n`;
   assert.deepEqual(rulesOf(project({ '.unknot.json': '{ "rules": { "long-file": { "max": 30 } } }', 'handlers.js': handlers })), ['long-file handlers.js']);
 });
+
+test('a cycle that closes only through a barrel names the direct imports', () => {
+  const bodyOf = (dir: string) => (JSON.parse(unknot(dir, '--format', 'json').stdout).findings as Finding[]).filter((f) => f.rule === 'import-cycle').map((f) => f.body);
+  const barrel = project({
+    'tsconfig.json': TSCONFIG,
+    'src/cart/index.ts': "export { total } from './total';\nexport { price } from './price';\n",
+    'src/cart/total.ts': "import { price } from './index';\nexport const total = () => price() * 2;\n",
+    'src/cart/price.ts': 'export const price = () => 1;\n',
+  });
+  assert.deepEqual(bodyOf(barrel), [['closes only through a barrel, the cheap fix:', '  src/cart/total.ts imports src/cart/index.ts: import src/cart/price.ts directly']]);
+  const real = project({
+    'tsconfig.json': TSCONFIG,
+    'src/cart/index.ts': "export { total } from './total';\nexport { price } from './price';\n",
+    'src/cart/total.ts': "import { price } from './index';\nexport const total = () => price() * 2;\n",
+    'src/cart/price.ts': "import { total } from './index';\nexport const price = (): number => (total.length ? 1 : 2);\n",
+  });
+  assert.deepEqual(bodyOf(real), [['in the cycle: src/cart/index.ts, src/cart/price.ts, src/cart/total.ts']]);
+});
