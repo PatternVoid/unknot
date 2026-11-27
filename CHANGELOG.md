@@ -1,5 +1,9 @@
 # Changelog
 
+## Claude Code plugin 1.0.0
+
+- `/plugin install unknot --marketplace PatternVoid/unknot`: a Stop hook for every project and the skills `/unknot:untie`, `/unknot:check` and `/unknot:score`.
+
 ## 0.1.1
 
 - `long-file` counts lines of code exactly: blank lines, comments and JSDoc after a template literal are no longer counted. A dictionary with a few formatter functions and `export default { ... }` tables are data.

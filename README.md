@@ -17,6 +17,7 @@ Finds the structural knots no test and no file-level linter can see, grades the 
 <a href="#quick-start">Quick start</a> ·
 <a href="#the-leaderboard">Leaderboard</a> ·
 <a href="#the-rules">Rules</a> ·
+<a href="#claude-code">Claude Code plugin</a> ·
 <a href="#agents">Agents</a> ·
 <a href="#ci">CI</a> ·
 <a href="#configuration">Configuration</a>
@@ -36,7 +37,7 @@ An agent writes code that compiles and passes every test, and still ties the pro
 <tr><td width="220"><b>Whole-project analysis</b></td><td>Type-aware, built on the TypeScript compiler. Erased type imports, lazy <code>import()</code> and handler slots are understood, so what is reported is real.</td></tr>
 <tr><td width="220"><b>Zero configuration</b></td><td><code>npx unknot</code> and nothing else. Layers are read from the code. Monorepos, project references, path aliases and plain JavaScript work out of the box.</td></tr>
 <tr><td width="220"><b>A grade from A to F</b></td><td>One number for the structure of a codebase, on the same scale as <a href="#the-leaderboard">the leaderboard</a> of 104 popular AI repositories.</td></tr>
-<tr><td width="220"><b>Built for agents</b></td><td>A Claude Code Stop hook, <code>AGENTS.md</code> rules for Codex and Cursor, and a CI step. The agent gets the report and keeps working until the structure is clean.</td></tr>
+<tr><td width="220"><b>Built for agents</b></td><td>A <a href="#claude-code">Claude Code plugin</a> with a Stop hook and skills, <code>AGENTS.md</code> rules for Codex and Cursor, and a CI step. The agent gets the report and keeps working until the structure is clean.</td></tr>
 <tr><td width="220"><b>Fits an existing project</b></td><td>Today's knots are recorded as known debt. Only new ones fail.</td></tr>
 </table>
 
@@ -49,6 +50,8 @@ npx unknot            # report the knots
 npx unknot --score    # grade the project from A to F
 npx unknot init       # record today's debt and guard the code from now on
 ```
+
+In Claude Code, one command guards every project: `/plugin install unknot --marketplace PatternVoid/unknot`.
 
 `unknot init` does three things: writes today's knots to `.unknot.allow` as known debt, adds a Stop hook to Claude Code, and puts the rules into `AGENTS.md`. From that turn on the agent cannot finish with a new knot in the code.
 
@@ -149,7 +152,24 @@ npx unknot --all            # show the known debt too
 
 ### Claude Code
 
-`npx unknot init` adds this Stop hook to `.claude/settings.json`. The agent gets the report and keeps working until the structure is clean.
+Install the plugin once and every project is guarded:
+
+```text
+/plugin install unknot --marketplace PatternVoid/unknot
+```
+
+On older versions of Claude Code: `/plugin marketplace add PatternVoid/unknot`, then `/plugin install unknot@patternvoid`.
+
+| The plugin adds | What it does |
+|---|---|
+| Stop hook | After a turn that changed source files it runs `unknot`. With a new knot in the code Claude gets the report and keeps working until the structure is clean. |
+| `/unknot:untie` | The skill Claude follows to fix a finding from first principles: which layer is lower, what the outsider wants from the class, who owns the value. |
+| `/unknot:check` | Runs the report, with `--all` for the known debt. |
+| `/unknot:score` | Grades the codebase from A to F and names what drives the grade. |
+
+The hook runs only when source files changed, checks the nearest folder with a `.unknot.allow` or `.unknot.json` (the repository root otherwise), and skips a tree it has already passed. On the first run in a project it records today's knots in `.unknot.allow`, so only new ones stop a turn.
+
+To guard a single repository for the whole team instead, commit the hook with it: `npx unknot init` adds it to `.claude/settings.json`.
 
 ```json
 {
@@ -158,8 +178,6 @@ npx unknot --all            # show the known debt too
   }
 }
 ```
-
-The hook runs only when source files changed, checks the nearest folder with a `.unknot.allow` or `.unknot.json` (the repository root otherwise), and skips a tree it has already passed.
 
 ### Codex, Cursor and every other agent
 
