@@ -2,7 +2,6 @@
 name: score
 description: Grade the structure of a TypeScript or JavaScript codebase from A to F with unknot, in knots per 1000 files, and compare it with the public leaderboard of popular AI repositories. Use when asked how clean, tangled or well structured a codebase is, for an architecture score or grade, or for an unknot badge.
 argument-hint: "[dir]"
-allowed-tools: Bash(npx --yes unknot@0.1.1:*)
 ---
 
 # Grade the codebase

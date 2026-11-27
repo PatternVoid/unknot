@@ -2,7 +2,6 @@
 name: check
 description: Run unknot on the current project and report the structural knots (import cycles, tangled classes, leaked state, pass-through code, prop drilling). Use when asked to check the architecture or structure of a TypeScript or JavaScript project, to run unknot, or to see the known structural debt.
 argument-hint: "[dir] [--all] [--rule <id>]"
-allowed-tools: Bash(npx --yes unknot@0.1.1:*)
 ---
 
 # Check the structure
