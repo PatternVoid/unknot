@@ -52,13 +52,13 @@ ${ranked.map((r, i) => row(r, i + 1)).join('\n')}
 
 ## How it was measured
 
-- The list: GitHub search for TypeScript repositories under the topics ai, llm, agents, ai-agents, agent, mcp, claude, claude-code, openai and chatgpt, pushed since May 2026, not archived, not forks, the top ${records.length} by stars. The list is in [repos.json](repos.json).
+- The list: GitHub search for TypeScript repositories under the topics ai, llm, agents, ai-agents, agent, mcp, claude, claude-code, openai and chatgpt, pushed since May 2026, not archived, not forks, the top ${records.length} by stars. The list is in [bench/repos.json](bench/repos.json).
 - Each repository is cloned at the commit in the table and read with \`unknot --all --format json\`: default rules, default thresholds, no configuration file.
 - Weights: module cycle 5; import cycle, tangle, field leak, forwardRef 3; wide injection, shallow module, prop drilling 2; long file, wide directory 1.
 - A field leak counts once per class. The score divides by the number of files plus 300, so a handful of findings in a small project does not sink it.
 - Grades: A up to 18 knots per 1000 files, B up to 27, C up to 36, D up to 48, F above. Repositories under ${MIN_FILES} source files are scanned and left out of the ranking.
-- Every finding with its files and lines is in [results/](results).
-- Checked by hand: 95 findings from 8 of these repositories were verified line by line against the source by independent reviewers. Cycles, tangles, prop drilling, forwardRef and wide injection: 43 of 45 confirmed, none wrong. The sample and every verdict are in [audit/](audit).
+- Every finding with its files and lines is in [bench/results/](bench/results).
+- Checked by hand: 95 findings from 8 of these repositories were verified line by line against the source by independent reviewers. Cycles, tangles, prop drilling, forwardRef and wide injection: 43 of 45 confirmed, none wrong. The sample and every verdict are in [bench/audit/](bench/audit).
 
 Run it yourself:
 
@@ -74,4 +74,30 @@ npx unknot --score
 \`\`\`
 `;
 writeFileSync(resolve(here, '..', 'LEADERBOARD.md'), text);
+
+const badge = (grade) => `![${grade}](https://img.shields.io/badge/-${grade}-${{ A: 'brightgreen', B: 'green', C: 'yellow', D: 'orange', F: 'red' }[grade]})`;
+const shortHead = '| # | | Repository | Stars | Knots / 1000 files |\n|---|---|---|---|---|';
+const shortRow = (r, place) => `| ${place} | ${badge(r.graded.grade)} | [${r.repo}](https://github.com/${r.repo}) | ${stars(r.stars)} | ${r.graded.knots.toFixed(1)} |`;
+const best = ranked.slice(0, 10).map((r, i) => shortRow(r, i + 1)).join('\n');
+const worst = ranked.slice(-10).reverse().map((r, i) => shortRow(r, ranked.length - i)).join('\n');
+const block = `<!-- leaderboard:start -->
+**${ranked.length} of the most starred TypeScript repositories of the AI ecosystem**, ${totalFiles.toLocaleString('en-US')} source files, read by \`unknot\` with zero configuration on ${day}. Grades ${grades}.
+
+### The 10 cleanest
+
+${shortHead}
+${best}
+
+### The 10 knottiest
+
+${shortHead}
+${worst}
+
+**[See all ${ranked.length} repositories, every finding and how it was measured →](LEADERBOARD.md)**
+<!-- leaderboard:end -->`;
+const readmePath = resolve(here, '..', 'README.md');
+const readme = readFileSync(readmePath, 'utf8');
+const marked = /<!-- leaderboard:start -->[\s\S]*<!-- leaderboard:end -->/;
+if (!marked.test(readme)) throw new Error('README.md has no leaderboard markers');
+writeFileSync(readmePath, readme.replace(marked, () => block));
 console.log(`ranked ${ranked.length} of ${scanned.length} scanned (${records.length - scanned.length} failed), grades ${grades}`);

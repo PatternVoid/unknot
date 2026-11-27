@@ -1,16 +1,85 @@
 # unknot
 
-[![ci](https://github.com/PatternVoid/unknot/actions/workflows/ci.yml/badge.svg)](https://github.com/PatternVoid/unknot/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/unknot)](https://www.npmjs.com/package/unknot) [![unknot: A](https://img.shields.io/badge/unknot-A-brightgreen)](LEADERBOARD.md) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![ci](https://github.com/PatternVoid/unknot/actions/workflows/ci.yml/badge.svg)](https://github.com/PatternVoid/unknot/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/unknot)](https://www.npmjs.com/package/unknot) [![leaderboard](https://img.shields.io/badge/leaderboard-104_AI_repos_graded-blueviolet)](#the-leaderboard) [![unknot: A](https://img.shields.io/badge/unknot-A-brightgreen)](LEADERBOARD.md) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 **Your agent ties knots. unknot finds them and makes the agent untie them.**
 
-Agents write code that compiles, passes tests and still ties itself up: folders that import each other, services that reach into each other's state, wrappers that wrap nothing, props carried through five components. No test fails and no linter complains, because none of it lives in one file. `unknot` reads the whole project with the TypeScript compiler, builds the real dependency graph, and stops the agent the moment a new knot appears.
+`unknot` is an architecture linter for TypeScript and JavaScript projects written with AI agents. It reads the whole project through the TypeScript compiler, finds the structural knots that no test and no ordinary linter catches, grades the codebase from A to F, and plugs into Claude Code, Codex, Cursor and CI so the agent cannot finish a task with a new knot.
+
+- **Finds** folders that import each other, classes that reach into each other's state, wrappers that wrap nothing, props carried through components that never use them.
+- **Grades** any repository from A to F with one command, on the same scale as the leaderboard below.
+- **Guards** the code from now on: today's knots are recorded as known debt, only new ones fail.
 
 ```bash
-npx unknot init
+npx unknot --score   # grade your repository
+npx unknot init      # make your agent keep it clean
 ```
 
-One command: today's knots are recorded as known debt, Claude Code gets a Stop hook, your `AGENTS.md` gets the rules. From this turn on the agent cannot finish with a new knot in the code.
+[The leaderboard](#the-leaderboard) · [What a knot looks like](#what-a-knot-looks-like) · [The rules](#the-knots) · [Claude Code hook](#claude-code) · [CI](#ci)
+
+## The leaderboard
+
+How knotted is the code of the AI ecosystem? Same rules and thresholds for everyone, no configuration, every finding published.
+
+<!-- leaderboard:start -->
+**104 of the most starred TypeScript repositories of the AI ecosystem**, 425,772 source files, read by `unknot` with zero configuration on 2026-11-26. Grades A: 16 · B: 25 · C: 28 · D: 19 · F: 16.
+
+### The 10 cleanest
+
+| # | | Repository | Stars | Knots / 1000 files |
+|---|---|---|---|---|
+| 1 | ![A](https://img.shields.io/badge/-A-brightgreen) | [Egonex-AI/Understand-Anything](https://github.com/Egonex-AI/Understand-Anything) | 95k | 2.0 |
+| 2 | ![A](https://img.shields.io/badge/-A-brightgreen) | [thesysdev/openui](https://github.com/thesysdev/openui) | 16k | 7.2 |
+| 3 | ![A](https://img.shields.io/badge/-A-brightgreen) | [corsairdev/corsair](https://github.com/corsairdev/corsair) | 16k | 7.8 |
+| 4 | ![A](https://img.shields.io/badge/-A-brightgreen) | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | 129k | 8.5 |
+| 5 | ![A](https://img.shields.io/badge/-A-brightgreen) | [yamadashy/repomix](https://github.com/yamadashy/repomix) | 29k | 9.2 |
+| 6 | ![A](https://img.shields.io/badge/-A-brightgreen) | [millionco/react-doctor](https://github.com/millionco/react-doctor) | 15k | 10.7 |
+| 7 | ![A](https://img.shields.io/badge/-A-brightgreen) | [vercel/ai](https://github.com/vercel/ai) | 28k | 11.8 |
+| 8 | ![A](https://img.shields.io/badge/-A-brightgreen) | [ahmedkhaleel2004/gitdiagram](https://github.com/ahmedkhaleel2004/gitdiagram) | 19k | 13.6 |
+| 9 | ![A](https://img.shields.io/badge/-A-brightgreen) | [botpress/botpress](https://github.com/botpress/botpress) | 15k | 13.6 |
+| 10 | ![A](https://img.shields.io/badge/-A-brightgreen) | [openclaw/openclaw](https://github.com/openclaw/openclaw) | 395k | 13.7 |
+
+### The 10 knottiest
+
+| # | | Repository | Stars | Knots / 1000 files |
+|---|---|---|---|---|
+| 104 | ![F](https://img.shields.io/badge/-F-red) | [teambit/bit](https://github.com/teambit/bit) | 19k | 278.9 |
+| 103 | ![F](https://img.shields.io/badge/-F-red) | [siyuan-note/siyuan](https://github.com/siyuan-note/siyuan) | 47k | 140.9 |
+| 102 | ![F](https://img.shields.io/badge/-F-red) | [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) | 109k | 102.1 |
+| 101 | ![F](https://img.shields.io/badge/-F-red) | [eclipse-theia/theia](https://github.com/eclipse-theia/theia) | 22k | 85.9 |
+| 100 | ![F](https://img.shields.io/badge/-F-red) | [QwenLM/qwen-code](https://github.com/QwenLM/qwen-code) | 31k | 75.1 |
+| 99 | ![F](https://img.shields.io/badge/-F-red) | [OrchestratorInc/agent-orchestrator](https://github.com/OrchestratorInc/agent-orchestrator) | 15k | 69.3 |
+| 98 | ![F](https://img.shields.io/badge/-F-red) | [udecode/plate](https://github.com/udecode/plate) | 17k | 64.5 |
+| 97 | ![F](https://img.shields.io/badge/-F-red) | [novuhq/novu](https://github.com/novuhq/novu) | 40k | 64.4 |
+| 96 | ![F](https://img.shields.io/badge/-F-red) | [leon-ai/leon](https://github.com/leon-ai/leon) | 18k | 62.6 |
+| 95 | ![F](https://img.shields.io/badge/-F-red) | [getmaxun/maxun](https://github.com/getmaxun/maxun) | 19k | 61.1 |
+
+**[See all 104 repositories, every finding and how it was measured →](LEADERBOARD.md)**
+<!-- leaderboard:end -->
+
+### Where is yours
+
+```bash
+npx unknot --score
+```
+
+```text
+unknot score: B  24.6 knots per 1000 files (38 findings in 1808 files)
+```
+
+Put the grade in your README:
+
+```bash
+npx unknot --badge
+```
+
+```markdown
+[![unknot: B](https://img.shields.io/badge/unknot-B-green)](https://github.com/PatternVoid/unknot)
+```
+
+## What a knot looks like
+
+Agents write code that compiles, passes tests and still ties itself up. No test fails and no linter complains, because none of it lives in one file. `unknot` builds the real dependency graph of the project and names the exact files and lines, and which way the fix goes:
 
 ```text
 error[module-cycle]: 4 modules import each other; 2 imports go against the layers
@@ -31,27 +100,15 @@ error[prop-drilling]: `locale` passes through 3 components that never use it
 unknot: 549 files in 8.0s, 3 new (module-cycle 1, field-leak 1, prop-drilling 1), 0 allowed
 ```
 
-Every finding names the exact files and lines and says which way the fix goes. A cycle of fourteen folders becomes "remove these four imports".
+A cycle of fourteen folders becomes "remove these four imports".
 
-## How knotted is your codebase
-
-```bash
-npx unknot --score
-```
-
-```text
-unknot score: B  24.6 knots per 1000 files (38 findings in 1808 files)
-```
-
-A grade from A to F, measured the same way as **[the leaderboard](LEADERBOARD.md)**: the most starred TypeScript repositories of the AI ecosystem, ranked by the knots in their code. Put yours next to them:
+## Start
 
 ```bash
-npx unknot --badge
+npx unknot init
 ```
 
-```markdown
-[![unknot: B](https://img.shields.io/badge/unknot-B-green)](https://github.com/PatternVoid/unknot)
-```
+One command: today's knots are recorded as known debt, Claude Code gets a Stop hook, your `AGENTS.md` gets the rules. From this turn on the agent cannot finish with a new knot in the code.
 
 ## Zero configuration
 

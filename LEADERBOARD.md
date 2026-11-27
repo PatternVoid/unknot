@@ -161,13 +161,13 @@ Grades: A: 16 · B: 25 · C: 28 · D: 19 · F: 16
 
 ## How it was measured
 
-- The list: GitHub search for TypeScript repositories under the topics ai, llm, agents, ai-agents, agent, mcp, claude, claude-code, openai and chatgpt, pushed since May 2026, not archived, not forks, the top 125 by stars. The list is in [repos.json](repos.json).
+- The list: GitHub search for TypeScript repositories under the topics ai, llm, agents, ai-agents, agent, mcp, claude, claude-code, openai and chatgpt, pushed since May 2026, not archived, not forks, the top 125 by stars. The list is in [bench/repos.json](bench/repos.json).
 - Each repository is cloned at the commit in the table and read with `unknot --all --format json`: default rules, default thresholds, no configuration file.
 - Weights: module cycle 5; import cycle, tangle, field leak, forwardRef 3; wide injection, shallow module, prop drilling 2; long file, wide directory 1.
 - A field leak counts once per class. The score divides by the number of files plus 300, so a handful of findings in a small project does not sink it.
 - Grades: A up to 18 knots per 1000 files, B up to 27, C up to 36, D up to 48, F above. Repositories under 200 source files are scanned and left out of the ranking.
-- Every finding with its files and lines is in [results/](results).
-- Checked by hand: 95 findings from 8 of these repositories were verified line by line against the source by independent reviewers. Cycles, tangles, prop drilling, forwardRef and wide injection: 43 of 45 confirmed, none wrong. The sample and every verdict are in [audit/](audit).
+- Every finding with its files and lines is in [bench/results/](bench/results).
+- Checked by hand: 95 findings from 8 of these repositories were verified line by line against the source by independent reviewers. Cycles, tangles, prop drilling, forwardRef and wide injection: 43 of 45 confirmed, none wrong. The sample and every verdict are in [bench/audit/](bench/audit).
 
 Run it yourself:
 
