@@ -18,9 +18,15 @@ jobs:
       - run: npm ci
       - name: tag matches package version
         run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
-      - run: npm publish
+      - name: publish unless this version is already on npm
+        run: |
+          if npm view "unknot@${GITHUB_REF_NAME#v}" version >/dev/null 2>&1; then
+            echo "unknot@${GITHUB_REF_NAME#v} is already on npm"
+          else
+            npm publish
+          fi
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-      - run: gh release create "$GITHUB_REF_NAME" --generate-notes
+      - run: gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
