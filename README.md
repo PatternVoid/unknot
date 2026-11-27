@@ -23,7 +23,7 @@ Finds the structural knots no test and no file-level linter can see, grades the 
 </p>
 
 <p align="center">
-<img src="assets/terminal.svg" width="880" alt="unknot reports a module cycle, a field leak and prop drilling with exact files and lines, then grades the project B">
+<img src="https://raw.githubusercontent.com/PatternVoid/unknot/main/assets/terminal.svg" width="880" alt="unknot reports a module cycle, a field leak and prop drilling with exact files and lines, then grades the project B">
 </p>
 
 ## Why
