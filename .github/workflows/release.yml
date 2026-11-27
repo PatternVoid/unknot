@@ -15,18 +15,18 @@ jobs:
           node-version: 24
           registry-url: https://registry.npmjs.org
           cache: npm
+      - run: npm install -g npm@latest
       - run: npm ci
       - name: tag matches package version
         run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
-      - name: publish unless this version is already on npm
+      - name: stage the version on npm unless it is already published
         run: |
           if npm view "unknot@${GITHUB_REF_NAME#v}" version >/dev/null 2>&1; then
             echo "unknot@${GITHUB_REF_NAME#v} is already on npm"
           else
-            npm publish
+            npm stage publish .
+            echo "unknot@${GITHUB_REF_NAME#v} is staged: approve it on npmjs.com to publish" >> "$GITHUB_STEP_SUMMARY"
           fi
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       - run: gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
