@@ -5,9 +5,9 @@
  "created": "2026-05-11",
  "pushed": "2026-11-26",
  "desc": "The open-source Claude Motion & CapCut alternative. Turn a reference video into editable motion graphics with your brand kit. Export MP4s fo",
- "measuredAt": "2026-11-26T08:40:48.224Z",
+ "measuredAt": "2026-11-27T12:15:58.575Z",
  "commit": "40617226cb55546755fa6892ad9d87ca6330b777",
- "seconds": 10.3,
+ "seconds": 8.5,
  "files": 1758,
  "findings": [
   {
@@ -49,7 +49,7 @@
   {
    "rule": "long-file",
    "key": "desktop/src/main.ts",
-   "title": "`desktop/src/main.ts` is long: it has 2249 lines, more than 1500",
+   "title": "`desktop/src/main.ts` is long: it has 2220 lines, more than 1500",
    "at": "desktop/src/main.ts:1",
    "notes": [],
    "body": [],
@@ -57,17 +57,8 @@
   },
   {
    "rule": "long-file",
-   "key": "studio/src/motion/SoundStudioWorkspace.tsx",
-   "title": "`studio/src/motion/SoundStudioWorkspace.tsx` is long: it has 1508 lines, more than 1500",
-   "at": "studio/src/motion/SoundStudioWorkspace.tsx:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "studio/src/player/lib/clientCompositionCapture.ts",
-   "title": "`studio/src/player/lib/clientCompositionCapture.ts` is long: it has 2398 lines, more than 1500",
+   "title": "`studio/src/player/lib/clientCompositionCapture.ts` is long: it has 2375 lines, more than 1500",
    "at": "studio/src/player/lib/clientCompositionCapture.ts:1",
    "notes": [],
    "body": [],
@@ -76,7 +67,7 @@
   {
    "rule": "long-file",
    "key": "studio/src/scenario/AssetPoolPanel.tsx",
-   "title": "`studio/src/scenario/AssetPoolPanel.tsx` is long: it has 1832 lines, more than 1500",
+   "title": "`studio/src/scenario/AssetPoolPanel.tsx` is long: it has 1786 lines, more than 1500",
    "at": "studio/src/scenario/AssetPoolPanel.tsx:1",
    "notes": [],
    "body": [],
@@ -85,7 +76,7 @@
   {
    "rule": "long-file",
    "key": "studio/src/scenario/ScenarioWorkspace.tsx",
-   "title": "`studio/src/scenario/ScenarioWorkspace.tsx` is long: it has 1593 lines, more than 1500",
+   "title": "`studio/src/scenario/ScenarioWorkspace.tsx` is long: it has 1544 lines, more than 1500",
    "at": "studio/src/scenario/ScenarioWorkspace.tsx:1",
    "notes": [],
    "body": [],
@@ -132,18 +123,16 @@
   },
   {
    "rule": "prop-drilling",
-   "key": "studio/src/components/editor/propertyPanelFxRackChain.tsx#FxRackChain.onPreviewNode",
-   "title": "`onPreviewNode` passes through 5 components that never use it",
-   "at": "studio/src/components/editor/propertyPanelFxRackChain.tsx:188",
+   "key": "studio/src/components/editor/propertyPanelFxNodeRow.tsx#FxNodeRow.onPreview",
+   "title": "`onPreview` passes through 3 components that never use it",
+   "at": "studio/src/components/editor/propertyPanelFxNodeRow.tsx:348",
    "notes": [
-    "studio/src/components/editor/propertyPanelFxRackChain.tsx:188: FxRackChain only hands `onPreviewNode` down",
-    "studio/src/components/editor/propertyPanelFxPresetRun.tsx:125: FxPresetRun only hands `onPreviewNode` down",
     "studio/src/components/editor/propertyPanelFxNodeRow.tsx:348: FxNodeRow only hands `onPreview` down",
     "studio/src/components/editor/propertyPanelFxNodeOpenBody.tsx:238: FxNodeOpenBody only hands `onPreview` down",
     "studio/src/components/editor/propertyPanelFxNodeOpenBody.tsx:131: FxNodePrimaryKnob only hands `onPreview` down"
    ],
    "body": [
-    "FxRackChain ━▶ FxPresetRun ━▶ FxNodeRow ━▶ FxNodeOpenBody ━▶ FxNodePrimaryKnob ━▶ FxNodeParams"
+    "FxNodeRow ━▶ FxNodeOpenBody ━▶ FxNodePrimaryKnob ━▶ FxNodeParams"
    ],
    "status": "new"
   },
@@ -266,66 +255,6 @@
   },
   {
    "rule": "prop-drilling",
-   "key": "studio/src/components/EditorShell.tsx#EditorShell.handleTimelineBlockDrop",
-   "title": "`handleTimelineBlockDrop` passes through 3 components that never use it",
-   "at": "studio/src/components/EditorShell.tsx:218",
-   "notes": [
-    "studio/src/components/EditorShell.tsx:218: EditorShell only hands `handleTimelineBlockDrop` down",
-    "studio/src/components/EditorShell.tsx:361: EditorShellBody only hands `onBlockDrop` down",
-    "studio/src/components/nle/TimelinePane.tsx:137: TimelinePane only hands `onBlockDrop` down"
-   ],
-   "body": [
-    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ Timeline"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
-   "key": "studio/src/components/EditorShell.tsx#EditorShell.handleTimelineCompositionDrop",
-   "title": "`handleTimelineCompositionDrop` passes through 3 components that never use it",
-   "at": "studio/src/components/EditorShell.tsx:219",
-   "notes": [
-    "studio/src/components/EditorShell.tsx:219: EditorShell only hands `handleTimelineCompositionDrop` down",
-    "studio/src/components/EditorShell.tsx:362: EditorShellBody only hands `onCompositionDrop` down",
-    "studio/src/components/nle/TimelinePane.tsx:138: TimelinePane only hands `onCompositionDrop` down"
-   ],
-   "body": [
-    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ Timeline"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
-   "key": "studio/src/components/EditorShell.tsx#EditorShell.handleTimelineElementDelete",
-   "title": "`handleTimelineElementDelete` passes through 3 components that never use it",
-   "at": "studio/src/components/EditorShell.tsx:220",
-   "notes": [
-    "studio/src/components/EditorShell.tsx:220: EditorShell only hands `handleTimelineElementDelete` down",
-    "studio/src/components/EditorShell.tsx:363: EditorShellBody only hands `onDeleteElement` down",
-    "studio/src/components/nle/TimelinePane.tsx:135: TimelinePane only hands `onDeleteElement` down"
-   ],
-   "body": [
-    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ Timeline"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
-   "key": "studio/src/components/EditorShell.tsx#EditorShell.handleTimelineFileDrop",
-   "title": "`handleTimelineFileDrop` passes through 3 components that never use it",
-   "at": "studio/src/components/EditorShell.tsx:216",
-   "notes": [
-    "studio/src/components/EditorShell.tsx:216: EditorShell only hands `handleTimelineFileDrop` down",
-    "studio/src/components/EditorShell.tsx:359: EditorShellBody only hands `onFileDrop` down",
-    "studio/src/components/nle/TimelinePane.tsx:122: TimelinePane only hands `onFileDrop` down"
-   ],
-   "body": [
-    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ MotionTimelineMedia"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
    "key": "studio/src/components/EditorShell.tsx#EditorShell.onCopyClip",
    "title": "`onCopyClip` passes through 3 components that never use it",
    "at": "studio/src/components/EditorShell.tsx:221",
@@ -396,21 +325,6 @@
    ],
    "body": [
     "TimelineLanes ━▶ TimelineTrackHeader ━▶ PropertyGroupHeaderRow ━▶ PropertyGroupNavigation"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
-   "key": "studio/src/player/components/TimelineLanes.tsx#TimelineLanes.onToggleTrackHidden",
-   "title": "`onToggleTrackHidden` passes through 3 components that never use it",
-   "at": "studio/src/player/components/TimelineLanes.tsx:362",
-   "notes": [
-    "studio/src/player/components/TimelineLanes.tsx:362: TimelineLanes only hands `onToggleTrackHidden` down",
-    "studio/src/player/components/TimelineTrackHeader.tsx:333: TimelineTrackHeader only hands `onToggleTrackHidden` down",
-    "studio/src/player/components/TimelineTrackPlainHeader.tsx:124: PlainTrackHeader only hands `onToggleTrackHidden` down"
-   ],
-   "body": [
-    "TimelineLanes ━▶ TimelineTrackHeader ━▶ PlainTrackHeader ━▶ VisibilityButton"
    ],
    "status": "new"
   },

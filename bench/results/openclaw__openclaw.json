@@ -5,10 +5,10 @@
  "created": "2025-11-24",
  "pushed": "2026-11-26",
  "desc": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 ",
- "measuredAt": "2026-11-26T08:45:59.093Z",
+ "measuredAt": "2026-11-27T11:55:20.627Z",
  "commit": "4934b24699c0e2a96226aa881038eeafa38a35c6",
- "seconds": 577.8,
- "files": 31549,
+ "seconds": 599.8,
+ "files": 31517,
  "findings": [
   {
    "rule": "field-leak",
@@ -582,142 +582,6 @@
   },
   {
    "rule": "field-leak",
-   "key": "extensions/voice-call/src/manager.ts#CallManager.beforeCallEnd",
-   "title": "`CallManager.beforeCallEnd` is changed outside `CallManager`: 1 file in 1 module",
-   "at": "extensions/voice-call/src/manager.ts:160",
-   "notes": [
-    "extensions/voice-call/src/runtime.ts:399"
-   ],
-   "body": [
-    "CallManager.beforeCallEnd ◀━ extensions/voice-call/src",
-    "also changed outside: playRealtimeVoicemail, beforeCarrierPlayback, streamSessionIssuer",
-    "kept: onCallUpdated"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
-   "key": "extensions/voice-call/src/manager.ts#CallManager.beforeCarrierPlayback",
-   "title": "`CallManager.beforeCarrierPlayback` is changed outside `CallManager`: 1 file in 1 module",
-   "at": "extensions/voice-call/src/manager.ts:162",
-   "notes": [
-    "extensions/voice-call/src/runtime.ts:397"
-   ],
-   "body": [
-    "CallManager.beforeCarrierPlayback ◀━ extensions/voice-call/src",
-    "also changed outside: playRealtimeVoicemail, beforeCallEnd, streamSessionIssuer",
-    "kept: onCallUpdated"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
-   "key": "extensions/voice-call/src/manager.ts#CallManager.playRealtimeVoicemail",
-   "title": "`CallManager.playRealtimeVoicemail` is changed outside `CallManager`: 1 file in 1 module",
-   "at": "extensions/voice-call/src/manager.ts:161",
-   "notes": [
-    "extensions/voice-call/src/runtime.ts:395"
-   ],
-   "body": [
-    "CallManager.playRealtimeVoicemail ◀━ extensions/voice-call/src",
-    "also changed outside: beforeCarrierPlayback, beforeCallEnd, streamSessionIssuer",
-    "kept: onCallUpdated"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
-   "key": "extensions/voice-call/src/manager.ts#CallManager.streamSessionIssuer",
-   "title": "`CallManager.streamSessionIssuer` is changed outside `CallManager`: 1 file in 1 module",
-   "at": "extensions/voice-call/src/manager.ts:201",
-   "notes": [
-    "extensions/voice-call/src/runtime.ts:502"
-   ],
-   "body": [
-    "CallManager.streamSessionIssuer ◀━ extensions/voice-call/src",
-    "also changed outside: playRealtimeVoicemail, beforeCarrierPlayback, beforeCallEnd",
-    "kept: onCallUpdated"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
-   "key": "packages/agent-core/src/agent.ts#Agent.afterToolCall",
-   "title": "`Agent.afterToolCall` is changed outside `Agent`: 2 files in 2 modules",
-   "at": "packages/agent-core/src/agent.ts:156",
-   "notes": [
-    "src/agents/sessions/agent-session-base.ts:209",
-    "src/agents/embedded-agent-runner/run/message-tool-terminal.ts:126"
-   ],
-   "body": [
-    "Agent.afterToolCall ◀━ src/agents/sessions, src/agents/embedded-agent-runner/run",
-    "also changed outside: beforeToolCall, afterToolOutcome, transformContext, prepareNextTurn, convertToLlm, streamFn, transport, sessionId",
-    "kept: runtime, getApiKey, onPayload, onResponse, resolveDeferredTool, prepareNextTurnWithContext, thinkingBudgets, maxRetryDelayMs, toolExecution"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
-   "key": "packages/agent-core/src/agent.ts#Agent.afterToolOutcome",
-   "title": "`Agent.afterToolOutcome` is changed outside `Agent`: 1 file in 1 module",
-   "at": "packages/agent-core/src/agent.ts:157",
-   "notes": [
-    "src/agents/sessions/agent-session-base.ts:241"
-   ],
-   "body": [
-    "Agent.afterToolOutcome ◀━ src/agents/sessions",
-    "also changed outside: beforeToolCall, afterToolCall, transformContext, prepareNextTurn, convertToLlm, streamFn, transport, sessionId",
-    "kept: runtime, getApiKey, onPayload, onResponse, resolveDeferredTool, prepareNextTurnWithContext, thinkingBudgets, maxRetryDelayMs, toolExecution"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
-   "key": "packages/agent-core/src/agent.ts#Agent.beforeToolCall",
-   "title": "`Agent.beforeToolCall` is changed outside `Agent`: 1 file in 1 module",
-   "at": "packages/agent-core/src/agent.ts:154",
-   "notes": [
-    "src/agents/sessions/agent-session-base.ts:186"
-   ],
-   "body": [
-    "Agent.beforeToolCall ◀━ src/agents/sessions",
-    "also changed outside: afterToolCall, afterToolOutcome, transformContext, prepareNextTurn, convertToLlm, streamFn, transport, sessionId",
-    "kept: runtime, getApiKey, onPayload, onResponse, resolveDeferredTool, prepareNextTurnWithContext, thinkingBudgets, maxRetryDelayMs, toolExecution"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
-   "key": "packages/agent-core/src/agent.ts#Agent.convertToLlm",
-   "title": "`Agent.convertToLlm` is changed outside `Agent`: 1 file in 1 module",
-   "at": "packages/agent-core/src/agent.ts:147",
-   "notes": [
-    "src/agents/embedded-agent-runner/run/attempt-session-prepare.ts:429"
-   ],
-   "body": [
-    "Agent.convertToLlm ◀━ src/agents/embedded-agent-runner/run",
-    "also changed outside: beforeToolCall, afterToolCall, afterToolOutcome, transformContext, prepareNextTurn, streamFn, transport, sessionId",
-    "kept: runtime, getApiKey, onPayload, onResponse, resolveDeferredTool, prepareNextTurnWithContext, thinkingBudgets, maxRetryDelayMs, toolExecution"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
-   "key": "packages/agent-core/src/agent.ts#Agent.prepareNextTurn",
-   "title": "`Agent.prepareNextTurn` is changed outside `Agent`: 1 file in 1 module",
-   "at": "packages/agent-core/src/agent.ts:158",
-   "notes": [
-    "src/agents/embedded-agent-runner/run/attempt-permission-prompt.ts:206"
-   ],
-   "body": [
-    "Agent.prepareNextTurn ◀━ src/agents/embedded-agent-runner/run",
-    "also changed outside: beforeToolCall, afterToolCall, afterToolOutcome, transformContext, convertToLlm, streamFn, transport, sessionId",
-    "kept: runtime, getApiKey, onPayload, onResponse, resolveDeferredTool, prepareNextTurnWithContext, thinkingBudgets, maxRetryDelayMs, toolExecution"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
    "key": "packages/agent-core/src/agent.ts#Agent.sessionId",
    "title": "`Agent.sessionId` is changed outside `Agent`: 1 file in 1 module",
    "at": "packages/agent-core/src/agent.ts:166",
@@ -726,47 +590,8 @@
    ],
    "body": [
     "Agent.sessionId ◀━ src/worker",
-    "also changed outside: beforeToolCall, afterToolCall, afterToolOutcome, transformContext, prepareNextTurn, convertToLlm, streamFn, transport",
-    "kept: runtime, getApiKey, onPayload, onResponse, resolveDeferredTool, prepareNextTurnWithContext, thinkingBudgets, maxRetryDelayMs, toolExecution"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
-   "key": "packages/agent-core/src/agent.ts#Agent.streamFn",
-   "title": "`Agent.streamFn` is changed outside `Agent`: 10 files in 4 modules",
-   "at": "packages/agent-core/src/agent.ts:150",
-   "notes": [
-    "src/agents/embedded-agent-runner/run/attempt-stream-settle.ts:542",
-    "src/agents/embedded-agent-runner/run/attempt-stream.ts:141",
-    "src/agents/embedded-agent-runner/run/attempt-prompt-phase.ts:342",
-    "src/worker/embedded-agent.runtime.ts:411",
-    "src/agents/embedded-agent-runner/run/attempt-stream-custody.test-support.ts:114",
-    "src/auto-reply/reply/agent-runner.runreplyagent.compaction.cases.ts:226",
-    "scripts/perf/agent-stream-update-measure.ts:268",
-    "scripts/perf/inter-session-steering-measure.ts:177"
-   ],
-   "body": [
-    "Agent.streamFn ◀━ src/agents/embedded-agent-runner/run, src/worker, src/auto-reply/reply, scripts/perf",
-    "also changed outside: beforeToolCall, afterToolCall, afterToolOutcome, transformContext, prepareNextTurn, convertToLlm, transport, sessionId",
-    "kept: runtime, getApiKey, onPayload, onResponse, resolveDeferredTool, prepareNextTurnWithContext, thinkingBudgets, maxRetryDelayMs, toolExecution"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
-   "key": "packages/agent-core/src/agent.ts#Agent.transformContext",
-   "title": "`Agent.transformContext` is changed outside `Agent`: 3 files in 3 modules",
-   "at": "packages/agent-core/src/agent.ts:148",
-   "notes": [
-    "src/agents/embedded-agent-runner/tool-result-context-guard.ts:204",
-    "src/agents/embedded-agent-runner/run/attempt-setup.ts:313",
-    "src/auto-reply/reply/agent-runner.runreplyagent.compaction.cases.ts:219"
-   ],
-   "body": [
-    "Agent.transformContext ◀━ src/agents/embedded-agent-runner, src/agents/embedded-agent-runner/run, src/auto-reply/reply",
-    "also changed outside: beforeToolCall, afterToolCall, afterToolOutcome, prepareNextTurn, convertToLlm, streamFn, transport, sessionId",
-    "kept: runtime, getApiKey, onPayload, onResponse, resolveDeferredTool, prepareNextTurnWithContext, thinkingBudgets, maxRetryDelayMs, toolExecution"
+    "also changed outside: transport",
+    "kept: convertToLlm, transformContext, runtime, streamFn, getApiKey, onPayload, onResponse, beforeToolCall, resolveDeferredTool, afterToolCall, afterToolOutcome, prepareNextTurn, prepareNextTurnWithContext, thinkingBudgets, maxRetryDelayMs, toolExecution"
    ],
    "status": "new"
   },
@@ -780,8 +605,8 @@
    ],
    "body": [
     "Agent.transport ◀━ src/agents/embedded-agent-runner/run",
-    "also changed outside: beforeToolCall, afterToolCall, afterToolOutcome, transformContext, prepareNextTurn, convertToLlm, streamFn, sessionId",
-    "kept: runtime, getApiKey, onPayload, onResponse, resolveDeferredTool, prepareNextTurnWithContext, thinkingBudgets, maxRetryDelayMs, toolExecution"
+    "also changed outside: sessionId",
+    "kept: convertToLlm, transformContext, runtime, streamFn, getApiKey, onPayload, onResponse, beforeToolCall, resolveDeferredTool, afterToolCall, afterToolOutcome, prepareNextTurn, prepareNextTurnWithContext, thinkingBudgets, maxRetryDelayMs, toolExecution"
    ],
    "status": "new"
   },
@@ -1950,19 +1775,6 @@
   },
   {
    "rule": "field-leak",
-   "key": "src/cron/service.ts#CronService.stopAndDrain",
-   "title": "`CronService.stopAndDrain` is changed outside `CronService`: 1 file in 1 module",
-   "at": "src/cron/service.ts:33",
-   "notes": [
-    "src/gateway/server-cron.ts:875"
-   ],
-   "body": [
-    "CronService.stopAndDrain ◀━ src/gateway"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
    "key": "src/gateway/operator-admission.table.test-support.ts#AdmissionCase.claw",
    "title": "`AdmissionCase.claw` is changed outside `AdmissionCase`: 1 file in 1 module",
    "at": "src/gateway/operator-admission.table.test-support.ts:82",
@@ -2318,20 +2130,6 @@
   },
   {
    "rule": "field-leak",
-   "key": "src/tui/components/custom-editor.ts#CustomEditor.shouldSubmitAutocomplete",
-   "title": "`CustomEditor.shouldSubmitAutocomplete` is changed outside `CustomEditor`: 1 file in 1 module",
-   "at": "src/tui/components/custom-editor.ts:61",
-   "notes": [
-    "src/tui/tui.ts:674"
-   ],
-   "body": [
-    "CustomEditor.shouldSubmitAutocomplete ◀━ src/tui",
-    "kept: onEscape, onCtrlC, onCtrlD, onCtrlG, onCtrlL, onCtrlO, onCtrlP, onCtrlT"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
    "key": "src/tui/tui-session-run-coordinator.ts#TuiSessionRunCoordinator.pendingHistoryRefresh",
    "title": "`TuiSessionRunCoordinator.pendingHistoryRefresh` is changed outside `TuiSessionRunCoordinator`: 2 files in 1 module",
    "at": "src/tui/tui-session-run-coordinator.ts:63",
@@ -2354,23 +2152,8 @@
    ],
    "body": [
     "ServerUiPrefsOutbox.applyingServerPrefs ◀━ ui/src/app",
-    "also changed outside: restoredProfileAppearance, lastReconciledScope, lastReconciledConfigObject, pendingPrefs, composeSidebar, drainRequested",
-    "kept: pendingScope, pendingPersistedKeys, pushWriter, pushScope, pushClient, pushProfileId, pushCanWrite, pushAfterCommit, pushDraining, pushEpoch, confirmedPrefsFallback, preferenceWriteFailures"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
-   "key": "ui/src/app/server-prefs.ts#ServerUiPrefsOutbox.composeSidebar",
-   "title": "`ServerUiPrefsOutbox.composeSidebar` is changed outside `ServerUiPrefsOutbox`: 1 file in 1 module",
-   "at": "ui/src/app/server-prefs.ts:71",
-   "notes": [
-    "ui/src/app/server-prefs-drain.ts:163"
-   ],
-   "body": [
-    "ServerUiPrefsOutbox.composeSidebar ◀━ ui/src/app",
-    "also changed outside: restoredProfileAppearance, lastReconciledScope, lastReconciledConfigObject, pendingPrefs, drainRequested, applyingServerPrefs",
-    "kept: pendingScope, pendingPersistedKeys, pushWriter, pushScope, pushClient, pushProfileId, pushCanWrite, pushAfterCommit, pushDraining, pushEpoch, confirmedPrefsFallback, preferenceWriteFailures"
+    "also changed outside: restoredProfileAppearance, lastReconciledScope, lastReconciledConfigObject, pendingPrefs, drainRequested",
+    "kept: pendingScope, pendingPersistedKeys, composeSidebar, pushWriter, pushScope, pushClient, pushProfileId, pushCanWrite, pushAfterCommit, pushDraining, pushEpoch, confirmedPrefsFallback, preferenceWriteFailures"
    ],
    "status": "new"
   },
@@ -2384,8 +2167,8 @@
    ],
    "body": [
     "ServerUiPrefsOutbox.drainRequested ◀━ ui/src/app",
-    "also changed outside: restoredProfileAppearance, lastReconciledScope, lastReconciledConfigObject, pendingPrefs, composeSidebar, applyingServerPrefs",
-    "kept: pendingScope, pendingPersistedKeys, pushWriter, pushScope, pushClient, pushProfileId, pushCanWrite, pushAfterCommit, pushDraining, pushEpoch, confirmedPrefsFallback, preferenceWriteFailures"
+    "also changed outside: restoredProfileAppearance, lastReconciledScope, lastReconciledConfigObject, pendingPrefs, applyingServerPrefs",
+    "kept: pendingScope, pendingPersistedKeys, composeSidebar, pushWriter, pushScope, pushClient, pushProfileId, pushCanWrite, pushAfterCommit, pushDraining, pushEpoch, confirmedPrefsFallback, preferenceWriteFailures"
    ],
    "status": "new"
   },
@@ -2401,8 +2184,8 @@
    ],
    "body": [
     "ServerUiPrefsOutbox.lastReconciledConfigObject ◀━ ui/src/app",
-    "also changed outside: restoredProfileAppearance, lastReconciledScope, pendingPrefs, composeSidebar, drainRequested, applyingServerPrefs",
-    "kept: pendingScope, pendingPersistedKeys, pushWriter, pushScope, pushClient, pushProfileId, pushCanWrite, pushAfterCommit, pushDraining, pushEpoch, confirmedPrefsFallback, preferenceWriteFailures"
+    "also changed outside: restoredProfileAppearance, lastReconciledScope, pendingPrefs, drainRequested, applyingServerPrefs",
+    "kept: pendingScope, pendingPersistedKeys, composeSidebar, pushWriter, pushScope, pushClient, pushProfileId, pushCanWrite, pushAfterCommit, pushDraining, pushEpoch, confirmedPrefsFallback, preferenceWriteFailures"
    ],
    "status": "new"
   },
@@ -2416,8 +2199,8 @@
    ],
    "body": [
     "ServerUiPrefsOutbox.lastReconciledScope ◀━ ui/src/app",
-    "also changed outside: restoredProfileAppearance, lastReconciledConfigObject, pendingPrefs, composeSidebar, drainRequested, applyingServerPrefs",
-    "kept: pendingScope, pendingPersistedKeys, pushWriter, pushScope, pushClient, pushProfileId, pushCanWrite, pushAfterCommit, pushDraining, pushEpoch, confirmedPrefsFallback, preferenceWriteFailures"
+    "also changed outside: restoredProfileAppearance, lastReconciledConfigObject, pendingPrefs, drainRequested, applyingServerPrefs",
+    "kept: pendingScope, pendingPersistedKeys, composeSidebar, pushWriter, pushScope, pushClient, pushProfileId, pushCanWrite, pushAfterCommit, pushDraining, pushEpoch, confirmedPrefsFallback, preferenceWriteFailures"
    ],
    "status": "new"
   },
@@ -2432,8 +2215,8 @@
    ],
    "body": [
     "ServerUiPrefsOutbox.pendingPrefs ◀━ ui/src/app",
-    "also changed outside: restoredProfileAppearance, lastReconciledScope, lastReconciledConfigObject, composeSidebar, drainRequested, applyingServerPrefs",
-    "kept: pendingScope, pendingPersistedKeys, pushWriter, pushScope, pushClient, pushProfileId, pushCanWrite, pushAfterCommit, pushDraining, pushEpoch, confirmedPrefsFallback, preferenceWriteFailures"
+    "also changed outside: restoredProfileAppearance, lastReconciledScope, lastReconciledConfigObject, drainRequested, applyingServerPrefs",
+    "kept: pendingScope, pendingPersistedKeys, composeSidebar, pushWriter, pushScope, pushClient, pushProfileId, pushCanWrite, pushAfterCommit, pushDraining, pushEpoch, confirmedPrefsFallback, preferenceWriteFailures"
    ],
    "status": "new"
   },
@@ -2447,8 +2230,8 @@
    ],
    "body": [
     "ServerUiPrefsOutbox.restoredProfileAppearance ◀━ ui/src/app",
-    "also changed outside: lastReconciledScope, lastReconciledConfigObject, pendingPrefs, composeSidebar, drainRequested, applyingServerPrefs",
-    "kept: pendingScope, pendingPersistedKeys, pushWriter, pushScope, pushClient, pushProfileId, pushCanWrite, pushAfterCommit, pushDraining, pushEpoch, confirmedPrefsFallback, preferenceWriteFailures"
+    "also changed outside: lastReconciledScope, lastReconciledConfigObject, pendingPrefs, drainRequested, applyingServerPrefs",
+    "kept: pendingScope, pendingPersistedKeys, composeSidebar, pushWriter, pushScope, pushClient, pushProfileId, pushCanWrite, pushAfterCommit, pushDraining, pushEpoch, confirmedPrefsFallback, preferenceWriteFailures"
    ],
    "status": "new"
   },
@@ -2643,34 +2426,6 @@
     "SessionDataOwner.visibleSessionLimits ◀━ ui/src/components",
     "also changed outside: sessionsResult, sessionResultsByAgent, presenceInstanceId, presencePayload",
     "kept: pendingCatalogArchives, sessionsAgentId, sessionsLoading, sessionsStartupPending, childSessionRowsByParent, loadedChildSessionKeys, childSessionErrorsByParent, loadingChildSessionKeys, activeSessionLineageRoot, activeSessionLineageSelectedRow, sessionMutationError, sessionListError, childSessionScope, handleSessionCatalogHostEvent, invalidateSessionCatalogs, archiveSessionCatalog, importSessionCatalog, loadActiveSessionLineage, dismissSessionListError, discardEmptyChildSessionSnapshot, retryChildSessions, publishSessionMutationError"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
-   "key": "ui/src/components/session-menu-actions.ts#SessionMenuActions.customSnoozeKeydown",
-   "title": "`SessionMenuActions.customSnoozeKeydown` is changed outside `SessionMenuActions`: 1 file in 1 module",
-   "at": "ui/src/components/session-menu-actions.ts:104",
-   "notes": [
-    "ui/src/components/session-menu-snooze.tsx:65"
-   ],
-   "body": [
-    "SessionMenuActions.customSnoozeKeydown ◀━ ui/src/components",
-    "also changed outside: openCustomSnooze"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
-   "key": "ui/src/components/session-menu-actions.ts#SessionMenuActions.openCustomSnooze",
-   "title": "`SessionMenuActions.openCustomSnooze` is changed outside `SessionMenuActions`: 1 file in 1 module",
-   "at": "ui/src/components/session-menu-actions.ts:103",
-   "notes": [
-    "ui/src/components/session-menu-snooze.tsx:64"
-   ],
-   "body": [
-    "SessionMenuActions.openCustomSnooze ◀━ ui/src/components",
-    "also changed outside: customSnoozeKeydown"
    ],
    "status": "new"
   },
@@ -3459,33 +3214,6 @@
   },
   {
    "rule": "long-file",
-   "key": ".agents/skills/openclaw-changelog-update/scripts/verify-release-notes.mjs",
-   "title": "`.agents/skills/openclaw-changelog-update/scripts/verify-release-notes.mjs` is long: it has 3432 lines, more than 1500",
-   "at": ".agents/skills/openclaw-changelog-update/scripts/verify-release-notes.mjs:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": ".agents/skills/openclaw-live-updater/scripts/update-main.mjs",
-   "title": "`.agents/skills/openclaw-live-updater/scripts/update-main.mjs` is long: it has 3696 lines, more than 1500",
-   "at": ".agents/skills/openclaw-live-updater/scripts/update-main.mjs:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": ".agents/skills/telegram-e2e-userbot/scripts/run-mock-sut-user-e2e.mjs",
-   "title": "`.agents/skills/telegram-e2e-userbot/scripts/run-mock-sut-user-e2e.mjs` is long: it has 1604 lines, more than 1500",
-   "at": ".agents/skills/telegram-e2e-userbot/scripts/run-mock-sut-user-e2e.mjs:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "extensions/codex/src/app-server/native-subagent-monitor.ts",
    "title": "`extensions/codex/src/app-server/native-subagent-monitor.ts` is long: it has 2380 lines, more than 1500",
    "at": "extensions/codex/src/app-server/native-subagent-monitor.ts:1",
@@ -3495,26 +3223,8 @@
   },
   {
    "rule": "long-file",
-   "key": "extensions/feishu/src/bot.ts",
-   "title": "`extensions/feishu/src/bot.ts` is long: it has 1606 lines, more than 1500",
-   "at": "extensions/feishu/src/bot.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "extensions/policy/src/doctor/register.ingress-and-secrets.test-utils.ts",
-   "title": "`extensions/policy/src/doctor/register.ingress-and-secrets.test-utils.ts` is long: it has 1526 lines, more than 1500",
-   "at": "extensions/policy/src/doctor/register.ingress-and-secrets.test-utils.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "extensions/qa-lab/src/providers/mock-openai/server.ts",
-   "title": "`extensions/qa-lab/src/providers/mock-openai/server.ts` is long: it has 2117 lines, more than 1500",
+   "title": "`extensions/qa-lab/src/providers/mock-openai/server.ts` is long: it has 2086 lines, more than 1500",
    "at": "extensions/qa-lab/src/providers/mock-openai/server.ts:1",
    "notes": [],
    "body": [],
@@ -3523,7 +3233,7 @@
   {
    "rule": "long-file",
    "key": "extensions/voice-call/src/webhook/realtime-handler.ts",
-   "title": "`extensions/voice-call/src/webhook/realtime-handler.ts` is long: it has 1726 lines, more than 1500",
+   "title": "`extensions/voice-call/src/webhook/realtime-handler.ts` is long: it has 1663 lines, more than 1500",
    "at": "extensions/voice-call/src/webhook/realtime-handler.ts:1",
    "notes": [],
    "body": [],
@@ -3532,7 +3242,7 @@
   {
    "rule": "long-file",
    "key": "scripts/bench-control-ui-cold-load.ts",
-   "title": "`scripts/bench-control-ui-cold-load.ts` is long: it has 4311 lines, more than 1500",
+   "title": "`scripts/bench-control-ui-cold-load.ts` is long: it has 4271 lines, more than 1500",
    "at": "scripts/bench-control-ui-cold-load.ts:1",
    "notes": [],
    "body": [],
@@ -3541,7 +3251,7 @@
   {
    "rule": "long-file",
    "key": "scripts/bench-control-ui-engines.ts",
-   "title": "`scripts/bench-control-ui-engines.ts` is long: it has 2218 lines, more than 1500",
+   "title": "`scripts/bench-control-ui-engines.ts` is long: it has 2204 lines, more than 1500",
    "at": "scripts/bench-control-ui-engines.ts:1",
    "notes": [],
    "body": [],
@@ -3550,7 +3260,7 @@
   {
    "rule": "long-file",
    "key": "scripts/bench-control-ui-interactions.ts",
-   "title": "`scripts/bench-control-ui-interactions.ts` is long: it has 1598 lines, more than 1500",
+   "title": "`scripts/bench-control-ui-interactions.ts` is long: it has 1585 lines, more than 1500",
    "at": "scripts/bench-control-ui-interactions.ts:1",
    "notes": [],
    "body": [],
@@ -3559,7 +3269,7 @@
   {
    "rule": "long-file",
    "key": "scripts/bench-control-ui-route-leaks.ts",
-   "title": "`scripts/bench-control-ui-route-leaks.ts` is long: it has 3058 lines, more than 1500",
+   "title": "`scripts/bench-control-ui-route-leaks.ts` is long: it has 3032 lines, more than 1500",
    "at": "scripts/bench-control-ui-route-leaks.ts:1",
    "notes": [],
    "body": [],
@@ -3568,7 +3278,7 @@
   {
    "rule": "long-file",
    "key": "scripts/bench-control-ui-talk.ts",
-   "title": "`scripts/bench-control-ui-talk.ts` is long: it has 1964 lines, more than 1500",
+   "title": "`scripts/bench-control-ui-talk.ts` is long: it has 1950 lines, more than 1500",
    "at": "scripts/bench-control-ui-talk.ts:1",
    "notes": [],
    "body": [],
@@ -3577,7 +3287,7 @@
   {
    "rule": "long-file",
    "key": "scripts/bench-control-ui-wire.ts",
-   "title": "`scripts/bench-control-ui-wire.ts` is long: it has 2354 lines, more than 1500",
+   "title": "`scripts/bench-control-ui-wire.ts` is long: it has 2336 lines, more than 1500",
    "at": "scripts/bench-control-ui-wire.ts:1",
    "notes": [],
    "body": [],
@@ -3586,7 +3296,7 @@
   {
    "rule": "long-file",
    "key": "scripts/bench-gateway-concurrency.ts",
-   "title": "`scripts/bench-gateway-concurrency.ts` is long: it has 3708 lines, more than 1500",
+   "title": "`scripts/bench-gateway-concurrency.ts` is long: it has 3669 lines, more than 1500",
    "at": "scripts/bench-gateway-concurrency.ts:1",
    "notes": [],
    "body": [],
@@ -3595,7 +3305,7 @@
   {
    "rule": "long-file",
    "key": "scripts/bench-gateway-startup.ts",
-   "title": "`scripts/bench-gateway-startup.ts` is long: it has 2630 lines, more than 1500",
+   "title": "`scripts/bench-gateway-startup.ts` is long: it has 2603 lines, more than 1500",
    "at": "scripts/bench-gateway-startup.ts:1",
    "notes": [],
    "body": [],
@@ -3604,7 +3314,7 @@
   {
    "rule": "long-file",
    "key": "scripts/bench-plugin-views.ts",
-   "title": "`scripts/bench-plugin-views.ts` is long: it has 1720 lines, more than 1500",
+   "title": "`scripts/bench-plugin-views.ts` is long: it has 1723 lines, more than 1500",
    "at": "scripts/bench-plugin-views.ts:1",
    "notes": [],
    "body": [],
@@ -3613,7 +3323,7 @@
   {
    "rule": "long-file",
    "key": "scripts/bench-usage-gateway.ts",
-   "title": "`scripts/bench-usage-gateway.ts` is long: it has 2116 lines, more than 1500",
+   "title": "`scripts/bench-usage-gateway.ts` is long: it has 2100 lines, more than 1500",
    "at": "scripts/bench-usage-gateway.ts:1",
    "notes": [],
    "body": [],
@@ -3622,7 +3332,7 @@
   {
    "rule": "long-file",
    "key": "scripts/check-changed.mts",
-   "title": "`scripts/check-changed.mts` is long: it has 1954 lines, more than 1500",
+   "title": "`scripts/check-changed.mts` is long: it has 1912 lines, more than 1500",
    "at": "scripts/check-changed.mts:1",
    "notes": [],
    "body": [],
@@ -3631,7 +3341,7 @@
   {
    "rule": "long-file",
    "key": "scripts/check-database-first-legacy-stores.mts",
-   "title": "`scripts/check-database-first-legacy-stores.mts` is long: it has 3876 lines, more than 1500",
+   "title": "`scripts/check-database-first-legacy-stores.mts` is long: it has 3716 lines, more than 1500",
    "at": "scripts/check-database-first-legacy-stores.mts:1",
    "notes": [],
    "body": [],
@@ -3640,7 +3350,7 @@
   {
    "rule": "long-file",
    "key": "scripts/code-mode-model-matrix.ts",
-   "title": "`scripts/code-mode-model-matrix.ts` is long: it has 1858 lines, more than 1500",
+   "title": "`scripts/code-mode-model-matrix.ts` is long: it has 1845 lines, more than 1500",
    "at": "scripts/code-mode-model-matrix.ts:1",
    "notes": [],
    "body": [],
@@ -3649,7 +3359,7 @@
   {
    "rule": "long-file",
    "key": "scripts/control-ui-mock-dev.ts",
-   "title": "`scripts/control-ui-mock-dev.ts` is long: it has 3891 lines, more than 1500",
+   "title": "`scripts/control-ui-mock-dev.ts` is long: it has 3839 lines, more than 1500",
    "at": "scripts/control-ui-mock-dev.ts:1",
    "notes": [],
    "body": [],
@@ -3658,7 +3368,7 @@
   {
    "rule": "long-file",
    "key": "scripts/control-ui-mock-session-design.ts",
-   "title": "`scripts/control-ui-mock-session-design.ts` is long: it has 2465 lines, more than 1500",
+   "title": "`scripts/control-ui-mock-session-design.ts` is long: it has 2446 lines, more than 1500",
    "at": "scripts/control-ui-mock-session-design.ts:1",
    "notes": [],
    "body": [],
@@ -3667,7 +3377,7 @@
   {
    "rule": "long-file",
    "key": "scripts/crabbox-staging.mts",
-   "title": "`scripts/crabbox-staging.mts` is long: it has 2187 lines, more than 1500",
+   "title": "`scripts/crabbox-staging.mts` is long: it has 2184 lines, more than 1500",
    "at": "scripts/crabbox-staging.mts:1",
    "notes": [],
    "body": [],
@@ -3676,7 +3386,7 @@
   {
    "rule": "long-file",
    "key": "scripts/crabbox-wrapper.mts",
-   "title": "`scripts/crabbox-wrapper.mts` is long: it has 4105 lines, more than 1500",
+   "title": "`scripts/crabbox-wrapper.mts` is long: it has 4087 lines, more than 1500",
    "at": "scripts/crabbox-wrapper.mts:1",
    "notes": [],
    "body": [],
@@ -3685,7 +3395,7 @@
   {
    "rule": "long-file",
    "key": "scripts/full-release-validation-at-sha.mts",
-   "title": "`scripts/full-release-validation-at-sha.mts` is long: it has 2664 lines, more than 1500",
+   "title": "`scripts/full-release-validation-at-sha.mts` is long: it has 2633 lines, more than 1500",
    "at": "scripts/full-release-validation-at-sha.mts:1",
    "notes": [],
    "body": [],
@@ -3694,7 +3404,7 @@
   {
    "rule": "long-file",
    "key": "scripts/generate-npm-package-lock.mts",
-   "title": "`scripts/generate-npm-package-lock.mts` is long: it has 2116 lines, more than 1500",
+   "title": "`scripts/generate-npm-package-lock.mts` is long: it has 2093 lines, more than 1500",
    "at": "scripts/generate-npm-package-lock.mts:1",
    "notes": [],
    "body": [],
@@ -3703,17 +3413,8 @@
   {
    "rule": "long-file",
    "key": "scripts/lib/ci-node-test-plan.mts",
-   "title": "`scripts/lib/ci-node-test-plan.mts` is long: it has 4953 lines, more than 1500",
+   "title": "`scripts/lib/ci-node-test-plan.mts` is long: it has 4791 lines, more than 1500",
    "at": "scripts/lib/ci-node-test-plan.mts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "scripts/lib/ci-policy-test-watch.mts",
-   "title": "`scripts/lib/ci-policy-test-watch.mts` is long: it has 2246 lines, more than 1500",
-   "at": "scripts/lib/ci-policy-test-watch.mts:1",
    "notes": [],
    "body": [],
    "status": "new"
@@ -3730,7 +3431,7 @@
   {
    "rule": "long-file",
    "key": "scripts/lib/ci-test-timings-refit.mts",
-   "title": "`scripts/lib/ci-test-timings-refit.mts` is long: it has 1559 lines, more than 1500",
+   "title": "`scripts/lib/ci-test-timings-refit.mts` is long: it has 1555 lines, more than 1500",
    "at": "scripts/lib/ci-test-timings-refit.mts:1",
    "notes": [],
    "body": [],
@@ -3739,7 +3440,7 @@
   {
    "rule": "long-file",
    "key": "scripts/lib/code-mode-matrix-gateway.ts",
-   "title": "`scripts/lib/code-mode-matrix-gateway.ts` is long: it has 1967 lines, more than 1500",
+   "title": "`scripts/lib/code-mode-matrix-gateway.ts` is long: it has 1963 lines, more than 1500",
    "at": "scripts/lib/code-mode-matrix-gateway.ts:1",
    "notes": [],
    "body": [],
@@ -3748,7 +3449,7 @@
   {
    "rule": "long-file",
    "key": "scripts/lib/control-ui-engine-event-load-scenarios.ts",
-   "title": "`scripts/lib/control-ui-engine-event-load-scenarios.ts` is long: it has 1831 lines, more than 1500",
+   "title": "`scripts/lib/control-ui-engine-event-load-scenarios.ts` is long: it has 1809 lines, more than 1500",
    "at": "scripts/lib/control-ui-engine-event-load-scenarios.ts:1",
    "notes": [],
    "body": [],
@@ -3757,7 +3458,7 @@
   {
    "rule": "long-file",
    "key": "scripts/lib/control-ui-engine-page-scenarios.ts",
-   "title": "`scripts/lib/control-ui-engine-page-scenarios.ts` is long: it has 3018 lines, more than 1500",
+   "title": "`scripts/lib/control-ui-engine-page-scenarios.ts` is long: it has 3002 lines, more than 1500",
    "at": "scripts/lib/control-ui-engine-page-scenarios.ts:1",
    "notes": [],
    "body": [],
@@ -3766,7 +3467,7 @@
   {
    "rule": "long-file",
    "key": "scripts/lib/control-ui-heavy-content-scenarios.ts",
-   "title": "`scripts/lib/control-ui-heavy-content-scenarios.ts` is long: it has 1661 lines, more than 1500",
+   "title": "`scripts/lib/control-ui-heavy-content-scenarios.ts` is long: it has 1567 lines, more than 1500",
    "at": "scripts/lib/control-ui-heavy-content-scenarios.ts:1",
    "notes": [],
    "body": [],
@@ -3775,7 +3476,7 @@
   {
    "rule": "long-file",
    "key": "scripts/lib/control-ui-interaction-scenarios.ts",
-   "title": "`scripts/lib/control-ui-interaction-scenarios.ts` is long: it has 2955 lines, more than 1500",
+   "title": "`scripts/lib/control-ui-interaction-scenarios.ts` is long: it has 2950 lines, more than 1500",
    "at": "scripts/lib/control-ui-interaction-scenarios.ts:1",
    "notes": [],
    "body": [],
@@ -3784,7 +3485,7 @@
   {
    "rule": "long-file",
    "key": "scripts/lib/release-beta-verifier.ts",
-   "title": "`scripts/lib/release-beta-verifier.ts` is long: it has 2023 lines, more than 1500",
+   "title": "`scripts/lib/release-beta-verifier.ts` is long: it has 1989 lines, more than 1500",
    "at": "scripts/lib/release-beta-verifier.ts:1",
    "notes": [],
    "body": [],
@@ -3793,7 +3494,7 @@
   {
    "rule": "long-file",
    "key": "scripts/perf/catalog-polling-measure.ts",
-   "title": "`scripts/perf/catalog-polling-measure.ts` is long: it has 1527 lines, more than 1500",
+   "title": "`scripts/perf/catalog-polling-measure.ts` is long: it has 1519 lines, more than 1500",
    "at": "scripts/perf/catalog-polling-measure.ts:1",
    "notes": [],
    "body": [],
@@ -3802,7 +3503,7 @@
   {
    "rule": "long-file",
    "key": "scripts/perf/checkout-diff-measure.ts",
-   "title": "`scripts/perf/checkout-diff-measure.ts` is long: it has 1588 lines, more than 1500",
+   "title": "`scripts/perf/checkout-diff-measure.ts` is long: it has 1583 lines, more than 1500",
    "at": "scripts/perf/checkout-diff-measure.ts:1",
    "notes": [],
    "body": [],
@@ -3811,7 +3512,7 @@
   {
    "rule": "long-file",
    "key": "scripts/perf/local-workspace-checkpoint-measure.ts",
-   "title": "`scripts/perf/local-workspace-checkpoint-measure.ts` is long: it has 3316 lines, more than 1500",
+   "title": "`scripts/perf/local-workspace-checkpoint-measure.ts` is long: it has 3275 lines, more than 1500",
    "at": "scripts/perf/local-workspace-checkpoint-measure.ts:1",
    "notes": [],
    "body": [],
@@ -3820,7 +3521,7 @@
   {
    "rule": "long-file",
    "key": "scripts/perf/post-restart-burst-measure.ts",
-   "title": "`scripts/perf/post-restart-burst-measure.ts` is long: it has 2510 lines, more than 1500",
+   "title": "`scripts/perf/post-restart-burst-measure.ts` is long: it has 2499 lines, more than 1500",
    "at": "scripts/perf/post-restart-burst-measure.ts:1",
    "notes": [],
    "body": [],
@@ -3829,7 +3530,7 @@
   {
    "rule": "long-file",
    "key": "scripts/perf/transcript-broadcast-measure.ts",
-   "title": "`scripts/perf/transcript-broadcast-measure.ts` is long: it has 8689 lines, more than 1500",
+   "title": "`scripts/perf/transcript-broadcast-measure.ts` is long: it has 8617 lines, more than 1500",
    "at": "scripts/perf/transcript-broadcast-measure.ts:1",
    "notes": [],
    "body": [],
@@ -3838,7 +3539,7 @@
   {
    "rule": "long-file",
    "key": "scripts/perf/warm-reload-proof.ts",
-   "title": "`scripts/perf/warm-reload-proof.ts` is long: it has 1529 lines, more than 1500",
+   "title": "`scripts/perf/warm-reload-proof.ts` is long: it has 1516 lines, more than 1500",
    "at": "scripts/perf/warm-reload-proof.ts:1",
    "notes": [],
    "body": [],
@@ -3847,7 +3548,7 @@
   {
    "rule": "long-file",
    "key": "scripts/publish-model-catalog.mts",
-   "title": "`scripts/publish-model-catalog.mts` is long: it has 1701 lines, more than 1500",
+   "title": "`scripts/publish-model-catalog.mts` is long: it has 1667 lines, more than 1500",
    "at": "scripts/publish-model-catalog.mts:1",
    "notes": [],
    "body": [],
@@ -3856,7 +3557,7 @@
   {
    "rule": "long-file",
    "key": "scripts/release-candidate-checklist.mts",
-   "title": "`scripts/release-candidate-checklist.mts` is long: it has 2529 lines, more than 1500",
+   "title": "`scripts/release-candidate-checklist.mts` is long: it has 2498 lines, more than 1500",
    "at": "scripts/release-candidate-checklist.mts:1",
    "notes": [],
    "body": [],
@@ -3865,7 +3566,7 @@
   {
    "rule": "long-file",
    "key": "scripts/release-ci-summary.mjs",
-   "title": "`scripts/release-ci-summary.mjs` is long: it has 4917 lines, more than 1500",
+   "title": "`scripts/release-ci-summary.mjs` is long: it has 4887 lines, more than 1500",
    "at": "scripts/release-ci-summary.mjs:1",
    "notes": [],
    "body": [],
@@ -3874,7 +3575,7 @@
   {
    "rule": "long-file",
    "key": "scripts/resolve-openclaw-package-candidate.mts",
-   "title": "`scripts/resolve-openclaw-package-candidate.mts` is long: it has 1567 lines, more than 1500",
+   "title": "`scripts/resolve-openclaw-package-candidate.mts` is long: it has 1556 lines, more than 1500",
    "at": "scripts/resolve-openclaw-package-candidate.mts:1",
    "notes": [],
    "body": [],
@@ -3883,7 +3584,7 @@
   {
    "rule": "long-file",
    "key": "scripts/run-node.mts",
-   "title": "`scripts/run-node.mts` is long: it has 1679 lines, more than 1500",
+   "title": "`scripts/run-node.mts` is long: it has 1665 lines, more than 1500",
    "at": "scripts/run-node.mts:1",
    "notes": [],
    "body": [],
@@ -3892,7 +3593,7 @@
   {
    "rule": "long-file",
    "key": "scripts/test-docker-all.mts",
-   "title": "`scripts/test-docker-all.mts` is long: it has 2342 lines, more than 1500",
+   "title": "`scripts/test-docker-all.mts` is long: it has 2312 lines, more than 1500",
    "at": "scripts/test-docker-all.mts:1",
    "notes": [],
    "body": [],
@@ -3901,7 +3602,7 @@
   {
    "rule": "long-file",
    "key": "scripts/test-projects.test-support.mts",
-   "title": "`scripts/test-projects.test-support.mts` is long: it has 4678 lines, more than 1500",
+   "title": "`scripts/test-projects.test-support.mts` is long: it has 4379 lines, more than 1500",
    "at": "scripts/test-projects.test-support.mts:1",
    "notes": [],
    "body": [],
@@ -3919,7 +3620,7 @@
   {
    "rule": "long-file",
    "key": "src/agents/cli-runner/prepare.ts",
-   "title": "`src/agents/cli-runner/prepare.ts` is long: it has 1653 lines, more than 1500",
+   "title": "`src/agents/cli-runner/prepare.ts` is long: it has 1580 lines, more than 1500",
    "at": "src/agents/cli-runner/prepare.ts:1",
    "notes": [],
    "body": [],
@@ -3927,17 +3628,8 @@
   },
   {
    "rule": "long-file",
-   "key": "src/auto-reply/reply/dispatch-from-config.abort-and-dedupe.test-utils.ts",
-   "title": "`src/auto-reply/reply/dispatch-from-config.abort-and-dedupe.test-utils.ts` is long: it has 1536 lines, more than 1500",
-   "at": "src/auto-reply/reply/dispatch-from-config.abort-and-dedupe.test-utils.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "src/auto-reply/reply/dispatch-from-config.delivery-and-tts.test-utils.ts",
-   "title": "`src/auto-reply/reply/dispatch-from-config.delivery-and-tts.test-utils.ts` is long: it has 2967 lines, more than 1500",
+   "title": "`src/auto-reply/reply/dispatch-from-config.delivery-and-tts.test-utils.ts` is long: it has 2788 lines, more than 1500",
    "at": "src/auto-reply/reply/dispatch-from-config.delivery-and-tts.test-utils.ts:1",
    "notes": [],
    "body": [],
@@ -3955,7 +3647,7 @@
   {
    "rule": "long-file",
    "key": "src/auto-reply/reply/dispatch-from-config.lifecycle-and-bindings.test-utils.ts",
-   "title": "`src/auto-reply/reply/dispatch-from-config.lifecycle-and-bindings.test-utils.ts` is long: it has 1801 lines, more than 1500",
+   "title": "`src/auto-reply/reply/dispatch-from-config.lifecycle-and-bindings.test-utils.ts` is long: it has 1748 lines, more than 1500",
    "at": "src/auto-reply/reply/dispatch-from-config.lifecycle-and-bindings.test-utils.ts:1",
    "notes": [],
    "body": [],
@@ -3964,7 +3656,7 @@
   {
    "rule": "long-file",
    "key": "src/commands/doctor-auth-flat-profiles.ts",
-   "title": "`src/commands/doctor-auth-flat-profiles.ts` is long: it has 1792 lines, more than 1500",
+   "title": "`src/commands/doctor-auth-flat-profiles.ts` is long: it has 1767 lines, more than 1500",
    "at": "src/commands/doctor-auth-flat-profiles.ts:1",
    "notes": [],
    "body": [],
@@ -3982,7 +3674,7 @@
   {
    "rule": "long-file",
    "key": "src/gateway/server-methods/agent.abort-integration.test-utils.ts",
-   "title": "`src/gateway/server-methods/agent.abort-integration.test-utils.ts` is long: it has 2045 lines, more than 1500",
+   "title": "`src/gateway/server-methods/agent.abort-integration.test-utils.ts` is long: it has 1902 lines, more than 1500",
    "at": "src/gateway/server-methods/agent.abort-integration.test-utils.ts:1",
    "notes": [],
    "body": [],
@@ -3991,7 +3683,7 @@
   {
    "rule": "long-file",
    "key": "src/gateway/server-methods/agent.base.test-utils.ts",
-   "title": "`src/gateway/server-methods/agent.base.test-utils.ts` is long: it has 1840 lines, more than 1500",
+   "title": "`src/gateway/server-methods/agent.base.test-utils.ts` is long: it has 1730 lines, more than 1500",
    "at": "src/gateway/server-methods/agent.base.test-utils.ts:1",
    "notes": [],
    "body": [],
@@ -4000,7 +3692,7 @@
   {
    "rule": "long-file",
    "key": "src/gateway/server-methods/agent.sessions-and-models.test-utils.ts",
-   "title": "`src/gateway/server-methods/agent.sessions-and-models.test-utils.ts` is long: it has 1913 lines, more than 1500",
+   "title": "`src/gateway/server-methods/agent.sessions-and-models.test-utils.ts` is long: it has 1798 lines, more than 1500",
    "at": "src/gateway/server-methods/agent.sessions-and-models.test-utils.ts:1",
    "notes": [],
    "body": [],
@@ -4009,7 +3701,7 @@
   {
    "rule": "long-file",
    "key": "src/infra/state-migrations.doctor.ts",
-   "title": "`src/infra/state-migrations.doctor.ts` is long: it has 2813 lines, more than 1500",
+   "title": "`src/infra/state-migrations.doctor.ts` is long: it has 2770 lines, more than 1500",
    "at": "src/infra/state-migrations.doctor.ts:1",
    "notes": [],
    "body": [],
@@ -4018,7 +3710,7 @@
   {
    "rule": "long-file",
    "key": "src/infra/update-managed-service-handoff.ts",
-   "title": "`src/infra/update-managed-service-handoff.ts` is long: it has 1671 lines, more than 1500",
+   "title": "`src/infra/update-managed-service-handoff.ts` is long: it has 1698 lines, more than 1500",
    "at": "src/infra/update-managed-service-handoff.ts:1",
    "notes": [],
    "body": [],
@@ -4027,7 +3719,7 @@
   {
    "rule": "long-file",
    "key": "src/plugins/loader.base.test-utils.ts",
-   "title": "`src/plugins/loader.base.test-utils.ts` is long: it has 1924 lines, more than 1500",
+   "title": "`src/plugins/loader.base.test-utils.ts` is long: it has 1893 lines, more than 1500",
    "at": "src/plugins/loader.base.test-utils.ts:1",
    "notes": [],
    "body": [],
@@ -4036,7 +3728,7 @@
   {
    "rule": "long-file",
    "key": "src/plugins/loader.discovery-and-security.test-utils.ts",
-   "title": "`src/plugins/loader.discovery-and-security.test-utils.ts` is long: it has 1683 lines, more than 1500",
+   "title": "`src/plugins/loader.discovery-and-security.test-utils.ts` is long: it has 1608 lines, more than 1500",
    "at": "src/plugins/loader.discovery-and-security.test-utils.ts:1",
    "notes": [],
    "body": [],
@@ -4044,35 +3736,8 @@
   },
   {
    "rule": "long-file",
-   "key": "src/plugins/loader.hooks-and-runtime.test-utils.ts",
-   "title": "`src/plugins/loader.hooks-and-runtime.test-utils.ts` is long: it has 1562 lines, more than 1500",
-   "at": "src/plugins/loader.hooks-and-runtime.test-utils.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "src/state/postgres-schema.generated/agent-runtime.ts",
-   "title": "`src/state/postgres-schema.generated/agent-runtime.ts` is long: it has 6395 lines, more than 1500",
-   "at": "src/state/postgres-schema.generated/agent-runtime.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "src/state/postgres-schema.generated/runtime.ts",
-   "title": "`src/state/postgres-schema.generated/runtime.ts` is long: it has 21286 lines, more than 1500",
-   "at": "src/state/postgres-schema.generated/runtime.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "src/tui/tui.ts",
-   "title": "`src/tui/tui.ts` is long: it has 1586 lines, more than 1500",
+   "title": "`src/tui/tui.ts` is long: it has 1530 lines, more than 1500",
    "at": "src/tui/tui.ts:1",
    "notes": [],
    "body": [],
@@ -4081,7 +3746,7 @@
   {
    "rule": "long-file",
    "key": "ui/src/test-helpers/control-ui-e2e.ts",
-   "title": "`ui/src/test-helpers/control-ui-e2e.ts` is long: it has 2352 lines, more than 1500",
+   "title": "`ui/src/test-helpers/control-ui-e2e.ts` is long: it has 2291 lines, more than 1500",
    "at": "ui/src/test-helpers/control-ui-e2e.ts:1",
    "notes": [],
    "body": [],
@@ -4103,7 +3768,7 @@
   {
    "rule": "module-cycle",
    "key": "extensions/code-mode-quickjs/src <-> extensions/codex/src/app-server <-> extensions/crabbox <-> extensions/diffs/src <-> extensions/discord/src/activities <-> extensions/discord/src/internal <-> extensions/discord/src/monitor <-> extensions/discord/src/test-support <-> extensions/discord/src/voice <-> extensions/firecrawl <-> extensions/logbook/src <-> extensions/memory-core/src <-> extensions/memory-core/src/memory <-> extensions/openai <-> extensions/qa-channel <-> extensions/qa-lab <-> extensions/qa-lab/src <-> extensions/qa-lab/src/providers/mock-openai <-> extensions/qa-lab/src/providers/shared <-> extensions/team-reports/src <-> extensions/test-support <-> extensions/typesafe/src <-> extensions/workboard/browser/i18n <-> extensions/workboard/browser/lib/workboard <-> extensions/workboard/src <-> packages/agent-core/src <-> packages/agent-core/src/harness/compaction <-> packages/agent-core/src/harness/session <-> packages/ai/src/internal <-> packages/ai/src/providers <-> packages/ai/src/transports <-> packages/ai/src/utils <-> packages/memory-host-sdk/src/host <-> packages/sdk/src <-> scripts <-> scripts/control-ui-parity <-> scripts/github <-> scripts/lib <-> scripts/pr-lib <-> scripts/pre-commit <-> src/acp <-> src/acp/control-plane <-> src/acp/runtime <-> src/agents <-> src/agents/agent-hooks <-> src/agents/auth-profiles <-> src/agents/cli-runner <-> src/agents/command <-> src/agents/embedded-agent-helpers <-> src/agents/embedded-agent-runner <-> src/agents/embedded-agent-runner/run <-> src/agents/failover <-> src/agents/harness <-> src/agents/harness/native-session <-> src/agents/modes/interactive/theme <-> src/agents/runtime <-> src/agents/runtime-plan <-> src/agents/sandbox <-> src/agents/schema <-> src/agents/session-maintenance <-> src/agents/sessions <-> src/agents/sessions/compaction <-> src/agents/sessions/tools <-> src/agents/subagents <-> src/agents/subagents/announce <-> src/agents/subagents/completion <-> src/agents/subagents/registry <-> src/agents/subagents/spawn <-> src/agents/subagents/swarm <-> src/agents/test-helpers <-> src/agents/tools <-> src/agents/utils <-> src/agents/worktrees <-> src/audit <-> src/auto-reply <-> src/auto-reply/reply <-> src/auto-reply/reply/queue <-> src/auto-reply/reply/test-fixtures <-> src/auto-reply/usage-bar <-> src/boards <-> src/bootstrap <-> src/canvas <-> src/channels <-> src/channels/allowlists <-> src/channels/inbound-event <-> src/channels/join-intro <-> src/channels/message <-> src/channels/message-access <-> src/channels/plugins <-> src/channels/plugins/actions <-> src/channels/plugins/contracts <-> src/channels/plugins/outbound <-> src/channels/status <-> src/channels/turn <-> src/chat <-> src/cli <-> src/cli/capability-cli <-> src/cli/cron-cli <-> src/cli/daemon-cli <-> src/cli/gateway-cli <-> src/cli/node-cli <-> src/cli/nodes-cli <-> src/cli/program <-> src/cli/update-cli <-> src/commands <-> src/commands/channel-setup <-> src/commands/channels <-> src/commands/doctor <-> src/commands/doctor/cron <-> src/commands/doctor/shared <-> src/commands/migrate <-> src/commands/models <-> src/commands/status-all <-> src/config <-> src/config/sessions <-> src/context-engine <-> src/cron <-> src/cron/isolated-agent <-> src/cron/service <-> src/cron/store <-> src/daemon <-> src/daemon/test-helpers <-> src/decisions <-> src/flows <-> src/gateway <-> src/gateway/agent-turn <-> src/gateway/desktop <-> src/gateway/health <-> src/gateway/methods <-> src/gateway/openclaw-id <-> src/gateway/openclaw-id/tunnel-child <-> src/gateway/portals <-> src/gateway/server <-> src/gateway/server-methods <-> src/gateway/server/plugins-http <-> src/gateway/server/ws-connection <-> src/gateway/talk <-> src/gateway/terminal <-> src/gateway/worker-environments <-> src/hooks <-> src/hooks/bundled/bootstrap-extra-files <-> src/hooks/bundled/session-memory <-> src/image-generation <-> src/infra <-> src/infra/command-analysis <-> src/infra/command-explainer <-> src/infra/database-engine <-> src/infra/format-time <-> src/infra/net <-> src/infra/outbound <-> src/infra/postgres-sync <-> src/infra/tls <-> src/llm <-> src/llm/providers <-> src/llm/providers/stream-wrappers <-> src/llm/utils <-> src/llm/utils/oauth <-> src/logging <-> src/logging/test-helpers <-> src/mcp <-> src/media <-> src/media-generation <-> src/media-understanding <-> src/meeting-bot <-> src/memory <-> src/memory-host-sdk <-> src/memory-host-sdk/host <-> src/model-catalog <-> src/model-picker <-> src/music-generation <-> src/node-host <-> src/pairing <-> src/plugin-sdk <-> src/plugin-sdk/test-helpers <-> src/plugin-sdk/test-helpers/agents <-> src/plugin-state <-> src/plugins <-> src/plugins/compat <-> src/plugins/contracts <-> src/plugins/runtime <-> src/plugins/test-helpers <-> src/process <-> src/process/spawn-broker <-> src/process/supervisor <-> src/process/supervisor/adapters <-> src/projects <-> src/provider-runtime <-> src/proxy-capture <-> src/realtime-transcription <-> src/routing <-> src/secrets <-> src/secrets/egress-proxy <-> src/secrets/store <-> src/security <-> src/session-cards <-> src/sessions <-> src/shared <-> src/skills/config <-> src/skills/discovery <-> src/skills/library <-> src/skills/lifecycle <-> src/skills/loading <-> src/skills/runtime <-> src/skills/security <-> src/skills/test-support <-> src/skills/workshop-changes <-> src/snapshot <-> src/state <-> src/status <-> src/storage <-> src/system-agent <-> src/talk <-> src/templates <-> src/test-fixtures <-> src/test-helpers <-> src/test-utils <-> src/trajectory <-> src/transcripts <-> src/tts <-> src/tui <-> src/update <-> src/utils <-> src/video-generation <-> src/web <-> src/web-fetch <-> src/web-search <-> src/wizard <-> src/worker <-> ui <-> ui/config <-> ui/src/api <-> ui/src/app <-> ui/src/components <-> ui/src/components/board <-> ui/src/components/browser <-> ui/src/components/desktop <-> ui/src/components/openclaw-id <-> ui/src/components/solid <-> ui/src/components/terminal <-> ui/src/features/github-connections <-> ui/src/i18n/lib <-> ui/src/i18n/locales <-> ui/src/lib <-> ui/src/lib/agents <-> ui/src/lib/board <-> ui/src/lib/board/widgets <-> ui/src/lib/channels <-> ui/src/lib/chat <-> ui/src/lib/config <-> ui/src/lib/cron <-> ui/src/lib/media <-> ui/src/lib/motion <-> ui/src/lib/nodes <-> ui/src/lib/openclaw-id <-> ui/src/lib/plugins <-> ui/src/lib/reactive <-> ui/src/lib/sessions <-> ui/src/lib/skills <-> ui/src/pages/activity <-> ui/src/pages/agents <-> ui/src/pages/agents-home <-> ui/src/pages/agents/memory <-> ui/src/pages/channels <-> ui/src/pages/chat <-> ui/src/pages/chat/components <-> ui/src/pages/chat/talk <-> ui/src/pages/chat/test-helpers <-> ui/src/pages/config <-> ui/src/pages/cron <-> ui/src/pages/custodian <-> ui/src/pages/debug <-> ui/src/pages/devices <-> ui/src/pages/model-providers <-> ui/src/pages/model-setup <-> ui/src/pages/new-session <-> ui/src/pages/plugin <-> ui/src/pages/plugins <-> ui/src/pages/profile <-> ui/src/pages/skills <-> ui/src/pages/templates <-> ui/src/pages/usage <-> ui/src/plugins <-> ui/src/styles <-> ui/src/test-helpers",
-   "title": "284 modules import each other; 8477 imports go against the layers",
+   "title": "284 modules import each other; 8476 imports go against the layers",
    "at": "extensions/discord/src/monitor/provider.ts",
    "notes": [
     "upward import: extensions/discord/src/monitor/provider.ts -> extensions/discord/src/activities/interaction.ts",
@@ -4761,7 +4426,7 @@
   {
    "rule": "wide-directory",
    "key": "scripts/lib",
-   "title": "`scripts/lib/` is wide: it holds 666 files and directories, more than 40",
+   "title": "`scripts/lib/` is wide: it holds 665 files and directories, more than 40",
    "at": "scripts/lib/actions-artifact-archive.mjs",
    "notes": [],
    "body": [],
@@ -4932,7 +4597,7 @@
   {
    "rule": "wide-directory",
    "key": "src/channels",
-   "title": "`src/channels/` is wide: it holds 85 files and directories, more than 40",
+   "title": "`src/channels/` is wide: it holds 84 files and directories, more than 40",
    "at": "src/channels/account-config-enabled.ts",
    "notes": [],
    "body": [],
@@ -4986,7 +4651,7 @@
   {
    "rule": "wide-directory",
    "key": "src/cli/update-cli",
-   "title": "`src/cli/update-cli/` is wide: it holds 230 files and directories, more than 40",
+   "title": "`src/cli/update-cli/` is wide: it holds 229 files and directories, more than 40",
    "at": "src/cli/update-cli/automatic-cleanup.ts",
    "notes": [],
    "body": [],
@@ -5013,7 +4678,7 @@
   {
    "rule": "wide-directory",
    "key": "src/config",
-   "title": "`src/config/` is wide: it holds 367 files and directories, more than 40",
+   "title": "`src/config/` is wide: it holds 366 files and directories, more than 40",
    "at": "src/config/agent-dirs.ts",
    "notes": [],
    "body": [],
@@ -5067,7 +4732,7 @@
   {
    "rule": "wide-directory",
    "key": "src/daemon",
-   "title": "`src/daemon/` is wide: it holds 166 files and directories, more than 40",
+   "title": "`src/daemon/` is wide: it holds 165 files and directories, more than 40",
    "at": "src/daemon/arg-split.ts",
    "notes": [],
    "body": [],
@@ -5085,7 +4750,7 @@
   {
    "rule": "wide-directory",
    "key": "src/gateway",
-   "title": "`src/gateway/` is wide: it holds 1558 files and directories, more than 40",
+   "title": "`src/gateway/` is wide: it holds 1557 files and directories, more than 40",
    "at": "src/gateway/active-sessions-shutdown-drain.ts",
    "notes": [],
    "body": [],
@@ -5130,7 +4795,7 @@
   {
    "rule": "wide-directory",
    "key": "src/gateway/worker-environments",
-   "title": "`src/gateway/worker-environments/` is wide: it holds 467 files and directories, more than 40",
+   "title": "`src/gateway/worker-environments/` is wide: it holds 465 files and directories, more than 40",
    "at": "src/gateway/worker-environments/admission.ts",
    "notes": [],
    "body": [],
@@ -5139,7 +4804,7 @@
   {
    "rule": "wide-directory",
    "key": "src/infra",
-   "title": "`src/infra/` is wide: it holds 1699 files and directories, more than 40",
+   "title": "`src/infra/` is wide: it holds 1698 files and directories, more than 40",
    "at": "src/infra/abort-signal.ts",
    "notes": [],
    "body": [],
@@ -5292,7 +4957,7 @@
   {
    "rule": "wide-directory",
    "key": "src/shared",
-   "title": "`src/shared/` is wide: it holds 212 files and directories, more than 40",
+   "title": "`src/shared/` is wide: it holds 211 files and directories, more than 40",
    "at": "src/shared/account-enabled.ts",
    "notes": [],
    "body": [],
@@ -5301,7 +4966,7 @@
   {
    "rule": "wide-directory",
    "key": "src/state",
-   "title": "`src/state/` is wide: it holds 546 files and directories, more than 40",
+   "title": "`src/state/` is wide: it holds 545 files and directories, more than 40",
    "at": "src/state/agent-creation-claim.ts",
    "notes": [],
    "body": [],

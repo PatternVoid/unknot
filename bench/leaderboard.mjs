@@ -55,10 +55,12 @@ ${ranked.map((r, i) => row(r, i + 1)).join('\n')}
 - The list: GitHub search for TypeScript repositories under the topics ai, llm, agents, ai-agents, agent, mcp, claude, claude-code, openai and chatgpt, pushed since May 2026, not archived, not forks, the top ${records.length} by stars. The list is in [bench/repos.json](bench/repos.json).
 - Each repository is cloned at the commit in the table and read with \`unknot --all --format json\`: default rules, default thresholds, no configuration file.
 - Weights: module cycle 5; import cycle, tangle, field leak, forwardRef 3; wide injection, shallow module, prop drilling 2; long file, wide directory 1.
-- A field leak counts once per class. The score divides by the number of files plus 300, so a handful of findings in a small project does not sink it.
+- One design decision counts once. Field leaks count once per class, prop drilling once per component it starts in, and tangles as the number of hub classes that explain them: a god object tangled with 27 services is one knot, not 27. A pair already reported as forwardRef is not counted again as a tangle.
+- The score divides by the number of files plus 300, so a handful of findings in a small project does not sink it.
+- Only hand-written product source is read: tests, generated files, vendored code, examples and benchmarks are left out.
 - Grades: A up to 18 knots per 1000 files, B up to 27, C up to 36, D up to 48, F above. Repositories under ${MIN_FILES} source files are scanned and left out of the ranking.
 - Every finding with its files and lines is in [bench/results/](bench/results).
-- Checked by hand: 95 findings from 8 of these repositories were verified line by line against the source by independent reviewers. Cycles, tangles, prop drilling, forwardRef and wide injection: 43 of 45 confirmed, none wrong. The sample and every verdict are in [bench/audit/](bench/audit).
+- Checked by hand, twice. Independent reviewers verified 260 findings line by line against the source: 95 from 8 repositories across the ranking, then 165 from the 10 lowest-graded ones. Every cause of a miss became a rule fix with a test, and all ${scanned.length} repositories were measured again at the same commits. The samples and every verdict are in [bench/audit/](bench/audit).
 
 Run it yourself:
 

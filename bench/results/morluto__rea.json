@@ -5,10 +5,10 @@
  "created": "2026-04-14",
  "pushed": "2026-11-26",
  "desc": "Reverse engineer anything with agents, from app behavior down to native binaries.",
- "measuredAt": "2026-11-26T08:06:13.934Z",
+ "measuredAt": "2026-11-27T11:55:20.621Z",
  "commit": "e8b257866eb3fb4b14706cd994501df4f19f4ee7",
- "seconds": 58.3,
- "files": 3381,
+ "seconds": 16.4,
+ "files": 3380,
  "findings": [
   {
    "rule": "field-leak",
@@ -266,23 +266,7 @@
    ],
    "body": [
     "EvidenceMcpServerCore.analysisSettings ◀━ src/server",
-    "also changed outside: withAdmittedAnalysis",
-    "kept: delivery"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
-   "key": "src/server/EvidenceMcpServerCore.ts#EvidenceMcpServerCore.withAdmittedAnalysis",
-   "title": "`EvidenceMcpServerCore.withAdmittedAnalysis` is changed outside `EvidenceMcpServerCore`: 1 file in 1 module",
-   "at": "src/server/EvidenceMcpServerCore.ts:148",
-   "notes": [
-    "src/server/createServer.ts:325"
-   ],
-   "body": [
-    "EvidenceMcpServerCore.withAdmittedAnalysis ◀━ src/server",
-    "also changed outside: analysisSettings",
-    "kept: delivery"
+    "kept: withAdmittedAnalysis, delivery"
    ],
    "status": "new"
   },
@@ -390,7 +374,7 @@
   {
    "rule": "long-file",
    "key": "src/adb/AdbProvider.ts",
-   "title": "`src/adb/AdbProvider.ts` is long: it has 2117 lines, more than 1500",
+   "title": "`src/adb/AdbProvider.ts` is long: it has 2085 lines, more than 1500",
    "at": "src/adb/AdbProvider.ts:1",
    "notes": [],
    "body": [],
@@ -399,7 +383,7 @@
   {
    "rule": "long-file",
    "key": "src/application/binary/BinarySession.ts",
-   "title": "`src/application/binary/BinarySession.ts` is long: it has 1839 lines, more than 1500",
+   "title": "`src/application/binary/BinarySession.ts` is long: it has 1830 lines, more than 1500",
    "at": "src/application/binary/BinarySession.ts:1",
    "notes": [],
    "body": [],
@@ -408,7 +392,7 @@
   {
    "rule": "long-file",
    "key": "src/application/javascript/JavaScriptArtifactPathResolution.ts",
-   "title": "`src/application/javascript/JavaScriptArtifactPathResolution.ts` is long: it has 1924 lines, more than 1500",
+   "title": "`src/application/javascript/JavaScriptArtifactPathResolution.ts` is long: it has 1884 lines, more than 1500",
    "at": "src/application/javascript/JavaScriptArtifactPathResolution.ts:1",
    "notes": [],
    "body": [],
@@ -417,7 +401,7 @@
   {
    "rule": "long-file",
    "key": "src/application/reverse/ReverseEngineeringService.ts",
-   "title": "`src/application/reverse/ReverseEngineeringService.ts` is long: it has 2095 lines, more than 1500",
+   "title": "`src/application/reverse/ReverseEngineeringService.ts` is long: it has 2024 lines, more than 1500",
    "at": "src/application/reverse/ReverseEngineeringService.ts:1",
    "notes": [],
    "body": [],
@@ -426,7 +410,7 @@
   {
    "rule": "long-file",
    "key": "src/artifacts/ReleaseExposureReader.ts",
-   "title": "`src/artifacts/ReleaseExposureReader.ts` is long: it has 2707 lines, more than 1500",
+   "title": "`src/artifacts/ReleaseExposureReader.ts` is long: it has 2678 lines, more than 1500",
    "at": "src/artifacts/ReleaseExposureReader.ts:1",
    "notes": [],
    "body": [],
@@ -435,7 +419,7 @@
   {
    "rule": "long-file",
    "key": "src/browser/WebSourceMapFetcher.ts",
-   "title": "`src/browser/WebSourceMapFetcher.ts` is long: it has 1800 lines, more than 1500",
+   "title": "`src/browser/WebSourceMapFetcher.ts` is long: it has 1762 lines, more than 1500",
    "at": "src/browser/WebSourceMapFetcher.ts:1",
    "notes": [],
    "body": [],
@@ -444,7 +428,7 @@
   {
    "rule": "long-file",
    "key": "src/domain/apple/appleMachoFixups.ts",
-   "title": "`src/domain/apple/appleMachoFixups.ts` is long: it has 1625 lines, more than 1500",
+   "title": "`src/domain/apple/appleMachoFixups.ts` is long: it has 1585 lines, more than 1500",
    "at": "src/domain/apple/appleMachoFixups.ts:1",
    "notes": [],
    "body": [],
@@ -452,17 +436,8 @@
   },
   {
    "rule": "long-file",
-   "key": "src/domain/javascript/electronWrappedCallPaths.ts",
-   "title": "`src/domain/javascript/electronWrappedCallPaths.ts` is long: it has 1607 lines, more than 1500",
-   "at": "src/domain/javascript/electronWrappedCallPaths.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "src/domain/javascript/javascriptRouteScan.ts",
-   "title": "`src/domain/javascript/javascriptRouteScan.ts` is long: it has 1739 lines, more than 1500",
+   "title": "`src/domain/javascript/javascriptRouteScan.ts` is long: it has 1620 lines, more than 1500",
    "at": "src/domain/javascript/javascriptRouteScan.ts:1",
    "notes": [],
    "body": [],
@@ -471,7 +446,7 @@
   {
    "rule": "long-file",
    "key": "src/domain/javascript/javascriptSemanticAmbientWrites.ts",
-   "title": "`src/domain/javascript/javascriptSemanticAmbientWrites.ts` is long: it has 1762 lines, more than 1500",
+   "title": "`src/domain/javascript/javascriptSemanticAmbientWrites.ts` is long: it has 1741 lines, more than 1500",
    "at": "src/domain/javascript/javascriptSemanticAmbientWrites.ts:1",
    "notes": [],
    "body": [],
@@ -480,7 +455,7 @@
   {
    "rule": "long-file",
    "key": "src/domain/javascript/javascriptSemanticAnalysis.ts",
-   "title": "`src/domain/javascript/javascriptSemanticAnalysis.ts` is long: it has 2435 lines, more than 1500",
+   "title": "`src/domain/javascript/javascriptSemanticAnalysis.ts` is long: it has 2384 lines, more than 1500",
    "at": "src/domain/javascript/javascriptSemanticAnalysis.ts:1",
    "notes": [],
    "body": [],
@@ -489,7 +464,7 @@
   {
    "rule": "long-file",
    "key": "src/domain/javascript/javascriptSemanticMemberMutations.ts",
-   "title": "`src/domain/javascript/javascriptSemanticMemberMutations.ts` is long: it has 2987 lines, more than 1500",
+   "title": "`src/domain/javascript/javascriptSemanticMemberMutations.ts` is long: it has 2804 lines, more than 1500",
    "at": "src/domain/javascript/javascriptSemanticMemberMutations.ts:1",
    "notes": [],
    "body": [],
@@ -498,7 +473,7 @@
   {
    "rule": "long-file",
    "key": "src/domain/javascript/javascriptSemanticMutationInitializers.ts",
-   "title": "`src/domain/javascript/javascriptSemanticMutationInitializers.ts` is long: it has 2042 lines, more than 1500",
+   "title": "`src/domain/javascript/javascriptSemanticMutationInitializers.ts` is long: it has 1998 lines, more than 1500",
    "at": "src/domain/javascript/javascriptSemanticMutationInitializers.ts:1",
    "notes": [],
    "body": [],
@@ -507,7 +482,7 @@
   {
    "rule": "long-file",
    "key": "src/domain/javascript/javascriptSemanticRequireOrigin.ts",
-   "title": "`src/domain/javascript/javascriptSemanticRequireOrigin.ts` is long: it has 1956 lines, more than 1500",
+   "title": "`src/domain/javascript/javascriptSemanticRequireOrigin.ts` is long: it has 1905 lines, more than 1500",
    "at": "src/domain/javascript/javascriptSemanticRequireOrigin.ts:1",
    "notes": [],
    "body": [],
@@ -516,7 +491,7 @@
   {
    "rule": "long-file",
    "key": "src/domain/javascript/javascriptSymbolicBindings.ts",
-   "title": "`src/domain/javascript/javascriptSymbolicBindings.ts` is long: it has 2380 lines, more than 1500",
+   "title": "`src/domain/javascript/javascriptSymbolicBindings.ts` is long: it has 2273 lines, more than 1500",
    "at": "src/domain/javascript/javascriptSymbolicBindings.ts:1",
    "notes": [],
    "body": [],
@@ -525,7 +500,7 @@
   {
    "rule": "long-file",
    "key": "src/domain/native/nativeAotPe.ts",
-   "title": "`src/domain/native/nativeAotPe.ts` is long: it has 1880 lines, more than 1500",
+   "title": "`src/domain/native/nativeAotPe.ts` is long: it has 1856 lines, more than 1500",
    "at": "src/domain/native/nativeAotPe.ts:1",
    "notes": [],
    "body": [],
@@ -534,7 +509,7 @@
   {
    "rule": "long-file",
    "key": "src/domain/webCaptureDiff.ts",
-   "title": "`src/domain/webCaptureDiff.ts` is long: it has 1570 lines, more than 1500",
+   "title": "`src/domain/webCaptureDiff.ts` is long: it has 1543 lines, more than 1500",
    "at": "src/domain/webCaptureDiff.ts:1",
    "notes": [],
    "body": [],
@@ -543,7 +518,7 @@
   {
    "rule": "long-file",
    "key": "src/gdb/GdbSessionManager.ts",
-   "title": "`src/gdb/GdbSessionManager.ts` is long: it has 2176 lines, more than 1500",
+   "title": "`src/gdb/GdbSessionManager.ts` is long: it has 2107 lines, more than 1500",
    "at": "src/gdb/GdbSessionManager.ts:1",
    "notes": [],
    "body": [],
@@ -552,7 +527,7 @@
   {
    "rule": "long-file",
    "key": "src/ghidra/GhidraClient.ts",
-   "title": "`src/ghidra/GhidraClient.ts` is long: it has 1920 lines, more than 1500",
+   "title": "`src/ghidra/GhidraClient.ts` is long: it has 1791 lines, more than 1500",
    "at": "src/ghidra/GhidraClient.ts:1",
    "notes": [],
    "body": [],
@@ -560,26 +535,8 @@
   },
   {
    "rule": "long-file",
-   "key": "src/hopper/HopperClient.ts",
-   "title": "`src/hopper/HopperClient.ts` is long: it has 1548 lines, more than 1500",
-   "at": "src/hopper/HopperClient.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "src/javascript/analysis/JavaScriptAnalysisWorker.ts",
-   "title": "`src/javascript/analysis/JavaScriptAnalysisWorker.ts` is long: it has 1540 lines, more than 1500",
-   "at": "src/javascript/analysis/JavaScriptAnalysisWorker.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "src/kuna/KunaSessionClient.ts",
-   "title": "`src/kuna/KunaSessionClient.ts` is long: it has 2054 lines, more than 1500",
+   "title": "`src/kuna/KunaSessionClient.ts` is long: it has 1945 lines, more than 1500",
    "at": "src/kuna/KunaSessionClient.ts:1",
    "notes": [],
    "body": [],
@@ -588,7 +545,7 @@
   {
    "rule": "long-file",
    "key": "src/native/elf/ElfDependencyParser.ts",
-   "title": "`src/native/elf/ElfDependencyParser.ts` is long: it has 1859 lines, more than 1500",
+   "title": "`src/native/elf/ElfDependencyParser.ts` is long: it has 1830 lines, more than 1500",
    "at": "src/native/elf/ElfDependencyParser.ts:1",
    "notes": [],
    "body": [],
@@ -597,7 +554,7 @@
   {
    "rule": "long-file",
    "key": "src/native/elf/ElfUnwindTables.ts",
-   "title": "`src/native/elf/ElfUnwindTables.ts` is long: it has 2156 lines, more than 1500",
+   "title": "`src/native/elf/ElfUnwindTables.ts` is long: it has 2098 lines, more than 1500",
    "at": "src/native/elf/ElfUnwindTables.ts:1",
    "notes": [],
    "body": [],
@@ -606,7 +563,7 @@
   {
    "rule": "long-file",
    "key": "src/native/LldbCallTracer.ts",
-   "title": "`src/native/LldbCallTracer.ts` is long: it has 1555 lines, more than 1500",
+   "title": "`src/native/LldbCallTracer.ts` is long: it has 1533 lines, more than 1500",
    "at": "src/native/LldbCallTracer.ts:1",
    "notes": [],
    "body": [],
@@ -615,7 +572,7 @@
   {
    "rule": "long-file",
    "key": "src/native/NativeMacOSProvider.ts",
-   "title": "`src/native/NativeMacOSProvider.ts` is long: it has 1720 lines, more than 1500",
+   "title": "`src/native/NativeMacOSProvider.ts` is long: it has 1694 lines, more than 1500",
    "at": "src/native/NativeMacOSProvider.ts:1",
    "notes": [],
    "body": [],
@@ -624,7 +581,7 @@
   {
    "rule": "long-file",
    "key": "src/process/capture/ProcessCaptureLifecycle.ts",
-   "title": "`src/process/capture/ProcessCaptureLifecycle.ts` is long: it has 1913 lines, more than 1500",
+   "title": "`src/process/capture/ProcessCaptureLifecycle.ts` is long: it has 1899 lines, more than 1500",
    "at": "src/process/capture/ProcessCaptureLifecycle.ts:1",
    "notes": [],
    "body": [],
@@ -633,7 +590,7 @@
   {
    "rule": "long-file",
    "key": "src/process/ProcessOwnership.ts",
-   "title": "`src/process/ProcessOwnership.ts` is long: it has 1860 lines, more than 1500",
+   "title": "`src/process/ProcessOwnership.ts` is long: it has 1828 lines, more than 1500",
    "at": "src/process/ProcessOwnership.ts:1",
    "notes": [],
    "body": [],
@@ -642,7 +599,7 @@
   {
    "rule": "long-file",
    "key": "src/process/ProcessOwnershipObservation.ts",
-   "title": "`src/process/ProcessOwnershipObservation.ts` is long: it has 1871 lines, more than 1500",
+   "title": "`src/process/ProcessOwnershipObservation.ts` is long: it has 1846 lines, more than 1500",
    "at": "src/process/ProcessOwnershipObservation.ts:1",
    "notes": [],
    "body": [],
@@ -651,7 +608,7 @@
   {
    "rule": "long-file",
    "key": "src/rizin/RizinDebugSessionManager.ts",
-   "title": "`src/rizin/RizinDebugSessionManager.ts` is long: it has 1657 lines, more than 1500",
+   "title": "`src/rizin/RizinDebugSessionManager.ts` is long: it has 1601 lines, more than 1500",
    "at": "src/rizin/RizinDebugSessionManager.ts:1",
    "notes": [],
    "body": [],
@@ -754,7 +711,7 @@
   {
    "rule": "wide-directory",
    "key": "src",
-   "title": "`src/` is wide: it holds 74 files and directories, more than 40",
+   "title": "`src/` is wide: it holds 73 files and directories, more than 40",
    "at": "src/cli.ts",
    "notes": [],
    "body": [],

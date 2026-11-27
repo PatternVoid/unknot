@@ -5,9 +5,9 @@
  "created": "2023-08-03",
  "pushed": "2026-11-25",
  "desc": "Docmost is an open-source collaborative wiki and documentation software. It is an open-source alternative to Confluence and Notion.",
- "measuredAt": "2026-11-26T08:36:20.420Z",
+ "measuredAt": "2026-11-27T12:13:14.477Z",
  "commit": "1f5e550518fcffa996ebc91939bc8639e171da2b",
- "seconds": 9.2,
+ "seconds": 4.7,
  "files": 1808,
  "findings": [
   {
@@ -71,7 +71,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/server/src/core/group/services/group-user.service.ts#GroupUserService->GroupService",
-   "title": "`GroupUserService` reaches `GroupService` through forwardRef: the two depend on each other",
+   "title": "`GroupUserService` reaches `GroupService` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/server/src/core/group/services/group-user.service.ts:36",
    "notes": [],
    "body": [
@@ -82,7 +82,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/server/src/core/group/services/group.service.ts#GroupService->GroupUserService",
-   "title": "`GroupService` reaches `GroupUserService` through forwardRef: the two depend on each other",
+   "title": "`GroupService` reaches `GroupUserService` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/server/src/core/group/services/group.service.ts:31",
    "notes": [],
    "body": [

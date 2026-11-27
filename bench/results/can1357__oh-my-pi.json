@@ -5,10 +5,10 @@
  "created": "2025-12-31",
  "pushed": "2026-11-26",
  "desc": "⌥ Coding agent with the IDE wired in. Built by Stencil Labs.",
- "measuredAt": "2026-11-26T08:20:58.615Z",
+ "measuredAt": "2026-11-27T12:05:50.218Z",
  "commit": "e951857c66a407a163d1eb8b09aa57f12c5b8564",
- "seconds": 89.1,
- "files": 3765,
+ "seconds": 35.4,
+ "files": 3720,
  "findings": [
   {
    "rule": "field-leak",
@@ -65,19 +65,6 @@
    "body": [
     "HindsightSessionState.mentalModelsLoadPromise ◀━ packages/coding-agent/src/hindsight",
     "kept: sessionId, session, lastRetainedTurn, hasRecalledForFirstTurn, mentalModelsLoadedAt, unsubscribe, aliasOf"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
-   "key": "packages/coding-agent/src/mcp/host/http-upstream.ts#HttpUpstream.requestHeaders",
-   "title": "`HttpUpstream.requestHeaders` is changed outside `HttpUpstream`: 1 file in 1 module",
-   "at": "packages/coding-agent/src/mcp/host/http-upstream.ts:129",
-   "notes": [
-    "packages/coding-agent/src/mcp/host/peers.ts:410"
-   ],
-   "body": [
-    "HttpUpstream.requestHeaders ◀━ packages/coding-agent/src/mcp/host"
    ],
    "status": "new"
   },
@@ -152,35 +139,6 @@
   },
   {
    "rule": "field-leak",
-   "key": "packages/coding-agent/src/ui/composer/composer.tsx#Composer.readClipboard",
-   "title": "`Composer.readClipboard` is changed outside `Composer`: 1 file in 1 module",
-   "at": "packages/coding-agent/src/ui/composer/composer.tsx:395",
-   "notes": [
-    "packages/coding-agent/src/modes/interactive-mode.ts:5250"
-   ],
-   "body": [
-    "Composer.readClipboard ◀━ packages/coding-agent/src/modes",
-    "kept: field, onSubmit, onYank, onHistorySearch, onUpFromTop"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
-   "key": "packages/coding-agent/src/ui/composer/vim.ts#VimState.screenMove",
-   "title": "`VimState.screenMove` is changed outside `VimState`: 1 file in 1 module",
-   "at": "packages/coding-agent/src/ui/composer/vim.ts:755",
-   "notes": [
-    "packages/coding-agent/src/ui/composer/vim-editor.ts:240"
-   ],
-   "body": [
-    "VimState.screenMove ◀━ packages/coding-agent/src/ui/composer",
-    "also changed outside: slashCommands",
-    "kept: mode, anchor"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
    "key": "packages/coding-agent/src/ui/composer/vim.ts#VimState.slashCommands",
    "title": "`VimState.slashCommands` is changed outside `VimState`: 1 file in 1 module",
    "at": "packages/coding-agent/src/ui/composer/vim.ts:757",
@@ -189,8 +147,7 @@
    ],
    "body": [
     "VimState.slashCommands ◀━ packages/coding-agent/src/ui/composer",
-    "also changed outside: screenMove",
-    "kept: mode, anchor"
+    "kept: mode, anchor, screenMove"
    ],
    "status": "new"
   },
@@ -523,20 +480,6 @@
   },
   {
    "rule": "field-leak",
-   "key": "packages/tui/src/driver/input/tokenizer.ts#InputTokenizer.isStalled",
-   "title": "`InputTokenizer.isStalled` is changed outside `InputTokenizer`: 1 file in 1 module",
-   "at": "packages/tui/src/driver/input/tokenizer.ts:187",
-   "notes": [
-    "packages/tui/src/driver/input/decoder.ts:73"
-   ],
-   "body": [
-    "InputTokenizer.isStalled ◀━ packages/tui/src/driver/input",
-    "also changed outside: kitty"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
    "key": "packages/tui/src/driver/input/tokenizer.ts#InputTokenizer.kitty",
    "title": "`InputTokenizer.kitty` is changed outside `InputTokenizer`: 1 file in 1 module",
    "at": "packages/tui/src/driver/input/tokenizer.ts:185",
@@ -545,7 +488,7 @@
    ],
    "body": [
     "InputTokenizer.kitty ◀━ packages/tui/src/driver/input",
-    "also changed outside: isStalled"
+    "kept: isStalled"
    ],
    "status": "new"
   },
@@ -732,7 +675,7 @@
   {
    "rule": "long-file",
    "key": "packages/agent/src/agent-loop.ts",
-   "title": "`packages/agent/src/agent-loop.ts` is long: it has 3573 lines, more than 1500",
+   "title": "`packages/agent/src/agent-loop.ts` is long: it has 3293 lines, more than 1500",
    "at": "packages/agent/src/agent-loop.ts:1",
    "notes": [],
    "body": [],
@@ -750,7 +693,7 @@
   {
    "rule": "long-file",
    "key": "packages/agent/src/compaction/compaction.ts",
-   "title": "`packages/agent/src/compaction/compaction.ts` is long: it has 1838 lines, more than 1500",
+   "title": "`packages/agent/src/compaction/compaction.ts` is long: it has 1802 lines, more than 1500",
    "at": "packages/agent/src/compaction/compaction.ts:1",
    "notes": [],
    "body": [],
@@ -767,17 +710,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/ai/src/auth-broker/remote-store.ts",
-   "title": "`packages/ai/src/auth-broker/remote-store.ts` is long: it has 1722 lines, more than 1500",
-   "at": "packages/ai/src/auth-broker/remote-store.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/ai/src/auth/sqlite-credential-store.ts",
-   "title": "`packages/ai/src/auth/sqlite-credential-store.ts` is long: it has 2204 lines, more than 1500",
+   "title": "`packages/ai/src/auth/sqlite-credential-store.ts` is long: it has 1969 lines, more than 1500",
    "at": "packages/ai/src/auth/sqlite-credential-store.ts:1",
    "notes": [],
    "body": [],
@@ -786,7 +720,7 @@
   {
    "rule": "long-file",
    "key": "packages/ai/src/providers/anthropic.ts",
-   "title": "`packages/ai/src/providers/anthropic.ts` is long: it has 5552 lines, more than 1500",
+   "title": "`packages/ai/src/providers/anthropic.ts` is long: it has 5246 lines, more than 1500",
    "at": "packages/ai/src/providers/anthropic.ts:1",
    "notes": [],
    "body": [],
@@ -795,7 +729,7 @@
   {
    "rule": "long-file",
    "key": "packages/ai/src/providers/cursor.ts",
-   "title": "`packages/ai/src/providers/cursor.ts` is long: it has 6024 lines, more than 1500",
+   "title": "`packages/ai/src/providers/cursor.ts` is long: it has 5776 lines, more than 1500",
    "at": "packages/ai/src/providers/cursor.ts:1",
    "notes": [],
    "body": [],
@@ -804,7 +738,7 @@
   {
    "rule": "long-file",
    "key": "packages/ai/src/providers/gitlab-duo-workflow.ts",
-   "title": "`packages/ai/src/providers/gitlab-duo-workflow.ts` is long: it has 2480 lines, more than 1500",
+   "title": "`packages/ai/src/providers/gitlab-duo-workflow.ts` is long: it has 2448 lines, more than 1500",
    "at": "packages/ai/src/providers/gitlab-duo-workflow.ts:1",
    "notes": [],
    "body": [],
@@ -813,7 +747,7 @@
   {
    "rule": "long-file",
    "key": "packages/ai/src/providers/openai-codex-responses.ts",
-   "title": "`packages/ai/src/providers/openai-codex-responses.ts` is long: it has 3989 lines, more than 1500",
+   "title": "`packages/ai/src/providers/openai-codex-responses.ts` is long: it has 3922 lines, more than 1500",
    "at": "packages/ai/src/providers/openai-codex-responses.ts:1",
    "notes": [],
    "body": [],
@@ -822,7 +756,7 @@
   {
    "rule": "long-file",
    "key": "packages/ai/src/providers/openai-completions.ts",
-   "title": "`packages/ai/src/providers/openai-completions.ts` is long: it has 2894 lines, more than 1500",
+   "title": "`packages/ai/src/providers/openai-completions.ts` is long: it has 2530 lines, more than 1500",
    "at": "packages/ai/src/providers/openai-completions.ts:1",
    "notes": [],
    "body": [],
@@ -840,7 +774,7 @@
   {
    "rule": "long-file",
    "key": "packages/ai/src/providers/openai-responses.ts",
-   "title": "`packages/ai/src/providers/openai-responses.ts` is long: it has 1959 lines, more than 1500",
+   "title": "`packages/ai/src/providers/openai-responses.ts` is long: it has 1875 lines, more than 1500",
    "at": "packages/ai/src/providers/openai-responses.ts:1",
    "notes": [],
    "body": [],
@@ -849,7 +783,7 @@
   {
    "rule": "long-file",
    "key": "packages/ai/src/providers/openai-shared.ts",
-   "title": "`packages/ai/src/providers/openai-shared.ts` is long: it has 3719 lines, more than 1500",
+   "title": "`packages/ai/src/providers/openai-shared.ts` is long: it has 3597 lines, more than 1500",
    "at": "packages/ai/src/providers/openai-shared.ts:1",
    "notes": [],
    "body": [],
@@ -858,7 +792,7 @@
   {
    "rule": "long-file",
    "key": "packages/ai/src/stream.ts",
-   "title": "`packages/ai/src/stream.ts` is long: it has 1689 lines, more than 1500",
+   "title": "`packages/ai/src/stream.ts` is long: it has 1682 lines, more than 1500",
    "at": "packages/ai/src/stream.ts:1",
    "notes": [],
    "body": [],
@@ -867,7 +801,7 @@
   {
    "rule": "long-file",
    "key": "packages/ai/src/utils/schema/normalize.ts",
-   "title": "`packages/ai/src/utils/schema/normalize.ts` is long: it has 1920 lines, more than 1500",
+   "title": "`packages/ai/src/utils/schema/normalize.ts` is long: it has 1905 lines, more than 1500",
    "at": "packages/ai/src/utils/schema/normalize.ts:1",
    "notes": [],
    "body": [],
@@ -876,7 +810,7 @@
   {
    "rule": "long-file",
    "key": "packages/ai/src/utils/validation.ts",
-   "title": "`packages/ai/src/utils/validation.ts` is long: it has 1600 lines, more than 1500",
+   "title": "`packages/ai/src/utils/validation.ts` is long: it has 1599 lines, more than 1500",
    "at": "packages/ai/src/utils/validation.ts:1",
    "notes": [],
    "body": [],
@@ -885,7 +819,7 @@
   {
    "rule": "long-file",
    "key": "packages/catalog/scripts/proto-parser.ts",
-   "title": "`packages/catalog/scripts/proto-parser.ts` is long: it has 1610 lines, more than 1500",
+   "title": "`packages/catalog/scripts/proto-parser.ts` is long: it has 1539 lines, more than 1500",
    "at": "packages/catalog/scripts/proto-parser.ts:1",
    "notes": [],
    "body": [],
@@ -893,26 +827,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/catalog/src/discovery/cursor-proto.ts",
-   "title": "`packages/catalog/src/discovery/cursor-proto.ts` is long: it has 5607 lines, more than 1500",
-   "at": "packages/catalog/src/discovery/cursor-proto.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "packages/catalog/src/discovery/devin-proto.ts",
-   "title": "`packages/catalog/src/discovery/devin-proto.ts` is long: it has 2149 lines, more than 1500",
-   "at": "packages/catalog/src/discovery/devin-proto.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/catalog/src/provider-models/openai-compat.ts",
-   "title": "`packages/catalog/src/provider-models/openai-compat.ts` is long: it has 6706 lines, more than 1500",
+   "title": "`packages/catalog/src/provider-models/openai-compat.ts` is long: it has 6588 lines, more than 1500",
    "at": "packages/catalog/src/provider-models/openai-compat.ts:1",
    "notes": [],
    "body": [],
@@ -920,17 +836,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/coding-agent/src/advisor/runtime.ts",
-   "title": "`packages/coding-agent/src/advisor/runtime.ts` is long: it has 1577 lines, more than 1500",
-   "at": "packages/coding-agent/src/advisor/runtime.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/coding-agent/src/auto-graph/chart-plan.ts",
-   "title": "`packages/coding-agent/src/auto-graph/chart-plan.ts` is long: it has 3608 lines, more than 1500",
+   "title": "`packages/coding-agent/src/auto-graph/chart-plan.ts` is long: it has 3530 lines, more than 1500",
    "at": "packages/coding-agent/src/auto-graph/chart-plan.ts:1",
    "notes": [],
    "body": [],
@@ -939,7 +846,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/auto-graph/chart-svg.ts",
-   "title": "`packages/coding-agent/src/auto-graph/chart-svg.ts` is long: it has 3722 lines, more than 1500",
+   "title": "`packages/coding-agent/src/auto-graph/chart-svg.ts` is long: it has 3657 lines, more than 1500",
    "at": "packages/coding-agent/src/auto-graph/chart-svg.ts:1",
    "notes": [],
    "body": [],
@@ -948,7 +855,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/cli/gc-cli.ts",
-   "title": "`packages/coding-agent/src/cli/gc-cli.ts` is long: it has 2174 lines, more than 1500",
+   "title": "`packages/coding-agent/src/cli/gc-cli.ts` is long: it has 2160 lines, more than 1500",
    "at": "packages/coding-agent/src/cli/gc-cli.ts:1",
    "notes": [],
    "body": [],
@@ -957,7 +864,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/cli/update-cli.ts",
-   "title": "`packages/coding-agent/src/cli/update-cli.ts` is long: it has 1642 lines, more than 1500",
+   "title": "`packages/coding-agent/src/cli/update-cli.ts` is long: it has 1581 lines, more than 1500",
    "at": "packages/coding-agent/src/cli/update-cli.ts:1",
    "notes": [],
    "body": [],
@@ -966,7 +873,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/cli/usage-cli.ts",
-   "title": "`packages/coding-agent/src/cli/usage-cli.ts` is long: it has 1585 lines, more than 1500",
+   "title": "`packages/coding-agent/src/cli/usage-cli.ts` is long: it has 1553 lines, more than 1500",
    "at": "packages/coding-agent/src/cli/usage-cli.ts:1",
    "notes": [],
    "body": [],
@@ -975,7 +882,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/config/model-registry.ts",
-   "title": "`packages/coding-agent/src/config/model-registry.ts` is long: it has 5185 lines, more than 1500",
+   "title": "`packages/coding-agent/src/config/model-registry.ts` is long: it has 4125 lines, more than 1500",
    "at": "packages/coding-agent/src/config/model-registry.ts:1",
    "notes": [],
    "body": [],
@@ -984,7 +891,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/config/model-resolver.ts",
-   "title": "`packages/coding-agent/src/config/model-resolver.ts` is long: it has 2260 lines, more than 1500",
+   "title": "`packages/coding-agent/src/config/model-resolver.ts` is long: it has 2176 lines, more than 1500",
    "at": "packages/coding-agent/src/config/model-resolver.ts:1",
    "notes": [],
    "body": [],
@@ -993,7 +900,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/config/settings.ts",
-   "title": "`packages/coding-agent/src/config/settings.ts` is long: it has 4053 lines, more than 1500",
+   "title": "`packages/coding-agent/src/config/settings.ts` is long: it has 3235 lines, more than 1500",
    "at": "packages/coding-agent/src/config/settings.ts:1",
    "notes": [],
    "body": [],
@@ -1002,7 +909,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/daemon/units.ts",
-   "title": "`packages/coding-agent/src/daemon/units.ts` is long: it has 2473 lines, more than 1500",
+   "title": "`packages/coding-agent/src/daemon/units.ts` is long: it has 2290 lines, more than 1500",
    "at": "packages/coding-agent/src/daemon/units.ts:1",
    "notes": [],
    "body": [],
@@ -1011,7 +918,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/dap/session.ts",
-   "title": "`packages/coding-agent/src/dap/session.ts` is long: it has 1768 lines, more than 1500",
+   "title": "`packages/coding-agent/src/dap/session.ts` is long: it has 1686 lines, more than 1500",
    "at": "packages/coding-agent/src/dap/session.ts:1",
    "notes": [],
    "body": [],
@@ -1020,7 +927,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/extensibility/extensions/runner.ts",
-   "title": "`packages/coding-agent/src/extensibility/extensions/runner.ts` is long: it has 2595 lines, more than 1500",
+   "title": "`packages/coding-agent/src/extensibility/extensions/runner.ts` is long: it has 2125 lines, more than 1500",
    "at": "packages/coding-agent/src/extensibility/extensions/runner.ts:1",
    "notes": [],
    "body": [],
@@ -1029,7 +936,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/extensibility/plugins/legacy-pi-compat.ts",
-   "title": "`packages/coding-agent/src/extensibility/plugins/legacy-pi-compat.ts` is long: it has 2300 lines, more than 1500",
+   "title": "`packages/coding-agent/src/extensibility/plugins/legacy-pi-compat.ts` is long: it has 2266 lines, more than 1500",
    "at": "packages/coding-agent/src/extensibility/plugins/legacy-pi-compat.ts:1",
    "notes": [],
    "body": [],
@@ -1038,7 +945,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/lsp/client.ts",
-   "title": "`packages/coding-agent/src/lsp/client.ts` is long: it has 2057 lines, more than 1500",
+   "title": "`packages/coding-agent/src/lsp/client.ts` is long: it has 1953 lines, more than 1500",
    "at": "packages/coding-agent/src/lsp/client.ts:1",
    "notes": [],
    "body": [],
@@ -1047,7 +954,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/lsp/tool.ts",
-   "title": "`packages/coding-agent/src/lsp/tool.ts` is long: it has 1864 lines, more than 1500",
+   "title": "`packages/coding-agent/src/lsp/tool.ts` is long: it has 1640 lines, more than 1500",
    "at": "packages/coding-agent/src/lsp/tool.ts:1",
    "notes": [],
    "body": [],
@@ -1056,7 +963,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/main.ts",
-   "title": "`packages/coding-agent/src/main.ts` is long: it has 2647 lines, more than 1500",
+   "title": "`packages/coding-agent/src/main.ts` is long: it has 2429 lines, more than 1500",
    "at": "packages/coding-agent/src/main.ts:1",
    "notes": [],
    "body": [],
@@ -1065,7 +972,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/mcp/manager.ts",
-   "title": "`packages/coding-agent/src/mcp/manager.ts` is long: it has 2084 lines, more than 1500",
+   "title": "`packages/coding-agent/src/mcp/manager.ts` is long: it has 1590 lines, more than 1500",
    "at": "packages/coding-agent/src/mcp/manager.ts:1",
    "notes": [],
    "body": [],
@@ -1074,7 +981,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/modes/acp/acp-agent.ts",
-   "title": "`packages/coding-agent/src/modes/acp/acp-agent.ts` is long: it has 3346 lines, more than 1500",
+   "title": "`packages/coding-agent/src/modes/acp/acp-agent.ts` is long: it has 2908 lines, more than 1500",
    "at": "packages/coding-agent/src/modes/acp/acp-agent.ts:1",
    "notes": [],
    "body": [],
@@ -1083,7 +990,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/modes/controllers/command-controller.ts",
-   "title": "`packages/coding-agent/src/modes/controllers/command-controller.ts` is long: it has 2751 lines, more than 1500",
+   "title": "`packages/coding-agent/src/modes/controllers/command-controller.ts` is long: it has 2438 lines, more than 1500",
    "at": "packages/coding-agent/src/modes/controllers/command-controller.ts:1",
    "notes": [],
    "body": [],
@@ -1092,7 +999,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/modes/controllers/event-controller.ts",
-   "title": "`packages/coding-agent/src/modes/controllers/event-controller.ts` is long: it has 2304 lines, more than 1500",
+   "title": "`packages/coding-agent/src/modes/controllers/event-controller.ts` is long: it has 2054 lines, more than 1500",
    "at": "packages/coding-agent/src/modes/controllers/event-controller.ts:1",
    "notes": [],
    "body": [],
@@ -1101,7 +1008,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/modes/controllers/extension-ui-controller.ts",
-   "title": "`packages/coding-agent/src/modes/controllers/extension-ui-controller.ts` is long: it has 1830 lines, more than 1500",
+   "title": "`packages/coding-agent/src/modes/controllers/extension-ui-controller.ts` is long: it has 1537 lines, more than 1500",
    "at": "packages/coding-agent/src/modes/controllers/extension-ui-controller.ts:1",
    "notes": [],
    "body": [],
@@ -1110,7 +1017,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/modes/controllers/input-controller.ts",
-   "title": "`packages/coding-agent/src/modes/controllers/input-controller.ts` is long: it has 2947 lines, more than 1500",
+   "title": "`packages/coding-agent/src/modes/controllers/input-controller.ts` is long: it has 2370 lines, more than 1500",
    "at": "packages/coding-agent/src/modes/controllers/input-controller.ts:1",
    "notes": [],
    "body": [],
@@ -1118,17 +1025,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/coding-agent/src/modes/controllers/mcp-command-controller.ts",
-   "title": "`packages/coding-agent/src/modes/controllers/mcp-command-controller.ts` is long: it has 1742 lines, more than 1500",
-   "at": "packages/coding-agent/src/modes/controllers/mcp-command-controller.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/coding-agent/src/modes/controllers/selector-controller.ts",
-   "title": "`packages/coding-agent/src/modes/controllers/selector-controller.ts` is long: it has 2617 lines, more than 1500",
+   "title": "`packages/coding-agent/src/modes/controllers/selector-controller.ts` is long: it has 2289 lines, more than 1500",
    "at": "packages/coding-agent/src/modes/controllers/selector-controller.ts:1",
    "notes": [],
    "body": [],
@@ -1137,7 +1035,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/modes/interactive-mode.ts",
-   "title": "`packages/coding-agent/src/modes/interactive-mode.ts` is long: it has 8171 lines, more than 1500",
+   "title": "`packages/coding-agent/src/modes/interactive-mode.ts` is long: it has 6747 lines, more than 1500",
    "at": "packages/coding-agent/src/modes/interactive-mode.ts:1",
    "notes": [],
    "body": [],
@@ -1145,17 +1043,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/coding-agent/src/modes/rpc/rpc-client.ts",
-   "title": "`packages/coding-agent/src/modes/rpc/rpc-client.ts` is long: it has 1696 lines, more than 1500",
-   "at": "packages/coding-agent/src/modes/rpc/rpc-client.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/coding-agent/src/modes/rpc/rpc-mode.ts",
-   "title": "`packages/coding-agent/src/modes/rpc/rpc-mode.ts` is long: it has 2675 lines, more than 1500",
+   "title": "`packages/coding-agent/src/modes/rpc/rpc-mode.ts` is long: it has 2432 lines, more than 1500",
    "at": "packages/coding-agent/src/modes/rpc/rpc-mode.ts:1",
    "notes": [],
    "body": [],
@@ -1163,17 +1052,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/coding-agent/src/modes/rpc/wire/rpc-wire.generated.ts",
-   "title": "`packages/coding-agent/src/modes/rpc/wire/rpc-wire.generated.ts` is long: it has 1596 lines, more than 1500",
-   "at": "packages/coding-agent/src/modes/rpc/wire/rpc-wire.generated.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/coding-agent/src/sdk.ts",
-   "title": "`packages/coding-agent/src/sdk.ts` is long: it has 5709 lines, more than 1500",
+   "title": "`packages/coding-agent/src/sdk.ts` is long: it has 4888 lines, more than 1500",
    "at": "packages/coding-agent/src/sdk.ts:1",
    "notes": [],
    "body": [],
@@ -1181,17 +1061,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/coding-agent/src/secrets/obfuscator.ts",
-   "title": "`packages/coding-agent/src/secrets/obfuscator.ts` is long: it has 1747 lines, more than 1500",
-   "at": "packages/coding-agent/src/secrets/obfuscator.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/coding-agent/src/session/agent-session.ts",
-   "title": "`packages/coding-agent/src/session/agent-session.ts` is long: it has 16200 lines, more than 1500",
+   "title": "`packages/coding-agent/src/session/agent-session.ts` is long: it has 11966 lines, more than 1500",
    "at": "packages/coding-agent/src/session/agent-session.ts:1",
    "notes": [],
    "body": [],
@@ -1200,7 +1071,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/session/session-advisors.ts",
-   "title": "`packages/coding-agent/src/session/session-advisors.ts` is long: it has 2860 lines, more than 1500",
+   "title": "`packages/coding-agent/src/session/session-advisors.ts` is long: it has 2304 lines, more than 1500",
    "at": "packages/coding-agent/src/session/session-advisors.ts:1",
    "notes": [],
    "body": [],
@@ -1209,7 +1080,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/session/session-maintenance.ts",
-   "title": "`packages/coding-agent/src/session/session-maintenance.ts` is long: it has 6732 lines, more than 1500",
+   "title": "`packages/coding-agent/src/session/session-maintenance.ts` is long: it has 5276 lines, more than 1500",
    "at": "packages/coding-agent/src/session/session-maintenance.ts:1",
    "notes": [],
    "body": [],
@@ -1218,7 +1089,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/session/session-manager.ts",
-   "title": "`packages/coding-agent/src/session/session-manager.ts` is long: it has 4254 lines, more than 1500",
+   "title": "`packages/coding-agent/src/session/session-manager.ts` is long: it has 3477 lines, more than 1500",
    "at": "packages/coding-agent/src/session/session-manager.ts:1",
    "notes": [],
    "body": [],
@@ -1227,7 +1098,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/session/session-tools.ts",
-   "title": "`packages/coding-agent/src/session/session-tools.ts` is long: it has 2519 lines, more than 1500",
+   "title": "`packages/coding-agent/src/session/session-tools.ts` is long: it has 2050 lines, more than 1500",
    "at": "packages/coding-agent/src/session/session-tools.ts:1",
    "notes": [],
    "body": [],
@@ -1236,7 +1107,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/session/turn-recovery.ts",
-   "title": "`packages/coding-agent/src/session/turn-recovery.ts` is long: it has 3544 lines, more than 1500",
+   "title": "`packages/coding-agent/src/session/turn-recovery.ts` is long: it has 2634 lines, more than 1500",
    "at": "packages/coding-agent/src/session/turn-recovery.ts:1",
    "notes": [],
    "body": [],
@@ -1245,7 +1116,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/task/executor.ts",
-   "title": "`packages/coding-agent/src/task/executor.ts` is long: it has 4862 lines, more than 1500",
+   "title": "`packages/coding-agent/src/task/executor.ts` is long: it has 4309 lines, more than 1500",
    "at": "packages/coding-agent/src/task/executor.ts:1",
    "notes": [],
    "body": [],
@@ -1254,7 +1125,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/task/index.ts",
-   "title": "`packages/coding-agent/src/task/index.ts` is long: it has 1801 lines, more than 1500",
+   "title": "`packages/coding-agent/src/task/index.ts` is long: it has 1604 lines, more than 1500",
    "at": "packages/coding-agent/src/task/index.ts:1",
    "notes": [],
    "body": [],
@@ -1263,7 +1134,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/tools/bash.ts",
-   "title": "`packages/coding-agent/src/tools/bash.ts` is long: it has 2269 lines, more than 1500",
+   "title": "`packages/coding-agent/src/tools/bash.ts` is long: it has 2000 lines, more than 1500",
    "at": "packages/coding-agent/src/tools/bash.ts:1",
    "notes": [],
    "body": [],
@@ -1272,7 +1143,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/tools/browser/cmux/cmux-tab.ts",
-   "title": "`packages/coding-agent/src/tools/browser/cmux/cmux-tab.ts` is long: it has 2342 lines, more than 1500",
+   "title": "`packages/coding-agent/src/tools/browser/cmux/cmux-tab.ts` is long: it has 2159 lines, more than 1500",
    "at": "packages/coding-agent/src/tools/browser/cmux/cmux-tab.ts:1",
    "notes": [],
    "body": [],
@@ -1281,7 +1152,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/tools/browser/interactions.ts",
-   "title": "`packages/coding-agent/src/tools/browser/interactions.ts` is long: it has 1807 lines, more than 1500",
+   "title": "`packages/coding-agent/src/tools/browser/interactions.ts` is long: it has 1789 lines, more than 1500",
    "at": "packages/coding-agent/src/tools/browser/interactions.ts:1",
    "notes": [],
    "body": [],
@@ -1290,7 +1161,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/tools/browser/relay/bridge.ts",
-   "title": "`packages/coding-agent/src/tools/browser/relay/bridge.ts` is long: it has 2493 lines, more than 1500",
+   "title": "`packages/coding-agent/src/tools/browser/relay/bridge.ts` is long: it has 2190 lines, more than 1500",
    "at": "packages/coding-agent/src/tools/browser/relay/bridge.ts:1",
    "notes": [],
    "body": [],
@@ -1299,7 +1170,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/tools/browser/tab-supervisor.ts",
-   "title": "`packages/coding-agent/src/tools/browser/tab-supervisor.ts` is long: it has 2586 lines, more than 1500",
+   "title": "`packages/coding-agent/src/tools/browser/tab-supervisor.ts` is long: it has 2445 lines, more than 1500",
    "at": "packages/coding-agent/src/tools/browser/tab-supervisor.ts:1",
    "notes": [],
    "body": [],
@@ -1308,7 +1179,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/tools/browser/tab-worker.ts",
-   "title": "`packages/coding-agent/src/tools/browser/tab-worker.ts` is long: it has 4099 lines, more than 1500",
+   "title": "`packages/coding-agent/src/tools/browser/tab-worker.ts` is long: it has 3827 lines, more than 1500",
    "at": "packages/coding-agent/src/tools/browser/tab-worker.ts:1",
    "notes": [],
    "body": [],
@@ -1317,7 +1188,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/tools/browser/tern/tern-tab.ts",
-   "title": "`packages/coding-agent/src/tools/browser/tern/tern-tab.ts` is long: it has 4273 lines, more than 1500",
+   "title": "`packages/coding-agent/src/tools/browser/tern/tern-tab.ts` is long: it has 3653 lines, more than 1500",
    "at": "packages/coding-agent/src/tools/browser/tern/tern-tab.ts:1",
    "notes": [],
    "body": [],
@@ -1326,7 +1197,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/tools/computer/worker.ts",
-   "title": "`packages/coding-agent/src/tools/computer/worker.ts` is long: it has 2061 lines, more than 1500",
+   "title": "`packages/coding-agent/src/tools/computer/worker.ts` is long: it has 1967 lines, more than 1500",
    "at": "packages/coding-agent/src/tools/computer/worker.ts:1",
    "notes": [],
    "body": [],
@@ -1335,7 +1206,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/tools/read.ts",
-   "title": "`packages/coding-agent/src/tools/read.ts` is long: it has 3347 lines, more than 1500",
+   "title": "`packages/coding-agent/src/tools/read.ts` is long: it has 2998 lines, more than 1500",
    "at": "packages/coding-agent/src/tools/read.ts:1",
    "notes": [],
    "body": [],
@@ -1344,7 +1215,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/ui/composer/composer.tsx",
-   "title": "`packages/coding-agent/src/ui/composer/composer.tsx` is long: it has 1888 lines, more than 1500",
+   "title": "`packages/coding-agent/src/ui/composer/composer.tsx` is long: it has 1676 lines, more than 1500",
    "at": "packages/coding-agent/src/ui/composer/composer.tsx:1",
    "notes": [],
    "body": [],
@@ -1353,7 +1224,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/ui/composer/vim.ts",
-   "title": "`packages/coding-agent/src/ui/composer/vim.ts` is long: it has 1647 lines, more than 1500",
+   "title": "`packages/coding-agent/src/ui/composer/vim.ts` is long: it has 1606 lines, more than 1500",
    "at": "packages/coding-agent/src/ui/composer/vim.ts:1",
    "notes": [],
    "body": [],
@@ -1361,17 +1232,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/coding-agent/src/ui/overlays/advisor-config/advisor-config.tsx",
-   "title": "`packages/coding-agent/src/ui/overlays/advisor-config/advisor-config.tsx` is long: it has 1585 lines, more than 1500",
-   "at": "packages/coding-agent/src/ui/overlays/advisor-config/advisor-config.tsx:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/coding-agent/src/ui/overlays/pickers/model-hub-state.ts",
-   "title": "`packages/coding-agent/src/ui/overlays/pickers/model-hub-state.ts` is long: it has 1820 lines, more than 1500",
+   "title": "`packages/coding-agent/src/ui/overlays/pickers/model-hub-state.ts` is long: it has 1744 lines, more than 1500",
    "at": "packages/coding-agent/src/ui/overlays/pickers/model-hub-state.ts:1",
    "notes": [],
    "body": [],
@@ -1380,7 +1242,7 @@
   {
    "rule": "long-file",
    "key": "packages/metaharness/adapters/edit/runner.ts",
-   "title": "`packages/metaharness/adapters/edit/runner.ts` is long: it has 1892 lines, more than 1500",
+   "title": "`packages/metaharness/adapters/edit/runner.ts` is long: it has 1858 lines, more than 1500",
    "at": "packages/metaharness/adapters/edit/runner.ts:1",
    "notes": [],
    "body": [],
@@ -1389,7 +1251,7 @@
   {
    "rule": "long-file",
    "key": "packages/metaharness/src/web/app.tsx",
-   "title": "`packages/metaharness/src/web/app.tsx` is long: it has 1815 lines, more than 1500",
+   "title": "`packages/metaharness/src/web/app.tsx` is long: it has 1806 lines, more than 1500",
    "at": "packages/metaharness/src/web/app.tsx:1",
    "notes": [],
    "body": [],
@@ -1407,7 +1269,7 @@
   {
    "rule": "long-file",
    "key": "packages/omptype/src/type.ts",
-   "title": "`packages/omptype/src/type.ts` is long: it has 3680 lines, more than 1500",
+   "title": "`packages/omptype/src/type.ts` is long: it has 3592 lines, more than 1500",
    "at": "packages/omptype/src/type.ts:1",
    "notes": [],
    "body": [],
@@ -1416,7 +1278,7 @@
   {
    "rule": "long-file",
    "key": "packages/snapcompact/src/snapcompact.ts",
-   "title": "`packages/snapcompact/src/snapcompact.ts` is long: it has 1604 lines, more than 1500",
+   "title": "`packages/snapcompact/src/snapcompact.ts` is long: it has 1570 lines, more than 1500",
    "at": "packages/snapcompact/src/snapcompact.ts:1",
    "notes": [],
    "body": [],
@@ -1425,7 +1287,7 @@
   {
    "rule": "long-file",
    "key": "packages/stats/src/db.ts",
-   "title": "`packages/stats/src/db.ts` is long: it has 1753 lines, more than 1500",
+   "title": "`packages/stats/src/db.ts` is long: it has 1692 lines, more than 1500",
    "at": "packages/stats/src/db.ts:1",
    "notes": [],
    "body": [],
@@ -1434,17 +1296,8 @@
   {
    "rule": "long-file",
    "key": "packages/stats/src/spotlight-aggregator.ts",
-   "title": "`packages/stats/src/spotlight-aggregator.ts` is long: it has 1566 lines, more than 1500",
+   "title": "`packages/stats/src/spotlight-aggregator.ts` is long: it has 1563 lines, more than 1500",
    "at": "packages/stats/src/spotlight-aggregator.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "packages/utils/src/marked/core.ts",
-   "title": "`packages/utils/src/marked/core.ts` is long: it has 1508 lines, more than 1500",
-   "at": "packages/utils/src/marked/core.ts:1",
    "notes": [],
    "body": [],
    "status": "new"

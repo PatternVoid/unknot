@@ -15,6 +15,7 @@ const listFile = resolve(flag('--list', join(here, 'repos.json')));
 const workDir = resolve(flag('--work', join(here, '.clones')));
 const concurrency = Number(flag('--jobs', '3'));
 const only = flag('--only', '');
+const again = args.includes('--again');
 
 mkdirSync(resultsDir, { recursive: true });
 mkdirSync(workDir, { recursive: true });
@@ -42,15 +43,20 @@ const slug = (repo) => repo.replace('/', '__');
 
 async function measure(entry) {
   const out = join(resultsDir, `${slug(entry.repo)}.json`);
-  if (existsSync(out)) return 'cached';
+  const before = existsSync(out) ? JSON.parse(readFileSync(out, 'utf8')) : null;
+  if (before && !(again && before.commit)) return 'cached';
   const dir = join(workDir, slug(entry.repo));
   rmSync(dir, { recursive: true, force: true });
   const record = { ...entry, measuredAt: new Date().toISOString() };
-  const clone = await run(
-    'git',
-    ['-c', 'core.hooksPath=/dev/null', '-c', 'protocol.file.allow=never', 'clone', '--depth', '1', '--single-branch', '--no-tags', '--quiet', `https://github.com/${entry.repo}.git`, dir],
-    { cwd: workDir, timeoutMs: 15 * 60_000, env: { GIT_LFS_SKIP_SMUDGE: '1', GIT_TERMINAL_PROMPT: '0' } },
-  );
+  const git = (gitArgs, timeoutMs) => run('git', ['-c', 'core.hooksPath=/dev/null', '-c', 'protocol.file.allow=never', ...gitArgs], { cwd: workDir, timeoutMs, env: { GIT_LFS_SKIP_SMUDGE: '1', GIT_TERMINAL_PROMPT: '0' } });
+  const url = `https://github.com/${entry.repo}.git`;
+  let clone;
+  if (before) {
+    mkdirSync(dir, { recursive: true });
+    clone = await git(['-C', dir, 'init', '--quiet'], 30_000);
+    if (clone.code === 0) clone = await git(['-C', dir, 'fetch', '--depth', '1', '--no-tags', '--quiet', url, before.commit], 15 * 60_000);
+    if (clone.code === 0) clone = await git(['-C', dir, 'checkout', '--quiet', 'FETCH_HEAD'], 5 * 60_000);
+  } else clone = await git(['clone', '--depth', '1', '--single-branch', '--no-tags', '--quiet', url, dir], 15 * 60_000);
   if (clone.code !== 0) {
     record.error = clone.timedOut ? 'clone timed out' : `clone failed: ${clone.stderr.trim().slice(-300)}`;
   } else {

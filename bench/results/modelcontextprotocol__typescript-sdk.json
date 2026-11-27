@@ -5,24 +5,11 @@
  "created": "2024-09-24",
  "pushed": "2026-11-25",
  "desc": "The official TypeScript SDK for Model Context Protocol servers and clients",
- "measuredAt": "2026-11-26T08:44:23.791Z",
+ "measuredAt": "2026-11-27T12:18:32.275Z",
  "commit": "5ee54ee30ddc00a914a3d981880f87fdce0e6246",
- "seconds": 6.2,
- "files": 399,
+ "seconds": 3,
+ "files": 255,
  "findings": [
-  {
-   "rule": "field-leak",
-   "key": "examples/cli-client/script/scriptedUi.ts#ScriptedUI.cancelOnStatusMatching",
-   "title": "`ScriptedUI.cancelOnStatusMatching` is changed outside `ScriptedUI`: 1 file in 1 module",
-   "at": "examples/cli-client/script/scriptedUi.ts:18",
-   "notes": [
-    "examples/cli-client/script/session.ts:218"
-   ],
-   "body": [
-    "ScriptedUI.cancelOnStatusMatching ◀━ examples/cli-client/script"
-   ],
-   "status": "new"
-  },
   {
    "rule": "import-cycle",
    "key": "packages/core-internal/src/shared/inboundClassification.ts <-> packages/core-internal/src/shared/mcpParamHeaders.ts",
@@ -44,33 +31,6 @@
     "packages/core-internal/src/shared/inputRequiredEngine.ts imports packages/core-internal/src/shared/protocol.ts",
     "packages/core-internal/src/shared/protocol.ts imports packages/core-internal/src/shared/inputRequiredEngine.ts"
    ],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "packages/client/src/client/client.ts",
-   "title": "`packages/client/src/client/client.ts` is long: it has 2116 lines, more than 1500",
-   "at": "packages/client/src/client/client.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "packages/core-internal/src/shared/protocol.ts",
-   "title": "`packages/core-internal/src/shared/protocol.ts` is long: it has 1766 lines, more than 1500",
-   "at": "packages/core-internal/src/shared/protocol.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "packages/server/src/server/mcp.ts",
-   "title": "`packages/server/src/server/mcp.ts` is long: it has 1526 lines, more than 1500",
-   "at": "packages/server/src/server/mcp.ts:1",
-   "notes": [],
    "body": [],
    "status": "new"
   },

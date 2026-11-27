@@ -5,10 +5,10 @@
  "created": "2016-09-22",
  "pushed": "2026-11-25",
  "desc": "Streaming music player that finds free music for you",
- "measuredAt": "2026-11-26T08:38:51.858Z",
+ "measuredAt": "2026-11-27T12:14:42.711Z",
  "commit": "7462fa4057fa0a0bf175208501dcb33d30d2651d",
- "seconds": 3.3,
- "files": 1037,
+ "seconds": 2.4,
+ "files": 1036,
  "findings": [
   {
    "rule": "field-leak",
@@ -87,21 +87,6 @@
    ],
    "body": [
     "layers, lowest first: packages/player/src/components ◀ packages/player/src/views/Plugins"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
-   "key": "packages/player/src/views/Plugins/InstalledPlugins.tsx#InstalledPlugins.onGoToStore",
-   "title": "`onGoToStore` passes through 3 components that never use it",
-   "at": "packages/player/src/views/Plugins/InstalledPlugins.tsx:56",
-   "notes": [
-    "packages/player/src/views/Plugins/InstalledPlugins.tsx:56: InstalledPlugins only hands `onGoToStore` down",
-    "packages/player/src/views/Plugins/InstalledPlugins.tsx:21: InstalledPluginsContent only hands `onGoToStore` down",
-    "packages/player/src/views/Plugins/InstalledPluginsEmptyState.tsx:26: InstalledPluginsEmptyState only hands `onGoToStore` down"
-   ],
-   "body": [
-    "InstalledPlugins ━▶ InstalledPluginsContent ━▶ InstalledPluginsEmptyState ━▶ Button"
    ],
    "status": "new"
   },

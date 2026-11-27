@@ -57,33 +57,33 @@ Requires Node 20.11 or newer. Nothing to install, nothing to configure.
 ## The leaderboard
 
 <!-- leaderboard:start -->
-We ran `unknot` with zero configuration over the **104 most starred TypeScript repositories of the AI ecosystem**: 425,772 source files, 7,841 structural findings, every one published with its file and line.
+We ran `unknot` with zero configuration over the **104 most starred TypeScript repositories of the AI ecosystem**: 408,275 source files, 7,190 structural findings, every one published with its file and line.
 
 | Grade | ![A](https://img.shields.io/badge/-A-2ea043?style=flat-square) | ![B](https://img.shields.io/badge/-B-56a64b?style=flat-square) | ![C](https://img.shields.io/badge/-C-bf8700?style=flat-square) | ![D](https://img.shields.io/badge/-D-bc4c00?style=flat-square) | ![F](https://img.shields.io/badge/-F-cf222e?style=flat-square) |
 |---|---|---|---|---|---|
-| Repositories | 16 | 25 | 28 | 19 | 16 |
+| Repositories | 21 | 28 | 26 | 19 | 10 |
 
 The 15 most starred of them, and where each one stands:
 
 | Grade | Repository | Stars | Files | Knots / 1000 files | Rank |
 |---|---|---|---|---|---|
-| ![C](https://img.shields.io/badge/-C-bf8700?style=flat-square) | [morluto/rea](https://github.com/morluto/rea) | 479k | 3,381 | 33.1 | 62 of 104 |
-| ![A](https://img.shields.io/badge/-A-2ea043?style=flat-square) | [openclaw/openclaw](https://github.com/openclaw/openclaw) | 395k | 31,549 | 13.7 | 10 of 104 |
-| ![C](https://img.shields.io/badge/-C-bf8700?style=flat-square) | [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | 287k | 3,839 | 29.5 | 52 of 104 |
-| ![F](https://img.shields.io/badge/-F-cf222e?style=flat-square) | [n8n-io/n8n](https://github.com/n8n-io/n8n) | 212k | 15,645 | 51.1 | 90 of 104 |
-| ![C](https://img.shields.io/badge/-C-bf8700?style=flat-square) | [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | 210k | 271 | 31.5 | 57 of 104 |
-| ![A](https://img.shields.io/badge/-A-2ea043?style=flat-square) | [stablyai/orca](https://github.com/stablyai/orca) | 139k | 30,374 | 17.1 | 16 of 104 |
-| ![A](https://img.shields.io/badge/-A-2ea043?style=flat-square) | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | 129k | 3,924 | 8.5 | 4 of 104 |
-| ![C](https://img.shields.io/badge/-C-bf8700?style=flat-square) | [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | 120k | 1,132 | 34.9 | 67 of 104 |
-| ![D](https://img.shields.io/badge/-D-bc4c00?style=flat-square) | [paperclipai/paperclip](https://github.com/paperclipai/paperclip) | 117k | 6,055 | 41.4 | 79 of 104 |
-| ![A](https://img.shields.io/badge/-A-2ea043?style=flat-square) | [supabase/supabase](https://github.com/supabase/supabase) | 116k | 7,609 | 16.7 | 15 of 104 |
-| ![F](https://img.shields.io/badge/-F-cf222e?style=flat-square) | [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) | 109k | 1,209 | 102.1 | 102 of 104 |
+| ![C](https://img.shields.io/badge/-C-bf8700?style=flat-square) | [morluto/rea](https://github.com/morluto/rea) | 479k | 3,380 | 32.3 | 71 of 104 |
+| ![A](https://img.shields.io/badge/-A-2ea043?style=flat-square) | [openclaw/openclaw](https://github.com/openclaw/openclaw) | 395k | 31,517 | 13.0 | 9 of 104 |
+| ![B](https://img.shields.io/badge/-B-56a64b?style=flat-square) | [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | 287k | 3,797 | 23.7 | 36 of 104 |
+| ![D](https://img.shields.io/badge/-D-bc4c00?style=flat-square) | [n8n-io/n8n](https://github.com/n8n-io/n8n) | 212k | 15,617 | 42.9 | 87 of 104 |
+| ![C](https://img.shields.io/badge/-C-bf8700?style=flat-square) | [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | 210k | 271 | 31.5 | 66 of 104 |
+| ![A](https://img.shields.io/badge/-A-2ea043?style=flat-square) | [stablyai/orca](https://github.com/stablyai/orca) | 139k | 30,356 | 12.8 | 8 of 104 |
+| ![A](https://img.shields.io/badge/-A-2ea043?style=flat-square) | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | 129k | 1,671 | 8.1 | 4 of 104 |
+| ![C](https://img.shields.io/badge/-C-bf8700?style=flat-square) | [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | 120k | 1,131 | 28.0 | 54 of 104 |
+| ![D](https://img.shields.io/badge/-D-bc4c00?style=flat-square) | [paperclipai/paperclip](https://github.com/paperclipai/paperclip) | 117k | 6,024 | 39.5 | 82 of 104 |
+| ![A](https://img.shields.io/badge/-A-2ea043?style=flat-square) | [supabase/supabase](https://github.com/supabase/supabase) | 116k | 6,859 | 17.3 | 20 of 104 |
+| ![D](https://img.shields.io/badge/-D-bc4c00?style=flat-square) | [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) | 109k | 1,205 | 47.2 | 94 of 104 |
 | ![A](https://img.shields.io/badge/-A-2ea043?style=flat-square) | [Egonex-AI/Understand-Anything](https://github.com/Egonex-AI/Understand-Anything) | 95k | 204 | 2.0 | 1 of 104 |
-| ![B](https://img.shields.io/badge/-B-56a64b?style=flat-square) | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | 94k | 1,541 | 19.6 | 23 of 104 |
-| ![C](https://img.shields.io/badge/-C-bf8700?style=flat-square) | [koala73/worldmonitor](https://github.com/koala73/worldmonitor) | 91k | 1,405 | 34.0 | 64 of 104 |
-| ![B](https://img.shields.io/badge/-B-56a64b?style=flat-square) | [cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute) | 90k | 7,422 | 22.3 | 30 of 104 |
+| ![A](https://img.shields.io/badge/-A-2ea043?style=flat-square) | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | 94k | 1,541 | 15.2 | 15 of 104 |
+| ![C](https://img.shields.io/badge/-C-bf8700?style=flat-square) | [koala73/worldmonitor](https://github.com/koala73/worldmonitor) | 91k | 1,316 | 31.6 | 67 of 104 |
+| ![B](https://img.shields.io/badge/-B-56a64b?style=flat-square) | [cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute) | 90k | 7,326 | 19.3 | 26 of 104 |
 
-Cleanest of all: [Egonex-AI/Understand-Anything](https://github.com/Egonex-AI/Understand-Anything) at 2.0 knots per 1000 files. Knottiest: [teambit/bit](https://github.com/teambit/bit) at 278.9.
+Cleanest of all: [Egonex-AI/Understand-Anything](https://github.com/Egonex-AI/Understand-Anything) at 2.0 knots per 1000 files. Knottiest: [teambit/bit](https://github.com/teambit/bit) at 128.5.
 
 **[Full leaderboard: all 104 repositories, the method and every finding →](LEADERBOARD.md)**
 <!-- leaderboard:end -->
@@ -123,7 +123,7 @@ unknot score: B  24.6 knots per 1000 files (38 findings in 1808 files)
 
 One idea stands behind every rule: **deep modules, narrow interfaces** (John Ousterhout, *A Philosophy of Software Design*).
 
-**Precise by design.** An import the compiler erases is not a dependency, and neither is a lazy `import()` or a `require()` inside a function. A class named only in a type does not tangle. Reading a field is not a leak, and neither is assigning a handler slot such as `onmessage`. A facade that does real work is not a shallow module. Value objects are not wide injections. Decorated controller methods are not wrappers. A parent folder and its children are one module.
+**Precise by design.** An import the compiler erases is not a dependency, and neither is a lazy `import()` or a `require()` inside a function. A class named only in a type does not tangle. Reading a field is not a leak, and neither is assigning a callback slot such as `onmessage`. Binding a prop to an event of a child is using it, not drilling it. A dictionary with a few formatter functions is data, not a long file. A facade that does real work is not a shallow module. Value objects are not wide injections. Decorated controller methods are not wrappers. A parent folder and its children are one module.
 
 ### Stack coverage
 
@@ -243,7 +243,7 @@ unknot hook          Claude Code Stop hook
 }
 ```
 
-Skipped on their own: test, spec, vitest, cypress and story files, folders named `test`, `tests`, `__tests__`, `__mocks__`, `testing`, `fixtures` and `e2e`, `.d.ts`, `.json`, `node_modules`, minified files and JavaScript build output. An unknown rule, option or key in `.unknot.json` is an error, not a silent no-op.
+Skipped on their own: test, spec, vitest, cypress and story files, folders named `test`, `tests`, `__tests__`, `__mocks__`, `testing`, `fixtures` and `e2e`, `.d.ts`, `.json`, `node_modules`, minified files and JavaScript build output. Generated files (a `@generated`, `DO NOT EDIT` or `autogenerated` header, `generated` folders), vendored code (`vendored`, `third_party`) and `examples` and `benchmarks` folders that sit beside the product source are skipped too. An unknown rule, option or key in `.unknot.json` is an error, not a silent no-op.
 
 </details>
 

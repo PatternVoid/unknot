@@ -108,21 +108,22 @@ function forwardTarget(fn: FunctionLike): ts.LeftHandSideExpression | null {
 }
 
 function isData(st: ts.Statement) {
-  if (!ts.isVariableStatement(st)) return false;
   const plain = (init: ts.Expression | undefined): boolean => {
     while (init && (ts.isAsExpression(init) || ts.isSatisfiesExpression(init) || ts.isParenthesizedExpression(init))) init = init.expression;
     if (!init) return false;
     if (ts.isNewExpression(init) || ts.isCallExpression(init)) return !!init.arguments?.length && init.arguments.every(plain);
     if (ts.isStringLiteralLike(init) || ts.isTemplateExpression(init)) return true;
     if (!ts.isObjectLiteralExpression(init) && !ts.isArrayLiteralExpression(init)) return false;
-    let code = false;
+    let code = 0;
     each(init, (node) => {
-      if (ts.isFunctionLike(node) || ts.isClassExpression(node)) code = true;
-      return !code;
+      if (!ts.isFunctionLike(node) && !ts.isClassExpression(node)) return true;
+      code += node.end - node.pos;
+      return false;
     });
-    return !code;
+    return code * 5 < init.end - init.pos;
   };
-  return st.declarationList.declarations.every((d) => plain(d.initializer));
+  if (ts.isExportAssignment(st)) return plain(st.expression);
+  return ts.isVariableStatement(st) && st.declarationList.declarations.every((d) => plain(d.initializer));
 }
 
 function each(root: ts.Node, fn: (node: ts.Node) => boolean | void) {
@@ -140,7 +141,6 @@ function each(root: ts.Node, fn: (node: ts.Node) => boolean | void) {
 
 const MUTATORS = new Set(['push', 'pop', 'shift', 'unshift', 'splice', 'sort', 'reverse', 'fill', 'copyWithin', 'set', 'add', 'delete', 'clear']);
 const COLLECTIONS = new Set(['Array', 'Map', 'Set', 'WeakMap', 'WeakSet']);
-const HANDLER_SLOT = /^on[A-Z_a-z]/;
 
 function insideFunction(node: ts.Node) {
   for (let p = node.parent; p; p = p.parent) if (ts.isFunctionLike(p)) return true;
@@ -170,7 +170,7 @@ function isMutation(name: ts.Identifier, checker: ts.TypeChecker) {
   const access = name.parent;
   if (!ts.isPropertyAccessExpression(access) || access.name !== name || access.expression.kind === ts.SyntaxKind.ThisKeyword) return false;
   const whole = unwrapped(access);
-  if (assigned(whole)) return !(HANDLER_SLOT.test(name.text) && checker.getNonNullableType(checker.getTypeAtLocation(access)).getCallSignatures().length > 0);
+  if (assigned(whole)) return checker.getNonNullableType(checker.getTypeAtLocation(access)).getCallSignatures().length === 0;
   const outer = whole.parent;
   if (ts.isElementAccessExpression(outer) && outer.expression === whole) return assigned(unwrapped(outer));
   if (!ts.isPropertyAccessExpression(outer) || outer.expression !== whole) return false;
@@ -232,11 +232,14 @@ function typeOnlyImport(node: ts.ImportDeclaration | ts.ExportDeclaration) {
   return !!named && ts.isNamedImports(named) && named.elements.length > 0 && named.elements.every((e) => e.isTypeOnly);
 }
 
+const GENERATED_HEADER = /@generated|do not edit|auto-?generated/i;
+const EVENT_ATTR = /^on[A-Z]/;
+const generated = (sf: ts.SourceFile) => (ts.getLeadingCommentRanges(sf.text, ts.getShebang(sf.text)?.length ?? 0) ?? []).some((c) => c.pos < 500 && GENERATED_HEADER.test(sf.text.slice(c.pos, c.end)));
+
 export function collect(model: Model, program: ts.Program, accept: (file: string) => boolean) {
   const checker = program.getTypeChecker();
-  const scanner = ts.createScanner(ts.ScriptTarget.Latest, true);
   const rel =(file: string) => path.relative(model.root, realName(file)).split(path.sep).join('/');
-  const sources = program.getSourceFiles().filter((sf) => accept(sf.fileName));
+  const sources = program.getSourceFiles().filter((sf) => accept(sf.fileName) && !generated(sf));
   const inScope = new Set(sources.map((sf) => sf.fileName));
   for (const sf of sources) model.files.add(rel(sf.fileName));
 
@@ -287,13 +290,20 @@ export function collect(model: Model, program: ts.Program, accept: (file: string
     }
 
     const lineAt = (pos: number) => sf.getLineAndCharacterOfPosition(pos).line;
+    const starts = sf.getLineStarts();
+    const blank = (line: number) => sf.text.slice(starts[line], starts[line + 1] ?? sf.text.length).trim() === '';
     const coded = new Set<number>();
-    for (const st of sf.statements) {
-      if (isData(st)) continue;
-      const from = st.getStart(sf);
-      scanner.setText(sf.text, from, st.end - from);
-      while (scanner.scan() !== ts.SyntaxKind.EndOfFileToken) for (let line = lineAt(scanner.getTokenStart()), last = lineAt(scanner.getTokenEnd()); line <= last; line++) coded.add(line);
-    }
+    const mark = (root: ts.Node) =>
+      each(root, (node) => {
+        const from = node.getStart(sf);
+        if (from >= node.end) return;
+        const first = lineAt(from);
+        const last = lineAt(node.end - 1);
+        coded.add(first);
+        coded.add(last);
+        if (last - first > 1 && (ts.isJsxText(node) || ts.isTemplateLiteralToken(node) || ts.isStringLiteralLike(node))) for (let line = first + 1; line < last; line++) if (!blank(line)) coded.add(line);
+      });
+    for (const st of sf.statements) if (!isData(st)) mark(st);
     model.lines.set(file, coded.size);
     const diForwardRef = sf.statements.some((st) => ts.isImportDeclaration(st) && ts.isStringLiteral(st.moduleSpecifier) && DI_PACKAGES.has(st.moduleSpecifier.text) && /\bforwardRef\b/.test(st.importClause?.getText() ?? ''));
 
@@ -329,7 +339,7 @@ export function collect(model: Model, program: ts.Program, accept: (file: string
         const holder = value.parent;
         if (ts.isJsxExpression(holder) && ts.isJsxAttribute(holder.parent) && ts.isIdentifier(holder.parent.name)) {
           const child = componentKeyOf(holder.parent.parent.parent.tagName);
-          if (child) {
+          if (child && !(holder.parent.name.text !== prop && EVENT_ATTR.test(holder.parent.name.text))) {
             use.passes.push({ child, attr: holder.parent.name.text, line: lineOf(value) });
             return;
           }

@@ -5,10 +5,10 @@
  "created": "2023-06-19",
  "pushed": "2026-11-26",
  "desc": "The Frontend Stack for Agents & Generative UI. React, Angular, Mobile, Slack, and more.  Makers of the AG-UI Protocol",
- "measuredAt": "2026-11-26T08:21:34.980Z",
+ "measuredAt": "2026-11-27T12:06:12.764Z",
  "commit": "9d0881d42199382889dad5a1d3362b1742d352c6",
- "seconds": 96.1,
- "files": 12856,
+ "seconds": 37,
+ "files": 9447,
  "findings": [
   {
    "rule": "field-leak",
@@ -38,56 +38,6 @@
     "also changed outside: credentials",
     "kept: runtimeUrl"
    ],
-   "status": "new"
-  },
-  {
-   "rule": "import-cycle",
-   "key": "examples/showcases/reskinnable-demo/src/skins/ledgerline/data/policy.ts <-> examples/showcases/reskinnable-demo/src/skins/ledgerline/data/seed.ts",
-   "title": "2 files import each other",
-   "at": "examples/showcases/reskinnable-demo/src/skins/ledgerline/data/policy.ts",
-   "notes": [
-    "examples/showcases/reskinnable-demo/src/skins/ledgerline/data/policy.ts imports examples/showcases/reskinnable-demo/src/skins/ledgerline/data/seed.ts",
-    "examples/showcases/reskinnable-demo/src/skins/ledgerline/data/seed.ts imports examples/showcases/reskinnable-demo/src/skins/ledgerline/data/policy.ts"
-   ],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "import-cycle",
-   "key": "examples/showcases/reskinnable-demo/src/skins/ledgerline/data/recon-store.ts <-> examples/showcases/reskinnable-demo/src/skins/ledgerline/data/store.ts",
-   "title": "2 files import each other",
-   "at": "examples/showcases/reskinnable-demo/src/skins/ledgerline/data/recon-store.ts",
-   "notes": [
-    "examples/showcases/reskinnable-demo/src/skins/ledgerline/data/recon-store.ts imports examples/showcases/reskinnable-demo/src/skins/ledgerline/data/store.ts",
-    "examples/showcases/reskinnable-demo/src/skins/ledgerline/data/store.ts imports examples/showcases/reskinnable-demo/src/skins/ledgerline/data/recon-store.ts"
-   ],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "import-cycle",
-   "key": "examples/v1/state-machine/src/lib/stages/index.ts <-> examples/v1/state-machine/src/lib/stages/use-stage-build-car.tsx <-> examples/v1/state-machine/src/lib/stages/use-stage-confirm-order.tsx <-> examples/v1/state-machine/src/lib/stages/use-stage-get-contact-info.tsx <-> examples/v1/state-machine/src/lib/stages/use-stage-get-financing-info.tsx <-> examples/v1/state-machine/src/lib/stages/use-stage-get-payment-info.tsx <-> examples/v1/state-machine/src/lib/stages/use-stage-sell-financing.tsx",
-   "title": "7 files import each other",
-   "at": "examples/v1/state-machine/src/lib/stages/index.ts",
-   "notes": [
-    "examples/v1/state-machine/src/lib/stages/index.ts imports examples/v1/state-machine/src/lib/stages/use-stage-build-car.tsx",
-    "examples/v1/state-machine/src/lib/stages/use-stage-build-car.tsx imports examples/v1/state-machine/src/lib/stages/index.ts"
-   ],
-   "body": [
-    "in the cycle: examples/v1/state-machine/src/lib/stages/index.ts, examples/v1/state-machine/src/lib/stages/use-stage-build-car.tsx, examples/v1/state-machine/src/lib/stages/use-stage-confirm-order.tsx, examples/v1/state-machine/src/lib/stages/use-stage-get-contact-info.tsx, examples/v1/state-machine/src/lib/stages/use-stage-get-financing-info.tsx, examples/v1/state-machine/src/lib/stages/use-stage-get-payment-info.tsx, examples/v1/state-machine/src/lib/stages/use-stage-sell-financing.tsx"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "import-cycle",
-   "key": "examples/v1/state-machine/src/lib/types/index.ts <-> examples/v1/state-machine/src/lib/types/orders.ts",
-   "title": "2 files import each other",
-   "at": "examples/v1/state-machine/src/lib/types/index.ts",
-   "notes": [
-    "examples/v1/state-machine/src/lib/types/index.ts imports examples/v1/state-machine/src/lib/types/orders.ts",
-    "examples/v1/state-machine/src/lib/types/orders.ts imports examples/v1/state-machine/src/lib/types/index.ts"
-   ],
-   "body": [],
    "status": "new"
   },
   {
@@ -157,80 +107,8 @@
   },
   {
    "rule": "long-file",
-   "key": "examples/canvas/langgraph-python/src/app/page.tsx",
-   "title": "`examples/canvas/langgraph-python/src/app/page.tsx` is long: it has 1823 lines, more than 1500",
-   "at": "examples/canvas/langgraph-python/src/app/page.tsx:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "examples/canvas/llamaindex-composio/src/app/page.tsx",
-   "title": "`examples/canvas/llamaindex-composio/src/app/page.tsx` is long: it has 2418 lines, more than 1500",
-   "at": "examples/canvas/llamaindex-composio/src/app/page.tsx:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "examples/canvas/llamaindex/src/app/page.tsx",
-   "title": "`examples/canvas/llamaindex/src/app/page.tsx` is long: it has 1560 lines, more than 1500",
-   "at": "examples/canvas/llamaindex/src/app/page.tsx:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "examples/canvas/mastra/src/app/page.tsx",
-   "title": "`examples/canvas/mastra/src/app/page.tsx` is long: it has 1584 lines, more than 1500",
-   "at": "examples/canvas/mastra/src/app/page.tsx:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "examples/canvas/pydantic-ai/src/app/page.tsx",
-   "title": "`examples/canvas/pydantic-ai/src/app/page.tsx` is long: it has 1656 lines, more than 1500",
-   "at": "examples/canvas/pydantic-ai/src/app/page.tsx:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "examples/showcases/a2ui-playground/src/a2ui/catalog/renderers/charts.tsx",
-   "title": "`examples/showcases/a2ui-playground/src/a2ui/catalog/renderers/charts.tsx` is long: it has 1686 lines, more than 1500",
-   "at": "examples/showcases/a2ui-playground/src/a2ui/catalog/renderers/charts.tsx:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "examples/showcases/generative-ui-playground/mcp-server/server.ts",
-   "title": "`examples/showcases/generative-ui-playground/mcp-server/server.ts` is long: it has 1563 lines, more than 1500",
-   "at": "examples/showcases/generative-ui-playground/mcp-server/server.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "examples/showcases/reskinnable-demo/src/skins/commerce/tools.tsx",
-   "title": "`examples/showcases/reskinnable-demo/src/skins/commerce/tools.tsx` is long: it has 1656 lines, more than 1500",
-   "at": "examples/showcases/reskinnable-demo/src/skins/commerce/tools.tsx:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/channels-core/src/create-channel.ts",
-   "title": "`packages/channels-core/src/create-channel.ts` is long: it has 1714 lines, more than 1500",
+   "title": "`packages/channels-core/src/create-channel.ts` is long: it has 1605 lines, more than 1500",
    "at": "packages/channels-core/src/create-channel.ts:1",
    "notes": [],
    "body": [],
@@ -238,17 +116,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/channels-core/src/thread.ts",
-   "title": "`packages/channels-core/src/thread.ts` is long: it has 1531 lines, more than 1500",
-   "at": "packages/channels-core/src/thread.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/channels-intelligence/src/delivery-adapter.ts",
-   "title": "`packages/channels-intelligence/src/delivery-adapter.ts` is long: it has 1637 lines, more than 1500",
+   "title": "`packages/channels-intelligence/src/delivery-adapter.ts` is long: it has 1587 lines, more than 1500",
    "at": "packages/channels-intelligence/src/delivery-adapter.ts:1",
    "notes": [],
    "body": [],
@@ -257,7 +126,7 @@
   {
    "rule": "long-file",
    "key": "packages/channels-intelligence/src/delivery-transport.ts",
-   "title": "`packages/channels-intelligence/src/delivery-transport.ts` is long: it has 1740 lines, more than 1500",
+   "title": "`packages/channels-intelligence/src/delivery-transport.ts` is long: it has 1693 lines, more than 1500",
    "at": "packages/channels-intelligence/src/delivery-transport.ts:1",
    "notes": [],
    "body": [],
@@ -265,17 +134,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/core/src/core/agent-registry.ts",
-   "title": "`packages/core/src/core/agent-registry.ts` is long: it has 1726 lines, more than 1500",
-   "at": "packages/core/src/core/agent-registry.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/core/src/core/run-handler.ts",
-   "title": "`packages/core/src/core/run-handler.ts` is long: it has 1787 lines, more than 1500",
+   "title": "`packages/core/src/core/run-handler.ts` is long: it has 1572 lines, more than 1500",
    "at": "packages/core/src/core/run-handler.ts:1",
    "notes": [],
    "body": [],
@@ -284,7 +144,7 @@
   {
    "rule": "long-file",
    "key": "packages/react-core/src/v2/components/chat/CopilotChatMessageView.tsx",
-   "title": "`packages/react-core/src/v2/components/chat/CopilotChatMessageView.tsx` is long: it has 1865 lines, more than 1500",
+   "title": "`packages/react-core/src/v2/components/chat/CopilotChatMessageView.tsx` is long: it has 1575 lines, more than 1500",
    "at": "packages/react-core/src/v2/components/chat/CopilotChatMessageView.tsx:1",
    "notes": [],
    "body": [],
@@ -293,7 +153,7 @@
   {
    "rule": "long-file",
    "key": "packages/runtime/src/agent/index.ts",
-   "title": "`packages/runtime/src/agent/index.ts` is long: it has 2076 lines, more than 1500",
+   "title": "`packages/runtime/src/agent/index.ts` is long: it has 1918 lines, more than 1500",
    "at": "packages/runtime/src/agent/index.ts:1",
    "notes": [],
    "body": [],
@@ -302,7 +162,7 @@
   {
    "rule": "long-file",
    "key": "packages/runtime/src/v2/runtime/intelligence-platform/client.ts",
-   "title": "`packages/runtime/src/v2/runtime/intelligence-platform/client.ts` is long: it has 2223 lines, more than 1500",
+   "title": "`packages/runtime/src/v2/runtime/intelligence-platform/client.ts` is long: it has 1874 lines, more than 1500",
    "at": "packages/runtime/src/v2/runtime/intelligence-platform/client.ts:1",
    "notes": [],
    "body": [],
@@ -311,7 +171,7 @@
   {
    "rule": "long-file",
    "key": "packages/web-inspector/src/components/learning-view.ts",
-   "title": "`packages/web-inspector/src/components/learning-view.ts` is long: it has 1876 lines, more than 1500",
+   "title": "`packages/web-inspector/src/components/learning-view.ts` is long: it has 1852 lines, more than 1500",
    "at": "packages/web-inspector/src/components/learning-view.ts:1",
    "notes": [],
    "body": [],
@@ -320,7 +180,7 @@
   {
    "rule": "long-file",
    "key": "packages/web-inspector/src/index.ts",
-   "title": "`packages/web-inspector/src/index.ts` is long: it has 20030 lines, more than 1500",
+   "title": "`packages/web-inspector/src/index.ts` is long: it has 19189 lines, more than 1500",
    "at": "packages/web-inspector/src/index.ts:1",
    "notes": [],
    "body": [],
@@ -328,17 +188,8 @@
   },
   {
    "rule": "long-file",
-   "key": "showcase/harness/src/fleet/queue-client.ts",
-   "title": "`showcase/harness/src/fleet/queue-client.ts` is long: it has 1755 lines, more than 1500",
-   "at": "showcase/harness/src/fleet/queue-client.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "showcase/harness/src/orchestrator.ts",
-   "title": "`showcase/harness/src/orchestrator.ts` is long: it has 3297 lines, more than 1500",
+   "title": "`showcase/harness/src/orchestrator.ts` is long: it has 2542 lines, more than 1500",
    "at": "showcase/harness/src/orchestrator.ts:1",
    "notes": [],
    "body": [],
@@ -347,7 +198,7 @@
   {
    "rule": "long-file",
    "key": "showcase/harness/src/probes/drivers/d4-chat-roundtrip.ts",
-   "title": "`showcase/harness/src/probes/drivers/d4-chat-roundtrip.ts` is long: it has 1944 lines, more than 1500",
+   "title": "`showcase/harness/src/probes/drivers/d4-chat-roundtrip.ts` is long: it has 1641 lines, more than 1500",
    "at": "showcase/harness/src/probes/drivers/d4-chat-roundtrip.ts:1",
    "notes": [],
    "body": [],
@@ -356,7 +207,7 @@
   {
    "rule": "long-file",
    "key": "showcase/harness/src/probes/drivers/d6-all-pills.ts",
-   "title": "`showcase/harness/src/probes/drivers/d6-all-pills.ts` is long: it has 2060 lines, more than 1500",
+   "title": "`showcase/harness/src/probes/drivers/d6-all-pills.ts` is long: it has 1828 lines, more than 1500",
    "at": "showcase/harness/src/probes/drivers/d6-all-pills.ts:1",
    "notes": [],
    "body": [],
@@ -364,17 +215,8 @@
   },
   {
    "rule": "long-file",
-   "key": "showcase/harness/src/probes/helpers/browser-pool.ts",
-   "title": "`showcase/harness/src/probes/helpers/browser-pool.ts` is long: it has 1831 lines, more than 1500",
-   "at": "showcase/harness/src/probes/helpers/browser-pool.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "showcase/integrations/claude-sdk-typescript/src/agent_server.ts",
-   "title": "`showcase/integrations/claude-sdk-typescript/src/agent_server.ts` is long: it has 1932 lines, more than 1500",
+   "title": "`showcase/integrations/claude-sdk-typescript/src/agent_server.ts` is long: it has 1859 lines, more than 1500",
    "at": "showcase/integrations/claude-sdk-typescript/src/agent_server.ts:1",
    "notes": [],
    "body": [],
@@ -383,144 +225,10 @@
   {
    "rule": "long-file",
    "key": "showcase/scripts/create-integration/index.ts",
-   "title": "`showcase/scripts/create-integration/index.ts` is long: it has 2006 lines, more than 1500",
+   "title": "`showcase/scripts/create-integration/index.ts` is long: it has 1796 lines, more than 1500",
    "at": "showcase/scripts/create-integration/index.ts:1",
    "notes": [],
    "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "module-cycle",
-   "key": "examples/showcases/a2ui-playground/src/a2ui/catalog <-> examples/showcases/a2ui-playground/src/design-systems",
-   "title": "2 modules import each other; 1 import goes against the layers",
-   "at": "examples/showcases/a2ui-playground/src/a2ui/catalog/catalog.ts",
-   "notes": [
-    "upward import: examples/showcases/a2ui-playground/src/a2ui/catalog/catalog.ts -> examples/showcases/a2ui-playground/src/design-systems/overrides.ts"
-   ],
-   "body": [
-    "layers, lowest first: examples/showcases/a2ui-playground/src/a2ui/catalog ◀ examples/showcases/a2ui-playground/src/design-systems"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "module-cycle",
-   "key": "examples/showcases/a2ui-playground/src/components/site <-> examples/showcases/a2ui-playground/src/components/start",
-   "title": "2 modules import each other; 1 import goes against the layers",
-   "at": "examples/showcases/a2ui-playground/src/components/site/site-header.tsx",
-   "notes": [
-    "upward import: examples/showcases/a2ui-playground/src/components/site/site-header.tsx -> examples/showcases/a2ui-playground/src/components/start/links.ts"
-   ],
-   "body": [
-    "layers, lowest first: examples/showcases/a2ui-playground/src/components/site ◀ examples/showcases/a2ui-playground/src/components/start"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "module-cycle",
-   "key": "examples/showcases/enterprise-brex/src/app/team <-> examples/showcases/enterprise-brex/src/components <-> examples/showcases/enterprise-brex/src/components/ui <-> examples/showcases/enterprise-brex/src/hooks",
-   "title": "4 modules import each other; 4 imports go against the layers",
-   "at": "examples/showcases/enterprise-brex/src/components/auth-context.tsx",
-   "notes": [
-    "upward import: examples/showcases/enterprise-brex/src/components/auth-context.tsx -> examples/showcases/enterprise-brex/src/app/team/actions.ts",
-    "upward import: examples/showcases/enterprise-brex/src/components/ui/toaster.tsx -> examples/showcases/enterprise-brex/src/hooks/use-toast.ts",
-    "upward import: examples/showcases/enterprise-brex/src/components/copilot-context.tsx -> examples/showcases/enterprise-brex/src/hooks/use-service-now.tsx",
-    "upward import: examples/showcases/enterprise-brex/src/components/code-snippet.tsx -> examples/showcases/enterprise-brex/src/hooks/use-toast.ts"
-   ],
-   "body": [
-    "layers, lowest first: examples/showcases/enterprise-brex/src/components ◀ examples/showcases/enterprise-brex/src/components/ui ◀ examples/showcases/enterprise-brex/src/hooks ◀ examples/showcases/enterprise-brex/src/app/team"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "module-cycle",
-   "key": "examples/showcases/mcp-demo/src/components <-> examples/showcases/mcp-demo/src/providers",
-   "title": "2 modules import each other; 1 import goes against the layers",
-   "at": "examples/showcases/mcp-demo/src/components/mcp-config-modal.tsx",
-   "notes": [
-    "upward import: examples/showcases/mcp-demo/src/components/mcp-config-modal.tsx -> examples/showcases/mcp-demo/src/providers/Providers.tsx"
-   ],
-   "body": [
-    "layers, lowest first: examples/showcases/mcp-demo/src/components ◀ examples/showcases/mcp-demo/src/providers"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "module-cycle",
-   "key": "examples/showcases/reskinnable-demo/src/components/ui <-> examples/showcases/reskinnable-demo/src/lib <-> examples/showcases/reskinnable-demo/src/shell <-> examples/showcases/reskinnable-demo/src/shell/chat <-> examples/showcases/reskinnable-demo/src/shell/subagents <-> examples/showcases/reskinnable-demo/src/skins/airline <-> examples/showcases/reskinnable-demo/src/skins/banking <-> examples/showcases/reskinnable-demo/src/skins/bookstore <-> examples/showcases/reskinnable-demo/src/skins/commerce <-> examples/showcases/reskinnable-demo/src/skins/exec <-> examples/showcases/reskinnable-demo/src/skins/exec/intelligence <-> examples/showcases/reskinnable-demo/src/skins/keel <-> examples/showcases/reskinnable-demo/src/skins/ledgerline <-> examples/showcases/reskinnable-demo/src/skins/logistics <-> examples/showcases/reskinnable-demo/src/skins/myelin <-> examples/showcases/reskinnable-demo/src/skins/people",
-   "title": "16 modules import each other; 22 imports go against the layers",
-   "at": "examples/showcases/reskinnable-demo/src/lib/locked-skin.ts",
-   "notes": [
-    "upward import: examples/showcases/reskinnable-demo/src/lib/locked-skin.ts -> examples/showcases/reskinnable-demo/src/shell/skins-config.ts",
-    "upward import: examples/showcases/reskinnable-demo/src/shell/chat/chat-panel.tsx -> examples/showcases/reskinnable-demo/src/shell/subagents/subagent-message-filter.tsx",
-    "upward import: examples/showcases/reskinnable-demo/src/shell/agent-registry.ts -> examples/showcases/reskinnable-demo/src/skins/banking/agent.ts",
-    "upward import: examples/showcases/reskinnable-demo/src/shell/registry.ts -> examples/showcases/reskinnable-demo/src/skins/banking/skin.tsx",
-    "upward import: examples/showcases/reskinnable-demo/src/shell/agent-registry.ts -> examples/showcases/reskinnable-demo/src/skins/airline/agent.ts",
-    "upward import: examples/showcases/reskinnable-demo/src/shell/registry.ts -> examples/showcases/reskinnable-demo/src/skins/airline/skin.tsx",
-    "upward import: examples/showcases/reskinnable-demo/src/shell/agent-registry.ts -> examples/showcases/reskinnable-demo/src/skins/keel/agent.ts",
-    "upward import: examples/showcases/reskinnable-demo/src/shell/registry.ts -> examples/showcases/reskinnable-demo/src/skins/keel/skin.tsx",
-    "upward import: examples/showcases/reskinnable-demo/src/shell/agent-registry.ts -> examples/showcases/reskinnable-demo/src/skins/logistics/agent.ts",
-    "upward import: examples/showcases/reskinnable-demo/src/shell/registry.ts -> examples/showcases/reskinnable-demo/src/skins/logistics/skin.tsx",
-    "upward import: examples/showcases/reskinnable-demo/src/shell/agent-registry.ts -> examples/showcases/reskinnable-demo/src/skins/people/agent.ts",
-    "upward import: examples/showcases/reskinnable-demo/src/shell/registry.ts -> examples/showcases/reskinnable-demo/src/skins/people/skin.tsx"
-   ],
-   "body": [
-    "layers, lowest first: examples/showcases/reskinnable-demo/src/lib ◀ examples/showcases/reskinnable-demo/src/components/ui ◀ examples/showcases/reskinnable-demo/src/skins/exec/intelligence ◀ examples/showcases/reskinnable-demo/src/shell ◀ examples/showcases/reskinnable-demo/src/skins/airline ◀ examples/showcases/reskinnable-demo/src/skins/bookstore ◀ examples/showcases/reskinnable-demo/src/skins/commerce ◀ examples/showcases/reskinnable-demo/src/skins/exec ◀ examples/showcases/reskinnable-demo/src/skins/keel ◀ examples/showcases/reskinnable-demo/src/skins/ledgerline ◀ examples/showcases/reskinnable-demo/src/skins/logistics ◀ examples/showcases/reskinnable-demo/src/skins/myelin ◀ examples/showcases/reskinnable-demo/src/skins/people ◀ examples/showcases/reskinnable-demo/src/shell/chat ◀ examples/showcases/reskinnable-demo/src/shell/subagents ◀ examples/showcases/reskinnable-demo/src/skins/banking"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "module-cycle",
-   "key": "examples/showcases/reskinnable-demo/src/skins/exec/blocks <-> examples/showcases/reskinnable-demo/src/skins/exec/catalog <-> examples/showcases/reskinnable-demo/src/skins/exec/data",
-   "title": "3 modules import each other; 1 import goes against the layers",
-   "at": "examples/showcases/reskinnable-demo/src/skins/exec/data/store.ts",
-   "notes": [
-    "upward import: examples/showcases/reskinnable-demo/src/skins/exec/data/store.ts -> examples/showcases/reskinnable-demo/src/skins/exec/blocks/build-block-ops.ts"
-   ],
-   "body": [
-    "layers, lowest first: examples/showcases/reskinnable-demo/src/skins/exec/data ◀ examples/showcases/reskinnable-demo/src/skins/exec/catalog ◀ examples/showcases/reskinnable-demo/src/skins/exec/blocks"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "module-cycle",
-   "key": "examples/showcases/reskinnable-demo/src/skins/ledgerline/data <-> examples/showcases/reskinnable-demo/src/skins/ledgerline/learning",
-   "title": "2 modules import each other; 2 imports go against the layers",
-   "at": "examples/showcases/reskinnable-demo/src/skins/ledgerline/data/client.tsx",
-   "notes": [
-    "upward import: examples/showcases/reskinnable-demo/src/skins/ledgerline/data/client.tsx -> examples/showcases/reskinnable-demo/src/skins/ledgerline/learning/recorder.tsx",
-    "upward import: examples/showcases/reskinnable-demo/src/skins/ledgerline/data/recon-client.ts -> examples/showcases/reskinnable-demo/src/skins/ledgerline/learning/recorder.tsx"
-   ],
-   "body": [
-    "layers, lowest first: examples/showcases/reskinnable-demo/src/skins/ledgerline/data ◀ examples/showcases/reskinnable-demo/src/skins/ledgerline/learning"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "module-cycle",
-   "key": "examples/showcases/strands-crm/frontend/components <-> examples/showcases/strands-crm/frontend/hooks",
-   "title": "2 modules import each other; 3 imports go against the layers",
-   "at": "examples/showcases/strands-crm/frontend/components/crm-context.tsx",
-   "notes": [
-    "upward import: examples/showcases/strands-crm/frontend/components/crm-context.tsx -> examples/showcases/strands-crm/frontend/hooks/use-crm.ts",
-    "upward import: examples/showcases/strands-crm/frontend/components/NavRail.tsx -> examples/showcases/strands-crm/frontend/hooks/use-sidebar-collapsed.ts",
-    "upward import: examples/showcases/strands-crm/frontend/components/AppChrome.tsx -> examples/showcases/strands-crm/frontend/hooks/use-copilot-features.tsx"
-   ],
-   "body": [
-    "layers, lowest first: examples/showcases/strands-crm/frontend/components ◀ examples/showcases/strands-crm/frontend/hooks"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "module-cycle",
-   "key": "examples/v1/travel/components <-> examples/v1/travel/lib/hooks",
-   "title": "2 modules import each other; 1 import goes against the layers",
-   "at": "examples/v1/travel/lib/hooks/use-trips.tsx",
-   "notes": [
-    "upward import: examples/v1/travel/lib/hooks/use-trips.tsx -> examples/v1/travel/components/SearchProgress.tsx"
-   ],
-   "body": [
-    "layers, lowest first: examples/v1/travel/lib/hooks ◀ examples/v1/travel/components"
-   ],
    "status": "new"
   },
   {
@@ -673,205 +381,6 @@
    ],
    "body": [
     "layers, lowest first: showcase/shell-docs/src/lib ◀ showcase/shell-docs/src/components/brand ◀ showcase/shell-docs/src/components/feedback ◀ showcase/shell-docs/src/components/icons ◀ showcase/shell-docs/src/components/layout ◀ showcase/shell-docs/src/components/stack ◀ showcase/shell-docs/src/lib/telemetry ◀ showcase/shell-docs/src/components/docs-mdx/prompts ◀ showcase/shell-docs/src/components ◀ showcase/shell-docs/src/proto ◀ showcase/shell-docs/src/components/docs-mdx ◀ showcase/shell-docs/src/components/docs-mdx/showcase ◀ showcase/shell-docs/src/components/standard-catalog ◀ showcase/shell-docs/src/components/telemetry ◀ showcase/shell-docs/src/components/ai ◀ showcase/shell-docs/src/components/ask"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
-   "key": "examples/showcases/a2ui/src/components/Desk.tsx#DeskProviders.model",
-   "title": "`model` passes through 3 components that never use it",
-   "at": "examples/showcases/a2ui/src/components/Desk.tsx:194",
-   "notes": [
-    "examples/showcases/a2ui/src/components/Desk.tsx:194: DeskProviders only hands `model` down",
-    "examples/showcases/a2ui/src/components/Desk.tsx:376: Shell only hands `model` down",
-    "examples/showcases/a2ui/src/components/Composer.tsx:74: Composer only hands `model` down"
-   ],
-   "body": [
-    "DeskProviders ━▶ Shell ━▶ Composer ━▶ ModelPicker"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
-   "key": "examples/showcases/a2ui/src/components/Desk.tsx#DeskProviders.setModel",
-   "title": "`setModel` passes through 3 components that never use it",
-   "at": "examples/showcases/a2ui/src/components/Desk.tsx:195",
-   "notes": [
-    "examples/showcases/a2ui/src/components/Desk.tsx:195: DeskProviders only hands `setModel` down",
-    "examples/showcases/a2ui/src/components/Desk.tsx:377: Shell only hands `onModelChange` down",
-    "examples/showcases/a2ui/src/components/Composer.tsx:75: Composer only hands `onModelChange` down"
-   ],
-   "body": [
-    "DeskProviders ━▶ Shell ━▶ Composer ━▶ ModelPicker"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
-   "key": "examples/showcases/deep-agents-finance-erp/src/hooks/use-manage-dashboard.tsx#DashboardManager.result",
-   "title": "`result` passes through 3 components that never use it",
-   "at": "examples/showcases/deep-agents-finance-erp/src/hooks/use-manage-dashboard.tsx:76",
-   "notes": [
-    "examples/showcases/deep-agents-finance-erp/src/hooks/use-manage-dashboard.tsx:76: DashboardManager only hands `result` down",
-    "examples/showcases/deep-agents-finance-erp/src/components/chat/tool-card.tsx:145: CompletedToolCard only hands `result` down",
-    "examples/showcases/deep-agents-finance-erp/src/components/chat/tool-card.tsx:122: ToolCard only hands `result` down"
-   ],
-   "body": [
-    "DashboardManager ━▶ CompletedToolCard ━▶ ToolCard ━▶ SpecializedToolCard"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
-   "key": "examples/showcases/deep-agents-finance-erp/src/hooks/use-navigate-and-filter.tsx#Navigator.result",
-   "title": "`result` passes through 3 components that never use it",
-   "at": "examples/showcases/deep-agents-finance-erp/src/hooks/use-navigate-and-filter.tsx:53",
-   "notes": [
-    "examples/showcases/deep-agents-finance-erp/src/hooks/use-navigate-and-filter.tsx:53: Navigator only hands `result` down",
-    "examples/showcases/deep-agents-finance-erp/src/components/chat/tool-card.tsx:145: CompletedToolCard only hands `result` down",
-    "examples/showcases/deep-agents-finance-erp/src/components/chat/tool-card.tsx:122: ToolCard only hands `result` down"
-   ],
-   "body": [
-    "Navigator ━▶ CompletedToolCard ━▶ ToolCard ━▶ SpecializedToolCard"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
-   "key": "examples/showcases/deep-agents-finance-erp/src/hooks/use-save-dashboard.tsx#LoadHandler.result",
-   "title": "`result` passes through 3 components that never use it",
-   "at": "examples/showcases/deep-agents-finance-erp/src/hooks/use-save-dashboard.tsx:74",
-   "notes": [
-    "examples/showcases/deep-agents-finance-erp/src/hooks/use-save-dashboard.tsx:74: LoadHandler only hands `result` down",
-    "examples/showcases/deep-agents-finance-erp/src/components/chat/tool-card.tsx:145: CompletedToolCard only hands `result` down",
-    "examples/showcases/deep-agents-finance-erp/src/components/chat/tool-card.tsx:122: ToolCard only hands `result` down"
-   ],
-   "body": [
-    "LoadHandler ━▶ CompletedToolCard ━▶ ToolCard ━▶ SpecializedToolCard"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
-   "key": "examples/showcases/deep-agents-finance-erp/src/hooks/use-save-dashboard.tsx#SaveHandler.result",
-   "title": "`result` passes through 3 components that never use it",
-   "at": "examples/showcases/deep-agents-finance-erp/src/hooks/use-save-dashboard.tsx:37",
-   "notes": [
-    "examples/showcases/deep-agents-finance-erp/src/hooks/use-save-dashboard.tsx:37: SaveHandler only hands `result` down",
-    "examples/showcases/deep-agents-finance-erp/src/components/chat/tool-card.tsx:145: CompletedToolCard only hands `result` down",
-    "examples/showcases/deep-agents-finance-erp/src/components/chat/tool-card.tsx:122: ToolCard only hands `result` down"
-   ],
-   "body": [
-    "SaveHandler ━▶ CompletedToolCard ━▶ ToolCard ━▶ SpecializedToolCard"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
-   "key": "examples/showcases/deep-agents-finance-erp/src/hooks/use-update-dashboard.tsx#DashboardUpdater.result",
-   "title": "`result` passes through 3 components that never use it",
-   "at": "examples/showcases/deep-agents-finance-erp/src/hooks/use-update-dashboard.tsx:95",
-   "notes": [
-    "examples/showcases/deep-agents-finance-erp/src/hooks/use-update-dashboard.tsx:95: DashboardUpdater only hands `result` down",
-    "examples/showcases/deep-agents-finance-erp/src/components/chat/tool-card.tsx:145: CompletedToolCard only hands `result` down",
-    "examples/showcases/deep-agents-finance-erp/src/components/chat/tool-card.tsx:122: ToolCard only hands `result` down"
-   ],
-   "body": [
-    "DashboardUpdater ━▶ CompletedToolCard ━▶ ToolCard ━▶ SpecializedToolCard"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
-   "key": "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/candidates-list.tsx#CandidatesList.baseRoute",
-   "title": "`baseRoute` passes through 5 components that never use it",
-   "at": "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/candidates-list.tsx:260",
-   "notes": [
-    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/candidates-list.tsx:260: CandidatesList only hands `baseRoute` down",
-    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/candidates-list.tsx:183: CandidateItem only hands `baseRoute` down",
-    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/supporting-insights.tsx:139: SupportingInsights only hands `baseRoute` down",
-    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/supporting-insights.tsx:110: SupportingInsight only hands `baseRoute` down",
-    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/supporting-insights.tsx:61: InsightEvidence only hands `baseRoute` down"
-   ],
-   "body": [
-    "CandidatesList ━▶ CandidateItem ━▶ SupportingInsights ━▶ SupportingInsight ━▶ InsightEvidence ━▶ EvidenceBrowser"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
-   "key": "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/candidates-list.tsx#CandidatesList.loadEvidence",
-   "title": "`loadEvidence` passes through 4 components that never use it",
-   "at": "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/candidates-list.tsx:261",
-   "notes": [
-    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/candidates-list.tsx:261: CandidatesList only hands `loadEvidence` down",
-    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/candidates-list.tsx:190: CandidateItem only hands `loadEvidence` down",
-    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/supporting-insights.tsx:142: SupportingInsights only hands `loadEvidence` down",
-    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/supporting-insights.tsx:112: SupportingInsight only hands `loadEvidence` down"
-   ],
-   "body": [
-    "CandidatesList ━▶ CandidateItem ━▶ SupportingInsights ━▶ SupportingInsight ━▶ InsightEvidence"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
-   "key": "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/learning-dialogs.tsx#AnalyzeThreadsDialog.returnFocusRef",
-   "title": "`returnFocusRef` passes through 3 components that never use it",
-   "at": "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/learning-dialogs.tsx:374",
-   "notes": [
-    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/learning-dialogs.tsx:374: AnalyzeThreadsDialog only hands `returnFocusRef` down",
-    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/learning-dialogs.tsx:445: AnalyzeThreadsForm only hands `returnFocusRef` down",
-    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/learning-dialogs.tsx:137: LearningDialogFrame only hands `returnFocusRef` down"
-   ],
-   "body": [
-    "AnalyzeThreadsDialog ━▶ AnalyzeThreadsForm ━▶ LearningDialogFrame ━▶ Dialog"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
-   "key": "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/learning-dialogs.tsx#CreateContainerDialog.returnFocusRef",
-   "title": "`returnFocusRef` passes through 3 components that never use it",
-   "at": "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/learning-dialogs.tsx:178",
-   "notes": [
-    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/learning-dialogs.tsx:178: CreateContainerDialog only hands `returnFocusRef` down",
-    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/learning-dialogs.tsx:293: CreateContainerForm only hands `returnFocusRef` down",
-    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/learning-dialogs.tsx:137: LearningDialogFrame only hands `returnFocusRef` down"
-   ],
-   "body": [
-    "CreateContainerDialog ━▶ CreateContainerForm ━▶ LearningDialogFrame ━▶ Dialog"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
-   "key": "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/learning-drawers.tsx#SkillDrawer.baseRoute",
-   "title": "`baseRoute` passes through 4 components that never use it",
-   "at": "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/learning-drawers.tsx:446",
-   "notes": [
-    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/learning-drawers.tsx:446: SkillDrawer only hands `baseRoute` down",
-    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/supporting-insights.tsx:139: SupportingInsights only hands `baseRoute` down",
-    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/supporting-insights.tsx:110: SupportingInsight only hands `baseRoute` down",
-    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/supporting-insights.tsx:61: InsightEvidence only hands `baseRoute` down"
-   ],
-   "body": [
-    "SkillDrawer ━▶ SupportingInsights ━▶ SupportingInsight ━▶ InsightEvidence ━▶ EvidenceBrowser"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
-   "key": "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/learning-drawers.tsx#SkillDrawer.loadEvidence",
-   "title": "`loadEvidence` passes through 3 components that never use it",
-   "at": "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/learning-drawers.tsx:448",
-   "notes": [
-    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/learning-drawers.tsx:448: SkillDrawer only hands `loadEvidence` down",
-    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/supporting-insights.tsx:142: SupportingInsights only hands `loadEvidence` down",
-    "examples/showcases/reskinnable-demo/src/intelligence-ui/learning/supporting-insights.tsx:112: SupportingInsight only hands `loadEvidence` down"
-   ],
-   "body": [
-    "SkillDrawer ━▶ SupportingInsights ━▶ SupportingInsight ━▶ InsightEvidence"
    ],
    "status": "new"
   },

@@ -5,9 +5,9 @@
  "created": "2020-08-30",
  "pushed": "2026-11-26",
  "desc": "An open-source, privacy-first, self-hosted knowledge workspace where humans and AI agents work together 开源、隐私优先、自托管的知识工作空间，让人与智能体在此协作",
- "measuredAt": "2026-11-26T08:19:49.824Z",
+ "measuredAt": "2026-11-27T12:04:51.287Z",
  "commit": "c901a60323f3ad22867145f16ace0cface627b5a",
- "seconds": 20.2,
+ "seconds": 11.4,
  "files": 1425,
  "findings": [
   {
@@ -267,21 +267,6 @@
   },
   {
    "rule": "field-leak",
-   "key": "app/src/layout/Tab.ts#Tab.callback",
-   "title": "`Tab.callback` is changed outside `Tab`: 1 file in 1 module",
-   "at": "app/src/layout/Tab.ts:65",
-   "notes": [
-    "app/src/protyle/render/av/openDatabaseRow.ts:327"
-   ],
-   "body": [
-    "Tab.callback ◀━ app/src/protyle/render/av",
-    "also changed outside: panelElement, parent",
-    "kept: id, headElement, model, title, icon, docIcon"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
    "key": "app/src/layout/Tab.ts#Tab.panelElement",
    "title": "`Tab.panelElement` is changed outside `Tab`: 2 files in 1 module",
    "at": "app/src/layout/Tab.ts:64",
@@ -291,8 +276,8 @@
    ],
    "body": [
     "Tab.panelElement ◀━ app/src/layout/dock",
-    "also changed outside: parent, callback",
-    "kept: id, headElement, model, title, icon, docIcon"
+    "also changed outside: parent",
+    "kept: id, headElement, callback, model, title, icon, docIcon"
    ],
    "status": "new"
   },
@@ -307,8 +292,8 @@
    ],
    "body": [
     "Tab.parent ◀━ app/src/protyle/render/av, app/src/layout",
-    "also changed outside: panelElement, callback",
-    "kept: id, headElement, model, title, icon, docIcon"
+    "also changed outside: panelElement",
+    "kept: id, headElement, callback, model, title, icon, docIcon"
    ],
    "status": "new"
   },
@@ -367,30 +352,7 @@
    ],
    "body": [
     "Menu.data ◀━ app/src/menus",
-    "also changed outside: removeCB",
-    "kept: element"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
-   "key": "app/src/menus/Menu.ts#Menu.removeCB",
-   "title": "`Menu.removeCB` is changed outside `Menu`: 9 files in 8 modules",
-   "at": "app/src/menus/Menu.ts:48",
-   "notes": [
-    "app/src/plugin/Menu.ts:83",
-    "app/src/protyle/render/av/fieldVisibility.ts:195",
-    "app/src/menus/mainMenu.ts:447",
-    "app/src/boot/globalEvent/command/panel.ts:123",
-    "app/src/config/bazaar/filterMenu.ts:75",
-    "app/src/layout/Wnd.ts:973",
-    "app/src/menus/protyle.ts:404",
-    "app/src/protyle/render/av/calendar/undated.ts:206"
-   ],
-   "body": [
-    "Menu.removeCB ◀━ app/src/plugin, app/src/protyle/render/av, app/src/menus, app/src/boot/globalEvent/command, app/src/config/bazaar, app/src/layout, app/src/protyle/render/av/calendar, app/src/protyle/header",
-    "also changed outside: data",
-    "kept: element"
+    "kept: element, removeCB"
    ],
    "status": "new"
   },
@@ -759,7 +721,7 @@
   {
    "rule": "long-file",
    "key": "app/src/boot/globalEvent/keydown.ts",
-   "title": "`app/src/boot/globalEvent/keydown.ts` is long: it has 1753 lines, more than 1500",
+   "title": "`app/src/boot/globalEvent/keydown.ts` is long: it has 1714 lines, more than 1500",
    "at": "app/src/boot/globalEvent/keydown.ts:1",
    "notes": [],
    "body": [],
@@ -768,7 +730,7 @@
   {
    "rule": "long-file",
    "key": "app/src/config/bazaar.ts",
-   "title": "`app/src/config/bazaar.ts` is long: it has 2052 lines, more than 1500",
+   "title": "`app/src/config/bazaar.ts` is long: it has 2044 lines, more than 1500",
    "at": "app/src/config/bazaar.ts:1",
    "notes": [],
    "body": [],
@@ -777,7 +739,7 @@
   {
    "rule": "long-file",
    "key": "app/src/emoji/index.ts",
-   "title": "`app/src/emoji/index.ts` is long: it has 1656 lines, more than 1500",
+   "title": "`app/src/emoji/index.ts` is long: it has 1624 lines, more than 1500",
    "at": "app/src/emoji/index.ts:1",
    "notes": [],
    "body": [],
@@ -786,7 +748,7 @@
   {
    "rule": "long-file",
    "key": "app/src/layout/dock/agent/AgentChat.ts",
-   "title": "`app/src/layout/dock/agent/AgentChat.ts` is long: it has 5397 lines, more than 1500",
+   "title": "`app/src/layout/dock/agent/AgentChat.ts` is long: it has 5168 lines, more than 1500",
    "at": "app/src/layout/dock/agent/AgentChat.ts:1",
    "notes": [],
    "body": [],
@@ -795,7 +757,7 @@
   {
    "rule": "long-file",
    "key": "app/src/layout/dock/BacklinkContent.ts",
-   "title": "`app/src/layout/dock/BacklinkContent.ts` is long: it has 2567 lines, more than 1500",
+   "title": "`app/src/layout/dock/BacklinkContent.ts` is long: it has 2466 lines, more than 1500",
    "at": "app/src/layout/dock/BacklinkContent.ts:1",
    "notes": [],
    "body": [],
@@ -804,7 +766,7 @@
   {
    "rule": "long-file",
    "key": "app/src/layout/dock/docTree/DocTreeController.ts",
-   "title": "`app/src/layout/dock/docTree/DocTreeController.ts` is long: it has 1688 lines, more than 1500",
+   "title": "`app/src/layout/dock/docTree/DocTreeController.ts` is long: it has 1621 lines, more than 1500",
    "at": "app/src/layout/dock/docTree/DocTreeController.ts:1",
    "notes": [],
    "body": [],
@@ -813,7 +775,7 @@
   {
    "rule": "long-file",
    "key": "app/src/menus/protyle.ts",
-   "title": "`app/src/menus/protyle.ts` is long: it has 2826 lines, more than 1500",
+   "title": "`app/src/menus/protyle.ts` is long: it has 2779 lines, more than 1500",
    "at": "app/src/menus/protyle.ts:1",
    "notes": [],
    "body": [],
@@ -822,7 +784,7 @@
   {
    "rule": "long-file",
    "key": "app/src/mobile/util/keyboardToolbar.ts",
-   "title": "`app/src/mobile/util/keyboardToolbar.ts` is long: it has 2001 lines, more than 1500",
+   "title": "`app/src/mobile/util/keyboardToolbar.ts` is long: it has 1982 lines, more than 1500",
    "at": "app/src/mobile/util/keyboardToolbar.ts:1",
    "notes": [],
    "body": [],
@@ -831,7 +793,7 @@
   {
    "rule": "long-file",
    "key": "app/src/protyle/gutter/index.ts",
-   "title": "`app/src/protyle/gutter/index.ts` is long: it has 4082 lines, more than 1500",
+   "title": "`app/src/protyle/gutter/index.ts` is long: it has 3945 lines, more than 1500",
    "at": "app/src/protyle/gutter/index.ts:1",
    "notes": [],
    "body": [],
@@ -840,7 +802,7 @@
   {
    "rule": "long-file",
    "key": "app/src/protyle/hint/index.ts",
-   "title": "`app/src/protyle/hint/index.ts` is long: it has 1895 lines, more than 1500",
+   "title": "`app/src/protyle/hint/index.ts` is long: it has 1848 lines, more than 1500",
    "at": "app/src/protyle/hint/index.ts:1",
    "notes": [],
    "body": [],
@@ -849,7 +811,7 @@
   {
    "rule": "long-file",
    "key": "app/src/protyle/render/av/action.ts",
-   "title": "`app/src/protyle/render/av/action.ts` is long: it has 1694 lines, more than 1500",
+   "title": "`app/src/protyle/render/av/action.ts` is long: it has 1686 lines, more than 1500",
    "at": "app/src/protyle/render/av/action.ts:1",
    "notes": [],
    "body": [],
@@ -858,7 +820,7 @@
   {
    "rule": "long-file",
    "key": "app/src/protyle/render/av/cell.ts",
-   "title": "`app/src/protyle/render/av/cell.ts` is long: it has 2066 lines, more than 1500",
+   "title": "`app/src/protyle/render/av/cell.ts` is long: it has 2055 lines, more than 1500",
    "at": "app/src/protyle/render/av/cell.ts:1",
    "notes": [],
    "body": [],
@@ -867,7 +829,7 @@
   {
    "rule": "long-file",
    "key": "app/src/protyle/render/av/col.ts",
-   "title": "`app/src/protyle/render/av/col.ts` is long: it has 2417 lines, more than 1500",
+   "title": "`app/src/protyle/render/av/col.ts` is long: it has 2399 lines, more than 1500",
    "at": "app/src/protyle/render/av/col.ts:1",
    "notes": [],
    "body": [],
@@ -876,7 +838,7 @@
   {
    "rule": "long-file",
    "key": "app/src/protyle/render/listMindmap/view.ts",
-   "title": "`app/src/protyle/render/listMindmap/view.ts` is long: it has 4954 lines, more than 1500",
+   "title": "`app/src/protyle/render/listMindmap/view.ts` is long: it has 4779 lines, more than 1500",
    "at": "app/src/protyle/render/listMindmap/view.ts:1",
    "notes": [],
    "body": [],
@@ -885,7 +847,7 @@
   {
    "rule": "long-file",
    "key": "app/src/protyle/toolbar/index.ts",
-   "title": "`app/src/protyle/toolbar/index.ts` is long: it has 2893 lines, more than 1500",
+   "title": "`app/src/protyle/toolbar/index.ts` is long: it has 2771 lines, more than 1500",
    "at": "app/src/protyle/toolbar/index.ts:1",
    "notes": [],
    "body": [],
@@ -894,7 +856,7 @@
   {
    "rule": "long-file",
    "key": "app/src/protyle/util/editorCommonEvent.ts",
-   "title": "`app/src/protyle/util/editorCommonEvent.ts` is long: it has 3147 lines, more than 1500",
+   "title": "`app/src/protyle/util/editorCommonEvent.ts` is long: it has 3025 lines, more than 1500",
    "at": "app/src/protyle/util/editorCommonEvent.ts:1",
    "notes": [],
    "body": [],
@@ -903,7 +865,7 @@
   {
    "rule": "long-file",
    "key": "app/src/protyle/util/insertHTML.ts",
-   "title": "`app/src/protyle/util/insertHTML.ts` is long: it has 1714 lines, more than 1500",
+   "title": "`app/src/protyle/util/insertHTML.ts` is long: it has 1686 lines, more than 1500",
    "at": "app/src/protyle/util/insertHTML.ts:1",
    "notes": [],
    "body": [],
@@ -912,7 +874,7 @@
   {
    "rule": "long-file",
    "key": "app/src/protyle/util/paste.ts",
-   "title": "`app/src/protyle/util/paste.ts` is long: it has 1671 lines, more than 1500",
+   "title": "`app/src/protyle/util/paste.ts` is long: it has 1643 lines, more than 1500",
    "at": "app/src/protyle/util/paste.ts:1",
    "notes": [],
    "body": [],
@@ -921,7 +883,7 @@
   {
    "rule": "long-file",
    "key": "app/src/protyle/util/tableControl.ts",
-   "title": "`app/src/protyle/util/tableControl.ts` is long: it has 3467 lines, more than 1500",
+   "title": "`app/src/protyle/util/tableControl.ts` is long: it has 3360 lines, more than 1500",
    "at": "app/src/protyle/util/tableControl.ts:1",
    "notes": [],
    "body": [],
@@ -930,7 +892,7 @@
   {
    "rule": "long-file",
    "key": "app/src/protyle/wysiwyg/index.ts",
-   "title": "`app/src/protyle/wysiwyg/index.ts` is long: it has 5661 lines, more than 1500",
+   "title": "`app/src/protyle/wysiwyg/index.ts` is long: it has 5302 lines, more than 1500",
    "at": "app/src/protyle/wysiwyg/index.ts:1",
    "notes": [],
    "body": [],
@@ -939,7 +901,7 @@
   {
    "rule": "long-file",
    "key": "app/src/protyle/wysiwyg/keydown.ts",
-   "title": "`app/src/protyle/wysiwyg/keydown.ts` is long: it has 2919 lines, more than 1500",
+   "title": "`app/src/protyle/wysiwyg/keydown.ts` is long: it has 2766 lines, more than 1500",
    "at": "app/src/protyle/wysiwyg/keydown.ts:1",
    "notes": [],
    "body": [],
@@ -948,7 +910,7 @@
   {
    "rule": "long-file",
    "key": "app/src/protyle/wysiwyg/list.ts",
-   "title": "`app/src/protyle/wysiwyg/list.ts` is long: it has 1555 lines, more than 1500",
+   "title": "`app/src/protyle/wysiwyg/list.ts` is long: it has 1544 lines, more than 1500",
    "at": "app/src/protyle/wysiwyg/list.ts:1",
    "notes": [],
    "body": [],
@@ -957,7 +919,7 @@
   {
    "rule": "long-file",
    "key": "app/src/protyle/wysiwyg/remove.ts",
-   "title": "`app/src/protyle/wysiwyg/remove.ts` is long: it has 2179 lines, more than 1500",
+   "title": "`app/src/protyle/wysiwyg/remove.ts` is long: it has 2177 lines, more than 1500",
    "at": "app/src/protyle/wysiwyg/remove.ts:1",
    "notes": [],
    "body": [],
@@ -966,7 +928,7 @@
   {
    "rule": "long-file",
    "key": "app/src/protyle/wysiwyg/transaction.ts",
-   "title": "`app/src/protyle/wysiwyg/transaction.ts` is long: it has 2930 lines, more than 1500",
+   "title": "`app/src/protyle/wysiwyg/transaction.ts` is long: it has 2890 lines, more than 1500",
    "at": "app/src/protyle/wysiwyg/transaction.ts:1",
    "notes": [],
    "body": [],
@@ -975,7 +937,7 @@
   {
    "rule": "long-file",
    "key": "app/src/search/util.ts",
-   "title": "`app/src/search/util.ts` is long: it has 1737 lines, more than 1500",
+   "title": "`app/src/search/util.ts` is long: it has 1724 lines, more than 1500",
    "at": "app/src/search/util.ts:1",
    "notes": [],
    "body": [],

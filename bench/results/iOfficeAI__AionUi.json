@@ -5,10 +5,10 @@
  "created": "2025-08-07",
  "pushed": "2026-11-05",
  "desc": "Open-source 24/7 Cowork app for OpenClaw, Hermes, Claude Code, Codex, OpenCode and 20+ more CLI Agent | Customize your assistants | Team the",
- "measuredAt": "2026-11-26T08:23:32.841Z",
+ "measuredAt": "2026-11-27T12:07:03.582Z",
  "commit": "e108b6b56b1a6eb99a00904878d0582f657b2908",
- "seconds": 5.6,
- "files": 922,
+ "seconds": 3.1,
+ "files": 918,
  "findings": [
   {
    "rule": "import-cycle",
@@ -54,17 +54,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/desktop/src/common/adapter/ipcBridge.ts",
-   "title": "`packages/desktop/src/common/adapter/ipcBridge.ts` is long: it has 1925 lines, more than 1500",
-   "at": "packages/desktop/src/common/adapter/ipcBridge.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/desktop/src/renderer/components/chat/SendBox/index.tsx",
-   "title": "`packages/desktop/src/renderer/components/chat/SendBox/index.tsx` is long: it has 2148 lines, more than 1500",
+   "title": "`packages/desktop/src/renderer/components/chat/SendBox/index.tsx` is long: it has 1872 lines, more than 1500",
    "at": "packages/desktop/src/renderer/components/chat/SendBox/index.tsx:1",
    "notes": [],
    "body": [],
@@ -136,21 +127,6 @@
    ],
    "body": [
     "layers, lowest first: packages/desktop/src/renderer/components/base ◀ packages/desktop/src/renderer/hooks/context ◀ packages/desktop/src/renderer/hooks/agent ◀ packages/desktop/src/renderer/services ◀ packages/desktop/src/renderer/hooks/chat ◀ packages/desktop/src/renderer/hooks/mcp ◀ packages/desktop/src/renderer/pages/conversation/GroupedHistory/hooks ◀ packages/desktop/src/renderer/hooks/system/notification ◀ packages/desktop/src/renderer/hooks/ui ◀ packages/desktop/src/renderer/pages/conversation/runtime ◀ packages/desktop/src/renderer/components/agent ◀ packages/desktop/src/renderer/utils/file ◀ packages/desktop/src/renderer/pages/conversation/Preview ◀ packages/desktop/src/renderer/hooks/system ◀ packages/desktop/src/renderer/components/chat ◀ packages/desktop/src/renderer/pages/settings/components ◀ packages/desktop/src/renderer/components/settings/SettingsModal ◀ packages/desktop/src/renderer/pages/conversation/explorer ◀ packages/desktop/src/renderer/hooks/file ◀ packages/desktop/src/renderer/components/media ◀ packages/desktop/src/renderer/pages/conversation/Preview/browser ◀ packages/desktop/src/renderer/pages/conversation/Preview/context ◀ packages/desktop/src/renderer/pages/conversation/Preview/hooks ◀ packages/desktop/src/renderer/pages/conversation/Preview/components/editors ◀ packages/desktop/src/renderer/pages/conversation/Preview/components/renderers ◀ packages/desktop/src/renderer/pages/conversation/SourceControl ◀ packages/desktop/src/renderer/pages/settings/AssistantSettings ◀ packages/desktop/src/renderer/components/Markdown ◀ packages/desktop/src/renderer/pages/conversation/Preview/components/viewers ◀ packages/desktop/src/renderer/hooks/assistant ◀ packages/desktop/src/renderer/pages/settings/SkillsSettings ◀ packages/desktop/src/renderer/utils/theme ◀ packages/desktop/src/renderer/hooks/ui/font ◀ packages/desktop/src/renderer/components/settings/SettingsModal/contents ◀ packages/desktop/src/renderer/pages/settings/AgentSettings ◀ packages/desktop/src/renderer/pages/settings/ToolsSettings ◀ packages/desktop/src/renderer/components/settings/SettingsModal/contents/AppearanceModalContent ◀ packages/desktop/src/renderer/pages/settings/AppearanceSettings ◀ packages/desktop/src/renderer/theme ◀ packages/desktop/src/renderer/pages/conversation/hooks ◀ packages/desktop/src/renderer/components/settings ◀ packages/desktop/src/renderer/components/layout ◀ packages/desktop/src/renderer/pages/conversation/components/ChatLayout"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
-   "key": "packages/desktop/src/renderer/pages/conversation/SourceControl/ScmPanel.tsx#ScmSectionStack.onRepoSelect",
-   "title": "`onRepoSelect` passes through 3 components that never use it",
-   "at": "packages/desktop/src/renderer/pages/conversation/SourceControl/ScmPanel.tsx:313",
-   "notes": [
-    "packages/desktop/src/renderer/pages/conversation/SourceControl/ScmPanel.tsx:313: ScmSectionStack only hands `onRepoSelect` down",
-    "packages/desktop/src/renderer/pages/conversation/SourceControl/ScmPanel.tsx:597: RepoList only hands `onSelect` down",
-    "packages/desktop/src/renderer/pages/conversation/SourceControl/ScmPanel.tsx:622: RepoGroupRows only hands `onSelect` down"
-   ],
-   "body": [
-    "ScmSectionStack ━▶ RepoList ━▶ RepoGroupRows ━▶ RepoRow"
    ],
    "status": "new"
   }

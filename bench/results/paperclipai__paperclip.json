@@ -5,11 +5,334 @@
  "created": "2026-03-02",
  "pushed": "2026-11-26",
  "desc": "The open-source app everyone uses to manage agents at work",
- "measuredAt": "2026-11-26T08:10:33.948Z",
+ "measuredAt": "2026-11-27T11:57:32.289Z",
  "commit": "85ad16b47eab2caed981d4b662ab44b0255f83be",
- "seconds": 445,
- "files": 6055,
+ "seconds": 199.7,
+ "files": 6024,
  "findings": [
+  {
+   "rule": "field-leak",
+   "key": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts#CodexSessionState.activeTurnId",
+   "title": "`CodexSessionState.activeTurnId` is changed outside `CodexSessionState`: 2 files in 1 module",
+   "at": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts:122",
+   "notes": [
+    "packages/paperclip-runner/src/drivers/codex/codex-session-terminal.ts:216",
+    "packages/paperclip-runner/src/drivers/codex/codex-session-notifications.ts:585"
+   ],
+   "body": [
+    "CodexSessionState.activeTurnId ◀━ packages/paperclip-runner/src/drivers/codex",
+    "also changed outside: result, resultFingerprint, resultCallId, resultTurnId, terminal, turnStarted, awaitingProviderTurn, dispositionOnlyRecoveryConsumed, dispositionOnlyRecoveryTurnId, dispositionOnlyRecoveryAvailable, restartContinuationTurnId, rateLimitNoticeSequence, rateLimits, codexUsageBaseline, usageSnapshot, notificationIdentityDiagnostics, compactionContext, currentGoal, turnStartPending, lastContextUsedTokens",
+    "kept: runId, sourceSequence, pendingRunAttachment, turnStartSettled, recoveryReconciled, protocolFailed, protocolFailureCode, protocolFailureMessage, protocolIntegrityFailure, interruptQueued, steerSequence, interruptSequence"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts#CodexSessionState.awaitingProviderTurn",
+   "title": "`CodexSessionState.awaitingProviderTurn` is changed outside `CodexSessionState`: 2 files in 1 module",
+   "at": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts:168",
+   "notes": [
+    "packages/paperclip-runner/src/drivers/codex/codex-session-terminal.ts:218",
+    "packages/paperclip-runner/src/drivers/codex/codex-session-notifications.ts:159"
+   ],
+   "body": [
+    "CodexSessionState.awaitingProviderTurn ◀━ packages/paperclip-runner/src/drivers/codex",
+    "also changed outside: result, resultFingerprint, resultCallId, resultTurnId, terminal, activeTurnId, turnStarted, dispositionOnlyRecoveryConsumed, dispositionOnlyRecoveryTurnId, dispositionOnlyRecoveryAvailable, restartContinuationTurnId, rateLimitNoticeSequence, rateLimits, codexUsageBaseline, usageSnapshot, notificationIdentityDiagnostics, compactionContext, currentGoal, turnStartPending, lastContextUsedTokens",
+    "kept: runId, sourceSequence, pendingRunAttachment, turnStartSettled, recoveryReconciled, protocolFailed, protocolFailureCode, protocolFailureMessage, protocolIntegrityFailure, interruptQueued, steerSequence, interruptSequence"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts#CodexSessionState.codexUsageBaseline",
+   "title": "`CodexSessionState.codexUsageBaseline` is changed outside `CodexSessionState`: 1 file in 1 module",
+   "at": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts:124",
+   "notes": [
+    "packages/paperclip-runner/src/drivers/codex/codex-session-notifications.ts:205"
+   ],
+   "body": [
+    "CodexSessionState.codexUsageBaseline ◀━ packages/paperclip-runner/src/drivers/codex",
+    "also changed outside: result, resultFingerprint, resultCallId, resultTurnId, terminal, activeTurnId, turnStarted, awaitingProviderTurn, dispositionOnlyRecoveryConsumed, dispositionOnlyRecoveryTurnId, dispositionOnlyRecoveryAvailable, restartContinuationTurnId, rateLimitNoticeSequence, rateLimits, usageSnapshot, notificationIdentityDiagnostics, compactionContext, currentGoal, turnStartPending, lastContextUsedTokens",
+    "kept: runId, sourceSequence, pendingRunAttachment, turnStartSettled, recoveryReconciled, protocolFailed, protocolFailureCode, protocolFailureMessage, protocolIntegrityFailure, interruptQueued, steerSequence, interruptSequence"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts#CodexSessionState.compactionContext",
+   "title": "`CodexSessionState.compactionContext` is changed outside `CodexSessionState`: 1 file in 1 module",
+   "at": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts:132",
+   "notes": [
+    "packages/paperclip-runner/src/drivers/codex/codex-session-notifications.ts:325"
+   ],
+   "body": [
+    "CodexSessionState.compactionContext ◀━ packages/paperclip-runner/src/drivers/codex",
+    "also changed outside: result, resultFingerprint, resultCallId, resultTurnId, terminal, activeTurnId, turnStarted, awaitingProviderTurn, dispositionOnlyRecoveryConsumed, dispositionOnlyRecoveryTurnId, dispositionOnlyRecoveryAvailable, restartContinuationTurnId, rateLimitNoticeSequence, rateLimits, codexUsageBaseline, usageSnapshot, notificationIdentityDiagnostics, currentGoal, turnStartPending, lastContextUsedTokens",
+    "kept: runId, sourceSequence, pendingRunAttachment, turnStartSettled, recoveryReconciled, protocolFailed, protocolFailureCode, protocolFailureMessage, protocolIntegrityFailure, interruptQueued, steerSequence, interruptSequence"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts#CodexSessionState.currentGoal",
+   "title": "`CodexSessionState.currentGoal` is changed outside `CodexSessionState`: 1 file in 1 module",
+   "at": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts:204",
+   "notes": [
+    "packages/paperclip-runner/src/drivers/codex/codex-session-notifications.ts:415"
+   ],
+   "body": [
+    "CodexSessionState.currentGoal ◀━ packages/paperclip-runner/src/drivers/codex",
+    "also changed outside: result, resultFingerprint, resultCallId, resultTurnId, terminal, activeTurnId, turnStarted, awaitingProviderTurn, dispositionOnlyRecoveryConsumed, dispositionOnlyRecoveryTurnId, dispositionOnlyRecoveryAvailable, restartContinuationTurnId, rateLimitNoticeSequence, rateLimits, codexUsageBaseline, usageSnapshot, notificationIdentityDiagnostics, compactionContext, turnStartPending, lastContextUsedTokens",
+    "kept: runId, sourceSequence, pendingRunAttachment, turnStartSettled, recoveryReconciled, protocolFailed, protocolFailureCode, protocolFailureMessage, protocolIntegrityFailure, interruptQueued, steerSequence, interruptSequence"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts#CodexSessionState.dispositionOnlyRecoveryAvailable",
+   "title": "`CodexSessionState.dispositionOnlyRecoveryAvailable` is changed outside `CodexSessionState`: 1 file in 1 module",
+   "at": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts:157",
+   "notes": [
+    "packages/paperclip-runner/src/drivers/codex/codex-session-terminal.ts:242"
+   ],
+   "body": [
+    "CodexSessionState.dispositionOnlyRecoveryAvailable ◀━ packages/paperclip-runner/src/drivers/codex",
+    "also changed outside: result, resultFingerprint, resultCallId, resultTurnId, terminal, activeTurnId, turnStarted, awaitingProviderTurn, dispositionOnlyRecoveryConsumed, dispositionOnlyRecoveryTurnId, restartContinuationTurnId, rateLimitNoticeSequence, rateLimits, codexUsageBaseline, usageSnapshot, notificationIdentityDiagnostics, compactionContext, currentGoal, turnStartPending, lastContextUsedTokens",
+    "kept: runId, sourceSequence, pendingRunAttachment, turnStartSettled, recoveryReconciled, protocolFailed, protocolFailureCode, protocolFailureMessage, protocolIntegrityFailure, interruptQueued, steerSequence, interruptSequence"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts#CodexSessionState.dispositionOnlyRecoveryConsumed",
+   "title": "`CodexSessionState.dispositionOnlyRecoveryConsumed` is changed outside `CodexSessionState`: 1 file in 1 module",
+   "at": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts:158",
+   "notes": [
+    "packages/paperclip-runner/src/drivers/codex/codex-session-terminal.ts:239"
+   ],
+   "body": [
+    "CodexSessionState.dispositionOnlyRecoveryConsumed ◀━ packages/paperclip-runner/src/drivers/codex",
+    "also changed outside: result, resultFingerprint, resultCallId, resultTurnId, terminal, activeTurnId, turnStarted, awaitingProviderTurn, dispositionOnlyRecoveryTurnId, dispositionOnlyRecoveryAvailable, restartContinuationTurnId, rateLimitNoticeSequence, rateLimits, codexUsageBaseline, usageSnapshot, notificationIdentityDiagnostics, compactionContext, currentGoal, turnStartPending, lastContextUsedTokens",
+    "kept: runId, sourceSequence, pendingRunAttachment, turnStartSettled, recoveryReconciled, protocolFailed, protocolFailureCode, protocolFailureMessage, protocolIntegrityFailure, interruptQueued, steerSequence, interruptSequence"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts#CodexSessionState.dispositionOnlyRecoveryTurnId",
+   "title": "`CodexSessionState.dispositionOnlyRecoveryTurnId` is changed outside `CodexSessionState`: 1 file in 1 module",
+   "at": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts:159",
+   "notes": [
+    "packages/paperclip-runner/src/drivers/codex/codex-session-terminal.ts:240"
+   ],
+   "body": [
+    "CodexSessionState.dispositionOnlyRecoveryTurnId ◀━ packages/paperclip-runner/src/drivers/codex",
+    "also changed outside: result, resultFingerprint, resultCallId, resultTurnId, terminal, activeTurnId, turnStarted, awaitingProviderTurn, dispositionOnlyRecoveryConsumed, dispositionOnlyRecoveryAvailable, restartContinuationTurnId, rateLimitNoticeSequence, rateLimits, codexUsageBaseline, usageSnapshot, notificationIdentityDiagnostics, compactionContext, currentGoal, turnStartPending, lastContextUsedTokens",
+    "kept: runId, sourceSequence, pendingRunAttachment, turnStartSettled, recoveryReconciled, protocolFailed, protocolFailureCode, protocolFailureMessage, protocolIntegrityFailure, interruptQueued, steerSequence, interruptSequence"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts#CodexSessionState.lastContextUsedTokens",
+   "title": "`CodexSessionState.lastContextUsedTokens` is changed outside `CodexSessionState`: 1 file in 1 module",
+   "at": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts:126",
+   "notes": [
+    "packages/paperclip-runner/src/drivers/codex/codex-session-notifications.ts:725"
+   ],
+   "body": [
+    "CodexSessionState.lastContextUsedTokens ◀━ packages/paperclip-runner/src/drivers/codex",
+    "also changed outside: result, resultFingerprint, resultCallId, resultTurnId, terminal, activeTurnId, turnStarted, awaitingProviderTurn, dispositionOnlyRecoveryConsumed, dispositionOnlyRecoveryTurnId, dispositionOnlyRecoveryAvailable, restartContinuationTurnId, rateLimitNoticeSequence, rateLimits, codexUsageBaseline, usageSnapshot, notificationIdentityDiagnostics, compactionContext, currentGoal, turnStartPending",
+    "kept: runId, sourceSequence, pendingRunAttachment, turnStartSettled, recoveryReconciled, protocolFailed, protocolFailureCode, protocolFailureMessage, protocolIntegrityFailure, interruptQueued, steerSequence, interruptSequence"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts#CodexSessionState.notificationIdentityDiagnostics",
+   "title": "`CodexSessionState.notificationIdentityDiagnostics` is changed outside `CodexSessionState`: 1 file in 1 module",
+   "at": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts:202",
+   "notes": [
+    "packages/paperclip-runner/src/drivers/codex/codex-session-notifications.ts:207"
+   ],
+   "body": [
+    "CodexSessionState.notificationIdentityDiagnostics ◀━ packages/paperclip-runner/src/drivers/codex",
+    "also changed outside: result, resultFingerprint, resultCallId, resultTurnId, terminal, activeTurnId, turnStarted, awaitingProviderTurn, dispositionOnlyRecoveryConsumed, dispositionOnlyRecoveryTurnId, dispositionOnlyRecoveryAvailable, restartContinuationTurnId, rateLimitNoticeSequence, rateLimits, codexUsageBaseline, usageSnapshot, compactionContext, currentGoal, turnStartPending, lastContextUsedTokens",
+    "kept: runId, sourceSequence, pendingRunAttachment, turnStartSettled, recoveryReconciled, protocolFailed, protocolFailureCode, protocolFailureMessage, protocolIntegrityFailure, interruptQueued, steerSequence, interruptSequence"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts#CodexSessionState.rateLimitNoticeSequence",
+   "title": "`CodexSessionState.rateLimitNoticeSequence` is changed outside `CodexSessionState`: 1 file in 1 module",
+   "at": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts:135",
+   "notes": [
+    "packages/paperclip-runner/src/drivers/codex/codex-session-notifications.ts:181"
+   ],
+   "body": [
+    "CodexSessionState.rateLimitNoticeSequence ◀━ packages/paperclip-runner/src/drivers/codex",
+    "also changed outside: result, resultFingerprint, resultCallId, resultTurnId, terminal, activeTurnId, turnStarted, awaitingProviderTurn, dispositionOnlyRecoveryConsumed, dispositionOnlyRecoveryTurnId, dispositionOnlyRecoveryAvailable, restartContinuationTurnId, rateLimits, codexUsageBaseline, usageSnapshot, notificationIdentityDiagnostics, compactionContext, currentGoal, turnStartPending, lastContextUsedTokens",
+    "kept: runId, sourceSequence, pendingRunAttachment, turnStartSettled, recoveryReconciled, protocolFailed, protocolFailureCode, protocolFailureMessage, protocolIntegrityFailure, interruptQueued, steerSequence, interruptSequence"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts#CodexSessionState.rateLimits",
+   "title": "`CodexSessionState.rateLimits` is changed outside `CodexSessionState`: 1 file in 1 module",
+   "at": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts:134",
+   "notes": [
+    "packages/paperclip-runner/src/drivers/codex/codex-session-notifications.ts:188"
+   ],
+   "body": [
+    "CodexSessionState.rateLimits ◀━ packages/paperclip-runner/src/drivers/codex",
+    "also changed outside: result, resultFingerprint, resultCallId, resultTurnId, terminal, activeTurnId, turnStarted, awaitingProviderTurn, dispositionOnlyRecoveryConsumed, dispositionOnlyRecoveryTurnId, dispositionOnlyRecoveryAvailable, restartContinuationTurnId, rateLimitNoticeSequence, codexUsageBaseline, usageSnapshot, notificationIdentityDiagnostics, compactionContext, currentGoal, turnStartPending, lastContextUsedTokens",
+    "kept: runId, sourceSequence, pendingRunAttachment, turnStartSettled, recoveryReconciled, protocolFailed, protocolFailureCode, protocolFailureMessage, protocolIntegrityFailure, interruptQueued, steerSequence, interruptSequence"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts#CodexSessionState.restartContinuationTurnId",
+   "title": "`CodexSessionState.restartContinuationTurnId` is changed outside `CodexSessionState`: 1 file in 1 module",
+   "at": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts:167",
+   "notes": [
+    "packages/paperclip-runner/src/drivers/codex/codex-session-terminal.ts:250"
+   ],
+   "body": [
+    "CodexSessionState.restartContinuationTurnId ◀━ packages/paperclip-runner/src/drivers/codex",
+    "also changed outside: result, resultFingerprint, resultCallId, resultTurnId, terminal, activeTurnId, turnStarted, awaitingProviderTurn, dispositionOnlyRecoveryConsumed, dispositionOnlyRecoveryTurnId, dispositionOnlyRecoveryAvailable, rateLimitNoticeSequence, rateLimits, codexUsageBaseline, usageSnapshot, notificationIdentityDiagnostics, compactionContext, currentGoal, turnStartPending, lastContextUsedTokens",
+    "kept: runId, sourceSequence, pendingRunAttachment, turnStartSettled, recoveryReconciled, protocolFailed, protocolFailureCode, protocolFailureMessage, protocolIntegrityFailure, interruptQueued, steerSequence, interruptSequence"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts#CodexSessionState.result",
+   "title": "`CodexSessionState.result` is changed outside `CodexSessionState`: 2 files in 1 module",
+   "at": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts:136",
+   "notes": [
+    "packages/paperclip-runner/src/drivers/codex/codex-session-terminal.ts:65",
+    "packages/paperclip-runner/src/drivers/codex/codex-session-notifications.ts:566"
+   ],
+   "body": [
+    "CodexSessionState.result ◀━ packages/paperclip-runner/src/drivers/codex",
+    "also changed outside: resultFingerprint, resultCallId, resultTurnId, terminal, activeTurnId, turnStarted, awaitingProviderTurn, dispositionOnlyRecoveryConsumed, dispositionOnlyRecoveryTurnId, dispositionOnlyRecoveryAvailable, restartContinuationTurnId, rateLimitNoticeSequence, rateLimits, codexUsageBaseline, usageSnapshot, notificationIdentityDiagnostics, compactionContext, currentGoal, turnStartPending, lastContextUsedTokens",
+    "kept: runId, sourceSequence, pendingRunAttachment, turnStartSettled, recoveryReconciled, protocolFailed, protocolFailureCode, protocolFailureMessage, protocolIntegrityFailure, interruptQueued, steerSequence, interruptSequence"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts#CodexSessionState.resultCallId",
+   "title": "`CodexSessionState.resultCallId` is changed outside `CodexSessionState`: 2 files in 1 module",
+   "at": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts:139",
+   "notes": [
+    "packages/paperclip-runner/src/drivers/codex/codex-session-terminal.ts:67",
+    "packages/paperclip-runner/src/drivers/codex/codex-session-notifications.ts:568"
+   ],
+   "body": [
+    "CodexSessionState.resultCallId ◀━ packages/paperclip-runner/src/drivers/codex",
+    "also changed outside: result, resultFingerprint, resultTurnId, terminal, activeTurnId, turnStarted, awaitingProviderTurn, dispositionOnlyRecoveryConsumed, dispositionOnlyRecoveryTurnId, dispositionOnlyRecoveryAvailable, restartContinuationTurnId, rateLimitNoticeSequence, rateLimits, codexUsageBaseline, usageSnapshot, notificationIdentityDiagnostics, compactionContext, currentGoal, turnStartPending, lastContextUsedTokens",
+    "kept: runId, sourceSequence, pendingRunAttachment, turnStartSettled, recoveryReconciled, protocolFailed, protocolFailureCode, protocolFailureMessage, protocolIntegrityFailure, interruptQueued, steerSequence, interruptSequence"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts#CodexSessionState.resultFingerprint",
+   "title": "`CodexSessionState.resultFingerprint` is changed outside `CodexSessionState`: 2 files in 1 module",
+   "at": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts:137",
+   "notes": [
+    "packages/paperclip-runner/src/drivers/codex/codex-session-terminal.ts:66",
+    "packages/paperclip-runner/src/drivers/codex/codex-session-notifications.ts:567"
+   ],
+   "body": [
+    "CodexSessionState.resultFingerprint ◀━ packages/paperclip-runner/src/drivers/codex",
+    "also changed outside: result, resultCallId, resultTurnId, terminal, activeTurnId, turnStarted, awaitingProviderTurn, dispositionOnlyRecoveryConsumed, dispositionOnlyRecoveryTurnId, dispositionOnlyRecoveryAvailable, restartContinuationTurnId, rateLimitNoticeSequence, rateLimits, codexUsageBaseline, usageSnapshot, notificationIdentityDiagnostics, compactionContext, currentGoal, turnStartPending, lastContextUsedTokens",
+    "kept: runId, sourceSequence, pendingRunAttachment, turnStartSettled, recoveryReconciled, protocolFailed, protocolFailureCode, protocolFailureMessage, protocolIntegrityFailure, interruptQueued, steerSequence, interruptSequence"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts#CodexSessionState.resultTurnId",
+   "title": "`CodexSessionState.resultTurnId` is changed outside `CodexSessionState`: 2 files in 1 module",
+   "at": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts:140",
+   "notes": [
+    "packages/paperclip-runner/src/drivers/codex/codex-session-terminal.ts:68",
+    "packages/paperclip-runner/src/drivers/codex/codex-session-notifications.ts:569"
+   ],
+   "body": [
+    "CodexSessionState.resultTurnId ◀━ packages/paperclip-runner/src/drivers/codex",
+    "also changed outside: result, resultFingerprint, resultCallId, terminal, activeTurnId, turnStarted, awaitingProviderTurn, dispositionOnlyRecoveryConsumed, dispositionOnlyRecoveryTurnId, dispositionOnlyRecoveryAvailable, restartContinuationTurnId, rateLimitNoticeSequence, rateLimits, codexUsageBaseline, usageSnapshot, notificationIdentityDiagnostics, compactionContext, currentGoal, turnStartPending, lastContextUsedTokens",
+    "kept: runId, sourceSequence, pendingRunAttachment, turnStartSettled, recoveryReconciled, protocolFailed, protocolFailureCode, protocolFailureMessage, protocolIntegrityFailure, interruptQueued, steerSequence, interruptSequence"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts#CodexSessionState.terminal",
+   "title": "`CodexSessionState.terminal` is changed outside `CodexSessionState`: 2 files in 1 module",
+   "at": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts:156",
+   "notes": [
+    "packages/paperclip-runner/src/drivers/codex/codex-session-terminal.ts:101",
+    "packages/paperclip-runner/src/drivers/codex/codex-session-notifications.ts:563"
+   ],
+   "body": [
+    "CodexSessionState.terminal ◀━ packages/paperclip-runner/src/drivers/codex",
+    "also changed outside: result, resultFingerprint, resultCallId, resultTurnId, activeTurnId, turnStarted, awaitingProviderTurn, dispositionOnlyRecoveryConsumed, dispositionOnlyRecoveryTurnId, dispositionOnlyRecoveryAvailable, restartContinuationTurnId, rateLimitNoticeSequence, rateLimits, codexUsageBaseline, usageSnapshot, notificationIdentityDiagnostics, compactionContext, currentGoal, turnStartPending, lastContextUsedTokens",
+    "kept: runId, sourceSequence, pendingRunAttachment, turnStartSettled, recoveryReconciled, protocolFailed, protocolFailureCode, protocolFailureMessage, protocolIntegrityFailure, interruptQueued, steerSequence, interruptSequence"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts#CodexSessionState.turnStarted",
+   "title": "`CodexSessionState.turnStarted` is changed outside `CodexSessionState`: 2 files in 1 module",
+   "at": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts:169",
+   "notes": [
+    "packages/paperclip-runner/src/drivers/codex/codex-session-terminal.ts:217",
+    "packages/paperclip-runner/src/drivers/codex/codex-session-notifications.ts:564"
+   ],
+   "body": [
+    "CodexSessionState.turnStarted ◀━ packages/paperclip-runner/src/drivers/codex",
+    "also changed outside: result, resultFingerprint, resultCallId, resultTurnId, terminal, activeTurnId, awaitingProviderTurn, dispositionOnlyRecoveryConsumed, dispositionOnlyRecoveryTurnId, dispositionOnlyRecoveryAvailable, restartContinuationTurnId, rateLimitNoticeSequence, rateLimits, codexUsageBaseline, usageSnapshot, notificationIdentityDiagnostics, compactionContext, currentGoal, turnStartPending, lastContextUsedTokens",
+    "kept: runId, sourceSequence, pendingRunAttachment, turnStartSettled, recoveryReconciled, protocolFailed, protocolFailureCode, protocolFailureMessage, protocolIntegrityFailure, interruptQueued, steerSequence, interruptSequence"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts#CodexSessionState.turnStartPending",
+   "title": "`CodexSessionState.turnStartPending` is changed outside `CodexSessionState`: 1 file in 1 module",
+   "at": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts:141",
+   "notes": [
+    "packages/paperclip-runner/src/drivers/codex/codex-session-notifications.ts:565"
+   ],
+   "body": [
+    "CodexSessionState.turnStartPending ◀━ packages/paperclip-runner/src/drivers/codex",
+    "also changed outside: result, resultFingerprint, resultCallId, resultTurnId, terminal, activeTurnId, turnStarted, awaitingProviderTurn, dispositionOnlyRecoveryConsumed, dispositionOnlyRecoveryTurnId, dispositionOnlyRecoveryAvailable, restartContinuationTurnId, rateLimitNoticeSequence, rateLimits, codexUsageBaseline, usageSnapshot, notificationIdentityDiagnostics, compactionContext, currentGoal, lastContextUsedTokens",
+    "kept: runId, sourceSequence, pendingRunAttachment, turnStartSettled, recoveryReconciled, protocolFailed, protocolFailureCode, protocolFailureMessage, protocolIntegrityFailure, interruptQueued, steerSequence, interruptSequence"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts#CodexSessionState.usageSnapshot",
+   "title": "`CodexSessionState.usageSnapshot` is changed outside `CodexSessionState`: 1 file in 1 module",
+   "at": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts:123",
+   "notes": [
+    "packages/paperclip-runner/src/drivers/codex/codex-session-notifications.ts:206"
+   ],
+   "body": [
+    "CodexSessionState.usageSnapshot ◀━ packages/paperclip-runner/src/drivers/codex",
+    "also changed outside: result, resultFingerprint, resultCallId, resultTurnId, terminal, activeTurnId, turnStarted, awaitingProviderTurn, dispositionOnlyRecoveryConsumed, dispositionOnlyRecoveryTurnId, dispositionOnlyRecoveryAvailable, restartContinuationTurnId, rateLimitNoticeSequence, rateLimits, codexUsageBaseline, notificationIdentityDiagnostics, compactionContext, currentGoal, turnStartPending, lastContextUsedTokens",
+    "kept: runId, sourceSequence, pendingRunAttachment, turnStartSettled, recoveryReconciled, protocolFailed, protocolFailureCode, protocolFailureMessage, protocolIntegrityFailure, interruptQueued, steerSequence, interruptSequence"
+   ],
+   "status": "new"
+  },
   {
    "rule": "field-leak",
    "key": "server/src/services/native-runtime/native-execution-context.ts#NativeExecutionContext.pluginSupported",
@@ -20,19 +343,6 @@
    ],
    "body": [
     "NativeExecutionContext.pluginSupported ◀━ server/src/services/native-runtime"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
-   "key": "server/src/services/photon/adapter.ts#PhotonChatAdapter.typingGuard",
-   "title": "`PhotonChatAdapter.typingGuard` is changed outside `PhotonChatAdapter`: 1 file in 1 module",
-   "at": "server/src/services/photon/adapter.ts:108",
-   "notes": [
-    "server/src/services/chat-sdk-runtime.ts:2302"
-   ],
-   "body": [
-    "PhotonChatAdapter.typingGuard ◀━ server/src/services"
    ],
    "status": "new"
   },
@@ -186,7 +496,7 @@
   {
    "rule": "long-file",
    "key": "cli/src/commands/client/company.ts",
-   "title": "`cli/src/commands/client/company.ts` is long: it has 1881 lines, more than 1500",
+   "title": "`cli/src/commands/client/company.ts` is long: it has 1809 lines, more than 1500",
    "at": "cli/src/commands/client/company.ts:1",
    "notes": [],
    "body": [],
@@ -195,7 +505,7 @@
   {
    "rule": "long-file",
    "key": "cli/src/commands/worktree.ts",
-   "title": "`cli/src/commands/worktree.ts` is long: it has 4300 lines, more than 1500",
+   "title": "`cli/src/commands/worktree.ts` is long: it has 4183 lines, more than 1500",
    "at": "cli/src/commands/worktree.ts:1",
    "notes": [],
    "body": [],
@@ -204,7 +514,7 @@
   {
    "rule": "long-file",
    "key": "packages/adapter-utils/src/acpx-engine/execute.ts",
-   "title": "`packages/adapter-utils/src/acpx-engine/execute.ts` is long: it has 4901 lines, more than 1500",
+   "title": "`packages/adapter-utils/src/acpx-engine/execute.ts` is long: it has 4310 lines, more than 1500",
    "at": "packages/adapter-utils/src/acpx-engine/execute.ts:1",
    "notes": [],
    "body": [],
@@ -213,7 +523,7 @@
   {
    "rule": "long-file",
    "key": "packages/adapter-utils/src/execution-target.ts",
-   "title": "`packages/adapter-utils/src/execution-target.ts` is long: it has 3467 lines, more than 1500",
+   "title": "`packages/adapter-utils/src/execution-target.ts` is long: it has 3216 lines, more than 1500",
    "at": "packages/adapter-utils/src/execution-target.ts:1",
    "notes": [],
    "body": [],
@@ -222,7 +532,7 @@
   {
    "rule": "long-file",
    "key": "packages/adapter-utils/src/sandbox-callback-bridge.ts",
-   "title": "`packages/adapter-utils/src/sandbox-callback-bridge.ts` is long: it has 2140 lines, more than 1500",
+   "title": "`packages/adapter-utils/src/sandbox-callback-bridge.ts` is long: it has 2024 lines, more than 1500",
    "at": "packages/adapter-utils/src/sandbox-callback-bridge.ts:1",
    "notes": [],
    "body": [],
@@ -231,7 +541,7 @@
   {
    "rule": "long-file",
    "key": "packages/adapter-utils/src/sandbox-managed-runtime.ts",
-   "title": "`packages/adapter-utils/src/sandbox-managed-runtime.ts` is long: it has 1928 lines, more than 1500",
+   "title": "`packages/adapter-utils/src/sandbox-managed-runtime.ts` is long: it has 1689 lines, more than 1500",
    "at": "packages/adapter-utils/src/sandbox-managed-runtime.ts:1",
    "notes": [],
    "body": [],
@@ -240,7 +550,7 @@
   {
    "rule": "long-file",
    "key": "packages/adapter-utils/src/server-utils.ts",
-   "title": "`packages/adapter-utils/src/server-utils.ts` is long: it has 4642 lines, more than 1500",
+   "title": "`packages/adapter-utils/src/server-utils.ts` is long: it has 4597 lines, more than 1500",
    "at": "packages/adapter-utils/src/server-utils.ts:1",
    "notes": [],
    "body": [],
@@ -249,7 +559,7 @@
   {
    "rule": "long-file",
    "key": "packages/adapter-utils/src/ssh.ts",
-   "title": "`packages/adapter-utils/src/ssh.ts` is long: it has 2106 lines, more than 1500",
+   "title": "`packages/adapter-utils/src/ssh.ts` is long: it has 1981 lines, more than 1500",
    "at": "packages/adapter-utils/src/ssh.ts:1",
    "notes": [],
    "body": [],
@@ -258,7 +568,7 @@
   {
    "rule": "long-file",
    "key": "packages/adapters/codex-local/src/server/execute.ts",
-   "title": "`packages/adapters/codex-local/src/server/execute.ts` is long: it has 1702 lines, more than 1500",
+   "title": "`packages/adapters/codex-local/src/server/execute.ts` is long: it has 1615 lines, more than 1500",
    "at": "packages/adapters/codex-local/src/server/execute.ts:1",
    "notes": [],
    "body": [],
@@ -267,7 +577,7 @@
   {
    "rule": "long-file",
    "key": "packages/paperclip-runner/src/cli/acpx-runtime-sidecar.ts",
-   "title": "`packages/paperclip-runner/src/cli/acpx-runtime-sidecar.ts` is long: it has 1997 lines, more than 1500",
+   "title": "`packages/paperclip-runner/src/cli/acpx-runtime-sidecar.ts` is long: it has 1974 lines, more than 1500",
    "at": "packages/paperclip-runner/src/cli/acpx-runtime-sidecar.ts:1",
    "notes": [],
    "body": [],
@@ -276,7 +586,7 @@
   {
    "rule": "long-file",
    "key": "packages/paperclip-runner/src/control-plane/durable-prp-control-plane.ts",
-   "title": "`packages/paperclip-runner/src/control-plane/durable-prp-control-plane.ts` is long: it has 5036 lines, more than 1500",
+   "title": "`packages/paperclip-runner/src/control-plane/durable-prp-control-plane.ts` is long: it has 4723 lines, more than 1500",
    "at": "packages/paperclip-runner/src/control-plane/durable-prp-control-plane.ts:1",
    "notes": [],
    "body": [],
@@ -285,7 +595,7 @@
   {
    "rule": "long-file",
    "key": "packages/paperclip-runner/src/drivers/acpx/acpx-runtime-adapter.ts",
-   "title": "`packages/paperclip-runner/src/drivers/acpx/acpx-runtime-adapter.ts` is long: it has 2449 lines, more than 1500",
+   "title": "`packages/paperclip-runner/src/drivers/acpx/acpx-runtime-adapter.ts` is long: it has 2344 lines, more than 1500",
    "at": "packages/paperclip-runner/src/drivers/acpx/acpx-runtime-adapter.ts:1",
    "notes": [],
    "body": [],
@@ -294,7 +604,7 @@
   {
    "rule": "long-file",
    "key": "packages/paperclip-runner/src/drivers/acpx/codex-acpx-driver.ts",
-   "title": "`packages/paperclip-runner/src/drivers/acpx/codex-acpx-driver.ts` is long: it has 2594 lines, more than 1500",
+   "title": "`packages/paperclip-runner/src/drivers/acpx/codex-acpx-driver.ts` is long: it has 2514 lines, more than 1500",
    "at": "packages/paperclip-runner/src/drivers/acpx/codex-acpx-driver.ts:1",
    "notes": [],
    "body": [],
@@ -303,7 +613,7 @@
   {
    "rule": "long-file",
    "key": "packages/paperclip-runner/src/drivers/acpx/installation-integrity.ts",
-   "title": "`packages/paperclip-runner/src/drivers/acpx/installation-integrity.ts` is long: it has 1885 lines, more than 1500",
+   "title": "`packages/paperclip-runner/src/drivers/acpx/installation-integrity.ts` is long: it has 1869 lines, more than 1500",
    "at": "packages/paperclip-runner/src/drivers/acpx/installation-integrity.ts:1",
    "notes": [],
    "body": [],
@@ -312,7 +622,7 @@
   {
    "rule": "long-file",
    "key": "packages/paperclip-runner/src/drivers/opencode/opencode-server-driver.ts",
-   "title": "`packages/paperclip-runner/src/drivers/opencode/opencode-server-driver.ts` is long: it has 3252 lines, more than 1500",
+   "title": "`packages/paperclip-runner/src/drivers/opencode/opencode-server-driver.ts` is long: it has 3292 lines, more than 1500",
    "at": "packages/paperclip-runner/src/drivers/opencode/opencode-server-driver.ts:1",
    "notes": [],
    "body": [],
@@ -321,7 +631,7 @@
   {
    "rule": "long-file",
    "key": "packages/paperclip-runner/src/live/live-session.ts",
-   "title": "`packages/paperclip-runner/src/live/live-session.ts` is long: it has 3005 lines, more than 1500",
+   "title": "`packages/paperclip-runner/src/live/live-session.ts` is long: it has 2860 lines, more than 1500",
    "at": "packages/paperclip-runner/src/live/live-session.ts:1",
    "notes": [],
    "body": [],
@@ -330,7 +640,7 @@
   {
    "rule": "long-file",
    "key": "packages/paperclip-runner/src/live/runnerd-codex-transport.ts",
-   "title": "`packages/paperclip-runner/src/live/runnerd-codex-transport.ts` is long: it has 9465 lines, more than 1500",
+   "title": "`packages/paperclip-runner/src/live/runnerd-codex-transport.ts` is long: it has 9014 lines, more than 1500",
    "at": "packages/paperclip-runner/src/live/runnerd-codex-transport.ts:1",
    "notes": [],
    "body": [],
@@ -339,7 +649,7 @@
   {
    "rule": "long-file",
    "key": "packages/paperclip-runner/src/mock-core/capability-mock-control-plane-adapter.ts",
-   "title": "`packages/paperclip-runner/src/mock-core/capability-mock-control-plane-adapter.ts` is long: it has 2126 lines, more than 1500",
+   "title": "`packages/paperclip-runner/src/mock-core/capability-mock-control-plane-adapter.ts` is long: it has 2039 lines, more than 1500",
    "at": "packages/paperclip-runner/src/mock-core/capability-mock-control-plane-adapter.ts:1",
    "notes": [],
    "body": [],
@@ -348,7 +658,7 @@
   {
    "rule": "long-file",
    "key": "packages/paperclip-runner/src/native-session-runtime.ts",
-   "title": "`packages/paperclip-runner/src/native-session-runtime.ts` is long: it has 3594 lines, more than 1500",
+   "title": "`packages/paperclip-runner/src/native-session-runtime.ts` is long: it has 3393 lines, more than 1500",
    "at": "packages/paperclip-runner/src/native-session-runtime.ts:1",
    "notes": [],
    "body": [],
@@ -357,7 +667,7 @@
   {
    "rule": "long-file",
    "key": "packages/paperclip-runner/src/provider-events.ts",
-   "title": "`packages/paperclip-runner/src/provider-events.ts` is long: it has 1615 lines, more than 1500",
+   "title": "`packages/paperclip-runner/src/provider-events.ts` is long: it has 1602 lines, more than 1500",
    "at": "packages/paperclip-runner/src/provider-events.ts:1",
    "notes": [],
    "body": [],
@@ -366,7 +676,7 @@
   {
    "rule": "long-file",
    "key": "packages/paperclip-runner/src/tools/capability-semantic-tool-runtime.ts",
-   "title": "`packages/paperclip-runner/src/tools/capability-semantic-tool-runtime.ts` is long: it has 1705 lines, more than 1500",
+   "title": "`packages/paperclip-runner/src/tools/capability-semantic-tool-runtime.ts` is long: it has 1631 lines, more than 1500",
    "at": "packages/paperclip-runner/src/tools/capability-semantic-tool-runtime.ts:1",
    "notes": [],
    "body": [],
@@ -374,17 +684,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/plugins/examples/plugin-kitchen-sink-example/src/ui/index.tsx",
-   "title": "`packages/plugins/examples/plugin-kitchen-sink-example/src/ui/index.tsx` is long: it has 2309 lines, more than 1500",
-   "at": "packages/plugins/examples/plugin-kitchen-sink-example/src/ui/index.tsx:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/plugins/plugin-llm-wiki/src/ui/app.tsx",
-   "title": "`packages/plugins/plugin-llm-wiki/src/ui/app.tsx` is long: it has 6513 lines, more than 1500",
+   "title": "`packages/plugins/plugin-llm-wiki/src/ui/app.tsx` is long: it has 6426 lines, more than 1500",
    "at": "packages/plugins/plugin-llm-wiki/src/ui/app.tsx:1",
    "notes": [],
    "body": [],
@@ -393,7 +694,7 @@
   {
    "rule": "long-file",
    "key": "packages/plugins/plugin-llm-wiki/src/wiki/core.ts",
-   "title": "`packages/plugins/plugin-llm-wiki/src/wiki/core.ts` is long: it has 4688 lines, more than 1500",
+   "title": "`packages/plugins/plugin-llm-wiki/src/wiki/core.ts` is long: it has 4639 lines, more than 1500",
    "at": "packages/plugins/plugin-llm-wiki/src/wiki/core.ts:1",
    "notes": [],
    "body": [],
@@ -402,7 +703,7 @@
   {
    "rule": "long-file",
    "key": "packages/plugins/sandbox-providers/daytona/src/plugin.ts",
-   "title": "`packages/plugins/sandbox-providers/daytona/src/plugin.ts` is long: it has 3510 lines, more than 1500",
+   "title": "`packages/plugins/sandbox-providers/daytona/src/plugin.ts` is long: it has 3229 lines, more than 1500",
    "at": "packages/plugins/sandbox-providers/daytona/src/plugin.ts:1",
    "notes": [],
    "body": [],
@@ -411,7 +712,7 @@
   {
    "rule": "long-file",
    "key": "packages/plugins/sdk/src/protocol.ts",
-   "title": "`packages/plugins/sdk/src/protocol.ts` is long: it has 1697 lines, more than 1500",
+   "title": "`packages/plugins/sdk/src/protocol.ts` is long: it has 1689 lines, more than 1500",
    "at": "packages/plugins/sdk/src/protocol.ts:1",
    "notes": [],
    "body": [],
@@ -420,7 +721,7 @@
   {
    "rule": "long-file",
    "key": "packages/plugins/sdk/src/testing.ts",
-   "title": "`packages/plugins/sdk/src/testing.ts` is long: it has 2831 lines, more than 1500",
+   "title": "`packages/plugins/sdk/src/testing.ts` is long: it has 2786 lines, more than 1500",
    "at": "packages/plugins/sdk/src/testing.ts:1",
    "notes": [],
    "body": [],
@@ -429,7 +730,7 @@
   {
    "rule": "long-file",
    "key": "packages/plugins/sdk/src/worker-rpc-host.ts",
-   "title": "`packages/plugins/sdk/src/worker-rpc-host.ts` is long: it has 2436 lines, more than 1500",
+   "title": "`packages/plugins/sdk/src/worker-rpc-host.ts` is long: it has 2046 lines, more than 1500",
    "at": "packages/plugins/sdk/src/worker-rpc-host.ts:1",
    "notes": [],
    "body": [],
@@ -465,7 +766,7 @@
   {
    "rule": "long-file",
    "key": "packages/shared/src/validators/issue.ts",
-   "title": "`packages/shared/src/validators/issue.ts` is long: it has 1523 lines, more than 1500",
+   "title": "`packages/shared/src/validators/issue.ts` is long: it has 1520 lines, more than 1500",
    "at": "packages/shared/src/validators/issue.ts:1",
    "notes": [],
    "body": [],
@@ -474,7 +775,7 @@
   {
    "rule": "long-file",
    "key": "server/src/index.ts",
-   "title": "`server/src/index.ts` is long: it has 2494 lines, more than 1500",
+   "title": "`server/src/index.ts` is long: it has 2187 lines, more than 1500",
    "at": "server/src/index.ts:1",
    "notes": [],
    "body": [],
@@ -482,17 +783,8 @@
   },
   {
    "rule": "long-file",
-   "key": "server/src/modules/run-dispatch/adapters/postgres.ts",
-   "title": "`server/src/modules/run-dispatch/adapters/postgres.ts` is long: it has 1593 lines, more than 1500",
-   "at": "server/src/modules/run-dispatch/adapters/postgres.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "server/src/modules/wake-queue/adapters/postgres.ts",
-   "title": "`server/src/modules/wake-queue/adapters/postgres.ts` is long: it has 1684 lines, more than 1500",
+   "title": "`server/src/modules/wake-queue/adapters/postgres.ts` is long: it has 1565 lines, more than 1500",
    "at": "server/src/modules/wake-queue/adapters/postgres.ts:1",
    "notes": [],
    "body": [],
@@ -501,7 +793,7 @@
   {
    "rule": "long-file",
    "key": "server/src/routes/access.ts",
-   "title": "`server/src/routes/access.ts` is long: it has 4326 lines, more than 1500",
+   "title": "`server/src/routes/access.ts` is long: it has 4279 lines, more than 1500",
    "at": "server/src/routes/access.ts:1",
    "notes": [],
    "body": [],
@@ -510,7 +802,7 @@
   {
    "rule": "long-file",
    "key": "server/src/routes/agents.ts",
-   "title": "`server/src/routes/agents.ts` is long: it has 7830 lines, more than 1500",
+   "title": "`server/src/routes/agents.ts` is long: it has 6735 lines, more than 1500",
    "at": "server/src/routes/agents.ts:1",
    "notes": [],
    "body": [],
@@ -519,7 +811,7 @@
   {
    "rule": "long-file",
    "key": "server/src/routes/cases.ts",
-   "title": "`server/src/routes/cases.ts` is long: it has 1684 lines, more than 1500",
+   "title": "`server/src/routes/cases.ts` is long: it has 1642 lines, more than 1500",
    "at": "server/src/routes/cases.ts:1",
    "notes": [],
    "body": [],
@@ -528,7 +820,7 @@
   {
    "rule": "long-file",
    "key": "server/src/routes/company-skills.ts",
-   "title": "`server/src/routes/company-skills.ts` is long: it has 1897 lines, more than 1500",
+   "title": "`server/src/routes/company-skills.ts` is long: it has 1825 lines, more than 1500",
    "at": "server/src/routes/company-skills.ts:1",
    "notes": [],
    "body": [],
@@ -537,7 +829,7 @@
   {
    "rule": "long-file",
    "key": "server/src/routes/issues.ts",
-   "title": "`server/src/routes/issues.ts` is long: it has 20662 lines, more than 1500",
+   "title": "`server/src/routes/issues.ts` is long: it has 19436 lines, more than 1500",
    "at": "server/src/routes/issues.ts:1",
    "notes": [],
    "body": [],
@@ -546,7 +838,7 @@
   {
    "rule": "long-file",
    "key": "server/src/routes/openapi.ts",
-   "title": "`server/src/routes/openapi.ts` is long: it has 12788 lines, more than 1500",
+   "title": "`server/src/routes/openapi.ts` is long: it has 12475 lines, more than 1500",
    "at": "server/src/routes/openapi.ts:1",
    "notes": [],
    "body": [],
@@ -555,7 +847,7 @@
   {
    "rule": "long-file",
    "key": "server/src/routes/plugins.ts",
-   "title": "`server/src/routes/plugins.ts` is long: it has 2934 lines, more than 1500",
+   "title": "`server/src/routes/plugins.ts` is long: it has 2206 lines, more than 1500",
    "at": "server/src/routes/plugins.ts:1",
    "notes": [],
    "body": [],
@@ -564,7 +856,7 @@
   {
    "rule": "long-file",
    "key": "server/src/routes/tool-access.ts",
-   "title": "`server/src/routes/tool-access.ts` is long: it has 3198 lines, more than 1500",
+   "title": "`server/src/routes/tool-access.ts` is long: it has 2968 lines, more than 1500",
    "at": "server/src/routes/tool-access.ts:1",
    "notes": [],
    "body": [],
@@ -573,7 +865,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/attention.ts",
-   "title": "`server/src/services/attention.ts` is long: it has 3002 lines, more than 1500",
+   "title": "`server/src/services/attention.ts` is long: it has 2826 lines, more than 1500",
    "at": "server/src/services/attention.ts:1",
    "notes": [],
    "body": [],
@@ -582,7 +874,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/authorization.ts",
-   "title": "`server/src/services/authorization.ts` is long: it has 3087 lines, more than 1500",
+   "title": "`server/src/services/authorization.ts` is long: it has 2880 lines, more than 1500",
    "at": "server/src/services/authorization.ts:1",
    "notes": [],
    "body": [],
@@ -591,7 +883,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/browser-use.ts",
-   "title": "`server/src/services/browser-use.ts` is long: it has 1658 lines, more than 1500",
+   "title": "`server/src/services/browser-use.ts` is long: it has 1605 lines, more than 1500",
    "at": "server/src/services/browser-use.ts:1",
    "notes": [],
    "body": [],
@@ -600,7 +892,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/built-in-agents.ts",
-   "title": "`server/src/services/built-in-agents.ts` is long: it has 1896 lines, more than 1500",
+   "title": "`server/src/services/built-in-agents.ts` is long: it has 1820 lines, more than 1500",
    "at": "server/src/services/built-in-agents.ts:1",
    "notes": [],
    "body": [],
@@ -609,7 +901,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/chat-channels.ts",
-   "title": "`server/src/services/chat-channels.ts` is long: it has 3556 lines, more than 1500",
+   "title": "`server/src/services/chat-channels.ts` is long: it has 3359 lines, more than 1500",
    "at": "server/src/services/chat-channels.ts:1",
    "notes": [],
    "body": [],
@@ -618,7 +910,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/chat-channels/failed-run-retry.ts",
-   "title": "`server/src/services/chat-channels/failed-run-retry.ts` is long: it has 2150 lines, more than 1500",
+   "title": "`server/src/services/chat-channels/failed-run-retry.ts` is long: it has 2062 lines, more than 1500",
    "at": "server/src/services/chat-channels/failed-run-retry.ts:1",
    "notes": [],
    "body": [],
@@ -627,7 +919,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/chat-channels/github/webhook-ingress.ts",
-   "title": "`server/src/services/chat-channels/github/webhook-ingress.ts` is long: it has 1634 lines, more than 1500",
+   "title": "`server/src/services/chat-channels/github/webhook-ingress.ts` is long: it has 1536 lines, more than 1500",
    "at": "server/src/services/chat-channels/github/webhook-ingress.ts:1",
    "notes": [],
    "body": [],
@@ -636,7 +928,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/chat-channels/interactions/callbacks.ts",
-   "title": "`server/src/services/chat-channels/interactions/callbacks.ts` is long: it has 2052 lines, more than 1500",
+   "title": "`server/src/services/chat-channels/interactions/callbacks.ts` is long: it has 1982 lines, more than 1500",
    "at": "server/src/services/chat-channels/interactions/callbacks.ts:1",
    "notes": [],
    "body": [],
@@ -645,7 +937,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/chat-github-reviews.ts",
-   "title": "`server/src/services/chat-github-reviews.ts` is long: it has 1602 lines, more than 1500",
+   "title": "`server/src/services/chat-github-reviews.ts` is long: it has 1568 lines, more than 1500",
    "at": "server/src/services/chat-github-reviews.ts:1",
    "notes": [],
    "body": [],
@@ -654,7 +946,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/chat-github-wizard.ts",
-   "title": "`server/src/services/chat-github-wizard.ts` is long: it has 1570 lines, more than 1500",
+   "title": "`server/src/services/chat-github-wizard.ts` is long: it has 1531 lines, more than 1500",
    "at": "server/src/services/chat-github-wizard.ts:1",
    "notes": [],
    "body": [],
@@ -663,7 +955,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/chat-sdk-runtime.ts",
-   "title": "`server/src/services/chat-sdk-runtime.ts` is long: it has 3074 lines, more than 1500",
+   "title": "`server/src/services/chat-sdk-runtime.ts` is long: it has 2953 lines, more than 1500",
    "at": "server/src/services/chat-sdk-runtime.ts:1",
    "notes": [],
    "body": [],
@@ -672,7 +964,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/company-portability.ts",
-   "title": "`server/src/services/company-portability.ts` is long: it has 6219 lines, more than 1500",
+   "title": "`server/src/services/company-portability.ts` is long: it has 5937 lines, more than 1500",
    "at": "server/src/services/company-portability.ts:1",
    "notes": [],
    "body": [],
@@ -681,7 +973,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/company-skills.ts",
-   "title": "`server/src/services/company-skills.ts` is long: it has 7294 lines, more than 1500",
+   "title": "`server/src/services/company-skills.ts` is long: it has 6973 lines, more than 1500",
    "at": "server/src/services/company-skills.ts:1",
    "notes": [],
    "body": [],
@@ -690,7 +982,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/connection-intents.ts",
-   "title": "`server/src/services/connection-intents.ts` is long: it has 1653 lines, more than 1500",
+   "title": "`server/src/services/connection-intents.ts` is long: it has 1548 lines, more than 1500",
    "at": "server/src/services/connection-intents.ts:1",
    "notes": [],
    "body": [],
@@ -699,7 +991,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/email-channels.ts",
-   "title": "`server/src/services/email-channels.ts` is long: it has 2811 lines, more than 1500",
+   "title": "`server/src/services/email-channels.ts` is long: it has 2761 lines, more than 1500",
    "at": "server/src/services/email-channels.ts:1",
    "notes": [],
    "body": [],
@@ -708,7 +1000,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/environment-runtime.ts",
-   "title": "`server/src/services/environment-runtime.ts` is long: it has 4016 lines, more than 1500",
+   "title": "`server/src/services/environment-runtime.ts` is long: it has 3792 lines, more than 1500",
    "at": "server/src/services/environment-runtime.ts:1",
    "notes": [],
    "body": [],
@@ -717,7 +1009,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/environments.ts",
-   "title": "`server/src/services/environments.ts` is long: it has 1780 lines, more than 1500",
+   "title": "`server/src/services/environments.ts` is long: it has 1613 lines, more than 1500",
    "at": "server/src/services/environments.ts:1",
    "notes": [],
    "body": [],
@@ -726,7 +1018,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/execution-workspaces.ts",
-   "title": "`server/src/services/execution-workspaces.ts` is long: it has 5538 lines, more than 1500",
+   "title": "`server/src/services/execution-workspaces.ts` is long: it has 5076 lines, more than 1500",
    "at": "server/src/services/execution-workspaces.ts:1",
    "notes": [],
    "body": [],
@@ -735,7 +1027,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/feedback.ts",
-   "title": "`server/src/services/feedback.ts` is long: it has 2064 lines, more than 1500",
+   "title": "`server/src/services/feedback.ts` is long: it has 2035 lines, more than 1500",
    "at": "server/src/services/feedback.ts:1",
    "notes": [],
    "body": [],
@@ -744,7 +1036,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/heartbeat.ts",
-   "title": "`server/src/services/heartbeat.ts` is long: it has 4563 lines, more than 1500",
+   "title": "`server/src/services/heartbeat.ts` is long: it has 4391 lines, more than 1500",
    "at": "server/src/services/heartbeat.ts:1",
    "notes": [],
    "body": [],
@@ -753,7 +1045,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/heartbeat/queue.ts",
-   "title": "`server/src/services/heartbeat/queue.ts` is long: it has 5805 lines, more than 1500",
+   "title": "`server/src/services/heartbeat/queue.ts` is long: it has 5262 lines, more than 1500",
    "at": "server/src/services/heartbeat/queue.ts:1",
    "notes": [],
    "body": [],
@@ -762,7 +1054,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/heartbeat/recovery.ts",
-   "title": "`server/src/services/heartbeat/recovery.ts` is long: it has 3144 lines, more than 1500",
+   "title": "`server/src/services/heartbeat/recovery.ts` is long: it has 2725 lines, more than 1500",
    "at": "server/src/services/heartbeat/recovery.ts:1",
    "notes": [],
    "body": [],
@@ -771,7 +1063,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/heartbeat/retries.ts",
-   "title": "`server/src/services/heartbeat/retries.ts` is long: it has 2102 lines, more than 1500",
+   "title": "`server/src/services/heartbeat/retries.ts` is long: it has 1977 lines, more than 1500",
    "at": "server/src/services/heartbeat/retries.ts:1",
    "notes": [],
    "body": [],
@@ -780,7 +1072,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/heartbeat/run-completion.ts",
-   "title": "`server/src/services/heartbeat/run-completion.ts` is long: it has 1916 lines, more than 1500",
+   "title": "`server/src/services/heartbeat/run-completion.ts` is long: it has 1749 lines, more than 1500",
    "at": "server/src/services/heartbeat/run-completion.ts:1",
    "notes": [],
    "body": [],
@@ -789,7 +1081,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/heartbeat/run-control.ts",
-   "title": "`server/src/services/heartbeat/run-control.ts` is long: it has 1942 lines, more than 1500",
+   "title": "`server/src/services/heartbeat/run-control.ts` is long: it has 1780 lines, more than 1500",
    "at": "server/src/services/heartbeat/run-control.ts:1",
    "notes": [],
    "body": [],
@@ -798,7 +1090,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/heartbeat/run-lifecycle.ts",
-   "title": "`server/src/services/heartbeat/run-lifecycle.ts` is long: it has 3131 lines, more than 1500",
+   "title": "`server/src/services/heartbeat/run-lifecycle.ts` is long: it has 2938 lines, more than 1500",
    "at": "server/src/services/heartbeat/run-lifecycle.ts:1",
    "notes": [],
    "body": [],
@@ -807,7 +1099,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/heartbeat/run-preparation.ts",
-   "title": "`server/src/services/heartbeat/run-preparation.ts` is long: it has 3121 lines, more than 1500",
+   "title": "`server/src/services/heartbeat/run-preparation.ts` is long: it has 3048 lines, more than 1500",
    "at": "server/src/services/heartbeat/run-preparation.ts:1",
    "notes": [],
    "body": [],
@@ -816,7 +1108,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/heartbeat/run-state.ts",
-   "title": "`server/src/services/heartbeat/run-state.ts` is long: it has 1657 lines, more than 1500",
+   "title": "`server/src/services/heartbeat/run-state.ts` is long: it has 1586 lines, more than 1500",
    "at": "server/src/services/heartbeat/run-state.ts:1",
    "notes": [],
    "body": [],
@@ -825,7 +1117,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/heartbeat/workspace-preparation.ts",
-   "title": "`server/src/services/heartbeat/workspace-preparation.ts` is long: it has 1810 lines, more than 1500",
+   "title": "`server/src/services/heartbeat/workspace-preparation.ts` is long: it has 1758 lines, more than 1500",
    "at": "server/src/services/heartbeat/workspace-preparation.ts:1",
    "notes": [],
    "body": [],
@@ -834,7 +1126,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/heartbeat/workspaces.ts",
-   "title": "`server/src/services/heartbeat/workspaces.ts` is long: it has 3201 lines, more than 1500",
+   "title": "`server/src/services/heartbeat/workspaces.ts` is long: it has 3108 lines, more than 1500",
    "at": "server/src/services/heartbeat/workspaces.ts:1",
    "notes": [],
    "body": [],
@@ -843,7 +1135,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/issue-thread-interactions.ts",
-   "title": "`server/src/services/issue-thread-interactions.ts` is long: it has 6773 lines, more than 1500",
+   "title": "`server/src/services/issue-thread-interactions.ts` is long: it has 6377 lines, more than 1500",
    "at": "server/src/services/issue-thread-interactions.ts:1",
    "notes": [],
    "body": [],
@@ -852,7 +1144,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/issues.ts",
-   "title": "`server/src/services/issues.ts` is long: it has 14376 lines, more than 1500",
+   "title": "`server/src/services/issues.ts` is long: it has 13676 lines, more than 1500",
    "at": "server/src/services/issues.ts:1",
    "notes": [],
    "body": [],
@@ -861,7 +1153,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/native-runtime/chat-attachment-reuse.ts",
-   "title": "`server/src/services/native-runtime/chat-attachment-reuse.ts` is long: it has 1611 lines, more than 1500",
+   "title": "`server/src/services/native-runtime/chat-attachment-reuse.ts` is long: it has 1592 lines, more than 1500",
    "at": "server/src/services/native-runtime/chat-attachment-reuse.ts:1",
    "notes": [],
    "body": [],
@@ -870,7 +1162,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/native-runtime/native-restart-recovery.ts",
-   "title": "`server/src/services/native-runtime/native-restart-recovery.ts` is long: it has 2114 lines, more than 1500",
+   "title": "`server/src/services/native-runtime/native-restart-recovery.ts` is long: it has 1946 lines, more than 1500",
    "at": "server/src/services/native-runtime/native-restart-recovery.ts:1",
    "notes": [],
    "body": [],
@@ -879,7 +1171,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/native-runtime/native-run-finalizer.ts",
-   "title": "`server/src/services/native-runtime/native-run-finalizer.ts` is long: it has 2143 lines, more than 1500",
+   "title": "`server/src/services/native-runtime/native-run-finalizer.ts` is long: it has 2058 lines, more than 1500",
    "at": "server/src/services/native-runtime/native-run-finalizer.ts:1",
    "notes": [],
    "body": [],
@@ -888,7 +1180,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/native-runtime/native-session-executor.ts",
-   "title": "`server/src/services/native-runtime/native-session-executor.ts` is long: it has 18509 lines, more than 1500",
+   "title": "`server/src/services/native-runtime/native-session-executor.ts` is long: it has 17887 lines, more than 1500",
    "at": "server/src/services/native-runtime/native-session-executor.ts:1",
    "notes": [],
    "body": [],
@@ -897,7 +1189,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/native-runtime/paperclip-runner-tool-authority.ts",
-   "title": "`server/src/services/native-runtime/paperclip-runner-tool-authority.ts` is long: it has 3447 lines, more than 1500",
+   "title": "`server/src/services/native-runtime/paperclip-runner-tool-authority.ts` is long: it has 3267 lines, more than 1500",
    "at": "server/src/services/native-runtime/paperclip-runner-tool-authority.ts:1",
    "notes": [],
    "body": [],
@@ -906,7 +1198,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/native-runtime/status-decision-committer.ts",
-   "title": "`server/src/services/native-runtime/status-decision-committer.ts` is long: it has 2738 lines, more than 1500",
+   "title": "`server/src/services/native-runtime/status-decision-committer.ts` is long: it has 2717 lines, more than 1500",
    "at": "server/src/services/native-runtime/status-decision-committer.ts:1",
    "notes": [],
    "body": [],
@@ -915,7 +1207,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/plugin-host-services.ts",
-   "title": "`server/src/services/plugin-host-services.ts` is long: it has 3513 lines, more than 1500",
+   "title": "`server/src/services/plugin-host-services.ts` is long: it has 3205 lines, more than 1500",
    "at": "server/src/services/plugin-host-services.ts:1",
    "notes": [],
    "body": [],
@@ -924,7 +1216,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/plugin-loader.ts",
-   "title": "`server/src/services/plugin-loader.ts` is long: it has 2135 lines, more than 1500",
+   "title": "`server/src/services/plugin-loader.ts` is long: it has 1665 lines, more than 1500",
    "at": "server/src/services/plugin-loader.ts:1",
    "notes": [],
    "body": [],
@@ -933,7 +1225,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/plugin-worker-manager.ts",
-   "title": "`server/src/services/plugin-worker-manager.ts` is long: it has 3193 lines, more than 1500",
+   "title": "`server/src/services/plugin-worker-manager.ts` is long: it has 2714 lines, more than 1500",
    "at": "server/src/services/plugin-worker-manager.ts:1",
    "notes": [],
    "body": [],
@@ -942,7 +1234,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/recovery/service.ts",
-   "title": "`server/src/services/recovery/service.ts` is long: it has 6791 lines, more than 1500",
+   "title": "`server/src/services/recovery/service.ts` is long: it has 6257 lines, more than 1500",
    "at": "server/src/services/recovery/service.ts:1",
    "notes": [],
    "body": [],
@@ -951,7 +1243,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/responsibilities.ts",
-   "title": "`server/src/services/responsibilities.ts` is long: it has 1645 lines, more than 1500",
+   "title": "`server/src/services/responsibilities.ts` is long: it has 1517 lines, more than 1500",
    "at": "server/src/services/responsibilities.ts:1",
    "notes": [],
    "body": [],
@@ -960,7 +1252,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/routines.ts",
-   "title": "`server/src/services/routines.ts` is long: it has 3557 lines, more than 1500",
+   "title": "`server/src/services/routines.ts` is long: it has 3427 lines, more than 1500",
    "at": "server/src/services/routines.ts:1",
    "notes": [],
    "body": [],
@@ -969,7 +1261,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/secrets.ts",
-   "title": "`server/src/services/secrets.ts` is long: it has 5627 lines, more than 1500",
+   "title": "`server/src/services/secrets.ts` is long: it has 5271 lines, more than 1500",
    "at": "server/src/services/secrets.ts:1",
    "notes": [],
    "body": [],
@@ -978,7 +1270,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/task-watchdogs.ts",
-   "title": "`server/src/services/task-watchdogs.ts` is long: it has 1853 lines, more than 1500",
+   "title": "`server/src/services/task-watchdogs.ts` is long: it has 1808 lines, more than 1500",
    "at": "server/src/services/task-watchdogs.ts:1",
    "notes": [],
    "body": [],
@@ -987,7 +1279,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/tool-access-policy.ts",
-   "title": "`server/src/services/tool-access-policy.ts` is long: it has 2322 lines, more than 1500",
+   "title": "`server/src/services/tool-access-policy.ts` is long: it has 2228 lines, more than 1500",
    "at": "server/src/services/tool-access-policy.ts:1",
    "notes": [],
    "body": [],
@@ -996,7 +1288,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/tool-access.ts",
-   "title": "`server/src/services/tool-access.ts` is long: it has 4940 lines, more than 1500",
+   "title": "`server/src/services/tool-access.ts` is long: it has 4612 lines, more than 1500",
    "at": "server/src/services/tool-access.ts:1",
    "notes": [],
    "body": [],
@@ -1005,7 +1297,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/tool-gateway.ts",
-   "title": "`server/src/services/tool-gateway.ts` is long: it has 14629 lines, more than 1500",
+   "title": "`server/src/services/tool-gateway.ts` is long: it has 13683 lines, more than 1500",
    "at": "server/src/services/tool-gateway.ts:1",
    "notes": [],
    "body": [],
@@ -1014,7 +1306,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/workspace-file-resources.ts",
-   "title": "`server/src/services/workspace-file-resources.ts` is long: it has 1825 lines, more than 1500",
+   "title": "`server/src/services/workspace-file-resources.ts` is long: it has 1765 lines, more than 1500",
    "at": "server/src/services/workspace-file-resources.ts:1",
    "notes": [],
    "body": [],
@@ -1023,7 +1315,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/workspace-runtime.ts",
-   "title": "`server/src/services/workspace-runtime.ts` is long: it has 8343 lines, more than 1500",
+   "title": "`server/src/services/workspace-runtime.ts` is long: it has 8121 lines, more than 1500",
    "at": "server/src/services/workspace-runtime.ts:1",
    "notes": [],
    "body": [],
@@ -1032,7 +1324,7 @@
   {
    "rule": "long-file",
    "key": "ui/src/components/AgentConfigForm.tsx",
-   "title": "`ui/src/components/AgentConfigForm.tsx` is long: it has 4122 lines, more than 1500",
+   "title": "`ui/src/components/AgentConfigForm.tsx` is long: it has 3860 lines, more than 1500",
    "at": "ui/src/components/AgentConfigForm.tsx:1",
    "notes": [],
    "body": [],
@@ -1041,7 +1333,7 @@
   {
    "rule": "long-file",
    "key": "ui/src/components/issue-properties/IssueProperties.tsx",
-   "title": "`ui/src/components/issue-properties/IssueProperties.tsx` is long: it has 3263 lines, more than 1500",
+   "title": "`ui/src/components/issue-properties/IssueProperties.tsx` is long: it has 3181 lines, more than 1500",
    "at": "ui/src/components/issue-properties/IssueProperties.tsx:1",
    "notes": [],
    "body": [],
@@ -1050,7 +1342,7 @@
   {
    "rule": "long-file",
    "key": "ui/src/components/IssueChatThread.tsx",
-   "title": "`ui/src/components/IssueChatThread.tsx` is long: it has 6605 lines, more than 1500",
+   "title": "`ui/src/components/IssueChatThread.tsx` is long: it has 6411 lines, more than 1500",
    "at": "ui/src/components/IssueChatThread.tsx:1",
    "notes": [],
    "body": [],
@@ -1059,7 +1351,7 @@
   {
    "rule": "long-file",
    "key": "ui/src/components/IssueDocumentsSection.tsx",
-   "title": "`ui/src/components/IssueDocumentsSection.tsx` is long: it has 1621 lines, more than 1500",
+   "title": "`ui/src/components/IssueDocumentsSection.tsx` is long: it has 1539 lines, more than 1500",
    "at": "ui/src/components/IssueDocumentsSection.tsx:1",
    "notes": [],
    "body": [],
@@ -1068,7 +1360,7 @@
   {
    "rule": "long-file",
    "key": "ui/src/components/IssuesList.tsx",
-   "title": "`ui/src/components/IssuesList.tsx` is long: it has 2544 lines, more than 1500",
+   "title": "`ui/src/components/IssuesList.tsx` is long: it has 2425 lines, more than 1500",
    "at": "ui/src/components/IssuesList.tsx:1",
    "notes": [],
    "body": [],
@@ -1077,7 +1369,7 @@
   {
    "rule": "long-file",
    "key": "ui/src/components/IssueThreadInteractionCard.tsx",
-   "title": "`ui/src/components/IssueThreadInteractionCard.tsx` is long: it has 4430 lines, more than 1500",
+   "title": "`ui/src/components/IssueThreadInteractionCard.tsx` is long: it has 4326 lines, more than 1500",
    "at": "ui/src/components/IssueThreadInteractionCard.tsx:1",
    "notes": [],
    "body": [],
@@ -1086,7 +1378,7 @@
   {
    "rule": "long-file",
    "key": "ui/src/components/LegacyIssuesList.tsx",
-   "title": "`ui/src/components/LegacyIssuesList.tsx` is long: it has 2344 lines, more than 1500",
+   "title": "`ui/src/components/LegacyIssuesList.tsx` is long: it has 2224 lines, more than 1500",
    "at": "ui/src/components/LegacyIssuesList.tsx:1",
    "notes": [],
    "body": [],
@@ -1094,17 +1386,8 @@
   },
   {
    "rule": "long-file",
-   "key": "ui/src/components/MarkdownEditor.tsx",
-   "title": "`ui/src/components/MarkdownEditor.tsx` is long: it has 1609 lines, more than 1500",
-   "at": "ui/src/components/MarkdownEditor.tsx:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "ui/src/components/new-agent/NewAgentSetup.tsx",
-   "title": "`ui/src/components/new-agent/NewAgentSetup.tsx` is long: it has 1569 lines, more than 1500",
+   "title": "`ui/src/components/new-agent/NewAgentSetup.tsx` is long: it has 1550 lines, more than 1500",
    "at": "ui/src/components/new-agent/NewAgentSetup.tsx:1",
    "notes": [],
    "body": [],
@@ -1113,7 +1396,7 @@
   {
    "rule": "long-file",
    "key": "ui/src/components/NewIssueDialog.tsx",
-   "title": "`ui/src/components/NewIssueDialog.tsx` is long: it has 1802 lines, more than 1500",
+   "title": "`ui/src/components/NewIssueDialog.tsx` is long: it has 1723 lines, more than 1500",
    "at": "ui/src/components/NewIssueDialog.tsx:1",
    "notes": [],
    "body": [],
@@ -1122,7 +1405,7 @@
   {
    "rule": "long-file",
    "key": "ui/src/components/OnboardingWizard.tsx",
-   "title": "`ui/src/components/OnboardingWizard.tsx` is long: it has 3332 lines, more than 1500",
+   "title": "`ui/src/components/OnboardingWizard.tsx` is long: it has 2631 lines, more than 1500",
    "at": "ui/src/components/OnboardingWizard.tsx:1",
    "notes": [],
    "body": [],
@@ -1131,7 +1414,7 @@
   {
    "rule": "long-file",
    "key": "ui/src/components/task-chat/TaskChatCompactInteractionCard.tsx",
-   "title": "`ui/src/components/task-chat/TaskChatCompactInteractionCard.tsx` is long: it has 2052 lines, more than 1500",
+   "title": "`ui/src/components/task-chat/TaskChatCompactInteractionCard.tsx` is long: it has 2042 lines, more than 1500",
    "at": "ui/src/components/task-chat/TaskChatCompactInteractionCard.tsx:1",
    "notes": [],
    "body": [],
@@ -1140,7 +1423,7 @@
   {
    "rule": "long-file",
    "key": "ui/src/components/task-chat/TaskChatComposer.tsx",
-   "title": "`ui/src/components/task-chat/TaskChatComposer.tsx` is long: it has 1732 lines, more than 1500",
+   "title": "`ui/src/components/task-chat/TaskChatComposer.tsx` is long: it has 1641 lines, more than 1500",
    "at": "ui/src/components/task-chat/TaskChatComposer.tsx:1",
    "notes": [],
    "body": [],
@@ -1149,7 +1432,7 @@
   {
    "rule": "long-file",
    "key": "ui/src/components/task-chat/transcript-adapter.ts",
-   "title": "`ui/src/components/task-chat/transcript-adapter.ts` is long: it has 2256 lines, more than 1500",
+   "title": "`ui/src/components/task-chat/transcript-adapter.ts` is long: it has 2173 lines, more than 1500",
    "at": "ui/src/components/task-chat/transcript-adapter.ts:1",
    "notes": [],
    "body": [],
@@ -1158,7 +1441,7 @@
   {
    "rule": "long-file",
    "key": "ui/src/components/TaskChatThread.tsx",
-   "title": "`ui/src/components/TaskChatThread.tsx` is long: it has 3661 lines, more than 1500",
+   "title": "`ui/src/components/TaskChatThread.tsx` is long: it has 3401 lines, more than 1500",
    "at": "ui/src/components/TaskChatThread.tsx:1",
    "notes": [],
    "body": [],
@@ -1167,7 +1450,7 @@
   {
    "rule": "long-file",
    "key": "ui/src/components/transcript/RunTranscriptView.tsx",
-   "title": "`ui/src/components/transcript/RunTranscriptView.tsx` is long: it has 1830 lines, more than 1500",
+   "title": "`ui/src/components/transcript/RunTranscriptView.tsx` is long: it has 1803 lines, more than 1500",
    "at": "ui/src/components/transcript/RunTranscriptView.tsx:1",
    "notes": [],
    "body": [],
@@ -1176,7 +1459,7 @@
   {
    "rule": "long-file",
    "key": "ui/src/context/LiveUpdatesProvider.tsx",
-   "title": "`ui/src/context/LiveUpdatesProvider.tsx` is long: it has 2290 lines, more than 1500",
+   "title": "`ui/src/context/LiveUpdatesProvider.tsx` is long: it has 2255 lines, more than 1500",
    "at": "ui/src/context/LiveUpdatesProvider.tsx:1",
    "notes": [],
    "body": [],
@@ -1185,7 +1468,7 @@
   {
    "rule": "long-file",
    "key": "ui/src/features/connections/ConnectionSetupFlow.tsx",
-   "title": "`ui/src/features/connections/ConnectionSetupFlow.tsx` is long: it has 4556 lines, more than 1500",
+   "title": "`ui/src/features/connections/ConnectionSetupFlow.tsx` is long: it has 4296 lines, more than 1500",
    "at": "ui/src/features/connections/ConnectionSetupFlow.tsx:1",
    "notes": [],
    "body": [],
@@ -1194,7 +1477,7 @@
   {
    "rule": "long-file",
    "key": "ui/src/pages/AgentDetail.production.tsx",
-   "title": "`ui/src/pages/AgentDetail.production.tsx` is long: it has 3255 lines, more than 1500",
+   "title": "`ui/src/pages/AgentDetail.production.tsx` is long: it has 3166 lines, more than 1500",
    "at": "ui/src/pages/AgentDetail.production.tsx:1",
    "notes": [],
    "body": [],
@@ -1203,7 +1486,7 @@
   {
    "rule": "long-file",
    "key": "ui/src/pages/AgentDetail.tsx",
-   "title": "`ui/src/pages/AgentDetail.tsx` is long: it has 3576 lines, more than 1500",
+   "title": "`ui/src/pages/AgentDetail.tsx` is long: it has 3474 lines, more than 1500",
    "at": "ui/src/pages/AgentDetail.tsx:1",
    "notes": [],
    "body": [],
@@ -1212,7 +1495,7 @@
   {
    "rule": "long-file",
    "key": "ui/src/pages/apps/Browse.tsx",
-   "title": "`ui/src/pages/apps/Browse.tsx` is long: it has 1773 lines, more than 1500",
+   "title": "`ui/src/pages/apps/Browse.tsx` is long: it has 1724 lines, more than 1500",
    "at": "ui/src/pages/apps/Browse.tsx:1",
    "notes": [],
    "body": [],
@@ -1221,7 +1504,7 @@
   {
    "rule": "long-file",
    "key": "ui/src/pages/apps/chat/ChatEndpointSetup.tsx",
-   "title": "`ui/src/pages/apps/chat/ChatEndpointSetup.tsx` is long: it has 1966 lines, more than 1500",
+   "title": "`ui/src/pages/apps/chat/ChatEndpointSetup.tsx` is long: it has 1955 lines, more than 1500",
    "at": "ui/src/pages/apps/chat/ChatEndpointSetup.tsx:1",
    "notes": [],
    "body": [],
@@ -1230,7 +1513,7 @@
   {
    "rule": "long-file",
    "key": "ui/src/pages/CompanyEnvironments.tsx",
-   "title": "`ui/src/pages/CompanyEnvironments.tsx` is long: it has 2624 lines, more than 1500",
+   "title": "`ui/src/pages/CompanyEnvironments.tsx` is long: it has 2523 lines, more than 1500",
    "at": "ui/src/pages/CompanyEnvironments.tsx:1",
    "notes": [],
    "body": [],
@@ -1239,7 +1522,7 @@
   {
    "rule": "long-file",
    "key": "ui/src/pages/CompanyImport.tsx",
-   "title": "`ui/src/pages/CompanyImport.tsx` is long: it has 2179 lines, more than 1500",
+   "title": "`ui/src/pages/CompanyImport.tsx` is long: it has 2018 lines, more than 1500",
    "at": "ui/src/pages/CompanyImport.tsx:1",
    "notes": [],
    "body": [],
@@ -1248,7 +1531,7 @@
   {
    "rule": "long-file",
    "key": "ui/src/pages/CompanySkills.production.tsx",
-   "title": "`ui/src/pages/CompanySkills.production.tsx` is long: it has 5441 lines, more than 1500",
+   "title": "`ui/src/pages/CompanySkills.production.tsx` is long: it has 5322 lines, more than 1500",
    "at": "ui/src/pages/CompanySkills.production.tsx:1",
    "notes": [],
    "body": [],
@@ -1257,7 +1540,7 @@
   {
    "rule": "long-file",
    "key": "ui/src/pages/CompanySkills.tsx",
-   "title": "`ui/src/pages/CompanySkills.tsx` is long: it has 5435 lines, more than 1500",
+   "title": "`ui/src/pages/CompanySkills.tsx` is long: it has 5306 lines, more than 1500",
    "at": "ui/src/pages/CompanySkills.tsx:1",
    "notes": [],
    "body": [],
@@ -1266,7 +1549,7 @@
   {
    "rule": "long-file",
    "key": "ui/src/pages/DesignGuide.tsx",
-   "title": "`ui/src/pages/DesignGuide.tsx` is long: it has 2453 lines, more than 1500",
+   "title": "`ui/src/pages/DesignGuide.tsx` is long: it has 2364 lines, more than 1500",
    "at": "ui/src/pages/DesignGuide.tsx:1",
    "notes": [],
    "body": [],
@@ -1275,7 +1558,7 @@
   {
    "rule": "long-file",
    "key": "ui/src/pages/ExecutionWorkspaceDetail.tsx",
-   "title": "`ui/src/pages/ExecutionWorkspaceDetail.tsx` is long: it has 1565 lines, more than 1500",
+   "title": "`ui/src/pages/ExecutionWorkspaceDetail.tsx` is long: it has 1508 lines, more than 1500",
    "at": "ui/src/pages/ExecutionWorkspaceDetail.tsx:1",
    "notes": [],
    "body": [],
@@ -1284,7 +1567,7 @@
   {
    "rule": "long-file",
    "key": "ui/src/pages/Inbox.tsx",
-   "title": "`ui/src/pages/Inbox.tsx` is long: it has 3653 lines, more than 1500",
+   "title": "`ui/src/pages/Inbox.tsx` is long: it has 3455 lines, more than 1500",
    "at": "ui/src/pages/Inbox.tsx:1",
    "notes": [],
    "body": [],
@@ -1293,7 +1576,7 @@
   {
    "rule": "long-file",
    "key": "ui/src/pages/IssueDetail.tsx",
-   "title": "`ui/src/pages/IssueDetail.tsx` is long: it has 9117 lines, more than 1500",
+   "title": "`ui/src/pages/IssueDetail.tsx` is long: it has 8769 lines, more than 1500",
    "at": "ui/src/pages/IssueDetail.tsx:1",
    "notes": [],
    "body": [],
@@ -1302,7 +1585,7 @@
   {
    "rule": "long-file",
    "key": "ui/src/pages/LegacyInbox.tsx",
-   "title": "`ui/src/pages/LegacyInbox.tsx` is long: it has 3155 lines, more than 1500",
+   "title": "`ui/src/pages/LegacyInbox.tsx` is long: it has 2993 lines, more than 1500",
    "at": "ui/src/pages/LegacyInbox.tsx:1",
    "notes": [],
    "body": [],
@@ -1311,7 +1594,7 @@
   {
    "rule": "long-file",
    "key": "ui/src/pages/Secrets.tsx",
-   "title": "`ui/src/pages/Secrets.tsx` is long: it has 4806 lines, more than 1500",
+   "title": "`ui/src/pages/Secrets.tsx` is long: it has 4707 lines, more than 1500",
    "at": "ui/src/pages/Secrets.tsx:1",
    "notes": [],
    "body": [],
@@ -1320,7 +1603,7 @@
   {
    "rule": "long-file",
    "key": "ui/src/pages/SkillStudio.tsx",
-   "title": "`ui/src/pages/SkillStudio.tsx` is long: it has 3489 lines, more than 1500",
+   "title": "`ui/src/pages/SkillStudio.tsx` is long: it has 3451 lines, more than 1500",
    "at": "ui/src/pages/SkillStudio.tsx:1",
    "notes": [],
    "body": [],
@@ -1329,7 +1612,7 @@
   {
    "rule": "long-file",
    "key": "ui/src/pages/TeamCatalog.tsx",
-   "title": "`ui/src/pages/TeamCatalog.tsx` is long: it has 2402 lines, more than 1500",
+   "title": "`ui/src/pages/TeamCatalog.tsx` is long: it has 2349 lines, more than 1500",
    "at": "ui/src/pages/TeamCatalog.tsx:1",
    "notes": [],
    "body": [],
@@ -1338,7 +1621,7 @@
   {
    "rule": "long-file",
    "key": "ui/storybook/prototypes/github-chat/GitHubChatPreview.tsx",
-   "title": "`ui/storybook/prototypes/github-chat/GitHubChatPreview.tsx` is long: it has 1986 lines, more than 1500",
+   "title": "`ui/storybook/prototypes/github-chat/GitHubChatPreview.tsx` is long: it has 1985 lines, more than 1500",
    "at": "ui/storybook/prototypes/github-chat/GitHubChatPreview.tsx:1",
    "notes": [],
    "body": [],
@@ -1374,7 +1657,7 @@
   {
    "rule": "module-cycle",
    "key": "packages/paperclip-runner/src/catalog <-> packages/paperclip-runner/src/contracts <-> packages/paperclip-runner/src/control-plane <-> packages/paperclip-runner/src/drivers <-> packages/paperclip-runner/src/drivers/acpx <-> packages/paperclip-runner/src/drivers/codex <-> packages/paperclip-runner/src/drivers/opencode <-> packages/paperclip-runner/src/live <-> packages/paperclip-runner/src/mock-core <-> packages/paperclip-runner/src/protocol <-> packages/paperclip-runner/src/scenarios <-> packages/paperclip-runner/src/semantic-tools <-> packages/paperclip-runner/src/test-support",
-   "title": "13 modules import each other; 24 imports go against the layers",
+   "title": "13 modules import each other; 22 imports go against the layers",
    "at": "packages/paperclip-runner/src/contracts/external-provider.ts",
    "notes": [
     "upward import: packages/paperclip-runner/src/contracts/external-provider.ts -> packages/paperclip-runner/src/semantic-tools/receipts.ts",
@@ -1610,21 +1893,6 @@
   },
   {
    "rule": "prop-drilling",
-   "key": "ui/src/components/responsibilities/DashboardOutlineV2.tsx#DashboardOutlineV2.onAddArea",
-   "title": "`onAddArea` passes through 3 components that never use it",
-   "at": "ui/src/components/responsibilities/DashboardOutlineV2.tsx:172",
-   "notes": [
-    "ui/src/components/responsibilities/DashboardOutlineV2.tsx:172: DashboardOutlineV2 only hands `onAddArea` down",
-    "ui/src/components/responsibilities/DashboardEditModule.tsx:355: DashboardEditModule only hands `onAddArea` down",
-    "ui/src/components/responsibilities/DashboardEditModule.tsx:289: DashboardEditModuleView only hands `onAddArea` down"
-   ],
-   "body": [
-    "DashboardOutlineV2 ━▶ DashboardEditModule ━▶ DashboardEditModuleView ━▶ Button"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
    "key": "ui/src/components/task-chat/TaskChatCompactInteractionCard.tsx#TaskChatCompactInteractionCard.mentions",
    "title": "`mentions` passes through 3 components that never use it",
    "at": "ui/src/components/task-chat/TaskChatCompactInteractionCard.tsx:2132",
@@ -1801,7 +2069,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/paperclip-runner/src/drivers/acpx",
-   "title": "`packages/paperclip-runner/src/drivers/acpx/` is wide: it holds 122 files and directories, more than 40",
+   "title": "`packages/paperclip-runner/src/drivers/acpx/` is wide: it holds 120 files and directories, more than 40",
    "at": "packages/paperclip-runner/src/drivers/acpx/acp-edit-context.ts",
    "notes": [],
    "body": [],
@@ -1819,7 +2087,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/shared/src",
-   "title": "`packages/shared/src/` is wide: it holds 143 files and directories, more than 40",
+   "title": "`packages/shared/src/` is wide: it holds 142 files and directories, more than 40",
    "at": "packages/shared/src/account-handle.ts",
    "notes": [],
    "body": [],

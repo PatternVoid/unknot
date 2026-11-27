@@ -5,10 +5,10 @@
  "created": "2025-10-21",
  "pushed": "2026-11-26",
  "desc": "Paradev is an open-source Codex App and Conductor alternative. Orchestrate an army coding agents in parallel with your own subscriptions.",
- "measuredAt": "2026-11-26T08:40:28.036Z",
+ "measuredAt": "2026-11-27T12:15:56.565Z",
  "commit": "09ce262b1cfb23a8db79f097bc8a9a2e5c7a0407",
- "seconds": 22.5,
- "files": 11140,
+ "seconds": 19.5,
+ "files": 11135,
  "findings": [
   {
    "rule": "import-cycle",
@@ -123,15 +123,6 @@
   },
   {
    "rule": "long-file",
-   "key": "apps/desktop/src/main/lib/terminal-host/client.ts",
-   "title": "`apps/desktop/src/main/lib/terminal-host/client.ts` is long: it has 1599 lines, more than 1500",
-   "at": "apps/desktop/src/main/lib/terminal-host/client.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/hooks/useProjectIcons/icons.ts",
    "title": "`apps/desktop/src/renderer/routes/_authenticated/_dashboard/hooks/useProjectIcons/icons.ts` is long: it has 1515 lines, more than 1500",
    "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/hooks/useProjectIcons/icons.ts:1",
@@ -142,7 +133,7 @@
   {
    "rule": "long-file",
    "key": "packages/chat-runtime/src/harness/acp/acpAdapter.ts",
-   "title": "`packages/chat-runtime/src/harness/acp/acpAdapter.ts` is long: it has 2897 lines, more than 1500",
+   "title": "`packages/chat-runtime/src/harness/acp/acpAdapter.ts` is long: it has 2719 lines, more than 1500",
    "at": "packages/chat-runtime/src/harness/acp/acpAdapter.ts:1",
    "notes": [],
    "body": [],
@@ -151,7 +142,7 @@
   {
    "rule": "long-file",
    "key": "packages/chat-ui/src/components/PromptInput/components/ComposerBody/ComposerBody.tsx",
-   "title": "`packages/chat-ui/src/components/PromptInput/components/ComposerBody/ComposerBody.tsx` is long: it has 1569 lines, more than 1500",
+   "title": "`packages/chat-ui/src/components/PromptInput/components/ComposerBody/ComposerBody.tsx` is long: it has 1529 lines, more than 1500",
    "at": "packages/chat-ui/src/components/PromptInput/components/ComposerBody/ComposerBody.tsx:1",
    "notes": [],
    "body": [],
@@ -160,7 +151,7 @@
   {
    "rule": "long-file",
    "key": "packages/db/src/schema/schema.ts",
-   "title": "`packages/db/src/schema/schema.ts` is long: it has 2378 lines, more than 1500",
+   "title": "`packages/db/src/schema/schema.ts` is long: it has 2347 lines, more than 1500",
    "at": "packages/db/src/schema/schema.ts:1",
    "notes": [],
    "body": [],
@@ -169,7 +160,7 @@
   {
    "rule": "long-file",
    "key": "packages/host-service/src/runtime/pull-requests/pull-requests.ts",
-   "title": "`packages/host-service/src/runtime/pull-requests/pull-requests.ts` is long: it has 1775 lines, more than 1500",
+   "title": "`packages/host-service/src/runtime/pull-requests/pull-requests.ts` is long: it has 1562 lines, more than 1500",
    "at": "packages/host-service/src/runtime/pull-requests/pull-requests.ts:1",
    "notes": [],
    "body": [],
@@ -177,17 +168,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/host-service/src/terminal/terminal.seq-catchup.node-test.ts",
-   "title": "`packages/host-service/src/terminal/terminal.seq-catchup.node-test.ts` is long: it has 1509 lines, more than 1500",
-   "at": "packages/host-service/src/terminal/terminal.seq-catchup.node-test.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/host-service/src/terminal/terminal.ts",
-   "title": "`packages/host-service/src/terminal/terminal.ts` is long: it has 2917 lines, more than 1500",
+   "title": "`packages/host-service/src/terminal/terminal.ts` is long: it has 2796 lines, more than 1500",
    "at": "packages/host-service/src/terminal/terminal.ts:1",
    "notes": [],
    "body": [],
@@ -464,36 +446,6 @@
   },
   {
    "rule": "prop-drilling",
-   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/cloud-workspaces/$workspaceId/components/CloudWorkspaceRecordView/CloudWorkspaceRecordView.tsx#CloudWorkspaceRecordView.onAddLabel",
-   "title": "`onAddLabel` passes through 3 components that never use it",
-   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/cloud-workspaces/$workspaceId/components/CloudWorkspaceRecordView/CloudWorkspaceRecordView.tsx:162",
-   "notes": [
-    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/cloud-workspaces/$workspaceId/components/CloudWorkspaceRecordView/CloudWorkspaceRecordView.tsx:162: CloudWorkspaceRecordView only hands `onAddLabel` down",
-    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/cloud-workspaces/$workspaceId/components/CloudWorkspaceRecordView/components/CloudWorkspaceRecordSide/CloudWorkspaceRecordSide.tsx:103: CloudWorkspaceRecordSide only hands `onAddLabel` down",
-    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/components/RecordLabels/RecordLabels.tsx:59: RecordLabels only hands `onAddLabel` down"
-   ],
-   "body": [
-    "CloudWorkspaceRecordView ━▶ CloudWorkspaceRecordSide ━▶ RecordLabels ━▶ LabelCommand"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
-   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/cloud-workspaces/$workspaceId/components/CloudWorkspaceRecordView/CloudWorkspaceRecordView.tsx#CloudWorkspaceRecordView.onRemoveLabel",
-   "title": "`onRemoveLabel` passes through 3 components that never use it",
-   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/cloud-workspaces/$workspaceId/components/CloudWorkspaceRecordView/CloudWorkspaceRecordView.tsx:163",
-   "notes": [
-    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/cloud-workspaces/$workspaceId/components/CloudWorkspaceRecordView/CloudWorkspaceRecordView.tsx:163: CloudWorkspaceRecordView only hands `onRemoveLabel` down",
-    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/cloud-workspaces/$workspaceId/components/CloudWorkspaceRecordView/components/CloudWorkspaceRecordSide/CloudWorkspaceRecordSide.tsx:104: CloudWorkspaceRecordSide only hands `onRemoveLabel` down",
-    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/components/RecordLabels/RecordLabels.tsx:60: RecordLabels only hands `onRemoveLabel` down"
-   ],
-   "body": [
-    "CloudWorkspaceRecordView ━▶ CloudWorkspaceRecordSide ━▶ RecordLabels ━▶ LabelCommand"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
    "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/cloud-workspaces/$workspaceId/components/CloudWorkspaceRecordView/CloudWorkspaceRecordView.tsx#CloudWorkspaceRecordView.projects",
    "title": "`projects` passes through 3 components that never use it",
    "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/cloud-workspaces/$workspaceId/components/CloudWorkspaceRecordView/CloudWorkspaceRecordView.tsx:150",
@@ -557,23 +509,6 @@
   },
   {
    "rule": "prop-drilling",
-   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordScreen/TaskRecordScreen.tsx#TaskRecordScreen.onOpenAssignee",
-   "title": "`onOpenAssignee` passes through 5 components that never use it",
-   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordScreen/TaskRecordScreen.tsx:320",
-   "notes": [
-    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordScreen/TaskRecordScreen.tsx:320: TaskRecordScreen only hands `onOpenAssignee` down",
-    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/TaskRecordView.tsx:135: TaskRecordView only hands `onOpenPerson` down",
-    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/components/TaskTimeline/TaskTimeline.tsx:46: TaskTimeline only hands `onOpenPerson` down",
-    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/components/TaskTimeline/components/TaskCommentThread/TaskCommentThread.tsx:46: TaskCommentThread only hands `onOpenPerson` down",
-    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/components/TaskTimeline/components/TaskCommentThread/components/TaskComment/TaskComment.tsx:64: TaskComment only hands `onOpenPerson` down"
-   ],
-   "body": [
-    "TaskRecordScreen ━▶ TaskRecordView ━▶ TaskTimeline ━▶ TaskCommentThread ━▶ TaskComment ━▶ CloudWorkspacePersonLink"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
    "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/TaskRecordView.tsx#TaskRecordView.knownLabels",
    "title": "`knownLabels` passes through 3 components that never use it",
    "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/TaskRecordView.tsx:106",
@@ -604,31 +539,16 @@
   },
   {
    "rule": "prop-drilling",
-   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/TaskRecordView.tsx#TaskRecordView.onAddLabel",
-   "title": "`onAddLabel` passes through 3 components that never use it",
-   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/TaskRecordView.tsx:107",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/TaskRecordView.tsx#TaskRecordView.onOpenPerson",
+   "title": "`onOpenPerson` passes through 3 components that never use it",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/TaskRecordView.tsx:135",
    "notes": [
-    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/TaskRecordView.tsx:107: TaskRecordView only hands `onAddLabel` down",
-    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/components/TaskRecordSide/TaskRecordSide.tsx:101: TaskRecordSide only hands `onAddLabel` down",
-    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/components/RecordLabels/RecordLabels.tsx:59: RecordLabels only hands `onAddLabel` down"
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/TaskRecordView.tsx:135: TaskRecordView only hands `onOpenPerson` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/components/TaskTimeline/TaskTimeline.tsx:46: TaskTimeline only hands `onOpenPerson` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/components/TaskTimeline/components/TaskCommentThread/TaskCommentThread.tsx:46: TaskCommentThread only hands `onOpenPerson` down"
    ],
    "body": [
-    "TaskRecordView ━▶ TaskRecordSide ━▶ RecordLabels ━▶ LabelCommand"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
-   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/TaskRecordView.tsx#TaskRecordView.onRemoveLabel",
-   "title": "`onRemoveLabel` passes through 3 components that never use it",
-   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/TaskRecordView.tsx:108",
-   "notes": [
-    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/TaskRecordView.tsx:108: TaskRecordView only hands `onRemoveLabel` down",
-    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/tasks/$taskId/components/TaskRecordView/components/TaskRecordSide/TaskRecordSide.tsx:102: TaskRecordSide only hands `onRemoveLabel` down",
-    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/components/RecordLabels/RecordLabels.tsx:60: RecordLabels only hands `onRemoveLabel` down"
-   ],
-   "body": [
-    "TaskRecordView ━▶ TaskRecordSide ━▶ RecordLabels ━▶ LabelCommand"
+    "TaskRecordView ━▶ TaskTimeline ━▶ TaskCommentThread ━▶ TaskComment"
    ],
    "status": "new"
   },
@@ -734,21 +654,6 @@
    ],
    "body": [
     "ChangesTabContent ━▶ ChangesToolbar ━▶ ChangesScopeControl ━▶ CommitFilterDropdown"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
-   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesTabContent/ChangesTabContent.tsx#ChangesTabContent.onSelectFile",
-   "title": "`onSelectFile` passes through 3 components that never use it",
-   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesTabContent/ChangesTabContent.tsx:182",
-   "notes": [
-    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesTabContent/ChangesTabContent.tsx:182: ChangesTabContent only hands `onSelectFile` down",
-    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesFileList/ChangesFileList.tsx:154: ChangesFileList only hands `onSelectFile` down",
-    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesFileList/components/ChangesFoldersView/ChangesFoldersView.tsx:68: ChangesFoldersView only hands `onSelectFile` down"
-   ],
-   "body": [
-    "ChangesTabContent ━▶ ChangesFileList ━▶ ChangesFoldersView ━▶ FileRow"
    ],
    "status": "new"
   },
@@ -930,11 +835,11 @@
    "notes": [
     "packages/panes/src/react/components/Workspace/Workspace.tsx:249: Workspace only hands `onPaneError` down",
     "packages/panes/src/react/components/Workspace/components/Tab/Tab.tsx:346: Tab only hands `onPaneError` down",
-    "packages/panes/src/react/components/Workspace/components/Tab/Tab.tsx:288: LayoutNodeView only hands `onPaneError` down",
-    "packages/panes/src/react/components/Workspace/components/Tab/components/Pane/Pane.tsx:360: Pane only hands `onPaneError` down"
+    "packages/panes/src/react/components/Workspace/components/Tab/Tab.tsx:303: LayoutNodeView only hands `onPaneError` down",
+    "packages/panes/src/react/components/Workspace/components/Tab/Tab.tsx:136: SplitView only hands `onPaneError` down"
    ],
    "body": [
-    "Workspace ━▶ Tab ━▶ LayoutNodeView ━▶ Pane ━▶ PaneErrorBoundary"
+    "Workspace ━▶ Tab ━▶ LayoutNodeView ━▶ SplitView ━▶ LayoutNodeView"
    ],
    "status": "new"
   },

@@ -5,9 +5,9 @@
  "created": "2023-02-12",
  "pushed": "2026-11-25",
  "desc": "Enhanced ChatGPT Clone: Features Agents, MCP, Skills, DeepSeek, Anthropic, AWS, OpenAI, Responses API, Azure, Groq, o1, GPT-5, Mistral, Open",
- "measuredAt": "2026-11-26T08:19:18.042Z",
+ "measuredAt": "2026-11-27T12:04:44.877Z",
  "commit": "4700c44eb77c142b4f9f8b87476924f22890eb39",
- "seconds": 34,
+ "seconds": 20.8,
  "files": 3719,
  "findings": [
   {
@@ -78,8 +78,8 @@
    ],
    "body": [
     "ResumableRun.editPrefixCleared ◀━ packages/chat/src/core/resumable",
-    "also changed outside: submission, reconnectTimeout, stream, reconnectAttempt, stopForegroundReattach, pendingActionRetry, replacementHandoff, identityConfirmed, subscribedEpoch, runEndPublished",
-    "kept: editPrefixFirstPartFolded, prefixStateGenerationId"
+    "also changed outside: submission, reconnectTimeout, stream, reconnectAttempt, pendingActionRetry, replacementHandoff, identityConfirmed, subscribedEpoch, runEndPublished",
+    "kept: stopForegroundReattach, editPrefixFirstPartFolded, prefixStateGenerationId"
    ],
    "status": "new"
   },
@@ -95,8 +95,8 @@
    ],
    "body": [
     "ResumableRun.identityConfirmed ◀━ packages/chat/src/core/resumable",
-    "also changed outside: submission, reconnectTimeout, stream, reconnectAttempt, stopForegroundReattach, pendingActionRetry, replacementHandoff, editPrefixCleared, subscribedEpoch, runEndPublished",
-    "kept: editPrefixFirstPartFolded, prefixStateGenerationId"
+    "also changed outside: submission, reconnectTimeout, stream, reconnectAttempt, pendingActionRetry, replacementHandoff, editPrefixCleared, subscribedEpoch, runEndPublished",
+    "kept: stopForegroundReattach, editPrefixFirstPartFolded, prefixStateGenerationId"
    ],
    "status": "new"
   },
@@ -110,8 +110,8 @@
    ],
    "body": [
     "ResumableRun.pendingActionRetry ◀━ packages/chat/src/core/resumable",
-    "also changed outside: submission, reconnectTimeout, stream, reconnectAttempt, stopForegroundReattach, replacementHandoff, identityConfirmed, editPrefixCleared, subscribedEpoch, runEndPublished",
-    "kept: editPrefixFirstPartFolded, prefixStateGenerationId"
+    "also changed outside: submission, reconnectTimeout, stream, reconnectAttempt, replacementHandoff, identityConfirmed, editPrefixCleared, subscribedEpoch, runEndPublished",
+    "kept: stopForegroundReattach, editPrefixFirstPartFolded, prefixStateGenerationId"
    ],
    "status": "new"
   },
@@ -132,8 +132,8 @@
    ],
    "body": [
     "ResumableRun.reconnectAttempt ◀━ packages/chat/src/core/resumable",
-    "also changed outside: submission, reconnectTimeout, stream, stopForegroundReattach, pendingActionRetry, replacementHandoff, identityConfirmed, editPrefixCleared, subscribedEpoch, runEndPublished",
-    "kept: editPrefixFirstPartFolded, prefixStateGenerationId"
+    "also changed outside: submission, reconnectTimeout, stream, pendingActionRetry, replacementHandoff, identityConfirmed, editPrefixCleared, subscribedEpoch, runEndPublished",
+    "kept: stopForegroundReattach, editPrefixFirstPartFolded, prefixStateGenerationId"
    ],
    "status": "new"
   },
@@ -147,8 +147,8 @@
    ],
    "body": [
     "ResumableRun.reconnectTimeout ◀━ packages/chat/src/core/resumable",
-    "also changed outside: submission, stream, reconnectAttempt, stopForegroundReattach, pendingActionRetry, replacementHandoff, identityConfirmed, editPrefixCleared, subscribedEpoch, runEndPublished",
-    "kept: editPrefixFirstPartFolded, prefixStateGenerationId"
+    "also changed outside: submission, stream, reconnectAttempt, pendingActionRetry, replacementHandoff, identityConfirmed, editPrefixCleared, subscribedEpoch, runEndPublished",
+    "kept: stopForegroundReattach, editPrefixFirstPartFolded, prefixStateGenerationId"
    ],
    "status": "new"
   },
@@ -164,8 +164,8 @@
    ],
    "body": [
     "ResumableRun.replacementHandoff ◀━ packages/chat/src/core/resumable",
-    "also changed outside: submission, reconnectTimeout, stream, reconnectAttempt, stopForegroundReattach, pendingActionRetry, identityConfirmed, editPrefixCleared, subscribedEpoch, runEndPublished",
-    "kept: editPrefixFirstPartFolded, prefixStateGenerationId"
+    "also changed outside: submission, reconnectTimeout, stream, reconnectAttempt, pendingActionRetry, identityConfirmed, editPrefixCleared, subscribedEpoch, runEndPublished",
+    "kept: stopForegroundReattach, editPrefixFirstPartFolded, prefixStateGenerationId"
    ],
    "status": "new"
   },
@@ -179,24 +179,8 @@
    ],
    "body": [
     "ResumableRun.runEndPublished ◀━ packages/chat/src/core/resumable",
-    "also changed outside: submission, reconnectTimeout, stream, reconnectAttempt, stopForegroundReattach, pendingActionRetry, replacementHandoff, identityConfirmed, editPrefixCleared, subscribedEpoch",
-    "kept: editPrefixFirstPartFolded, prefixStateGenerationId"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
-   "key": "packages/chat/src/core/resumable/run.ts#ResumableRun.stopForegroundReattach",
-   "title": "`ResumableRun.stopForegroundReattach` is changed outside `ResumableRun`: 2 files in 1 module",
-   "at": "packages/chat/src/core/resumable/run.ts:38",
-   "notes": [
-    "packages/chat/src/core/resumable/subscription.ts:265",
-    "packages/chat/src/core/resumable/mount.ts:22"
-   ],
-   "body": [
-    "ResumableRun.stopForegroundReattach ◀━ packages/chat/src/core/resumable",
-    "also changed outside: submission, reconnectTimeout, stream, reconnectAttempt, pendingActionRetry, replacementHandoff, identityConfirmed, editPrefixCleared, subscribedEpoch, runEndPublished",
-    "kept: editPrefixFirstPartFolded, prefixStateGenerationId"
+    "also changed outside: submission, reconnectTimeout, stream, reconnectAttempt, pendingActionRetry, replacementHandoff, identityConfirmed, editPrefixCleared, subscribedEpoch",
+    "kept: stopForegroundReattach, editPrefixFirstPartFolded, prefixStateGenerationId"
    ],
    "status": "new"
   },
@@ -211,8 +195,8 @@
    ],
    "body": [
     "ResumableRun.stream ◀━ packages/chat/src/core/resumable",
-    "also changed outside: submission, reconnectTimeout, reconnectAttempt, stopForegroundReattach, pendingActionRetry, replacementHandoff, identityConfirmed, editPrefixCleared, subscribedEpoch, runEndPublished",
-    "kept: editPrefixFirstPartFolded, prefixStateGenerationId"
+    "also changed outside: submission, reconnectTimeout, reconnectAttempt, pendingActionRetry, replacementHandoff, identityConfirmed, editPrefixCleared, subscribedEpoch, runEndPublished",
+    "kept: stopForegroundReattach, editPrefixFirstPartFolded, prefixStateGenerationId"
    ],
    "status": "new"
   },
@@ -229,8 +213,8 @@
    ],
    "body": [
     "ResumableRun.submission ◀━ packages/chat/src/core/resumable",
-    "also changed outside: reconnectTimeout, stream, reconnectAttempt, stopForegroundReattach, pendingActionRetry, replacementHandoff, identityConfirmed, editPrefixCleared, subscribedEpoch, runEndPublished",
-    "kept: editPrefixFirstPartFolded, prefixStateGenerationId"
+    "also changed outside: reconnectTimeout, stream, reconnectAttempt, pendingActionRetry, replacementHandoff, identityConfirmed, editPrefixCleared, subscribedEpoch, runEndPublished",
+    "kept: stopForegroundReattach, editPrefixFirstPartFolded, prefixStateGenerationId"
    ],
    "status": "new"
   },
@@ -245,8 +229,8 @@
    ],
    "body": [
     "ResumableRun.subscribedEpoch ◀━ packages/chat/src/core/resumable",
-    "also changed outside: submission, reconnectTimeout, stream, reconnectAttempt, stopForegroundReattach, pendingActionRetry, replacementHandoff, identityConfirmed, editPrefixCleared, runEndPublished",
-    "kept: editPrefixFirstPartFolded, prefixStateGenerationId"
+    "also changed outside: submission, reconnectTimeout, stream, reconnectAttempt, pendingActionRetry, replacementHandoff, identityConfirmed, editPrefixCleared, runEndPublished",
+    "kept: stopForegroundReattach, editPrefixFirstPartFolded, prefixStateGenerationId"
    ],
    "status": "new"
   },
@@ -342,17 +326,8 @@
   },
   {
    "rule": "long-file",
-   "key": "client/src/components/Chat/Messages/Content/ContentParts.tsx",
-   "title": "`client/src/components/Chat/Messages/Content/ContentParts.tsx` is long: it has 1614 lines, more than 1500",
-   "at": "client/src/components/Chat/Messages/Content/ContentParts.tsx:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "client/src/data-provider/mutations.ts",
-   "title": "`client/src/data-provider/mutations.ts` is long: it has 1759 lines, more than 1500",
+   "title": "`client/src/data-provider/mutations.ts` is long: it has 1753 lines, more than 1500",
    "at": "client/src/data-provider/mutations.ts:1",
    "notes": [],
    "body": [],
@@ -361,7 +336,7 @@
   {
    "rule": "long-file",
    "key": "packages/api/src/admin/config.ts",
-   "title": "`packages/api/src/admin/config.ts` is long: it has 4362 lines, more than 1500",
+   "title": "`packages/api/src/admin/config.ts` is long: it has 3927 lines, more than 1500",
    "at": "packages/api/src/admin/config.ts:1",
    "notes": [],
    "body": [],
@@ -370,7 +345,7 @@
   {
    "rule": "long-file",
    "key": "packages/api/src/agents/background.ts",
-   "title": "`packages/api/src/agents/background.ts` is long: it has 2826 lines, more than 1500",
+   "title": "`packages/api/src/agents/background.ts` is long: it has 2640 lines, more than 1500",
    "at": "packages/api/src/agents/background.ts:1",
    "notes": [],
    "body": [],
@@ -379,7 +354,7 @@
   {
    "rule": "long-file",
    "key": "packages/api/src/agents/handlers.ts",
-   "title": "`packages/api/src/agents/handlers.ts` is long: it has 6946 lines, more than 1500",
+   "title": "`packages/api/src/agents/handlers.ts` is long: it has 6728 lines, more than 1500",
    "at": "packages/api/src/agents/handlers.ts:1",
    "notes": [],
    "body": [],
@@ -388,7 +363,7 @@
   {
    "rule": "long-file",
    "key": "packages/api/src/agents/initialize.ts",
-   "title": "`packages/api/src/agents/initialize.ts` is long: it has 2552 lines, more than 1500",
+   "title": "`packages/api/src/agents/initialize.ts` is long: it has 2202 lines, more than 1500",
    "at": "packages/api/src/agents/initialize.ts:1",
    "notes": [],
    "body": [],
@@ -397,7 +372,7 @@
   {
    "rule": "long-file",
    "key": "packages/api/src/agents/run.ts",
-   "title": "`packages/api/src/agents/run.ts` is long: it has 2728 lines, more than 1500",
+   "title": "`packages/api/src/agents/run.ts` is long: it has 2497 lines, more than 1500",
    "at": "packages/api/src/agents/run.ts:1",
    "notes": [],
    "body": [],
@@ -406,7 +381,7 @@
   {
    "rule": "long-file",
    "key": "packages/api/src/agents/subagentThreads.ts",
-   "title": "`packages/api/src/agents/subagentThreads.ts` is long: it has 4248 lines, more than 1500",
+   "title": "`packages/api/src/agents/subagentThreads.ts` is long: it has 3924 lines, more than 1500",
    "at": "packages/api/src/agents/subagentThreads.ts:1",
    "notes": [],
    "body": [],
@@ -415,7 +390,7 @@
   {
    "rule": "long-file",
    "key": "packages/api/src/auth/openid/session.ts",
-   "title": "`packages/api/src/auth/openid/session.ts` is long: it has 2037 lines, more than 1500",
+   "title": "`packages/api/src/auth/openid/session.ts` is long: it has 1794 lines, more than 1500",
    "at": "packages/api/src/auth/openid/session.ts:1",
    "notes": [],
    "body": [],
@@ -424,7 +399,7 @@
   {
    "rule": "long-file",
    "key": "packages/api/src/mcp/connection.ts",
-   "title": "`packages/api/src/mcp/connection.ts` is long: it has 3115 lines, more than 1500",
+   "title": "`packages/api/src/mcp/connection.ts` is long: it has 2624 lines, more than 1500",
    "at": "packages/api/src/mcp/connection.ts:1",
    "notes": [],
    "body": [],
@@ -433,7 +408,7 @@
   {
    "rule": "long-file",
    "key": "packages/api/src/mcp/MCPConnectionFactory.ts",
-   "title": "`packages/api/src/mcp/MCPConnectionFactory.ts` is long: it has 2564 lines, more than 1500",
+   "title": "`packages/api/src/mcp/MCPConnectionFactory.ts` is long: it has 2202 lines, more than 1500",
    "at": "packages/api/src/mcp/MCPConnectionFactory.ts:1",
    "notes": [],
    "body": [],
@@ -442,7 +417,7 @@
   {
    "rule": "long-file",
    "key": "packages/api/src/mcp/MCPManager.ts",
-   "title": "`packages/api/src/mcp/MCPManager.ts` is long: it has 2724 lines, more than 1500",
+   "title": "`packages/api/src/mcp/MCPManager.ts` is long: it has 2478 lines, more than 1500",
    "at": "packages/api/src/mcp/MCPManager.ts:1",
    "notes": [],
    "body": [],
@@ -451,7 +426,7 @@
   {
    "rule": "long-file",
    "key": "packages/api/src/mcp/oauth/handler.ts",
-   "title": "`packages/api/src/mcp/oauth/handler.ts` is long: it has 2285 lines, more than 1500",
+   "title": "`packages/api/src/mcp/oauth/handler.ts` is long: it has 1836 lines, more than 1500",
    "at": "packages/api/src/mcp/oauth/handler.ts:1",
    "notes": [],
    "body": [],
@@ -460,7 +435,7 @@
   {
    "rule": "long-file",
    "key": "packages/api/src/mcp/oauth/tokens.ts",
-   "title": "`packages/api/src/mcp/oauth/tokens.ts` is long: it has 2019 lines, more than 1500",
+   "title": "`packages/api/src/mcp/oauth/tokens.ts` is long: it has 1688 lines, more than 1500",
    "at": "packages/api/src/mcp/oauth/tokens.ts:1",
    "notes": [],
    "body": [],
@@ -468,17 +443,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/api/src/mcp/UserConnectionManager.ts",
-   "title": "`packages/api/src/mcp/UserConnectionManager.ts` is long: it has 1651 lines, more than 1500",
-   "at": "packages/api/src/mcp/UserConnectionManager.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/api/src/middleware/modelBoundContent.ts",
-   "title": "`packages/api/src/middleware/modelBoundContent.ts` is long: it has 3694 lines, more than 1500",
+   "title": "`packages/api/src/middleware/modelBoundContent.ts` is long: it has 3685 lines, more than 1500",
    "at": "packages/api/src/middleware/modelBoundContent.ts:1",
    "notes": [],
    "body": [],
@@ -487,7 +453,7 @@
   {
    "rule": "long-file",
    "key": "packages/api/src/protection/adapters/submissions.ts",
-   "title": "`packages/api/src/protection/adapters/submissions.ts` is long: it has 2158 lines, more than 1500",
+   "title": "`packages/api/src/protection/adapters/submissions.ts` is long: it has 2141 lines, more than 1500",
    "at": "packages/api/src/protection/adapters/submissions.ts:1",
    "notes": [],
    "body": [],
@@ -496,7 +462,7 @@
   {
    "rule": "long-file",
    "key": "packages/api/src/schedules/service.ts",
-   "title": "`packages/api/src/schedules/service.ts` is long: it has 2340 lines, more than 1500",
+   "title": "`packages/api/src/schedules/service.ts` is long: it has 1890 lines, more than 1500",
    "at": "packages/api/src/schedules/service.ts:1",
    "notes": [],
    "body": [],
@@ -505,7 +471,7 @@
   {
    "rule": "long-file",
    "key": "packages/api/src/skills/sync/github.ts",
-   "title": "`packages/api/src/skills/sync/github.ts` is long: it has 2108 lines, more than 1500",
+   "title": "`packages/api/src/skills/sync/github.ts` is long: it has 2082 lines, more than 1500",
    "at": "packages/api/src/skills/sync/github.ts:1",
    "notes": [],
    "body": [],
@@ -514,7 +480,7 @@
   {
    "rule": "long-file",
    "key": "packages/api/src/stream/GenerationJobManager.ts",
-   "title": "`packages/api/src/stream/GenerationJobManager.ts` is long: it has 9831 lines, more than 1500",
+   "title": "`packages/api/src/stream/GenerationJobManager.ts` is long: it has 8050 lines, more than 1500",
    "at": "packages/api/src/stream/GenerationJobManager.ts:1",
    "notes": [],
    "body": [],
@@ -523,7 +489,7 @@
   {
    "rule": "long-file",
    "key": "packages/api/src/stream/implementations/InMemoryJobStore.ts",
-   "title": "`packages/api/src/stream/implementations/InMemoryJobStore.ts` is long: it has 2949 lines, more than 1500",
+   "title": "`packages/api/src/stream/implementations/InMemoryJobStore.ts` is long: it has 2701 lines, more than 1500",
    "at": "packages/api/src/stream/implementations/InMemoryJobStore.ts:1",
    "notes": [],
    "body": [],
@@ -531,17 +497,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/api/src/stream/implementations/RedisEventTransport.ts",
-   "title": "`packages/api/src/stream/implementations/RedisEventTransport.ts` is long: it has 1872 lines, more than 1500",
-   "at": "packages/api/src/stream/implementations/RedisEventTransport.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/api/src/stream/implementations/RedisJobStore.ts",
-   "title": "`packages/api/src/stream/implementations/RedisJobStore.ts` is long: it has 5638 lines, more than 1500",
+   "title": "`packages/api/src/stream/implementations/RedisJobStore.ts` is long: it has 5043 lines, more than 1500",
    "at": "packages/api/src/stream/implementations/RedisJobStore.ts:1",
    "notes": [],
    "body": [],
@@ -549,17 +506,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/chat/src/components/messages/MessageNav.tsx",
-   "title": "`packages/chat/src/components/messages/MessageNav.tsx` is long: it has 1597 lines, more than 1500",
-   "at": "packages/chat/src/components/messages/MessageNav.tsx:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/chat/src/components/subagents/panel.tsx",
-   "title": "`packages/chat/src/components/subagents/panel.tsx` is long: it has 1822 lines, more than 1500",
+   "title": "`packages/chat/src/components/subagents/panel.tsx` is long: it has 1702 lines, more than 1500",
    "at": "packages/chat/src/components/subagents/panel.tsx:1",
    "notes": [],
    "body": [],
@@ -568,7 +516,7 @@
   {
    "rule": "long-file",
    "key": "packages/chat/src/core/chat.ts",
-   "title": "`packages/chat/src/core/chat.ts` is long: it has 2558 lines, more than 1500",
+   "title": "`packages/chat/src/core/chat.ts` is long: it has 2256 lines, more than 1500",
    "at": "packages/chat/src/core/chat.ts:1",
    "notes": [],
    "body": [],
@@ -577,7 +525,7 @@
   {
    "rule": "long-file",
    "key": "packages/data-provider/src/config.ts",
-   "title": "`packages/data-provider/src/config.ts` is long: it has 2620 lines, more than 1500",
+   "title": "`packages/data-provider/src/config.ts` is long: it has 2182 lines, more than 1500",
    "at": "packages/data-provider/src/config.ts:1",
    "notes": [],
    "body": [],
@@ -586,7 +534,7 @@
   {
    "rule": "long-file",
    "key": "packages/data-provider/src/data-service.ts",
-   "title": "`packages/data-provider/src/data-service.ts` is long: it has 1855 lines, more than 1500",
+   "title": "`packages/data-provider/src/data-service.ts` is long: it has 1854 lines, more than 1500",
    "at": "packages/data-provider/src/data-service.ts:1",
    "notes": [],
    "body": [],
@@ -595,7 +543,7 @@
   {
    "rule": "long-file",
    "key": "packages/data-schemas/src/app/resolution.ts",
-   "title": "`packages/data-schemas/src/app/resolution.ts` is long: it has 2345 lines, more than 1500",
+   "title": "`packages/data-schemas/src/app/resolution.ts` is long: it has 2333 lines, more than 1500",
    "at": "packages/data-schemas/src/app/resolution.ts:1",
    "notes": [],
    "body": [],
@@ -604,7 +552,7 @@
   {
    "rule": "long-file",
    "key": "packages/data-schemas/src/methods/agent.ts",
-   "title": "`packages/data-schemas/src/methods/agent.ts` is long: it has 2481 lines, more than 1500",
+   "title": "`packages/data-schemas/src/methods/agent.ts` is long: it has 2264 lines, more than 1500",
    "at": "packages/data-schemas/src/methods/agent.ts:1",
    "notes": [],
    "body": [],
@@ -613,7 +561,7 @@
   {
    "rule": "long-file",
    "key": "packages/data-schemas/src/methods/conversation.ts",
-   "title": "`packages/data-schemas/src/methods/conversation.ts` is long: it has 4600 lines, more than 1500",
+   "title": "`packages/data-schemas/src/methods/conversation.ts` is long: it has 4007 lines, more than 1500",
    "at": "packages/data-schemas/src/methods/conversation.ts:1",
    "notes": [],
    "body": [],
@@ -622,7 +570,7 @@
   {
    "rule": "long-file",
    "key": "packages/data-schemas/src/methods/file.ts",
-   "title": "`packages/data-schemas/src/methods/file.ts` is long: it has 1842 lines, more than 1500",
+   "title": "`packages/data-schemas/src/methods/file.ts` is long: it has 1604 lines, more than 1500",
    "at": "packages/data-schemas/src/methods/file.ts:1",
    "notes": [],
    "body": [],
@@ -631,7 +579,7 @@
   {
    "rule": "long-file",
    "key": "packages/data-schemas/src/methods/mcpAuthority.ts",
-   "title": "`packages/data-schemas/src/methods/mcpAuthority.ts` is long: it has 1739 lines, more than 1500",
+   "title": "`packages/data-schemas/src/methods/mcpAuthority.ts` is long: it has 1721 lines, more than 1500",
    "at": "packages/data-schemas/src/methods/mcpAuthority.ts:1",
    "notes": [],
    "body": [],
@@ -640,7 +588,7 @@
   {
    "rule": "long-file",
    "key": "packages/data-schemas/src/methods/message.ts",
-   "title": "`packages/data-schemas/src/methods/message.ts` is long: it has 4298 lines, more than 1500",
+   "title": "`packages/data-schemas/src/methods/message.ts` is long: it has 4041 lines, more than 1500",
    "at": "packages/data-schemas/src/methods/message.ts:1",
    "notes": [],
    "body": [],
@@ -649,7 +597,7 @@
   {
    "rule": "long-file",
    "key": "packages/data-schemas/src/methods/queuedTurn.ts",
-   "title": "`packages/data-schemas/src/methods/queuedTurn.ts` is long: it has 3101 lines, more than 1500",
+   "title": "`packages/data-schemas/src/methods/queuedTurn.ts` is long: it has 3034 lines, more than 1500",
    "at": "packages/data-schemas/src/methods/queuedTurn.ts:1",
    "notes": [],
    "body": [],
@@ -658,7 +606,7 @@
   {
    "rule": "long-file",
    "key": "packages/data-schemas/src/methods/schedule.ts",
-   "title": "`packages/data-schemas/src/methods/schedule.ts` is long: it has 2159 lines, more than 1500",
+   "title": "`packages/data-schemas/src/methods/schedule.ts` is long: it has 1644 lines, more than 1500",
    "at": "packages/data-schemas/src/methods/schedule.ts:1",
    "notes": [],
    "body": [],
@@ -666,17 +614,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/data-schemas/src/methods/share.ts",
-   "title": "`packages/data-schemas/src/methods/share.ts` is long: it has 1523 lines, more than 1500",
-   "at": "packages/data-schemas/src/methods/share.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/data-schemas/src/methods/skill.ts",
-   "title": "`packages/data-schemas/src/methods/skill.ts` is long: it has 1876 lines, more than 1500",
+   "title": "`packages/data-schemas/src/methods/skill.ts` is long: it has 1640 lines, more than 1500",
    "at": "packages/data-schemas/src/methods/skill.ts:1",
    "notes": [],
    "body": [],
@@ -685,7 +624,7 @@
   {
    "rule": "long-file",
    "key": "packages/data-schemas/src/methods/triggerDelivery.ts",
-   "title": "`packages/data-schemas/src/methods/triggerDelivery.ts` is long: it has 4769 lines, more than 1500",
+   "title": "`packages/data-schemas/src/methods/triggerDelivery.ts` is long: it has 4712 lines, more than 1500",
    "at": "packages/data-schemas/src/methods/triggerDelivery.ts:1",
    "notes": [],
    "body": [],

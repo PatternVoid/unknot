@@ -81,7 +81,7 @@ function forwardRefs(model: Model): Finding[] {
     out.push({
       rule: 'forward-ref',
       key,
-      title: `\`${ref.owner}\` reaches \`${ref.target}\` through forwardRef: the two depend on each other`,
+      title: `\`${ref.owner}\` reaches \`${ref.target}\` through forwardRef: a dependency cycle is silenced, not removed`,
       at: `${ref.file}:${ref.line}`,
       notes: [],
       body: [`${ref.owner} ◀━━▶ ${ref.target}`],

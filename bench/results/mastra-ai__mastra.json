@@ -5,10 +5,10 @@
  "created": "2024-08-06",
  "pushed": "2026-11-26",
  "desc": "Mastra is the modern TypeScript framework for AI-powered applications and agents.",
- "measuredAt": "2026-11-26T08:29:17.247Z",
+ "measuredAt": "2026-11-27T12:09:41.222Z",
  "commit": "da7f47fc46c2e1e81a830133b5c2f3c4d80b82f6",
- "seconds": 211.6,
- "files": 12219,
+ "seconds": 70.6,
+ "files": 10605,
  "findings": [
   {
    "rule": "field-leak",
@@ -35,38 +35,8 @@
    ],
    "body": [
     "CustomEditor.escapeEnabled ◀━ mastracode/tui/src/tui/commands, mastracode/tui/src/tui",
-    "also changed outside: requestRender, getModeColor, voiceInput",
-    "kept: onCtrlD, onImagePaste, suggestionRows"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
-   "key": "mastracode/tui/src/tui/components/custom-editor.ts#CustomEditor.getModeColor",
-   "title": "`CustomEditor.getModeColor` is changed outside `CustomEditor`: 1 file in 1 module",
-   "at": "mastracode/tui/src/tui/components/custom-editor.ts:174",
-   "notes": [
-    "mastracode/tui/src/tui/state.ts:563"
-   ],
-   "body": [
-    "CustomEditor.getModeColor ◀━ mastracode/tui/src/tui",
-    "also changed outside: requestRender, voiceInput, escapeEnabled",
-    "kept: onCtrlD, onImagePaste, suggestionRows"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
-   "key": "mastracode/tui/src/tui/components/custom-editor.ts#CustomEditor.requestRender",
-   "title": "`CustomEditor.requestRender` is changed outside `CustomEditor`: 1 file in 1 module",
-   "at": "mastracode/tui/src/tui/components/custom-editor.ts:175",
-   "notes": [
-    "mastracode/tui/src/tui/state.ts:461"
-   ],
-   "body": [
-    "CustomEditor.requestRender ◀━ mastracode/tui/src/tui",
-    "also changed outside: getModeColor, voiceInput, escapeEnabled",
-    "kept: onCtrlD, onImagePaste, suggestionRows"
+    "also changed outside: voiceInput",
+    "kept: onCtrlD, onImagePaste, getModeColor, requestRender, suggestionRows"
    ],
    "status": "new"
   },
@@ -80,8 +50,8 @@
    ],
    "body": [
     "CustomEditor.voiceInput ◀━ mastracode/tui/src/tui",
-    "also changed outside: requestRender, getModeColor, escapeEnabled",
-    "kept: onCtrlD, onImagePaste, suggestionRows"
+    "also changed outside: escapeEnabled",
+    "kept: onCtrlD, onImagePaste, getModeColor, requestRender, suggestionRows"
    ],
    "status": "new"
   },
@@ -395,8 +365,8 @@
    ],
    "body": [
     "ObservationTurn.actorModelContext ◀━ packages/memory/src/processors/observational-memory",
-    "also changed outside: drainedPartKeys, writer, sendSignal, sendStateSignal, agent, requestContext, observabilityContext, responseMessageId",
-    "kept: memory"
+    "also changed outside: drainedPartKeys, writer, sendStateSignal, agent, requestContext, observabilityContext, responseMessageId",
+    "kept: memory, sendSignal"
    ],
    "status": "new"
   },
@@ -410,8 +380,8 @@
    ],
    "body": [
     "ObservationTurn.agent ◀━ packages/memory/src/processors/observational-memory",
-    "also changed outside: drainedPartKeys, writer, sendSignal, sendStateSignal, requestContext, observabilityContext, actorModelContext, responseMessageId",
-    "kept: memory"
+    "also changed outside: drainedPartKeys, writer, sendStateSignal, requestContext, observabilityContext, actorModelContext, responseMessageId",
+    "kept: memory, sendSignal"
    ],
    "status": "new"
   },
@@ -426,8 +396,8 @@
    ],
    "body": [
     "ObservationTurn.drainedPartKeys ◀━ packages/memory/src/processors/observational-memory/observation-turn, packages/memory/src/processors/observational-memory",
-    "also changed outside: writer, sendSignal, sendStateSignal, agent, requestContext, observabilityContext, actorModelContext, responseMessageId",
-    "kept: memory"
+    "also changed outside: writer, sendStateSignal, agent, requestContext, observabilityContext, actorModelContext, responseMessageId",
+    "kept: memory, sendSignal"
    ],
    "status": "new"
   },
@@ -441,8 +411,8 @@
    ],
    "body": [
     "ObservationTurn.observabilityContext ◀━ packages/memory/src/processors/observational-memory",
-    "also changed outside: drainedPartKeys, writer, sendSignal, sendStateSignal, agent, requestContext, actorModelContext, responseMessageId",
-    "kept: memory"
+    "also changed outside: drainedPartKeys, writer, sendStateSignal, agent, requestContext, actorModelContext, responseMessageId",
+    "kept: memory, sendSignal"
    ],
    "status": "new"
   },
@@ -456,8 +426,8 @@
    ],
    "body": [
     "ObservationTurn.requestContext ◀━ packages/memory/src/processors/observational-memory",
-    "also changed outside: drainedPartKeys, writer, sendSignal, sendStateSignal, agent, observabilityContext, actorModelContext, responseMessageId",
-    "kept: memory"
+    "also changed outside: drainedPartKeys, writer, sendStateSignal, agent, observabilityContext, actorModelContext, responseMessageId",
+    "kept: memory, sendSignal"
    ],
    "status": "new"
   },
@@ -471,23 +441,8 @@
    ],
    "body": [
     "ObservationTurn.responseMessageId ◀━ packages/memory/src/processors/observational-memory",
-    "also changed outside: drainedPartKeys, writer, sendSignal, sendStateSignal, agent, requestContext, observabilityContext, actorModelContext",
-    "kept: memory"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
-   "key": "packages/memory/src/processors/observational-memory/observation-turn/turn.ts#ObservationTurn.sendSignal",
-   "title": "`ObservationTurn.sendSignal` is changed outside `ObservationTurn`: 1 file in 1 module",
-   "at": "packages/memory/src/processors/observational-memory/observation-turn/turn.ts:77",
-   "notes": [
-    "packages/memory/src/processors/observational-memory/processor.ts:396"
-   ],
-   "body": [
-    "ObservationTurn.sendSignal ◀━ packages/memory/src/processors/observational-memory",
-    "also changed outside: drainedPartKeys, writer, sendStateSignal, agent, requestContext, observabilityContext, actorModelContext, responseMessageId",
-    "kept: memory"
+    "also changed outside: drainedPartKeys, writer, sendStateSignal, agent, requestContext, observabilityContext, actorModelContext",
+    "kept: memory, sendSignal"
    ],
    "status": "new"
   },
@@ -501,8 +456,8 @@
    ],
    "body": [
     "ObservationTurn.sendStateSignal ◀━ packages/memory/src/processors/observational-memory",
-    "also changed outside: drainedPartKeys, writer, sendSignal, agent, requestContext, observabilityContext, actorModelContext, responseMessageId",
-    "kept: memory"
+    "also changed outside: drainedPartKeys, writer, agent, requestContext, observabilityContext, actorModelContext, responseMessageId",
+    "kept: memory, sendSignal"
    ],
    "status": "new"
   },
@@ -516,8 +471,8 @@
    ],
    "body": [
     "ObservationTurn.writer ◀━ packages/memory/src/processors/observational-memory",
-    "also changed outside: drainedPartKeys, sendSignal, sendStateSignal, agent, requestContext, observabilityContext, actorModelContext, responseMessageId",
-    "kept: memory"
+    "also changed outside: drainedPartKeys, sendStateSignal, agent, requestContext, observabilityContext, actorModelContext, responseMessageId",
+    "kept: memory, sendSignal"
    ],
    "status": "new"
   },
@@ -545,32 +500,6 @@
    ],
    "body": [
     "InMemoryTaskStore.activeCancellations ◀━ packages/server/src/server/handlers"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
-   "key": "templates/template-agent-workflow-billing/src/studio-billing/studio-agent-decorator.ts#StudioAgentRuntime.approval",
-   "title": "`StudioAgentRuntime.approval` is changed outside `StudioAgentRuntime`: 1 file in 1 module",
-   "at": "templates/template-agent-workflow-billing/src/studio-billing/studio-agent-decorator.ts:23",
-   "notes": [
-    "templates/template-agent-workflow-billing/src/studio-billing/studio-operation-tools.ts:185"
-   ],
-   "body": [
-    "StudioAgentRuntime.approval ◀━ templates/template-agent-workflow-billing/src/studio-billing"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
-   "key": "templates/template-lead-qualification/src/mastra/persistence/qualification-store.ts#QualificationStore.measurement",
-   "title": "`QualificationStore.measurement` is changed outside `QualificationStore`: 1 file in 1 module",
-   "at": "templates/template-lead-qualification/src/mastra/persistence/qualification-store.ts:16",
-   "notes": [
-    "templates/template-lead-qualification/src/mastra/application.ts:55"
-   ],
-   "body": [
-    "QualificationStore.measurement ◀━ templates/template-lead-qualification/src/mastra"
    ],
    "status": "new"
   },
@@ -911,26 +840,8 @@
   },
   {
    "rule": "long-file",
-   "key": "browser/agent-browser/src/agent-browser.ts",
-   "title": "`browser/agent-browser/src/agent-browser.ts` is long: it has 1745 lines, more than 1500",
-   "at": "browser/agent-browser/src/agent-browser.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "channels/slack/src/provider.ts",
-   "title": "`channels/slack/src/provider.ts` is long: it has 1662 lines, more than 1500",
-   "at": "channels/slack/src/provider.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "client-sdks/ai-sdk/src/transformers.ts",
-   "title": "`client-sdks/ai-sdk/src/transformers.ts` is long: it has 1611 lines, more than 1500",
+   "title": "`client-sdks/ai-sdk/src/transformers.ts` is long: it has 1574 lines, more than 1500",
    "at": "client-sdks/ai-sdk/src/transformers.ts:1",
    "notes": [],
    "body": [],
@@ -939,7 +850,7 @@
   {
    "rule": "long-file",
    "key": "client-sdks/client-js/src/client.ts",
-   "title": "`client-sdks/client-js/src/client.ts` is long: it has 2298 lines, more than 1500",
+   "title": "`client-sdks/client-js/src/client.ts` is long: it has 1794 lines, more than 1500",
    "at": "client-sdks/client-js/src/client.ts:1",
    "notes": [],
    "body": [],
@@ -948,7 +859,7 @@
   {
    "rule": "long-file",
    "key": "client-sdks/client-js/src/resources/agent.ts",
-   "title": "`client-sdks/client-js/src/resources/agent.ts` is long: it has 4084 lines, more than 1500",
+   "title": "`client-sdks/client-js/src/resources/agent.ts` is long: it has 3285 lines, more than 1500",
    "at": "client-sdks/client-js/src/resources/agent.ts:1",
    "notes": [],
    "body": [],
@@ -956,26 +867,8 @@
   },
   {
    "rule": "long-file",
-   "key": "client-sdks/client-js/src/route-types.generated.ts",
-   "title": "`client-sdks/client-js/src/route-types.generated.ts` is long: it has 21989 lines, more than 1500",
-   "at": "client-sdks/client-js/src/route-types.generated.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "client-sdks/react/src/agent/hooks.ts",
-   "title": "`client-sdks/react/src/agent/hooks.ts` is long: it has 1536 lines, more than 1500",
-   "at": "client-sdks/react/src/agent/hooks.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "client-sdks/react/src/lib/mastra-db/accumulator.ts",
-   "title": "`client-sdks/react/src/lib/mastra-db/accumulator.ts` is long: it has 2242 lines, more than 1500",
+   "title": "`client-sdks/react/src/lib/mastra-db/accumulator.ts` is long: it has 1994 lines, more than 1500",
    "at": "client-sdks/react/src/lib/mastra-db/accumulator.ts:1",
    "notes": [],
    "body": [],
@@ -984,7 +877,7 @@
   {
    "rule": "long-file",
    "key": "explorations/longmemeval/src/commands/investigate.ts",
-   "title": "`explorations/longmemeval/src/commands/investigate.ts` is long: it has 2321 lines, more than 1500",
+   "title": "`explorations/longmemeval/src/commands/investigate.ts` is long: it has 1778 lines, more than 1500",
    "at": "explorations/longmemeval/src/commands/investigate.ts:1",
    "notes": [],
    "body": [],
@@ -992,17 +885,8 @@
   },
   {
    "rule": "long-file",
-   "key": "explorations/longmemeval/src/commands/run.ts",
-   "title": "`explorations/longmemeval/src/commands/run.ts` is long: it has 1602 lines, more than 1500",
-   "at": "explorations/longmemeval/src/commands/run.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "mastracode/factory/src/factory.ts",
-   "title": "`mastracode/factory/src/factory.ts` is long: it has 2038 lines, more than 1500",
+   "title": "`mastracode/factory/src/factory.ts` is long: it has 2219 lines, more than 1500",
    "at": "mastracode/factory/src/factory.ts:1",
    "notes": [],
    "body": [],
@@ -1011,7 +895,7 @@
   {
    "rule": "long-file",
    "key": "mastracode/factory/src/integrations/github/integration.ts",
-   "title": "`mastracode/factory/src/integrations/github/integration.ts` is long: it has 1684 lines, more than 1500",
+   "title": "`mastracode/factory/src/integrations/github/integration.ts` is long: it has 1563 lines, more than 1500",
    "at": "mastracode/factory/src/integrations/github/integration.ts:1",
    "notes": [],
    "body": [],
@@ -1020,7 +904,7 @@
   {
    "rule": "long-file",
    "key": "mastracode/factory/src/integrations/github/rules.ts",
-   "title": "`mastracode/factory/src/integrations/github/rules.ts` is long: it has 2471 lines, more than 1500",
+   "title": "`mastracode/factory/src/integrations/github/rules.ts` is long: it has 2273 lines, more than 1500",
    "at": "mastracode/factory/src/integrations/github/rules.ts:1",
    "notes": [],
    "body": [],
@@ -1029,7 +913,7 @@
   {
    "rule": "long-file",
    "key": "mastracode/factory/src/integrations/platform/github/integration.ts",
-   "title": "`mastracode/factory/src/integrations/platform/github/integration.ts` is long: it has 1904 lines, more than 1500",
+   "title": "`mastracode/factory/src/integrations/platform/github/integration.ts` is long: it has 1759 lines, more than 1500",
    "at": "mastracode/factory/src/integrations/platform/github/integration.ts:1",
    "notes": [],
    "body": [],
@@ -1038,7 +922,7 @@
   {
    "rule": "long-file",
    "key": "mastracode/factory/src/routes/config.ts",
-   "title": "`mastracode/factory/src/routes/config.ts` is long: it has 1812 lines, more than 1500",
+   "title": "`mastracode/factory/src/routes/config.ts` is long: it has 1750 lines, more than 1500",
    "at": "mastracode/factory/src/routes/config.ts:1",
    "notes": [],
    "body": [],
@@ -1047,7 +931,7 @@
   {
    "rule": "long-file",
    "key": "mastracode/factory/src/rules/dispatcher.ts",
-   "title": "`mastracode/factory/src/rules/dispatcher.ts` is long: it has 3494 lines, more than 1500",
+   "title": "`mastracode/factory/src/rules/dispatcher.ts` is long: it has 2936 lines, more than 1500",
    "at": "mastracode/factory/src/rules/dispatcher.ts:1",
    "notes": [],
    "body": [],
@@ -1055,17 +939,8 @@
   },
   {
    "rule": "long-file",
-   "key": "mastracode/factory/src/storage/domains/source-control/base.ts",
-   "title": "`mastracode/factory/src/storage/domains/source-control/base.ts` is long: it has 1518 lines, more than 1500",
-   "at": "mastracode/factory/src/storage/domains/source-control/base.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "mastracode/factory/src/storage/domains/work-items/base.ts",
-   "title": "`mastracode/factory/src/storage/domains/work-items/base.ts` is long: it has 3996 lines, more than 1500",
+   "title": "`mastracode/factory/src/storage/domains/work-items/base.ts` is long: it has 3560 lines, more than 1500",
    "at": "mastracode/factory/src/storage/domains/work-items/base.ts:1",
    "notes": [],
    "body": [],
@@ -1073,17 +948,8 @@
   },
   {
    "rule": "long-file",
-   "key": "mastracode/factory/src/workspace.ts",
-   "title": "`mastracode/factory/src/workspace.ts` is long: it has 1777 lines, more than 1500",
-   "at": "mastracode/factory/src/workspace.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "mastracode/sdk/src/index.ts",
-   "title": "`mastracode/sdk/src/index.ts` is long: it has 2078 lines, more than 1500",
+   "title": "`mastracode/sdk/src/index.ts` is long: it has 1709 lines, more than 1500",
    "at": "mastracode/sdk/src/index.ts:1",
    "notes": [],
    "body": [],
@@ -1092,7 +958,7 @@
   {
    "rule": "long-file",
    "key": "mastracode/tui/src/tui/components/tool-execution-enhanced.ts",
-   "title": "`mastracode/tui/src/tui/components/tool-execution-enhanced.ts` is long: it has 2090 lines, more than 1500",
+   "title": "`mastracode/tui/src/tui/components/tool-execution-enhanced.ts` is long: it has 1739 lines, more than 1500",
    "at": "mastracode/tui/src/tui/components/tool-execution-enhanced.ts:1",
    "notes": [],
    "body": [],
@@ -1101,7 +967,7 @@
   {
    "rule": "long-file",
    "key": "mastracode/tui/src/tui/mastra-tui.ts",
-   "title": "`mastracode/tui/src/tui/mastra-tui.ts` is long: it has 1792 lines, more than 1500",
+   "title": "`mastracode/tui/src/tui/mastra-tui.ts` is long: it has 1514 lines, more than 1500",
    "at": "mastracode/tui/src/tui/mastra-tui.ts:1",
    "notes": [],
    "body": [],
@@ -1110,7 +976,7 @@
   {
    "rule": "long-file",
    "key": "packages/agent-builder/src/defaults.ts",
-   "title": "`packages/agent-builder/src/defaults.ts` is long: it has 2951 lines, more than 1500",
+   "title": "`packages/agent-builder/src/defaults.ts` is long: it has 2479 lines, more than 1500",
    "at": "packages/agent-builder/src/defaults.ts:1",
    "notes": [],
    "body": [],
@@ -1119,7 +985,7 @@
   {
    "rule": "long-file",
    "key": "packages/agent-builder/src/workflows/template-builder/template-builder.ts",
-   "title": "`packages/agent-builder/src/workflows/template-builder/template-builder.ts` is long: it has 1686 lines, more than 1500",
+   "title": "`packages/agent-builder/src/workflows/template-builder/template-builder.ts` is long: it has 1521 lines, more than 1500",
    "at": "packages/agent-builder/src/workflows/template-builder/template-builder.ts:1",
    "notes": [],
    "body": [],
@@ -1128,7 +994,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/commands/deploy/index.ts",
-   "title": "`packages/cli/src/commands/deploy/index.ts` is long: it has 1779 lines, more than 1500",
+   "title": "`packages/cli/src/commands/deploy/index.ts` is long: it has 1593 lines, more than 1500",
    "at": "packages/cli/src/commands/deploy/index.ts:1",
    "notes": [],
    "body": [],
@@ -1136,44 +1002,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/connect/src/event-payloads/github.generated.ts",
-   "title": "`packages/connect/src/event-payloads/github.generated.ts` is long: it has 9622 lines, more than 1500",
-   "at": "packages/connect/src/event-payloads/github.generated.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "packages/connect/src/event-payloads/incident-io.generated.ts",
-   "title": "`packages/connect/src/event-payloads/incident-io.generated.ts` is long: it has 1916 lines, more than 1500",
-   "at": "packages/connect/src/event-payloads/incident-io.generated.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "packages/connect/src/event-payloads/telegram.generated.ts",
-   "title": "`packages/connect/src/event-payloads/telegram.generated.ts` is long: it has 1635 lines, more than 1500",
-   "at": "packages/connect/src/event-payloads/telegram.generated.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "packages/core/src/a2a/a2a-agent.ts",
-   "title": "`packages/core/src/a2a/a2a-agent.ts` is long: it has 1566 lines, more than 1500",
-   "at": "packages/core/src/a2a/a2a-agent.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/core/src/agent-controller/agent-controller.ts",
-   "title": "`packages/core/src/agent-controller/agent-controller.ts` is long: it has 2791 lines, more than 1500",
+   "title": "`packages/core/src/agent-controller/agent-controller.ts` is long: it has 1996 lines, more than 1500",
    "at": "packages/core/src/agent-controller/agent-controller.ts:1",
    "notes": [],
    "body": [],
@@ -1182,7 +1012,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/agent-controller/session-run-engine.ts",
-   "title": "`packages/core/src/agent-controller/session-run-engine.ts` is long: it has 2010 lines, more than 1500",
+   "title": "`packages/core/src/agent-controller/session-run-engine.ts` is long: it has 1721 lines, more than 1500",
    "at": "packages/core/src/agent-controller/session-run-engine.ts:1",
    "notes": [],
    "body": [],
@@ -1191,7 +1021,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/agent-controller/session.ts",
-   "title": "`packages/core/src/agent-controller/session.ts` is long: it has 5661 lines, more than 1500",
+   "title": "`packages/core/src/agent-controller/session.ts` is long: it has 4951 lines, more than 1500",
    "at": "packages/core/src/agent-controller/session.ts:1",
    "notes": [],
    "body": [],
@@ -1200,7 +1030,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/agent/agent.ts",
-   "title": "`packages/core/src/agent/agent.ts` is long: it has 16125 lines, more than 1500",
+   "title": "`packages/core/src/agent/agent.ts` is long: it has 12600 lines, more than 1500",
    "at": "packages/core/src/agent/agent.ts:1",
    "notes": [],
    "body": [],
@@ -1208,17 +1038,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/core/src/agent/durable/execution-fence.ts",
-   "title": "`packages/core/src/agent/durable/execution-fence.ts` is long: it has 1568 lines, more than 1500",
-   "at": "packages/core/src/agent/durable/execution-fence.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/core/src/agent/durable/workflows/steps/llm-execution.ts",
-   "title": "`packages/core/src/agent/durable/workflows/steps/llm-execution.ts` is long: it has 3132 lines, more than 1500",
+   "title": "`packages/core/src/agent/durable/workflows/steps/llm-execution.ts` is long: it has 2400 lines, more than 1500",
    "at": "packages/core/src/agent/durable/workflows/steps/llm-execution.ts:1",
    "notes": [],
    "body": [],
@@ -1227,7 +1048,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/agent/durable/workflows/steps/tool-call.ts",
-   "title": "`packages/core/src/agent/durable/workflows/steps/tool-call.ts` is long: it has 2706 lines, more than 1500",
+   "title": "`packages/core/src/agent/durable/workflows/steps/tool-call.ts` is long: it has 2243 lines, more than 1500",
    "at": "packages/core/src/agent/durable/workflows/steps/tool-call.ts:1",
    "notes": [],
    "body": [],
@@ -1236,7 +1057,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/agent/message-list/message-list.ts",
-   "title": "`packages/core/src/agent/message-list/message-list.ts` is long: it has 2757 lines, more than 1500",
+   "title": "`packages/core/src/agent/message-list/message-list.ts` is long: it has 2288 lines, more than 1500",
    "at": "packages/core/src/agent/message-list/message-list.ts:1",
    "notes": [],
    "body": [],
@@ -1245,7 +1066,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/agent/thread-stream-runtime.ts",
-   "title": "`packages/core/src/agent/thread-stream-runtime.ts` is long: it has 7938 lines, more than 1500",
+   "title": "`packages/core/src/agent/thread-stream-runtime.ts` is long: it has 6742 lines, more than 1500",
    "at": "packages/core/src/agent/thread-stream-runtime.ts:1",
    "notes": [],
    "body": [],
@@ -1254,7 +1075,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/background-tasks/manager.ts",
-   "title": "`packages/core/src/background-tasks/manager.ts` is long: it has 2518 lines, more than 1500",
+   "title": "`packages/core/src/background-tasks/manager.ts` is long: it has 1884 lines, more than 1500",
    "at": "packages/core/src/background-tasks/manager.ts:1",
    "notes": [],
    "body": [],
@@ -1263,7 +1084,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/channels/agent-channels.ts",
-   "title": "`packages/core/src/channels/agent-channels.ts` is long: it has 2991 lines, more than 1500",
+   "title": "`packages/core/src/channels/agent-channels.ts` is long: it has 2232 lines, more than 1500",
    "at": "packages/core/src/channels/agent-channels.ts:1",
    "notes": [],
    "body": [],
@@ -1272,7 +1093,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/evals/base.ts",
-   "title": "`packages/core/src/evals/base.ts` is long: it has 1758 lines, more than 1500",
+   "title": "`packages/core/src/evals/base.ts` is long: it has 1669 lines, more than 1500",
    "at": "packages/core/src/evals/base.ts:1",
    "notes": [],
    "body": [],
@@ -1281,7 +1102,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/events/unix-socket-pubsub.ts",
-   "title": "`packages/core/src/events/unix-socket-pubsub.ts` is long: it has 1708 lines, more than 1500",
+   "title": "`packages/core/src/events/unix-socket-pubsub.ts` is long: it has 1506 lines, more than 1500",
    "at": "packages/core/src/events/unix-socket-pubsub.ts:1",
    "notes": [],
    "body": [],
@@ -1290,7 +1111,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/knowledge/page-tools.ts",
-   "title": "`packages/core/src/knowledge/page-tools.ts` is long: it has 1722 lines, more than 1500",
+   "title": "`packages/core/src/knowledge/page-tools.ts` is long: it has 1682 lines, more than 1500",
    "at": "packages/core/src/knowledge/page-tools.ts:1",
    "notes": [],
    "body": [],
@@ -1299,7 +1120,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/loop/network/index.ts",
-   "title": "`packages/core/src/loop/network/index.ts` is long: it has 2605 lines, more than 1500",
+   "title": "`packages/core/src/loop/network/index.ts` is long: it has 2366 lines, more than 1500",
    "at": "packages/core/src/loop/network/index.ts:1",
    "notes": [],
    "body": [],
@@ -1308,7 +1129,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/loop/test-utils/options.ts",
-   "title": "`packages/core/src/loop/test-utils/options.ts` is long: it has 4174 lines, more than 1500",
+   "title": "`packages/core/src/loop/test-utils/options.ts` is long: it has 4129 lines, more than 1500",
    "at": "packages/core/src/loop/test-utils/options.ts:1",
    "notes": [],
    "body": [],
@@ -1317,7 +1138,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/loop/test-utils/streamObject.ts",
-   "title": "`packages/core/src/loop/test-utils/streamObject.ts` is long: it has 2589 lines, more than 1500",
+   "title": "`packages/core/src/loop/test-utils/streamObject.ts` is long: it has 2588 lines, more than 1500",
    "at": "packages/core/src/loop/test-utils/streamObject.ts:1",
    "notes": [],
    "body": [],
@@ -1326,7 +1147,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/loop/workflows/agentic-execution/llm-execution-step.ts",
-   "title": "`packages/core/src/loop/workflows/agentic-execution/llm-execution-step.ts` is long: it has 3471 lines, more than 1500",
+   "title": "`packages/core/src/loop/workflows/agentic-execution/llm-execution-step.ts` is long: it has 2852 lines, more than 1500",
    "at": "packages/core/src/loop/workflows/agentic-execution/llm-execution-step.ts:1",
    "notes": [],
    "body": [],
@@ -1334,17 +1155,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/core/src/loop/workflows/agentic-execution/tool-call-step.ts",
-   "title": "`packages/core/src/loop/workflows/agentic-execution/tool-call-step.ts` is long: it has 1662 lines, more than 1500",
-   "at": "packages/core/src/loop/workflows/agentic-execution/tool-call-step.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/core/src/mastra/index.ts",
-   "title": "`packages/core/src/mastra/index.ts` is long: it has 7238 lines, more than 1500",
+   "title": "`packages/core/src/mastra/index.ts` is long: it has 4805 lines, more than 1500",
    "at": "packages/core/src/mastra/index.ts:1",
    "notes": [],
    "body": [],
@@ -1353,7 +1165,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/processors/runner.ts",
-   "title": "`packages/core/src/processors/runner.ts` is long: it has 3007 lines, more than 1500",
+   "title": "`packages/core/src/processors/runner.ts` is long: it has 2520 lines, more than 1500",
    "at": "packages/core/src/processors/runner.ts:1",
    "notes": [],
    "body": [],
@@ -1362,7 +1174,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/storage/domains/observability/inmemory.ts",
-   "title": "`packages/core/src/storage/domains/observability/inmemory.ts` is long: it has 2638 lines, more than 1500",
+   "title": "`packages/core/src/storage/domains/observability/inmemory.ts` is long: it has 2271 lines, more than 1500",
    "at": "packages/core/src/storage/domains/observability/inmemory.ts:1",
    "notes": [],
    "body": [],
@@ -1380,7 +1192,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/stream/base/output.ts",
-   "title": "`packages/core/src/stream/base/output.ts` is long: it has 2889 lines, more than 1500",
+   "title": "`packages/core/src/stream/base/output.ts` is long: it has 2506 lines, more than 1500",
    "at": "packages/core/src/stream/base/output.ts:1",
    "notes": [],
    "body": [],
@@ -1388,17 +1200,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/core/src/workflows/default.ts",
-   "title": "`packages/core/src/workflows/default.ts` is long: it has 1609 lines, more than 1500",
-   "at": "packages/core/src/workflows/default.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/core/src/workflows/evented/workflow-event-processor/index.ts",
-   "title": "`packages/core/src/workflows/evented/workflow-event-processor/index.ts` is long: it has 5750 lines, more than 1500",
+   "title": "`packages/core/src/workflows/evented/workflow-event-processor/index.ts` is long: it has 4598 lines, more than 1500",
    "at": "packages/core/src/workflows/evented/workflow-event-processor/index.ts:1",
    "notes": [],
    "body": [],
@@ -1407,7 +1210,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/workflows/evented/workflow.ts",
-   "title": "`packages/core/src/workflows/evented/workflow.ts` is long: it has 2800 lines, more than 1500",
+   "title": "`packages/core/src/workflows/evented/workflow.ts` is long: it has 2462 lines, more than 1500",
    "at": "packages/core/src/workflows/evented/workflow.ts:1",
    "notes": [],
    "body": [],
@@ -1416,7 +1219,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/workflows/handlers/control-flow.ts",
-   "title": "`packages/core/src/workflows/handlers/control-flow.ts` is long: it has 1736 lines, more than 1500",
+   "title": "`packages/core/src/workflows/handlers/control-flow.ts` is long: it has 1550 lines, more than 1500",
    "at": "packages/core/src/workflows/handlers/control-flow.ts:1",
    "notes": [],
    "body": [],
@@ -1425,7 +1228,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/workflows/workflow.ts",
-   "title": "`packages/core/src/workflows/workflow.ts` is long: it has 6241 lines, more than 1500",
+   "title": "`packages/core/src/workflows/workflow.ts` is long: it has 5426 lines, more than 1500",
    "at": "packages/core/src/workflows/workflow.ts:1",
    "notes": [],
    "body": [],
@@ -1433,17 +1236,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/core/src/workspace/skills/workspace-skills.ts",
-   "title": "`packages/core/src/workspace/skills/workspace-skills.ts` is long: it has 1809 lines, more than 1500",
-   "at": "packages/core/src/workspace/skills/workspace-skills.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/editor/src/namespaces/agent.ts",
-   "title": "`packages/editor/src/namespaces/agent.ts` is long: it has 2054 lines, more than 1500",
+   "title": "`packages/editor/src/namespaces/agent.ts` is long: it has 1544 lines, more than 1500",
    "at": "packages/editor/src/namespaces/agent.ts:1",
    "notes": [],
    "body": [],
@@ -1452,7 +1246,7 @@
   {
    "rule": "long-file",
    "key": "packages/mcp/src/client/client.ts",
-   "title": "`packages/mcp/src/client/client.ts` is long: it has 2090 lines, more than 1500",
+   "title": "`packages/mcp/src/client/client.ts` is long: it has 1636 lines, more than 1500",
    "at": "packages/mcp/src/client/client.ts:1",
    "notes": [],
    "body": [],
@@ -1461,7 +1255,7 @@
   {
    "rule": "long-file",
    "key": "packages/mcp/src/server/server.ts",
-   "title": "`packages/mcp/src/server/server.ts` is long: it has 2612 lines, more than 1500",
+   "title": "`packages/mcp/src/server/server.ts` is long: it has 2298 lines, more than 1500",
    "at": "packages/mcp/src/server/server.ts:1",
    "notes": [],
    "body": [],
@@ -1469,17 +1263,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/memory/integration-tests/src/shared/reusable-tests.ts",
-   "title": "`packages/memory/integration-tests/src/shared/reusable-tests.ts` is long: it has 1515 lines, more than 1500",
-   "at": "packages/memory/integration-tests/src/shared/reusable-tests.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/memory/integration-tests/src/shared/working-memory.ts",
-   "title": "`packages/memory/integration-tests/src/shared/working-memory.ts` is long: it has 1888 lines, more than 1500",
+   "title": "`packages/memory/integration-tests/src/shared/working-memory.ts` is long: it has 1611 lines, more than 1500",
    "at": "packages/memory/integration-tests/src/shared/working-memory.ts:1",
    "notes": [],
    "body": [],
@@ -1488,7 +1273,7 @@
   {
    "rule": "long-file",
    "key": "packages/memory/src/index.ts",
-   "title": "`packages/memory/src/index.ts` is long: it has 3645 lines, more than 1500",
+   "title": "`packages/memory/src/index.ts` is long: it has 2967 lines, more than 1500",
    "at": "packages/memory/src/index.ts:1",
    "notes": [],
    "body": [],
@@ -1497,7 +1282,7 @@
   {
    "rule": "long-file",
    "key": "packages/memory/src/processors/observational-memory/observational-memory.ts",
-   "title": "`packages/memory/src/processors/observational-memory/observational-memory.ts` is long: it has 4557 lines, more than 1500",
+   "title": "`packages/memory/src/processors/observational-memory/observational-memory.ts` is long: it has 3365 lines, more than 1500",
    "at": "packages/memory/src/processors/observational-memory/observational-memory.ts:1",
    "notes": [],
    "body": [],
@@ -1505,26 +1290,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/memory/src/processors/observational-memory/observer-agent.ts",
-   "title": "`packages/memory/src/processors/observational-memory/observer-agent.ts` is long: it has 1539 lines, more than 1500",
-   "at": "packages/memory/src/processors/observational-memory/observer-agent.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "packages/memory/src/processors/observational-memory/reflector-runner.ts",
-   "title": "`packages/memory/src/processors/observational-memory/reflector-runner.ts` is long: it has 1725 lines, more than 1500",
-   "at": "packages/memory/src/processors/observational-memory/reflector-runner.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/memory/src/processors/observational-memory/token-counter.ts",
-   "title": "`packages/memory/src/processors/observational-memory/token-counter.ts` is long: it has 1756 lines, more than 1500",
+   "title": "`packages/memory/src/processors/observational-memory/token-counter.ts` is long: it has 1601 lines, more than 1500",
    "at": "packages/memory/src/processors/observational-memory/token-counter.ts:1",
    "notes": [],
    "body": [],
@@ -1533,7 +1300,7 @@
   {
    "rule": "long-file",
    "key": "packages/memory/src/tools/om-tools.ts",
-   "title": "`packages/memory/src/tools/om-tools.ts` is long: it has 1898 lines, more than 1500",
+   "title": "`packages/memory/src/tools/om-tools.ts` is long: it has 1838 lines, more than 1500",
    "at": "packages/memory/src/tools/om-tools.ts:1",
    "notes": [],
    "body": [],
@@ -1542,7 +1309,7 @@
   {
    "rule": "long-file",
    "key": "packages/playground-ui/src/domains/knowledge/components/KnowledgePageExplorer.tsx",
-   "title": "`packages/playground-ui/src/domains/knowledge/components/KnowledgePageExplorer.tsx` is long: it has 1567 lines, more than 1500",
+   "title": "`packages/playground-ui/src/domains/knowledge/components/KnowledgePageExplorer.tsx` is long: it has 1532 lines, more than 1500",
    "at": "packages/playground-ui/src/domains/knowledge/components/KnowledgePageExplorer.tsx:1",
    "notes": [],
    "body": [],
@@ -1560,7 +1327,7 @@
   {
    "rule": "long-file",
    "key": "packages/server/src/server/handlers/a2a.ts",
-   "title": "`packages/server/src/server/handlers/a2a.ts` is long: it has 2141 lines, more than 1500",
+   "title": "`packages/server/src/server/handlers/a2a.ts` is long: it has 2113 lines, more than 1500",
    "at": "packages/server/src/server/handlers/a2a.ts:1",
    "notes": [],
    "body": [],
@@ -1569,7 +1336,7 @@
   {
    "rule": "long-file",
    "key": "packages/server/src/server/handlers/agent-controller.ts",
-   "title": "`packages/server/src/server/handlers/agent-controller.ts` is long: it has 1637 lines, more than 1500",
+   "title": "`packages/server/src/server/handlers/agent-controller.ts` is long: it has 1635 lines, more than 1500",
    "at": "packages/server/src/server/handlers/agent-controller.ts:1",
    "notes": [],
    "body": [],
@@ -1578,7 +1345,7 @@
   {
    "rule": "long-file",
    "key": "packages/server/src/server/handlers/agents.ts",
-   "title": "`packages/server/src/server/handlers/agents.ts` is long: it has 3817 lines, more than 1500",
+   "title": "`packages/server/src/server/handlers/agents.ts` is long: it has 3724 lines, more than 1500",
    "at": "packages/server/src/server/handlers/agents.ts:1",
    "notes": [],
    "body": [],
@@ -1587,7 +1354,7 @@
   {
    "rule": "long-file",
    "key": "packages/server/src/server/handlers/datasets.ts",
-   "title": "`packages/server/src/server/handlers/datasets.ts` is long: it has 1605 lines, more than 1500",
+   "title": "`packages/server/src/server/handlers/datasets.ts` is long: it has 1579 lines, more than 1500",
    "at": "packages/server/src/server/handlers/datasets.ts:1",
    "notes": [],
    "body": [],
@@ -1596,7 +1363,7 @@
   {
    "rule": "long-file",
    "key": "packages/server/src/server/handlers/memory.ts",
-   "title": "`packages/server/src/server/handlers/memory.ts` is long: it has 2277 lines, more than 1500",
+   "title": "`packages/server/src/server/handlers/memory.ts` is long: it has 2271 lines, more than 1500",
    "at": "packages/server/src/server/handlers/memory.ts:1",
    "notes": [],
    "body": [],
@@ -1605,7 +1372,7 @@
   {
    "rule": "long-file",
    "key": "packages/server/src/server/handlers/observability-new-endpoints.ts",
-   "title": "`packages/server/src/server/handlers/observability-new-endpoints.ts` is long: it has 1851 lines, more than 1500",
+   "title": "`packages/server/src/server/handlers/observability-new-endpoints.ts` is long: it has 1850 lines, more than 1500",
    "at": "packages/server/src/server/handlers/observability-new-endpoints.ts:1",
    "notes": [],
    "body": [],
@@ -1614,7 +1381,7 @@
   {
    "rule": "long-file",
    "key": "packages/server/src/server/server-adapter/index.ts",
-   "title": "`packages/server/src/server/server-adapter/index.ts` is long: it has 1935 lines, more than 1500",
+   "title": "`packages/server/src/server/server-adapter/index.ts` is long: it has 1664 lines, more than 1500",
    "at": "packages/server/src/server/server-adapter/index.ts:1",
    "notes": [],
    "body": [],
@@ -1622,26 +1389,8 @@
   },
   {
    "rule": "long-file",
-   "key": "pubsub/redis-streams/src/index.ts",
-   "title": "`pubsub/redis-streams/src/index.ts` is long: it has 1715 lines, more than 1500",
-   "at": "pubsub/redis-streams/src/index.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "server-adapters/server-adapters-test-suite/src/route-adapter-test-suite.ts",
-   "title": "`server-adapters/server-adapters-test-suite/src/route-adapter-test-suite.ts` is long: it has 1501 lines, more than 1500",
-   "at": "server-adapters/server-adapters-test-suite/src/route-adapter-test-suite.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "signals/github/src/index.ts",
-   "title": "`signals/github/src/index.ts` is long: it has 2664 lines, more than 1500",
+   "title": "`signals/github/src/index.ts` is long: it has 2532 lines, more than 1500",
    "at": "signals/github/src/index.ts:1",
    "notes": [],
    "body": [],
@@ -1649,17 +1398,8 @@
   },
   {
    "rule": "long-file",
-   "key": "stores/clickhouse/src/storage/domains/memory/index.ts",
-   "title": "`stores/clickhouse/src/storage/domains/memory/index.ts` is long: it has 1622 lines, more than 1500",
-   "at": "stores/clickhouse/src/storage/domains/memory/index.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "stores/clickhouse/src/storage/domains/observability/v-next/index.ts",
-   "title": "`stores/clickhouse/src/storage/domains/observability/v-next/index.ts` is long: it has 1840 lines, more than 1500",
+   "title": "`stores/clickhouse/src/storage/domains/observability/v-next/index.ts` is long: it has 1698 lines, more than 1500",
    "at": "stores/clickhouse/src/storage/domains/observability/v-next/index.ts:1",
    "notes": [],
    "body": [],
@@ -1667,17 +1407,8 @@
   },
   {
    "rule": "long-file",
-   "key": "stores/lance/src/vector/index.ts",
-   "title": "`stores/lance/src/vector/index.ts` is long: it has 1552 lines, more than 1500",
-   "at": "stores/lance/src/vector/index.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "stores/libsql/src/storage/domains/knowledge/pages.ts",
-   "title": "`stores/libsql/src/storage/domains/knowledge/pages.ts` is long: it has 1636 lines, more than 1500",
+   "title": "`stores/libsql/src/storage/domains/knowledge/pages.ts` is long: it has 1551 lines, more than 1500",
    "at": "stores/libsql/src/storage/domains/knowledge/pages.ts:1",
    "notes": [],
    "body": [],
@@ -1686,7 +1417,7 @@
   {
    "rule": "long-file",
    "key": "stores/libsql/src/storage/domains/memory/index.ts",
-   "title": "`stores/libsql/src/storage/domains/memory/index.ts` is long: it has 3139 lines, more than 1500",
+   "title": "`stores/libsql/src/storage/domains/memory/index.ts` is long: it has 2656 lines, more than 1500",
    "at": "stores/libsql/src/storage/domains/memory/index.ts:1",
    "notes": [],
    "body": [],
@@ -1695,7 +1426,7 @@
   {
    "rule": "long-file",
    "key": "stores/libsql/src/storage/domains/workflows/index.ts",
-   "title": "`stores/libsql/src/storage/domains/workflows/index.ts` is long: it has 2177 lines, more than 1500",
+   "title": "`stores/libsql/src/storage/domains/workflows/index.ts` is long: it has 1943 lines, more than 1500",
    "at": "stores/libsql/src/storage/domains/workflows/index.ts:1",
    "notes": [],
    "body": [],
@@ -1704,7 +1435,7 @@
   {
    "rule": "long-file",
    "key": "stores/mongodb/src/storage/domains/knowledge/pages.ts",
-   "title": "`stores/mongodb/src/storage/domains/knowledge/pages.ts` is long: it has 1975 lines, more than 1500",
+   "title": "`stores/mongodb/src/storage/domains/knowledge/pages.ts` is long: it has 1895 lines, more than 1500",
    "at": "stores/mongodb/src/storage/domains/knowledge/pages.ts:1",
    "notes": [],
    "body": [],
@@ -1713,7 +1444,7 @@
   {
    "rule": "long-file",
    "key": "stores/mongodb/src/storage/domains/memory/index.ts",
-   "title": "`stores/mongodb/src/storage/domains/memory/index.ts` is long: it has 2899 lines, more than 1500",
+   "title": "`stores/mongodb/src/storage/domains/memory/index.ts` is long: it has 2465 lines, more than 1500",
    "at": "stores/mongodb/src/storage/domains/memory/index.ts:1",
    "notes": [],
    "body": [],
@@ -1722,7 +1453,7 @@
   {
    "rule": "long-file",
    "key": "stores/mongodb/src/vector/index.ts",
-   "title": "`stores/mongodb/src/vector/index.ts` is long: it has 4592 lines, more than 1500",
+   "title": "`stores/mongodb/src/vector/index.ts` is long: it has 3635 lines, more than 1500",
    "at": "stores/mongodb/src/vector/index.ts:1",
    "notes": [],
    "body": [],
@@ -1730,26 +1461,8 @@
   },
   {
    "rule": "long-file",
-   "key": "stores/mssql/src/storage/domains/memory/index.ts",
-   "title": "`stores/mssql/src/storage/domains/memory/index.ts` is long: it has 1697 lines, more than 1500",
-   "at": "stores/mssql/src/storage/domains/memory/index.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "stores/mysql/src/storage/domains/knowledge/pages.ts",
-   "title": "`stores/mysql/src/storage/domains/knowledge/pages.ts` is long: it has 1573 lines, more than 1500",
-   "at": "stores/mysql/src/storage/domains/knowledge/pages.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "stores/mysql/src/storage/domains/memory/index.ts",
-   "title": "`stores/mysql/src/storage/domains/memory/index.ts` is long: it has 2987 lines, more than 1500",
+   "title": "`stores/mysql/src/storage/domains/memory/index.ts` is long: it has 2592 lines, more than 1500",
    "at": "stores/mysql/src/storage/domains/memory/index.ts:1",
    "notes": [],
    "body": [],
@@ -1758,7 +1471,7 @@
   {
    "rule": "long-file",
    "key": "stores/pg/src/storage/db/index.ts",
-   "title": "`stores/pg/src/storage/db/index.ts` is long: it has 2185 lines, more than 1500",
+   "title": "`stores/pg/src/storage/db/index.ts` is long: it has 1851 lines, more than 1500",
    "at": "stores/pg/src/storage/db/index.ts:1",
    "notes": [],
    "body": [],
@@ -1767,7 +1480,7 @@
   {
    "rule": "long-file",
    "key": "stores/pg/src/storage/domains/knowledge/pages.ts",
-   "title": "`stores/pg/src/storage/domains/knowledge/pages.ts` is long: it has 2025 lines, more than 1500",
+   "title": "`stores/pg/src/storage/domains/knowledge/pages.ts` is long: it has 1871 lines, more than 1500",
    "at": "stores/pg/src/storage/domains/knowledge/pages.ts:1",
    "notes": [],
    "body": [],
@@ -1776,7 +1489,7 @@
   {
    "rule": "long-file",
    "key": "stores/pg/src/storage/domains/memory/index.ts",
-   "title": "`stores/pg/src/storage/domains/memory/index.ts` is long: it has 3744 lines, more than 1500",
+   "title": "`stores/pg/src/storage/domains/memory/index.ts` is long: it has 3153 lines, more than 1500",
    "at": "stores/pg/src/storage/domains/memory/index.ts:1",
    "notes": [],
    "body": [],
@@ -1785,7 +1498,7 @@
   {
    "rule": "long-file",
    "key": "stores/pg/src/storage/domains/workflows/index.ts",
-   "title": "`stores/pg/src/storage/domains/workflows/index.ts` is long: it has 2419 lines, more than 1500",
+   "title": "`stores/pg/src/storage/domains/workflows/index.ts` is long: it has 2108 lines, more than 1500",
    "at": "stores/pg/src/storage/domains/workflows/index.ts:1",
    "notes": [],
    "body": [],
@@ -1794,44 +1507,8 @@
   {
    "rule": "long-file",
    "key": "stores/pg/src/vector/index.ts",
-   "title": "`stores/pg/src/vector/index.ts` is long: it has 2137 lines, more than 1500",
+   "title": "`stores/pg/src/vector/index.ts` is long: it has 1800 lines, more than 1500",
    "at": "stores/pg/src/vector/index.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "stores/upstash/src/storage/domains/memory/index.ts",
-   "title": "`stores/upstash/src/storage/domains/memory/index.ts` is long: it has 1574 lines, more than 1500",
-   "at": "stores/upstash/src/storage/domains/memory/index.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "templates/template-security-scanner/web/operations.tsx",
-   "title": "`templates/template-security-scanner/web/operations.tsx` is long: it has 1507 lines, more than 1500",
-   "at": "templates/template-security-scanner/web/operations.tsx:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "voice/aws-nova-sonic/src/index.ts",
-   "title": "`voice/aws-nova-sonic/src/index.ts` is long: it has 1943 lines, more than 1500",
-   "at": "voice/aws-nova-sonic/src/index.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "voice/google-gemini-live-api/src/index.ts",
-   "title": "`voice/google-gemini-live-api/src/index.ts` is long: it has 2036 lines, more than 1500",
-   "at": "voice/google-gemini-live-api/src/index.ts:1",
    "notes": [],
    "body": [],
    "status": "new"
@@ -1848,7 +1525,7 @@
   {
    "rule": "long-file",
    "key": "workflows/_test-utils/src/domains/suspend-resume.ts",
-   "title": "`workflows/_test-utils/src/domains/suspend-resume.ts` is long: it has 4696 lines, more than 1500",
+   "title": "`workflows/_test-utils/src/domains/suspend-resume.ts` is long: it has 3912 lines, more than 1500",
    "at": "workflows/_test-utils/src/domains/suspend-resume.ts:1",
    "notes": [],
    "body": [],
@@ -1857,7 +1534,7 @@
   {
    "rule": "long-file",
    "key": "workflows/_test-utils/src/domains/time-travel.ts",
-   "title": "`workflows/_test-utils/src/domains/time-travel.ts` is long: it has 1923 lines, more than 1500",
+   "title": "`workflows/_test-utils/src/domains/time-travel.ts` is long: it has 1726 lines, more than 1500",
    "at": "workflows/_test-utils/src/domains/time-travel.ts:1",
    "notes": [],
    "body": [],
@@ -1866,7 +1543,7 @@
   {
    "rule": "long-file",
    "key": "workflows/_test-utils/src/domains/variable-resolution.ts",
-   "title": "`workflows/_test-utils/src/domains/variable-resolution.ts` is long: it has 1784 lines, more than 1500",
+   "title": "`workflows/_test-utils/src/domains/variable-resolution.ts` is long: it has 1783 lines, more than 1500",
    "at": "workflows/_test-utils/src/domains/variable-resolution.ts:1",
    "notes": [],
    "body": [],
@@ -1875,17 +1552,8 @@
   {
    "rule": "long-file",
    "key": "workflows/inngest/src/durable-agent/create-inngest-agent.ts",
-   "title": "`workflows/inngest/src/durable-agent/create-inngest-agent.ts` is long: it has 2409 lines, more than 1500",
+   "title": "`workflows/inngest/src/durable-agent/create-inngest-agent.ts` is long: it has 2073 lines, more than 1500",
    "at": "workflows/inngest/src/durable-agent/create-inngest-agent.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "workspaces/platform-workspace/src/sandbox.ts",
-   "title": "`workspaces/platform-workspace/src/sandbox.ts` is long: it has 1644 lines, more than 1500",
-   "at": "workspaces/platform-workspace/src/sandbox.ts:1",
    "notes": [],
    "body": [],
    "status": "new"
@@ -1901,19 +1569,6 @@
    ],
    "body": [
     "layers, lowest first: client-sdks/react/src/agent ◀ client-sdks/react/src/lib/mastra-db"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "module-cycle",
-   "key": "examples/agent/src/mastra/agents <-> examples/agent/src/mastra/mcp",
-   "title": "2 modules import each other; 1 import goes against the layers",
-   "at": "examples/agent/src/mastra/agents/index.ts",
-   "notes": [
-    "upward import: examples/agent/src/mastra/agents/index.ts -> examples/agent/src/mastra/mcp/app-tools.ts"
-   ],
-   "body": [
-    "layers, lowest first: examples/agent/src/mastra/agents ◀ examples/agent/src/mastra/mcp"
    ],
    "status": "new"
   },
@@ -2535,21 +2190,6 @@
    ],
    "body": [
     "SignalBadge ━▶ NotificationSignalNotice ━▶ NotificationActivity ━▶ ActivityItem"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
-   "key": "packages/playground-ui/src/domains/datasets/components/items/dataset-items.tsx#DatasetItems.onAddClick",
-   "title": "`onAddClick` passes through 3 components that never use it",
-   "at": "packages/playground-ui/src/domains/datasets/components/items/dataset-items.tsx:177",
-   "notes": [
-    "packages/playground-ui/src/domains/datasets/components/items/dataset-items.tsx:177: DatasetItems only hands `onAddClick` down",
-    "packages/playground-ui/src/domains/datasets/components/items/dataset-items-list.tsx:106: DatasetItemsList only hands `onAddClick` down",
-    "packages/playground-ui/src/domains/datasets/components/items/dataset-items-list.tsx:260: EmptyDatasetItemList only hands `onAddClick` down"
-   ],
-   "body": [
-    "DatasetItems ━▶ DatasetItemsList ━▶ EmptyDatasetItemList ━▶ CreateButton"
    ],
    "status": "new"
   },
@@ -3491,150 +3131,6 @@
    "key": "mastracode/tui/src/tui/components",
    "title": "`mastracode/tui/src/tui/components/` is wide: it holds 68 files and directories, more than 40",
    "at": "mastracode/tui/src/tui/components/account-switch-notice.ts",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "packages/connect/src/providers",
-   "title": "`packages/connect/src/providers/` is wide: it holds 42 files and directories, more than 40",
-   "at": "packages/connect/src/providers/channel-provider.ts",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "packages/connect/src/providers/clerk/tools",
-   "title": "`packages/connect/src/providers/clerk/tools/` is wide: it holds 42 files and directories, more than 40",
-   "at": "packages/connect/src/providers/clerk/tools/assign-organization-role-permission.ts",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "packages/connect/src/providers/github/tools",
-   "title": "`packages/connect/src/providers/github/tools/` is wide: it holds 49 files and directories, more than 40",
-   "at": "packages/connect/src/providers/github/tools/add-issue-comment.ts",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "packages/connect/src/providers/gitlab/tools",
-   "title": "`packages/connect/src/providers/gitlab/tools/` is wide: it holds 44 files and directories, more than 40",
-   "at": "packages/connect/src/providers/gitlab/tools/cancel-pipeline.ts",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "packages/connect/src/providers/google-calendar/tools",
-   "title": "`packages/connect/src/providers/google-calendar/tools/` is wide: it holds 43 files and directories, more than 40",
-   "at": "packages/connect/src/providers/google-calendar/tools/add-attendee.ts",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "packages/connect/src/providers/google-mail/tools",
-   "title": "`packages/connect/src/providers/google-mail/tools/` is wide: it holds 52 files and directories, more than 40",
-   "at": "packages/connect/src/providers/google-mail/tools/batch-delete-messages.ts",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "packages/connect/src/providers/hubspot/tools",
-   "title": "`packages/connect/src/providers/hubspot/tools/` is wide: it holds 50 files and directories, more than 40",
-   "at": "packages/connect/src/providers/hubspot/tools/batch-create-companies.ts",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "packages/connect/src/providers/incident-io/tools",
-   "title": "`packages/connect/src/providers/incident-io/tools/` is wide: it holds 66 files and directories, more than 40",
-   "at": "packages/connect/src/providers/incident-io/tools/add-alert-tags.ts",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "packages/connect/src/providers/linear/tools",
-   "title": "`packages/connect/src/providers/linear/tools/` is wide: it holds 46 files and directories, more than 40",
-   "at": "packages/connect/src/providers/linear/tools/add-issue-label.ts",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "packages/connect/src/providers/notion/tools",
-   "title": "`packages/connect/src/providers/notion/tools/` is wide: it holds 44 files and directories, more than 40",
-   "at": "packages/connect/src/providers/notion/tools/append-block-children.ts",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "packages/connect/src/providers/posthog/tools",
-   "title": "`packages/connect/src/providers/posthog/tools/` is wide: it holds 67 files and directories, more than 40",
-   "at": "packages/connect/src/providers/posthog/tools/capture-event.ts",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "packages/connect/src/providers/resend/tools",
-   "title": "`packages/connect/src/providers/resend/tools/` is wide: it holds 80 files and directories, more than 40",
-   "at": "packages/connect/src/providers/resend/tools/add-contact-to-segment.ts",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "packages/connect/src/providers/sendgrid/tools",
-   "title": "`packages/connect/src/providers/sendgrid/tools/` is wide: it holds 53 files and directories, more than 40",
-   "at": "packages/connect/src/providers/sendgrid/tools/activate-template-version.ts",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "packages/connect/src/providers/sharepoint-online/tools",
-   "title": "`packages/connect/src/providers/sharepoint-online/tools/` is wide: it holds 53 files and directories, more than 40",
-   "at": "packages/connect/src/providers/sharepoint-online/tools/add-content-type-to-list.ts",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "packages/connect/src/providers/slack/tools",
-   "title": "`packages/connect/src/providers/slack/tools/` is wide: it holds 52 files and directories, more than 40",
-   "at": "packages/connect/src/providers/slack/tools/add-reaction.ts",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "packages/connect/src/providers/stripe/tools",
-   "title": "`packages/connect/src/providers/stripe/tools/` is wide: it holds 63 files and directories, more than 40",
-   "at": "packages/connect/src/providers/stripe/tools/cancel-payment-intent.ts",
    "notes": [],
    "body": [],
    "status": "new"

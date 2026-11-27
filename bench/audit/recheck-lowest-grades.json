@@ -1,0 +1,1487 @@
+[
+ {
+  "repo": "teambit/bit",
+  "commit": "2d981984d8c1cca131baca603009c2ee468a887f",
+  "rule": "tangle",
+  "title": "`DependenciesMain` and `UnsetPeerCmd` know each other",
+  "at": "scopes/dependencies/dependencies/dependencies.main.runtime.ts:768",
+  "verdict": "debatable",
+  "reason": "dependencies.main.runtime.ts:768 `new UnsetPeerCmd(depsMain)` sits inside `static provider` and is handed to `cli.register`; dependencies-cmd.ts:561 calls `this.deps.unsetPeer(componentId)` on the injected instance. Both lines are as claimed, but the back import is `import type { DependenciesMain }` (dependencies-cmd.ts:19) and DependenciesMain never calls any member of the command: it only constructs and registers it. Bit's command-registration idiom, one-way in behaviour."
+ },
+ {
+  "repo": "teambit/bit",
+  "commit": "2d981984d8c1cca131baca603009c2ee468a887f",
+  "rule": "tangle",
+  "title": "`WatchCommand` and `WatcherMain` know each other",
+  "at": "scopes/workspace/watcher/watch.cmd.ts:95",
+  "verdict": "debatable",
+  "reason": "watch.cmd.ts:95 `await this.watcher.watch(...)`; watcher.main.runtime.ts:107 `new WatchCommand(logger, watcherMain)` followed by `cli.register(watchCmd)` in `static provider`. watch.cmd.ts:10 imports WatcherMain with `import type`; the Main class only instantiates the command at composition time and never uses it afterwards."
+ },
+ {
+  "repo": "teambit/bit",
+  "commit": "2d981984d8c1cca131baca603009c2ee468a887f",
+  "rule": "tangle",
+  "title": "`MergeBitmapsCmd` and `GitMain` know each other",
+  "at": "scopes/git/git/merge-bitmaps.cmd.ts:24",
+  "verdict": "debatable",
+  "reason": "merge-bitmaps.cmd.ts:24 `this.git.mergeBitmaps(...)`; git.main.runtime.ts:127 `gitCmd.commands = [..., new MergeBitmapsCmd(gitMain)]` inside `static provider`. merge-bitmaps.cmd.ts:3 is `import type { GitMain }`; GitMain's instance methods do not reference the command. Same registration idiom."
+ },
+ {
+  "repo": "teambit/bit",
+  "commit": "2d981984d8c1cca131baca603009c2ee468a887f",
+  "rule": "tangle",
+  "title": "`ScopeUIRoot` and `ScopeMain` know each other",
+  "at": "scopes/scope/scope/scope.ui-root.ts:16",
+  "verdict": "debatable",
+  "reason": "scope.ui-root.ts:16 `return this.scope.name` (also .path, .resolveAspects); scope.main.runtime.ts:1495 `ui.registerUiRoot(new ScopeUIRoot(scope))` in `static provider`. scope.ui-root.ts:5 is `import type { ScopeMain }`; ScopeUIRoot is a thin adapter implementing the UI aspect's UIRoot interface over ScopeMain, and ScopeMain only constructs it once."
+ },
+ {
+  "repo": "teambit/bit",
+  "commit": "2d981984d8c1cca131baca603009c2ee468a887f",
+  "rule": "tangle",
+  "title": "`ShowCmd` and `ComponentMain` know each other",
+  "at": "scopes/component/component/show/show.cmd.ts:40",
+  "verdict": "debatable",
+  "reason": "show.cmd.ts:40 `this.component.getHostIfExist(...)`; component.main.runtime.ts:186 `cli.register(new ShowCmd(componentExtension, logger), ...)` in `static provider`. show.cmd.ts:10 is `import type { ComponentMain }`; ComponentMain only instantiates the command for registration."
+ },
+ {
+  "repo": "teambit/bit",
+  "commit": "2d981984d8c1cca131baca603009c2ee468a887f",
+  "rule": "module-cycle",
+  "title": "2 modules import each other; 1 import goes against the layers",
+  "at": "components/legacy/scope/component-ops/scope-components-importer.ts",
+  "verdict": "true",
+  "reason": "component-ops/scope-components-importer.ts:31 value-imports ObjectFetcher and does `new ObjectFetcher(` at 576/922/1011; objects-fetcher/objects-fetcher.ts:15 value-imports `groupByScopeName` back from scope-components-importer (called at :56) and :20 `MultipleComponentMerger` (`new` at :91). Real two-way runtime cycle between the folders, even between the same two files."
+ },
+ {
+  "repo": "teambit/bit",
+  "commit": "2d981984d8c1cca131baca603009c2ee468a887f",
+  "rule": "module-cycle",
+  "title": "2 modules import each other; 1 import goes against the layers",
+  "at": "scopes/component/graph/ui/component-node/component-node.tsx",
+  "verdict": "true",
+  "reason": "component-node/component-node.tsx:13 imports `ComponentGraphContext` from '../dependencies-graph/' and uses it in `useContext` at :25; dependencies-graph/dependencies-graph.tsx:15 imports `ComponentNode` from '../component-node' and minimap.ts:2 imports colour constants from it. Runtime cycle; the context should live outside dependencies-graph."
+ },
+ {
+  "repo": "teambit/bit",
+  "commit": "2d981984d8c1cca131baca603009c2ee468a887f",
+  "rule": "module-cycle",
+  "title": "2 modules import each other; 5 imports go against the layers",
+  "at": "scopes/scope/objects/objects/scope-index.ts",
+  "verdict": "true",
+  "reason": "objects/scope-index.ts:8-9 value-import ModelComponent, Symlink, Lane (instanceof at 128-147); repository.ts:34 uses `ScopeMeta.fromObject` (189) and `[ModelComponent, Lane]` (488); bit-object-list.ts:3 instanceof checks (19-74); object-list.ts:11 `ExportMetadata.name` (345). Back edge: models/lane.ts:16, version.ts:25, model-component.ts:43 etc. value-import `BitObject, Ref` from '../objects' (base class). All five listed edges are runtime; cycle is real."
+ },
+ {
+  "repo": "teambit/bit",
+  "commit": "2d981984d8c1cca131baca603009c2ee468a887f",
+  "rule": "import-cycle",
+  "title": "3 files import each other",
+  "at": "scopes/dependencies/dependency-resolver/dependencies/component-dependency/component-dependency-factory.ts",
+  "verdict": "true",
+  "reason": "component-dependency-factory.ts:16 value-imports DependencyList and does `new DependencyList(componentDeps)` at :68; dependency-list.ts:11 imports ComponentDependency from './component-dependency' (the index.ts barrel) and uses `instanceof ComponentDependency` at :152; component-dependency/index.ts re-exports ComponentDependencyFactory from './component-dependency-factory'. All three edges are runtime; the loop goes through the barrel (importing './component-dependency/component-dependency' directly would break it)."
+ },
+ {
+  "repo": "teambit/bit",
+  "commit": "2d981984d8c1cca131baca603009c2ee468a887f",
+  "rule": "import-cycle",
+  "title": "3 files import each other",
+  "at": "components/legacy/utils/index.ts",
+  "verdict": "true",
+  "reason": "legacy/utils/index.ts:51 re-exports from './packages'; packages/index.ts re-exports from './resolve-pkg-name-by-path'; resolve-pkg-name-by-path.ts:1 `import { pathNormalizeToLinux } from '..'` (the root barrel, exported at index.ts:67) and calls it at :15. Runtime barrel cycle, trivially fixable by importing the path helper directly."
+ },
+ {
+  "repo": "teambit/bit",
+  "commit": "2d981984d8c1cca131baca603009c2ee468a887f",
+  "rule": "import-cycle",
+  "title": "2 files import each other",
+  "at": "scopes/harmony/host-initializer/host-initializer.main.runtime.ts",
+  "verdict": "true",
+  "reason": "host-initializer.main.runtime.ts:19 value-imports InitCmd (`new InitCmd(hostInitializerMain, logger)` at :562); init-cmd.ts:13 has a VALUE import `import { HostInitializerMain }` and calls statics `HostInitializerMain.hasGitDirectory/runInteractiveMode/setupMcpServer/init/generateInitMessage` (101-211). Unlike the other command files this one is a genuine runtime file cycle."
+ },
+ {
+  "repo": "teambit/bit",
+  "commit": "2d981984d8c1cca131baca603009c2ee468a887f",
+  "rule": "field-leak",
+  "title": "`Publisher.options` is changed outside `Publisher`: 2 files in 1 module",
+  "at": "scopes/pkg/pkg/publisher.ts:36",
+  "verdict": "true",
+  "reason": "publisher.ts:36 `public options: PublisherOptions = {}`, class has methods (publish, publishMultipleCapsules...) reading `this.options.dryRun` at 48/133/172/237. publish.task.ts:26 `this.publisher.options.dryRun = false` and publish-dry-run.task.ts:23 `this.publisher.options.dryRun = true` flip a flag on the single shared Publisher instance from outside before calling it. Strictly it is a write to a property of the object held in the field, not to the field itself, but it is real outside mutation of behaviour-controlling state."
+ },
+ {
+  "repo": "teambit/bit",
+  "commit": "2d981984d8c1cca131baca603009c2ee468a887f",
+  "rule": "field-leak",
+  "title": "`ApplyOverrides.allDependencies` is changed outside `ApplyOverrides`: 1 file in 1 module",
+  "at": "scopes/dependencies/dependencies/dependencies-loader/apply-overrides.ts:49",
+  "verdict": "true",
+  "reason": "apply-overrides.ts:49 declares `allDependencies` on a class with methods (getDependenciesData...). dependencies-loader.ts:41-48 assigns allDependencies, allPackagesDependencies, debugDependenciesData, issues right after `new ApplyOverrides(...)`; :77-82 also assigns workspaceComponentIds and autoDetectOverrides. Required inputs are injected by field assignment between constructor and the single method call: a temporal-coupling smell a maintainer would accept as valid."
+ },
+ {
+  "repo": "teambit/bit",
+  "commit": "2d981984d8c1cca131baca603009c2ee468a887f",
+  "rule": "field-leak",
+  "title": "`StashCmd.commands` is changed outside `StashCmd`: 1 file in 1 module",
+  "at": "scopes/component/stash/stash.cmd.ts:127",
+  "verdict": "debatable",
+  "reason": "stash.cmd.ts:127 `commands: Command[] = []`, StashCmd has `report()`. stash.main.runtime.ts:175 `stashCmd.commands = [new StashSaveCmd(stashMain), ...]` inside `static provider`. Literally a write from another file, but `commands?: Command[]` is a public slot of the CLI `Command` interface (scopes/harmony/cli/command.ts:84) and assigning sub-commands in the provider is the project-wide idiom (18 `X.commands = [` sites, e.g. git.main.runtime.ts:127, dependencies.main.runtime.ts:750)."
+ },
+ {
+  "repo": "teambit/bit",
+  "commit": "2d981984d8c1cca131baca603009c2ee468a887f",
+  "rule": "prop-drilling",
+  "title": "`oldHl` passes through 3 components that never use it",
+  "at": "components/ui/diff-viewer/diff-viewer.tsx:469",
+  "verdict": "true",
+  "reason": "diff-viewer.tsx: DiffViewer computes oldHl at :157 and passes it at :238; DiffBody destructures it (:364) and only forwards it at :469; Row (:337) only forwards at :356/:358; SplitRowView (:610) only forwards at :622-623; SplitCell reads `oldHl?.[item.oldLn - 1]` at :656. Three pure pass-through components, all private to one file."
+ },
+ {
+  "repo": "teambit/bit",
+  "commit": "2d981984d8c1cca131baca603009c2ee468a887f",
+  "rule": "prop-drilling",
+  "title": "`newHl` passes through 3 components that never use it",
+  "at": "components/ui/diff-viewer/diff-viewer.tsx:470",
+  "verdict": "true",
+  "reason": "Same chain as id 15 for the sibling prop: newHl forwarded at diff-viewer.tsx:470 (DiffBody), :356/:358 (Row), :622-623 (SplitRowView), first read at :659 in SplitCell. Factually correct, but it is the same path as id 15 reported a second time."
+ },
+ {
+  "repo": "teambit/bit",
+  "commit": "2d981984d8c1cca131baca603009c2ee468a887f",
+  "rule": "long-file",
+  "title": "`scopes/mcp/cli-mcp-server/cli-mcp-server.main.runtime.ts` is long: it has 1579 lines, more than 1500",
+  "at": "scopes/mcp/cli-mcp-server/cli-mcp-server.main.runtime.ts:1",
+  "verdict": "false",
+  "reason": "cli-mcp-server.main.runtime.ts has 1651 physical lines, 208 blank and 156 comment-only (97 `//`, 59 JSDoc), i.e. about 1287 lines of code, under the 1500 threshold. The reported 1579 is larger than the file's non-blank line count (1443), so blank/comment lines were counted. Hand-written product source, not generated."
+ },
+ {
+  "repo": "teambit/bit",
+  "commit": "2d981984d8c1cca131baca603009c2ee468a887f",
+  "rule": "long-file",
+  "title": "`scopes/component/snapping/snapping.main.runtime.ts` is long: it has 1676 lines, more than 1500",
+  "at": "scopes/component/snapping/snapping.main.runtime.ts:1",
+  "verdict": "false",
+  "reason": "snapping.main.runtime.ts has 1777 physical lines, 109 blank and 205 comment-only (117 `//`, 88 JSDoc), i.e. about 1463 lines of code, just under 1500; the reported 1676 exceeds even the non-blank count (1668). It is a genuinely large hand-written class and sits 37 lines under the limit, so the smell is real but the stated count and the threshold breach are not."
+ },
+ {
+  "repo": "teambit/bit",
+  "commit": "2d981984d8c1cca131baca603009c2ee468a887f",
+  "rule": "wide-directory",
+  "title": "`scopes/typescript/typescript/transformers/` is wide: it holds 45 files and directories, more than 40",
+  "at": "scopes/typescript/typescript/transformers/array-literal-expression.ts",
+  "verdict": "debatable",
+  "reason": "`ls scopes/typescript/typescript/transformers` gives 45 entries: 44 hand-written .ts files plus `utils/`. Count is correct, but the folder is a flat one-file-per-TypeScript-syntax-kind registry of SchemaTransformer implementations (array-type.ts, union-type.ts, type-query.ts, ...) collected in index.ts; its width mirrors the TS AST and sub-foldering would add nothing."
+ },
+ {
+  "repo": "siyuan-note/siyuan",
+  "commit": "c901a60323f3ad22867145f16ace0cface627b5a",
+  "rule": "tangle",
+  "title": "`Inbox` and `Dock` know each other",
+  "at": "app/src/layout/dock/Inbox.ts:106",
+  "verdict": "debatable",
+  "reason": "Inbox.ts:106 calls getDockByType(\"inbox\").toggleModel(...) (tabUtil.ts:257 returns a Dock from window.siyuan.layout), index.ts:932 does `new Inbox(this.app, tab)`. Both directions real, but Inbox does not import Dock: it is the container-creates-panel / panel-asks-container-to-minimise idiom reached through a global lookup."
+ },
+ {
+  "repo": "siyuan-note/siyuan",
+  "commit": "c901a60323f3ad22867145f16ace0cface627b5a",
+  "rule": "tangle",
+  "title": "`Menu` and `Dialog` know each other",
+  "at": "app/src/menus/Menu.ts:750",
+  "verdict": "debatable",
+  "reason": "Menu.ts:749-751 reads `dialog.element` of entries in the global window.siyuan.dialogs (typed Dialog[] in types/index.d.ts:698); dialog/index.ts:30 reads `window.siyuan.menus.menu.element` (Menus.menu: Menu). Neither file imports the other class; each only reads the other's public DOM root from a global registry to compare z-index / trap focus. Literally true, but very weak coupling."
+ },
+ {
+  "repo": "siyuan-note/siyuan",
+  "commit": "c901a60323f3ad22867145f16ace0cface627b5a",
+  "rule": "tangle",
+  "title": "`Outline` and `Protyle` know each other",
+  "at": "app/src/layout/dock/Outline.ts:214",
+  "verdict": "true",
+  "reason": "Outline.ts:213-214 iterates getAllModels().editor and reads `editItem.editor.protyle` (Editor.editor: Protyle, editor/index.ts:15); protyle/index.ts:255-266 iterates getAllModels().outline, reads item.blockId/isPreview and calls item.update(response). Editor core knows the outline dock panel and vice versa."
+ },
+ {
+  "repo": "siyuan-note/siyuan",
+  "commit": "c901a60323f3ad22867145f16ace0cface627b5a",
+  "rule": "tangle",
+  "title": "`FormatPainterController` and `WYSIWYG` know each other",
+  "at": "app/src/protyle/toolbar/FormatPainter.ts:122",
+  "verdict": "debatable",
+  "reason": "FormatPainter.ts:122 reads `protyle.wysiwyg.element` (IProtyle.wysiwyg typed WYSIWYG, types/protyle.d.ts:639) - the only WYSIWYG member it touches; wysiwyg/index.ts:5668 (inside class WYSIWYG, ends at 5712) calls formatPainter.paint(), the singleton exported at FormatPainter.ts:201. Factually correct; the back direction is one read of the editor's DOM root via the IProtyle context object, the usual host/tool shape."
+ },
+ {
+  "repo": "siyuan-note/siyuan",
+  "commit": "c901a60323f3ad22867145f16ace0cface627b5a",
+  "rule": "tangle",
+  "title": "`Layout` and `Wnd` know each other",
+  "at": "app/src/layout/index.ts:83",
+  "verdict": "true",
+  "reason": "layout/Wnd.ts:3 imports Layout as a value and does `new Layout({...})` at 1297, reads this.parent.type at 868 and splices this.parent.children at 1302; layout/index.ts:74-83 addWnd(child: Wnd) reads child.element / item.id of children typed Array<Layout|Wnd>. Real mutual parent/child knowledge (composite tree), plus a file import cycle."
+ },
+ {
+  "repo": "siyuan-note/siyuan",
+  "commit": "c901a60323f3ad22867145f16ace0cface627b5a",
+  "rule": "module-cycle",
+  "title": "66 modules import each other; 1007 imports go against the layers",
+  "at": "app/src/ai/editor.ts",
+  "verdict": "true",
+  "reason": "All 12 listed edges are plain value imports that I read (e.g. ai/editor.ts:26 mountGroupedModelPicker, block/Panel.ts:2 Protyle and :8 openNewWindowById used at 156, block/util.ts:19 openMobileFileById, boot/onGetConfig.ts:26/34/38, card/openCard.ts:13). Back paths exist (config/tabs/ai/aiTab.ts:34,40 -> ai; window/index.ts:14,47 -> block; window/setHeader.ts -> asset). The count of 1007 was not re-derived; the SCC includes the vendored pdf.js folder app/src/asset/pdf."
+ },
+ {
+  "repo": "siyuan-note/siyuan",
+  "commit": "c901a60323f3ad22867145f16ace0cface627b5a",
+  "rule": "module-cycle",
+  "title": "2 modules import each other; 1 import goes against the layers",
+  "at": "app/electron/startup/bootstrap.ts",
+  "verdict": "true",
+  "reason": "electron/startup/bootstrap.ts:39 imports registerDesktopIpc from ../ipc/register; back edges are value imports: ipc/register.ts:13 beginUpdateInstall from ../startup/updateCoordination, ipc/markdownEditors.ts:6, ipc/systemSettings.ts:4-5. Real two-folder cycle (composition root sits in the same folder as helpers that ipc uses)."
+ },
+ {
+  "repo": "siyuan-note/siyuan",
+  "commit": "c901a60323f3ad22867145f16ace0cface627b5a",
+  "rule": "field-leak",
+  "title": "`DocTreeModel.expanded` is changed outside `DocTreeModel`: 1 file in 1 module",
+  "at": "app/src/layout/dock/docTree/DocTreeModel.ts:34",
+  "verdict": "true",
+  "reason": "DocTreeModel (DocTreeModel.ts:31-36) has real methods (setRoots, directory, applyRange, project, invalidate, removeDocuments...). DocTreeController.ts:456 does this.model.expanded.set(key, ...) from another file; :1172 also deletes from it."
+ },
+ {
+  "repo": "siyuan-note/siyuan",
+  "commit": "c901a60323f3ad22867145f16ace0cface627b5a",
+  "rule": "field-leak",
+  "title": "`DocTreeModel.roots` is changed outside `DocTreeModel`: 1 file in 1 module",
+  "at": "app/src/layout/dock/docTree/DocTreeModel.ts:32",
+  "verdict": "true",
+  "reason": "DocTreeController.ts:1174 `this.model.roots = this.model.roots.filter(...)` assigns the field from outside although DocTreeModel has setRoots() (DocTreeModel.ts:38) and removeDocuments()."
+ },
+ {
+  "repo": "siyuan-note/siyuan",
+  "commit": "c901a60323f3ad22867145f16ace0cface627b5a",
+  "rule": "field-leak",
+  "title": "`WYSIWYG.lastHTMLs` is changed outside `WYSIWYG`: 8 files in 5 modules",
+  "at": "app/src/protyle/wysiwyg/index.ts:406",
+  "verdict": "true",
+  "reason": "WYSIWYG.lastHTMLs is a public field (wysiwyg/index.ts:406) of a class with behaviour; all 8 listed lines are writes: reassignments to {} at undo/index.ts:70, util/destroy.ts:67, protyle/index.ts:570 and keyed assignments at input.ts:480, insertHTML.ts:1426, listMindmap/editor.ts:489, remove.ts:983, selection.ts:844."
+ },
+ {
+  "repo": "siyuan-note/siyuan",
+  "commit": "c901a60323f3ad22867145f16ace0cface627b5a",
+  "rule": "long-file",
+  "title": "`app/src/protyle/render/av/action.ts` is long: it has 1694 lines, more than 1500",
+  "at": "app/src/protyle/render/av/action.ts:1",
+  "verdict": "true",
+  "reason": "app/src/protyle/render/av/action.ts: 1727 physical lines, ~1686 non-blank/non-comment; hand-written event-handling logic (e.g. click dispatch around lines 800-812), ~15 top-level functions, not data, generated or test."
+ },
+ {
+  "repo": "siyuan-note/siyuan",
+  "commit": "c901a60323f3ad22867145f16ace0cface627b5a",
+  "rule": "long-file",
+  "title": "`app/src/protyle/wysiwyg/remove.ts` is long: it has 2179 lines, more than 1500",
+  "at": "app/src/protyle/wysiwyg/remove.ts:1",
+  "verdict": "true",
+  "reason": "app/src/protyle/wysiwyg/remove.ts: 2274 physical lines, ~2177 non-blank/non-comment; hand-written deletion logic in ~16 large top-level functions, not data, generated or test."
+ },
+ {
+  "repo": "siyuan-note/siyuan",
+  "commit": "c901a60323f3ad22867145f16ace0cface627b5a",
+  "rule": "wide-directory",
+  "title": "`app/src/layout/dock/` is wide: it holds 42 files and directories, more than 40",
+  "at": "app/src/layout/dock/Backlink.ts",
+  "verdict": "true",
+  "reason": "app/src/layout/dock holds 80 entries; 38 are *.test.ts, leaving 39 source files + 3 subdirectories (agent, docTree, graph) = 42. Hand-written product code; count matches, though it is only 2 over the limit."
+ },
+ {
+  "repo": "eclipse-theia/theia",
+  "commit": "4f8c4094892dabc1530d23ea94eb7b525acfa28a",
+  "rule": "tangle",
+  "title": "`NotebookModelResolverService` and `NotebookModel` know each other",
+  "at": "packages/notebook/src/browser/service/notebook-model-resolver-service.ts:63",
+  "verdict": "debatable",
+  "reason": "notebook-model-resolver-service.ts:22 value-imports NotebookModel and :63 reads existingModel?.viewType; notebook-model.ts:213 calls this.modelResolverService.resolveExistingNotebookData(). Both directions are real at runtime, but notebook-model.ts:36 is `import type` and :51/:98 inject through a dedicated Symbol `NotebookModelResolverServiceProxy`, i.e. the maintainers already inverted this dependency via the DI container; the resolver side is only a property read on a returned model."
+ },
+ {
+  "repo": "eclipse-theia/theia",
+  "commit": "4f8c4094892dabc1530d23ea94eb7b525acfa28a",
+  "rule": "tangle",
+  "title": "`DebugStackFrame` and `DebugThread` know each other",
+  "at": "packages/debug/src/browser/model/debug-stack-frame.tsx:90",
+  "verdict": "debatable",
+  "reason": "debug-stack-frame.tsx:32 imports DebugThread, :44 holds `readonly thread`, :90 reads this.thread.id; debug-thread.tsx:21 imports DebugStackFrame, :70 reads frame?.id, :230 does `new DebugStackFrame(this, ...)`. Factually correct, but it is the parent/child aggregate of the debug model (thread owns frames, frame keeps a back-pointer to its thread), mirroring VS Code's debugModel."
+ },
+ {
+  "repo": "eclipse-theia/theia",
+  "commit": "4f8c4094892dabc1530d23ea94eb7b525acfa28a",
+  "rule": "tangle",
+  "title": "`MergeEditor` and `MergeEditorResultPane` know each other",
+  "at": "packages/scm/src/browser/merge-editor/merge-editor.ts:131",
+  "verdict": "true",
+  "reason": "merge-editor.ts:131-132 injects MergeEditorResultPane and uses it throughout (:167, :182, :387 resultPane.editor.uri, :608); merge-editor-result-pane.ts:59,63,67,68,83 calls this.mergeEditor.model.*, goToNextMergeRange(), activate(), goToFirstMergeRange(). The child pane drives its container's navigation and model directly, a real two-way coupling."
+ },
+ {
+  "repo": "eclipse-theia/theia",
+  "commit": "4f8c4094892dabc1530d23ea94eb7b525acfa28a",
+  "rule": "tangle",
+  "title": "`DebugBreakpoint` and `BreakpointManager` know each other",
+  "at": "packages/debug/src/browser/model/debug-breakpoint.tsx:143",
+  "verdict": "true",
+  "reason": "debug-breakpoint.tsx:25 imports BreakpointManager and :143/:192 read this.breakpoints.breakpointsEnabled; breakpoint-manager.ts:27 value-imports DebugBreakpoint, :148 reads bp.id (on DebugSourceBreakpoint, a subclass, debug-source-breakpoint.tsx:28) and :313/:525/:566 construct the subclasses passing itself in options. Both directions hold at runtime."
+ },
+ {
+  "repo": "eclipse-theia/theia",
+  "commit": "4f8c4094892dabc1530d23ea94eb7b525acfa28a",
+  "rule": "tangle",
+  "title": "`TheiaExplorerView` and `TheiaApp` know each other",
+  "at": "examples/playwright/src/theia-explorer-view.ts:198",
+  "verdict": "false",
+  "reason": "Facts hold (theia-explorer-view.ts:198 this.app.workspace.pathAsPathComponent; theia-app.ts:106 this.openView(TheiaExplorerView)), but the file is in examples/playwright, whose package.json description is 'System tests for Theia': Playwright page objects, i.e. test/example code, not product source."
+ },
+ {
+  "repo": "eclipse-theia/theia",
+  "commit": "4f8c4094892dabc1530d23ea94eb7b525acfa28a",
+  "rule": "module-cycle",
+  "title": "6 modules import each other; 9 imports go against the layers",
+  "at": "packages/plugin-ext/src/main/browser/webview/webview.ts",
+  "verdict": "true",
+  "reason": "All 9 listed edges are runtime: webview.ts:56 + :379 `instanceof PluginViewWidget`; webview-context-keys.ts:20-21 + :60/:67 `instanceof CustomEditorWidget`; hosted-plugin.ts:30/40/41/42/61/62 used at :386 setUpPluginApi(), :112 and :178 @inject(...), :357 getQueryParameters(), :353 getPreferences(), :631 CustomEditorWidget.FACTORY_ID. Path back exists: main/browser/{uri-main.ts:23, terminal-main.ts:31, webviews-main.ts:30, custom-editors/custom-editors-main.ts:25} value-import HostedPluginSupport from hosted/browser; menus/vscode-theia-menu-mappings.ts:36-38 imports view/ and webview/."
+ },
+ {
+  "repo": "eclipse-theia/theia",
+  "commit": "4f8c4094892dabc1530d23ea94eb7b525acfa28a",
+  "rule": "module-cycle",
+  "title": "3 modules import each other; 4 imports go against the layers",
+  "at": "packages/ai-chat-ui/src/browser/chat-tree-view/chat-view-tree-widget.tsx",
+  "verdict": "true",
+  "reason": "chat-view-tree-widget.tsx:71 uses MarkdownRendering.prepareRequestText/useMarkdownRendering at :1098-1099; chat-find-text.ts:17 BLOCKED_RESOURCE_CLASS; chat-find-matcher.ts:24 + :158/:192; chat-find-highlighter.ts:23 + :325-326 CodeWrapperEditors.CLASS/.get. Back edges are runtime too: code-part-renderer.tsx:34 + :140 ChatViewTreeWidget.CONTEXT_MENU, delegation-tool-renderer.tsx:27 + :47 @inject(SubChatWidgetFactory) (a Symbol), and chat-view-tree-widget.tsx:55-57 + :162/:165 @inject(ChatFindWidget/ChatFindHighlighter). (Most other renderer->tree-view imports are only the `ResponseNode` interface and are erased, but the cycle stands without them.)"
+ },
+ {
+  "repo": "eclipse-theia/theia",
+  "commit": "4f8c4094892dabc1530d23ea94eb7b525acfa28a",
+  "rule": "module-cycle",
+  "title": "4 modules import each other; 1 import goes against the layers",
+  "at": "packages/core/src/browser/widgets/widget.ts",
+  "verdict": "true",
+  "reason": "widgets/widget.ts:24 imports KeyCode, KeysOrKeyCodes from keyboard/keys.ts and uses them at runtime (:303 KeysOrKeyCodes.toKeyCodes, :308 KeyCode.createKeyCode). Path back: keyboard/browser-keyboard-frontend-contribution.ts:21 + :43 @inject(QuickInputService) -> quick-input/quick-command-service.ts:25 + :180 codiconArray() from widgets, and :26 + :63 @inject(WindowFocusService) from window; window/secondary-window-service.ts:22 `extends Widget`. The reported 'upward' edge is the most innocent one in the loop (a widget using key codes); the contribution in keyboard/ pulling quick-input is the real offender, but the cycle itself is real."
+ },
+ {
+  "repo": "eclipse-theia/theia",
+  "commit": "4f8c4094892dabc1530d23ea94eb7b525acfa28a",
+  "rule": "import-cycle",
+  "title": "2 files import each other",
+  "at": "packages/core/src/browser/shell/tab-bars.ts",
+  "verdict": "true",
+  "reason": "shell/tab-bars.ts:27 imports TheiaDockPanel, MAIN_AREA_ID, BOTTOM_AREA_ID and uses them at :728 (`area instanceof TheiaDockPanel && area.id === BOTTOM_AREA_ID`); shell/theia-dock-panel.ts:24 imports ToolbarAwareTabBar and uses it at :80 (`tabBar instanceof ToolbarAwareTabBar`). Both edges are runtime."
+ },
+ {
+  "repo": "eclipse-theia/theia",
+  "commit": "4f8c4094892dabc1530d23ea94eb7b525acfa28a",
+  "rule": "import-cycle",
+  "title": "21 files import each other",
+  "at": "packages/core/src/browser/menu/action-menu-node.ts",
+  "verdict": "true",
+  "reason": "browser/menu/action-menu-node.ts:19 value-imports DisposableCollection, isObject, CommandRegistry, Emitter from common/index.ts; common/index.ts:32 `export * from './menu/index.js'`; common/menu/index.ts re-exports '../../browser/menu/action-menu-node.js' and composite-menu-node.js. All three edges exist and are runtime; common/ re-exporting browser/ code through a barrel is a genuine layering inversion that drags 21 files into one loop."
+ },
+ {
+  "repo": "eclipse-theia/theia",
+  "commit": "4f8c4094892dabc1530d23ea94eb7b525acfa28a",
+  "rule": "import-cycle",
+  "title": "3 files import each other",
+  "at": "packages/core/src/common/cancellation.ts",
+  "verdict": "debatable",
+  "reason": "cancellation.ts:21 imports Event, Emitter from event.ts (runtime: :49 Event.None, :96 new Emitter); event.ts:442 imports CancellationToken from cancellation.ts (runtime: :412/:451 CancellationToken.None); disposable.ts:17 imports Emitter (:81 new Emitter) and event.ts:19 imports DisposableCollection (:116). Factually correct, but this is the Event/Disposable/CancellationToken primitive trio ported from VS Code (cancellation.ts:17-18 carries the Microsoft copyright header); the mid-file import at event.ts:442 shows the authors ordered it deliberately."
+ },
+ {
+  "repo": "eclipse-theia/theia",
+  "commit": "4f8c4094892dabc1530d23ea94eb7b525acfa28a",
+  "rule": "field-leak",
+  "title": "`PluginTerminalRegistry.startCallback` is changed outside `PluginTerminalRegistry`: 1 file in 1 module",
+  "at": "packages/plugin-ext/src/main/browser/plugin-terminal-registry.ts:23",
+  "verdict": "false",
+  "reason": "plugin-terminal-registry.ts:23 `startCallback: (id, options) => Promise<string>` is a callback slot and the class's only method `start()` (:25-27) just invokes it; terminal-main.ts:78 `this.pluginTerminalRegistry.startCallback = (id, options) => this.startProfile(id, options)` registers a handler. That is a handler-slot assignment (excluded by the rule), on a class with no real behaviour of its own."
+ },
+ {
+  "repo": "eclipse-theia/theia",
+  "commit": "4f8c4094892dabc1530d23ea94eb7b525acfa28a",
+  "rule": "field-leak",
+  "title": "`ElectronMainMenuFactory.titleBarStyle` is changed outside `ElectronMainMenuFactory`: 1 file in 1 module",
+  "at": "packages/core/src/electron-browser/menu/electron-main-menu-factory.ts:98",
+  "verdict": "true",
+  "reason": "electron-main-menu-factory.ts:98 declares public `titleBarStyle?: string`, read at :150 inside the factory's own menu-building logic; electron-menu-contribution.ts:161 writes `this.factory.titleBarStyle = style`. A plain state field of a class with methods is written from another file; the doc comment at :94-97 even states it is set by ElectronMenuContribution, so it is intentional but still an unencapsulated write."
+ },
+ {
+  "repo": "eclipse-theia/theia",
+  "commit": "4f8c4094892dabc1530d23ea94eb7b525acfa28a",
+  "rule": "field-leak",
+  "title": "`RemoteDockerContainerConnection.localPort` is changed outside `RemoteDockerContainerConnection`: 1 file in 1 module",
+  "at": "packages/dev-container/src/electron-node/remote-docker-container-connection.ts:44",
+  "verdict": "true",
+  "reason": "remote-docker-container-connection.ts:44 `localPort: number` and :50 `remoteSetupResult!: RemoteSetupResult` (definite-assignment `!`, read in forwardOut at :107-108); the class has real methods (forwardOut :106, exec :125, execPartial :151, copy :221, dispose :251). remote-container-connection-provider.ts:430 `remote.localPort = localPort` and :409 `remote.remoteSetupResult = result` complete the object's initialisation from outside the class."
+ },
+ {
+  "repo": "eclipse-theia/theia",
+  "commit": "4f8c4094892dabc1530d23ea94eb7b525acfa28a",
+  "rule": "prop-drilling",
+  "title": "`openerService` passes through 3 components that never use it",
+  "at": "packages/ai-chat-ui/src/browser/chat-response-renderer/toolcall-part-renderer.tsx:296",
+  "verdict": "true",
+  "reason": "toolcall-part-renderer.tsx:200 ToolCallContent destructures openerService and its only use is :296 passing it to <ToolConfirmation>; tool-confirmation.tsx:507 ToolConfirmation destructures it and only uses it at :630 <ToolArgsDisplay openerService=...>; :652 ToolArgsDisplay only forwards it at :667 to <MarkdownRender>, which finally uses it (markdown-part-renderer.tsx:50-51 useMarkdownRendering(text, openerService)). Three pure pass-through hops."
+ },
+ {
+  "repo": "eclipse-theia/theia",
+  "commit": "4f8c4094892dabc1530d23ea94eb7b525acfa28a",
+  "rule": "wide-injection",
+  "title": "`EmbeddedCodeEditor` depends on 14 collaborators, more than 9",
+  "at": "packages/monaco/src/browser/monaco-editor.ts:826",
+  "verdict": "debatable",
+  "reason": "monaco-editor.ts:826-845: constructor has 12 @I*Service-decorated params plus `parentEditor: ICodeEditor`; the linter's 14 also counts `options: Readonly<IStandaloneEditorConstructionOptions>`, a plain config object (domElement is correctly skipped). Still >9, but the class is 'adapted from' VS Code's embeddedCodeEditorWidget.ts (comment at :822-823) and every service is forwarded verbatim to super() of Monaco's StandaloneCodeEditor (:846-859); the signature is dictated by third-party Monaco, Theia cannot narrow it."
+ },
+ {
+  "repo": "eclipse-theia/theia",
+  "commit": "4f8c4094892dabc1530d23ea94eb7b525acfa28a",
+  "rule": "long-file",
+  "title": "`packages/core/src/browser/view-container.ts` is long: it has 1544 lines, more than 1500",
+  "at": "packages/core/src/browser/view-container.ts:1",
+  "verdict": "false",
+  "reason": "view-container.ts has 1705 physical lines, of which 194 are blank and 109 are comment lines; stripping comments and blanks leaves 1402 code lines, under the 1500 threshold. The reported 1544 exceeds even the non-blank line count minus comments, so the count is wrong by the rule's own definition. (File is hand-written product source with 4 classes.)"
+ },
+ {
+  "repo": "eclipse-theia/theia",
+  "commit": "4f8c4094892dabc1530d23ea94eb7b525acfa28a",
+  "rule": "long-file",
+  "title": "`packages/core/src/browser/shell/application-shell.ts` is long: it has 2199 lines, more than 1500",
+  "at": "packages/core/src/browser/shell/application-shell.ts:1",
+  "verdict": "true",
+  "reason": "shell/application-shell.ts is hand-written product source (TypeFox copyright, ApplicationShell class): 2452 physical lines, 198 blank, ~425 comment lines, leaving 1829 code lines, above 1500. The reported 2199 is overstated (it matches total minus blanks minus `//` lines, i.e. JSDoc block comments were counted as code), but the verdict holds."
+ },
+ {
+  "repo": "eclipse-theia/theia",
+  "commit": "4f8c4094892dabc1530d23ea94eb7b525acfa28a",
+  "rule": "wide-directory",
+  "title": "`packages/plugin-ext/src/main/browser/` is wide: it holds 67 files and directories, more than 40",
+  "at": "packages/plugin-ext/src/main/browser/authentication-main.ts",
+  "verdict": "true",
+  "reason": "packages/plugin-ext/src/main/browser/ lists 78 entries: 56 non-spec .ts/.tsx files, 8 *.spec.ts and 14 subdirectories (comments, custom-editors, debug, menus, notebooks, view, webview, ...); 67 matches entries minus specs and minus the css-only `style` dir and similar. Hand-written, not generated. Note it is one *-main.ts per plugin-API namespace, mirroring VS Code's mainThread* layout, so a maintainer may consider the flat layout deliberate."
+ },
+ {
+  "repo": "QwenLM/qwen-code",
+  "commit": "e00cf68b5f237da6cfa5c0f541fac845a160b60b",
+  "rule": "tangle",
+  "title": "`AskUserAsyncTool` and `Config` know each other",
+  "at": "packages/harness/core/src/tools/ask-user-async.ts:98",
+  "verdict": "debatable",
+  "reason": "Factually correct: packages/harness/core/src/tools/ask-user-async.ts:10 imports Config type-only but :98 calls this.config.isAsyncUserInteractionEnabled(); config.ts:162 imports the class and :7099 does registry.registerTool(new AskUserAsyncTool(this)). This is the gemini-cli 'Config as composition root / service locator handed to every tool' idiom, repeated for every tool; file also sits in the synced packages/harness mirror."
+ },
+ {
+  "repo": "QwenLM/qwen-code",
+  "commit": "e00cf68b5f237da6cfa5c0f541fac845a160b60b",
+  "rule": "tangle",
+  "title": "`ExtensionManager` and `Config` know each other",
+  "at": "packages/core/src/extension/extensionManager.ts:608",
+  "verdict": "true",
+  "reason": "packages/core/src/extension/extensionManager.ts:11 value-imports Config and :608 does `new Config({telemetry...})`; packages/core/src/config/config.ts:4090 does `new ExtensionManager({...})`. Both directions construct the other class at runtime in hand-written product source."
+ },
+ {
+  "repo": "QwenLM/qwen-code",
+  "commit": "e00cf68b5f237da6cfa5c0f541fac845a160b60b",
+  "rule": "tangle",
+  "title": "`ManagedAppendChannelLease` and `WriterCoordinator` know each other",
+  "at": "packages/harness/core/src/sessions/infra/writer/managed-append-channel-lease.ts:58",
+  "verdict": "debatable",
+  "reason": "Factually correct: managed-append-channel-lease.ts:10 imports WriterCoordinator type-only but :58 calls this.coordinator.release(...); writer-coordinator.ts:12 value-imports the lease and :56 returns `new ManagedAppendChannelLease(this, ...)`. This is the owner/lease-handle (RAII) idiom: a handle that releases itself back to its issuer, same folder, by design. In synced harness mirror."
+ },
+ {
+  "repo": "QwenLM/qwen-code",
+  "commit": "e00cf68b5f237da6cfa5c0f541fac845a160b60b",
+  "rule": "tangle",
+  "title": "`DaemonAuthFlow` and `DaemonClient` know each other",
+  "at": "packages/sdk-typescript/src/daemon/DaemonAuthFlow.ts:110",
+  "verdict": "debatable",
+  "reason": "Factually correct: DaemonAuthFlow.ts:7 imports DaemonClient type-only, :104 takes it in the constructor and :110 calls this.client.startDeviceFlow(); DaemonClient.ts:21 value-imports and :1131 lazily does `new DaemonAuthFlow(this)` in the `auth` getter. Standard SDK sub-API facade (client.auth.*) built over the client's own low-level methods, an accepted idiom."
+ },
+ {
+  "repo": "QwenLM/qwen-code",
+  "commit": "e00cf68b5f237da6cfa5c0f541fac845a160b60b",
+  "rule": "tangle",
+  "title": "`EditTool` and `Config` know each other",
+  "at": "packages/harness/core/src/tools/edit.ts:1335",
+  "verdict": "debatable",
+  "reason": "Factually correct: packages/harness/core/src/tools/edit.ts:50 imports Config type-only but :1335 (and :631, :932, :973...) call this.config.getFileSystemService()/validateSettingsContent(); config.ts:138 imports and :7041 does registry.registerTool(new EditTool(this)). Same Config-registers-tools-and-passes-itself idiom as id 1; in synced harness mirror."
+ },
+ {
+  "repo": "QwenLM/qwen-code",
+  "commit": "e00cf68b5f237da6cfa5c0f541fac845a160b60b",
+  "rule": "module-cycle",
+  "title": "3 modules import each other; 2 imports go against the layers",
+  "at": "packages/harness/core/src/sessions/domain/impl/manager/standard-session-manager.ts",
+  "verdict": "true",
+  "reason": "standard-session-manager.ts:19 value-imports buildSession from factory/session-factory.js; session-impl.ts:10 value-imports groupMessagesIntoTurns from factory/turn-factory.js; back edges: factory/session-factory.ts:19 imports SessionImpl, factory/session-manager-factory.ts:9 imports StandardSessionManager. Real runtime cycle between domain/impl and factory (in synced harness mirror)."
+ },
+ {
+  "repo": "QwenLM/qwen-code",
+  "commit": "e00cf68b5f237da6cfa5c0f541fac845a160b60b",
+  "rule": "module-cycle",
+  "title": "35 modules import each other; 79 imports go against the layers",
+  "at": "packages/cli/src/config/hook-approvals.ts",
+  "verdict": "true",
+  "reason": "All 12 listed edges are value imports: hook-approvals.ts:20-26 (clipToWidth... from ui/utils/textUtils), config/config.ts:7,8,69-72 (registerTopLevelCommands, readSshWorkspace, AGENT_*_SOURCE_TYPE consts), review-worktree-lease.ts:27-33, exportCommand.ts:22, DialogManager.tsx:24, useKeypress.ts:10, useMcpApproval.ts:15 (McpApprovalChoice is an enum, MCPServerApprovalDialog.tsx:15), use-project-hooks-approval.ts:18 (enum), useStatusLine.ts:12, useBackgroundTaskView.ts:38. Back paths exist (serve/hosted-*.ts import loadCliConfig from config/config.js; components/mcp/MCPServerApprovalDialog.tsx:12 imports hooks/useKeypress)."
+ },
+ {
+  "repo": "QwenLM/qwen-code",
+  "commit": "e00cf68b5f237da6cfa5c0f541fac845a160b60b",
+  "rule": "module-cycle",
+  "title": "93 modules import each other; 335 imports go against the layers",
+  "at": "packages/harness/core/src/agents/run-subagent.ts",
+  "verdict": "true",
+  "reason": "All 12 listed edges are runtime imports: run-subagent.ts:27 (CompressionPipeline), :54; restore-context-helpers.ts:9-12 (HookEventName value); get-attachments.ts:22, :104-107; command-attachments.ts:11-12; codemode/contracts.ts:13; codemode/scope.ts:55; config/worktreeRuntime.ts:16; config/config.ts:14, :33, :44. config.ts importing tools/providers/plugins while those import config makes the 93-folder knot real. Whole tree is the synced packages/harness mirror."
+ },
+ {
+  "repo": "QwenLM/qwen-code",
+  "commit": "e00cf68b5f237da6cfa5c0f541fac845a160b60b",
+  "rule": "import-cycle",
+  "title": "2 files import each other",
+  "at": "packages/core/src/telemetry/config.ts",
+  "verdict": "true",
+  "reason": "packages/core/src/telemetry/config.ts:13-18 value-imports DEFAULT_SENSITIVE_SPAN_ATTRIBUTE_MAX_LENGTH, TelemetryTarget, isValidSensitiveSpanAttributeMaxLength from './index.js'; telemetry/index.ts:28-34 re-exports resolveTelemetrySettings etc. from './config.js'. A module importing its own barrel: real runtime cycle."
+ },
+ {
+  "repo": "QwenLM/qwen-code",
+  "commit": "e00cf68b5f237da6cfa5c0f541fac845a160b60b",
+  "rule": "import-cycle",
+  "title": "2 files import each other",
+  "at": "packages/core/src/qwen/qwenOAuth2.ts",
+  "verdict": "true",
+  "reason": "packages/core/src/qwen/qwenOAuth2.ts:19-23 value-imports SharedTokenManager, TokenManagerError, TokenError; sharedTokenManager.ts:12-18 value-imports isErrorResponse and CredentialsClearRequiredError from './qwenOAuth2.js' (line 11 is type-only, but 12-18 is not)."
+ },
+ {
+  "repo": "QwenLM/qwen-code",
+  "commit": "e00cf68b5f237da6cfa5c0f541fac845a160b60b",
+  "rule": "import-cycle",
+  "title": "2 files import each other",
+  "at": "packages/vscode-ide-companion/src/diff-manager.ts",
+  "verdict": "true",
+  "reason": "packages/vscode-ide-companion/src/diff-manager.ts:14 imports the const DIFF_SCHEME from './extension.js' (defined extension.ts:32); extension.ts:10 value-imports DiffContentProvider and DiffManager from './diff-manager.js'. Real, trivially fixable (move the constant)."
+ },
+ {
+  "repo": "QwenLM/qwen-code",
+  "commit": "e00cf68b5f237da6cfa5c0f541fac845a160b60b",
+  "rule": "field-leak",
+  "title": "`MessageImpl.origin` is changed outside `MessageImpl`: 1 file in 1 module",
+  "at": "packages/harness/core/src/sessions/domain/impl/message/message-impl.ts:35",
+  "verdict": "debatable",
+  "reason": "Factually correct: sessions/factory/message-factory.ts:34 does `message.origin = stamp.origin` on a MessageImpl created at :18. But MessageImpl's only methods are trivial getters and its doc comment (message-impl.ts:13-15) says fields are deliberately public so the factory populates a fresh instance: builder-initialises-new-object idiom, never mutated after being returned as the Message interface. In synced harness mirror."
+ },
+ {
+  "repo": "QwenLM/qwen-code",
+  "commit": "e00cf68b5f237da6cfa5c0f541fac845a160b60b",
+  "rule": "field-leak",
+  "title": "`EditedTextFileAttachment.snippet` is changed outside `EditedTextFileAttachment`: 1 file in 1 module",
+  "at": "packages/harness/core/src/attachments/models/file-attachments.ts:299",
+  "verdict": "true",
+  "reason": "attachments/generators/file-generators.ts:684 `attachment.snippet = clipped.content` (and :681-682 sets truncationReason) on an already-constructed EditedTextFileAttachment (file-attachments.ts:295), a class with real behaviour (restoreAttachmentContext, toUserMessages reading snippet). Genuine post-construction mutation from another folder. In synced harness mirror."
+ },
+ {
+  "repo": "QwenLM/qwen-code",
+  "commit": "e00cf68b5f237da6cfa5c0f541fac845a160b60b",
+  "rule": "field-leak",
+  "title": "`MessageImpl.parent` is changed outside `MessageImpl`: 1 file in 1 module",
+  "at": "packages/harness/core/src/sessions/domain/impl/message/message-impl.ts:21",
+  "verdict": "debatable",
+  "reason": "Same class, same single write site as id 12: message-factory.ts:22 `message.parent = stamp.parent ?? null` inside buildMessage right after `new MessageImpl()`. Factually a write, by-design factory initialisation; duplicate report of id 12 (the full result has 16 separate MessageImpl.<field> findings for this one function)."
+ },
+ {
+  "repo": "QwenLM/qwen-code",
+  "commit": "e00cf68b5f237da6cfa5c0f541fac845a160b60b",
+  "rule": "prop-drilling",
+  "title": "`onClose` passes through 3 components that never use it",
+  "at": "packages/harness/cli/src/changelog/releaseNotesDialog.tsx:180",
+  "verdict": "debatable",
+  "reason": "Factually correct: releaseNotesDialog.tsx:176-181 ConnectedReleaseNotesDialog only forwards onClose, ReleaseNotesDialog forwards it at :143 and :160 without calling it, BaseTabDialog.tsx:201/:224 forwards it to BaseTabDialogInner which uses it (:329-331). But two of the three hops are wrapper idioms: a store-connected container and a provider shell (BaseTabDialog = <HintRegistryProvider><BaseTabDialogInner {...all props}/>), i.e. the dialog's own public callback API, not app state drilled through unrelated layers. In synced harness mirror."
+ },
+ {
+  "repo": "QwenLM/qwen-code",
+  "commit": "e00cf68b5f237da6cfa5c0f541fac845a160b60b",
+  "rule": "prop-drilling",
+  "title": "`availableTerminalHeight` passes through 3 components that never use it",
+  "at": "packages/cli/src/ui/components/HistoryItemDisplay.tsx:223",
+  "verdict": "debatable",
+  "reason": "Factually correct: HistoryItemDisplay.tsx:223 ClickableThinkMessage forwards availableTerminalHeight, ConversationMessages.tsx:444 ThinkMessage forwards it, :384 ThinkBody forwards it to MarkdownDisplay; none read it. But these are a click-decorator, a header+body split and a private ErrorBoundary helper around one leaf renderer; layout constraints flowing down a 3-deep presentational stack is ordinary Ink composition."
+ },
+ {
+  "repo": "QwenLM/qwen-code",
+  "commit": "e00cf68b5f237da6cfa5c0f541fac845a160b60b",
+  "rule": "prop-drilling",
+  "title": "`text` passes through 3 components that never use it",
+  "at": "packages/cli/src/ui/components/HistoryItemDisplay.tsx:220",
+  "verdict": "debatable",
+  "reason": "Same chain as id 16 for `text` (HistoryItemDisplay.tsx:220, ConversationMessages.tsx:441, :382): factually nobody but MarkdownDisplay reads it. But `text` is the component's own content — the primary input of a ThinkMessage — passed through its decorators; calling a component's main content prop 'drilled' is a stretch, and it is the same structure counted a second time."
+ },
+ {
+  "repo": "QwenLM/qwen-code",
+  "commit": "e00cf68b5f237da6cfa5c0f541fac845a160b60b",
+  "rule": "shallow-module",
+  "title": "`packages/vscode-ide-companion/src/webview/providers/MessageHandler.ts` has 5 functions that only pass their arguments on",
+  "at": "packages/vscode-ide-companion/src/webview/providers/MessageHandler.ts:37",
+  "verdict": "true",
+  "reason": "packages/vscode-ide-companion/src/webview/providers/MessageHandler.ts: route (:37), setCurrentConversationId (:44), setSubscriptionAuthHandler (:58), setAuthInteractiveHandler (:64), appendStreamContent (:76), plus getCurrentConversationId and setupFileWatchers, each a single `this.router.x(args)` call. The class comment itself calls it a 'lightweight wrapper' kept for interface compatibility; it adds nothing over MessageRouter."
+ },
+ {
+  "repo": "QwenLM/qwen-code",
+  "commit": "e00cf68b5f237da6cfa5c0f541fac845a160b60b",
+  "rule": "shallow-module",
+  "title": "`packages/harness/core/src/tools/filesystem-permissions/filesystem.ts` has 3 functions that only pass their arguments on",
+  "at": "packages/harness/core/src/tools/filesystem-permissions/filesystem.ts:318",
+  "verdict": "false",
+  "reason": "filesystem.ts:501-507 isInternalPath and :515-520 isPlanFile are not pure pass-throughs: each adds a defaulted third/second parameter `internalPaths = qwenInternalPathDeps.resolve({cwd})` and so injects a dependency the callee requires. Only :318 hasSuspiciousWindowsPathPattern is a pure forward, and it is a documented @deprecated public-API alias. Fewer than 3 qualifying functions; also in synced harness mirror."
+ },
+ {
+  "repo": "QwenLM/qwen-code",
+  "commit": "e00cf68b5f237da6cfa5c0f541fac845a160b60b",
+  "rule": "long-file",
+  "title": "`packages/cli/src/serve/create-sub-session.ts` is long: it has 2224 lines, more than 1500",
+  "at": "packages/cli/src/serve/create-sub-session.ts:1",
+  "verdict": "true",
+  "reason": "packages/cli/src/serve/create-sub-session.ts is 2476 physical lines, ~2084 non-blank non-comment; hand-written TypeScript logic (18 top-level functions/classes), no generated header, not a test or data table."
+ },
+ {
+  "repo": "QwenLM/qwen-code",
+  "commit": "e00cf68b5f237da6cfa5c0f541fac845a160b60b",
+  "rule": "long-file",
+  "title": "`packages/cli/src/serve/hosted-child-agent-session.ts` is long: it has 1902 lines, more than 1500",
+  "at": "packages/cli/src/serve/hosted-child-agent-session.ts:1",
+  "verdict": "true",
+  "reason": "packages/cli/src/serve/hosted-child-agent-session.ts is 2044 physical lines, ~1676 non-blank non-comment; hand-written session logic (imports at :7-9, 14 top-level functions/classes), not generated, not test."
+ },
+ {
+  "repo": "QwenLM/qwen-code",
+  "commit": "e00cf68b5f237da6cfa5c0f541fac845a160b60b",
+  "rule": "wide-directory",
+  "title": "`packages/web-shell/client/hooks/` is wide: it holds 48 files and directories, more than 40",
+  "at": "packages/web-shell/client/hooks/composer-draft-attachments.ts",
+  "verdict": "true",
+  "reason": "packages/web-shell/client/hooks/ holds 94 files: 48 non-test sources (matches the reported 48, so tests are correctly excluded) and 46 tests, no subdirectories. Hand-written hooks of unrelated concerns (composer drafts, approvals, MCP app messages, uploads, navigation) in one flat folder; a flat hooks/ dir is a common React convention, so mild."
+ },
+ {
+  "repo": "OrchestratorInc/agent-orchestrator",
+  "commit": "4ff60101970ff40f92f006687d4ffe64b6b792ef",
+  "rule": "module-cycle",
+  "title": "2 modules import each other; 1 import goes against the layers",
+  "at": "frontend/src/docs/src/lib/layout.shared.tsx",
+  "verdict": "true",
+  "reason": "frontend/src/docs/src/lib/layout.shared.tsx:4 value-imports LanguageSelect/LanguageSelectText from @/components/language-select and uses them at :29; back edge components/docs-layout.tsx:9 value-imports baseOptions from @/lib/layout.shared (called at :52). Real two-folder runtime cycle (small: one JSX options file sitting in lib)."
+ },
+ {
+  "repo": "OrchestratorInc/agent-orchestrator",
+  "commit": "4ff60101970ff40f92f006687d4ffe64b6b792ef",
+  "rule": "module-cycle",
+  "title": "5 modules import each other; 16 imports go against the layers",
+  "at": "packages/mobile/lib/session/TerminalSessionScreen.tsx",
+  "verdict": "true",
+  "reason": "All 12 listed edges are value imports (e.g. session/TerminalSessionScreen.tsx:14 filesRoute, :29 closeShellTerminal; cloud/NewProjectForm.tsx:27 PlacementPicker used at :104; files/useFilesBackend.ts:2-3 useCloud/isCloudHost; session/interfaceTransitionBackend.ts:2-9 four runtime functions from chat/api). Return paths exist: chat/ChatComposer.tsx:21 -> session/keyboardInset, files/components.tsx:14-17 -> chat, cloud/CloudSessionScreen.tsx:22-26 -> files, localProject/useGitHubRepositories.ts:2-4 -> cloud."
+ },
+ {
+  "repo": "OrchestratorInc/agent-orchestrator",
+  "commit": "4ff60101970ff40f92f006687d4ffe64b6b792ef",
+  "rule": "module-cycle",
+  "title": "12 modules import each other; 133 imports go against the layers",
+  "at": "frontend/src/renderer/components/settings/AgentModelCombobox.tsx",
+  "verdict": "true",
+  "reason": "All 12 listed edges are runtime: settings/AgentModelCombobox.tsx:12 ToggleRow from chat/AgentSwitchPicker; ui/tooltip.tsx:5 useKeybindingsStore; stores/orchestrator-reply-store.ts:3-4 functions from components/chat; hooks/useFileAnnotation.ts:7 fileAnnotationKey (value, alongside inline types) from components/WorkspaceDiffView; lib/command-palette-icons.ts:1 OrchestratorIcon. lib also value-imports hooks/stores (lib/cloud-orchestrator.ts:2,6,7; lib/cloud-terminal-mux.ts:31), so the tangle is real."
+ },
+ {
+  "repo": "OrchestratorInc/agent-orchestrator",
+  "commit": "4ff60101970ff40f92f006687d4ffe64b6b792ef",
+  "rule": "import-cycle",
+  "title": "3 files import each other",
+  "at": "frontend/src/renderer/hooks/useCanResumeAgent.ts",
+  "verdict": "true",
+  "reason": "hooks/useCanResumeAgent.ts:1-5 value-imports interfaceTransitionIsActive/useSessionInterfaceTransitionStatus (used :79); useSessionInterfaceTransition.ts:14 imports conversationQueryKey (used :542); useConversation.ts:37 imports resumeAgentError/resumeOpenElsewhere (used :1267, :1757). All three edges runtime."
+ },
+ {
+  "repo": "OrchestratorInc/agent-orchestrator",
+  "commit": "4ff60101970ff40f92f006687d4ffe64b6b792ef",
+  "rule": "import-cycle",
+  "title": "2 files import each other",
+  "at": "frontend/src/main/cloud-auth-local.ts",
+  "verdict": "true",
+  "reason": "frontend/src/main/cloud-auth-local.ts:19-26 value-imports invalidateAuthOperations, isLocalSession, publicAccount, withAuthMutation, writeAuthStore from ./cloud-auth; cloud-auth.ts:20 imports revokeLocalSession (called :1058). The authors acknowledge the cycle in a comment at cloud-auth.ts:15-18 (it previously made the bundler panic), so it is real and known."
+ },
+ {
+  "repo": "OrchestratorInc/agent-orchestrator",
+  "commit": "4ff60101970ff40f92f006687d4ffe64b6b792ef",
+  "rule": "import-cycle",
+  "title": "2 files import each other",
+  "at": "packages/mobile/lib/agentsView.ts",
+  "verdict": "true",
+  "reason": "packages/mobile/lib/agentsView.ts:10 imports compareArchived (used :262); archive/archiveOrder.ts:1 imports eventAtOf from ../agentsView (used :69). Both runtime function imports."
+ },
+ {
+  "repo": "OrchestratorInc/agent-orchestrator",
+  "commit": "4ff60101970ff40f92f006687d4ffe64b6b792ef",
+  "rule": "prop-drilling",
+  "title": "`disabled` passes through 3 components that never use it",
+  "at": "frontend/src/renderer/components/chat/TurnSettingsBar.tsx:969",
+  "verdict": "debatable",
+  "reason": "TurnSettingsBar.tsx: ClubbedConfigPicker (913) only writes disabled={disabled} at :960/:969/:981 and on OptionMenuTrigger directly; ConfigOptionPicker (1239) only at :1268; Picker (1616) only at :1650 onto OptionMenuTrigger. Literally correct, but this is the standard `disabled` attribute of a control: Picker is a generic menu-button whose own API includes disabled, ConfigOptionPicker is a thin specialisation of it; forwarding disabled to the wrapped button is the accepted idiom, not ownership drilling."
+ },
+ {
+  "repo": "OrchestratorInc/agent-orchestrator",
+  "commit": "4ff60101970ff40f92f006687d4ffe64b6b792ef",
+  "rule": "prop-drilling",
+  "title": "`activateBranchPending` passes through 5 components that never use it",
+  "at": "frontend/src/renderer/components/chat/ChatWorkspace.tsx:2404",
+  "verdict": "true",
+  "reason": "chat/ChatWorkspace.tsx: activateBranchPending appears in ChatWorkspaceContent only at :976 (destructure) and :2404; Timeline :3441/:5897; TurnGroup :6269/:6487; TimelineItem :6741/:6845; chat/ChatTimelineItems.tsx HumanMessage :1192 and :1374 (pending={activateBranchPending} on ConversationBranchNavigator). Five pure pass-throughs, none reads it."
+ },
+ {
+  "repo": "OrchestratorInc/agent-orchestrator",
+  "commit": "4ff60101970ff40f92f006687d4ffe64b6b792ef",
+  "rule": "prop-drilling",
+  "title": "`onOpenFiles` passes through 3 components that never use it",
+  "at": "frontend/src/renderer/components/SessionInspector.tsx:639",
+  "verdict": "false",
+  "reason": "SessionInspector.tsx SummaryView (470) only forwards at :591/:639, but ClassicSessionBranchSummary.tsx:179,190 binds onOpenFiles as the click handler of its two status rows (onClick={onOpenFiles}), and GitStatusRow :236 puts onClick on Pressable, which is a bare <button> wrapper (components/ui/pressable.tsx:18-28). Binding a callback to a button is the use; the 3-hop count is reached only by treating a renamed onClick on a design-system button primitive as two more pass-throughs. Real pass-through depth is 1."
+ },
+ {
+  "repo": "OrchestratorInc/agent-orchestrator",
+  "commit": "4ff60101970ff40f92f006687d4ffe64b6b792ef",
+  "rule": "long-file",
+  "title": "`packages/cloud-client/src/client.ts` is long: it has 1574 lines, more than 1500",
+  "at": "packages/cloud-client/src/client.ts:1",
+  "verdict": "false",
+  "reason": "packages/cloud-client/src/client.ts has 1614 lines: 133 blank, 40 comment, 1442 code, i.e. under the 1500 limit. Re-running the linter's own counting loop (src/model.ts:289-297, raw ts scanner per statement) gives 1574 and shows it counted 97 blank and 35 comment lines; the file has 74 backticks, and a context-free scanner mis-tokenises template literals with ${} so later text (blank/comment lines included) is swallowed as one multi-line template token."
+ },
+ {
+  "repo": "OrchestratorInc/agent-orchestrator",
+  "commit": "4ff60101970ff40f92f006687d4ffe64b6b792ef",
+  "rule": "long-file",
+  "title": "`frontend/src/renderer/components/CommandPalette.tsx` is long: it has 1532 lines, more than 1500",
+  "at": "frontend/src/renderer/components/CommandPalette.tsx:1",
+  "verdict": "true",
+  "reason": "frontend/src/renderer/components/CommandPalette.tsx: 1765 lines, 56 blank, ~191 comment, ~1520 code lines by independent count (linter says 1532; its scanner counted 11 comment lines). Hand-written component, not data or test; over 1500 but only by about 1%."
+ },
+ {
+  "repo": "OrchestratorInc/agent-orchestrator",
+  "commit": "4ff60101970ff40f92f006687d4ffe64b6b792ef",
+  "rule": "wide-directory",
+  "title": "`packages/mobile/lib/cloud/` is wide: it holds 55 files and directories, more than 40",
+  "at": "packages/mobile/lib/cloud/CloudPlanSheet.tsx",
+  "verdict": "true",
+  "reason": "packages/mobile/lib/cloud holds 91 entries, 36 of them *.test.ts(x); 91-36 = 55 hand-written source files (client, CloudProvider, screens, plan, push, terminal, newProject, ...). Count matches; not generated or vendored. Includes platform twins (NewProjectForm.tsx/.android.tsx/.types.ts, CredentialFieldSection.tsx/.android.tsx) counted separately."
+ },
+ {
+  "repo": "OrchestratorInc/agent-orchestrator",
+  "commit": "4ff60101970ff40f92f006687d4ffe64b6b792ef",
+  "rule": "prop-drilling",
+  "title": "`onDismiss` passes through 3 components that never use it",
+  "at": "frontend/src/renderer/components/chat/CloudSessionChatSurface.tsx:599",
+  "verdict": "false",
+  "reason": "`onDismiss`: PlanLimitNotice (CloudSessionChatSurface.tsx:584) forwards at :599; ComposerErrorNotice (AgentSwitchPicker.tsx:1049) is a generic notice whose own API is onDismiss and which wires it to its dismiss button at :1064 (onClick={onDismiss}); DismissButton :1043 is a 3-line wrapper over the ui CloseButton primitive. The notice is the consumer; 3 hops exist only because button wrappers and the onDismiss->onClick rename are counted. Real pass-through depth is 1."
+ },
+ {
+  "repo": "OrchestratorInc/agent-orchestrator",
+  "commit": "4ff60101970ff40f92f006687d4ffe64b6b792ef",
+  "rule": "prop-drilling",
+  "title": "`index` passes through 3 components that never use it",
+  "at": "frontend/src/renderer/components/chat/FileAnnotationPreview.tsx:17",
+  "verdict": "true",
+  "reason": "`index`: FileAnnotationPreview (:14) only forwards at :17/:18; ResolvedPreview (:44) only at :86 (index={index}); CapturedPreview (:29) only at :32 onto CapturedFileAnnotation. Three pure pass-throughs, though all are private wrappers in one small file (decorator-style composition), so low severity."
+ },
+ {
+  "repo": "OrchestratorInc/agent-orchestrator",
+  "commit": "4ff60101970ff40f92f006687d4ffe64b6b792ef",
+  "rule": "prop-drilling",
+  "title": "`disabled` passes through 4 components that never use it",
+  "at": "frontend/src/renderer/components/CloudProjectSetup.tsx:502",
+  "verdict": "debatable",
+  "reason": "`disabled`: CloudCoderSetupFields (CloudProjectSetup.tsx:481) forwards at :502; CoderTemplateOptions (CoderTemplateOptions.tsx:47) only at :152; TemplateParameterField (:191) puts it on Switch :237, Checkbox :265, Select :287, Input :310 and ListTextInput :281; ListTextInput (:335) puts it on Input :355. Literally nobody branches on it, but TemplateParameterField is the form field that renders the actual controls: applying disabled to ui primitives is the consumption. Standard form-disable propagation; only 2 real intermediates."
+ },
+ {
+  "repo": "OrchestratorInc/agent-orchestrator",
+  "commit": "4ff60101970ff40f92f006687d4ffe64b6b792ef",
+  "rule": "prop-drilling",
+  "title": "`maxBytes` passes through 3 components that never use it",
+  "at": "frontend/src/renderer/components/SessionMemoryPanel.tsx:943",
+  "verdict": "true",
+  "reason": "`maxBytes`: FixedRow (:907) only hands it to ShareCell :941 and ProcessRows :943; ProcessRows (:990) only to ProcessRow :998 and ShareCell :1021; ProcessRow (:1028) only to ShareCell :1052; ShareCell (:643) computes bytes/maxBytes at :653. Three pure pass-throughs of a shared table scale. Same tail is reported a second time with SessionRow as head (SessionMemoryPanel.tsx:717)."
+ },
+ {
+  "repo": "OrchestratorInc/agent-orchestrator",
+  "commit": "4ff60101970ff40f92f006687d4ffe64b6b792ef",
+  "rule": "prop-drilling",
+  "title": "`titleHidden` passes through 3 components that never use it",
+  "at": "frontend/src/renderer/components/settings/BillingSection.tsx:38",
+  "verdict": "debatable",
+  "reason": "`titleHidden`: BillingSection (:35-39) is a 4-line feature gate (useCloudGate, return null) around BillingSectionInner; Inner passes it straight to SettingsSection at :77/:87/:156 and to Notice at :68/:73/:97; Notice (:349-355) is a 6-line private helper rendering SettingsSection, which reads it (SettingsSection.tsx:59). Literally 3 forwards, but two are the gate/inner hook split and a local helper in the same file; the owner is one component away from the consumer."
+ },
+ {
+  "repo": "OrchestratorInc/agent-orchestrator",
+  "commit": "4ff60101970ff40f92f006687d4ffe64b6b792ef",
+  "rule": "prop-drilling",
+  "title": "`approvalPending` passes through 3 components that never use it",
+  "at": "packages/mobile/lib/chat/ChatTimeline.tsx:638",
+  "verdict": "true",
+  "reason": "`approvalPending`: Timeline (destructure :168) only at :638; ConversationTurnGroup (:677) only at :713; TimelineItem (:751, destructure :756) only at :828 as busy={approvalPending} on ApprovalCard. Three pure pass-throughs."
+ },
+ {
+  "repo": "OrchestratorInc/agent-orchestrator",
+  "commit": "4ff60101970ff40f92f006687d4ffe64b6b792ef",
+  "rule": "prop-drilling",
+  "title": "`externalLink` passes through 6 components that never use it",
+  "at": "packages/product-ui/src/SessionInspectorView.tsx:732",
+  "verdict": "true",
+  "reason": "`externalLink`: InspectorReviewsView (:675) only at :732/:753; ReviewRuns (:887) only :920; ReviewRunHistory (:935) only :973; ReviewSummaryCard (:1474) only :1537/:1556/:1568; GithubInlineComments (:1173) only :1203; InlineCommentList (:1237) only :1276; InlineCommentRow (:1371) renders it. Six pure pass-throughs of an injected platform link component; a context would fit."
+ },
+ {
+  "repo": "udecode/plate",
+  "commit": "01f2e4360db75f776ae475bb4999b32fc9ea4f39",
+  "rule": "tangle",
+  "title": "`ExternalTextRuntime` and `EditableDOMRuntime` know each other",
+  "at": "packages/plitejs/src/react/editable/external-text-runtime.ts:300",
+  "verdict": "true",
+  "reason": "editable-dom-runtime.ts:93 value-imports ExternalTextRuntime and :447 does `new ExternalTextRuntime(this)`; external-text-runtime.ts:39 imports EditableDOMRuntime type-only but :271 stores it and :300 reads `this.runtime.editor` (59 `this.runtime.` member accesses in the file). Real two-way knowledge: the part reaches back into the whole owner."
+ },
+ {
+  "repo": "udecode/plate",
+  "commit": "01f2e4360db75f776ae475bb4999b32fc9ea4f39",
+  "rule": "tangle",
+  "title": "`RenderContractMonitor` and `EditableDOMRuntime` know each other",
+  "at": "packages/plitejs/src/react/editable/render-contract-monitor.ts:71",
+  "verdict": "debatable",
+  "reason": "editable-dom-runtime.ts:116/:449 `new RenderContractMonitor(this)`; render-contract-monitor.ts:12 type-only import, :71 reads `this.runtime.editor/rootElement`, later `domCoverage` (only 5 accesses). Factually correct, but it is the owner-passes-itself-to-helper idiom with a narrow read-only use; a 3-field interface would remove it."
+ },
+ {
+  "repo": "udecode/plate",
+  "commit": "01f2e4360db75f776ae475bb4999b32fc9ea4f39",
+  "rule": "module-cycle",
+  "title": "9 modules import each other; 145 imports go against the layers",
+  "at": "packages/plitejs/src/core/public-state.ts",
+  "verdict": "true",
+  "reason": "All sampled edges are value imports: interfaces/editor.ts imports liftNodes..wrapNodes from '../transforms-node', deselect/setPoint from '../transforms-selection', move from '../transforms-selection/move', deleteText from '../transforms-text/delete-text'; core/public-state.ts imports 11 values from '../transforms-node'; interfaces/node.ts imports childAtPathIndex from core/change/document-index; utils/match-path.ts:1 imports node from '../editor/node'. Back paths exist (transforms-node/insert-nodes.ts:1 and lift-nodes.ts:1-2 import values from '../core/...', core/*.ts import getDefined from '../internal', utils/modify.ts imports setChildren from core/public-state). The three internal/index.ts -> utils edges are barrel re-exports."
+ },
+ {
+  "repo": "udecode/plate",
+  "commit": "01f2e4360db75f776ae475bb4999b32fc9ea4f39",
+  "rule": "module-cycle",
+  "title": "7 modules import each other; 19 imports go against the layers",
+  "at": "packages/platejs/src/react/internal/plate-context.tsx",
+  "verdict": "debatable",
+  "reason": "Real runtime loops exist but smaller than claimed: internal/plate-context.tsx:21 imports trackEditableFocus from stores/plate-controller, which (useFocusedLast.ts:4 -> stores/plate/useEditor.ts:21) imports back from internal/plate-context; utils/pipeRender*.internal.tsx import EditorElement/EditorLeaf/EditorText from components while components/EditorContentView.internal.tsx:35-38 imports from utils. But 5 of the 12 listed edges come from react/internal/index.ts, a pure `export *` barrel that no source file imports and that is not in package.json exports; it is the only thing joining libs, stores/element, components and utils to `internal`, so the '7 modules' SCC and the count of 19 are inflated by a dead aggregation barrel."
+ },
+ {
+  "repo": "udecode/plate",
+  "commit": "01f2e4360db75f776ae475bb4999b32fc9ea4f39",
+  "rule": "module-cycle",
+  "title": "3 modules import each other; 38 imports go against the layers",
+  "at": "packages/plitejs/src/authored/ledger/pairs.ts",
+  "verdict": "true",
+  "reason": "Value imports in all three directions: ledger/pairs.ts imports isEditingChange from facts/editing, ledger/book.ts and ledger.ts import factsOf/VERDICTS etc from facts; tree/holders.ts, readiness.ts, command-values.ts import rootOf from ledger/roots, tree/resolve.ts, alignment.ts, record.ts import countLedgerWork from ledger/work; back: ledger/ledger.ts:79-83 and book.ts:25-26 import from tree, facts/records.ts:15, replay.ts:37-39 import from tree, facts/admission.ts:50 and compact.ts:11 import from ledger. (One listed edge, ledger/runs.ts -> facts/facts.ts, is `import type` only, but runs.ts also value-imports facts/records.)"
+ },
+ {
+  "repo": "udecode/plate",
+  "commit": "01f2e4360db75f776ae475bb4999b32fc9ea4f39",
+  "rule": "import-cycle",
+  "title": "2 files import each other",
+  "at": "packages/platejs/src/react/features/board/boardGesture.internal.ts",
+  "verdict": "true",
+  "reason": "boardGesture.internal.ts:41-46 imports the runtime value SHAPES_EDITABLE (next to inline `type` specifiers) from './boardView.internal'; boardView.internal.ts:54 imports attachBoardGestures and calls it at :1698."
+ },
+ {
+  "repo": "udecode/plate",
+  "commit": "01f2e4360db75f776ae475bb4999b32fc9ea4f39",
+  "rule": "import-cycle",
+  "title": "2 files import each other",
+  "at": "packages/platejs/src/tabbable/react/TabbableEffects.internal.tsx",
+  "verdict": "debatable",
+  "reason": "TabbablePlugin.tsx:5 imports TabbableEffects and uses it at :15 (`slots: { afterEditable: TabbableEffects }`); TabbableEffects.internal.tsx:12 imports TabbablePlugin and uses it at :147 and :164 as the plugin key for its store. Factually a runtime cycle, but it is the standard Plate plugin idiom: the plugin object mounts an effect component which reads that plugin's own store; references are only dereferenced inside the component body."
+ },
+ {
+  "repo": "udecode/plate",
+  "commit": "01f2e4360db75f776ae475bb4999b32fc9ea4f39",
+  "rule": "import-cycle",
+  "title": "2 files import each other",
+  "at": "packages/plitejs/src/core/transaction-values.ts",
+  "verdict": "true",
+  "reason": "core/transaction-values.ts:13 imports normalizeEditorValuePersistence from './value-codec' (called :137, :151); core/value-codec.ts:17 imports createEditorEffect from './transaction-values' (called :606). Both are value imports."
+ },
+ {
+  "repo": "udecode/plate",
+  "commit": "01f2e4360db75f776ae475bb4999b32fc9ea4f39",
+  "rule": "field-leak",
+  "title": "`YjsBinding.records` is changed outside `YjsBinding`: 1 file in 1 module",
+  "at": "packages/plitejs/src/yjs/core/binding.ts:50",
+  "verdict": "true",
+  "reason": "binding.ts:47-50 class YjsBinding has public `records = 0` and real methods (attach, detach, destroy, baseApi, presenceApi, ...); yjs/core/plugin.ts:130 does `current.records += 1` on a YjsBinding instance from another file."
+ },
+ {
+  "repo": "udecode/plate",
+  "commit": "01f2e4360db75f776ae475bb4999b32fc9ea4f39",
+  "rule": "field-leak",
+  "title": "`YjsBinding.published` is changed outside `YjsBinding`: 1 file in 1 module",
+  "at": "packages/plitejs/src/yjs/core/binding.ts:49",
+  "verdict": "true",
+  "reason": "binding.ts:49 `published = false`; yjs/core/plugin.ts:253 `current.published = true` inside context.afterPublish, outside the class. Same class, second field (counted as a separate finding)."
+ },
+ {
+  "repo": "udecode/plate",
+  "commit": "01f2e4360db75f776ae475bb4999b32fc9ea4f39",
+  "rule": "field-leak",
+  "title": "`DocxDocument.relationshipFilename` is changed outside `DocxDocument`: 1 file in 1 module",
+  "at": "packages/platejs/src/docx/export/lib/internal/docx-document.ts:538",
+  "verdict": "true",
+  "reason": "docx-document.ts:538 declares relationshipFilename on class DocxDocument (19 methods, sets it itself at :613); html-to-docx.ts:353/355 and :380/382 assign `docxDocument.relationshipFilename = headerFileName` then reset to documentFileName around generateHeaderXML/generateFooterXML: temporal coupling via an outside write. The code is a TypeScript port of the html-to-docx library's design, but it lives as hand-maintained source in the package."
+ },
+ {
+  "repo": "udecode/plate",
+  "commit": "01f2e4360db75f776ae475bb4999b32fc9ea4f39",
+  "rule": "prop-drilling",
+  "title": "`activeExample` passes through 3 components that never use it",
+  "at": "apps/www/src/app/(app)/examples/plite/plite-examples-shell.tsx:46",
+  "verdict": "debatable",
+  "reason": "plite-examples-shell.tsx: PliteExamplesShell (:27-48) only passes activeExample to PliteExamplesMobileNav and PliteExamplesSidebar; PliteExamplesSidebar (:89-103) only passes it to PliteExamplesSidebarNav; PliteExamplesSidebarNav (:53-87) only forwards to PliteExamplesNavLinks. Literally true, but all four components are small layout wrappers in one 4-component file of the docs website (apps/www), not library source; splitting markup into local wrappers is ordinary."
+ },
+ {
+  "repo": "udecode/plate",
+  "commit": "01f2e4360db75f776ae475bb4999b32fc9ea4f39",
+  "rule": "shallow-module",
+  "title": "`packages/plitejs/src/react/editable/editing-epoch-adapter.ts` has 3 functions that only pass their arguments on",
+  "at": "packages/plitejs/src/react/editable/editing-epoch-adapter.ts:62",
+  "verdict": "debatable",
+  "reason": "editing-epoch-adapter.ts:62-73: isDestructiveEditableCommand and isEditableEditingEpochCommand do forward to DOMRootRuntime statics but add React-side type predicates (`command is DestructiveEditableCommand`), and getInputRuntime is a non-exported local alias used by the other functions of the file, which do real mapping (beginEditableEditingEpoch fills defaults). The file comment at :3 states it is an intentional adapter layer; the private one-liner should not count as an API to learn."
+ },
+ {
+  "repo": "udecode/plate",
+  "commit": "01f2e4360db75f776ae475bb4999b32fc9ea4f39",
+  "rule": "long-file",
+  "title": "`apps/www/scripts/run-editor-perf.mts` is long: it has 1672 lines, more than 1500",
+  "at": "apps/www/scripts/run-editor-perf.mts:1",
+  "verdict": "false",
+  "reason": "apps/www/scripts/run-editor-perf.mts (1891 lines) is a puppeteer benchmark driver script for the docs app (imports puppeteer, ../src/app/dev/editor-perf/find-workload); benchmark/dev tooling, not product source."
+ },
+ {
+  "repo": "udecode/plate",
+  "commit": "01f2e4360db75f776ae475bb4999b32fc9ea4f39",
+  "rule": "long-file",
+  "title": "`packages/plitejs/src/core/anchor-state.ts` is long: it has 1550 lines, more than 1500",
+  "at": "packages/plitejs/src/core/anchor-state.ts:1",
+  "verdict": "true",
+  "reason": "packages/plitejs/src/core/anchor-state.ts is 1764 physical lines, 1550 after removing blanks and comments (my count matches the linter), hand-written core library logic with ~99 top-level declarations. Only 50 lines over the threshold."
+ },
+ {
+  "repo": "udecode/plate",
+  "commit": "01f2e4360db75f776ae475bb4999b32fc9ea4f39",
+  "rule": "wide-directory",
+  "title": "`apps/www/src/registry/examples/values/cn/` is wide: it holds 46 files and directories, more than 40",
+  "at": "apps/www/src/registry/examples/values/cn/ai-value.tsx",
+  "verdict": "false",
+  "reason": "apps/www/src/registry/examples/values/cn/ holds 46 files, count is right, but every file is a Chinese-locale copy of a demo document value written as JSX data (ai-value.tsx: `export const aiValue: Value = (<fragment><hheading>AI 菜单...`). It is a locale/fixture data folder of the docs site, one file per demo by design."
+ },
+ {
+  "repo": "novuhq/novu",
+  "commit": "14400ef5434668ede3b088403caad1b997524335",
+  "rule": "tangle",
+  "title": "`WebChat` and `AgentConversationRuntime` know each other",
+  "at": "packages/js/src/web-chat/web-chat.ts:128",
+  "verdict": "true",
+  "reason": "packages/js/src/web-chat/web-chat.ts:151 does `new AgentConversationRuntime(this, args)` and :128 calls runtime.dispose(); agent-conversation-runtime.ts:114-115 calls this.#webChat.subscribe()/onMessagesUpdated and a dozen more WebChat methods (185-431). The runtime's import of WebChat is `import type` (line 15) but it calls members on the instance, which the rule counts."
+ },
+ {
+  "repo": "novuhq/novu",
+  "commit": "14400ef5434668ede3b088403caad1b997524335",
+  "rule": "tangle",
+  "title": "`WidgetsModule` and `SubscribersV1Module` know each other",
+  "at": "apps/api/src/app/widgets/widgets.module.ts:15",
+  "verdict": "true",
+  "reason": "apps/api/src/app/widgets/widgets.module.ts:15 `forwardRef(() => SubscribersV1Module)` and apps/api/src/app/subscribers/subscribersV1.module.ts:18 `forwardRef(() => WidgetsModule)`; both are value imports (lines 8 / 9). Factually correct, but it is the same pair and the same line as forward-ref finding 17, so the one defect is reported twice."
+ },
+ {
+  "repo": "novuhq/novu",
+  "commit": "14400ef5434668ede3b088403caad1b997524335",
+  "rule": "tangle",
+  "title": "`BuildStepDataUsecase` and `WorkflowDataContainer` know each other",
+  "at": "libs/application-generic/src/usecases/build-step-data/build-step-data.usecase.ts:45",
+  "verdict": "true",
+  "reason": "libs/application-generic/src/usecases/build-step-data/build-step-data.usecase.ts:45-49 takes a WorkflowDataContainer and calls workflowDataContainer.getStepData(); libs/application-generic/src/services/workflow-data.container.ts:258 calls the static BuildStepDataUsecase.mapToStepResponse (value import at line 16). A service in services/ calls back into a use-case that consumes it."
+ },
+ {
+  "repo": "novuhq/novu",
+  "commit": "14400ef5434668ede3b088403caad1b997524335",
+  "rule": "tangle",
+  "title": "`IntegrationModule` and `AgentsModule` know each other",
+  "at": "apps/api/src/app/integrations/integrations.module.ts:45",
+  "verdict": "true",
+  "reason": "apps/api/src/app/integrations/integrations.module.ts:45 `forwardRef(() => AgentsModule)` (value import line 14) and apps/api/src/app/agents/agents.module.ts:141 `forwardRef(() => IntegrationModule)` (value import line 37). Real mutual module dependency; the same pair is necessarily also a forward-ref finding."
+ },
+ {
+  "repo": "novuhq/novu",
+  "commit": "14400ef5434668ede3b088403caad1b997524335",
+  "rule": "module-cycle",
+  "title": "2 modules import each other; 2 imports go against the layers",
+  "at": "packages/novu/src/commands/connect/pipeline/ai-sdk/run-bridge.ts",
+  "verdict": "true",
+  "reason": "packages/novu/src/commands/connect/pipeline/ai-sdk/run-bridge.ts:1 imports runBridgeDevTunnel from ../bridge-adapter/run-bridge and ai-sdk/index.ts:2 imports functions from ../bridge-adapter/engine; back edges are bridge-adapter/run-bridge.ts:4-5 and bridge-adapter/engine.ts:2-3 importing functions from ../ai-sdk/dev-script and ../ai-sdk/wire-env. All value imports."
+ },
+ {
+  "repo": "novuhq/novu",
+  "commit": "14400ef5434668ede3b088403caad1b997524335",
+  "rule": "module-cycle",
+  "title": "2 modules import each other; 1 import goes against the layers",
+  "at": "apps/api/src/app/inbox/dtos/create-topic-subscription-request.dto.ts",
+  "verdict": "true",
+  "reason": "apps/api/src/app/inbox/dtos/create-topic-subscription-request.dto.ts:5-8 imports GroupPreferenceFilterDto/WorkflowPreferenceRequestDto, used as values in @ApiExtraModels (line 20) and getSchemaPath (line 59); back edge apps/api/src/app/shared/dtos/subscriptions/create-subscriptions-response.dto.ts:5 imports WorkflowDto from inbox/dtos, used as a value in `type: () => WorkflowDto` (113) and @Type (119). Small but real: shared/ depends on a feature folder."
+ },
+ {
+  "repo": "novuhq/novu",
+  "commit": "14400ef5434668ede3b088403caad1b997524335",
+  "rule": "module-cycle",
+  "title": "56 modules import each other; 49 imports go against the layers",
+  "at": "apps/api/src/app/agents/conversation-runtime/conversation/conversation-activity-ledger.ts",
+  "verdict": "true",
+  "reason": "Opened all 12 listed edges under apps/api/src/app/agents: every one is a value import (e.g. conversation-activity-ledger.ts:18 WebChatLiveActivityPublisher, outbound.gateway.ts:8 AgentConfigResolver and :18-23 ChatInstanceRegistry, human-interaction-settlement.service.ts:7 ResumeManagedHuman, managed.runtime.ts:8 applyPlatformThreadIdToThread). The many forwardRef() calls in the same modules (28 files in apps/api) confirm the cycles are real at runtime."
+ },
+ {
+  "repo": "novuhq/novu",
+  "commit": "14400ef5434668ede3b088403caad1b997524335",
+  "rule": "import-cycle",
+  "title": "2 files import each other",
+  "at": "libs/maily-core/src/editor/nodes/button/button-view.tsx",
+  "verdict": "true",
+  "reason": "libs/maily-core/src/editor/nodes/button/button.tsx:6 imports ButtonView (value, passed to ReactNodeViewRenderer); button-view.tsx:14-20 imports allowedButtonBorderRadius and allowedButtonVariant, used as runtime arrays at lines 155 and 171. Caveat: libs/maily-core is Novu's in-tree fork of the third-party Maily editor."
+ },
+ {
+  "repo": "novuhq/novu",
+  "commit": "14400ef5434668ede3b088403caad1b997524335",
+  "rule": "import-cycle",
+  "title": "2 files import each other",
+  "at": "packages/js/src/notifications/helpers.ts",
+  "verdict": "true",
+  "reason": "packages/js/src/notifications/notification.ts:4-15 imports helper functions from ./helpers; helpers.ts:6 imports the Notification class as a value and uses it in `instanceof Notification` (29) and `new Notification(...)` (37, 71, 111, 153)."
+ },
+ {
+  "repo": "novuhq/novu",
+  "commit": "14400ef5434668ede3b088403caad1b997524335",
+  "rule": "import-cycle",
+  "title": "3 files import each other",
+  "at": "apps/dashboard/src/components/schema-editor/components/array-section.tsx",
+  "verdict": "debatable",
+  "reason": "apps/dashboard/src/components/schema-editor/schema-property-row.tsx:7,9 imports ArraySection and ObjectSection; components/array-section.tsx:12 and components/object-section.tsx:9 import SchemaPropertyRow back. Factually a runtime cycle, but it is mutual recursion of React components rendering a nested JSON schema (bounded by MAX_NESTING_DEPTH); a recursive tree needs this reference, so maintainers treat it as the accepted idiom."
+ },
+ {
+  "repo": "novuhq/novu",
+  "commit": "14400ef5434668ede3b088403caad1b997524335",
+  "rule": "field-leak",
+  "title": "`Preference.schedule` is changed outside `Preference`: 1 file in 1 module",
+  "at": "packages/js/src/preferences/preference.ts:23",
+  "verdict": "true",
+  "reason": "packages/js/src/cache/preferences-cache.ts:86 `updatedPreferences[index].schedule = data` writes the field of a Preference instance (cache is Cache<Preference[]>, line 39; the array is shallow-copied so the live instance is mutated). Preference (packages/js/src/preferences/preference.ts:12-23) has methods (update) and `schedule` is its only non-readonly public field."
+ },
+ {
+  "repo": "novuhq/novu",
+  "commit": "14400ef5434668ede3b088403caad1b997524335",
+  "rule": "prop-drilling",
+  "title": "`onKeepAll` passes through 3 components that never use it",
+  "at": "apps/dashboard/src/components/ai-sidekick/chat-body.tsx:208",
+  "verdict": "false",
+  "reason": "apps/dashboard/src/components/ai-sidekick/chat-message-actions.tsx:32-37 binds `onClick={onKeepAll}` on the design-system Button primitive: that is ChatMessageActions consuming the callback, not handing a prop named onKeepAll down. Only ChatBody (chat-body.tsx:208) and AssistantMessage (assistant-message.tsx:60) are pass-throughs, i.e. 2, below the threshold of 3."
+ },
+ {
+  "repo": "novuhq/novu",
+  "commit": "14400ef5434668ede3b088403caad1b997524335",
+  "rule": "prop-drilling",
+  "title": "`renderAvatar` passes through 5 components that never use it",
+  "at": "packages/js/src/ui/components/Inbox.tsx:218",
+  "verdict": "true",
+  "reason": "renderAvatar is only forwarded at packages/js/src/ui/components/Inbox.tsx:218 (Inbox) and :164/:178 (InboxContent), InboxTabs/InboxTabs.tsx:156, Notification/NotificationList.tsx:181 and Notification/Notification.tsx:36; first real use is Notification/DefaultNotification.tsx:112/141. Inbox is the public entry that receives the prop, so the true pass-through count is 4, still over the limit."
+ },
+ {
+  "repo": "novuhq/novu",
+  "commit": "14400ef5434668ede3b088403caad1b997524335",
+  "rule": "prop-drilling",
+  "title": "`isRemovingIntegration` passes through 4 components that never use it",
+  "at": "apps/dashboard/src/components/agents/agent-integrations-tab.tsx:211",
+  "verdict": "true",
+  "reason": "isRemovingIntegration is only forwarded by IntegrationsMainPanel (agent-integrations-tab.tsx:177 -> 211), ResolveAgentIntegrationGuide (resolve-agent-integration-guide.tsx:98 -> 120 and five more branches), EmailAgentIntegrationGuide (email-agent-integration-guide.tsx:36 -> 157) and AgentIntegrationGuideLayout (agent-integration-guide-layout.tsx:150 -> 178); it is first used in the header at agent-integration-guide-layout.tsx:119 and :127 (`disabled=`)."
+ },
+ {
+  "repo": "novuhq/novu",
+  "commit": "14400ef5434668ede3b088403caad1b997524335",
+  "rule": "forward-ref",
+  "title": "`HumanInteractionSettlementService` reaches `ResumeManagedHuman` through forwardRef: the two depend on each other",
+  "at": "apps/api/src/app/agents/human-relay/human-interaction-settlement.service.ts:25",
+  "verdict": "true",
+  "reason": "apps/api/src/app/agents/human-relay/human-interaction-settlement.service.ts:25 `@Inject(forwardRef(() => ResumeManagedHuman))`, class in another file (managed-runtime/novu-human/resume-managed-human.usecase.ts). The title's 'the two depend on each other' is imprecise: ResumeManagedHuman does not reference the settlement service, it injects ManagedAgentService via its own forwardRef (line 13); the cycle is indirect."
+ },
+ {
+  "repo": "novuhq/novu",
+  "commit": "14400ef5434668ede3b088403caad1b997524335",
+  "rule": "forward-ref",
+  "title": "`HandlePendingToolApprovals` reaches `ManagedAgentService` through forwardRef: the two depend on each other",
+  "at": "apps/api/src/app/agents/managed-runtime/tool-approval/handle-pending-tool-approvals.usecase.ts:39",
+  "verdict": "true",
+  "reason": "apps/api/src/app/agents/managed-runtime/tool-approval/handle-pending-tool-approvals.usecase.ts:39 `@Inject(forwardRef(() => ManagedAgentService))`. Again the wording is imprecise: managed-agent.service.ts has no reference to HandlePendingToolApprovals; the loop closes indirectly through ManagedAgentEventHandler -> shared/agent-event-sink.service.ts, which uses HandlePendingToolApprovals."
+ },
+ {
+  "repo": "novuhq/novu",
+  "commit": "14400ef5434668ede3b088403caad1b997524335",
+  "rule": "forward-ref",
+  "title": "`SubscribersV1Module` reaches `WidgetsModule` through forwardRef: the two depend on each other",
+  "at": "apps/api/src/app/subscribers/subscribersV1.module.ts:18",
+  "verdict": "true",
+  "reason": "apps/api/src/app/subscribers/subscribersV1.module.ts:18 `forwardRef(() => WidgetsModule)` and widgets.module.ts:15 `forwardRef(() => SubscribersV1Module)`: a direct two-module cycle. Same defect as tangle finding 2."
+ },
+ {
+  "repo": "novuhq/novu",
+  "commit": "14400ef5434668ede3b088403caad1b997524335",
+  "rule": "wide-injection",
+  "title": "`WorkflowController` depends on 11 collaborators, more than 9",
+  "at": "apps/api/src/app/workflows-v2/workflow.controller.ts:85",
+  "verdict": "debatable",
+  "reason": "apps/api/src/app/workflows-v2/workflow.controller.ts:86-96: I count 11 constructor parameters, all use-case classes, no plain values. Count is right, but this is a REST controller following Novu's one-use-case-class-per-endpoint convention: each endpoint calls one use-case, so the width is the number of routes, not tangled logic."
+ },
+ {
+  "repo": "novuhq/novu",
+  "commit": "14400ef5434668ede3b088403caad1b997524335",
+  "rule": "wide-injection",
+  "title": "`AgentRuntimeController` depends on 14 collaborators, more than 9",
+  "at": "apps/api/src/app/agents/management/agent-runtime.controller.ts:94",
+  "verdict": "debatable",
+  "reason": "apps/api/src/app/agents/management/agent-runtime.controller.ts:95-108: 14 constructor parameters, all use-case classes, no plain values. Same controller-as-router convention as finding 18; a maintainer would at most split the controller by resource (MCP servers vs runtime config)."
+ },
+ {
+  "repo": "novuhq/novu",
+  "commit": "14400ef5434668ede3b088403caad1b997524335",
+  "rule": "wide-injection",
+  "title": "`PreviewUsecase` depends on 12 collaborators, more than 9",
+  "at": "libs/application-generic/src/usecases/preview/preview.usecase.ts:32",
+  "verdict": "true",
+  "reason": "libs/application-generic/src/usecases/preview/preview.usecase.ts:33-44: 12 constructor parameters: 4 use-cases, 4 helper services, GetDecryptedSecretKey, 2 repositories and PinoLogger. Excluding the logger as infrastructure leaves 11 real collaborators in a single use-case, still over 9."
+ },
+ {
+  "repo": "novuhq/novu",
+  "commit": "14400ef5434668ede3b088403caad1b997524335",
+  "rule": "shallow-module",
+  "title": "`apps/api/src/app/agents/conversation-runtime/conversation/agent-conversation.service.ts` has 40 functions that only pass their arguments on",
+  "at": "apps/api/src/app/agents/conversation-runtime/conversation/agent-conversation.service.ts:354",
+  "verdict": "true",
+  "reason": "apps/api/src/app/agents/conversation-runtime/conversation/agent-conversation.service.ts:354-388 and onward: methods such as persistInboundMessage, updateInboundMessage, importInboundMessages are literally `return this.ledger.X(params)`; grep finds 40 such one-line delegations in the 652-line file. None are decorated or interface-mandated; the service also has real logic (metadata merge, resolveConversation at ~300-350), so it is a half-facade over ConversationActivityLedger."
+ },
+ {
+  "repo": "novuhq/novu",
+  "commit": "14400ef5434668ede3b088403caad1b997524335",
+  "rule": "long-file",
+  "title": "`packages/framework/src/jsonSchemaFaker.js` is long: it has 6043 lines, more than 1500",
+  "at": "packages/framework/src/jsonSchemaFaker.js:1",
+  "verdict": "false",
+  "reason": "packages/framework/src/jsonSchemaFaker.js:1-10 header says the code was copied from https://unpkg.com/browse/json-schema-faker@0.5.6/dist/main.iife.js; it is a vendored third-party IIFE bundle (module.exports shims at 2002, 6041) with a small Novu wrapper at the end (mockSchema, line 6067). Not hand-written product source."
+ },
+ {
+  "repo": "novuhq/novu",
+  "commit": "14400ef5434668ede3b088403caad1b997524335",
+  "rule": "long-file",
+  "title": "`libs/maily-render/src/maily.tsx` is long: it has 1655 lines, more than 1500",
+  "at": "libs/maily-render/src/maily.tsx:1",
+  "verdict": "false",
+  "reason": "libs/maily-render/src/maily.tsx has 1855 physical lines; excluding 205 blank lines and 154 comment lines (// and /* */ blocks, mostly JSDoc) leaves 1496 lines of code, under the 1500 limit. The reported 1655 does not match the rule's own definition; in addition the file is Novu's fork of the third-party Maily renderer (package version 0.1.3-novu.8-render, readme links arikchakma/maily)."
+ },
+ {
+  "repo": "novuhq/novu",
+  "commit": "14400ef5434668ede3b088403caad1b997524335",
+  "rule": "wide-directory",
+  "title": "`apps/human-dashboard/src/components/sapien/` is wide: it holds 41 files and directories, more than 40",
+  "at": "apps/human-dashboard/src/components/sapien/agent-id-card.tsx",
+  "verdict": "true",
+  "reason": "apps/human-dashboard/src/components/sapien/ holds 42 entries: 41 .tsx files plus hero-intro.module.css, no subdirectories, all hand-written landing/site components (hero*, site-*, faq, use-cases). Count of 41 source files is right; it is one over the limit, so a marginal finding."
+ },
+ {
+  "repo": "leon-ai/leon",
+  "commit": "508e96f1b010d109e3a681e91c01810ffb122fe8",
+  "rule": "tangle",
+  "title": "`ASRProvider` and `ASR` know each other",
+  "at": "server/src/core/asr/asr-provider.ts:141",
+  "verdict": "true",
+  "reason": "asr-provider.ts:141,145 reads ASR.audioPaths (ASR singleton imported from '@/core', line 6); asr.ts:58,62 reads ASR_ENGINE.isParserReady and calls ASR_ENGINE.transcribe(), and ASR_ENGINE = new ASRProvider() (core/index.ts:130). Both directions are runtime member access."
+ },
+ {
+  "repo": "leon-ai/leon",
+  "commit": "508e96f1b010d109e3a681e91c01810ffb122fe8",
+  "rule": "tangle",
+  "title": "`SocketServer` and `ASRProvider` know each other",
+  "at": "server/src/core/socket-server.ts:1054",
+  "verdict": "true",
+  "reason": "socket-server.ts:1054 calls `await ASR_ENGINE.init()` (ASRProvider instance); asr-provider.ts:128 calls `SOCKET_SERVER.socket?.emit('recognized', ...)`. Both runtime, both through singletons exported by server/src/core/index.ts."
+ },
+ {
+  "repo": "leon-ai/leon",
+  "commit": "508e96f1b010d109e3a681e91c01810ffb122fe8",
+  "rule": "tangle",
+  "title": "`NLUProcessResultUpdater` and `NLU` know each other",
+  "at": "server/src/core/nlp/nlu/nlu-process-result-updater.ts:59",
+  "verdict": "true",
+  "reason": "nlu-process-result-updater.ts:59-62 reads and reassigns NLU.nluProcessResult (value import `{ BRAIN, NLU } from '@/core'`, line 6); nlu.ts:258 calls static `NLUProcessResultUpdater.update(DEFAULT_NLU_PROCESS_RESULT)`. Updater is effectively an externalised part of NLU's state handling."
+ },
+ {
+  "repo": "leon-ai/leon",
+  "commit": "508e96f1b010d109e3a681e91c01810ffb122fe8",
+  "rule": "tangle",
+  "title": "`SystemHelper` and `RuntimeHelper` know each other",
+  "at": "server/src/helpers/system-helper.ts:99",
+  "verdict": "true",
+  "reason": "system-helper.ts:99 calls RuntimeHelper.getNodeBinPath() (value import line 11); runtime-helper.ts:106 calls SystemHelper.isWindows() (value import line 6). Static helper classes calling each other; same pair as finding 9."
+ },
+ {
+  "repo": "leon-ai/leon",
+  "commit": "508e96f1b010d109e3a681e91c01810ffb122fe8",
+  "rule": "tangle",
+  "title": "`NLU` and `Brain` know each other",
+  "at": "server/src/core/nlp/nlu/nlu.ts:260",
+  "verdict": "true",
+  "reason": "nlu.ts:260-261 reads BRAIN.isMuted and calls BRAIN.talk(); brain.ts:236-237 reads NLU.currentResponseRoute. BRAIN/NLU are per-profile proxies (core/index.ts:136-146, createProfileServiceProxy(() => new Brain()/new NaturalLanguageUnderstanding())) but they forward to the real classes, so the mutual use is real."
+ },
+ {
+  "repo": "leon-ai/leon",
+  "commit": "508e96f1b010d109e3a681e91c01810ffb122fe8",
+  "rule": "module-cycle",
+  "title": "2 modules import each other; 1 import goes against the layers",
+  "at": "apps/web/src/components/activity-details/activity-details-provider.tsx",
+  "verdict": "true",
+  "reason": "activity-details-provider.tsx:7 value-imports ToolDetailsDialog and renders it at line 90; back edges: tool-call/tool-details-dialog.tsx:3 imports ActivityDetailsDialog from activity-details, tool-call/tool-call.tsx:12,16 import ActivityDetails and useOpenToolDetails. The two folders import each other both ways at runtime (no single-file loop, but the folder cycle is real)."
+ },
+ {
+  "repo": "leon-ai/leon",
+  "commit": "508e96f1b010d109e3a681e91c01810ffb122fe8",
+  "rule": "module-cycle",
+  "title": "40 modules import each other; 46 imports go against the layers",
+  "at": "server/src/distribution-setup.ts",
+  "verdict": "true",
+  "reason": "All 12 listed edges are plain value imports: distribution-setup.ts:1 (setupProfile from '@@/scripts/setup/setup-profile', which itself imports '@/constants' and '@/core/connections/connection-store'), artifact-service.ts:6, answer-presentation.ts:8 and brain.ts:36 (publishAgentEvent), agent-ui-tools.ts:8, connection-catalog.ts:1, catalog-setup.ts:5, turn-timing.ts:17 (TELEMETRY_MAX_CAPABILITY_BUCKETS; report-contract.ts:9-12 imports back from llm-manager), persona.ts:15 and :24, react-llm-duty.ts:36-37. Cycle is real, though its size (40 folders) is inflated by folder granularity, see systemic."
+ },
+ {
+  "repo": "leon-ai/leon",
+  "commit": "508e96f1b010d109e3a681e91c01810ffb122fe8",
+  "rule": "module-cycle",
+  "title": "6 modules import each other; 2 imports go against the layers",
+  "at": "apps/web/src/data/profile.tsx",
+  "verdict": "debatable",
+  "reason": "Edges exist: data/profile.tsx:8 imports RequestFeedback and renders it at :61; data/conversation-queries.ts:24 imports prefetchAnswerRendering from aurora-answer/preload.ts; components import back from @/data (request-feedback.tsx:6 ConnectionError used at :76, aurora-surface.tsx:7-9, file-path.tsx:9-10, visual-layout.tsx:2, markdown-content.tsx:16). But there is no file-level loop: preload.ts is a deliberately tiny leaf that only does lazy `import('./aurora-surface')` / `import('@/components/markdown-content')` inside a function, and request-feedback only touches data/request-errors. The cycle exists only because whole folders are treated as one node; the profile.tsx -> UI component edge is a mild real inversion."
+ },
+ {
+  "repo": "leon-ai/leon",
+  "commit": "508e96f1b010d109e3a681e91c01810ffb122fe8",
+  "rule": "import-cycle",
+  "title": "2 files import each other",
+  "at": "server/src/helpers/runtime-helper.ts",
+  "verdict": "true",
+  "reason": "runtime-helper.ts:6 `import { SystemHelper } from '@/helpers/system-helper'` (used :106); system-helper.ts:11 `import { RuntimeHelper } from '@/helpers/runtime-helper'` (used :99). Both value imports. Duplicate of finding 4."
+ },
+ {
+  "repo": "leon-ai/leon",
+  "commit": "508e96f1b010d109e3a681e91c01810ffb122fe8",
+  "rule": "import-cycle",
+  "title": "21 files import each other",
+  "at": "aurora/src/components/button/button.tsx",
+  "verdict": "true",
+  "reason": "aurora/src/components/button/button.tsx:4 `import { Flexbox, Icon, Loader } from '../..'` (the root barrel aurora/src/index.ts); index.ts:1 `export * from './components/button'`; button/index.ts `export * from './button'`. Same '../..' barrel import in connection-setup.tsx:3, input.tsx:4, status.tsx:4, link.tsx:3, icon-button.tsx:4, which is why 21 files form one loop. Real, but one cause counted as a 21-file cycle."
+ },
+ {
+  "repo": "leon-ai/leon",
+  "commit": "508e96f1b010d109e3a681e91c01810ffb122fe8",
+  "rule": "import-cycle",
+  "title": "2 files import each other",
+  "at": "server/src/helpers/date-helper.ts",
+  "verdict": "true",
+  "reason": "date-helper.ts:6 imports LogHelper (used :51 LogHelper.warning); log-helper.ts:5 imports DateHelper (used :42 DateHelper.getDateTime()). Both value imports."
+ },
+ {
+  "repo": "leon-ai/leon",
+  "commit": "508e96f1b010d109e3a681e91c01810ffb122fe8",
+  "rule": "field-leak",
+  "title": "`TTS.speeches` is changed outside `TTS`: 1 file in 1 module",
+  "at": "server/src/core/tts/tts.ts:31",
+  "verdict": "true",
+  "reason": "tts.ts:31 `public speeches: Speech[] = []` on class TTS, which has methods (init, forward, onSaved, add) that manage the queue (:156-191); brain.ts:142 does `TTS.speeches = []` to cancel queued speech. Genuine outside write to a queue the class owns."
+ },
+ {
+  "repo": "leon-ai/leon",
+  "commit": "508e96f1b010d109e3a681e91c01810ffb122fe8",
+  "rule": "field-leak",
+  "title": "`AnswerQueue.isProcessing` is changed outside `AnswerQueue`: 1 file in 1 module",
+  "at": "server/src/core/brain/answer-queue.ts:12",
+  "verdict": "debatable",
+  "reason": "brain.ts:198 `this.answerQueue.isProcessing = true` is an outside write and AnswerQueue (answer-queue.ts:10-44) has methods push/pop/clear/isEmpty. But AnswerQueue never reads or writes isProcessing itself after the constructor (:16); it is a flag Brain parks on its own private helper object, defined in the same folder. Literally true, low-value: the fix is moving the flag, not encapsulation."
+ },
+ {
+  "repo": "leon-ai/leon",
+  "commit": "508e96f1b010d109e3a681e91c01810ffb122fe8",
+  "rule": "field-leak",
+  "title": "`Brain.isMuted` is changed outside `Brain`: 4 files in 4 modules",
+  "at": "server/src/core/brain/brain.ts:82",
+  "verdict": "true",
+  "reason": "brain.ts:82 `public isMuted = false // Close Leon mouth if true; e.g. over HTTP`; written from run-action/post.ts:73 (`BRAIN.isMuted = false`), fetch-widget/get.ts:60 (`= true`), controlled-skill-service.ts:244 (`= true`), socket-server.ts:892 (`= false`). Four modules toggle shared global mode on a singleton with heavy behaviour; real and risky (set/restore pairs spread across files)."
+ },
+ {
+  "repo": "leon-ai/leon",
+  "commit": "508e96f1b010d109e3a681e91c01810ffb122fe8",
+  "rule": "long-file",
+  "title": "`server/src/core/llm-manager/llm-providers/ai-sdk-remote-llm-provider.ts` is long: it has 2323 lines, more than 1500",
+  "at": "server/src/core/llm-manager/llm-providers/ai-sdk-remote-llm-provider.ts:1",
+  "verdict": "true",
+  "reason": "ai-sdk-remote-llm-provider.ts is 2369 physical lines, 251 blank and about 113 comment lines, so about 2000 code lines; hand-written, one class AISDKRemoteLLMProvider starting at :157. Over the limit either way, but the reported 2323 does not match blank/comment-stripped count (about 2005), so the number shown is closer to raw lines."
+ },
+ {
+  "repo": "leon-ai/leon",
+  "commit": "508e96f1b010d109e3a681e91c01810ffb122fe8",
+  "rule": "long-file",
+  "title": "`aurora/preview/App.tsx` is long: it has 1823 lines, more than 1500",
+  "at": "aurora/preview/App.tsx:1",
+  "verdict": "false",
+  "reason": "aurora/preview/App.tsx (1839 lines) is the component-library showcase: it imports every Aurora component (lines 3-30) and renders demo sections (`<h2>{title}</h2>` at :45); it is served only by `dev:aurora:legacy` (`vite --config aurora/preview/vite.config.js`, package.json:56). It is a story/example playground, not product source."
+ },
+ {
+  "repo": "leon-ai/leon",
+  "commit": "508e96f1b010d109e3a681e91c01810ffb122fe8",
+  "rule": "wide-directory",
+  "title": "`apps/web/src/components/` is wide: it holds 59 files and directories, more than 40",
+  "at": "apps/web/src/components",
+  "verdict": "debatable",
+  "reason": "apps/web/src/components holds exactly 59 entries, all hand-written per-component subdirectories (activity-details ... workspace-selector), no loose files, not generated. Count is right, but one-folder-per-component in a flat components/ directory is the standard React layout; only grouping by feature would reduce it."
+ },
+ {
+  "repo": "getmaxun/maxun",
+  "commit": "887c519d03dbdb068af735029bcb05ab7517e10f",
+  "rule": "module-cycle",
+  "title": "3 modules import each other; 3 imports go against the layers",
+  "at": "server/src/workflow-management/classes/DocumentInterpreter.ts",
+  "verdict": "true",
+  "reason": "DocumentInterpreter.ts:12 imports values PNG_MIME_TYPE/isImageMimeType from utils/document/documentFile; utils/document/executeDocumentRun.ts:2,30 calls DocumentInterpreter.extractData (path back); executeDocumentRun.ts:4,70 and executeDocumentParseRun.ts:4,64 call sendWebhook from routes/webhook; routes/storage.ts:32-36 imports values from utils/document. All runtime imports, loop is real."
+ },
+ {
+  "repo": "getmaxun/maxun",
+  "commit": "887c519d03dbdb068af735029bcb05ab7517e10f",
+  "rule": "module-cycle",
+  "title": "4 modules import each other; 3 imports go against the layers",
+  "at": "server/src/storage/schedule.ts",
+  "verdict": "true",
+  "reason": "storage/schedule.ts:2,7 uses Robot.findOne (models) and :3,10 computeNextRun (utils); models/Robot.ts:2 imports sequelize from storage/db; utils/run-comparison.ts:1 imports models/Run; utils/output-post-processor.ts:2,66 calls parseMarkdown; markdownify/scrape.ts:4-5 imports utils/backgroundRequests and navigation-guard. All value imports; storage/schedule.ts is a misplaced service inside the db folder."
+ },
+ {
+  "repo": "getmaxun/maxun",
+  "commit": "887c519d03dbdb068af735029bcb05ab7517e10f",
+  "rule": "module-cycle",
+  "title": "2 modules import each other; 1 import goes against the layers",
+  "at": "server/src/browser-management/controller.ts",
+  "verdict": "true",
+  "reason": "browser-management/controller.ts:8,28 calls createSocketConnection from socket-connection/connection.ts; connection.ts:3,26,29 calls registerInputHandlers/removeInputHandlers from browser-management/inputHandlers. Both runtime."
+ },
+ {
+  "repo": "getmaxun/maxun",
+  "commit": "887c519d03dbdb068af735029bcb05ab7517e10f",
+  "rule": "import-cycle",
+  "title": "2 files import each other",
+  "at": "src/components/run/ColapsibleRow.tsx",
+  "verdict": "true",
+  "reason": "ColapsibleRow.tsx:15 imports value `columns` (used at :199 columns.map) plus type Data from ./RunsTable; RunsTable.tsx:20,499 imports and renders CollapsibleRow. Runtime both ways."
+ },
+ {
+  "repo": "getmaxun/maxun",
+  "commit": "887c519d03dbdb068af735029bcb05ab7517e10f",
+  "rule": "shallow-module",
+  "title": "`server/src/browser-management/controller.ts` has 3 functions that only pass their arguments on",
+  "at": "server/src/browser-management/controller.ts:241",
+  "verdict": "true",
+  "reason": "controller.ts:241-243, 252-254, 265-267 are single-statement returns of browserPool.getActiveBrowserId(userId[,state]) / hasAvailableBrowserSlots(userId,state) with no added logic (JSDoc itself says 'Wrapper around'); routes/storage.ts:5 imports browserPool directly anyway, so the facade hides nothing. Second wrapper only renames the two-argument form of the same method."
+ },
+ {
+  "repo": "getmaxun/maxun",
+  "commit": "887c519d03dbdb068af735029bcb05ab7517e10f",
+  "rule": "long-file",
+  "title": "`maxun-core/src/interpret.ts` is long: it has 3123 lines, more than 1500",
+  "at": "maxun-core/src/interpret.ts:1",
+  "verdict": "true",
+  "reason": "Hand-written Interpreter class, 3350 physical lines. Real code lines (AST tokens, no blanks/comments) = 2534, not the reported 3123, but well over 1500."
+ },
+ {
+  "repo": "getmaxun/maxun",
+  "commit": "887c519d03dbdb068af735029bcb05ab7517e10f",
+  "rule": "long-file",
+  "title": "`src/components/run/RunContent.tsx` is long: it has 2628 lines, more than 1500",
+  "at": "src/components/run/RunContent.tsx:1",
+  "verdict": "true",
+  "reason": "Hand-written React component, 2702 physical lines, 2484 real code lines (reported 2628); over 1500."
+ },
+ {
+  "repo": "getmaxun/maxun",
+  "commit": "887c519d03dbdb068af735029bcb05ab7517e10f",
+  "rule": "long-file",
+  "title": "`server/src/api/sdk.ts` is long: it has 1567 lines, more than 1500",
+  "at": "server/src/api/sdk.ts:1",
+  "verdict": "false",
+  "reason": "File has 1763 physical lines, 1543 non-blank, of which 108 are comment lines (JSDoc route headers): 1435 real code lines, below the 1500 limit. Reported 1567 exceeds even the non-blank line count, i.e. the counter included blank and comment lines."
+ },
+ {
+  "repo": "getmaxun/maxun",
+  "commit": "887c519d03dbdb068af735029bcb05ab7517e10f",
+  "rule": "long-file",
+  "title": "`server/src/routes/storage.ts` is long: it has 2192 lines, more than 1500",
+  "at": "server/src/routes/storage.ts:1",
+  "verdict": "true",
+  "reason": "Hand-written Express router, 2541 physical lines, 1999 real code lines (reported 2192); over 1500."
+ },
+ {
+  "repo": "getmaxun/maxun",
+  "commit": "887c519d03dbdb068af735029bcb05ab7517e10f",
+  "rule": "long-file",
+  "title": "`server/src/sdk/browserSide/pageAnalyzer.js` is long: it has 2782 lines, more than 1500",
+  "at": "server/src/sdk/browserSide/pageAnalyzer.js:1",
+  "verdict": "true",
+  "reason": "Hand-written IIFE injected into the page (read with fs.readFileSync and eval'd in page.evaluate at server/src/sdk/workflowEnricher.ts:347-352); not minified (max line 148 chars), not vendored. 2212 real code lines vs reported 2782 (570 blank/comment lines counted), still over 1500."
+ },
+ {
+  "repo": "getmaxun/maxun",
+  "commit": "887c519d03dbdb068af735029bcb05ab7517e10f",
+  "rule": "long-file",
+  "title": "`server/src/sdk/workflowEnricher.ts` is long: it has 2929 lines, more than 1500",
+  "at": "server/src/sdk/workflowEnricher.ts:1",
+  "verdict": "true",
+  "reason": "Hand-written WorkflowEnricher, 3021 physical lines, 2435 real code lines (reported 2929); over 1500."
+ },
+ {
+  "repo": "getmaxun/maxun",
+  "commit": "887c519d03dbdb068af735029bcb05ab7517e10f",
+  "rule": "long-file",
+  "title": "`server/src/workflow-management/classes/DocumentInterpreter.ts` is long: it has 2104 lines, more than 1500",
+  "at": "server/src/workflow-management/classes/DocumentInterpreter.ts:1",
+  "verdict": "true",
+  "reason": "Hand-written class, 2415 physical lines, 1935 real code lines (reported 2104); over 1500."
+ },
+ {
+  "repo": "getmaxun/maxun",
+  "commit": "887c519d03dbdb068af735029bcb05ab7517e10f",
+  "rule": "long-file",
+  "title": "`server/src/workflow-management/selector.ts` is long: it has 2825 lines, more than 1500",
+  "at": "server/src/workflow-management/selector.ts:1",
+  "verdict": "true",
+  "reason": "Hand-written selector generation, 3091 physical lines, 2473 real code lines (reported 2825); over 1500."
+ },
+ {
+  "repo": "getmaxun/maxun",
+  "commit": "887c519d03dbdb068af735029bcb05ab7517e10f",
+  "rule": "long-file",
+  "title": "`src/components/browser/BrowserWindow.tsx` is long: it has 2242 lines, more than 1500",
+  "at": "src/components/browser/BrowserWindow.tsx:1",
+  "verdict": "true",
+  "reason": "Hand-written React component, 2298 physical lines, 2062 non-blank lines with no comments (reported 2242, i.e. ~180 blank lines counted); over 1500."
+ },
+ {
+  "repo": "getmaxun/maxun",
+  "commit": "887c519d03dbdb068af735029bcb05ab7517e10f",
+  "rule": "long-file",
+  "title": "`src/components/robot/pages/RobotEditPage.tsx` is long: it has 1588 lines, more than 1500",
+  "at": "src/components/robot/pages/RobotEditPage.tsx:1",
+  "verdict": "true",
+  "reason": "Hand-written React page, 1720 physical lines, 1549 real code lines (reported 1588). Over 1500 only by 49 lines; marginal but correct."
+ },
+ {
+  "repo": "getmaxun/maxun",
+  "commit": "887c519d03dbdb068af735029bcb05ab7517e10f",
+  "rule": "long-file",
+  "title": "`src/helpers/clientSelectorGenerator.ts` is long: it has 4410 lines, more than 1500",
+  "at": "src/helpers/clientSelectorGenerator.ts:1",
+  "verdict": "true",
+  "reason": "Hand-written ClientSelectorGenerator, 4498 physical lines, 3649 real code lines (reported 4410, 761 non-code lines counted); far over 1500."
+ }
+]

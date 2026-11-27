@@ -5,10 +5,10 @@
  "created": "2025-06-26",
  "pushed": "2026-11-26",
  "desc": "An open-source AI coding agent that lives in your terminal.",
- "measuredAt": "2026-11-26T08:24:38.495Z",
+ "measuredAt": "2026-11-27T12:07:36.594Z",
  "commit": "e00cf68b5f237da6cfa5c0f541fac845a160b60b",
- "seconds": 240.3,
- "files": 7086,
+ "seconds": 80.5,
+ "files": 7063,
  "findings": [
   {
    "rule": "field-leak",
@@ -178,23 +178,7 @@
    ],
    "body": [
     "Dispatcher.currentUpdatePriority ◀━ packages/harness/cli/src/ink",
-    "also changed outside: discreteUpdates",
-    "kept: currentEvent"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
-   "key": "packages/harness/cli/src/ink/events/dispatcher.ts#Dispatcher.discreteUpdates",
-   "title": "`Dispatcher.discreteUpdates` is changed outside `Dispatcher`: 1 file in 1 module",
-   "at": "packages/harness/cli/src/ink/events/dispatcher.ts:175",
-   "notes": [
-    "packages/harness/cli/src/ink/reconciler.ts:511"
-   ],
-   "body": [
-    "Dispatcher.discreteUpdates ◀━ packages/harness/cli/src/ink",
-    "also changed outside: currentUpdatePriority",
-    "kept: currentEvent"
+    "kept: currentEvent, discreteUpdates"
    ],
    "status": "new"
   },
@@ -230,20 +214,6 @@
   },
   {
    "rule": "field-leak",
-   "key": "packages/harness/core/src/codemode/cells.ts#CodeModeCell.getProgress",
-   "title": "`CodeModeCell.getProgress` is changed outside `CodeModeCell`: 1 file in 1 module",
-   "at": "packages/harness/core/src/codemode/cells.ts:61",
-   "notes": [
-    "packages/harness/core/src/tools/code-mode.ts:252"
-   ],
-   "body": [
-    "CodeModeCell.getProgress ◀━ packages/harness/core/src/tools",
-    "also changed outside: rootToolUseId"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
    "key": "packages/harness/core/src/codemode/cells.ts#CodeModeCell.rootToolUseId",
    "title": "`CodeModeCell.rootToolUseId` is changed outside `CodeModeCell`: 1 file in 1 module",
    "at": "packages/harness/core/src/codemode/cells.ts:48",
@@ -252,7 +222,7 @@
    ],
    "body": [
     "CodeModeCell.rootToolUseId ◀━ packages/harness/core/src/tools",
-    "also changed outside: getProgress"
+    "kept: getProgress"
    ],
    "status": "new"
   },
@@ -1321,7 +1291,7 @@
   {
    "rule": "long-file",
    "key": "integration-tests/helpers/hosted-monitor-run-fault-driver.ts",
-   "title": "`integration-tests/helpers/hosted-monitor-run-fault-driver.ts` is long: it has 2329 lines, more than 1500",
+   "title": "`integration-tests/helpers/hosted-monitor-run-fault-driver.ts` is long: it has 2175 lines, more than 1500",
    "at": "integration-tests/helpers/hosted-monitor-run-fault-driver.ts:1",
    "notes": [],
    "body": [],
@@ -1330,7 +1300,7 @@
   {
    "rule": "long-file",
    "key": "packages/acp-bridge/src/bridgeClient.ts",
-   "title": "`packages/acp-bridge/src/bridgeClient.ts` is long: it has 3950 lines, more than 1500",
+   "title": "`packages/acp-bridge/src/bridgeClient.ts` is long: it has 3332 lines, more than 1500",
    "at": "packages/acp-bridge/src/bridgeClient.ts:1",
    "notes": [],
    "body": [],
@@ -1339,7 +1309,7 @@
   {
    "rule": "long-file",
    "key": "packages/acp-bridge/src/bridgeTypes.ts",
-   "title": "`packages/acp-bridge/src/bridgeTypes.ts` is long: it has 1902 lines, more than 1500",
+   "title": "`packages/acp-bridge/src/bridgeTypes.ts` is long: it has 1900 lines, more than 1500",
    "at": "packages/acp-bridge/src/bridgeTypes.ts:1",
    "notes": [],
    "body": [],
@@ -1348,7 +1318,7 @@
   {
    "rule": "long-file",
    "key": "packages/acp-bridge/src/session-control-plane.ts",
-   "title": "`packages/acp-bridge/src/session-control-plane.ts` is long: it has 17364 lines, more than 1500",
+   "title": "`packages/acp-bridge/src/session-control-plane.ts` is long: it has 14612 lines, more than 1500",
    "at": "packages/acp-bridge/src/session-control-plane.ts:1",
    "notes": [],
    "body": [],
@@ -1357,7 +1327,7 @@
   {
    "rule": "long-file",
    "key": "packages/acp-bridge/src/sessionArtifacts.ts",
-   "title": "`packages/acp-bridge/src/sessionArtifacts.ts` is long: it has 3928 lines, more than 1500",
+   "title": "`packages/acp-bridge/src/sessionArtifacts.ts` is long: it has 3843 lines, more than 1500",
    "at": "packages/acp-bridge/src/sessionArtifacts.ts:1",
    "notes": [],
    "body": [],
@@ -1366,7 +1336,7 @@
   {
    "rule": "long-file",
    "key": "packages/acp-bridge/src/transcript-replay.ts",
-   "title": "`packages/acp-bridge/src/transcript-replay.ts` is long: it has 2582 lines, more than 1500",
+   "title": "`packages/acp-bridge/src/transcript-replay.ts` is long: it has 2497 lines, more than 1500",
    "at": "packages/acp-bridge/src/transcript-replay.ts:1",
    "notes": [],
    "body": [],
@@ -1375,7 +1345,7 @@
   {
    "rule": "long-file",
    "key": "packages/channels/base/src/ChannelBase.ts",
-   "title": "`packages/channels/base/src/ChannelBase.ts` is long: it has 8359 lines, more than 1500",
+   "title": "`packages/channels/base/src/ChannelBase.ts` is long: it has 7340 lines, more than 1500",
    "at": "packages/channels/base/src/ChannelBase.ts:1",
    "notes": [],
    "body": [],
@@ -1383,17 +1353,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/channels/base/src/DaemonChannelBridge.ts",
-   "title": "`packages/channels/base/src/DaemonChannelBridge.ts` is long: it has 1557 lines, more than 1500",
-   "at": "packages/channels/base/src/DaemonChannelBridge.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/channels/base/src/SessionRouter.ts",
-   "title": "`packages/channels/base/src/SessionRouter.ts` is long: it has 1764 lines, more than 1500",
+   "title": "`packages/channels/base/src/SessionRouter.ts` is long: it has 1621 lines, more than 1500",
    "at": "packages/channels/base/src/SessionRouter.ts:1",
    "notes": [],
    "body": [],
@@ -1402,7 +1363,7 @@
   {
    "rule": "long-file",
    "key": "packages/channels/dingtalk/src/DingtalkAdapter.ts",
-   "title": "`packages/channels/dingtalk/src/DingtalkAdapter.ts` is long: it has 3535 lines, more than 1500",
+   "title": "`packages/channels/dingtalk/src/DingtalkAdapter.ts` is long: it has 3230 lines, more than 1500",
    "at": "packages/channels/dingtalk/src/DingtalkAdapter.ts:1",
    "notes": [],
    "body": [],
@@ -1411,7 +1372,7 @@
   {
    "rule": "long-file",
    "key": "packages/channels/dws/src/dws-channel.ts",
-   "title": "`packages/channels/dws/src/dws-channel.ts` is long: it has 3132 lines, more than 1500",
+   "title": "`packages/channels/dws/src/dws-channel.ts` is long: it has 2938 lines, more than 1500",
    "at": "packages/channels/dws/src/dws-channel.ts:1",
    "notes": [],
    "body": [],
@@ -1420,7 +1381,7 @@
   {
    "rule": "long-file",
    "key": "packages/channels/feishu/src/FeishuAdapter.ts",
-   "title": "`packages/channels/feishu/src/FeishuAdapter.ts` is long: it has 2866 lines, more than 1500",
+   "title": "`packages/channels/feishu/src/FeishuAdapter.ts` is long: it has 2520 lines, more than 1500",
    "at": "packages/channels/feishu/src/FeishuAdapter.ts:1",
    "notes": [],
    "body": [],
@@ -1429,7 +1390,7 @@
   {
    "rule": "long-file",
    "key": "packages/channels/github/src/GithubAdapter.ts",
-   "title": "`packages/channels/github/src/GithubAdapter.ts` is long: it has 7556 lines, more than 1500",
+   "title": "`packages/channels/github/src/GithubAdapter.ts` is long: it has 5858 lines, more than 1500",
    "at": "packages/channels/github/src/GithubAdapter.ts:1",
    "notes": [],
    "body": [],
@@ -1438,7 +1399,7 @@
   {
    "rule": "long-file",
    "key": "packages/channels/github/src/managed-github-adapter.ts",
-   "title": "`packages/channels/github/src/managed-github-adapter.ts` is long: it has 1891 lines, more than 1500",
+   "title": "`packages/channels/github/src/managed-github-adapter.ts` is long: it has 1532 lines, more than 1500",
    "at": "packages/channels/github/src/managed-github-adapter.ts:1",
    "notes": [],
    "body": [],
@@ -1447,7 +1408,7 @@
   {
    "rule": "long-file",
    "key": "packages/channels/qqbot/src/QQChannel.ts",
-   "title": "`packages/channels/qqbot/src/QQChannel.ts` is long: it has 6740 lines, more than 1500",
+   "title": "`packages/channels/qqbot/src/QQChannel.ts` is long: it has 4600 lines, more than 1500",
    "at": "packages/channels/qqbot/src/QQChannel.ts:1",
    "notes": [],
    "body": [],
@@ -1456,7 +1417,7 @@
   {
    "rule": "long-file",
    "key": "packages/channels/wecom/src/WeComAdapter.ts",
-   "title": "`packages/channels/wecom/src/WeComAdapter.ts` is long: it has 1991 lines, more than 1500",
+   "title": "`packages/channels/wecom/src/WeComAdapter.ts` is long: it has 1927 lines, more than 1500",
    "at": "packages/channels/wecom/src/WeComAdapter.ts:1",
    "notes": [],
    "body": [],
@@ -1465,7 +1426,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/acp-integration/acpAgent.ts",
-   "title": "`packages/cli/src/acp-integration/acpAgent.ts` is long: it has 18380 lines, more than 1500",
+   "title": "`packages/cli/src/acp-integration/acpAgent.ts` is long: it has 16737 lines, more than 1500",
    "at": "packages/cli/src/acp-integration/acpAgent.ts:1",
    "notes": [],
    "body": [],
@@ -1474,7 +1435,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/acp-integration/session/Session.ts",
-   "title": "`packages/cli/src/acp-integration/session/Session.ts` is long: it has 21364 lines, more than 1500",
+   "title": "`packages/cli/src/acp-integration/session/Session.ts` is long: it has 18730 lines, more than 1500",
    "at": "packages/cli/src/acp-integration/session/Session.ts:1",
    "notes": [],
    "body": [],
@@ -1483,7 +1444,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/agent-view/supervisor-process.ts",
-   "title": "`packages/cli/src/agent-view/supervisor-process.ts` is long: it has 4352 lines, more than 1500",
+   "title": "`packages/cli/src/agent-view/supervisor-process.ts` is long: it has 4111 lines, more than 1500",
    "at": "packages/cli/src/agent-view/supervisor-process.ts:1",
    "notes": [],
    "body": [],
@@ -1492,7 +1453,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/commands/autofix-pr/snapshot.ts",
-   "title": "`packages/cli/src/commands/autofix-pr/snapshot.ts` is long: it has 2009 lines, more than 1500",
+   "title": "`packages/cli/src/commands/autofix-pr/snapshot.ts` is long: it has 1880 lines, more than 1500",
    "at": "packages/cli/src/commands/autofix-pr/snapshot.ts:1",
    "notes": [],
    "body": [],
@@ -1501,7 +1462,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/commands/channel/daemon-worker.ts",
-   "title": "`packages/cli/src/commands/channel/daemon-worker.ts` is long: it has 1807 lines, more than 1500",
+   "title": "`packages/cli/src/commands/channel/daemon-worker.ts` is long: it has 1649 lines, more than 1500",
    "at": "packages/cli/src/commands/channel/daemon-worker.ts:1",
    "notes": [],
    "body": [],
@@ -1510,7 +1471,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/commands/daemon.ts",
-   "title": "`packages/cli/src/commands/daemon.ts` is long: it has 1775 lines, more than 1500",
+   "title": "`packages/cli/src/commands/daemon.ts` is long: it has 1731 lines, more than 1500",
    "at": "packages/cli/src/commands/daemon.ts:1",
    "notes": [],
    "body": [],
@@ -1519,7 +1480,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/commands/review/agent-prompt.ts",
-   "title": "`packages/cli/src/commands/review/agent-prompt.ts` is long: it has 3155 lines, more than 1500",
+   "title": "`packages/cli/src/commands/review/agent-prompt.ts` is long: it has 2916 lines, more than 1500",
    "at": "packages/cli/src/commands/review/agent-prompt.ts:1",
    "notes": [],
    "body": [],
@@ -1527,26 +1488,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/cli/src/commands/review/base-tree.ts",
-   "title": "`packages/cli/src/commands/review/base-tree.ts` is long: it has 1622 lines, more than 1500",
-   "at": "packages/cli/src/commands/review/base-tree.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "packages/cli/src/commands/review/capture-tui.ts",
-   "title": "`packages/cli/src/commands/review/capture-tui.ts` is long: it has 2282 lines, more than 1500",
-   "at": "packages/cli/src/commands/review/capture-tui.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/cli/src/commands/review/compose-review.ts",
-   "title": "`packages/cli/src/commands/review/compose-review.ts` is long: it has 6339 lines, more than 1500",
+   "title": "`packages/cli/src/commands/review/compose-review.ts` is long: it has 5004 lines, more than 1500",
    "at": "packages/cli/src/commands/review/compose-review.ts:1",
    "notes": [],
    "body": [],
@@ -1554,44 +1497,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/cli/src/commands/review/fetch-pr.ts",
-   "title": "`packages/cli/src/commands/review/fetch-pr.ts` is long: it has 1966 lines, more than 1500",
-   "at": "packages/cli/src/commands/review/fetch-pr.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "packages/cli/src/commands/review/lib/worktree.ts",
-   "title": "`packages/cli/src/commands/review/lib/worktree.ts` is long: it has 1733 lines, more than 1500",
-   "at": "packages/cli/src/commands/review/lib/worktree.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "packages/cli/src/commands/review/pr-context.ts",
-   "title": "`packages/cli/src/commands/review/pr-context.ts` is long: it has 1888 lines, more than 1500",
-   "at": "packages/cli/src/commands/review/pr-context.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "packages/cli/src/commands/review/submit.ts",
-   "title": "`packages/cli/src/commands/review/submit.ts` is long: it has 1872 lines, more than 1500",
-   "at": "packages/cli/src/commands/review/submit.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/cli/src/commands/review/test-efficacy.ts",
-   "title": "`packages/cli/src/commands/review/test-efficacy.ts` is long: it has 2771 lines, more than 1500",
+   "title": "`packages/cli/src/commands/review/test-efficacy.ts` is long: it has 2285 lines, more than 1500",
    "at": "packages/cli/src/commands/review/test-efficacy.ts:1",
    "notes": [],
    "body": [],
@@ -1600,7 +1507,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/config/config.ts",
-   "title": "`packages/cli/src/config/config.ts` is long: it has 2675 lines, more than 1500",
+   "title": "`packages/cli/src/config/config.ts` is long: it has 2419 lines, more than 1500",
    "at": "packages/cli/src/config/config.ts:1",
    "notes": [],
    "body": [],
@@ -1608,17 +1515,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/cli/src/llm.tsx",
-   "title": "`packages/cli/src/llm.tsx` is long: it has 1728 lines, more than 1500",
-   "at": "packages/cli/src/llm.tsx:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/cli/src/nonInteractiveCli.ts",
-   "title": "`packages/cli/src/nonInteractiveCli.ts` is long: it has 4161 lines, more than 1500",
+   "title": "`packages/cli/src/nonInteractiveCli.ts` is long: it has 3446 lines, more than 1500",
    "at": "packages/cli/src/nonInteractiveCli.ts:1",
    "notes": [],
    "body": [],
@@ -1626,17 +1524,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/cli/src/serve/acp-http/connection-registry.ts",
-   "title": "`packages/cli/src/serve/acp-http/connection-registry.ts` is long: it has 1507 lines, more than 1500",
-   "at": "packages/cli/src/serve/acp-http/connection-registry.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/cli/src/serve/acp-http/dispatch.ts",
-   "title": "`packages/cli/src/serve/acp-http/dispatch.ts` is long: it has 6253 lines, more than 1500",
+   "title": "`packages/cli/src/serve/acp-http/dispatch.ts` is long: it has 5568 lines, more than 1500",
    "at": "packages/cli/src/serve/acp-http/dispatch.ts:1",
    "notes": [],
    "body": [],
@@ -1645,7 +1534,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/serve/acp-http/index.ts",
-   "title": "`packages/cli/src/serve/acp-http/index.ts` is long: it has 2590 lines, more than 1500",
+   "title": "`packages/cli/src/serve/acp-http/index.ts` is long: it has 2239 lines, more than 1500",
    "at": "packages/cli/src/serve/acp-http/index.ts:1",
    "notes": [],
    "body": [],
@@ -1654,7 +1543,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/serve/agent-host-client.ts",
-   "title": "`packages/cli/src/serve/agent-host-client.ts` is long: it has 1684 lines, more than 1500",
+   "title": "`packages/cli/src/serve/agent-host-client.ts` is long: it has 1546 lines, more than 1500",
    "at": "packages/cli/src/serve/agent-host-client.ts:1",
    "notes": [],
    "body": [],
@@ -1663,7 +1552,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/serve/channel-worker-supervisor.ts",
-   "title": "`packages/cli/src/serve/channel-worker-supervisor.ts` is long: it has 1718 lines, more than 1500",
+   "title": "`packages/cli/src/serve/channel-worker-supervisor.ts` is long: it has 1650 lines, more than 1500",
    "at": "packages/cli/src/serve/channel-worker-supervisor.ts:1",
    "notes": [],
    "body": [],
@@ -1672,7 +1561,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/serve/conversations/standalone-session-service.ts",
-   "title": "`packages/cli/src/serve/conversations/standalone-session-service.ts` is long: it has 3483 lines, more than 1500",
+   "title": "`packages/cli/src/serve/conversations/standalone-session-service.ts` is long: it has 3419 lines, more than 1500",
    "at": "packages/cli/src/serve/conversations/standalone-session-service.ts:1",
    "notes": [],
    "body": [],
@@ -1681,7 +1570,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/serve/create-sub-session.ts",
-   "title": "`packages/cli/src/serve/create-sub-session.ts` is long: it has 2224 lines, more than 1500",
+   "title": "`packages/cli/src/serve/create-sub-session.ts` is long: it has 2076 lines, more than 1500",
    "at": "packages/cli/src/serve/create-sub-session.ts:1",
    "notes": [],
    "body": [],
@@ -1690,7 +1579,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/serve/daemon-git-worktree-guard.ts",
-   "title": "`packages/cli/src/serve/daemon-git-worktree-guard.ts` is long: it has 2587 lines, more than 1500",
+   "title": "`packages/cli/src/serve/daemon-git-worktree-guard.ts` is long: it has 2436 lines, more than 1500",
    "at": "packages/cli/src/serve/daemon-git-worktree-guard.ts:1",
    "notes": [],
    "body": [],
@@ -1699,7 +1588,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/serve/daemon-logger.ts",
-   "title": "`packages/cli/src/serve/daemon-logger.ts` is long: it has 1765 lines, more than 1500",
+   "title": "`packages/cli/src/serve/daemon-logger.ts` is long: it has 1740 lines, more than 1500",
    "at": "packages/cli/src/serve/daemon-logger.ts:1",
    "notes": [],
    "body": [],
@@ -1708,7 +1597,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/serve/daemon-status.ts",
-   "title": "`packages/cli/src/serve/daemon-status.ts` is long: it has 1542 lines, more than 1500",
+   "title": "`packages/cli/src/serve/daemon-status.ts` is long: it has 1501 lines, more than 1500",
    "at": "packages/cli/src/serve/daemon-status.ts:1",
    "notes": [],
    "body": [],
@@ -1717,7 +1606,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/serve/fs/workspace-file-system.ts",
-   "title": "`packages/cli/src/serve/fs/workspace-file-system.ts` is long: it has 2779 lines, more than 1500",
+   "title": "`packages/cli/src/serve/fs/workspace-file-system.ts` is long: it has 2593 lines, more than 1500",
    "at": "packages/cli/src/serve/fs/workspace-file-system.ts:1",
    "notes": [],
    "body": [],
@@ -1726,7 +1615,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/serve/hosted-child-agent-session.ts",
-   "title": "`packages/cli/src/serve/hosted-child-agent-session.ts` is long: it has 1902 lines, more than 1500",
+   "title": "`packages/cli/src/serve/hosted-child-agent-session.ts` is long: it has 1664 lines, more than 1500",
    "at": "packages/cli/src/serve/hosted-child-agent-session.ts:1",
    "notes": [],
    "body": [],
@@ -1735,7 +1624,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/serve/hosted-harness-model.ts",
-   "title": "`packages/cli/src/serve/hosted-harness-model.ts` is long: it has 1624 lines, more than 1500",
+   "title": "`packages/cli/src/serve/hosted-harness-model.ts` is long: it has 1580 lines, more than 1500",
    "at": "packages/cli/src/serve/hosted-harness-model.ts:1",
    "notes": [],
    "body": [],
@@ -1744,7 +1633,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/serve/hosted-harness-session/session-open.ts",
-   "title": "`packages/cli/src/serve/hosted-harness-session/session-open.ts` is long: it has 3672 lines, more than 1500",
+   "title": "`packages/cli/src/serve/hosted-harness-session/session-open.ts` is long: it has 3260 lines, more than 1500",
    "at": "packages/cli/src/serve/hosted-harness-session/session-open.ts:1",
    "notes": [],
    "body": [],
@@ -1752,17 +1641,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/cli/src/serve/hosted-harness-session/takeover-routes.ts",
-   "title": "`packages/cli/src/serve/hosted-harness-session/takeover-routes.ts` is long: it has 1513 lines, more than 1500",
-   "at": "packages/cli/src/serve/hosted-harness-session/takeover-routes.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/cli/src/serve/hosted-harness-session/turn.ts",
-   "title": "`packages/cli/src/serve/hosted-harness-session/turn.ts` is long: it has 1773 lines, more than 1500",
+   "title": "`packages/cli/src/serve/hosted-harness-session/turn.ts` is long: it has 1610 lines, more than 1500",
    "at": "packages/cli/src/serve/hosted-harness-session/turn.ts:1",
    "notes": [],
    "body": [],
@@ -1771,7 +1651,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/serve/hosted-hook-session.ts",
-   "title": "`packages/cli/src/serve/hosted-hook-session.ts` is long: it has 2231 lines, more than 1500",
+   "title": "`packages/cli/src/serve/hosted-hook-session.ts` is long: it has 2017 lines, more than 1500",
    "at": "packages/cli/src/serve/hosted-hook-session.ts:1",
    "notes": [],
    "body": [],
@@ -1779,17 +1659,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/cli/src/serve/hosted-mcp-session.ts",
-   "title": "`packages/cli/src/serve/hosted-mcp-session.ts` is long: it has 1538 lines, more than 1500",
-   "at": "packages/cli/src/serve/hosted-mcp-session.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/cli/src/serve/hosted-runtime-recovery.ts",
-   "title": "`packages/cli/src/serve/hosted-runtime-recovery.ts` is long: it has 2755 lines, more than 1500",
+   "title": "`packages/cli/src/serve/hosted-runtime-recovery.ts` is long: it has 2536 lines, more than 1500",
    "at": "packages/cli/src/serve/hosted-runtime-recovery.ts:1",
    "notes": [],
    "body": [],
@@ -1798,7 +1669,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/serve/hosted-team-session.ts",
-   "title": "`packages/cli/src/serve/hosted-team-session.ts` is long: it has 2060 lines, more than 1500",
+   "title": "`packages/cli/src/serve/hosted-team-session.ts` is long: it has 1879 lines, more than 1500",
    "at": "packages/cli/src/serve/hosted-team-session.ts:1",
    "notes": [],
    "body": [],
@@ -1807,7 +1678,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/serve/hosted-workspace-tool-turn.ts",
-   "title": "`packages/cli/src/serve/hosted-workspace-tool-turn.ts` is long: it has 9920 lines, more than 1500",
+   "title": "`packages/cli/src/serve/hosted-workspace-tool-turn.ts` is long: it has 9184 lines, more than 1500",
    "at": "packages/cli/src/serve/hosted-workspace-tool-turn.ts:1",
    "notes": [],
    "body": [],
@@ -1816,7 +1687,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/serve/live/live-host-coordinator.ts",
-   "title": "`packages/cli/src/serve/live/live-host-coordinator.ts` is long: it has 1701 lines, more than 1500",
+   "title": "`packages/cli/src/serve/live/live-host-coordinator.ts` is long: it has 1676 lines, more than 1500",
    "at": "packages/cli/src/serve/live/live-host-coordinator.ts:1",
    "notes": [],
    "body": [],
@@ -1825,7 +1696,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/serve/live/live-session-coordinator.ts",
-   "title": "`packages/cli/src/serve/live/live-session-coordinator.ts` is long: it has 2166 lines, more than 1500",
+   "title": "`packages/cli/src/serve/live/live-session-coordinator.ts` is long: it has 2109 lines, more than 1500",
    "at": "packages/cli/src/serve/live/live-session-coordinator.ts:1",
    "notes": [],
    "body": [],
@@ -1834,7 +1705,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/serve/live/qwen-realtime-session.ts",
-   "title": "`packages/cli/src/serve/live/qwen-realtime-session.ts` is long: it has 2212 lines, more than 1500",
+   "title": "`packages/cli/src/serve/live/qwen-realtime-session.ts` is long: it has 2158 lines, more than 1500",
    "at": "packages/cli/src/serve/live/qwen-realtime-session.ts:1",
    "notes": [],
    "body": [],
@@ -1843,7 +1714,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/serve/managed-runtime-tool-executor.ts",
-   "title": "`packages/cli/src/serve/managed-runtime-tool-executor.ts` is long: it has 3095 lines, more than 1500",
+   "title": "`packages/cli/src/serve/managed-runtime-tool-executor.ts` is long: it has 2844 lines, more than 1500",
    "at": "packages/cli/src/serve/managed-runtime-tool-executor.ts:1",
    "notes": [],
    "body": [],
@@ -1852,7 +1723,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/serve/routes/scheduled-tasks.ts",
-   "title": "`packages/cli/src/serve/routes/scheduled-tasks.ts` is long: it has 2221 lines, more than 1500",
+   "title": "`packages/cli/src/serve/routes/scheduled-tasks.ts` is long: it has 2067 lines, more than 1500",
    "at": "packages/cli/src/serve/routes/scheduled-tasks.ts:1",
    "notes": [],
    "body": [],
@@ -1861,7 +1732,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/serve/routes/session.ts",
-   "title": "`packages/cli/src/serve/routes/session.ts` is long: it has 13555 lines, more than 1500",
+   "title": "`packages/cli/src/serve/routes/session.ts` is long: it has 12385 lines, more than 1500",
    "at": "packages/cli/src/serve/routes/session.ts:1",
    "notes": [],
    "body": [],
@@ -1870,7 +1741,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/serve/routes/workspace-extensions.ts",
-   "title": "`packages/cli/src/serve/routes/workspace-extensions.ts` is long: it has 2730 lines, more than 1500",
+   "title": "`packages/cli/src/serve/routes/workspace-extensions.ts` is long: it has 2680 lines, more than 1500",
    "at": "packages/cli/src/serve/routes/workspace-extensions.ts:1",
    "notes": [],
    "body": [],
@@ -1879,7 +1750,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/serve/routes/workspace-management.ts",
-   "title": "`packages/cli/src/serve/routes/workspace-management.ts` is long: it has 2446 lines, more than 1500",
+   "title": "`packages/cli/src/serve/routes/workspace-management.ts` is long: it has 2326 lines, more than 1500",
    "at": "packages/cli/src/serve/routes/workspace-management.ts:1",
    "notes": [],
    "body": [],
@@ -1888,7 +1759,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/serve/run-qwen-serve.ts",
-   "title": "`packages/cli/src/serve/run-qwen-serve.ts` is long: it has 11241 lines, more than 1500",
+   "title": "`packages/cli/src/serve/run-qwen-serve.ts` is long: it has 10313 lines, more than 1500",
    "at": "packages/cli/src/serve/run-qwen-serve.ts:1",
    "notes": [],
    "body": [],
@@ -1897,7 +1768,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/serve/server.ts",
-   "title": "`packages/cli/src/serve/server.ts` is long: it has 4536 lines, more than 1500",
+   "title": "`packages/cli/src/serve/server.ts` is long: it has 4122 lines, more than 1500",
    "at": "packages/cli/src/serve/server.ts:1",
    "notes": [],
    "body": [],
@@ -1906,7 +1777,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/serve/server/session-list.ts",
-   "title": "`packages/cli/src/serve/server/session-list.ts` is long: it has 1893 lines, more than 1500",
+   "title": "`packages/cli/src/serve/server/session-list.ts` is long: it has 1858 lines, more than 1500",
    "at": "packages/cli/src/serve/server/session-list.ts:1",
    "notes": [],
    "body": [],
@@ -1915,7 +1786,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/serve/session-agents/orchestrator.ts",
-   "title": "`packages/cli/src/serve/session-agents/orchestrator.ts` is long: it has 3355 lines, more than 1500",
+   "title": "`packages/cli/src/serve/session-agents/orchestrator.ts` is long: it has 2854 lines, more than 1500",
    "at": "packages/cli/src/serve/session-agents/orchestrator.ts:1",
    "notes": [],
    "body": [],
@@ -1924,7 +1795,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/serve/workspace-agents.ts",
-   "title": "`packages/cli/src/serve/workspace-agents.ts` is long: it has 2010 lines, more than 1500",
+   "title": "`packages/cli/src/serve/workspace-agents.ts` is long: it has 1869 lines, more than 1500",
    "at": "packages/cli/src/serve/workspace-agents.ts:1",
    "notes": [],
    "body": [],
@@ -1933,7 +1804,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/serve/workspace-service/index.ts",
-   "title": "`packages/cli/src/serve/workspace-service/index.ts` is long: it has 1811 lines, more than 1500",
+   "title": "`packages/cli/src/serve/workspace-service/index.ts` is long: it has 1642 lines, more than 1500",
    "at": "packages/cli/src/serve/workspace-service/index.ts:1",
    "notes": [],
    "body": [],
@@ -1942,7 +1813,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/ui/AppContainer.tsx",
-   "title": "`packages/cli/src/ui/AppContainer.tsx` is long: it has 5738 lines, more than 1500",
+   "title": "`packages/cli/src/ui/AppContainer.tsx` is long: it has 4756 lines, more than 1500",
    "at": "packages/cli/src/ui/AppContainer.tsx:1",
    "notes": [],
    "body": [],
@@ -1951,7 +1822,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/ui/components/background-view/BackgroundTasksDialog.tsx",
-   "title": "`packages/cli/src/ui/components/background-view/BackgroundTasksDialog.tsx` is long: it has 1762 lines, more than 1500",
+   "title": "`packages/cli/src/ui/components/background-view/BackgroundTasksDialog.tsx` is long: it has 1642 lines, more than 1500",
    "at": "packages/cli/src/ui/components/background-view/BackgroundTasksDialog.tsx:1",
    "notes": [],
    "body": [],
@@ -1960,7 +1831,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/ui/components/InputPrompt.tsx",
-   "title": "`packages/cli/src/ui/components/InputPrompt.tsx` is long: it has 2431 lines, more than 1500",
+   "title": "`packages/cli/src/ui/components/InputPrompt.tsx` is long: it has 1947 lines, more than 1500",
    "at": "packages/cli/src/ui/components/InputPrompt.tsx:1",
    "notes": [],
    "body": [],
@@ -1969,7 +1840,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/ui/components/shared/text-buffer.ts",
-   "title": "`packages/cli/src/ui/components/shared/text-buffer.ts` is long: it has 2494 lines, more than 1500",
+   "title": "`packages/cli/src/ui/components/shared/text-buffer.ts` is long: it has 2402 lines, more than 1500",
    "at": "packages/cli/src/ui/components/shared/text-buffer.ts:1",
    "notes": [],
    "body": [],
@@ -1977,17 +1848,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/cli/src/ui/contexts/KeypressContext.tsx",
-   "title": "`packages/cli/src/ui/contexts/KeypressContext.tsx` is long: it has 1507 lines, more than 1500",
-   "at": "packages/cli/src/ui/contexts/KeypressContext.tsx:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/cli/src/ui/hooks/slashCommandProcessor.ts",
-   "title": "`packages/cli/src/ui/hooks/slashCommandProcessor.ts` is long: it has 1707 lines, more than 1500",
+   "title": "`packages/cli/src/ui/hooks/slashCommandProcessor.ts` is long: it has 1621 lines, more than 1500",
    "at": "packages/cli/src/ui/hooks/slashCommandProcessor.ts:1",
    "notes": [],
    "body": [],
@@ -1996,7 +1858,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/ui/hooks/use-llm-stream.ts",
-   "title": "`packages/cli/src/ui/hooks/use-llm-stream.ts` is long: it has 8582 lines, more than 1500",
+   "title": "`packages/cli/src/ui/hooks/use-llm-stream.ts` is long: it has 7142 lines, more than 1500",
    "at": "packages/cli/src/ui/hooks/use-llm-stream.ts:1",
    "notes": [],
    "body": [],
@@ -2014,7 +1876,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/ui/opentui/dialogs-auth.tsx",
-   "title": "`packages/cli/src/ui/opentui/dialogs-auth.tsx` is long: it has 1852 lines, more than 1500",
+   "title": "`packages/cli/src/ui/opentui/dialogs-auth.tsx` is long: it has 1815 lines, more than 1500",
    "at": "packages/cli/src/ui/opentui/dialogs-auth.tsx:1",
    "notes": [],
    "body": [],
@@ -2023,7 +1885,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/ui/opentui/input-prompt.tsx",
-   "title": "`packages/cli/src/ui/opentui/input-prompt.tsx` is long: it has 2362 lines, more than 1500",
+   "title": "`packages/cli/src/ui/opentui/input-prompt.tsx` is long: it has 2179 lines, more than 1500",
    "at": "packages/cli/src/ui/opentui/input-prompt.tsx:1",
    "notes": [],
    "body": [],
@@ -2032,7 +1894,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/ui/opentui/live-session.ts",
-   "title": "`packages/cli/src/ui/opentui/live-session.ts` is long: it has 1963 lines, more than 1500",
+   "title": "`packages/cli/src/ui/opentui/live-session.ts` is long: it has 1830 lines, more than 1500",
    "at": "packages/cli/src/ui/opentui/live-session.ts:1",
    "notes": [],
    "body": [],
@@ -2041,7 +1903,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/ui/opentui/opentui-app-shell.tsx",
-   "title": "`packages/cli/src/ui/opentui/opentui-app-shell.tsx` is long: it has 1970 lines, more than 1500",
+   "title": "`packages/cli/src/ui/opentui/opentui-app-shell.tsx` is long: it has 1754 lines, more than 1500",
    "at": "packages/cli/src/ui/opentui/opentui-app-shell.tsx:1",
    "notes": [],
    "body": [],
@@ -2050,17 +1912,8 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/ui/opentui/transcript-view.tsx",
-   "title": "`packages/cli/src/ui/opentui/transcript-view.tsx` is long: it has 1554 lines, more than 1500",
+   "title": "`packages/cli/src/ui/opentui/transcript-view.tsx` is long: it has 1548 lines, more than 1500",
    "at": "packages/cli/src/ui/opentui/transcript-view.tsx:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "packages/cli/src/ui/standalone-update.ts",
-   "title": "`packages/cli/src/ui/standalone-update.ts` is long: it has 1515 lines, more than 1500",
-   "at": "packages/cli/src/ui/standalone-update.ts:1",
    "notes": [],
    "body": [],
    "status": "new"
@@ -2076,17 +1929,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/core/src/agents/arena/ArenaManager.ts",
-   "title": "`packages/core/src/agents/arena/ArenaManager.ts` is long: it has 1783 lines, more than 1500",
-   "at": "packages/core/src/agents/arena/ArenaManager.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/core/src/agents/background-agent-resume.ts",
-   "title": "`packages/core/src/agents/background-agent-resume.ts` is long: it has 1933 lines, more than 1500",
+   "title": "`packages/core/src/agents/background-agent-resume.ts` is long: it has 1785 lines, more than 1500",
    "at": "packages/core/src/agents/background-agent-resume.ts:1",
    "notes": [],
    "body": [],
@@ -2094,17 +1938,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/core/src/agents/background-tasks.ts",
-   "title": "`packages/core/src/agents/background-tasks.ts` is long: it has 1905 lines, more than 1500",
-   "at": "packages/core/src/agents/background-tasks.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/core/src/agents/runtime/agent-core.ts",
-   "title": "`packages/core/src/agents/runtime/agent-core.ts` is long: it has 3757 lines, more than 1500",
+   "title": "`packages/core/src/agents/runtime/agent-core.ts` is long: it has 3150 lines, more than 1500",
    "at": "packages/core/src/agents/runtime/agent-core.ts:1",
    "notes": [],
    "body": [],
@@ -2113,7 +1948,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/agents/runtime/workflow-orchestrator.ts",
-   "title": "`packages/core/src/agents/runtime/workflow-orchestrator.ts` is long: it has 2290 lines, more than 1500",
+   "title": "`packages/core/src/agents/runtime/workflow-orchestrator.ts` is long: it has 1914 lines, more than 1500",
    "at": "packages/core/src/agents/runtime/workflow-orchestrator.ts:1",
    "notes": [],
    "body": [],
@@ -2122,7 +1957,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/agents/runtime/workflow-sandbox.ts",
-   "title": "`packages/core/src/agents/runtime/workflow-sandbox.ts` is long: it has 1585 lines, more than 1500",
+   "title": "`packages/core/src/agents/runtime/workflow-sandbox.ts` is long: it has 1620 lines, more than 1500",
    "at": "packages/core/src/agents/runtime/workflow-sandbox.ts:1",
    "notes": [],
    "body": [],
@@ -2131,7 +1966,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/agents/team/TeamManager.ts",
-   "title": "`packages/core/src/agents/team/TeamManager.ts` is long: it has 2160 lines, more than 1500",
+   "title": "`packages/core/src/agents/team/TeamManager.ts` is long: it has 1555 lines, more than 1500",
    "at": "packages/core/src/agents/team/TeamManager.ts:1",
    "notes": [],
    "body": [],
@@ -2140,7 +1975,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/agents/workflow-run-registry.ts",
-   "title": "`packages/core/src/agents/workflow-run-registry.ts` is long: it has 1885 lines, more than 1500",
+   "title": "`packages/core/src/agents/workflow-run-registry.ts` is long: it has 1610 lines, more than 1500",
    "at": "packages/core/src/agents/workflow-run-registry.ts:1",
    "notes": [],
    "body": [],
@@ -2149,7 +1984,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/config/config.ts",
-   "title": "`packages/core/src/config/config.ts` is long: it has 12816 lines, more than 1500",
+   "title": "`packages/core/src/config/config.ts` is long: it has 10173 lines, more than 1500",
    "at": "packages/core/src/config/config.ts:1",
    "notes": [],
    "body": [],
@@ -2157,17 +1992,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/core/src/core/anthropicContentGenerator/anthropicContentGenerator.ts",
-   "title": "`packages/core/src/core/anthropicContentGenerator/anthropicContentGenerator.ts` is long: it has 1662 lines, more than 1500",
-   "at": "packages/core/src/core/anthropicContentGenerator/anthropicContentGenerator.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/core/src/core/client.ts",
-   "title": "`packages/core/src/core/client.ts` is long: it has 6682 lines, more than 1500",
+   "title": "`packages/core/src/core/client.ts` is long: it has 5322 lines, more than 1500",
    "at": "packages/core/src/core/client.ts:1",
    "notes": [],
    "body": [],
@@ -2176,7 +2002,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/core/coreToolScheduler.ts",
-   "title": "`packages/core/src/core/coreToolScheduler.ts` is long: it has 8551 lines, more than 1500",
+   "title": "`packages/core/src/core/coreToolScheduler.ts` is long: it has 7476 lines, more than 1500",
    "at": "packages/core/src/core/coreToolScheduler.ts:1",
    "notes": [],
    "body": [],
@@ -2185,7 +2011,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/core/llm-chat.ts",
-   "title": "`packages/core/src/core/llm-chat.ts` is long: it has 7150 lines, more than 1500",
+   "title": "`packages/core/src/core/llm-chat.ts` is long: it has 5549 lines, more than 1500",
    "at": "packages/core/src/core/llm-chat.ts:1",
    "notes": [],
    "body": [],
@@ -2193,17 +2019,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/core/src/core/loggingContentGenerator/loggingContentGenerator.ts",
-   "title": "`packages/core/src/core/loggingContentGenerator/loggingContentGenerator.ts` is long: it has 1576 lines, more than 1500",
-   "at": "packages/core/src/core/loggingContentGenerator/loggingContentGenerator.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/core/src/core/openaiContentGenerator/converter.ts",
-   "title": "`packages/core/src/core/openaiContentGenerator/converter.ts` is long: it has 2183 lines, more than 1500",
+   "title": "`packages/core/src/core/openaiContentGenerator/converter.ts` is long: it has 2019 lines, more than 1500",
    "at": "packages/core/src/core/openaiContentGenerator/converter.ts:1",
    "notes": [],
    "body": [],
@@ -2212,7 +2029,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/core/openaiContentGenerator/pipeline.ts",
-   "title": "`packages/core/src/core/openaiContentGenerator/pipeline.ts` is long: it has 1653 lines, more than 1500",
+   "title": "`packages/core/src/core/openaiContentGenerator/pipeline.ts` is long: it has 1652 lines, more than 1500",
    "at": "packages/core/src/core/openaiContentGenerator/pipeline.ts:1",
    "notes": [],
    "body": [],
@@ -2221,7 +2038,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/extension/extension-store.ts",
-   "title": "`packages/core/src/extension/extension-store.ts` is long: it has 2756 lines, more than 1500",
+   "title": "`packages/core/src/extension/extension-store.ts` is long: it has 2557 lines, more than 1500",
    "at": "packages/core/src/extension/extension-store.ts:1",
    "notes": [],
    "body": [],
@@ -2230,7 +2047,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/extension/extensionManager.ts",
-   "title": "`packages/core/src/extension/extensionManager.ts` is long: it has 3629 lines, more than 1500",
+   "title": "`packages/core/src/extension/extensionManager.ts` is long: it has 3287 lines, more than 1500",
    "at": "packages/core/src/extension/extensionManager.ts:1",
    "notes": [],
    "body": [],
@@ -2238,17 +2055,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/core/src/hooks/hookRunner.ts",
-   "title": "`packages/core/src/hooks/hookRunner.ts` is long: it has 1711 lines, more than 1500",
-   "at": "packages/core/src/hooks/hookRunner.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/core/src/lsp/native-lsp-service.ts",
-   "title": "`packages/core/src/lsp/native-lsp-service.ts` is long: it has 2608 lines, more than 1500",
+   "title": "`packages/core/src/lsp/native-lsp-service.ts` is long: it has 2196 lines, more than 1500",
    "at": "packages/core/src/lsp/native-lsp-service.ts:1",
    "notes": [],
    "body": [],
@@ -2257,7 +2065,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/managed-runtime/http-managed-session-store.ts",
-   "title": "`packages/core/src/managed-runtime/http-managed-session-store.ts` is long: it has 4014 lines, more than 1500",
+   "title": "`packages/core/src/managed-runtime/http-managed-session-store.ts` is long: it has 3732 lines, more than 1500",
    "at": "packages/core/src/managed-runtime/http-managed-session-store.ts:1",
    "notes": [],
    "body": [],
@@ -2266,7 +2074,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/managed-runtime/managed-harness-checkpoint.ts",
-   "title": "`packages/core/src/managed-runtime/managed-harness-checkpoint.ts` is long: it has 2097 lines, more than 1500",
+   "title": "`packages/core/src/managed-runtime/managed-harness-checkpoint.ts` is long: it has 2072 lines, more than 1500",
    "at": "packages/core/src/managed-runtime/managed-harness-checkpoint.ts:1",
    "notes": [],
    "body": [],
@@ -2275,7 +2083,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/managed-runtime/managed-harness-factory.ts",
-   "title": "`packages/core/src/managed-runtime/managed-harness-factory.ts` is long: it has 1603 lines, more than 1500",
+   "title": "`packages/core/src/managed-runtime/managed-harness-factory.ts` is long: it has 1537 lines, more than 1500",
    "at": "packages/core/src/managed-runtime/managed-harness-factory.ts:1",
    "notes": [],
    "body": [],
@@ -2284,7 +2092,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/managed-runtime/managed-session-authority.ts",
-   "title": "`packages/core/src/managed-runtime/managed-session-authority.ts` is long: it has 4453 lines, more than 1500",
+   "title": "`packages/core/src/managed-runtime/managed-session-authority.ts` is long: it has 3907 lines, more than 1500",
    "at": "packages/core/src/managed-runtime/managed-session-authority.ts:1",
    "notes": [],
    "body": [],
@@ -2293,7 +2101,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/memory/manager.ts",
-   "title": "`packages/core/src/memory/manager.ts` is long: it has 2913 lines, more than 1500",
+   "title": "`packages/core/src/memory/manager.ts` is long: it has 2352 lines, more than 1500",
    "at": "packages/core/src/memory/manager.ts:1",
    "notes": [],
    "body": [],
@@ -2301,17 +2109,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/core/src/permissions/permission-manager.ts",
-   "title": "`packages/core/src/permissions/permission-manager.ts` is long: it has 1502 lines, more than 1500",
-   "at": "packages/core/src/permissions/permission-manager.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/core/src/permissions/shell-semantics.ts",
-   "title": "`packages/core/src/permissions/shell-semantics.ts` is long: it has 2227 lines, more than 1500",
+   "title": "`packages/core/src/permissions/shell-semantics.ts` is long: it has 2204 lines, more than 1500",
    "at": "packages/core/src/permissions/shell-semantics.ts:1",
    "notes": [],
    "body": [],
@@ -2319,17 +2118,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/core/src/services/chatCompressionService.ts",
-   "title": "`packages/core/src/services/chatCompressionService.ts` is long: it has 1697 lines, more than 1500",
-   "at": "packages/core/src/services/chatCompressionService.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/core/src/services/chatRecordingService.ts",
-   "title": "`packages/core/src/services/chatRecordingService.ts` is long: it has 4428 lines, more than 1500",
+   "title": "`packages/core/src/services/chatRecordingService.ts` is long: it has 3836 lines, more than 1500",
    "at": "packages/core/src/services/chatRecordingService.ts:1",
    "notes": [],
    "body": [],
@@ -2338,7 +2128,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/services/cronScheduler.ts",
-   "title": "`packages/core/src/services/cronScheduler.ts` is long: it has 2137 lines, more than 1500",
+   "title": "`packages/core/src/services/cronScheduler.ts` is long: it has 1546 lines, more than 1500",
    "at": "packages/core/src/services/cronScheduler.ts:1",
    "notes": [],
    "body": [],
@@ -2347,7 +2137,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/services/gitWorktreeService.ts",
-   "title": "`packages/core/src/services/gitWorktreeService.ts` is long: it has 5034 lines, more than 1500",
+   "title": "`packages/core/src/services/gitWorktreeService.ts` is long: it has 3826 lines, more than 1500",
    "at": "packages/core/src/services/gitWorktreeService.ts:1",
    "notes": [],
    "body": [],
@@ -2356,7 +2146,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/services/session-transcript-reader.ts",
-   "title": "`packages/core/src/services/session-transcript-reader.ts` is long: it has 5128 lines, more than 1500",
+   "title": "`packages/core/src/services/session-transcript-reader.ts` is long: it has 4883 lines, more than 1500",
    "at": "packages/core/src/services/session-transcript-reader.ts:1",
    "notes": [],
    "body": [],
@@ -2365,7 +2155,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/services/session-writer-lease.ts",
-   "title": "`packages/core/src/services/session-writer-lease.ts` is long: it has 3245 lines, more than 1500",
+   "title": "`packages/core/src/services/session-writer-lease.ts` is long: it has 3156 lines, more than 1500",
    "at": "packages/core/src/services/session-writer-lease.ts:1",
    "notes": [],
    "body": [],
@@ -2374,7 +2164,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/services/sessionService.ts",
-   "title": "`packages/core/src/services/sessionService.ts` is long: it has 6405 lines, more than 1500",
+   "title": "`packages/core/src/services/sessionService.ts` is long: it has 5428 lines, more than 1500",
    "at": "packages/core/src/services/sessionService.ts:1",
    "notes": [],
    "body": [],
@@ -2383,7 +2173,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/services/shellExecutionService.ts",
-   "title": "`packages/core/src/services/shellExecutionService.ts` is long: it has 2825 lines, more than 1500",
+   "title": "`packages/core/src/services/shellExecutionService.ts` is long: it has 2171 lines, more than 1500",
    "at": "packages/core/src/services/shellExecutionService.ts:1",
    "notes": [],
    "body": [],
@@ -2392,7 +2182,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/services/usage-dashboard-service.ts",
-   "title": "`packages/core/src/services/usage-dashboard-service.ts` is long: it has 1793 lines, more than 1500",
+   "title": "`packages/core/src/services/usage-dashboard-service.ts` is long: it has 1782 lines, more than 1500",
    "at": "packages/core/src/services/usage-dashboard-service.ts:1",
    "notes": [],
    "body": [],
@@ -2401,7 +2191,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/services/usageHistoryService.ts",
-   "title": "`packages/core/src/services/usageHistoryService.ts` is long: it has 2863 lines, more than 1500",
+   "title": "`packages/core/src/services/usageHistoryService.ts` is long: it has 2779 lines, more than 1500",
    "at": "packages/core/src/services/usageHistoryService.ts:1",
    "notes": [],
    "body": [],
@@ -2410,7 +2200,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/subagents/subagent-manager.ts",
-   "title": "`packages/core/src/subagents/subagent-manager.ts` is long: it has 2364 lines, more than 1500",
+   "title": "`packages/core/src/subagents/subagent-manager.ts` is long: it has 1670 lines, more than 1500",
    "at": "packages/core/src/subagents/subagent-manager.ts:1",
    "notes": [],
    "body": [],
@@ -2419,17 +2209,8 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/telemetry/loggers.ts",
-   "title": "`packages/core/src/telemetry/loggers.ts` is long: it has 1588 lines, more than 1500",
+   "title": "`packages/core/src/telemetry/loggers.ts` is long: it has 1578 lines, more than 1500",
    "at": "packages/core/src/telemetry/loggers.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "packages/core/src/telemetry/session-tracing.ts",
-   "title": "`packages/core/src/telemetry/session-tracing.ts` is long: it has 1541 lines, more than 1500",
-   "at": "packages/core/src/telemetry/session-tracing.ts:1",
    "notes": [],
    "body": [],
    "status": "new"
@@ -2446,7 +2227,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/tools/agent/agent.ts",
-   "title": "`packages/core/src/tools/agent/agent.ts` is long: it has 5013 lines, more than 1500",
+   "title": "`packages/core/src/tools/agent/agent.ts` is long: it has 3952 lines, more than 1500",
    "at": "packages/core/src/tools/agent/agent.ts:1",
    "notes": [],
    "body": [],
@@ -2455,7 +2236,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/tools/mcp-client-manager.ts",
-   "title": "`packages/core/src/tools/mcp-client-manager.ts` is long: it has 2770 lines, more than 1500",
+   "title": "`packages/core/src/tools/mcp-client-manager.ts` is long: it has 1617 lines, more than 1500",
    "at": "packages/core/src/tools/mcp-client-manager.ts:1",
    "notes": [],
    "body": [],
@@ -2464,7 +2245,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/tools/mcp-client.ts",
-   "title": "`packages/core/src/tools/mcp-client.ts` is long: it has 2402 lines, more than 1500",
+   "title": "`packages/core/src/tools/mcp-client.ts` is long: it has 2064 lines, more than 1500",
    "at": "packages/core/src/tools/mcp-client.ts:1",
    "notes": [],
    "body": [],
@@ -2472,17 +2253,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/core/src/tools/mcp-tool.ts",
-   "title": "`packages/core/src/tools/mcp-tool.ts` is long: it has 1554 lines, more than 1500",
-   "at": "packages/core/src/tools/mcp-tool.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/core/src/tools/shell.ts",
-   "title": "`packages/core/src/tools/shell.ts` is long: it has 5807 lines, more than 1500",
+   "title": "`packages/core/src/tools/shell.ts` is long: it has 4322 lines, more than 1500",
    "at": "packages/core/src/tools/shell.ts:1",
    "notes": [],
    "body": [],
@@ -2491,7 +2263,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/utils/fileUtils.ts",
-   "title": "`packages/core/src/utils/fileUtils.ts` is long: it has 1920 lines, more than 1500",
+   "title": "`packages/core/src/utils/fileUtils.ts` is long: it has 1733 lines, more than 1500",
    "at": "packages/core/src/utils/fileUtils.ts:1",
    "notes": [],
    "body": [],
@@ -2500,7 +2272,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/utils/shell-utils.ts",
-   "title": "`packages/core/src/utils/shell-utils.ts` is long: it has 2406 lines, more than 1500",
+   "title": "`packages/core/src/utils/shell-utils.ts` is long: it has 2360 lines, more than 1500",
    "at": "packages/core/src/utils/shell-utils.ts:1",
    "notes": [],
    "body": [],
@@ -2508,26 +2280,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/cua-driver/typescript/src/native/cua_driver_contract.ts",
-   "title": "`packages/cua-driver/typescript/src/native/cua_driver_contract.ts` is long: it has 4228 lines, more than 1500",
-   "at": "packages/cua-driver/typescript/src/native/cua_driver_contract.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "packages/cua-driver/typescript/src/native/cua_driver_sdk.ts",
-   "title": "`packages/cua-driver/typescript/src/native/cua_driver_sdk.ts` is long: it has 5928 lines, more than 1500",
-   "at": "packages/cua-driver/typescript/src/native/cua_driver_sdk.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/harness/cli/src/thread-manager/thread-session/query/sessionQueryRunner.ts",
-   "title": "`packages/harness/cli/src/thread-manager/thread-session/query/sessionQueryRunner.ts` is long: it has 1890 lines, more than 1500",
+   "title": "`packages/harness/cli/src/thread-manager/thread-session/query/sessionQueryRunner.ts` is long: it has 1878 lines, more than 1500",
    "at": "packages/harness/cli/src/thread-manager/thread-session/query/sessionQueryRunner.ts:1",
    "notes": [],
    "body": [],
@@ -2536,7 +2290,7 @@
   {
    "rule": "long-file",
    "key": "packages/harness/cli/src/thread-manager/thread-session/threadSession.ts",
-   "title": "`packages/harness/cli/src/thread-manager/thread-session/threadSession.ts` is long: it has 2828 lines, more than 1500",
+   "title": "`packages/harness/cli/src/thread-manager/thread-session/threadSession.ts` is long: it has 2398 lines, more than 1500",
    "at": "packages/harness/cli/src/thread-manager/thread-session/threadSession.ts:1",
    "notes": [],
    "body": [],
@@ -2545,7 +2299,7 @@
   {
    "rule": "long-file",
    "key": "packages/harness/cli/src/ui/AppContainer.tsx",
-   "title": "`packages/harness/cli/src/ui/AppContainer.tsx` is long: it has 4544 lines, more than 1500",
+   "title": "`packages/harness/cli/src/ui/AppContainer.tsx` is long: it has 4076 lines, more than 1500",
    "at": "packages/harness/cli/src/ui/AppContainer.tsx:1",
    "notes": [],
    "body": [],
@@ -2554,7 +2308,7 @@
   {
    "rule": "long-file",
    "key": "packages/harness/cli/src/ui/auth/AuthDialog.tsx",
-   "title": "`packages/harness/cli/src/ui/auth/AuthDialog.tsx` is long: it has 2396 lines, more than 1500",
+   "title": "`packages/harness/cli/src/ui/auth/AuthDialog.tsx` is long: it has 2340 lines, more than 1500",
    "at": "packages/harness/cli/src/ui/auth/AuthDialog.tsx:1",
    "notes": [],
    "body": [],
@@ -2563,7 +2317,7 @@
   {
    "rule": "long-file",
    "key": "packages/harness/cli/src/ui/components/InputPrompt.tsx",
-   "title": "`packages/harness/cli/src/ui/components/InputPrompt.tsx` is long: it has 2929 lines, more than 1500",
+   "title": "`packages/harness/cli/src/ui/components/InputPrompt.tsx` is long: it has 2484 lines, more than 1500",
    "at": "packages/harness/cli/src/ui/components/InputPrompt.tsx:1",
    "notes": [],
    "body": [],
@@ -2572,7 +2326,7 @@
   {
    "rule": "long-file",
    "key": "packages/harness/cli/src/ui/components/ModelSelector.tsx",
-   "title": "`packages/harness/cli/src/ui/components/ModelSelector.tsx` is long: it has 1817 lines, more than 1500",
+   "title": "`packages/harness/cli/src/ui/components/ModelSelector.tsx` is long: it has 1673 lines, more than 1500",
    "at": "packages/harness/cli/src/ui/components/ModelSelector.tsx:1",
    "notes": [],
    "body": [],
@@ -2581,7 +2335,7 @@
   {
    "rule": "long-file",
    "key": "packages/harness/cli/src/ui/components/shared/text-buffer.ts",
-   "title": "`packages/harness/cli/src/ui/components/shared/text-buffer.ts` is long: it has 3767 lines, more than 1500",
+   "title": "`packages/harness/cli/src/ui/components/shared/text-buffer.ts` is long: it has 3595 lines, more than 1500",
    "at": "packages/harness/cli/src/ui/components/shared/text-buffer.ts:1",
    "notes": [],
    "body": [],
@@ -2599,7 +2353,7 @@
   {
    "rule": "long-file",
    "key": "packages/harness/cli/src/ui/hooks/useLocalTuiSessionOrchestrator.ts",
-   "title": "`packages/harness/cli/src/ui/hooks/useLocalTuiSessionOrchestrator.ts` is long: it has 4495 lines, more than 1500",
+   "title": "`packages/harness/cli/src/ui/hooks/useLocalTuiSessionOrchestrator.ts` is long: it has 4200 lines, more than 1500",
    "at": "packages/harness/cli/src/ui/hooks/useLocalTuiSessionOrchestrator.ts:1",
    "notes": [],
    "body": [],
@@ -2608,7 +2362,7 @@
   {
    "rule": "long-file",
    "key": "packages/harness/core/src/agents/run-agent.ts",
-   "title": "`packages/harness/core/src/agents/run-agent.ts` is long: it has 1909 lines, more than 1500",
+   "title": "`packages/harness/core/src/agents/run-agent.ts` is long: it has 1781 lines, more than 1500",
    "at": "packages/harness/core/src/agents/run-agent.ts:1",
    "notes": [],
    "body": [],
@@ -2617,7 +2371,7 @@
   {
    "rule": "long-file",
    "key": "packages/harness/core/src/agents/subagent-tool.ts",
-   "title": "`packages/harness/core/src/agents/subagent-tool.ts` is long: it has 2022 lines, more than 1500",
+   "title": "`packages/harness/core/src/agents/subagent-tool.ts` is long: it has 1917 lines, more than 1500",
    "at": "packages/harness/core/src/agents/subagent-tool.ts:1",
    "notes": [],
    "body": [],
@@ -2626,7 +2380,7 @@
   {
    "rule": "long-file",
    "key": "packages/harness/core/src/config/config.ts",
-   "title": "`packages/harness/core/src/config/config.ts` is long: it has 7051 lines, more than 1500",
+   "title": "`packages/harness/core/src/config/config.ts` is long: it has 5795 lines, more than 1500",
    "at": "packages/harness/core/src/config/config.ts:1",
    "notes": [],
    "body": [],
@@ -2635,7 +2389,7 @@
   {
    "rule": "long-file",
    "key": "packages/harness/core/src/hooks/hookEventHandler.ts",
-   "title": "`packages/harness/core/src/hooks/hookEventHandler.ts` is long: it has 1613 lines, more than 1500",
+   "title": "`packages/harness/core/src/hooks/hookEventHandler.ts` is long: it has 1519 lines, more than 1500",
    "at": "packages/harness/core/src/hooks/hookEventHandler.ts:1",
    "notes": [],
    "body": [],
@@ -2644,7 +2398,7 @@
   {
    "rule": "long-file",
    "key": "packages/harness/core/src/hooks/hookRunner.ts",
-   "title": "`packages/harness/core/src/hooks/hookRunner.ts` is long: it has 2420 lines, more than 1500",
+   "title": "`packages/harness/core/src/hooks/hookRunner.ts` is long: it has 2026 lines, more than 1500",
    "at": "packages/harness/core/src/hooks/hookRunner.ts:1",
    "notes": [],
    "body": [],
@@ -2662,7 +2416,7 @@
   {
    "rule": "long-file",
    "key": "packages/harness/core/src/mcp/sessionMcpManager/sessionMcpManager.ts",
-   "title": "`packages/harness/core/src/mcp/sessionMcpManager/sessionMcpManager.ts` is long: it has 2331 lines, more than 1500",
+   "title": "`packages/harness/core/src/mcp/sessionMcpManager/sessionMcpManager.ts` is long: it has 2044 lines, more than 1500",
    "at": "packages/harness/core/src/mcp/sessionMcpManager/sessionMcpManager.ts:1",
    "notes": [],
    "body": [],
@@ -2671,7 +2425,7 @@
   {
    "rule": "long-file",
    "key": "packages/harness/core/src/plugins/management/pluginManager.ts",
-   "title": "`packages/harness/core/src/plugins/management/pluginManager.ts` is long: it has 1721 lines, more than 1500",
+   "title": "`packages/harness/core/src/plugins/management/pluginManager.ts` is long: it has 1661 lines, more than 1500",
    "at": "packages/harness/core/src/plugins/management/pluginManager.ts:1",
    "notes": [],
    "body": [],
@@ -2679,17 +2433,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/harness/core/src/services/transcript/session-writer.ts",
-   "title": "`packages/harness/core/src/services/transcript/session-writer.ts` is long: it has 1536 lines, more than 1500",
-   "at": "packages/harness/core/src/services/transcript/session-writer.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/harness/core/src/services/worktreeService.ts",
-   "title": "`packages/harness/core/src/services/worktreeService.ts` is long: it has 2065 lines, more than 1500",
+   "title": "`packages/harness/core/src/services/worktreeService.ts` is long: it has 1952 lines, more than 1500",
    "at": "packages/harness/core/src/services/worktreeService.ts:1",
    "notes": [],
    "body": [],
@@ -2698,7 +2443,7 @@
   {
    "rule": "long-file",
    "key": "packages/harness/core/src/services/worktreeSessionService.ts",
-   "title": "`packages/harness/core/src/services/worktreeSessionService.ts` is long: it has 1891 lines, more than 1500",
+   "title": "`packages/harness/core/src/services/worktreeSessionService.ts` is long: it has 1839 lines, more than 1500",
    "at": "packages/harness/core/src/services/worktreeSessionService.ts:1",
    "notes": [],
    "body": [],
@@ -2706,17 +2451,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/harness/core/src/tools/shell-permissions/shellReadOnlyCommandConfigs.ts",
-   "title": "`packages/harness/core/src/tools/shell-permissions/shellReadOnlyCommandConfigs.ts` is long: it has 1912 lines, more than 1500",
-   "at": "packages/harness/core/src/tools/shell-permissions/shellReadOnlyCommandConfigs.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/harness/core/src/utils/fetch.ts",
-   "title": "`packages/harness/core/src/utils/fetch.ts` is long: it has 2087 lines, more than 1500",
+   "title": "`packages/harness/core/src/utils/fetch.ts` is long: it has 2066 lines, more than 1500",
    "at": "packages/harness/core/src/utils/fetch.ts:1",
    "notes": [],
    "body": [],
@@ -2725,7 +2461,7 @@
   {
    "rule": "long-file",
    "key": "packages/harness/core/src/utils/imageReader.ts",
-   "title": "`packages/harness/core/src/utils/imageReader.ts` is long: it has 1565 lines, more than 1500",
+   "title": "`packages/harness/core/src/utils/imageReader.ts` is long: it has 1506 lines, more than 1500",
    "at": "packages/harness/core/src/utils/imageReader.ts:1",
    "notes": [],
    "body": [],
@@ -2734,7 +2470,7 @@
   {
    "rule": "long-file",
    "key": "packages/harness/resource/src/settings/settingsSchema.ts",
-   "title": "`packages/harness/resource/src/settings/settingsSchema.ts` is long: it has 4121 lines, more than 1500",
+   "title": "`packages/harness/resource/src/settings/settingsSchema.ts` is long: it has 4089 lines, more than 1500",
    "at": "packages/harness/resource/src/settings/settingsSchema.ts:1",
    "notes": [],
    "body": [],
@@ -2743,7 +2479,7 @@
   {
    "rule": "long-file",
    "key": "packages/live-host/src/main/index.ts",
-   "title": "`packages/live-host/src/main/index.ts` is long: it has 2589 lines, more than 1500",
+   "title": "`packages/live-host/src/main/index.ts` is long: it has 2570 lines, more than 1500",
    "at": "packages/live-host/src/main/index.ts:1",
    "notes": [],
    "body": [],
@@ -2752,7 +2488,7 @@
   {
    "rule": "long-file",
    "key": "packages/qwen-live/src/host/live-host-coordinator.ts",
-   "title": "`packages/qwen-live/src/host/live-host-coordinator.ts` is long: it has 2231 lines, more than 1500",
+   "title": "`packages/qwen-live/src/host/live-host-coordinator.ts` is long: it has 2221 lines, more than 1500",
    "at": "packages/qwen-live/src/host/live-host-coordinator.ts:1",
    "notes": [],
    "body": [],
@@ -2761,7 +2497,7 @@
   {
    "rule": "long-file",
    "key": "packages/qwen-live/src/orchestrator/live-session.ts",
-   "title": "`packages/qwen-live/src/orchestrator/live-session.ts` is long: it has 3698 lines, more than 1500",
+   "title": "`packages/qwen-live/src/orchestrator/live-session.ts` is long: it has 3534 lines, more than 1500",
    "at": "packages/qwen-live/src/orchestrator/live-session.ts:1",
    "notes": [],
    "body": [],
@@ -2770,7 +2506,7 @@
   {
    "rule": "long-file",
    "key": "packages/qwen-live/src/realtime/realtime-session.ts",
-   "title": "`packages/qwen-live/src/realtime/realtime-session.ts` is long: it has 3162 lines, more than 1500",
+   "title": "`packages/qwen-live/src/realtime/realtime-session.ts` is long: it has 3051 lines, more than 1500",
    "at": "packages/qwen-live/src/realtime/realtime-session.ts:1",
    "notes": [],
    "body": [],
@@ -2779,17 +2515,8 @@
   {
    "rule": "long-file",
    "key": "packages/sdk-typescript/src/daemon/DaemonClient.ts",
-   "title": "`packages/sdk-typescript/src/daemon/DaemonClient.ts` is long: it has 10526 lines, more than 1500",
+   "title": "`packages/sdk-typescript/src/daemon/DaemonClient.ts` is long: it has 9190 lines, more than 1500",
    "at": "packages/sdk-typescript/src/daemon/DaemonClient.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "packages/sdk-typescript/src/daemon/DaemonSessionClient.ts",
-   "title": "`packages/sdk-typescript/src/daemon/DaemonSessionClient.ts` is long: it has 1603 lines, more than 1500",
-   "at": "packages/sdk-typescript/src/daemon/DaemonSessionClient.ts:1",
    "notes": [],
    "body": [],
    "status": "new"
@@ -2806,7 +2533,7 @@
   {
    "rule": "long-file",
    "key": "packages/sdk-typescript/src/daemon/types.ts",
-   "title": "`packages/sdk-typescript/src/daemon/types.ts` is long: it has 4601 lines, more than 1500",
+   "title": "`packages/sdk-typescript/src/daemon/types.ts` is long: it has 4600 lines, more than 1500",
    "at": "packages/sdk-typescript/src/daemon/types.ts:1",
    "notes": [],
    "body": [],
@@ -2815,7 +2542,7 @@
   {
    "rule": "long-file",
    "key": "packages/sdk-typescript/src/daemon/ui/normalizer.ts",
-   "title": "`packages/sdk-typescript/src/daemon/ui/normalizer.ts` is long: it has 2222 lines, more than 1500",
+   "title": "`packages/sdk-typescript/src/daemon/ui/normalizer.ts` is long: it has 2173 lines, more than 1500",
    "at": "packages/sdk-typescript/src/daemon/ui/normalizer.ts:1",
    "notes": [],
    "body": [],
@@ -2824,7 +2551,7 @@
   {
    "rule": "long-file",
    "key": "packages/sdk-typescript/src/daemon/ui/transcript.ts",
-   "title": "`packages/sdk-typescript/src/daemon/ui/transcript.ts` is long: it has 2468 lines, more than 1500",
+   "title": "`packages/sdk-typescript/src/daemon/ui/transcript.ts` is long: it has 2382 lines, more than 1500",
    "at": "packages/sdk-typescript/src/daemon/ui/transcript.ts:1",
    "notes": [],
    "body": [],
@@ -2833,7 +2560,7 @@
   {
    "rule": "long-file",
    "key": "packages/vscode-ide-companion/src/webview/EmbeddedApp.tsx",
-   "title": "`packages/vscode-ide-companion/src/webview/EmbeddedApp.tsx` is long: it has 2178 lines, more than 1500",
+   "title": "`packages/vscode-ide-companion/src/webview/EmbeddedApp.tsx` is long: it has 2136 lines, more than 1500",
    "at": "packages/vscode-ide-companion/src/webview/EmbeddedApp.tsx:1",
    "notes": [],
    "body": [],
@@ -2841,17 +2568,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/vscode-ide-companion/src/webview/handlers/SessionMessageHandler.ts",
-   "title": "`packages/vscode-ide-companion/src/webview/handlers/SessionMessageHandler.ts` is long: it has 1710 lines, more than 1500",
-   "at": "packages/vscode-ide-companion/src/webview/handlers/SessionMessageHandler.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/vscode-ide-companion/src/webview/providers/WebViewProvider.ts",
-   "title": "`packages/vscode-ide-companion/src/webview/providers/WebViewProvider.ts` is long: it has 2910 lines, more than 1500",
+   "title": "`packages/vscode-ide-companion/src/webview/providers/WebViewProvider.ts` is long: it has 2285 lines, more than 1500",
    "at": "packages/vscode-ide-companion/src/webview/providers/WebViewProvider.ts:1",
    "notes": [],
    "body": [],
@@ -2860,7 +2578,7 @@
   {
    "rule": "long-file",
    "key": "packages/web-shell/client/adapters/transcriptToMessages.ts",
-   "title": "`packages/web-shell/client/adapters/transcriptToMessages.ts` is long: it has 1942 lines, more than 1500",
+   "title": "`packages/web-shell/client/adapters/transcriptToMessages.ts` is long: it has 1879 lines, more than 1500",
    "at": "packages/web-shell/client/adapters/transcriptToMessages.ts:1",
    "notes": [],
    "body": [],
@@ -2869,7 +2587,7 @@
   {
    "rule": "long-file",
    "key": "packages/web-shell/client/App.tsx",
-   "title": "`packages/web-shell/client/App.tsx` is long: it has 27581 lines, more than 1500",
+   "title": "`packages/web-shell/client/App.tsx` is long: it has 25815 lines, more than 1500",
    "at": "packages/web-shell/client/App.tsx:1",
    "notes": [],
    "body": [],
@@ -2877,17 +2595,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/web-shell/client/components/agents/AgentCreatePage.tsx",
-   "title": "`packages/web-shell/client/components/agents/AgentCreatePage.tsx` is long: it has 1526 lines, more than 1500",
-   "at": "packages/web-shell/client/components/agents/AgentCreatePage.tsx:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/web-shell/client/components/artifacts/ArtifactPanel.tsx",
-   "title": "`packages/web-shell/client/components/artifacts/ArtifactPanel.tsx` is long: it has 4754 lines, more than 1500",
+   "title": "`packages/web-shell/client/components/artifacts/ArtifactPanel.tsx` is long: it has 4746 lines, more than 1500",
    "at": "packages/web-shell/client/components/artifacts/ArtifactPanel.tsx:1",
    "notes": [],
    "body": [],
@@ -2896,7 +2605,7 @@
   {
    "rule": "long-file",
    "key": "packages/web-shell/client/components/artifacts/TrajectoryPanel.tsx",
-   "title": "`packages/web-shell/client/components/artifacts/TrajectoryPanel.tsx` is long: it has 2077 lines, more than 1500",
+   "title": "`packages/web-shell/client/components/artifacts/TrajectoryPanel.tsx` is long: it has 1940 lines, more than 1500",
    "at": "packages/web-shell/client/components/artifacts/TrajectoryPanel.tsx:1",
    "notes": [],
    "body": [],
@@ -2905,7 +2614,7 @@
   {
    "rule": "long-file",
    "key": "packages/web-shell/client/components/BranchPickerPopover.tsx",
-   "title": "`packages/web-shell/client/components/BranchPickerPopover.tsx` is long: it has 2588 lines, more than 1500",
+   "title": "`packages/web-shell/client/components/BranchPickerPopover.tsx` is long: it has 2221 lines, more than 1500",
    "at": "packages/web-shell/client/components/BranchPickerPopover.tsx:1",
    "notes": [],
    "body": [],
@@ -2914,7 +2623,7 @@
   {
    "rule": "long-file",
    "key": "packages/web-shell/client/components/channels/ChannelEditorDialog.tsx",
-   "title": "`packages/web-shell/client/components/channels/ChannelEditorDialog.tsx` is long: it has 1940 lines, more than 1500",
+   "title": "`packages/web-shell/client/components/channels/ChannelEditorDialog.tsx` is long: it has 1819 lines, more than 1500",
    "at": "packages/web-shell/client/components/channels/ChannelEditorDialog.tsx:1",
    "notes": [],
    "body": [],
@@ -2923,7 +2632,7 @@
   {
    "rule": "long-file",
    "key": "packages/web-shell/client/components/ChatEditor.tsx",
-   "title": "`packages/web-shell/client/components/ChatEditor.tsx` is long: it has 5591 lines, more than 1500",
+   "title": "`packages/web-shell/client/components/ChatEditor.tsx` is long: it has 5339 lines, more than 1500",
    "at": "packages/web-shell/client/components/ChatEditor.tsx:1",
    "notes": [],
    "body": [],
@@ -2932,7 +2641,7 @@
   {
    "rule": "long-file",
    "key": "packages/web-shell/client/components/ChatPane.tsx",
-   "title": "`packages/web-shell/client/components/ChatPane.tsx` is long: it has 2337 lines, more than 1500",
+   "title": "`packages/web-shell/client/components/ChatPane.tsx` is long: it has 2263 lines, more than 1500",
    "at": "packages/web-shell/client/components/ChatPane.tsx:1",
    "notes": [],
    "body": [],
@@ -2941,7 +2650,7 @@
   {
    "rule": "long-file",
    "key": "packages/web-shell/client/components/dialogs/ScheduledTasksDialog.tsx",
-   "title": "`packages/web-shell/client/components/dialogs/ScheduledTasksDialog.tsx` is long: it has 2284 lines, more than 1500",
+   "title": "`packages/web-shell/client/components/dialogs/ScheduledTasksDialog.tsx` is long: it has 2181 lines, more than 1500",
    "at": "packages/web-shell/client/components/dialogs/ScheduledTasksDialog.tsx:1",
    "notes": [],
    "body": [],
@@ -2950,7 +2659,7 @@
   {
    "rule": "long-file",
    "key": "packages/web-shell/client/components/extensions/ExtensionsManagerPage.tsx",
-   "title": "`packages/web-shell/client/components/extensions/ExtensionsManagerPage.tsx` is long: it has 2041 lines, more than 1500",
+   "title": "`packages/web-shell/client/components/extensions/ExtensionsManagerPage.tsx` is long: it has 2009 lines, more than 1500",
    "at": "packages/web-shell/client/components/extensions/ExtensionsManagerPage.tsx:1",
    "notes": [],
    "body": [],
@@ -2958,17 +2667,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/web-shell/client/components/managed/generated/managed-agent-api.ts",
-   "title": "`packages/web-shell/client/components/managed/generated/managed-agent-api.ts` is long: it has 6422 lines, more than 1500",
-   "at": "packages/web-shell/client/components/managed/generated/managed-agent-api.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/web-shell/client/components/managed/ManagedSessionsPage.tsx",
-   "title": "`packages/web-shell/client/components/managed/ManagedSessionsPage.tsx` is long: it has 3573 lines, more than 1500",
+   "title": "`packages/web-shell/client/components/managed/ManagedSessionsPage.tsx` is long: it has 3408 lines, more than 1500",
    "at": "packages/web-shell/client/components/managed/ManagedSessionsPage.tsx:1",
    "notes": [],
    "body": [],
@@ -2977,7 +2677,7 @@
   {
    "rule": "long-file",
    "key": "packages/web-shell/client/components/managed/WorkspaceBindingCreator.tsx",
-   "title": "`packages/web-shell/client/components/managed/WorkspaceBindingCreator.tsx` is long: it has 2449 lines, more than 1500",
+   "title": "`packages/web-shell/client/components/managed/WorkspaceBindingCreator.tsx` is long: it has 2389 lines, more than 1500",
    "at": "packages/web-shell/client/components/managed/WorkspaceBindingCreator.tsx:1",
    "notes": [],
    "body": [],
@@ -2986,7 +2686,7 @@
   {
    "rule": "long-file",
    "key": "packages/web-shell/client/components/mcp/McpManagerPage.tsx",
-   "title": "`packages/web-shell/client/components/mcp/McpManagerPage.tsx` is long: it has 1757 lines, more than 1500",
+   "title": "`packages/web-shell/client/components/mcp/McpManagerPage.tsx` is long: it has 1737 lines, more than 1500",
    "at": "packages/web-shell/client/components/mcp/McpManagerPage.tsx:1",
    "notes": [],
    "body": [],
@@ -2995,7 +2695,7 @@
   {
    "rule": "long-file",
    "key": "packages/web-shell/client/components/MessageList.tsx",
-   "title": "`packages/web-shell/client/components/MessageList.tsx` is long: it has 5940 lines, more than 1500",
+   "title": "`packages/web-shell/client/components/MessageList.tsx` is long: it has 5740 lines, more than 1500",
    "at": "packages/web-shell/client/components/MessageList.tsx:1",
    "notes": [],
    "body": [],
@@ -3004,7 +2704,7 @@
   {
    "rule": "long-file",
    "key": "packages/web-shell/client/components/messages/AuthMessage.tsx",
-   "title": "`packages/web-shell/client/components/messages/AuthMessage.tsx` is long: it has 1541 lines, more than 1500",
+   "title": "`packages/web-shell/client/components/messages/AuthMessage.tsx` is long: it has 1523 lines, more than 1500",
    "at": "packages/web-shell/client/components/messages/AuthMessage.tsx:1",
    "notes": [],
    "body": [],
@@ -3013,7 +2713,7 @@
   {
    "rule": "long-file",
    "key": "packages/web-shell/client/components/messages/EnhancedMarkdownTable.tsx",
-   "title": "`packages/web-shell/client/components/messages/EnhancedMarkdownTable.tsx` is long: it has 3483 lines, more than 1500",
+   "title": "`packages/web-shell/client/components/messages/EnhancedMarkdownTable.tsx` is long: it has 3387 lines, more than 1500",
    "at": "packages/web-shell/client/components/messages/EnhancedMarkdownTable.tsx:1",
    "notes": [],
    "body": [],
@@ -3022,7 +2722,7 @@
   {
    "rule": "long-file",
    "key": "packages/web-shell/client/components/messages/TasksStatusMessage.tsx",
-   "title": "`packages/web-shell/client/components/messages/TasksStatusMessage.tsx` is long: it has 2078 lines, more than 1500",
+   "title": "`packages/web-shell/client/components/messages/TasksStatusMessage.tsx` is long: it has 2002 lines, more than 1500",
    "at": "packages/web-shell/client/components/messages/TasksStatusMessage.tsx:1",
    "notes": [],
    "body": [],
@@ -3031,7 +2731,7 @@
   {
    "rule": "long-file",
    "key": "packages/web-shell/client/components/messages/ToolGroup.tsx",
-   "title": "`packages/web-shell/client/components/messages/ToolGroup.tsx` is long: it has 2221 lines, more than 1500",
+   "title": "`packages/web-shell/client/components/messages/ToolGroup.tsx` is long: it has 2190 lines, more than 1500",
    "at": "packages/web-shell/client/components/messages/ToolGroup.tsx:1",
    "notes": [],
    "body": [],
@@ -3040,7 +2740,7 @@
   {
    "rule": "long-file",
    "key": "packages/web-shell/client/components/SessionOverviewPanel.tsx",
-   "title": "`packages/web-shell/client/components/SessionOverviewPanel.tsx` is long: it has 2248 lines, more than 1500",
+   "title": "`packages/web-shell/client/components/SessionOverviewPanel.tsx` is long: it has 2166 lines, more than 1500",
    "at": "packages/web-shell/client/components/SessionOverviewPanel.tsx:1",
    "notes": [],
    "body": [],
@@ -3049,7 +2749,7 @@
   {
    "rule": "long-file",
    "key": "packages/web-shell/client/components/sidebar/WebShellSidebar.tsx",
-   "title": "`packages/web-shell/client/components/sidebar/WebShellSidebar.tsx` is long: it has 9324 lines, more than 1500",
+   "title": "`packages/web-shell/client/components/sidebar/WebShellSidebar.tsx` is long: it has 8825 lines, more than 1500",
    "at": "packages/web-shell/client/components/sidebar/WebShellSidebar.tsx:1",
    "notes": [],
    "body": [],
@@ -3058,7 +2758,7 @@
   {
    "rule": "long-file",
    "key": "packages/web-shell/client/daemon/session/actions.ts",
-   "title": "`packages/web-shell/client/daemon/session/actions.ts` is long: it has 4360 lines, more than 1500",
+   "title": "`packages/web-shell/client/daemon/session/actions.ts` is long: it has 4260 lines, more than 1500",
    "at": "packages/web-shell/client/daemon/session/actions.ts:1",
    "notes": [],
    "body": [],
@@ -3067,7 +2767,7 @@
   {
    "rule": "long-file",
    "key": "packages/web-shell/client/daemon/session/DaemonSessionProvider.tsx",
-   "title": "`packages/web-shell/client/daemon/session/DaemonSessionProvider.tsx` is long: it has 7098 lines, more than 1500",
+   "title": "`packages/web-shell/client/daemon/session/DaemonSessionProvider.tsx` is long: it has 6608 lines, more than 1500",
    "at": "packages/web-shell/client/daemon/session/DaemonSessionProvider.tsx:1",
    "notes": [],
    "body": [],
@@ -3076,7 +2776,7 @@
   {
    "rule": "long-file",
    "key": "packages/web-shell/client/daemon/session/turn-navigation-store.ts",
-   "title": "`packages/web-shell/client/daemon/session/turn-navigation-store.ts` is long: it has 2176 lines, more than 1500",
+   "title": "`packages/web-shell/client/daemon/session/turn-navigation-store.ts` is long: it has 2139 lines, more than 1500",
    "at": "packages/web-shell/client/daemon/session/turn-navigation-store.ts:1",
    "notes": [],
    "body": [],
@@ -3084,17 +2784,8 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/web-shell/client/daemon/workspace/actions.ts",
-   "title": "`packages/web-shell/client/daemon/workspace/actions.ts` is long: it has 1582 lines, more than 1500",
-   "at": "packages/web-shell/client/daemon/workspace/actions.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/web-shell/client/hooks/useComposerCore.ts",
-   "title": "`packages/web-shell/client/hooks/useComposerCore.ts` is long: it has 6003 lines, more than 1500",
+   "title": "`packages/web-shell/client/hooks/useComposerCore.ts` is long: it has 5647 lines, more than 1500",
    "at": "packages/web-shell/client/hooks/useComposerCore.ts:1",
    "notes": [],
    "body": [],
@@ -3103,35 +2794,8 @@
   {
    "rule": "long-file",
    "key": "packages/web-shell/client/hooks/useQueuedPrompts.ts",
-   "title": "`packages/web-shell/client/hooks/useQueuedPrompts.ts` is long: it has 4280 lines, more than 1500",
+   "title": "`packages/web-shell/client/hooks/useQueuedPrompts.ts` is long: it has 3838 lines, more than 1500",
    "at": "packages/web-shell/client/hooks/useQueuedPrompts.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "packages/web-shell/client/i18n-zh-cn.ts",
-   "title": "`packages/web-shell/client/i18n-zh-cn.ts` is long: it has 5115 lines, more than 1500",
-   "at": "packages/web-shell/client/i18n-zh-cn.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "packages/web-shell/client/i18n-zh-tw.ts",
-   "title": "`packages/web-shell/client/i18n-zh-tw.ts` is long: it has 6516 lines, more than 1500",
-   "at": "packages/web-shell/client/i18n-zh-tw.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "packages/web-shell/client/i18n.tsx",
-   "title": "`packages/web-shell/client/i18n.tsx` is long: it has 5582 lines, more than 1500",
-   "at": "packages/web-shell/client/i18n.tsx:1",
    "notes": [],
    "body": [],
    "status": "new"
@@ -3148,7 +2812,7 @@
   {
    "rule": "long-file",
    "key": "scripts/run-managed-agent-server-e2e.ts",
-   "title": "`scripts/run-managed-agent-server-e2e.ts` is long: it has 7555 lines, more than 1500",
+   "title": "`scripts/run-managed-agent-server-e2e.ts` is long: it has 6976 lines, more than 1500",
    "at": "scripts/run-managed-agent-server-e2e.ts:1",
    "notes": [],
    "body": [],
@@ -4333,7 +3997,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/harness/cli/src/ink",
-   "title": "`packages/harness/cli/src/ink/` is wide: it holds 50 files and directories, more than 40",
+   "title": "`packages/harness/cli/src/ink/` is wide: it holds 49 files and directories, more than 40",
    "at": "packages/harness/cli/src/ink/bidi.ts",
    "notes": [],
    "body": [],
@@ -4396,7 +4060,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/harness/core/src",
-   "title": "`packages/harness/core/src/` is wide: it holds 59 files and directories, more than 40",
+   "title": "`packages/harness/core/src/` is wide: it holds 58 files and directories, more than 40",
    "at": "packages/harness/core/src/index.ts",
    "notes": [],
    "body": [],
@@ -4468,7 +4132,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/web-shell/client/components/managed",
-   "title": "`packages/web-shell/client/components/managed/` is wide: it holds 96 files and directories, more than 40",
+   "title": "`packages/web-shell/client/components/managed/` is wide: it holds 95 files and directories, more than 40",
    "at": "packages/web-shell/client/components/managed/ManagedActivityView.tsx",
    "notes": [],
    "body": [],
@@ -4495,7 +4159,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/web-shell/client/utils",
-   "title": "`packages/web-shell/client/utils/` is wide: it holds 79 files and directories, more than 40",
+   "title": "`packages/web-shell/client/utils/` is wide: it holds 78 files and directories, more than 40",
    "at": "packages/web-shell/client/utils/ansi.ts",
    "notes": [],
    "body": [],

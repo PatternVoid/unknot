@@ -5,10 +5,10 @@
  "created": "2021-08-26",
  "pushed": "2026-11-25",
  "desc": "The open-source communication infrastructure for agents and products",
- "measuredAt": "2026-11-26T08:20:53.514Z",
+ "measuredAt": "2026-11-27T12:05:41.943Z",
  "commit": "14400ef5434668ede3b088403caad1b997524335",
- "seconds": 25.3,
- "files": 8563,
+ "seconds": 12.5,
+ "files": 7529,
  "findings": [
   {
    "rule": "field-leak",
@@ -26,7 +26,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/api/src/app/agents/agents.module.ts#AgentsModule->IntegrationModule",
-   "title": "`AgentsModule` reaches `IntegrationModule` through forwardRef: the two depend on each other",
+   "title": "`AgentsModule` reaches `IntegrationModule` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/api/src/app/agents/agents.module.ts:141",
    "notes": [],
    "body": [
@@ -37,7 +37,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/api/src/app/agents/conversation-runtime/conversation/conversation-activity-ledger.ts#ConversationActivityLedger->WebChatLiveActivityPublisher",
-   "title": "`ConversationActivityLedger` reaches `WebChatLiveActivityPublisher` through forwardRef: the two depend on each other",
+   "title": "`ConversationActivityLedger` reaches `WebChatLiveActivityPublisher` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/api/src/app/agents/conversation-runtime/conversation/conversation-activity-ledger.ts:83",
    "notes": [],
    "body": [
@@ -48,7 +48,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/api/src/app/agents/conversation-runtime/egress/outbound.gateway.ts#OutboundGateway->ChatInstanceRegistry",
-   "title": "`OutboundGateway` reaches `ChatInstanceRegistry` through forwardRef: the two depend on each other",
+   "title": "`OutboundGateway` reaches `ChatInstanceRegistry` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/api/src/app/agents/conversation-runtime/egress/outbound.gateway.ts:116",
    "notes": [],
    "body": [
@@ -59,7 +59,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/api/src/app/agents/conversation-runtime/ingress/chat-instance.registry.ts#ChatInstanceRegistry->PlanLimitGateService",
-   "title": "`ChatInstanceRegistry` reaches `PlanLimitGateService` through forwardRef: the two depend on each other",
+   "title": "`ChatInstanceRegistry` reaches `PlanLimitGateService` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/api/src/app/agents/conversation-runtime/ingress/chat-instance.registry.ts:176",
    "notes": [],
    "body": [
@@ -70,7 +70,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/api/src/app/agents/conversation-runtime/ingress/plan-limit-gate.service.ts#PlanLimitGateService->OutboundGateway",
-   "title": "`PlanLimitGateService` reaches `OutboundGateway` through forwardRef: the two depend on each other",
+   "title": "`PlanLimitGateService` reaches `OutboundGateway` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/api/src/app/agents/conversation-runtime/ingress/plan-limit-gate.service.ts:93",
    "notes": [],
    "body": [
@@ -81,7 +81,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/api/src/app/agents/human-relay/human-interaction-settlement.service.ts#HumanInteractionSettlementService->ResumeManagedHuman",
-   "title": "`HumanInteractionSettlementService` reaches `ResumeManagedHuman` through forwardRef: the two depend on each other",
+   "title": "`HumanInteractionSettlementService` reaches `ResumeManagedHuman` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/api/src/app/agents/human-relay/human-interaction-settlement.service.ts:25",
    "notes": [],
    "body": [
@@ -92,7 +92,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/api/src/app/agents/managed-runtime/novu-human/handle-novu-human.usecase.ts#HandleNovuHuman->ManagedAgentService",
-   "title": "`HandleNovuHuman` reaches `ManagedAgentService` through forwardRef: the two depend on each other",
+   "title": "`HandleNovuHuman` reaches `ManagedAgentService` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/api/src/app/agents/managed-runtime/novu-human/handle-novu-human.usecase.ts:24",
    "notes": [],
    "body": [
@@ -103,7 +103,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/api/src/app/agents/managed-runtime/novu-human/resume-managed-human.usecase.ts#ResumeManagedHuman->ManagedAgentService",
-   "title": "`ResumeManagedHuman` reaches `ManagedAgentService` through forwardRef: the two depend on each other",
+   "title": "`ResumeManagedHuman` reaches `ManagedAgentService` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/api/src/app/agents/managed-runtime/novu-human/resume-managed-human.usecase.ts:13",
    "notes": [],
    "body": [
@@ -114,7 +114,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/api/src/app/agents/managed-runtime/novu-resolve/handle-novu-resolve.usecase.ts#HandleNovuResolve->ManagedAgentService",
-   "title": "`HandleNovuResolve` reaches `ManagedAgentService` through forwardRef: the two depend on each other",
+   "title": "`HandleNovuResolve` reaches `ManagedAgentService` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/api/src/app/agents/managed-runtime/novu-resolve/handle-novu-resolve.usecase.ts:12",
    "notes": [],
    "body": [
@@ -125,7 +125,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/api/src/app/agents/managed-runtime/tool-approval/handle-pending-tool-approvals.usecase.ts#HandlePendingToolApprovals->ManagedAgentService",
-   "title": "`HandlePendingToolApprovals` reaches `ManagedAgentService` through forwardRef: the two depend on each other",
+   "title": "`HandlePendingToolApprovals` reaches `ManagedAgentService` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/api/src/app/agents/managed-runtime/tool-approval/handle-pending-tool-approvals.usecase.ts:39",
    "notes": [],
    "body": [
@@ -136,7 +136,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/api/src/app/agents/managed-runtime/tool-connect/handle-novu-tools.usecase.ts#HandleNovuTools->ManagedAgentService",
-   "title": "`HandleNovuTools` reaches `ManagedAgentService` through forwardRef: the two depend on each other",
+   "title": "`HandleNovuTools` reaches `ManagedAgentService` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/api/src/app/agents/managed-runtime/tool-connect/handle-novu-tools.usecase.ts:31",
    "notes": [],
    "body": [
@@ -147,7 +147,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/api/src/app/agents/web-chat/web-chat-live-activity.publisher.ts#WebChatLiveActivityPublisher->AgentConversationService",
-   "title": "`WebChatLiveActivityPublisher` reaches `AgentConversationService` through forwardRef: the two depend on each other",
+   "title": "`WebChatLiveActivityPublisher` reaches `AgentConversationService` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/api/src/app/agents/web-chat/web-chat-live-activity.publisher.ts:62",
    "notes": [],
    "body": [
@@ -158,7 +158,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/api/src/app/auth/services/community.auth.service.ts#CommunityAuthService->SwitchOrganization",
-   "title": "`CommunityAuthService` reaches `SwitchOrganization` through forwardRef: the two depend on each other",
+   "title": "`CommunityAuthService` reaches `SwitchOrganization` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/api/src/app/auth/services/community.auth.service.ts:58",
    "notes": [],
    "body": [
@@ -169,7 +169,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/api/src/app/change/change.module.ts#ChangeModule->AuthModule",
-   "title": "`ChangeModule` reaches `AuthModule` through forwardRef: the two depend on each other",
+   "title": "`ChangeModule` reaches `AuthModule` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/api/src/app/change/change.module.ts:28",
    "notes": [],
    "body": [
@@ -180,7 +180,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/api/src/app/change/usecases/promote-notification-template-change/promote-notification-template-change.usecase.ts#PromoteNotificationTemplateChange->ApplyChange",
-   "title": "`PromoteNotificationTemplateChange` reaches `ApplyChange` through forwardRef: the two depend on each other",
+   "title": "`PromoteNotificationTemplateChange` reaches `ApplyChange` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/api/src/app/change/usecases/promote-notification-template-change/promote-notification-template-change.usecase.ts:52",
    "notes": [],
    "body": [
@@ -191,7 +191,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/api/src/app/change/usecases/promote-translation-change/promote-translation-change.usecase.ts#PromoteTranslationChange->ApplyChange",
-   "title": "`PromoteTranslationChange` reaches `ApplyChange` through forwardRef: the two depend on each other",
+   "title": "`PromoteTranslationChange` reaches `ApplyChange` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/api/src/app/change/usecases/promote-translation-change/promote-translation-change.usecase.ts:14",
    "notes": [],
    "body": [
@@ -202,7 +202,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/api/src/app/change/usecases/promote-translation-group-change/promote-translation-group-change.usecase.ts#PromoteTranslationGroupChange->ApplyChange",
-   "title": "`PromoteTranslationGroupChange` reaches `ApplyChange` through forwardRef: the two depend on each other",
+   "title": "`PromoteTranslationGroupChange` reaches `ApplyChange` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/api/src/app/change/usecases/promote-translation-group-change/promote-translation-group-change.usecase.ts:14",
    "notes": [],
    "body": [
@@ -213,7 +213,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/api/src/app/environments-v1/environments-v1.module.ts#EnvironmentsModuleV1->AuthModule",
-   "title": "`EnvironmentsModuleV1` reaches `AuthModule` through forwardRef: the two depend on each other",
+   "title": "`EnvironmentsModuleV1` reaches `AuthModule` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/api/src/app/environments-v1/environments-v1.module.ts:16",
    "notes": [],
    "body": [
@@ -224,7 +224,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/api/src/app/environments-v1/environments-v1.module.ts#EnvironmentsModuleV1->IntegrationModule",
-   "title": "`EnvironmentsModuleV1` reaches `IntegrationModule` through forwardRef: the two depend on each other",
+   "title": "`EnvironmentsModuleV1` reaches `IntegrationModule` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/api/src/app/environments-v1/environments-v1.module.ts:18",
    "notes": [],
    "body": [
@@ -235,7 +235,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/api/src/app/environments-v1/environments-v1.module.ts#EnvironmentsModuleV1->LayoutsV1Module",
-   "title": "`EnvironmentsModuleV1` reaches `LayoutsV1Module` through forwardRef: the two depend on each other",
+   "title": "`EnvironmentsModuleV1` reaches `LayoutsV1Module` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/api/src/app/environments-v1/environments-v1.module.ts:17",
    "notes": [],
    "body": [
@@ -246,7 +246,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/api/src/app/human/human.module.ts#HumanModule->IntegrationModule",
-   "title": "`HumanModule` reaches `IntegrationModule` through forwardRef: the two depend on each other",
+   "title": "`HumanModule` reaches `IntegrationModule` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/api/src/app/human/human.module.ts:128",
    "notes": [],
    "body": [
@@ -257,7 +257,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/api/src/app/integrations/integrations.module.ts#IntegrationModule->AgentsModule",
-   "title": "`IntegrationModule` reaches `AgentsModule` through forwardRef: the two depend on each other",
+   "title": "`IntegrationModule` reaches `AgentsModule` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/api/src/app/integrations/integrations.module.ts:45",
    "notes": [],
    "body": [
@@ -268,7 +268,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/api/src/app/integrations/integrations.module.ts#IntegrationModule->AuthModule",
-   "title": "`IntegrationModule` reaches `AuthModule` through forwardRef: the two depend on each other",
+   "title": "`IntegrationModule` reaches `AuthModule` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/api/src/app/integrations/integrations.module.ts:41",
    "notes": [],
    "body": [
@@ -279,7 +279,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/api/src/app/layouts-v1/layouts-v1.module.ts#LayoutsV1Module->AuthModule",
-   "title": "`LayoutsV1Module` reaches `AuthModule` through forwardRef: the two depend on each other",
+   "title": "`LayoutsV1Module` reaches `AuthModule` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/api/src/app/layouts-v1/layouts-v1.module.ts:12",
    "notes": [],
    "body": [
@@ -290,7 +290,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/api/src/app/messages/messages.module.ts#MessagesModule->WidgetsModule",
-   "title": "`MessagesModule` reaches `WidgetsModule` through forwardRef: the two depend on each other",
+   "title": "`MessagesModule` reaches `WidgetsModule` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/api/src/app/messages/messages.module.ts:11",
    "notes": [],
    "body": [
@@ -301,7 +301,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/api/src/app/notification-groups/notification-groups.module.ts#NotificationGroupsModule->AuthModule",
-   "title": "`NotificationGroupsModule` reaches `AuthModule` through forwardRef: the two depend on each other",
+   "title": "`NotificationGroupsModule` reaches `AuthModule` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/api/src/app/notification-groups/notification-groups.module.ts:9",
    "notes": [],
    "body": [
@@ -312,7 +312,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/api/src/app/organization/organization.module.ts#OrganizationModule->AuthModule",
-   "title": "`OrganizationModule` reaches `AuthModule` through forwardRef: the two depend on each other",
+   "title": "`OrganizationModule` reaches `AuthModule` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/api/src/app/organization/organization.module.ts:48",
    "notes": [],
    "body": [
@@ -323,7 +323,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/api/src/app/subscribers/subscribersV1.module.ts#SubscribersV1Module->WidgetsModule",
-   "title": "`SubscribersV1Module` reaches `WidgetsModule` through forwardRef: the two depend on each other",
+   "title": "`SubscribersV1Module` reaches `WidgetsModule` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/api/src/app/subscribers/subscribersV1.module.ts:18",
    "notes": [],
    "body": [
@@ -334,7 +334,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/api/src/app/user/usecases/update-profile-email/update-profile-email.usecase.ts#UpdateProfileEmail->AnalyticsService",
-   "title": "`UpdateProfileEmail` reaches `AnalyticsService` through forwardRef: the two depend on each other",
+   "title": "`UpdateProfileEmail` reaches `AnalyticsService` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/api/src/app/user/usecases/update-profile-email/update-profile-email.usecase.ts:23",
    "notes": [],
    "body": [
@@ -345,7 +345,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/api/src/app/widgets/widgets.module.ts#WidgetsModule->SubscribersV1Module",
-   "title": "`WidgetsModule` reaches `SubscribersV1Module` through forwardRef: the two depend on each other",
+   "title": "`WidgetsModule` reaches `SubscribersV1Module` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/api/src/app/widgets/widgets.module.ts:15",
    "notes": [],
    "body": [
@@ -356,7 +356,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/worker/src/app/workflow/services/standard.worker.ts#StandardWorker->SetJobAsFailed",
-   "title": "`StandardWorker` reaches `SetJobAsFailed` through forwardRef: the two depend on each other",
+   "title": "`StandardWorker` reaches `SetJobAsFailed` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/worker/src/app/workflow/services/standard.worker.ts:40",
    "notes": [],
    "body": [
@@ -367,7 +367,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/worker/src/app/workflow/services/standard.worker.ts#StandardWorker->WebhookFilterBackoffStrategy",
-   "title": "`StandardWorker` reaches `WebhookFilterBackoffStrategy` through forwardRef: the two depend on each other",
+   "title": "`StandardWorker` reaches `WebhookFilterBackoffStrategy` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/worker/src/app/workflow/services/standard.worker.ts:41",
    "notes": [],
    "body": [
@@ -378,7 +378,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/worker/src/app/workflow/services/standard.worker.ts#StandardWorker->WorkflowInMemoryProviderService",
-   "title": "`StandardWorker` reaches `WorkflowInMemoryProviderService` through forwardRef: the two depend on each other",
+   "title": "`StandardWorker` reaches `WorkflowInMemoryProviderService` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/worker/src/app/workflow/services/standard.worker.ts:43",
    "notes": [],
    "body": [
@@ -389,7 +389,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/worker/src/app/workflow/usecases/add-job/add-job.usecase.ts#AddJob->ComputeJobWaitDurationService",
-   "title": "`AddJob` reaches `ComputeJobWaitDurationService` through forwardRef: the two depend on each other",
+   "title": "`AddJob` reaches `ComputeJobWaitDurationService` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/worker/src/app/workflow/usecases/add-job/add-job.usecase.ts:109",
    "notes": [],
    "body": [
@@ -400,7 +400,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/worker/src/app/workflow/usecases/add-job/add-job.usecase.ts#AddJob->ConditionsFilter",
-   "title": "`AddJob` reaches `ConditionsFilter` through forwardRef: the two depend on each other",
+   "title": "`AddJob` reaches `ConditionsFilter` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/worker/src/app/workflow/usecases/add-job/add-job.usecase.ts:111",
    "notes": [],
    "body": [
@@ -411,7 +411,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/worker/src/app/workflow/usecases/add-job/add-job.usecase.ts#AddJob->CreateExecutionDetails",
-   "title": "`AddJob` reaches `CreateExecutionDetails` through forwardRef: the two depend on each other",
+   "title": "`AddJob` reaches `CreateExecutionDetails` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/worker/src/app/workflow/usecases/add-job/add-job.usecase.ts:106",
    "notes": [],
    "body": [
@@ -422,7 +422,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/worker/src/app/workflow/usecases/add-job/add-job.usecase.ts#AddJob->StandardQueueService",
-   "title": "`AddJob` reaches `StandardQueueService` through forwardRef: the two depend on each other",
+   "title": "`AddJob` reaches `StandardQueueService` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/worker/src/app/workflow/usecases/add-job/add-job.usecase.ts:104",
    "notes": [],
    "body": [
@@ -433,7 +433,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/worker/src/app/workflow/usecases/add-job/merge-or-create-digest.usecase.ts#MergeOrCreateDigest->CreateExecutionDetails",
-   "title": "`MergeOrCreateDigest` reaches `CreateExecutionDetails` through forwardRef: the two depend on each other",
+   "title": "`MergeOrCreateDigest` reaches `CreateExecutionDetails` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/worker/src/app/workflow/usecases/add-job/merge-or-create-digest.usecase.ts:32",
    "notes": [],
    "body": [
@@ -444,7 +444,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/worker/src/app/workflow/usecases/queue-next-job/queue-next-job.usecase.ts#QueueNextJob->AddJob",
-   "title": "`QueueNextJob` reaches `AddJob` through forwardRef: the two depend on each other",
+   "title": "`QueueNextJob` reaches `AddJob` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/worker/src/app/workflow/usecases/queue-next-job/queue-next-job.usecase.ts:11",
    "notes": [],
    "body": [
@@ -455,7 +455,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/worker/src/app/workflow/usecases/run-job/run-job.usecase.ts#RunJob->AddJob",
-   "title": "`RunJob` reaches `AddJob` through forwardRef: the two depend on each other",
+   "title": "`RunJob` reaches `AddJob` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/worker/src/app/workflow/usecases/run-job/run-job.usecase.ts:74",
    "notes": [],
    "body": [
@@ -466,7 +466,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/worker/src/app/workflow/usecases/run-job/run-job.usecase.ts#RunJob->SetJobAsFailed",
-   "title": "`RunJob` reaches `SetJobAsFailed` through forwardRef: the two depend on each other",
+   "title": "`RunJob` reaches `SetJobAsFailed` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "apps/worker/src/app/workflow/usecases/run-job/run-job.usecase.ts:75",
    "notes": [],
    "body": [
@@ -477,7 +477,7 @@
   {
    "rule": "forward-ref",
    "key": "libs/application-generic/src/services/queues/subscriber-process-queue.service.ts#SubscriberProcessQueueService->WorkflowInMemoryProviderService",
-   "title": "`SubscriberProcessQueueService` reaches `WorkflowInMemoryProviderService` through forwardRef: the two depend on each other",
+   "title": "`SubscriberProcessQueueService` reaches `WorkflowInMemoryProviderService` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "libs/application-generic/src/services/queues/subscriber-process-queue.service.ts:14",
    "notes": [],
    "body": [
@@ -488,7 +488,7 @@
   {
    "rule": "forward-ref",
    "key": "libs/application-generic/src/usecases/build-step-issues/build-step-issues.usecase.ts#BuildStepIssuesUsecase->TierRestrictionsValidateUsecase",
-   "title": "`BuildStepIssuesUsecase` reaches `TierRestrictionsValidateUsecase` through forwardRef: the two depend on each other",
+   "title": "`BuildStepIssuesUsecase` reaches `TierRestrictionsValidateUsecase` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "libs/application-generic/src/usecases/build-step-issues/build-step-issues.usecase.ts:77",
    "notes": [],
    "body": [
@@ -499,7 +499,7 @@
   {
    "rule": "forward-ref",
    "key": "libs/application-generic/src/usecases/conditions-filter/conditions-filter.usecase.ts#ConditionsFilter->CreateExecutionDetails",
-   "title": "`ConditionsFilter` reaches `CreateExecutionDetails` through forwardRef: the two depend on each other",
+   "title": "`ConditionsFilter` reaches `CreateExecutionDetails` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "libs/application-generic/src/usecases/conditions-filter/conditions-filter.usecase.ts:64",
    "notes": [],
    "body": [
@@ -510,7 +510,7 @@
   {
    "rule": "forward-ref",
    "key": "libs/application-generic/src/usecases/subscribers/update-subscriber-channel/update-subscriber-channel.usecase.ts#UpdateSubscriberChannel->InvalidateCacheService",
-   "title": "`UpdateSubscriberChannel` reaches `InvalidateCacheService` through forwardRef: the two depend on each other",
+   "title": "`UpdateSubscriberChannel` reaches `InvalidateCacheService` through forwardRef: a dependency cycle is silenced, not removed",
    "at": "libs/application-generic/src/usecases/subscribers/update-subscriber-channel/update-subscriber-channel.usecase.ts:13",
    "notes": [],
    "body": [
@@ -775,7 +775,7 @@
   {
    "rule": "long-file",
    "key": "apps/api/src/app/agents/conversation-runtime/ingress/inbound-turn.handler.ts",
-   "title": "`apps/api/src/app/agents/conversation-runtime/ingress/inbound-turn.handler.ts` is long: it has 2605 lines, more than 1500",
+   "title": "`apps/api/src/app/agents/conversation-runtime/ingress/inbound-turn.handler.ts` is long: it has 2207 lines, more than 1500",
    "at": "apps/api/src/app/agents/conversation-runtime/ingress/inbound-turn.handler.ts:1",
    "notes": [],
    "body": [],
@@ -783,26 +783,8 @@
   },
   {
    "rule": "long-file",
-   "key": "libs/maily-render/src/maily.tsx",
-   "title": "`libs/maily-render/src/maily.tsx` is long: it has 1655 lines, more than 1500",
-   "at": "libs/maily-render/src/maily.tsx:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "packages/agentinbox/src/listen/loop.ts",
-   "title": "`packages/agentinbox/src/listen/loop.ts` is long: it has 1600 lines, more than 1500",
-   "at": "packages/agentinbox/src/listen/loop.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/agentinbox/src/listen/opencode.ts",
-   "title": "`packages/agentinbox/src/listen/opencode.ts` is long: it has 1566 lines, more than 1500",
+   "title": "`packages/agentinbox/src/listen/opencode.ts` is long: it has 1511 lines, more than 1500",
    "at": "packages/agentinbox/src/listen/opencode.ts:1",
    "notes": [],
    "body": [],
@@ -811,7 +793,7 @@
   {
    "rule": "long-file",
    "key": "packages/framework/src/jsonSchemaFaker.js",
-   "title": "`packages/framework/src/jsonSchemaFaker.js` is long: it has 6043 lines, more than 1500",
+   "title": "`packages/framework/src/jsonSchemaFaker.js` is long: it has 5840 lines, more than 1500",
    "at": "packages/framework/src/jsonSchemaFaker.js:1",
    "notes": [],
    "body": [],
@@ -1039,22 +1021,6 @@
   },
   {
    "rule": "module-cycle",
-   "key": "libs/internal-sdk/src/lib <-> libs/internal-sdk/src/models/components <-> libs/internal-sdk/src/models/errors",
-   "title": "3 modules import each other; 4 imports go against the layers",
-   "at": "libs/internal-sdk/src/lib/schemas.ts",
-   "notes": [
-    "upward import: libs/internal-sdk/src/lib/schemas.ts -> libs/internal-sdk/src/models/errors/sdkvalidationerror.ts",
-    "upward import: libs/internal-sdk/src/lib/sdks.ts -> libs/internal-sdk/src/models/errors/httpclienterrors.ts",
-    "upward import: libs/internal-sdk/src/lib/matchers.ts -> libs/internal-sdk/src/models/errors/responsevalidationerror.ts",
-    "upward import: libs/internal-sdk/src/lib/matchers.ts -> libs/internal-sdk/src/models/errors/sdkerror.ts"
-   ],
-   "body": [
-    "layers, lowest first: libs/internal-sdk/src/lib ◀ libs/internal-sdk/src/models/components ◀ libs/internal-sdk/src/models/errors"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "module-cycle",
    "key": "libs/maily-core/src/editor/bubble-suggestions/providers <-> libs/maily-core/src/editor/components <-> libs/maily-core/src/editor/extensions <-> libs/maily-core/src/editor/nodes <-> libs/maily-core/src/editor/nodes/variable <-> libs/maily-core/src/editor/utils",
    "title": "6 modules import each other; 5 imports go against the layers",
    "at": "libs/maily-core/src/editor/bubble-suggestions/providers/variable-provider.ts",
@@ -1236,6 +1202,21 @@
   },
   {
    "rule": "prop-drilling",
+   "key": "apps/dashboard/src/components/agents/agent-integration-guides/resolve-agent-integration-guide.tsx#ResolveAgentIntegrationGuide.onRequestRemoveIntegration",
+   "title": "`onRequestRemoveIntegration` passes through 3 components that never use it",
+   "at": "apps/dashboard/src/components/agents/agent-integration-guides/resolve-agent-integration-guide.tsx:119",
+   "notes": [
+    "apps/dashboard/src/components/agents/agent-integration-guides/resolve-agent-integration-guide.tsx:119: ResolveAgentIntegrationGuide only hands `onRequestRemoveIntegration` down",
+    "apps/dashboard/src/components/agents/agent-integration-guides/email-agent-integration-guide.tsx:156: EmailAgentIntegrationGuide only hands `onRequestRemoveIntegration` down",
+    "apps/dashboard/src/components/agents/agent-integration-guides/agent-integration-guide-layout.tsx:177: AgentIntegrationGuideLayout only hands `onRequestRemoveIntegration` down"
+   ],
+   "body": [
+    "ResolveAgentIntegrationGuide ━▶ EmailAgentIntegrationGuide ━▶ AgentIntegrationGuideLayout ━▶ AgentIntegrationGuideHeader"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
    "key": "apps/dashboard/src/components/agents/agent-integrations-tab.tsx#IntegrationsMainPanel.canRemoveAgentIntegration",
    "title": "`canRemoveAgentIntegration` passes through 4 components that never use it",
    "at": "apps/dashboard/src/components/agents/agent-integrations-tab.tsx:209",
@@ -1268,52 +1249,6 @@
   },
   {
    "rule": "prop-drilling",
-   "key": "apps/dashboard/src/components/agents/agent-integrations-tab.tsx#IntegrationsMainPanel.onBackFromGuide",
-   "title": "`onBackFromGuide` passes through 3 components that never use it",
-   "at": "apps/dashboard/src/components/agents/agent-integrations-tab.tsx:206",
-   "notes": [
-    "apps/dashboard/src/components/agents/agent-integrations-tab.tsx:206: IntegrationsMainPanel only hands `onBackFromGuide` down",
-    "apps/dashboard/src/components/agents/agent-integration-guides/resolve-agent-integration-guide.tsx:115: ResolveAgentIntegrationGuide only hands `onBack` down",
-    "apps/dashboard/src/components/agents/agent-integration-guides/email-agent-integration-guide.tsx:151: EmailAgentIntegrationGuide only hands `onBack` down"
-   ],
-   "body": [
-    "IntegrationsMainPanel ━▶ ResolveAgentIntegrationGuide ━▶ EmailAgentIntegrationGuide ━▶ AgentIntegrationGuideLayout"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
-   "key": "apps/dashboard/src/components/agents/agent-integrations-tab.tsx#IntegrationsMainPanel.onRequestRemoveSelected",
-   "title": "`onRequestRemoveSelected` passes through 4 components that never use it",
-   "at": "apps/dashboard/src/components/agents/agent-integrations-tab.tsx:210",
-   "notes": [
-    "apps/dashboard/src/components/agents/agent-integrations-tab.tsx:210: IntegrationsMainPanel only hands `onRequestRemoveSelected` down",
-    "apps/dashboard/src/components/agents/agent-integration-guides/resolve-agent-integration-guide.tsx:119: ResolveAgentIntegrationGuide only hands `onRequestRemoveIntegration` down",
-    "apps/dashboard/src/components/agents/agent-integration-guides/email-agent-integration-guide.tsx:156: EmailAgentIntegrationGuide only hands `onRequestRemoveIntegration` down",
-    "apps/dashboard/src/components/agents/agent-integration-guides/agent-integration-guide-layout.tsx:177: AgentIntegrationGuideLayout only hands `onRequestRemoveIntegration` down"
-   ],
-   "body": [
-    "IntegrationsMainPanel ━▶ ResolveAgentIntegrationGuide ━▶ EmailAgentIntegrationGuide ━▶ AgentIntegrationGuideLayout ━▶ AgentIntegrationGuideHeader"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
-   "key": "apps/dashboard/src/components/agents/agent-whats-next-section.tsx#AddAnotherChannelCard.onChannelAdded",
-   "title": "`onChannelAdded` passes through 3 components that never use it",
-   "at": "apps/dashboard/src/components/agents/agent-whats-next-section.tsx:296",
-   "notes": [
-    "apps/dashboard/src/components/agents/agent-whats-next-section.tsx:296: AddAnotherChannelCard only hands `onChannelAdded` down",
-    "apps/dashboard/src/components/agents/agent-whats-next-section.tsx:246: AddAnotherChannelStep only hands `onChannelAdded` down",
-    "apps/dashboard/src/components/agents/add-channel-picker.tsx:87: AddChannelPicker only hands `onSelected` down"
-   ],
-   "body": [
-    "AddAnotherChannelCard ━▶ AddAnotherChannelStep ━▶ AddChannelPicker ━▶ ProviderDropdown"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
    "key": "apps/dashboard/src/components/ai-sidekick/chat-body.tsx#ChatBody.isActionPending",
    "title": "`isActionPending` passes through 3 components that never use it",
    "at": "apps/dashboard/src/components/ai-sidekick/chat-body.tsx:207",
@@ -1321,21 +1256,6 @@
     "apps/dashboard/src/components/ai-sidekick/chat-body.tsx:207: ChatBody only hands `isActionPending` down",
     "apps/dashboard/src/components/ai-sidekick/assistant-message.tsx:59: AssistantMessage only hands `isActionPending` down",
     "apps/dashboard/src/components/ai-sidekick/chat-message-actions.tsx:38: ChatMessageActions only hands `isActionPending` down"
-   ],
-   "body": [
-    "ChatBody ━▶ AssistantMessage ━▶ ChatMessageActions ━▶ Button"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
-   "key": "apps/dashboard/src/components/ai-sidekick/chat-body.tsx#ChatBody.onKeepAll",
-   "title": "`onKeepAll` passes through 3 components that never use it",
-   "at": "apps/dashboard/src/components/ai-sidekick/chat-body.tsx:208",
-   "notes": [
-    "apps/dashboard/src/components/ai-sidekick/chat-body.tsx:208: ChatBody only hands `onKeepAll` down",
-    "apps/dashboard/src/components/ai-sidekick/assistant-message.tsx:60: AssistantMessage only hands `onKeepAll` down",
-    "apps/dashboard/src/components/ai-sidekick/chat-message-actions.tsx:37: ChatMessageActions only hands `onKeepAll` down"
    ],
    "body": [
     "ChatBody ━▶ AssistantMessage ━▶ ChatMessageActions ━▶ Button"
@@ -1436,36 +1356,6 @@
   },
   {
    "rule": "prop-drilling",
-   "key": "apps/dashboard/src/components/primitives/form/faceted-filter/components/multi-filter-content.tsx#MultiFilterContent.onClear",
-   "title": "`onClear` passes through 3 components that never use it",
-   "at": "apps/dashboard/src/components/primitives/form/faceted-filter/components/multi-filter-content.tsx:49",
-   "notes": [
-    "apps/dashboard/src/components/primitives/form/faceted-filter/components/multi-filter-content.tsx:49: MultiFilterContent only hands `onClear` down",
-    "apps/dashboard/src/components/primitives/form/faceted-filter/components/base-filter-content.tsx:42: BaseFilterContent only hands `onClear` down",
-    "apps/dashboard/src/components/primitives/form/faceted-filter/components/clear-button.tsx:20: ClearButton only hands `onClick` down"
-   ],
-   "body": [
-    "MultiFilterContent ━▶ BaseFilterContent ━▶ ClearButton ━▶ Button"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
-   "key": "apps/dashboard/src/components/primitives/form/faceted-filter/components/single-filter-content.tsx#SingleFilterContent.onClear",
-   "title": "`onClear` passes through 3 components that never use it",
-   "at": "apps/dashboard/src/components/primitives/form/faceted-filter/components/single-filter-content.tsx:50",
-   "notes": [
-    "apps/dashboard/src/components/primitives/form/faceted-filter/components/single-filter-content.tsx:50: SingleFilterContent only hands `onClear` down",
-    "apps/dashboard/src/components/primitives/form/faceted-filter/components/base-filter-content.tsx:42: BaseFilterContent only hands `onClear` down",
-    "apps/dashboard/src/components/primitives/form/faceted-filter/components/clear-button.tsx:20: ClearButton only hands `onClick` down"
-   ],
-   "body": [
-    "SingleFilterContent ━▶ BaseFilterContent ━▶ ClearButton ━▶ Button"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
    "key": "apps/dashboard/src/components/primitives/form/faceted-filter/components/single-filter-content.tsx#SingleFilterContent.searchQuery",
    "title": "`searchQuery` passes through 3 components that never use it",
    "at": "apps/dashboard/src/components/primitives/form/faceted-filter/components/single-filter-content.tsx:54",
@@ -1476,21 +1366,6 @@
    ],
    "body": [
     "SingleFilterContent ━▶ BaseFilterContent ━▶ FilterInput ━▶ InputEl"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
-   "key": "apps/dashboard/src/components/primitives/form/faceted-filter/components/text-filter-content.tsx#TextFilterContent.onClear",
-   "title": "`onClear` passes through 3 components that never use it",
-   "at": "apps/dashboard/src/components/primitives/form/faceted-filter/components/text-filter-content.tsx:31",
-   "notes": [
-    "apps/dashboard/src/components/primitives/form/faceted-filter/components/text-filter-content.tsx:31: TextFilterContent only hands `onClear` down",
-    "apps/dashboard/src/components/primitives/form/faceted-filter/components/base-filter-content.tsx:42: BaseFilterContent only hands `onClear` down",
-    "apps/dashboard/src/components/primitives/form/faceted-filter/components/clear-button.tsx:20: ClearButton only hands `onClick` down"
-   ],
-   "body": [
-    "TextFilterContent ━▶ BaseFilterContent ━▶ ClearButton ━▶ Button"
    ],
    "status": "new"
   },
@@ -1742,22 +1617,6 @@
    "status": "new"
   },
   {
-   "rule": "prop-drilling",
-   "key": "packages/js/src/ui/components/subscription/SubscriptionCog.tsx#SubscriptionCog.onSubscribeClick",
-   "title": "`onSubscribeClick` passes through 4 components that never use it",
-   "at": "packages/js/src/ui/components/subscription/SubscriptionCog.tsx:120",
-   "notes": [
-    "packages/js/src/ui/components/subscription/SubscriptionCog.tsx:120: SubscriptionCog only hands `onSubscribeClick` down",
-    "packages/js/src/ui/components/subscription/SubscriptionPreferences.tsx:217: SubscriptionPreferences only hands `onSubscribeClick` down",
-    "packages/js/src/ui/components/subscription/SubscriptionPreferencesFallback.tsx:86: SubscriptionPreferencesFallback only hands `onSubscribeClick` down",
-    "packages/js/src/ui/components/subscription/SubscriptionButton.tsx:44: SubscriptionButton only hands `onClick` down"
-   ],
-   "body": [
-    "SubscriptionCog ━▶ SubscriptionPreferences ━▶ SubscriptionPreferencesFallback ━▶ SubscriptionButton ━▶ Button"
-   ],
-   "status": "new"
-  },
-  {
    "rule": "shallow-module",
    "key": "apps/api/src/app/agents/conversation-runtime/conversation/agent-conversation.service.ts",
    "title": "`apps/api/src/app/agents/conversation-runtime/conversation/agent-conversation.service.ts` has 40 functions that only pass their arguments on",
@@ -1991,42 +1850,6 @@
    "key": "libs/dal/src/repositories",
    "title": "`libs/dal/src/repositories/` is wide: it holds 50 files and directories, more than 40",
    "at": "libs/dal/src/repositories/base-repository-v2.ts",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "libs/internal-sdk/src/funcs",
-   "title": "`libs/internal-sdk/src/funcs/` is wide: it holds 156 files and directories, more than 40",
-   "at": "libs/internal-sdk/src/funcs/activityChartsRetrieve.ts",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "libs/internal-sdk/src/models/components",
-   "title": "`libs/internal-sdk/src/models/components/` is wide: it holds 424 files and directories, more than 40",
-   "at": "libs/internal-sdk/src/models/components/actiondto.ts",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "libs/internal-sdk/src/models/operations",
-   "title": "`libs/internal-sdk/src/models/operations/` is wide: it holds 157 files and directories, more than 40",
-   "at": "libs/internal-sdk/src/models/operations/activitycontrollergetcharts.ts",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "libs/internal-sdk/src/react-query",
-   "title": "`libs/internal-sdk/src/react-query/` is wide: it holds 210 files and directories, more than 40",
-   "at": "libs/internal-sdk/src/react-query/_context.tsx",
    "notes": [],
    "body": [],
    "status": "new"

@@ -4,6 +4,9 @@ import ts from 'typescript';
 import { isSfc, isVirtual, realName, scriptOf } from './sfc.ts';
 
 const SKIP_DIRS = new Set(['node_modules', 'dist', 'build', '.git', '.next', '.nuxt', '.output', '.svelte-kit', '.astro', 'coverage', 'out', '.turbo', 'vendor']);
+const NOT_PRODUCT = new Set(['generated', '__generated__', 'vendored', 'third_party', 'third-party', '.agents', '.claude', '.cursor', '.codex']);
+const BESIDE_PRODUCT = new Set(['examples', 'example', 'benchmarks', 'benchmark']);
+const CODE_ROOT = new Set(['src', 'app', 'pages', 'routes', 'lib']);
 const TEST_FILE = /(\.|\/)(spec|test|e2e|stories|bench|vitest|cy|test-d|spec-d)\.[cm]?[jt]sx?$|\/(__tests__|__mocks__|test|tests|testing|fixtures|e2e)\//;
 
 export function findTsconfigs(root: string): string[] {
@@ -121,6 +124,8 @@ export function isSource(file: string, root: string, ignore: RegExp[]) {
   if (rel.startsWith('..') || real.endsWith('.d.ts') || real.endsWith('.json') || /node_modules/.test(real)) return false;
   if (TEST_FILE.test('/' + rel) || /\.min\.[cm]?js$/.test(rel)) return false;
   if (/\.[cm]?jsx?$/.test(rel) && rel.split('/').slice(0, -1).some((part) => SKIP_DIRS.has(part))) return false;
+  const parts = rel.split('/').slice(0, -1);
+  if (parts.some((part, i) => NOT_PRODUCT.has(part) || (BESIDE_PRODUCT.has(part) && !parts.slice(0, i).some((above) => CODE_ROOT.has(above))))) return false;
   return !ignore.some((re) => re.test(rel));
 }
 

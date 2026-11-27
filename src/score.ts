@@ -29,9 +29,27 @@ export interface Score {
   files: number;
 }
 
+const classOf = (side: string) => side.slice(side.indexOf('#') + 1);
+
+function hubs(pairs: [string, string][]): number {
+  let left = pairs;
+  let count = 0;
+  while (left.length) {
+    const degree = new Map<string, number>();
+    for (const pair of left) for (const side of pair) degree.set(side, (degree.get(side) ?? 0) + 1);
+    const [hub] = [...degree].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]!;
+    left = left.filter((pair) => !pair.includes(hub));
+    count++;
+  }
+  return count;
+}
+
 export function score(findings: Finding[], files: number): Score {
-  const counted = new Map(findings.map((f) => [f.rule === 'field-leak' ? `${f.rule} ${f.key.slice(0, f.key.lastIndexOf('.'))}` : `${f.rule} ${f.key}`, f.rule]));
-  const weight = [...counted.values()].reduce((sum, rule) => sum + (WEIGHTS[rule] ?? 1), 0);
+  const owner = (f: Finding) => f.key.slice(0, f.key.lastIndexOf('.'));
+  const forwarded = new Set(findings.filter((f) => f.rule === 'forward-ref').map((f) => f.key.replace('->', ' ')));
+  const tangled = findings.filter((f) => f.rule === 'tangle').map((f) => f.key.split(' ~ ') as [string, string]).filter(([a, b]) => !b || (!forwarded.has(`${a} ${classOf(b)}`) && !forwarded.has(`${b} ${classOf(a)}`)));
+  const counted = new Map(findings.filter((f) => f.rule !== 'tangle').map((f) => [f.rule === 'field-leak' || f.rule === 'prop-drilling' ? `${f.rule} ${owner(f)}` : `${f.rule} ${f.key}`, f.rule]));
+  const weight = [...counted.values()].reduce((sum, rule) => sum + (WEIGHTS[rule] ?? 1), 0) + hubs(tangled) * WEIGHTS.tangle!;
   const knots = Math.round((weight / (files + PRIOR_FILES)) * 10000) / 10;
   const grade = GRADES.find(([, limit]) => knots <= limit)![0];
   return { grade, knots, findings: findings.length, files };

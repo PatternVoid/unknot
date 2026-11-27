@@ -5,10 +5,10 @@
  "created": "2019-10-12",
  "pushed": "2026-11-26",
  "desc": "The Postgres development platform. Supabase gives you a dedicated Postgres database to build your web, mobile, and AI applications.",
- "measuredAt": "2026-11-26T08:10:52.915Z",
+ "measuredAt": "2026-11-27T11:58:53.076Z",
  "commit": "5d897958ec4895281fd2b482091ed45ed019ed40",
- "seconds": 29.9,
- "files": 7609,
+ "seconds": 12.2,
+ "files": 6859,
  "findings": [
   {
    "rule": "import-cycle",
@@ -99,7 +99,7 @@
   {
    "rule": "long-file",
    "key": "apps/studio/routeTree.gen.ts",
-   "title": "`apps/studio/routeTree.gen.ts` is long: it has 6892 lines, more than 1500",
+   "title": "`apps/studio/routeTree.gen.ts` is long: it has 6282 lines, more than 1500",
    "at": "apps/studio/routeTree.gen.ts:1",
    "notes": [],
    "body": [],
@@ -108,7 +108,7 @@
   {
    "rule": "long-file",
    "key": "apps/studio/state/storage-explorer.tsx",
-   "title": "`apps/studio/state/storage-explorer.tsx` is long: it has 2231 lines, more than 1500",
+   "title": "`apps/studio/state/storage-explorer.tsx` is long: it has 1922 lines, more than 1500",
    "at": "apps/studio/state/storage-explorer.tsx:1",
    "notes": [],
    "body": [],
@@ -126,7 +126,7 @@
   {
    "rule": "long-file",
    "key": "packages/pg-meta/src/sql/studio/advisor/lints.ts",
-   "title": "`packages/pg-meta/src/sql/studio/advisor/lints.ts` is long: it has 1745 lines, more than 1500",
+   "title": "`packages/pg-meta/src/sql/studio/advisor/lints.ts` is long: it has 1739 lines, more than 1500",
    "at": "packages/pg-meta/src/sql/studio/advisor/lints.ts:1",
    "notes": [],
    "body": [],
@@ -435,22 +435,6 @@
   },
   {
    "rule": "prop-drilling",
-   "key": "apps/studio/components/ui/AIAssistantPanel/NotebookProposalRenderer.tsx#CreateNotebookProposal.onDeny",
-   "title": "`onDeny` passes through 4 components that never use it",
-   "at": "apps/studio/components/ui/AIAssistantPanel/NotebookProposalRenderer.tsx:285",
-   "notes": [
-    "apps/studio/components/ui/AIAssistantPanel/NotebookProposalRenderer.tsx:285: CreateNotebookProposal only hands `onDeny` down",
-    "apps/studio/components/ui/AIAssistantPanel/NotebookProposalRenderer.tsx:251: NotebookParseFailure only hands `onDeny` down",
-    "apps/studio/components/ui/AIAssistantPanel/NotebookProposalRenderer.tsx:236: NotebookConfirm only hands `onDeny` down",
-    "apps/studio/components/ui/AIAssistantPanel/Confirm.tsx:173: Confirm only hands `onCancel` down"
-   ],
-   "body": [
-    "CreateNotebookProposal ━▶ NotebookParseFailure ━▶ NotebookConfirm ━▶ Confirm ━▶ ConfirmFooter"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
    "key": "apps/studio/components/ui/AIAssistantPanel/NotebookProposalRenderer.tsx#UpdateNotebookProposal.footerAction",
    "title": "`footerAction` passes through 4 components that never use it",
    "at": "apps/studio/components/ui/AIAssistantPanel/NotebookProposalRenderer.tsx:497",
@@ -478,15 +462,6 @@
    "body": [
     "GoPageRenderer ━▶ TemplateSwitch ━▶ LeadGenTemplate ━▶ SectionRenderer"
    ],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "apps/design-system/registry/default/example",
-   "title": "`apps/design-system/registry/default/example/` is wide: it holds 348 files and directories, more than 40",
-   "at": "apps/design-system/registry/default/example/accordion-demo.tsx",
-   "notes": [],
-   "body": [],
    "status": "new"
   },
   {
@@ -584,15 +559,6 @@
    "key": "apps/www/lib",
    "title": "`apps/www/lib/` is wide: it holds 42 files and directories, more than 40",
    "at": "apps/www/lib/addenda-utils.ts",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "examples/edge-functions/supabase/functions",
-   "title": "`examples/edge-functions/supabase/functions/` is wide: it holds 42 files and directories, more than 40",
-   "at": "examples/edge-functions/supabase/functions",
    "notes": [],
    "body": [],
    "status": "new"

@@ -5,10 +5,10 @@
  "created": "2023-03-04",
  "pushed": "2026-11-25",
  "desc": "基于 ChatGPT API 的划词翻译浏览器插件和跨平台桌面端应用    -    Browser extension and cross-platform desktop application for translation based on ChatGPT API.",
- "measuredAt": "2026-11-26T08:34:06.256Z",
+ "measuredAt": "2026-11-27T12:11:56.980Z",
  "commit": "39c2c9c6124b5c7ed8137aa7e9ece67ddc16197c",
- "seconds": 1.6,
- "files": 156,
+ "seconds": 0.9,
+ "files": 155,
  "findings": [
   {
    "rule": "import-cycle",
@@ -27,7 +27,7 @@
   {
    "rule": "long-file",
    "key": "src/common/components/Settings.tsx",
-   "title": "`src/common/components/Settings.tsx` is long: it has 3726 lines, more than 1500",
+   "title": "`src/common/components/Settings.tsx` is long: it has 3663 lines, more than 1500",
    "at": "src/common/components/Settings.tsx:1",
    "notes": [],
    "body": [],
@@ -36,7 +36,7 @@
   {
    "rule": "long-file",
    "key": "src/common/components/Translator.tsx",
-   "title": "`src/common/components/Translator.tsx` is long: it has 3405 lines, more than 1500",
+   "title": "`src/common/components/Translator.tsx` is long: it has 3240 lines, more than 1500",
    "at": "src/common/components/Translator.tsx:1",
    "notes": [],
    "body": [],
@@ -52,19 +52,6 @@
    ],
    "body": [
     "layers, lowest first: src/common/components ◀ src/browser-extension/content_script"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "module-cycle",
-   "key": "src/common <-> src/tauri",
-   "title": "2 modules import each other; 1 import goes against the layers",
-   "at": "src/common/utils.ts",
-   "notes": [
-    "upward import: src/common/utils.ts -> src/tauri/bindings.ts"
-   ],
-   "body": [
-    "layers, lowest first: src/common ◀ src/tauri"
    ],
    "status": "new"
   }
