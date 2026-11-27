@@ -75,25 +75,29 @@ npx unknot --score
 `;
 writeFileSync(resolve(here, '..', 'LEADERBOARD.md'), text);
 
-const badge = (grade) => `![${grade}](https://img.shields.io/badge/-${grade}-${{ A: 'brightgreen', B: 'green', C: 'yellow', D: 'orange', F: 'red' }[grade]})`;
-const shortHead = '| # | | Repository | Stars | Knots / 1000 files |\n|---|---|---|---|---|';
-const shortRow = (r, place) => `| ${place} | ${badge(r.graded.grade)} | [${r.repo}](https://github.com/${r.repo}) | ${stars(r.stars)} | ${r.graded.knots.toFixed(1)} |`;
-const best = ranked.slice(0, 10).map((r, i) => shortRow(r, i + 1)).join('\n');
-const worst = ranked.slice(-10).reverse().map((r, i) => shortRow(r, ranked.length - i)).join('\n');
+const badge = (grade) => `![${grade}](https://img.shields.io/badge/-${grade}-${{ A: '2ea043', B: '56a64b', C: 'bf8700', D: 'bc4c00', F: 'cf222e' }[grade]}?style=flat-square)`;
+const place = new Map(ranked.map((r, i) => [r.repo, i + 1]));
+const famous = [...ranked].sort((a, b) => b.stars - a.stars).slice(0, 15);
+const famousRow = (r) => `| ${badge(r.graded.grade)} | [${r.repo}](https://github.com/${r.repo}) | ${stars(r.stars)} | ${r.files.toLocaleString('en-US')} | ${r.graded.knots.toFixed(1)} | ${place.get(r.repo)} of ${ranked.length} |`;
+const count = (grade) => ranked.filter((r) => r.graded.grade === grade).length;
+const first = ranked[0];
+const last = ranked.at(-1);
 const block = `<!-- leaderboard:start -->
-**${ranked.length} of the most starred TypeScript repositories of the AI ecosystem**, ${totalFiles.toLocaleString('en-US')} source files, read by \`unknot\` with zero configuration on ${day}. Grades ${grades}.
+We ran \`unknot\` with zero configuration over the **${ranked.length} most starred TypeScript repositories of the AI ecosystem**: ${totalFiles.toLocaleString('en-US')} source files, ${totalFindings.toLocaleString('en-US')} structural findings, every one published with its file and line.
 
-### The 10 cleanest
+| Grade | ${badge('A')} | ${badge('B')} | ${badge('C')} | ${badge('D')} | ${badge('F')} |
+|---|---|---|---|---|---|
+| Repositories | ${count('A')} | ${count('B')} | ${count('C')} | ${count('D')} | ${count('F')} |
 
-${shortHead}
-${best}
+The 15 most starred of them, and where each one stands:
 
-### The 10 knottiest
+| Grade | Repository | Stars | Files | Knots / 1000 files | Rank |
+|---|---|---|---|---|---|
+${famous.map(famousRow).join('\n')}
 
-${shortHead}
-${worst}
+Cleanest of all: [${first.repo}](https://github.com/${first.repo}) at ${first.graded.knots.toFixed(1)} knots per 1000 files. Knottiest: [${last.repo}](https://github.com/${last.repo}) at ${last.graded.knots.toFixed(1)}.
 
-**[See all ${ranked.length} repositories, every finding and how it was measured →](LEADERBOARD.md)**
+**[Full leaderboard: all ${ranked.length} repositories, the method and every finding →](LEADERBOARD.md)**
 <!-- leaderboard:end -->`;
 const readmePath = resolve(here, '..', 'README.md');
 const readme = readFileSync(readmePath, 'utf8');
