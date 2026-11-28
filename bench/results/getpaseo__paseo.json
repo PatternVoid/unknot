@@ -5,114 +5,733 @@
  "created": "2025-10-13",
  "pushed": "2026-11-26",
  "desc": "Orchestrate multiple coding agents from desktop and mobile",
- "measuredAt": "2026-11-27T12:11:55.852Z",
+ "measuredAt": "2026-11-28T12:45:01.671Z",
  "commit": "2636c4384f92666b4cb2f52c37e7e3b452efa012",
- "seconds": 11.5,
- "files": 3414,
+ "seconds": 10.7,
+ "files": 3351,
  "findings": [
   {
-   "rule": "field-leak",
-   "key": "packages/server/src/server/agent/providers/omp/test-utils/fake-omp.ts#FakeOmpSession.branchResponse",
-   "title": "`FakeOmpSession.branchResponse` is changed outside `FakeOmpSession`: 1 file in 1 module",
-   "at": "packages/server/src/server/agent/providers/omp/test-utils/fake-omp.ts:178",
+   "rule": "duplicate-type",
+   "key": "packages/app/src/components/terminal-emulator-contract.ts#TerminalEmulatorHandle <-> packages/app/src/components/terminal-emulator.tsx#TerminalEmulatorHandle",
+   "title": "`TerminalEmulatorHandle` is declared 2 times with the same 9 members",
+   "at": "packages/app/src/components/terminal-emulator-contract.ts:19",
    "notes": [
-    "packages/server/src/server/agent/providers/omp/test-utils/omp-harness.ts:563"
+    "packages/app/src/components/terminal-emulator-contract.ts:19: a copy of TerminalEmulatorHandle",
+    "packages/app/src/components/terminal-emulator.tsx:41: a copy of TerminalEmulatorHandle"
    ],
-   "body": [
-    "FakeOmpSession.branchResponse ◀━ packages/server/src/server/agent/providers/omp/test-utils",
-    "also changed outside: stats, compactError, state, getStateError, promptAck, fastModeResult",
-    "kept: steerError, getStateRequestCount, abortRequested, abortError, onAbort, setModelResult, models, messages, commands, subagents, branchMessages, closed"
-   ],
+   "body": [],
    "status": "new"
   },
   {
-   "rule": "field-leak",
-   "key": "packages/server/src/server/agent/providers/omp/test-utils/fake-omp.ts#FakeOmpSession.compactError",
-   "title": "`FakeOmpSession.compactError` is changed outside `FakeOmpSession`: 1 file in 1 module",
-   "at": "packages/server/src/server/agent/providers/omp/test-utils/fake-omp.ts:175",
+   "rule": "duplicate-type",
+   "key": "packages/app/src/components/ui/anchor.ts#Rect <-> packages/app/src/components/ui/tooltip.tsx#Rect",
+   "title": "`Rect` is declared 2 times with the same 4 members",
+   "at": "packages/app/src/components/ui/anchor.ts:11",
    "notes": [
-    "packages/server/src/server/agent/providers/omp/test-utils/omp-harness.ts:184"
+    "packages/app/src/components/ui/anchor.ts:11: a copy of Rect",
+    "packages/app/src/components/ui/tooltip.tsx:38: a copy of Rect"
    ],
-   "body": [
-    "FakeOmpSession.compactError ◀━ packages/server/src/server/agent/providers/omp/test-utils",
-    "also changed outside: stats, state, getStateError, promptAck, fastModeResult, branchResponse",
-    "kept: steerError, getStateRequestCount, abortRequested, abortError, onAbort, setModelResult, models, messages, commands, subagents, branchMessages, closed"
-   ],
+   "body": [],
    "status": "new"
   },
   {
-   "rule": "field-leak",
-   "key": "packages/server/src/server/agent/providers/omp/test-utils/fake-omp.ts#FakeOmpSession.fastModeResult",
-   "title": "`FakeOmpSession.fastModeResult` is changed outside `FakeOmpSession`: 1 file in 1 module",
-   "at": "packages/server/src/server/agent/providers/omp/test-utils/fake-omp.ts:136",
+   "rule": "duplicate-type",
+   "key": "packages/app/src/desktop/browser/pane/index.tsx#BrowserPaneProps <-> packages/app/src/desktop/browser/pane/index.web.tsx#BrowserPaneProps",
+   "title": "`BrowserPaneProps` is declared 2 times with the same 6 members",
+   "at": "packages/app/src/desktop/browser/pane/index.tsx:6",
    "notes": [
-    "packages/server/src/server/agent/providers/omp/test-utils/omp-harness.ts:472"
+    "packages/app/src/desktop/browser/pane/index.tsx:6: a copy of BrowserPaneProps",
+    "packages/app/src/desktop/browser/pane/index.web.tsx:6: a copy of BrowserPaneProps"
    ],
-   "body": [
-    "FakeOmpSession.fastModeResult ◀━ packages/server/src/server/agent/providers/omp/test-utils",
-    "also changed outside: stats, compactError, state, getStateError, promptAck, branchResponse",
-    "kept: steerError, getStateRequestCount, abortRequested, abortError, onAbort, setModelResult, models, messages, commands, subagents, branchMessages, closed"
-   ],
+   "body": [],
    "status": "new"
   },
   {
-   "rule": "field-leak",
-   "key": "packages/server/src/server/agent/providers/omp/test-utils/fake-omp.ts#FakeOmpSession.getStateError",
-   "title": "`FakeOmpSession.getStateError` is changed outside `FakeOmpSession`: 1 file in 1 module",
-   "at": "packages/server/src/server/agent/providers/omp/test-utils/fake-omp.ts:176",
+   "rule": "duplicate-type",
+   "key": "packages/app/src/file-panels/source/readonly/view.native.tsx#FileSourceViewProps <-> packages/app/src/file-panels/source/readonly/view.web.tsx#FileSourceViewProps",
+   "title": "`FileSourceViewProps` is declared 2 times with the same 6 members",
+   "at": "packages/app/src/file-panels/source/readonly/view.native.tsx:12",
    "notes": [
-    "packages/server/src/server/agent/providers/omp/test-utils/omp-harness.ts:296"
+    "packages/app/src/file-panels/source/readonly/view.native.tsx:12: a copy of FileSourceViewProps",
+    "packages/app/src/file-panels/source/readonly/view.web.tsx:12: a copy of FileSourceViewProps"
    ],
-   "body": [
-    "FakeOmpSession.getStateError ◀━ packages/server/src/server/agent/providers/omp/test-utils",
-    "also changed outside: stats, compactError, state, promptAck, fastModeResult, branchResponse",
-    "kept: steerError, getStateRequestCount, abortRequested, abortError, onAbort, setModelResult, models, messages, commands, subagents, branchMessages, closed"
-   ],
+   "body": [],
    "status": "new"
   },
   {
-   "rule": "field-leak",
-   "key": "packages/server/src/server/agent/providers/omp/test-utils/fake-omp.ts#FakeOmpSession.promptAck",
-   "title": "`FakeOmpSession.promptAck` is changed outside `FakeOmpSession`: 1 file in 1 module",
-   "at": "packages/server/src/server/agent/providers/omp/test-utils/fake-omp.ts:177",
+   "rule": "duplicate-type",
+   "key": "packages/app/src/hooks/image-attachment-picker.ts#ExpoImagePickerAssetLike <-> packages/app/src/hooks/picked-image-normalizer.ts#ExpoImagePickerAssetLike",
+   "title": "`ExpoImagePickerAssetLike` is declared 2 times with the same 4 members",
+   "at": "packages/app/src/hooks/image-attachment-picker.ts:18",
    "notes": [
-    "packages/server/src/server/agent/providers/omp/test-utils/omp-harness.ts:302"
+    "packages/app/src/hooks/image-attachment-picker.ts:18: a copy of ExpoImagePickerAssetLike",
+    "packages/app/src/hooks/picked-image-normalizer.ts:9: a copy of ExpoImagePickerAssetLike"
    ],
-   "body": [
-    "FakeOmpSession.promptAck ◀━ packages/server/src/server/agent/providers/omp/test-utils",
-    "also changed outside: stats, compactError, state, getStateError, fastModeResult, branchResponse",
-    "kept: steerError, getStateRequestCount, abortRequested, abortError, onAbort, setModelResult, models, messages, commands, subagents, branchMessages, closed"
-   ],
+   "body": [],
    "status": "new"
   },
   {
-   "rule": "field-leak",
-   "key": "packages/server/src/server/agent/providers/omp/test-utils/fake-omp.ts#FakeOmpSession.state",
-   "title": "`FakeOmpSession.state` is changed outside `FakeOmpSession`: 1 file in 1 module",
-   "at": "packages/server/src/server/agent/providers/omp/test-utils/fake-omp.ts:183",
+   "rule": "duplicate-type",
+   "key": "packages/app/src/hooks/use-audio-recorder.native.ts#AudioCaptureConfig <-> packages/app/src/hooks/use-audio-recorder.web.ts#AudioCaptureConfig",
+   "title": "`AudioCaptureConfig` is declared 2 times with the same 6 members",
+   "at": "packages/app/src/hooks/use-audio-recorder.native.ts:13",
    "notes": [
-    "packages/server/src/server/agent/providers/omp/test-utils/omp-harness.ts:281"
+    "packages/app/src/hooks/use-audio-recorder.native.ts:13: a copy of AudioCaptureConfig",
+    "packages/app/src/hooks/use-audio-recorder.web.ts:5: a copy of AudioCaptureConfig"
    ],
-   "body": [
-    "FakeOmpSession.state ◀━ packages/server/src/server/agent/providers/omp/test-utils",
-    "also changed outside: stats, compactError, getStateError, promptAck, fastModeResult, branchResponse",
-    "kept: steerError, getStateRequestCount, abortRequested, abortError, onAbort, setModelResult, models, messages, commands, subagents, branchMessages, closed"
-   ],
+   "body": [],
    "status": "new"
   },
   {
-   "rule": "field-leak",
-   "key": "packages/server/src/server/agent/providers/omp/test-utils/fake-omp.ts#FakeOmpSession.stats",
-   "title": "`FakeOmpSession.stats` is changed outside `FakeOmpSession`: 1 file in 1 module",
-   "at": "packages/server/src/server/agent/providers/omp/test-utils/fake-omp.ts:168",
+   "rule": "duplicate-type",
+   "key": "packages/app/src/keyboard/shift/internal/translate.android.tsx#KeyboardTranslateViewProps <-> packages/app/src/keyboard/shift/internal/translate.ios.tsx#KeyboardTranslateViewProps <-> packages/app/src/keyboard/shift/internal/translate.tsx#KeyboardTranslateViewProps",
+   "title": "`KeyboardTranslateViewProps` is declared 3 times with the same 4 members",
+   "at": "packages/app/src/keyboard/shift/internal/translate.android.tsx:8",
    "notes": [
-    "packages/server/src/server/agent/providers/omp/test-utils/omp-harness.ts:183"
+    "packages/app/src/keyboard/shift/internal/translate.android.tsx:8: a copy of KeyboardTranslateViewProps",
+    "packages/app/src/keyboard/shift/internal/translate.ios.tsx:8: a copy of KeyboardTranslateViewProps",
+    "packages/app/src/keyboard/shift/internal/translate.tsx:4: a copy of KeyboardTranslateViewProps"
    ],
-   "body": [
-    "FakeOmpSession.stats ◀━ packages/server/src/server/agent/providers/omp/test-utils",
-    "also changed outside: compactError, state, getStateError, promptAck, fastModeResult, branchResponse",
-    "kept: steerError, getStateRequestCount, abortRequested, abortError, onAbort, setModelResult, models, messages, commands, subagents, branchMessages, closed"
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts#AccessibilityLabelsListProps <-> packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts#AccessibilityLabelsListProps",
+   "title": "`AccessibilityLabelsListProps` is declared 2 times with the same 4 members",
+   "at": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:348",
+   "notes": [
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:348: a copy of AccessibilityLabelsListProps",
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts:349: a copy of AccessibilityLabelsListProps"
    ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts#AccessibilityLabelsProps <-> packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts#AccessibilityLabelsProps",
+   "title": "`AccessibilityLabelsProps` is declared 2 times with the same 5 members",
+   "at": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:369",
+   "notes": [
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:369: a copy of AccessibilityLabelsProps",
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts:370: a copy of AccessibilityLabelsProps"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts#AdmonitionsStyleInternal <-> packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts#AdmonitionsStyleInternal",
+   "title": "`AdmonitionsStyleInternal` is declared 2 times with the same 5 members",
+   "at": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:32",
+   "notes": [
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:32: a copy of AdmonitionsStyleInternal",
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts:32: a copy of AdmonitionsStyleInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts#BaseBlockStyleInternal <-> packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts#BaseBlockStyleInternal",
+   "title": "`BaseBlockStyleInternal` is declared 2 times with the same 7 members",
+   "at": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:9",
+   "notes": [
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:9: a copy of BaseBlockStyleInternal",
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts:9: a copy of BaseBlockStyleInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts#BlockquoteStyleInternal <-> packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts#BlockquoteStyleInternal",
+   "title": "`BlockquoteStyleInternal` is declared 2 times with the same 7 members",
+   "at": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:40",
+   "notes": [
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:40: a copy of BlockquoteStyleInternal",
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts:40: a copy of BlockquoteStyleInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts#CodeBlockStyleInternal <-> packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts#CodeBlockStyleInternal",
+   "title": "`CodeBlockStyleInternal` is declared 2 times with the same 6 members",
+   "at": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:78",
+   "notes": [
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:78: a copy of CodeBlockStyleInternal",
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts:78: a copy of CodeBlockStyleInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts#CodeBlockSyntaxColorsInternal <-> packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts#CodeBlockSyntaxColorsInternal",
+   "title": "`CodeBlockSyntaxColorsInternal` is declared 2 times with the same 14 members",
+   "at": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:61",
+   "notes": [
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:61: a copy of CodeBlockSyntaxColorsInternal",
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts:61: a copy of CodeBlockSyntaxColorsInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts#CodeStyleInternal <-> packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts#CodeStyleInternal",
+   "title": "`CodeStyleInternal` is declared 2 times with the same 5 members",
+   "at": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:138",
+   "notes": [
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:138: a copy of CodeStyleInternal",
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts:138: a copy of CodeStyleInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts#ImageStyleInternal <-> packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts#ImageStyleInternal",
+   "title": "`ImageStyleInternal` is declared 2 times with the same 7 members",
+   "at": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:146",
+   "notes": [
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:146: a copy of ImageStyleInternal",
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts:146: a copy of ImageStyleInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts#LinkContextMenuItemConfig <-> packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts#LinkContextMenuItemConfig",
+   "title": "`LinkContextMenuItemConfig` is declared 2 times with the same 4 members",
+   "at": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:433",
+   "notes": [
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:433: a copy of LinkContextMenuItemConfig",
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts:434: a copy of LinkContextMenuItemConfig"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts#LinkPillContentInternal <-> packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts#LinkPillContentInternal",
+   "title": "`LinkPillContentInternal` is declared 2 times with the same 4 members",
+   "at": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:322",
+   "notes": [
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:322: a copy of LinkPillContentInternal",
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts:323: a copy of LinkPillContentInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts#LinkPillInternal <-> packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts#LinkPillInternal",
+   "title": "`LinkPillInternal` is declared 2 times with the same 11 members",
+   "at": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:94",
+   "notes": [
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:94: a copy of LinkPillInternal",
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts:94: a copy of LinkPillInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts#LinkStyleInternal <-> packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts#LinkStyleInternal",
+   "title": "`LinkStyleInternal` is declared 2 times with the same 4 members",
+   "at": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:87",
+   "notes": [
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:87: a copy of LinkStyleInternal",
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts:87: a copy of LinkStyleInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts#LinkVariantEntryInternal <-> packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts#LinkVariantEntryInternal",
+   "title": "`LinkVariantEntryInternal` is declared 2 times with the same 6 members",
+   "at": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:109",
+   "notes": [
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:109: a copy of LinkVariantEntryInternal",
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts:109: a copy of LinkVariantEntryInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts#ListStyleInternal <-> packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts#ListStyleInternal",
+   "title": "`ListStyleInternal` is declared 2 times with the same 8 members",
+   "at": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:50",
+   "notes": [
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:50: a copy of ListStyleInternal",
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts:50: a copy of ListStyleInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts#MarkdownStyleInternal <-> packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts#MarkdownStyleInternal",
+   "title": "`MarkdownStyleInternal` is declared 2 times with the same 29 members",
+   "at": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:244",
+   "notes": [
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:244: a copy of MarkdownStyleInternal",
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts:245: a copy of MarkdownStyleInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts#MathStyleInternal <-> packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts#MathStyleInternal",
+   "title": "`MathStyleInternal` is declared 2 times with the same 7 members",
+   "at": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:200",
+   "notes": [
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:200: a copy of MathStyleInternal",
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts:201: a copy of MathStyleInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts#Md4cFlagsInternal <-> packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts#Md4cFlagsInternal",
+   "title": "`Md4cFlagsInternal` is declared 2 times with the same 8 members",
+   "at": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:381",
+   "notes": [
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:381: a copy of Md4cFlagsInternal",
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts:382: a copy of Md4cFlagsInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts#OnContextMenuItemPressEvent <-> packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts#OnContextMenuItemPressEvent",
+   "title": "`OnContextMenuItemPressEvent` is declared 2 times with the same 4 members",
+   "at": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:341",
+   "notes": [
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:341: a copy of OnContextMenuItemPressEvent",
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts:342: a copy of OnContextMenuItemPressEvent"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts#SelectionMenuConfig <-> packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts#SelectionMenuConfig",
+   "title": "`SelectionMenuConfig` is declared 2 times with the same 7 members",
+   "at": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:329",
+   "notes": [
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:329: a copy of SelectionMenuConfig",
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts:330: a copy of SelectionMenuConfig"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts#TableStyleInternal <-> packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts#TableStyleInternal",
+   "title": "`TableStyleInternal` is declared 2 times with the same 12 members",
+   "at": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:175",
+   "notes": [
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:175: a copy of TableStyleInternal",
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts:176: a copy of TableStyleInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts#TaskListStyleInternal <-> packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts#TaskListStyleInternal",
+   "title": "`TaskListStyleInternal` is declared 2 times with the same 7 members",
+   "at": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:190",
+   "notes": [
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:190: a copy of TaskListStyleInternal",
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts:191: a copy of TaskListStyleInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts#TextLinkNativeRegex <-> packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts#TextLinkNativeRegex",
+   "title": "`TextLinkNativeRegex` is declared 2 times with the same 5 members",
+   "at": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:451",
+   "notes": [
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:451: a copy of TextLinkNativeRegex",
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts:452: a copy of TextLinkNativeRegex"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts#ThematicBreakStyleInternal <-> packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts#ThematicBreakStyleInternal",
+   "title": "`ThematicBreakStyleInternal` is declared 2 times with the same 4 members",
+   "at": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:168",
+   "notes": [
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:168: a copy of ThematicBreakStyleInternal",
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts:169: a copy of ThematicBreakStyleInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts#VideoStyleInternal <-> packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts#VideoStyleInternal",
+   "title": "`VideoStyleInternal` is declared 2 times with the same 5 members",
+   "at": "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:156",
+   "notes": [
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownNativeComponent.ts:156: a copy of VideoStyleInternal",
+    "packages/react-native-enriched-markdown/lib/module/EnrichedMarkdownTextNativeComponent.ts:157: a copy of VideoStyleInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts#AccessibilityLabelsListProps <-> packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts#AccessibilityLabelsListProps",
+   "title": "`AccessibilityLabelsListProps` is declared 2 times with the same 4 members",
+   "at": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:349",
+   "notes": [
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:349: a copy of AccessibilityLabelsListProps",
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts:350: a copy of AccessibilityLabelsListProps"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts#AccessibilityLabelsProps <-> packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts#AccessibilityLabelsProps",
+   "title": "`AccessibilityLabelsProps` is declared 2 times with the same 5 members",
+   "at": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:370",
+   "notes": [
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:370: a copy of AccessibilityLabelsProps",
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts:371: a copy of AccessibilityLabelsProps"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts#AdmonitionsStyleInternal <-> packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts#AdmonitionsStyleInternal <-> packages/react-native-enriched-markdown/src/types/MarkdownStyleInternal.ts#AdmonitionsStyleInternal",
+   "title": "`AdmonitionsStyleInternal` is declared 3 times with the same 5 members",
+   "at": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:32",
+   "notes": [
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:32: a copy of AdmonitionsStyleInternal",
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts:32: a copy of AdmonitionsStyleInternal",
+    "packages/react-native-enriched-markdown/src/types/MarkdownStyleInternal.ts:45: a copy of AdmonitionsStyleInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts#BaseBlockStyleInternal <-> packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts#BaseBlockStyleInternal",
+   "title": "`BaseBlockStyleInternal` is declared 2 times with the same 7 members",
+   "at": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:9",
+   "notes": [
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:9: a copy of BaseBlockStyleInternal",
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts:9: a copy of BaseBlockStyleInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts#BlockquoteStyleInternal <-> packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts#BlockquoteStyleInternal",
+   "title": "`BlockquoteStyleInternal` is declared 2 times with the same 7 members",
+   "at": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:40",
+   "notes": [
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:40: a copy of BlockquoteStyleInternal",
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts:40: a copy of BlockquoteStyleInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts#CodeBlockStyleInternal <-> packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts#CodeBlockStyleInternal",
+   "title": "`CodeBlockStyleInternal` is declared 2 times with the same 6 members",
+   "at": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:78",
+   "notes": [
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:78: a copy of CodeBlockStyleInternal",
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts:78: a copy of CodeBlockStyleInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts#CodeBlockSyntaxColorsInternal <-> packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts#CodeBlockSyntaxColorsInternal",
+   "title": "`CodeBlockSyntaxColorsInternal` is declared 2 times with the same 14 members",
+   "at": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:61",
+   "notes": [
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:61: a copy of CodeBlockSyntaxColorsInternal",
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts:61: a copy of CodeBlockSyntaxColorsInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts#CodeStyleInternal <-> packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts#CodeStyleInternal",
+   "title": "`CodeStyleInternal` is declared 2 times with the same 6 members",
+   "at": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:138",
+   "notes": [
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:138: a copy of CodeStyleInternal",
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts:138: a copy of CodeStyleInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts#ImageStyleInternal <-> packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts#ImageStyleInternal",
+   "title": "`ImageStyleInternal` is declared 2 times with the same 7 members",
+   "at": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:147",
+   "notes": [
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:147: a copy of ImageStyleInternal",
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts:147: a copy of ImageStyleInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts#LinkContextMenuItemConfig <-> packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts#LinkContextMenuItemConfig <-> packages/react-native-enriched-markdown/src/types/events.ts#LinkContextMenuItemConfig",
+   "title": "`LinkContextMenuItemConfig` is declared 3 times with the same 4 members",
+   "at": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:434",
+   "notes": [
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:434: a copy of LinkContextMenuItemConfig",
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts:435: a copy of LinkContextMenuItemConfig",
+    "packages/react-native-enriched-markdown/src/types/events.ts:51: a copy of LinkContextMenuItemConfig"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts#LinkPillContentInternal <-> packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts#LinkPillContentInternal",
+   "title": "`LinkPillContentInternal` is declared 2 times with the same 4 members",
+   "at": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:323",
+   "notes": [
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:323: a copy of LinkPillContentInternal",
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts:324: a copy of LinkPillContentInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts#LinkPillInternal <-> packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts#LinkPillInternal",
+   "title": "`LinkPillInternal` is declared 2 times with the same 11 members",
+   "at": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:94",
+   "notes": [
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:94: a copy of LinkPillInternal",
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts:94: a copy of LinkPillInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts#LinkStyleInternal <-> packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts#LinkStyleInternal",
+   "title": "`LinkStyleInternal` is declared 2 times with the same 4 members",
+   "at": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:87",
+   "notes": [
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:87: a copy of LinkStyleInternal",
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts:87: a copy of LinkStyleInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts#LinkVariantEntryInternal <-> packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts#LinkVariantEntryInternal",
+   "title": "`LinkVariantEntryInternal` is declared 2 times with the same 6 members",
+   "at": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:109",
+   "notes": [
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:109: a copy of LinkVariantEntryInternal",
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts:109: a copy of LinkVariantEntryInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts#ListStyleInternal <-> packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts#ListStyleInternal",
+   "title": "`ListStyleInternal` is declared 2 times with the same 8 members",
+   "at": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:50",
+   "notes": [
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:50: a copy of ListStyleInternal",
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts:50: a copy of ListStyleInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts#MarkdownStyleInternal <-> packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts#MarkdownStyleInternal <-> packages/react-native-enriched-markdown/src/types/MarkdownStyleInternal.ts#MarkdownStyleInternal",
+   "title": "`MarkdownStyleInternal` is declared 3 times with the same 29 members",
+   "at": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:245",
+   "notes": [
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:245: a copy of MarkdownStyleInternal",
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts:246: a copy of MarkdownStyleInternal",
+    "packages/react-native-enriched-markdown/src/types/MarkdownStyleInternal.ts:257: a copy of MarkdownStyleInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts#MathStyleInternal <-> packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts#MathStyleInternal",
+   "title": "`MathStyleInternal` is declared 2 times with the same 7 members",
+   "at": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:201",
+   "notes": [
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:201: a copy of MathStyleInternal",
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts:202: a copy of MathStyleInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts#Md4cFlagsInternal <-> packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts#Md4cFlagsInternal",
+   "title": "`Md4cFlagsInternal` is declared 2 times with the same 8 members",
+   "at": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:382",
+   "notes": [
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:382: a copy of Md4cFlagsInternal",
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts:383: a copy of Md4cFlagsInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts#OnContextMenuItemPressEvent <-> packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts#OnContextMenuItemPressEvent",
+   "title": "`OnContextMenuItemPressEvent` is declared 2 times with the same 4 members",
+   "at": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:342",
+   "notes": [
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:342: a copy of OnContextMenuItemPressEvent",
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts:343: a copy of OnContextMenuItemPressEvent"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts#SelectionMenuConfig <-> packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts#SelectionMenuConfig",
+   "title": "`SelectionMenuConfig` is declared 2 times with the same 7 members",
+   "at": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:330",
+   "notes": [
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:330: a copy of SelectionMenuConfig",
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts:331: a copy of SelectionMenuConfig"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts#TableStyleInternal <-> packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts#TableStyleInternal",
+   "title": "`TableStyleInternal` is declared 2 times with the same 12 members",
+   "at": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:176",
+   "notes": [
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:176: a copy of TableStyleInternal",
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts:177: a copy of TableStyleInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts#TaskListStyleInternal <-> packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts#TaskListStyleInternal",
+   "title": "`TaskListStyleInternal` is declared 2 times with the same 7 members",
+   "at": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:191",
+   "notes": [
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:191: a copy of TaskListStyleInternal",
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts:192: a copy of TaskListStyleInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts#TextLinkNativeRegex <-> packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts#TextLinkNativeRegex",
+   "title": "`TextLinkNativeRegex` is declared 2 times with the same 5 members",
+   "at": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:452",
+   "notes": [
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:452: a copy of TextLinkNativeRegex",
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts:453: a copy of TextLinkNativeRegex"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts#ThematicBreakStyleInternal <-> packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts#ThematicBreakStyleInternal",
+   "title": "`ThematicBreakStyleInternal` is declared 2 times with the same 4 members",
+   "at": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:169",
+   "notes": [
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:169: a copy of ThematicBreakStyleInternal",
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts:170: a copy of ThematicBreakStyleInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts#VideoStyleInternal <-> packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts#VideoStyleInternal",
+   "title": "`VideoStyleInternal` is declared 2 times with the same 5 members",
+   "at": "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:157",
+   "notes": [
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownNativeComponent.ts:157: a copy of VideoStyleInternal",
+    "packages/react-native-enriched-markdown/src/EnrichedMarkdownTextNativeComponent.ts:158: a copy of VideoStyleInternal"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/server/src/server/agent/providers/omp/tool-call-detail.ts#GrepToolInput <-> packages/server/src/server/agent/providers/pi/tool-call-mapper.ts#GrepToolInput",
+   "title": "`GrepToolInput` is declared 2 times with the same 7 members",
+   "at": "packages/server/src/server/agent/providers/omp/tool-call-detail.ts:36",
+   "notes": [
+    "packages/server/src/server/agent/providers/omp/tool-call-detail.ts:36: a copy of GrepToolInput",
+    "packages/server/src/server/agent/providers/pi/tool-call-mapper.ts:37: a copy of GrepToolInput"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/server/src/server/agent/providers/omp/tool-call-detail.ts#SimpleToolKind <-> packages/server/src/server/agent/providers/pi/tool-call-mapper.ts#SimpleToolKind",
+   "title": "`SimpleToolKind` is declared 2 times with the same 6 members",
+   "at": "packages/server/src/server/agent/providers/omp/tool-call-detail.ts:515",
+   "notes": [
+    "packages/server/src/server/agent/providers/omp/tool-call-detail.ts:515: a copy of SimpleToolKind",
+    "packages/server/src/server/agent/providers/pi/tool-call-mapper.ts:447: a copy of SimpleToolKind"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "plugins/claude-usage-source/server/stores.ts#StoreLookup <-> plugins/codex-usage-source/server/stores.ts#StoreLookup",
+   "title": "`StoreLookup` is declared 2 times with the same 5 members",
+   "at": "plugins/claude-usage-source/server/stores.ts:8",
+   "notes": [
+    "plugins/claude-usage-source/server/stores.ts:8: a copy of StoreLookup",
+    "plugins/codex-usage-source/server/stores.ts:8: a copy of StoreLookup"
+   ],
+   "body": [],
    "status": "new"
   },
   {
@@ -140,7 +759,10 @@
     "packages/server/src/server/agent/agent-prompt.ts imports packages/server/src/server/agent/agent-messages/index.ts",
     "packages/server/src/server/agent/agent-messages/index.ts imports packages/server/src/server/agent/agent-messages/delivery.ts"
    ],
-   "body": [],
+   "body": [
+    "closes only through a barrel, the cheap fix:",
+    "  packages/server/src/server/agent/agent-prompt.ts imports packages/server/src/server/agent/agent-messages/index.ts: import packages/server/src/server/agent/agent-messages/envelope.ts directly"
+   ],
    "status": "new"
   },
   {
@@ -1109,23 +1731,30 @@
    "status": "new"
   },
   {
-   "rule": "shallow-module",
-   "key": "packages/server/src/server/test-utils/session-stubs.ts",
-   "title": "`packages/server/src/server/test-utils/session-stubs.ts` has 8 functions that only pass their arguments on",
-   "at": "packages/server/src/server/test-utils/session-stubs.ts:28",
-   "notes": [
-    "packages/server/src/server/test-utils/session-stubs.ts:28: asSessionLogger ━▶ createStub (packages/server/src/server/test-utils/class-mocks.ts)",
-    "packages/server/src/server/test-utils/session-stubs.ts:73: asPushNotifications ━▶ createStub (packages/server/src/server/test-utils/class-mocks.ts)",
-    "packages/server/src/server/test-utils/session-stubs.ts:85: asCheckoutDiffManager ━▶ createStub (packages/server/src/server/test-utils/class-mocks.ts)",
-    "packages/server/src/server/test-utils/session-stubs.ts:91: asDaemonConfigStore ━▶ createStub (packages/server/src/server/test-utils/class-mocks.ts)",
-    "packages/server/src/server/test-utils/session-stubs.ts:106: asGitHubService ━▶ createStub (packages/server/src/server/test-utils/class-mocks.ts)",
-    "packages/server/src/server/test-utils/session-stubs.ts:112: asWorkspaceGitService ━▶ createStub (packages/server/src/server/test-utils/class-mocks.ts)",
-    "packages/server/src/server/test-utils/session-stubs.ts:118: asServiceProxy ━▶ createStub (packages/server/src/server/test-utils/class-mocks.ts)",
-    "packages/server/src/server/test-utils/session-stubs.ts:124: asWorkspaceScriptRuntimeStore ━▶ createStub (packages/server/src/server/test-utils/class-mocks.ts)"
-   ],
-   "body": [
-    "each one adds a name to learn and hides nothing"
-   ],
+   "rule": "wide-component",
+   "key": "packages/app/src/components/terminal-pane.tsx#TerminalPane",
+   "title": "`TerminalPane` holds 14 pieces of state and 15 effects, more than 15 together",
+   "at": "packages/app/src/components/terminal-pane.tsx:260",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/app/src/git/diff-document/surface.web.tsx#DiffSurface",
+   "title": "`DiffSurface` holds 7 pieces of state and 10 effects, more than 15 together",
+   "at": "packages/app/src/git/diff-document/surface.web.tsx:92",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/app/src/hooks/use-dictation.ts#useDictation",
+   "title": "`useDictation` holds 7 pieces of state and 12 effects, more than 15 together",
+   "at": "packages/app/src/hooks/use-dictation.ts:18",
+   "notes": [],
+   "body": [],
    "status": "new"
   },
   {
@@ -1203,7 +1832,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/server/src/server",
-   "title": "`packages/server/src/server/` is wide: it holds 126 files and directories, more than 40",
+   "title": "`packages/server/src/server/` is wide: it holds 124 files and directories, more than 40",
    "at": "packages/server/src/server/agent-attention-policy.ts",
    "notes": [],
    "body": [],
@@ -1212,7 +1841,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/server/src/server/agent",
-   "title": "`packages/server/src/server/agent/` is wide: it holds 73 files and directories, more than 40",
+   "title": "`packages/server/src/server/agent/` is wide: it holds 72 files and directories, more than 40",
    "at": "packages/server/src/server/agent/activity-curator.ts",
    "notes": [],
    "body": [],

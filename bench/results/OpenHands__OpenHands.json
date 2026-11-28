@@ -5,11 +5,23 @@
  "created": "2024-03-13",
  "pushed": "2026-11-26",
  "desc": "🙌 OpenHands: AI-Driven Development",
- "measuredAt": "2026-11-27T12:00:15.091Z",
+ "measuredAt": "2026-11-28T12:35:27.463Z",
  "commit": "6deb332c3602329306180fd7a99b3534753909df",
- "seconds": 4.8,
- "files": 1541,
+ "seconds": 4.7,
+ "files": 1520,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "src/components/features/conversation-panel/conversation-group-folder-list.tsx#ConversationGroup <-> src/components/features/conversation-panel/conversation-group-folder-row.tsx#ConversationGroup",
+   "title": "`ConversationGroup` is declared 2 times with the same 4 members",
+   "at": "src/components/features/conversation-panel/conversation-group-folder-list.tsx:19",
+   "notes": [
+    "src/components/features/conversation-panel/conversation-group-folder-list.tsx:19: a copy of ConversationGroup",
+    "src/components/features/conversation-panel/conversation-group-folder-row.tsx:14: a copy of ConversationGroup"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "long-file",
    "key": "src/components/features/automations/setup/automation-setup-panel.tsx",
@@ -167,6 +179,42 @@
    "body": [
     "FirstRunOnboardingSequence ━▶ LocalFirstRunOnboardingSequence ━▶ FirstRunOnboardingScreen ━▶ BackendFormModal"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/components/features/automations/setup/automation-setup-panel.tsx#AutomationSetupPanel",
+   "title": "`AutomationSetupPanel` holds 22 pieces of state and 14 effects, more than 15 together",
+   "at": "src/components/features/automations/setup/automation-setup-panel.tsx:792",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/components/features/conversation-panel/conversation-panel.tsx#ConversationPanel",
+   "title": "`ConversationPanel` holds 20 pieces of state and 8 effects, more than 15 together",
+   "at": "src/components/features/conversation-panel/conversation-panel.tsx:107",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/contexts/conversation-websocket-context.tsx#ConversationWebSocketProvider",
+   "title": "`ConversationWebSocketProvider` holds 5 pieces of state and 16 effects, more than 15 together",
+   "at": "src/contexts/conversation-websocket-context.tsx:264",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/routes/agent-settings.tsx#AgentSettingsScreen",
+   "title": "`AgentSettingsScreen` holds 19 pieces of state and 10 effects, more than 15 together",
+   "at": "src/routes/agent-settings.tsx:398",
+   "notes": [],
+   "body": [],
    "status": "new"
   },
   {

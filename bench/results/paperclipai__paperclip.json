@@ -5,11 +5,412 @@
  "created": "2026-03-02",
  "pushed": "2026-11-26",
  "desc": "The open-source app everyone uses to manage agents at work",
- "measuredAt": "2026-11-27T11:57:32.289Z",
+ "measuredAt": "2026-11-28T12:32:58.032Z",
  "commit": "85ad16b47eab2caed981d4b662ab44b0255f83be",
- "seconds": 199.7,
- "files": 6024,
+ "seconds": 182.2,
+ "files": 6009,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "cli/src/commands/client/agent.ts#CreatedAgentKey <-> cli/src/commands/client/connect.ts#CreatedAgentKey <-> cli/src/commands/client/token.ts#CreatedAgentKey",
+   "title": "`CreatedAgentKey` is declared 3 times with the same 4 members",
+   "at": "cli/src/commands/client/agent.ts:94",
+   "notes": [
+    "cli/src/commands/client/agent.ts:94: a copy of CreatedAgentKey",
+    "cli/src/commands/client/connect.ts:26: a copy of CreatedAgentKey",
+    "cli/src/commands/client/token.ts:27: a copy of CreatedAgentKey"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/paperclip-runner/src/contracts/durable-recovery.ts#DurableRecoveryCommittedEvent <-> packages/paperclip-runner/src/control-plane/prp-transport-types.ts#DurableRecoveryCommittedEvent",
+   "title": "`DurableRecoveryCommittedEvent` is declared 2 times with the same 7 members",
+   "at": "packages/paperclip-runner/src/contracts/durable-recovery.ts:108",
+   "notes": [
+    "packages/paperclip-runner/src/contracts/durable-recovery.ts:108: a copy of DurableRecoveryCommittedEvent",
+    "packages/paperclip-runner/src/control-plane/prp-transport-types.ts:46: a copy of DurableRecoveryCommittedEvent"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/paperclip-runner/src/contracts/durable-recovery.ts#DurableRecoveryIdentity <-> packages/paperclip-runner/src/control-plane/prp-transport-types.ts#DurableRecoveryIdentity",
+   "title": "`DurableRecoveryIdentity` is declared 2 times with the same 6 members",
+   "at": "packages/paperclip-runner/src/contracts/durable-recovery.ts:17",
+   "notes": [
+    "packages/paperclip-runner/src/contracts/durable-recovery.ts:17: a copy of DurableRecoveryIdentity",
+    "packages/paperclip-runner/src/control-plane/prp-transport-types.ts:1: a copy of DurableRecoveryIdentity"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/paperclip-runner/src/drivers/acpx/kimi-message-boundary.ts#RuntimeMessageEvent <-> packages/paperclip-runner/src/drivers/acpx/pi-message-projection.ts#RuntimeMessageEvent",
+   "title": "`RuntimeMessageEvent` is declared 2 times with the same 5 members",
+   "at": "packages/paperclip-runner/src/drivers/acpx/kimi-message-boundary.ts:1",
+   "notes": [
+    "packages/paperclip-runner/src/drivers/acpx/kimi-message-boundary.ts:1: a copy of RuntimeMessageEvent",
+    "packages/paperclip-runner/src/drivers/acpx/pi-message-projection.ts:1: a copy of RuntimeMessageEvent"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/plugins/plugin-llm-wiki/src/ui/app.tsx#PaperclipIngestionSourceScope <-> packages/plugins/plugin-llm-wiki/src/wiki/core.ts#PaperclipIngestionSourceScope",
+   "title": "`PaperclipIngestionSourceScope` is declared 2 times with the same 4 members",
+   "at": "packages/plugins/plugin-llm-wiki/src/ui/app.tsx:208",
+   "notes": [
+    "packages/plugins/plugin-llm-wiki/src/ui/app.tsx:208: a copy of PaperclipIngestionSourceScope",
+    "packages/plugins/plugin-llm-wiki/src/wiki/core.ts:55: a copy of PaperclipIngestionSourceScope"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/plugins/plugin-llm-wiki/src/ui/app.tsx#WikiPageRow <-> packages/plugins/plugin-llm-wiki/src/wiki/core.ts#WikiPageRow",
+   "title": "`WikiPageRow` is declared 2 times with the same 7 members",
+   "at": "packages/plugins/plugin-llm-wiki/src/ui/app.tsx:300",
+   "notes": [
+    "packages/plugins/plugin-llm-wiki/src/ui/app.tsx:300: a copy of WikiPageRow",
+    "packages/plugins/plugin-llm-wiki/src/wiki/core.ts:4289: a copy of WikiPageRow"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/plugins/plugin-llm-wiki/src/ui/app.tsx#WikiSourceRow <-> packages/plugins/plugin-llm-wiki/src/wiki/core.ts#WikiSourceRow",
+   "title": "`WikiSourceRow` is declared 2 times with the same 6 members",
+   "at": "packages/plugins/plugin-llm-wiki/src/ui/app.tsx:310",
+   "notes": [
+    "packages/plugins/plugin-llm-wiki/src/ui/app.tsx:310: a copy of WikiSourceRow",
+    "packages/plugins/plugin-llm-wiki/src/wiki/core.ts:4299: a copy of WikiSourceRow"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "server/src/services/chat-native-progress-work.ts#Entry <-> server/src/services/chat-run-milestone-work.ts#Entry <-> server/src/services/native-runtime/native-environment-settlement-work.ts#Entry <-> server/src/services/native-runtime/native-recovery-notice-work.ts#Entry <-> server/src/services/native-runtime/native-result-commit-work.ts#Entry <-> server/src/services/native-runtime/native-run-projection-work.ts#Entry",
+   "title": "`Entry` is declared 6 times with the same 4 members",
+   "at": "server/src/services/chat-native-progress-work.ts:8",
+   "notes": [
+    "server/src/services/chat-native-progress-work.ts:8: a copy of Entry",
+    "server/src/services/chat-run-milestone-work.ts:8: a copy of Entry",
+    "server/src/services/native-runtime/native-environment-settlement-work.ts:24: a copy of Entry",
+    "server/src/services/native-runtime/native-recovery-notice-work.ts:8: a copy of Entry",
+    "server/src/services/native-runtime/native-result-commit-work.ts:16: a copy of Entry",
+    "server/src/services/native-runtime/native-run-projection-work.ts:14: a copy of Entry"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "server/src/services/native-runtime/external-chat-question-response.ts#Binding <-> server/src/services/native-runtime/native-board-response-wait.ts#Binding <-> server/src/services/native-runtime/native-github-access.ts#Binding <-> server/src/services/native-runtime/native-plan-review-card.ts#Binding <-> server/src/services/native-runtime/native-plan-wait.ts#Binding <-> server/src/services/native-runtime/native-response-wake-wait.ts#Binding <-> server/src/services/native-runtime/runner-task-attachments.ts#Binding",
+   "title": "`Binding` is declared 7 times with the same 4 members",
+   "at": "server/src/services/native-runtime/external-chat-question-response.ts:36",
+   "notes": [
+    "server/src/services/native-runtime/external-chat-question-response.ts:36: a copy of Binding",
+    "server/src/services/native-runtime/native-board-response-wait.ts:20: a copy of Binding",
+    "server/src/services/native-runtime/native-github-access.ts:14: a copy of Binding",
+    "server/src/services/native-runtime/native-plan-review-card.ts:35: a copy of Binding",
+    "server/src/services/native-runtime/native-plan-wait.ts:18: a copy of Binding",
+    "server/src/services/native-runtime/native-response-wake-wait.ts:14: a copy of Binding",
+    "server/src/services/native-runtime/runner-task-attachments.ts:66: a copy of Binding"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "server/src/services/native-runtime/native-review-response-work.ts#Entry <-> server/src/services/native-runtime/native-status-reassessment-work.ts#Entry <-> server/src/services/native-runtime/native-workspace-finalization-work.ts#Entry <-> server/src/services/native-runtime/retained-native-session-cleanup-work.ts#Entry",
+   "title": "`Entry` is declared 4 times with the same 5 members",
+   "at": "server/src/services/native-runtime/native-review-response-work.ts:14",
+   "notes": [
+    "server/src/services/native-runtime/native-review-response-work.ts:14: a copy of Entry",
+    "server/src/services/native-runtime/native-status-reassessment-work.ts:11: a copy of Entry",
+    "server/src/services/native-runtime/native-workspace-finalization-work.ts:12: a copy of Entry",
+    "server/src/services/native-runtime/retained-native-session-cleanup-work.ts:9: a copy of Entry"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "server/src/services/workspace-recovery-fallback.ts#Source <-> server/src/services/workspace-recovery.ts#Source <-> server/src/services/workspace-restore-hold-settlement.ts#Source",
+   "title": "`Source` is declared 3 times with the same 4 members",
+   "at": "server/src/services/workspace-recovery-fallback.ts:57",
+   "notes": [
+    "server/src/services/workspace-recovery-fallback.ts:57: a copy of Source",
+    "server/src/services/workspace-recovery.ts:52: a copy of Source",
+    "server/src/services/workspace-restore-hold-settlement.ts:11: a copy of Source"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "ui/src/adapters/transcript.ts#RunLogChunk <-> ui/src/components/run-log/RunDetails.tsx#RunLogChunk",
+   "title": "`RunLogChunk` is declared 2 times with the same 4 members",
+   "at": "ui/src/adapters/transcript.ts:4",
+   "notes": [
+    "ui/src/adapters/transcript.ts:4: a copy of RunLogChunk",
+    "ui/src/components/run-log/RunDetails.tsx:131: a copy of RunLogChunk"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "ui/src/artifact-directions/directions/d2-tint/actions.ts#ActionIntent <-> ui/src/artifact-directions/directions/d4-hybrid/actions.ts#ActionIntent",
+   "title": "`ActionIntent` is declared 2 times with the same 11 members",
+   "at": "ui/src/artifact-directions/directions/d2-tint/actions.ts:10",
+   "notes": [
+    "ui/src/artifact-directions/directions/d2-tint/actions.ts:10: a copy of ActionIntent",
+    "ui/src/artifact-directions/directions/d4-hybrid/actions.ts:10: a copy of ActionIntent"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "ui/src/artifact-directions/directions/d2-tint/actions.ts#UnitAction <-> ui/src/artifact-directions/directions/d4-hybrid/actions.ts#UnitAction",
+   "title": "`UnitAction` is declared 2 times with the same 4 members",
+   "at": "ui/src/artifact-directions/directions/d2-tint/actions.ts:12",
+   "notes": [
+    "ui/src/artifact-directions/directions/d2-tint/actions.ts:12: a copy of UnitAction",
+    "ui/src/artifact-directions/directions/d4-hybrid/actions.ts:12: a copy of UnitAction"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "ui/src/artifact-directions/directions/d2-tint/excerpt.ts#SheetPreview <-> ui/src/artifact-directions/directions/d4-hybrid/excerpt.ts#SheetPreview",
+   "title": "`SheetPreview` is declared 2 times with the same 4 members",
+   "at": "ui/src/artifact-directions/directions/d2-tint/excerpt.ts:58",
+   "notes": [
+    "ui/src/artifact-directions/directions/d2-tint/excerpt.ts:58: a copy of SheetPreview",
+    "ui/src/artifact-directions/directions/d4-hybrid/excerpt.ts:58: a copy of SheetPreview"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "ui/src/artifact-directions/directions/d2-tint/gallery-model.ts#StackSection <-> ui/src/artifact-directions/directions/d4-hybrid/gallery-model.ts#StackSection",
+   "title": "`StackSection` is declared 2 times with the same 4 members",
+   "at": "ui/src/artifact-directions/directions/d2-tint/gallery-model.ts:67",
+   "notes": [
+    "ui/src/artifact-directions/directions/d2-tint/gallery-model.ts:67: a copy of StackSection",
+    "ui/src/artifact-directions/directions/d4-hybrid/gallery-model.ts:67: a copy of StackSection"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "ui/src/artifact-directions/directions/d2-tint/KindGlyph.tsx#GlyphSize <-> ui/src/artifact-directions/directions/d4-hybrid/KindGlyph.tsx#GlyphSize",
+   "title": "`GlyphSize` is declared 2 times with the same 6 members",
+   "at": "ui/src/artifact-directions/directions/d2-tint/KindGlyph.tsx:29",
+   "notes": [
+    "ui/src/artifact-directions/directions/d2-tint/KindGlyph.tsx:29: a copy of GlyphSize",
+    "ui/src/artifact-directions/directions/d4-hybrid/KindGlyph.tsx:29: a copy of GlyphSize"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "ui/src/artifact-directions/directions/d2-tint/KindGlyph.tsx#Spec <-> ui/src/artifact-directions/directions/d4-hybrid/KindGlyph.tsx#Spec",
+   "title": "`Spec` is declared 2 times with the same 8 members",
+   "at": "ui/src/artifact-directions/directions/d2-tint/KindGlyph.tsx:37",
+   "notes": [
+    "ui/src/artifact-directions/directions/d2-tint/KindGlyph.tsx:37: a copy of Spec",
+    "ui/src/artifact-directions/directions/d4-hybrid/KindGlyph.tsx:37: a copy of Spec"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "ui/src/artifact-directions/directions/d2-tint/panel-model.ts#PanelSection <-> ui/src/artifact-directions/directions/d4-hybrid/panel-model.ts#PanelSection",
+   "title": "`PanelSection` is declared 2 times with the same 6 members",
+   "at": "ui/src/artifact-directions/directions/d2-tint/panel-model.ts:16",
+   "notes": [
+    "ui/src/artifact-directions/directions/d2-tint/panel-model.ts:16: a copy of PanelSection",
+    "ui/src/artifact-directions/directions/d4-hybrid/panel-model.ts:16: a copy of PanelSection"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "ui/src/artifact-directions/directions/d5-v1-mvp/kinds.ts#MediaKind <-> ui/src/components/artifacts/v1/kinds.ts#MediaKind",
+   "title": "`MediaKind` is declared 2 times with the same 5 members",
+   "at": "ui/src/artifact-directions/directions/d5-v1-mvp/kinds.ts:78",
+   "notes": [
+    "ui/src/artifact-directions/directions/d5-v1-mvp/kinds.ts:78: a copy of MediaKind",
+    "ui/src/components/artifacts/v1/kinds.ts:109: a copy of MediaKind"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "ui/src/artifact-directions/directions/d5-v1-mvp/kinds.ts#Treatment <-> ui/src/components/artifacts/v1/kinds.ts#Treatment",
+   "title": "`Treatment` is declared 2 times with the same 4 members",
+   "at": "ui/src/artifact-directions/directions/d5-v1-mvp/kinds.ts:15",
+   "notes": [
+    "ui/src/artifact-directions/directions/d5-v1-mvp/kinds.ts:15: a copy of Treatment",
+    "ui/src/components/artifacts/v1/kinds.ts:43: a copy of Treatment"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "ui/src/components/IssueFiltersPopover.tsx#CreatorOption <-> ui/src/components/IssuesList.tsx#CreatorOption <-> ui/src/components/LegacyIssuesList.tsx#CreatorOption <-> ui/src/pages/Inbox.tsx#CreatorOption <-> ui/src/pages/LegacyInbox.tsx#CreatorOption",
+   "title": "`CreatorOption` is declared 5 times with the same 4 members",
+   "at": "ui/src/components/IssueFiltersPopover.tsx:51",
+   "notes": [
+    "ui/src/components/IssueFiltersPopover.tsx:51: a copy of CreatorOption",
+    "ui/src/components/IssuesList.tsx:450: a copy of CreatorOption",
+    "ui/src/components/LegacyIssuesList.tsx:435: a copy of CreatorOption",
+    "ui/src/pages/Inbox.tsx:302: a copy of CreatorOption",
+    "ui/src/pages/LegacyInbox.tsx:213: a copy of CreatorOption"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "ui/src/components/SidebarShell.production.tsx#SidebarShellProps <-> ui/src/components/SidebarShell.tsx#SidebarShellProps",
+   "title": "`SidebarShellProps` is declared 2 times with the same 5 members",
+   "at": "ui/src/components/SidebarShell.production.tsx:46",
+   "notes": [
+    "ui/src/components/SidebarShell.production.tsx:46: a copy of SidebarShellProps",
+    "ui/src/components/SidebarShell.tsx:47: a copy of SidebarShellProps"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "ui/src/components/skill-studio/SkillsToolbar.tsx#DiscoverySort <-> ui/src/pages/CompanySkills.production.tsx#DiscoverySort",
+   "title": "`DiscoverySort` is declared 2 times with the same 5 members",
+   "at": "ui/src/components/skill-studio/SkillsToolbar.tsx:10",
+   "notes": [
+    "ui/src/components/skill-studio/SkillsToolbar.tsx:10: a copy of DiscoverySort",
+    "ui/src/pages/CompanySkills.production.tsx:599: a copy of DiscoverySort"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "ui/src/lib/case-reference.ts#MarkdownNode <-> ui/src/lib/issue-reference.ts#MarkdownNode <-> ui/src/lib/remark-workspace-file-refs.ts#MarkdownNode",
+   "title": "`MarkdownNode` is declared 3 times with the same 4 members",
+   "at": "ui/src/lib/case-reference.ts:7",
+   "notes": [
+    "ui/src/lib/case-reference.ts:7: a copy of MarkdownNode",
+    "ui/src/lib/issue-reference.ts:2: a copy of MarkdownNode",
+    "ui/src/lib/remark-workspace-file-refs.ts:16: a copy of MarkdownNode"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "ui/src/pages/AgentDetail.production.tsx#LatestRunIssue <-> ui/src/pages/AgentDetail.tsx#LatestRunIssue",
+   "title": "`LatestRunIssue` is declared 2 times with the same 4 members",
+   "at": "ui/src/pages/AgentDetail.production.tsx:1119",
+   "notes": [
+    "ui/src/pages/AgentDetail.production.tsx:1119: a copy of LatestRunIssue",
+    "ui/src/pages/AgentDetail.tsx:1211: a copy of LatestRunIssue"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "ui/src/pages/CompanySkills.production.tsx#AttachAgentOption <-> ui/src/pages/CompanySkills.tsx#AttachAgentOption",
+   "title": "`AttachAgentOption` is declared 2 times with the same 7 members",
+   "at": "ui/src/pages/CompanySkills.production.tsx:2271",
+   "notes": [
+    "ui/src/pages/CompanySkills.production.tsx:2271: a copy of AttachAgentOption",
+    "ui/src/pages/CompanySkills.tsx:2181: a copy of AttachAgentOption"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "ui/src/pages/CompanySkills.production.tsx#SkillDetailTab <-> ui/src/pages/CompanySkills.tsx#SkillDetailTab",
+   "title": "`SkillDetailTab` is declared 2 times with the same 4 members",
+   "at": "ui/src/pages/CompanySkills.production.tsx:2572",
+   "notes": [
+    "ui/src/pages/CompanySkills.production.tsx:2572: a copy of SkillDetailTab",
+    "ui/src/pages/CompanySkills.tsx:2482: a copy of SkillDetailTab"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "ui/src/pages/CompanySkills.production.tsx#SkillTreeNode <-> ui/src/pages/CompanySkills.tsx#SkillTreeNode",
+   "title": "`SkillTreeNode` is declared 2 times with the same 5 members",
+   "at": "ui/src/pages/CompanySkills.production.tsx:177",
+   "notes": [
+    "ui/src/pages/CompanySkills.production.tsx:177: a copy of SkillTreeNode",
+    "ui/src/pages/CompanySkills.tsx:186: a copy of SkillTreeNode"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "ui/src/pages/CompanySkills.production.tsx#SourceFilter <-> ui/src/pages/CompanySkills.tsx#SourceFilter",
+   "title": "`SourceFilter` is declared 2 times with the same 5 members",
+   "at": "ui/src/pages/CompanySkills.production.tsx:328",
+   "notes": [
+    "ui/src/pages/CompanySkills.production.tsx:328: a copy of SourceFilter",
+    "ui/src/pages/CompanySkills.tsx:337: a copy of SourceFilter"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "ui/src/pages/Inbox.tsx#NonIssueUnreadState <-> ui/src/pages/LegacyInbox.tsx#NonIssueUnreadState",
+   "title": "`NonIssueUnreadState` is declared 2 times with the same 4 members",
+   "at": "ui/src/pages/Inbox.tsx:371",
+   "notes": [
+    "ui/src/pages/Inbox.tsx:371: a copy of NonIssueUnreadState",
+    "ui/src/pages/LegacyInbox.tsx:281: a copy of NonIssueUnreadState"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "ui/src/pages/OrgChart.production.tsx#TouchGesture <-> ui/src/pages/OrgChart.tsx#TouchGesture",
+   "title": "`TouchGesture` is declared 2 times with the same 7 members",
+   "at": "ui/src/pages/OrgChart.production.tsx:47",
+   "notes": [
+    "ui/src/pages/OrgChart.production.tsx:47: a copy of TouchGesture",
+    "ui/src/pages/OrgChart.tsx:46: a copy of TouchGesture"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "field-leak",
    "key": "packages/paperclip-runner/src/drivers/codex/codex-session-state.ts#CodexSessionState.activeTurnId",
@@ -1656,25 +2057,25 @@
   },
   {
    "rule": "module-cycle",
-   "key": "packages/paperclip-runner/src/catalog <-> packages/paperclip-runner/src/contracts <-> packages/paperclip-runner/src/control-plane <-> packages/paperclip-runner/src/drivers <-> packages/paperclip-runner/src/drivers/acpx <-> packages/paperclip-runner/src/drivers/codex <-> packages/paperclip-runner/src/drivers/opencode <-> packages/paperclip-runner/src/live <-> packages/paperclip-runner/src/mock-core <-> packages/paperclip-runner/src/protocol <-> packages/paperclip-runner/src/scenarios <-> packages/paperclip-runner/src/semantic-tools <-> packages/paperclip-runner/src/test-support",
-   "title": "13 modules import each other; 22 imports go against the layers",
+   "key": "packages/paperclip-runner/src/catalog <-> packages/paperclip-runner/src/contracts <-> packages/paperclip-runner/src/control-plane <-> packages/paperclip-runner/src/drivers <-> packages/paperclip-runner/src/drivers/acpx <-> packages/paperclip-runner/src/drivers/codex <-> packages/paperclip-runner/src/drivers/opencode <-> packages/paperclip-runner/src/live <-> packages/paperclip-runner/src/mock-core <-> packages/paperclip-runner/src/protocol <-> packages/paperclip-runner/src/scenarios <-> packages/paperclip-runner/src/semantic-tools",
+   "title": "12 modules import each other; 20 imports go against the layers",
    "at": "packages/paperclip-runner/src/contracts/external-provider.ts",
    "notes": [
     "upward import: packages/paperclip-runner/src/contracts/external-provider.ts -> packages/paperclip-runner/src/semantic-tools/receipts.ts",
     "upward import: packages/paperclip-runner/src/drivers/acpx/antigravity-local-links.ts -> packages/paperclip-runner/src/live/workspace-file-reference.ts",
-    "upward import: packages/paperclip-runner/src/drivers/acpx/native-distribution-integrity.test-support.ts -> packages/paperclip-runner/src/test-support/owned-node-runtime.ts",
     "upward import: packages/paperclip-runner/src/drivers/codex/codex-session-notifications.ts -> packages/paperclip-runner/src/live/workspace-file-reference.ts",
-    "upward import: packages/paperclip-runner/src/drivers/codex/codex-app-server-driver.test-support.ts -> packages/paperclip-runner/src/mock-core/codex-runner.ts",
     "upward import: packages/paperclip-runner/src/drivers/opencode/opencode-server-driver.ts -> packages/paperclip-runner/src/live/workspace-file-reference.ts",
     "upward import: packages/paperclip-runner/src/protocol/live-console-fixture.ts -> packages/paperclip-runner/src/drivers/codex/codex-question-adapter.ts",
     "upward import: packages/paperclip-runner/src/drivers/acpx/profile-extensions.ts -> packages/paperclip-runner/src/protocol/replay-contract.ts",
     "upward import: packages/paperclip-runner/src/drivers/acpx/codex-acpx-driver.ts -> packages/paperclip-runner/src/protocol/replay-contract.ts",
     "upward import: packages/paperclip-runner/src/drivers/acpx/permission-policy.ts -> packages/paperclip-runner/src/catalog/semantic-action-catalog.ts",
     "upward import: packages/paperclip-runner/src/drivers/acpx/permission-policy.ts -> packages/paperclip-runner/src/catalog/canonical-operations.ts",
-    "upward import: packages/paperclip-runner/src/semantic-tools/paperclip-discovery.ts -> packages/paperclip-runner/src/catalog/semantic-action-catalog.ts"
+    "upward import: packages/paperclip-runner/src/semantic-tools/paperclip-discovery.ts -> packages/paperclip-runner/src/catalog/semantic-action-catalog.ts",
+    "upward import: packages/paperclip-runner/src/semantic-tools/paperclip-dispatcher.ts -> packages/paperclip-runner/src/catalog/semantic-action-catalog.ts",
+    "upward import: packages/paperclip-runner/src/contracts/native-execution.ts -> packages/paperclip-runner/src/drivers/acpx/grok-web-search.ts"
    ],
    "body": [
-    "layers, lowest first: packages/paperclip-runner/src/contracts ◀ packages/paperclip-runner/src/drivers ◀ packages/paperclip-runner/src/drivers/acpx ◀ packages/paperclip-runner/src/test-support ◀ packages/paperclip-runner/src/protocol ◀ packages/paperclip-runner/src/control-plane ◀ packages/paperclip-runner/src/drivers/codex ◀ packages/paperclip-runner/src/mock-core ◀ packages/paperclip-runner/src/scenarios ◀ packages/paperclip-runner/src/semantic-tools ◀ packages/paperclip-runner/src/catalog ◀ packages/paperclip-runner/src/drivers/opencode ◀ packages/paperclip-runner/src/live"
+    "layers, lowest first: packages/paperclip-runner/src/contracts ◀ packages/paperclip-runner/src/drivers ◀ packages/paperclip-runner/src/drivers/acpx ◀ packages/paperclip-runner/src/protocol ◀ packages/paperclip-runner/src/control-plane ◀ packages/paperclip-runner/src/drivers/codex ◀ packages/paperclip-runner/src/mock-core ◀ packages/paperclip-runner/src/scenarios ◀ packages/paperclip-runner/src/semantic-tools ◀ packages/paperclip-runner/src/catalog ◀ packages/paperclip-runner/src/drivers/opencode ◀ packages/paperclip-runner/src/live"
    ],
    "status": "new"
   },
@@ -2049,9 +2450,402 @@
    "status": "new"
   },
   {
+   "rule": "shared-state",
+   "key": "server/src/adapters/utils.ts#runningProcesses",
+   "title": "`runningProcesses` is module state that 5 other files change",
+   "at": "server/src/adapters/utils.ts:16",
+   "notes": [
+    "server/src/modules/active-run-watchdog/adapters/process.ts:50: writes to runningProcesses",
+    "server/src/services/heartbeat.ts:2076: writes to runningProcesses",
+    "server/src/services/heartbeat/recovery.ts:1411: writes to runningProcesses",
+    "server/src/services/heartbeat/run-control.ts:1622: writes to runningProcesses",
+    "server/src/services/recovery/service.ts:6765: writes to runningProcesses"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/plugins/plugin-llm-wiki/src/ui/app.tsx#SettingsBody",
+   "title": "`SettingsBody` holds 13 pieces of state and 5 effects, more than 15 together",
+   "at": "packages/plugins/plugin-llm-wiki/src/ui/app.tsx:5788",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/components/AgentConfigForm.tsx#AgentConfigForm",
+   "title": "`AgentConfigForm` holds 13 pieces of state and 16 effects, more than 15 together",
+   "at": "ui/src/components/AgentConfigForm.tsx:385",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/components/AgentConfigForm.tsx#SubmittedBrowserCodeLoginPanel",
+   "title": "`SubmittedBrowserCodeLoginPanel` holds 13 pieces of state and 12 effects, more than 15 together",
+   "at": "ui/src/components/AgentConfigForm.tsx:3432",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/components/chat/ExternallyConnectedTaskBanner.tsx#ConnectedTaskComposer",
+   "title": "`ConnectedTaskComposer` holds 13 pieces of state and 4 effects, more than 15 together",
+   "at": "ui/src/components/chat/ExternallyConnectedTaskBanner.tsx:161",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/components/coordinator/CoordinatorNeedsYou.tsx#CoordinatorNeedsYou",
+   "title": "`CoordinatorNeedsYou` holds 10 pieces of state and 11 effects, more than 15 together",
+   "at": "ui/src/components/coordinator/CoordinatorNeedsYou.tsx:85",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/components/issue-properties/IssueProperties.tsx#IssueProperties",
+   "title": "`IssueProperties` holds 41 pieces of state and 8 effects, more than 15 together",
+   "at": "ui/src/components/issue-properties/IssueProperties.tsx:245",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/components/IssueChatThread.tsx#IssueChatComposer",
+   "title": "`IssueChatComposer` holds 13 pieces of state and 11 effects, more than 15 together",
+   "at": "ui/src/components/IssueChatThread.tsx:4714",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/components/IssueDocumentsSection.tsx#AccountIssueDocumentsSection",
+   "title": "`AccountIssueDocumentsSection` holds 13 pieces of state and 12 effects, more than 15 together",
+   "at": "ui/src/components/IssueDocumentsSection.tsx:319",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/components/IssuesList.tsx#StreamlinedIssuesList",
+   "title": "`StreamlinedIssuesList` holds 8 pieces of state and 11 effects, more than 15 together",
+   "at": "ui/src/components/IssuesList.tsx:726",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/components/LegacyIssuesList.tsx#IssuesList",
+   "title": "`IssuesList` holds 8 pieces of state and 12 effects, more than 15 together",
+   "at": "ui/src/components/LegacyIssuesList.tsx:676",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/components/new-agent/NewAgentSetup.tsx#Setup",
+   "title": "`Setup` holds 27 pieces of state and 8 effects, more than 15 together",
+   "at": "ui/src/components/new-agent/NewAgentSetup.tsx:118",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/components/NewIssueDialog.tsx#AccountNewIssueDialog",
+   "title": "`AccountNewIssueDialog` holds 24 pieces of state and 11 effects, more than 15 together",
+   "at": "ui/src/components/NewIssueDialog.tsx:451",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/components/OnboardingWizard.tsx#OnboardingWizardInner",
+   "title": "`OnboardingWizardInner` holds 46 pieces of state and 17 effects, more than 15 together",
+   "at": "ui/src/components/OnboardingWizard.tsx:425",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/components/run-log/LogViewer.tsx#LogViewer",
+   "title": "`LogViewer` holds 11 pieces of state and 12 effects, more than 15 together",
+   "at": "ui/src/components/run-log/LogViewer.tsx:45",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/components/RunnerInspector.tsx#RunnerInspector",
+   "title": "`RunnerInspector` holds 14 pieces of state and 6 effects, more than 15 together",
+   "at": "ui/src/components/RunnerInspector.tsx:647",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/components/task-chat/TaskChatComposer.tsx#TaskChatComposer",
+   "title": "`TaskChatComposer` holds 14 pieces of state and 12 effects, more than 15 together",
+   "at": "ui/src/components/task-chat/TaskChatComposer.tsx:336",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/components/task-side-panel/TaskSidePanel.tsx#TaskSidePanelForScope",
+   "title": "`TaskSidePanelForScope` holds 2 pieces of state and 15 effects, more than 15 together",
+   "at": "ui/src/components/task-side-panel/TaskSidePanel.tsx:266",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/components/TaskChatThread.tsx#TaskChatThread",
+   "title": "`TaskChatThread` holds 10 pieces of state and 15 effects, more than 15 together",
+   "at": "ui/src/components/TaskChatThread.tsx:502",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/components/WorkspaceFileBrowser.tsx#WorkspaceFileBrowser",
+   "title": "`WorkspaceFileBrowser` holds 10 pieces of state and 13 effects, more than 15 together",
+   "at": "ui/src/components/WorkspaceFileBrowser.tsx:498",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/features/connections/ConnectionSetupFlow.tsx#StandardConnectionSetupFlow",
+   "title": "`StandardConnectionSetupFlow` holds 51 pieces of state and 16 effects, more than 15 together",
+   "at": "ui/src/features/connections/ConnectionSetupFlow.tsx:662",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/pages/AgentDetail.production.tsx#PromptsTab",
+   "title": "`PromptsTab` holds 11 pieces of state and 11 effects, more than 15 together",
+   "at": "ui/src/pages/AgentDetail.production.tsx:1829",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/pages/AgentDetail.tsx#PromptsTab",
+   "title": "`PromptsTab` holds 18 pieces of state and 15 effects, more than 15 together",
+   "at": "ui/src/pages/AgentDetail.tsx:1845",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/pages/apps/chat/ChatEndpointSetup.tsx#ChatSdkEndpointSetup",
+   "title": "`ChatSdkEndpointSetup` holds 12 pieces of state and 5 effects, more than 15 together",
+   "at": "ui/src/pages/apps/chat/ChatEndpointSetup.tsx:191",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/pages/apps/chat/EmailEndpointSetup.tsx#EmailEndpointSetupForm",
+   "title": "`EmailEndpointSetupForm` holds 18 pieces of state and 6 effects, more than 15 together",
+   "at": "ui/src/pages/apps/chat/EmailEndpointSetup.tsx:96",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/pages/apps/chat/GitHubChatSetup.tsx#GitHubChatSetup",
+   "title": "`GitHubChatSetup` holds 13 pieces of state and 3 effects, more than 15 together",
+   "at": "ui/src/pages/apps/chat/GitHubChatSetup.tsx:80",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/pages/BoardChat.tsx#BoardChat",
+   "title": "`BoardChat` holds 15 pieces of state and 17 effects, more than 15 together",
+   "at": "ui/src/pages/BoardChat.tsx:90",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/pages/CompanyImport.tsx#CompanyImport",
+   "title": "`CompanyImport` holds 25 pieces of state and 2 effects, more than 15 together",
+   "at": "ui/src/pages/CompanyImport.tsx:931",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/pages/CompanySkills.production.tsx#CompanySkills",
+   "title": "`CompanySkills` holds 35 pieces of state and 12 effects, more than 15 together",
+   "at": "ui/src/pages/CompanySkills.production.tsx:4027",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/pages/CompanySkills.tsx#CompanySkills",
+   "title": "`CompanySkills` holds 35 pieces of state and 13 effects, more than 15 together",
+   "at": "ui/src/pages/CompanySkills.tsx:3949",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/pages/Inbox.tsx#StreamlinedInbox",
+   "title": "`StreamlinedInbox` holds 21 pieces of state and 14 effects, more than 15 together",
+   "at": "ui/src/pages/Inbox.tsx:864",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/pages/IssueDetail.tsx#TaskDetailSurface",
+   "title": "`TaskDetailSurface` holds 27 pieces of state and 33 effects, more than 15 together",
+   "at": "ui/src/pages/IssueDetail.tsx:3268",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/pages/LegacyInbox.tsx#Inbox",
+   "title": "`Inbox` holds 20 pieces of state and 12 effects, more than 15 together",
+   "at": "ui/src/pages/LegacyInbox.tsx:697",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/pages/Search.tsx#Search",
+   "title": "`Search` holds 9 pieces of state and 10 effects, more than 15 together",
+   "at": "ui/src/pages/Search.tsx:135",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/pages/Secrets.tsx#Secrets",
+   "title": "`Secrets` holds 42 pieces of state and 5 effects, more than 15 together",
+   "at": "ui/src/pages/Secrets.tsx:727",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/pages/secrets/ImportFromVaultDialog.tsx#ImportFromVaultDialog",
+   "title": "`ImportFromVaultDialog` holds 13 pieces of state and 3 effects, more than 15 together",
+   "at": "ui/src/pages/secrets/ImportFromVaultDialog.tsx:253",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/pages/TeamCatalog.tsx#TeamInstallerDialog",
+   "title": "`TeamInstallerDialog` holds 17 pieces of state and 2 effects, more than 15 together",
+   "at": "ui/src/pages/TeamCatalog.tsx:1091",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/pages/tools/profiles/ProfileWizard.tsx#ProfileWizard",
+   "title": "`ProfileWizard` holds 15 pieces of state and 2 effects, more than 15 together",
+   "at": "ui/src/pages/tools/profiles/ProfileWizard.tsx:46",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/pages/tools/ProfilesTab.tsx#ProfilesTab",
+   "title": "`ProfilesTab` holds 23 pieces of state and 0 effects, more than 15 together",
+   "at": "ui/src/pages/tools/ProfilesTab.tsx:644",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/src/pages/WhatNeedsMe.tsx#ClassicWhatNeedsMe",
+   "title": "`ClassicWhatNeedsMe` holds 20 pieces of state and 10 effects, more than 15 together",
+   "at": "ui/src/pages/WhatNeedsMe.tsx:100",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/storybook/prototypes/NewAgentWizard.tsx#NewAgentWizard",
+   "title": "`NewAgentWizard` holds 13 pieces of state and 3 effects, more than 15 together",
+   "at": "ui/storybook/prototypes/NewAgentWizard.tsx:97",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/storybook/prototypes/provider-routing/ConnectionSetup.tsx#ConnectionSetup",
+   "title": "`ConnectionSetup` holds 16 pieces of state and 0 effects, more than 15 together",
+   "at": "ui/storybook/prototypes/provider-routing/ConnectionSetup.tsx:38",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "ui/storybook/prototypes/provider-routing/Management.tsx#Management",
+   "title": "`Management` holds 17 pieces of state and 0 effects, more than 15 together",
+   "at": "ui/storybook/prototypes/provider-routing/Management.tsx:30",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
    "rule": "wide-directory",
    "key": "packages/adapter-utils/src",
-   "title": "`packages/adapter-utils/src/` is wide: it holds 67 files and directories, more than 40",
+   "title": "`packages/adapter-utils/src/` is wide: it holds 65 files and directories, more than 40",
    "at": "packages/adapter-utils/src/agent-observability.ts",
    "notes": [],
    "body": [],
@@ -2069,7 +2863,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/paperclip-runner/src/drivers/acpx",
-   "title": "`packages/paperclip-runner/src/drivers/acpx/` is wide: it holds 120 files and directories, more than 40",
+   "title": "`packages/paperclip-runner/src/drivers/acpx/` is wide: it holds 119 files and directories, more than 40",
    "at": "packages/paperclip-runner/src/drivers/acpx/acp-edit-context.ts",
    "notes": [],
    "body": [],
@@ -2132,7 +2926,7 @@
   {
    "rule": "wide-directory",
    "key": "server/src/services",
-   "title": "`server/src/services/` is wide: it holds 1110 files and directories, more than 40",
+   "title": "`server/src/services/` is wide: it holds 1109 files and directories, more than 40",
    "at": "server/src/services/access.ts",
    "notes": [],
    "body": [],
@@ -2177,7 +2971,7 @@
   {
    "rule": "wide-directory",
    "key": "server/src/services/native-runtime",
-   "title": "`server/src/services/native-runtime/` is wide: it holds 309 files and directories, more than 40",
+   "title": "`server/src/services/native-runtime/` is wide: it holds 306 files and directories, more than 40",
    "at": "server/src/services/native-runtime/acpx-qualification.ts",
    "notes": [],
    "body": [],

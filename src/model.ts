@@ -1,5 +1,6 @@
 import path from 'node:path';
 import ts from 'typescript';
+import { packageFinder } from './packages.ts';
 import { isVirtual, realName } from './sfc.ts';
 
 export interface ClassInfo {
@@ -24,6 +25,33 @@ export interface Model {
   injections: Injection[];
   forwardRefs: { file: string; line: number; owner: string; target: string }[];
   components: Map<string, ComponentInfo>;
+  types: TypeInfo[];
+  states: Map<string, StateInfo>;
+  hooks: HookInfo[];
+}
+
+export interface TypeInfo {
+  name: string;
+  file: string;
+  pkg: string;
+  line: number;
+  shape: string;
+  size: number;
+}
+
+export interface StateInfo {
+  name: string;
+  file: string;
+  line: number;
+  writers: Map<string, number>;
+}
+
+export interface HookInfo {
+  name: string;
+  file: string;
+  line: number;
+  state: number;
+  effects: number;
 }
 
 export interface Injection {
@@ -49,7 +77,7 @@ export interface ComponentInfo {
 }
 
 export function emptyModel(root: string): Model {
-  return { root, files: new Set(), imports: new Map(), barrels: new Map(), classes: new Map(), fieldUses: new Map(), classRefs: new Map(), forwards: new Map(), lines: new Map(), injections: [], forwardRefs: [], components: new Map() };
+  return { root, files: new Set(), imports: new Map(), barrels: new Map(), classes: new Map(), fieldUses: new Map(), classRefs: new Map(), forwards: new Map(), lines: new Map(), injections: [], forwardRefs: [], components: new Map(), types: [], states: new Map(), hooks: [] };
 }
 
 const hasModifier = (node: ts.Node, kind: ts.SyntaxKind) => !!ts.canHaveModifiers(node) && !!ts.getModifiers(node)?.some((m) => m.kind === kind);
@@ -181,6 +209,65 @@ function isMutation(name: ts.Identifier, checker: ts.TypeChecker) {
   return checker.isArrayType(type) || COLLECTIONS.has(type.getSymbol()?.name ?? '');
 }
 
+function isStateWrite(name: ts.Identifier, checker: ts.TypeChecker) {
+  const base = ts.isPropertyAccessExpression(name.parent) && name.parent.name === name ? name.parent : name;
+  const whole = unwrapped(base);
+  const outer = whole.parent;
+  if (ts.isElementAccessExpression(outer) && outer.expression === whole) return assigned(unwrapped(outer));
+  if (!ts.isPropertyAccessExpression(outer) || outer.expression !== whole) return false;
+  if (assigned(unwrapped(outer))) {
+    if (checker.getSymbolAtLocation(outer.name)?.declarations?.some((d) => fieldClass(d))) return false;
+    return checker.getNonNullableType(checker.getTypeAtLocation(outer)).getCallSignatures().length === 0;
+  }
+  if (!MUTATORS.has(outer.name.text) || !ts.isCallExpression(outer.parent) || outer.parent.expression !== outer) return false;
+  const type = checker.getNonNullableType(checker.getTypeAtLocation(whole));
+  return checker.isArrayType(type) || COLLECTIONS.has(type.getSymbol()?.name ?? '');
+}
+
+const plainState = (type: ts.Type) => !type.getCallSignatures().length && !type.getConstructSignatures().length && !NOT_STATE.has(type.getSymbol()?.name ?? '');
+const flat = (node: ts.Node, sf: ts.SourceFile) => node.getText(sf).replace(/\s+/g, ' ').replace(/[;,]$/, '').trim();
+
+function shapeOf(st: ts.Statement, sf: ts.SourceFile): { name: string; shape: string; size: number } | null {
+  if (hasModifier(st, ts.SyntaxKind.DeclareKeyword)) return null;
+  let parts: readonly ts.Node[];
+  let head: string;
+  if (ts.isInterfaceDeclaration(st)) {
+    parts = st.members;
+    head = `interface ${(st.heritageClauses ?? []).map((h) => flat(h, sf)).join(' ')}`;
+  } else if (ts.isEnumDeclaration(st)) {
+    parts = st.members;
+    head = 'enum';
+  } else if (ts.isTypeAliasDeclaration(st) && ts.isTypeLiteralNode(st.type)) {
+    parts = st.type.members;
+    head = 'interface ';
+  } else if (ts.isTypeAliasDeclaration(st) && ts.isUnionTypeNode(st.type)) {
+    parts = st.type.types;
+    head = 'union';
+  } else return null;
+  const params = ts.isEnumDeclaration(st) ? '' : (st.typeParameters ?? []).map((t) => flat(t, sf)).join(',');
+  return { name: st.name.text, shape: `${head}<${params}>${parts.map((m) => flat(m, sf)).sort().join(';')}`, size: parts.length };
+}
+
+const NOT_STATE = new Set(['RegExp', 'Date', 'Promise', 'URL']);
+const STATE_HOOKS = new Set(['useState', 'useReducer', 'createSignal', 'createStore']);
+const EFFECT_HOOKS = new Set(['useEffect', 'useLayoutEffect', 'useInsertionEffect', 'createEffect']);
+
+function hooksIn(fn: FunctionLike) {
+  let state = 0;
+  let effects = 0;
+  if (!fn.body) return { state, effects };
+  each(fn.body, (node) => {
+    if (ts.isFunctionLike(node)) return false;
+    if (!ts.isCallExpression(node)) return true;
+    const callee = ts.isPropertyAccessExpression(node.expression) ? node.expression.name : node.expression;
+    if (!ts.isIdentifier(callee)) return true;
+    if (STATE_HOOKS.has(callee.text)) state++;
+    else if (EFFECT_HOOKS.has(callee.text)) effects++;
+    return true;
+  });
+  return { state, effects };
+}
+
 function heritage(node: ts.ClassLikeDeclaration, token: ts.SyntaxKind) {
   return (node.heritageClauses ?? []).filter((h) => h.token === token).flatMap((h) => [...h.types]);
 }
@@ -244,6 +331,7 @@ export function collect(model: Model, program: ts.Program, accept: (file: string
   const sources = program.getSourceFiles().filter((sf) => accept(sf.fileName) && !generated(sf));
   const inScope = new Set(sources.map((sf) => sf.fileName));
   for (const sf of sources) model.files.add(rel(sf.fileName));
+  const packageOf = packageFinder(model.root);
 
   const bump = <K, V>(map: Map<K, V>, key: K, make: () => V) => {
     let v = map.get(key);
@@ -274,7 +362,19 @@ export function collect(model: Model, program: ts.Program, accept: (file: string
       const list = bump(model.forwards, file, () => []);
       if (!list.some((f) => f.name === name)) list.push(found);
     };
+    const hooked = (name: string, fn: FunctionLike) => {
+      if (!/^use[A-Z]/.test(name) && !(sf.languageVariant === ts.LanguageVariant.JSX && /^[A-Z]/.test(name))) return;
+      const { state, effects } = hooksIn(fn);
+      if (state + effects) model.hooks.push({ name, file, line: lineOf(fn), state, effects });
+    };
     for (const st of sf.statements) {
+      const shape = shapeOf(st, sf);
+      if (shape) model.types.push({ file, pkg: packageOf(realName(sf.fileName)), line: lineOf(st), ...shape });
+      if (ts.isFunctionDeclaration(st) && st.name) hooked(st.name.text, st);
+      if (ts.isVariableStatement(st)) for (const d of st.declarationList.declarations) {
+        const fn = ts.isIdentifier(d.name) ? unwrapComponent(d.initializer) : null;
+        if (fn) hooked((d.name as ts.Identifier).text, fn);
+      }
       if (ts.isFunctionDeclaration(st) && st.name) forward(st, st.name.text);
       if (ts.isVariableStatement(st)) for (const d of st.declarationList.declarations) if (ts.isIdentifier(d.name) && d.initializer && (ts.isArrowFunction(d.initializer) || ts.isFunctionExpression(d.initializer))) forward(d.initializer, d.name.text);
       if (ts.isClassDeclaration(st) && st.name) {
@@ -479,6 +579,11 @@ export function collect(model: Model, program: ts.Program, accept: (file: string
       if (!decl) return;
       const declFile = decl.getSourceFile().fileName;
       if (!inScope.has(declFile) || declFile === sf.fileName) return;
+      const shared = ts.isVariableDeclaration(decl) ? topLevelName(decl) : null;
+      if (shared && isStateWrite(node, checker) && plainState(checker.getTypeAtLocation(node))) {
+        const state = bump(model.states, `${rel(declFile)}#${shared}`, () => ({ name: shared, file: rel(declFile), line: lineOf(decl), writers: new Map<string, number>() }));
+        if (!state.writers.has(file)) state.writers.set(file, lineOf(node));
+      }
       const owner = fieldClass(decl);
       if (owner && owner.name && isMutation(node, checker)) {
         const field = memberName((decl as ts.PropertyDeclaration | ts.ParameterDeclaration).name);

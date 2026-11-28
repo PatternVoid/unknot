@@ -5,11 +5,132 @@
  "created": "2025-02-12",
  "pushed": "2026-11-26",
  "desc": "An AI prompt optimizer for writing better prompts and getting better AI results.",
- "measuredAt": "2026-11-27T12:05:27.708Z",
+ "measuredAt": "2026-11-28T12:39:49.559Z",
  "commit": "0c099232d77aaf6fa9c4b4afceed94dbae9c78fc",
- "seconds": 10,
+ "seconds": 7.4,
  "files": 822,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "packages/core/src/services/llm/adapters/cloudflare-adapter.ts#ModelOverride <-> packages/core/src/services/llm/adapters/dashscope-adapter.ts#ModelOverride <-> packages/core/src/services/llm/adapters/deepseek-adapter.ts#ModelOverride <-> packages/core/src/services/llm/adapters/gemini-adapter.ts#ModelOverride <-> packages/core/src/services/llm/adapters/grok-adapter.ts#ModelOverride <-> packages/core/src/services/llm/adapters/minimax-adapter.ts#ModelOverride <-> packages/core/src/services/llm/adapters/modelscope-adapter.ts#ModelOverride <-> packages/core/src/services/llm/adapters/openai-adapter.ts#ModelOverride <-> packages/core/src/services/llm/adapters/openrouter-adapter.ts#ModelOverride <-> packages/core/src/services/llm/adapters/siliconflow-adapter.ts#ModelOverride <-> packages/core/src/services/llm/adapters/zhipu-adapter.ts#ModelOverride",
+   "title": "`ModelOverride` is declared 11 times with the same 5 members",
+   "at": "packages/core/src/services/llm/adapters/cloudflare-adapter.ts:6",
+   "notes": [
+    "packages/core/src/services/llm/adapters/cloudflare-adapter.ts:6: a copy of ModelOverride",
+    "packages/core/src/services/llm/adapters/dashscope-adapter.ts:4: a copy of ModelOverride",
+    "packages/core/src/services/llm/adapters/deepseek-adapter.ts:14: a copy of ModelOverride",
+    "packages/core/src/services/llm/adapters/gemini-adapter.ts:25: a copy of ModelOverride",
+    "packages/core/src/services/llm/adapters/grok-adapter.ts:9: a copy of ModelOverride",
+    "packages/core/src/services/llm/adapters/minimax-adapter.ts:4: a copy of ModelOverride",
+    "packages/core/src/services/llm/adapters/modelscope-adapter.ts:4: a copy of ModelOverride",
+    "packages/core/src/services/llm/adapters/openai-adapter.ts:19: a copy of ModelOverride"
+   ],
+   "body": [
+    "and 3 more copies"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/core/src/services/template/default-templates/evaluation-rewrite/builders.ts#TemplateIdentity <-> packages/core/src/services/template/default-templates/evaluation-rewrite/content.ts#TemplateIdentity <-> packages/core/src/services/template/default-templates/evaluation-structured-compare/builders.ts#TemplateIdentity <-> packages/core/src/services/template/default-templates/evaluation-structured-compare/content.ts#TemplateIdentity <-> packages/core/src/services/template/default-templates/evaluation/builders.ts#TemplateIdentity <-> packages/core/src/services/template/default-templates/evaluation/content.ts#TemplateIdentity <-> packages/core/src/services/template/default-templates/evaluation/image/builders.ts#TemplateIdentity <-> packages/core/src/services/template/default-templates/evaluation/image/content.ts#TemplateIdentity",
+   "title": "`TemplateIdentity` is declared 8 times with the same 5 members",
+   "at": "packages/core/src/services/template/default-templates/evaluation-rewrite/builders.ts:6",
+   "notes": [
+    "packages/core/src/services/template/default-templates/evaluation-rewrite/builders.ts:6: a copy of TemplateIdentity",
+    "packages/core/src/services/template/default-templates/evaluation-rewrite/content.ts:5: a copy of TemplateIdentity",
+    "packages/core/src/services/template/default-templates/evaluation-structured-compare/builders.ts:12: a copy of TemplateIdentity",
+    "packages/core/src/services/template/default-templates/evaluation-structured-compare/content.ts:6: a copy of TemplateIdentity",
+    "packages/core/src/services/template/default-templates/evaluation/builders.ts:19: a copy of TemplateIdentity",
+    "packages/core/src/services/template/default-templates/evaluation/content.ts:5: a copy of TemplateIdentity",
+    "packages/core/src/services/template/default-templates/evaluation/image/builders.ts:14: a copy of TemplateIdentity",
+    "packages/core/src/services/template/default-templates/evaluation/image/content.ts:10: a copy of TemplateIdentity"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/ui/src/components/evaluation/types.ts#ScoreLevel <-> packages/ui/src/composables/prompt/useEvaluation.ts#ScoreLevel",
+   "title": "`ScoreLevel` is declared 2 times with the same 5 members",
+   "at": "packages/ui/src/components/evaluation/types.ts:1",
+   "notes": [
+    "packages/ui/src/components/evaluation/types.ts:1: a copy of ScoreLevel",
+    "packages/ui/src/composables/prompt/useEvaluation.ts:43: a copy of ScoreLevel"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/ui/src/components/image-mode/ImageImage2ImageWorkspace.vue#ImageWorkspaceRestoreDetail <-> packages/ui/src/components/image-mode/ImageText2ImageWorkspace.vue#ImageWorkspaceRestoreDetail",
+   "title": "`ImageWorkspaceRestoreDetail` is declared 2 times with the same 8 members",
+   "at": "packages/ui/src/components/image-mode/ImageImage2ImageWorkspace.vue:1894",
+   "notes": [
+    "packages/ui/src/components/image-mode/ImageImage2ImageWorkspace.vue:1894: a copy of ImageWorkspaceRestoreDetail",
+    "packages/ui/src/components/image-mode/ImageText2ImageWorkspace.vue:2308: a copy of ImageWorkspaceRestoreDetail"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/ui/src/components/image-mode/ImageImage2ImageWorkspace.vue#TemplateEntryType <-> packages/ui/src/components/image-mode/ImageText2ImageWorkspace.vue#TemplateEntryType",
+   "title": "`TemplateEntryType` is declared 2 times with the same 7 members",
+   "at": "packages/ui/src/components/image-mode/ImageImage2ImageWorkspace.vue:1693",
+   "notes": [
+    "packages/ui/src/components/image-mode/ImageImage2ImageWorkspace.vue:1693: a copy of TemplateEntryType",
+    "packages/ui/src/components/image-mode/ImageText2ImageWorkspace.vue:2210: a copy of TemplateEntryType"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/ui/src/components/OutputDisplay.vue#ActionName <-> packages/ui/src/components/OutputDisplayCore.vue#ActionName",
+   "title": "`ActionName` is declared 2 times with the same 6 members",
+   "at": "packages/ui/src/components/OutputDisplay.vue:70",
+   "notes": [
+    "packages/ui/src/components/OutputDisplay.vue:70: a copy of ActionName",
+    "packages/ui/src/components/OutputDisplayCore.vue:354: a copy of ActionName"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/ui/src/composables/workspaces/useTestSourcePreview.ts#TestVariantId <-> packages/ui/src/stores/session/useBasicSystemSession.ts#TestVariantId <-> packages/ui/src/stores/session/useBasicUserSession.ts#TestVariantId <-> packages/ui/src/stores/session/useImageImage2ImageSession.ts#TestVariantId <-> packages/ui/src/stores/session/useImageMultiImageSession.ts#TestVariantId <-> packages/ui/src/stores/session/useImageText2ImageSession.ts#TestVariantId <-> packages/ui/src/stores/session/useProMultiMessageSession.ts#TestVariantId <-> packages/ui/src/stores/session/useProVariableSession.ts#TestVariantId",
+   "title": "`TestVariantId` is declared 8 times with the same 4 members",
+   "at": "packages/ui/src/composables/workspaces/useTestSourcePreview.ts:3",
+   "notes": [
+    "packages/ui/src/composables/workspaces/useTestSourcePreview.ts:3: a copy of TestVariantId",
+    "packages/ui/src/stores/session/useBasicSystemSession.ts:50: a copy of TestVariantId",
+    "packages/ui/src/stores/session/useBasicUserSession.ts:36: a copy of TestVariantId",
+    "packages/ui/src/stores/session/useImageImage2ImageSession.ts:52: a copy of TestVariantId",
+    "packages/ui/src/stores/session/useImageMultiImageSession.ts:35: a copy of TestVariantId",
+    "packages/ui/src/stores/session/useImageText2ImageSession.ts:51: a copy of TestVariantId",
+    "packages/ui/src/stores/session/useProMultiMessageSession.ts:76: a copy of TestVariantId",
+    "packages/ui/src/stores/session/useProVariableSession.ts:39: a copy of TestVariantId"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/ui/src/stores/session/useBasicSystemSession.ts#TestPanelVersionValue <-> packages/ui/src/stores/session/useBasicUserSession.ts#TestPanelVersionValue <-> packages/ui/src/stores/session/useImageImage2ImageSession.ts#TestPanelVersionValue <-> packages/ui/src/stores/session/useImageMultiImageSession.ts#TestPanelVersionValue <-> packages/ui/src/stores/session/useImageText2ImageSession.ts#TestPanelVersionValue <-> packages/ui/src/stores/session/useProMultiMessageSession.ts#TestPanelVersionValue <-> packages/ui/src/stores/session/useProVariableSession.ts#TestPanelVersionValue",
+   "title": "`TestPanelVersionValue` is declared 7 times with the same 4 members",
+   "at": "packages/ui/src/stores/session/useBasicSystemSession.ts:48",
+   "notes": [
+    "packages/ui/src/stores/session/useBasicSystemSession.ts:48: a copy of TestPanelVersionValue",
+    "packages/ui/src/stores/session/useBasicUserSession.ts:34: a copy of TestPanelVersionValue",
+    "packages/ui/src/stores/session/useImageImage2ImageSession.ts:50: a copy of TestPanelVersionValue",
+    "packages/ui/src/stores/session/useImageMultiImageSession.ts:34: a copy of TestPanelVersionValue",
+    "packages/ui/src/stores/session/useImageText2ImageSession.ts:49: a copy of TestPanelVersionValue",
+    "packages/ui/src/stores/session/useProMultiMessageSession.ts:74: a copy of TestPanelVersionValue",
+    "packages/ui/src/stores/session/useProVariableSession.ts:37: a copy of TestPanelVersionValue"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "import-cycle",
    "key": "packages/core/src/index.ts <-> packages/core/src/services/browser-bridge/session.ts <-> packages/core/src/services/mcp-business/runs.ts <-> packages/core/src/services/mcp-business/services.ts <-> packages/core/src/services/mcp-business/session.ts",

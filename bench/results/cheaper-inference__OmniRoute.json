@@ -5,11 +5,781 @@
  "created": "2026-02-13",
  "pushed": "2026-11-26",
  "desc": "Never stop coding. Free MIT AI gateway: one endpoint, 375 providers (150+ free), 1,400+ models Kimi, Claude, GPT, Gemini, GLM, DeepSeek, Min",
- "measuredAt": "2026-11-27T12:00:49.279Z",
+ "measuredAt": "2026-11-28T12:36:00.291Z",
  "commit": "6f058848a829fac23183215f93fe241cb95be887",
- "seconds": 37.9,
- "files": 7326,
+ "seconds": 35.7,
+ "files": 7325,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "open-sse/executors/devin-cli-agentic.ts#AcpMessage <-> open-sse/executors/devin-cli.ts#AcpMessage",
+   "title": "`AcpMessage` is declared 2 times with the same 6 members",
+   "at": "open-sse/executors/devin-cli-agentic.ts:20",
+   "notes": [
+    "open-sse/executors/devin-cli-agentic.ts:20: a copy of AcpMessage",
+    "open-sse/executors/devin-cli.ts:67: a copy of AcpMessage"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "open-sse/handlers/chatCore/claudeMessageTypes.ts#ClaudeContentBlock <-> open-sse/translator/helpers/claudeHelper.ts#ClaudeContentBlock",
+   "title": "`ClaudeContentBlock` is declared 2 times with the same 8 members",
+   "at": "open-sse/handlers/chatCore/claudeMessageTypes.ts:10",
+   "notes": [
+    "open-sse/handlers/chatCore/claudeMessageTypes.ts:10: a copy of ClaudeContentBlock",
+    "open-sse/translator/helpers/claudeHelper.ts:109: a copy of ClaudeContentBlock"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "open-sse/handlers/chatCore/idempotency.ts#HeadersLike <-> open-sse/handlers/chatCore/streamingPipeline.ts#HeadersLike",
+   "title": "`HeadersLike` is declared 2 times with the same 4 members",
+   "at": "open-sse/handlers/chatCore/idempotency.ts:7",
+   "notes": [
+    "open-sse/handlers/chatCore/idempotency.ts:7: a copy of HeadersLike",
+    "open-sse/handlers/chatCore/streamingPipeline.ts:47: a copy of HeadersLike"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "open-sse/handlers/chatCore/nonStreamingProviderLeg.ts#ChatCoreExecutorResult <-> open-sse/handlers/chatCore/providerExecutionPipeline.ts#ChatCoreExecutorResult",
+   "title": "`ChatCoreExecutorResult` is declared 2 times with the same 9 members",
+   "at": "open-sse/handlers/chatCore/nonStreamingProviderLeg.ts:55",
+   "notes": [
+    "open-sse/handlers/chatCore/nonStreamingProviderLeg.ts:55: a copy of ChatCoreExecutorResult",
+    "open-sse/handlers/chatCore/providerExecutionPipeline.ts:42: a copy of ChatCoreExecutorResult"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "open-sse/handlers/chatCore/semanticCacheStore.ts#CacheBody <-> open-sse/handlers/chatCore/streamingSemanticCacheStore.ts#CacheBody",
+   "title": "`CacheBody` is declared 2 times with the same 4 members",
+   "at": "open-sse/handlers/chatCore/semanticCacheStore.ts:25",
+   "notes": [
+    "open-sse/handlers/chatCore/semanticCacheStore.ts:25: a copy of CacheBody",
+    "open-sse/handlers/chatCore/streamingSemanticCacheStore.ts:26: a copy of CacheBody"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "open-sse/handlers/videoGeneration/job.ts#CredentialsLike <-> open-sse/handlers/videoGeneration/openai.ts#CredentialsLike",
+   "title": "`CredentialsLike` is declared 2 times with the same 4 members",
+   "at": "open-sse/handlers/videoGeneration/job.ts:34",
+   "notes": [
+    "open-sse/handlers/videoGeneration/job.ts:34: a copy of CredentialsLike",
+    "open-sse/handlers/videoGeneration/openai.ts:14: a copy of CredentialsLike"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "open-sse/services/tlsClientBase.ts#EmulationOs <-> open-sse/utils/tlsClient.ts#EmulationOs",
+   "title": "`EmulationOs` is declared 2 times with the same 5 members",
+   "at": "open-sse/services/tlsClientBase.ts:24",
+   "notes": [
+    "open-sse/services/tlsClientBase.ts:24: a copy of EmulationOs",
+    "open-sse/utils/tlsClient.ts:56: a copy of EmulationOs"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/analytics/CacheHealthTab.tsx#CacheHealthVerdict <-> src/lib/usage/cacheHealth.ts#CacheHealthVerdict",
+   "title": "`CacheHealthVerdict` is declared 2 times with the same 4 members",
+   "at": "src/app/(dashboard)/dashboard/analytics/CacheHealthTab.tsx:21",
+   "notes": [
+    "src/app/(dashboard)/dashboard/analytics/CacheHealthTab.tsx:21: a copy of CacheHealthVerdict",
+    "src/lib/usage/cacheHealth.ts:45: a copy of CacheHealthVerdict"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/analytics/RouteExplainabilityTab.tsx#ExplainTarget <-> src/lib/usage/routeExplain.ts#ExplainTarget",
+   "title": "`ExplainTarget` is declared 2 times with the same 10 members",
+   "at": "src/app/(dashboard)/dashboard/analytics/RouteExplainabilityTab.tsx:43",
+   "notes": [
+    "src/app/(dashboard)/dashboard/analytics/RouteExplainabilityTab.tsx:43: a copy of ExplainTarget",
+    "src/lib/usage/routeExplain.ts:59: a copy of ExplainTarget"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/analytics/RouteExplainabilityTab.tsx#ExplanationFactor <-> src/lib/usage/routeExplain.ts#ExplanationFactor",
+   "title": "`ExplanationFactor` is declared 2 times with the same 6 members",
+   "at": "src/app/(dashboard)/dashboard/analytics/RouteExplainabilityTab.tsx:34",
+   "notes": [
+    "src/app/(dashboard)/dashboard/analytics/RouteExplainabilityTab.tsx:34: a copy of ExplanationFactor",
+    "src/lib/usage/routeExplain.ts:50: a copy of ExplanationFactor"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/api-manager/[id]/access/useApiKeyAccessForm.ts#AccessEditorTab <-> src/app/(dashboard)/dashboard/api-manager/keyTemplatePolicyUtils.ts#AccessEditorTab",
+   "title": "`AccessEditorTab` is declared 2 times with the same 6 members",
+   "at": "src/app/(dashboard)/dashboard/api-manager/[id]/access/useApiKeyAccessForm.ts:139",
+   "notes": [
+    "src/app/(dashboard)/dashboard/api-manager/[id]/access/useApiKeyAccessForm.ts:139: a copy of AccessEditorTab",
+    "src/app/(dashboard)/dashboard/api-manager/keyTemplatePolicyUtils.ts:28: a copy of AccessEditorTab"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/api-manager/[id]/access/useApiKeyAccessForm.ts#AccessSchedule <-> src/app/(dashboard)/dashboard/api-manager/ApiManagerPageClient.tsx#AccessSchedule <-> src/lib/db/apiKeys/types.ts#AccessSchedule <-> src/shared/utils/apiKeyPolicy.ts#AccessSchedule",
+   "title": "`AccessSchedule` is declared 4 times with the same 5 members",
+   "at": "src/app/(dashboard)/dashboard/api-manager/[id]/access/useApiKeyAccessForm.ts:81",
+   "notes": [
+    "src/app/(dashboard)/dashboard/api-manager/[id]/access/useApiKeyAccessForm.ts:81: a copy of AccessSchedule",
+    "src/app/(dashboard)/dashboard/api-manager/ApiManagerPageClient.tsx:58: a copy of AccessSchedule",
+    "src/lib/db/apiKeys/types.ts:15: a copy of AccessSchedule",
+    "src/shared/utils/apiKeyPolicy.ts:80: a copy of AccessSchedule"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/audit/A2aAuditTab.tsx#TaskListResponse <-> src/app/(dashboard)/dashboard/endpoint/components/A2ADashboard.tsx#TaskListResponse",
+   "title": "`TaskListResponse` is declared 2 times with the same 4 members",
+   "at": "src/app/(dashboard)/dashboard/audit/A2aAuditTab.tsx:20",
+   "notes": [
+    "src/app/(dashboard)/dashboard/audit/A2aAuditTab.tsx:20: a copy of TaskListResponse",
+    "src/app/(dashboard)/dashboard/endpoint/components/A2ADashboard.tsx:72: a copy of TaskListResponse"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/audit/McpAuditTab.tsx#McpAuditEntry <-> src/app/(dashboard)/dashboard/endpoint/components/MCPDashboard.tsx#McpAuditEntry",
+   "title": "`McpAuditEntry` is declared 2 times with the same 9 members",
+   "at": "src/app/(dashboard)/dashboard/audit/McpAuditTab.tsx:20",
+   "notes": [
+    "src/app/(dashboard)/dashboard/audit/McpAuditTab.tsx:20: a copy of McpAuditEntry",
+    "src/app/(dashboard)/dashboard/endpoint/components/MCPDashboard.tsx:66: a copy of McpAuditEntry"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/audit/McpAuditTab.tsx#McpAuditResponse <-> src/app/(dashboard)/dashboard/endpoint/components/MCPDashboard.tsx#McpAuditResponse",
+   "title": "`McpAuditResponse` is declared 2 times with the same 4 members",
+   "at": "src/app/(dashboard)/dashboard/audit/McpAuditTab.tsx:32",
+   "notes": [
+    "src/app/(dashboard)/dashboard/audit/McpAuditTab.tsx:32: a copy of McpAuditResponse",
+    "src/app/(dashboard)/dashboard/endpoint/components/MCPDashboard.tsx:78: a copy of McpAuditResponse"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/batch/BatchDetailModal.tsx#BatchRecord <-> src/app/(dashboard)/dashboard/batch/BatchListTab.tsx#BatchRecord",
+   "title": "`BatchRecord` is declared 2 times with the same 23 members",
+   "at": "src/app/(dashboard)/dashboard/batch/BatchDetailModal.tsx:39",
+   "notes": [
+    "src/app/(dashboard)/dashboard/batch/BatchDetailModal.tsx:39: a copy of BatchRecord",
+    "src/app/(dashboard)/dashboard/batch/BatchListTab.tsx:56: a copy of BatchRecord"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/batch/BatchDetailModal.tsx#FileRecord <-> src/app/(dashboard)/dashboard/batch/BatchListTab.tsx#FileRecord",
+   "title": "`FileRecord` is declared 2 times with the same 6 members",
+   "at": "src/app/(dashboard)/dashboard/batch/BatchDetailModal.tsx:65",
+   "notes": [
+    "src/app/(dashboard)/dashboard/batch/BatchDetailModal.tsx:65: a copy of FileRecord",
+    "src/app/(dashboard)/dashboard/batch/BatchListTab.tsx:82: a copy of FileRecord"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/batch/FileDetailModal.tsx#BatchRecord <-> src/app/(dashboard)/dashboard/batch/FilesListTab.tsx#BatchRecord",
+   "title": "`BatchRecord` is declared 2 times with the same 7 members",
+   "at": "src/app/(dashboard)/dashboard/batch/FileDetailModal.tsx:57",
+   "notes": [
+    "src/app/(dashboard)/dashboard/batch/FileDetailModal.tsx:57: a copy of BatchRecord",
+    "src/app/(dashboard)/dashboard/batch/FilesListTab.tsx:49: a copy of BatchRecord"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/batch/FileDetailModal.tsx#FileRecord <-> src/app/(dashboard)/dashboard/batch/FilesListTab.tsx#FileRecord",
+   "title": "`FileRecord` is declared 2 times with the same 6 members",
+   "at": "src/app/(dashboard)/dashboard/batch/FileDetailModal.tsx:48",
+   "notes": [
+    "src/app/(dashboard)/dashboard/batch/FileDetailModal.tsx:48: a copy of FileRecord",
+    "src/app/(dashboard)/dashboard/batch/FilesListTab.tsx:40: a copy of FileRecord"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/cache/components/ReasoningCacheTab.tsx#ReasoningCacheEntry <-> src/lib/db/reasoningCache.ts#ReasoningCacheEntry",
+   "title": "`ReasoningCacheEntry` is declared 2 times with the same 7 members",
+   "at": "src/app/(dashboard)/dashboard/cache/components/ReasoningCacheTab.tsx:25",
+   "notes": [
+    "src/app/(dashboard)/dashboard/cache/components/ReasoningCacheTab.tsx:25: a copy of ReasoningCacheEntry",
+    "src/lib/db/reasoningCache.ts:16: a copy of ReasoningCacheEntry"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/chaos/chaosPageTypes.ts#ChaosProviderInfo <-> src/app/(dashboard)/dashboard/chaos/components/ChaosProviderOverridesPanel.tsx#ChaosProviderInfo",
+   "title": "`ChaosProviderInfo` is declared 2 times with the same 4 members",
+   "at": "src/app/(dashboard)/dashboard/chaos/chaosPageTypes.ts:3",
+   "notes": [
+    "src/app/(dashboard)/dashboard/chaos/chaosPageTypes.ts:3: a copy of ChaosProviderInfo",
+    "src/app/(dashboard)/dashboard/chaos/components/ChaosProviderOverridesPanel.tsx:10: a copy of ChaosProviderInfo"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/combos/playground/ComboPlaygroundClient.tsx#SimulateResponse <-> src/app/api/playground/simulate-route/route.ts#SimulateResponse",
+   "title": "`SimulateResponse` is declared 2 times with the same 8 members",
+   "at": "src/app/(dashboard)/dashboard/combos/playground/ComboPlaygroundClient.tsx:29",
+   "notes": [
+    "src/app/(dashboard)/dashboard/combos/playground/ComboPlaygroundClient.tsx:29: a copy of SimulateResponse",
+    "src/app/api/playground/simulate-route/route.ts:42: a copy of SimulateResponse"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/combos/playground/ComboPlaygroundClient.tsx#TargetSimulation <-> src/app/api/playground/simulate-route/route.ts#TargetSimulation",
+   "title": "`TargetSimulation` is declared 2 times with the same 9 members",
+   "at": "src/app/(dashboard)/dashboard/combos/playground/ComboPlaygroundClient.tsx:17",
+   "notes": [
+    "src/app/(dashboard)/dashboard/combos/playground/ComboPlaygroundClient.tsx:17: a copy of TargetSimulation",
+    "src/app/api/playground/simulate-route/route.ts:30: a copy of TargetSimulation"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/conductor/ConductorPageClient.tsx#FleetRunner <-> src/lib/conductor/hubProxy.ts#FleetRunner",
+   "title": "`FleetRunner` is declared 2 times with the same 5 members",
+   "at": "src/app/(dashboard)/dashboard/conductor/ConductorPageClient.tsx:25",
+   "notes": [
+    "src/app/(dashboard)/dashboard/conductor/ConductorPageClient.tsx:25: a copy of FleetRunner",
+    "src/lib/conductor/hubProxy.ts:16: a copy of FleetRunner"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/conductor/ConductorPageClient.tsx#FleetTask <-> src/lib/conductor/hubProxy.ts#FleetTask",
+   "title": "`FleetTask` is declared 2 times with the same 9 members",
+   "at": "src/app/(dashboard)/dashboard/conductor/ConductorPageClient.tsx:33",
+   "notes": [
+    "src/app/(dashboard)/dashboard/conductor/ConductorPageClient.tsx:33: a copy of FleetTask",
+    "src/lib/conductor/hubProxy.ts:24: a copy of FleetTask"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/context/combos/CompressionHub.tsx#CompressionMode <-> src/app/(dashboard)/dashboard/settings/components/CompressionSettingsTab.tsx#CompressionMode",
+   "title": "`CompressionMode` is declared 2 times with the same 8 members",
+   "at": "src/app/(dashboard)/dashboard/context/combos/CompressionHub.tsx:23",
+   "notes": [
+    "src/app/(dashboard)/dashboard/context/combos/CompressionHub.tsx:23: a copy of CompressionMode",
+    "src/app/(dashboard)/dashboard/settings/components/CompressionSettingsTab.tsx:19: a copy of CompressionMode"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/costs/components/CostCharts.tsx#UsageAnalyticsProviderRow <-> src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx#UsageAnalyticsProviderRow",
+   "title": "`UsageAnalyticsProviderRow` is declared 2 times with the same 4 members",
+   "at": "src/app/(dashboard)/dashboard/costs/components/CostCharts.tsx:29",
+   "notes": [
+    "src/app/(dashboard)/dashboard/costs/components/CostCharts.tsx:29: a copy of UsageAnalyticsProviderRow",
+    "src/app/(dashboard)/dashboard/costs/CostOverviewTab.tsx:84: a copy of UsageAnalyticsProviderRow"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/costs/quota-share/components/PoolWizard.tsx#Connection <-> src/app/(dashboard)/dashboard/costs/quota-share/components/QuotaEndpointsCard.tsx#Connection <-> src/app/(dashboard)/dashboard/costs/quota-share/QuotaSharePageClient.tsx#Connection",
+   "title": "`Connection` is declared 3 times with the same 5 members",
+   "at": "src/app/(dashboard)/dashboard/costs/quota-share/components/PoolWizard.tsx:54",
+   "notes": [
+    "src/app/(dashboard)/dashboard/costs/quota-share/components/PoolWizard.tsx:54: a copy of Connection",
+    "src/app/(dashboard)/dashboard/costs/quota-share/components/QuotaEndpointsCard.tsx:38: a copy of Connection",
+    "src/app/(dashboard)/dashboard/costs/quota-share/QuotaSharePageClient.tsx:39: a copy of Connection"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/endpoint/EndpointPageClient.tsx#TailscaleTunnelPhase <-> src/lib/tailscaleTunnel.ts#TailscaleTunnelPhase",
+   "title": "`TailscaleTunnelPhase` is declared 2 times with the same 6 members",
+   "at": "src/app/(dashboard)/dashboard/endpoint/EndpointPageClient.tsx:55",
+   "notes": [
+    "src/app/(dashboard)/dashboard/endpoint/EndpointPageClient.tsx:55: a copy of TailscaleTunnelPhase",
+    "src/lib/tailscaleTunnel.ts:43: a copy of TailscaleTunnelPhase"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/memory/components/EmbeddingSourceSelector.tsx#Props <-> src/app/(dashboard)/dashboard/memory/components/RerankConfigCard.tsx#Props",
+   "title": "`Props` is declared 2 times with the same 4 members",
+   "at": "src/app/(dashboard)/dashboard/memory/components/EmbeddingSourceSelector.tsx:18",
+   "notes": [
+    "src/app/(dashboard)/dashboard/memory/components/EmbeddingSourceSelector.tsx:18: a copy of Props",
+    "src/app/(dashboard)/dashboard/memory/components/RerankConfigCard.tsx:15: a copy of Props"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/memory/components/QdrantConfigCard.tsx#QdrantSettings <-> src/app/(dashboard)/dashboard/settings/components/MemorySkillsTab.tsx#QdrantSettings",
+   "title": "`QdrantSettings` is declared 2 times with the same 7 members",
+   "at": "src/app/(dashboard)/dashboard/memory/components/QdrantConfigCard.tsx:17",
+   "notes": [
+    "src/app/(dashboard)/dashboard/memory/components/QdrantConfigCard.tsx:17: a copy of QdrantSettings",
+    "src/app/(dashboard)/dashboard/settings/components/MemorySkillsTab.tsx:21: a copy of QdrantSettings"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/omni-skills/components/OmniExecutionsTab.tsx#Execution <-> src/app/(dashboard)/dashboard/omni-skills/OmniSkillsPageClient.tsx#Execution",
+   "title": "`Execution` is declared 2 times with the same 6 members",
+   "at": "src/app/(dashboard)/dashboard/omni-skills/components/OmniExecutionsTab.tsx:17",
+   "notes": [
+    "src/app/(dashboard)/dashboard/omni-skills/components/OmniExecutionsTab.tsx:17: a copy of Execution",
+    "src/app/(dashboard)/dashboard/omni-skills/OmniSkillsPageClient.tsx:25: a copy of Execution"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/profile/page.tsx#UserBadge <-> src/lib/db/gamification.ts#UserBadge",
+   "title": "`UserBadge` is declared 2 times with the same 8 members",
+   "at": "src/app/(dashboard)/dashboard/profile/page.tsx:35",
+   "notes": [
+    "src/app/(dashboard)/dashboard/profile/page.tsx:35: a copy of UserBadge",
+    "src/lib/db/gamification.ts:39: a copy of UserBadge"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/radar/RadarCatalogTable.tsx#RadarLocalModelState <-> src/lib/db/radar.ts#RadarLocalModelState",
+   "title": "`RadarLocalModelState` is declared 2 times with the same 6 members",
+   "at": "src/app/(dashboard)/dashboard/radar/RadarCatalogTable.tsx:46",
+   "notes": [
+    "src/app/(dashboard)/dashboard/radar/RadarCatalogTable.tsx:46: a copy of RadarLocalModelState",
+    "src/lib/db/radar.ts:80: a copy of RadarLocalModelState"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/search-tools/components/SearchForm.tsx#SearchProvider <-> src/app/(dashboard)/dashboard/search-tools/components/tabs/SearchTab.tsx#SearchProvider <-> src/app/(dashboard)/dashboard/search-tools/SearchToolsClient.tsx#SearchProvider",
+   "title": "`SearchProvider` is declared 3 times with the same 4 members",
+   "at": "src/app/(dashboard)/dashboard/search-tools/components/SearchForm.tsx:17",
+   "notes": [
+    "src/app/(dashboard)/dashboard/search-tools/components/SearchForm.tsx:17: a copy of SearchProvider",
+    "src/app/(dashboard)/dashboard/search-tools/components/tabs/SearchTab.tsx:35: a copy of SearchProvider",
+    "src/app/(dashboard)/dashboard/search-tools/SearchToolsClient.tsx:20: a copy of SearchProvider"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/settings/components/AuthzSection.tsx#TierEntry <-> src/app/api/settings/authz-inventory/route.ts#TierEntry",
+   "title": "`TierEntry` is declared 2 times with the same 4 members",
+   "at": "src/app/(dashboard)/dashboard/settings/components/AuthzSection.tsx:10",
+   "notes": [
+    "src/app/(dashboard)/dashboard/settings/components/AuthzSection.tsx:10: a copy of TierEntry",
+    "src/app/api/settings/authz-inventory/route.ts:37: a copy of TierEntry"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/settings/components/AuthzSection.tsx#TierName <-> src/app/api/settings/authz-inventory/route.ts#TierName",
+   "title": "`TierName` is declared 2 times with the same 5 members",
+   "at": "src/app/(dashboard)/dashboard/settings/components/AuthzSection.tsx:8",
+   "notes": [
+    "src/app/(dashboard)/dashboard/settings/components/AuthzSection.tsx:8: a copy of TierName",
+    "src/app/api/settings/authz-inventory/route.ts:35: a copy of TierName"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/settings/components/CacheSettingsTab.tsx#AvailableEmbeddingModelOption <-> src/app/api/settings/cache-config/embeddingOptions.ts#AvailableEmbeddingModelOption",
+   "title": "`AvailableEmbeddingModelOption` is declared 2 times with the same 6 members",
+   "at": "src/app/(dashboard)/dashboard/settings/components/CacheSettingsTab.tsx:20",
+   "notes": [
+    "src/app/(dashboard)/dashboard/settings/components/CacheSettingsTab.tsx:20: a copy of AvailableEmbeddingModelOption",
+    "src/app/api/settings/cache-config/embeddingOptions.ts:8: a copy of AvailableEmbeddingModelOption"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/settings/components/CacheSettingsTab.tsx#EmbeddingProviderOption <-> src/app/api/settings/cache-config/embeddingOptions.ts#EmbeddingProviderOption",
+   "title": "`EmbeddingProviderOption` is declared 2 times with the same 5 members",
+   "at": "src/app/(dashboard)/dashboard/settings/components/CacheSettingsTab.tsx:29",
+   "notes": [
+    "src/app/(dashboard)/dashboard/settings/components/CacheSettingsTab.tsx:29: a copy of EmbeddingProviderOption",
+    "src/app/api/settings/cache-config/embeddingOptions.ts:17: a copy of EmbeddingProviderOption"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/settings/components/ModelLockoutCard.tsx#ModelLockoutSettings <-> src/lib/resilience/modelLockoutSettings.ts#ModelLockoutSettings",
+   "title": "`ModelLockoutSettings` is declared 2 times with the same 6 members",
+   "at": "src/app/(dashboard)/dashboard/settings/components/ModelLockoutCard.tsx:12",
+   "notes": [
+    "src/app/(dashboard)/dashboard/settings/components/ModelLockoutCard.tsx:12: a copy of ModelLockoutSettings",
+    "src/lib/resilience/modelLockoutSettings.ts:3: a copy of ModelLockoutSettings"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/settings/components/pricingBundle.ts#PricingSource <-> src/lib/db/settings/pricing.ts#PricingSource",
+   "title": "`PricingSource` is declared 2 times with the same 4 members",
+   "at": "src/app/(dashboard)/dashboard/settings/components/pricingBundle.ts:3",
+   "notes": [
+    "src/app/(dashboard)/dashboard/settings/components/pricingBundle.ts:3: a copy of PricingSource",
+    "src/lib/db/settings/pricing.ts:15: a copy of PricingSource"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/settings/components/pricingBundle.ts#SyncStatus <-> src/lib/pricingSync.ts#SyncStatus",
+   "title": "`SyncStatus` is declared 2 times with the same 6 members",
+   "at": "src/app/(dashboard)/dashboard/settings/components/pricingBundle.ts:5",
+   "notes": [
+    "src/app/(dashboard)/dashboard/settings/components/pricingBundle.ts:5: a copy of SyncStatus",
+    "src/lib/pricingSync.ts:69: a copy of SyncStatus"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/settings/components/proxy/SubscriptionTab.tsx#SelectorLastSwitchEntry <-> src/lib/proxySubscription/subscriptionService.ts#SelectorLastSwitchEntry",
+   "title": "`SelectorLastSwitchEntry` is declared 2 times with the same 4 members",
+   "at": "src/app/(dashboard)/dashboard/settings/components/proxy/SubscriptionTab.tsx:26",
+   "notes": [
+    "src/app/(dashboard)/dashboard/settings/components/proxy/SubscriptionTab.tsx:26: a copy of SelectorLastSwitchEntry",
+    "src/lib/proxySubscription/subscriptionService.ts:69: a copy of SelectorLastSwitchEntry"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/settings/components/proxyRegistryTypes.ts#RelayRepairMode <-> src/lib/db/proxies/mappers.ts#RelayRepairMode",
+   "title": "`RelayRepairMode` is declared 2 times with the same 4 members",
+   "at": "src/app/(dashboard)/dashboard/settings/components/proxyRegistryTypes.ts:8",
+   "notes": [
+    "src/app/(dashboard)/dashboard/settings/components/proxyRegistryTypes.ts:8: a copy of RelayRepairMode",
+    "src/lib/db/proxies/mappers.ts:99: a copy of RelayRepairMode"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/settings/components/QuotaPreflightCard.tsx#QuotaPreflightSettings <-> src/lib/resilience/settings/types.ts#QuotaPreflightSettings",
+   "title": "`QuotaPreflightSettings` is declared 2 times with the same 4 members",
+   "at": "src/app/(dashboard)/dashboard/settings/components/QuotaPreflightCard.tsx:9",
+   "notes": [
+    "src/app/(dashboard)/dashboard/settings/components/QuotaPreflightCard.tsx:9: a copy of QuotaPreflightSettings",
+    "src/lib/resilience/settings/types.ts:186: a copy of QuotaPreflightSettings"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/settings/components/ResilienceTab.tsx#ComboCooldownWaitSettings <-> src/lib/resilience/settings/types.ts#ComboCooldownWaitSettings",
+   "title": "`ComboCooldownWaitSettings` is declared 2 times with the same 4 members",
+   "at": "src/app/(dashboard)/dashboard/settings/components/ResilienceTab.tsx:56",
+   "notes": [
+    "src/app/(dashboard)/dashboard/settings/components/ResilienceTab.tsx:56: a copy of ComboCooldownWaitSettings",
+    "src/lib/resilience/settings/types.ts:122: a copy of ComboCooldownWaitSettings"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/settings/components/ResilienceTab.tsx#ConnectionCooldownProfileSettings <-> src/lib/resilience/settings/types.ts#ConnectionCooldownProfileSettings",
+   "title": "`ConnectionCooldownProfileSettings` is declared 2 times with the same 4 members",
+   "at": "src/app/(dashboard)/dashboard/settings/components/ResilienceTab.tsx:35",
+   "notes": [
+    "src/app/(dashboard)/dashboard/settings/components/ResilienceTab.tsx:35: a copy of ConnectionCooldownProfileSettings",
+    "src/lib/resilience/settings/types.ts:60: a copy of ConnectionCooldownProfileSettings"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/settings/components/useBankedResetAutoApply.ts#BankedResetHistoryEntry <-> src/lib/usage/bankedResetAudit.ts#BankedResetHistoryEntry",
+   "title": "`BankedResetHistoryEntry` is declared 2 times with the same 9 members",
+   "at": "src/app/(dashboard)/dashboard/settings/components/useBankedResetAutoApply.ts:16",
+   "notes": [
+    "src/app/(dashboard)/dashboard/settings/components/useBankedResetAutoApply.ts:16: a copy of BankedResetHistoryEntry",
+    "src/lib/usage/bankedResetAudit.ts:309: a copy of BankedResetHistoryEntry"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/tokens/page.tsx#TokenLedgerEntry <-> src/lib/db/gamification.ts#TokenLedgerEntry",
+   "title": "`TokenLedgerEntry` is declared 2 times with the same 7 members",
+   "at": "src/app/(dashboard)/dashboard/tokens/page.tsx:23",
+   "notes": [
+    "src/app/(dashboard)/dashboard/tokens/page.tsx:23: a copy of TokenLedgerEntry",
+    "src/lib/db/gamification.ts:49: a copy of TokenLedgerEntry"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/usage/components/EvalsTab.tsx#EvalRunSummary <-> src/lib/db/evals.ts#EvalRunSummary",
+   "title": "`EvalRunSummary` is declared 2 times with the same 4 members",
+   "at": "src/app/(dashboard)/dashboard/usage/components/EvalsTab.tsx:98",
+   "notes": [
+    "src/app/(dashboard)/dashboard/usage/components/EvalsTab.tsx:98: a copy of EvalRunSummary",
+    "src/lib/db/evals.ts:49: a copy of EvalRunSummary"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/usage/components/EvalsTab.tsx#EvalTargetOption <-> src/lib/evals/runtime.ts#EvalTargetOption",
+   "title": "`EvalTargetOption` is declared 2 times with the same 5 members",
+   "at": "src/app/(dashboard)/dashboard/usage/components/EvalsTab.tsx:45",
+   "notes": [
+    "src/app/(dashboard)/dashboard/usage/components/EvalsTab.tsx:45: a copy of EvalTargetOption",
+    "src/lib/evals/runtime.ts:15: a copy of EvalTargetOption"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/(dashboard)/dashboard/webhooks/components/shared/IntegrationCard.tsx#WebhookKind <-> src/app/(dashboard)/dashboard/webhooks/components/WebhookCard.tsx#WebhookKind <-> src/lib/db/webhooks.ts#WebhookKind",
+   "title": "`WebhookKind` is declared 3 times with the same 4 members",
+   "at": "src/app/(dashboard)/dashboard/webhooks/components/shared/IntegrationCard.tsx:7",
+   "notes": [
+    "src/app/(dashboard)/dashboard/webhooks/components/shared/IntegrationCard.tsx:7: a copy of WebhookKind",
+    "src/app/(dashboard)/dashboard/webhooks/components/WebhookCard.tsx:10: a copy of WebhookKind",
+    "src/lib/db/webhooks.ts:9: a copy of WebhookKind"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/api/a2a/tasks/[id]/route.ts#MemoryHit <-> src/lib/a2a/taskExecution.ts#MemoryHit",
+   "title": "`MemoryHit` is declared 2 times with the same 4 members",
+   "at": "src/app/api/a2a/tasks/[id]/route.ts:27",
+   "notes": [
+    "src/app/api/a2a/tasks/[id]/route.ts:27: a copy of MemoryHit",
+    "src/lib/a2a/taskExecution.ts:33: a copy of MemoryHit"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/api/launch/launchRouteHelpers.ts#JsonValue <-> src/lib/db/launchSessions.ts#JsonValue",
+   "title": "`JsonValue` is declared 2 times with the same 6 members",
+   "at": "src/app/api/launch/launchRouteHelpers.ts:37",
+   "notes": [
+    "src/app/api/launch/launchRouteHelpers.ts:37: a copy of JsonValue",
+    "src/lib/db/launchSessions.ts:43: a copy of JsonValue"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/lib/db/providerPlans.ts#QuotaUnit <-> src/lib/db/quotaModelCaps.ts#QuotaUnit <-> src/lib/db/quotaPools.ts#QuotaUnit",
+   "title": "`QuotaUnit` is declared 3 times with the same 4 members",
+   "at": "src/lib/db/providerPlans.ts:18",
+   "notes": [
+    "src/lib/db/providerPlans.ts:18: a copy of QuotaUnit",
+    "src/lib/db/quotaModelCaps.ts:21: a copy of QuotaUnit",
+    "src/lib/db/quotaPools.ts:72: a copy of QuotaUnit"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/lib/db/usageAnalytics.ts#ProviderDailyUsageRow <-> src/shared/components/analytics/RequestCountTable.tsx#ProviderDailyUsageRow",
+   "title": "`ProviderDailyUsageRow` is declared 2 times with the same 6 members",
+   "at": "src/lib/db/usageAnalytics.ts:750",
+   "notes": [
+    "src/lib/db/usageAnalytics.ts:750: a copy of ProviderDailyUsageRow",
+    "src/shared/components/analytics/RequestCountTable.tsx:14: a copy of ProviderDailyUsageRow"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/lib/guardrails/agentGuard/classifier.ts#HeadersLike <-> src/lib/guardrails/agentGuard/enforcement.ts#HeadersLike <-> src/lib/guardrails/registry.ts#HeadersLike <-> src/lib/streamingCredentialTransform.ts#HeadersLike",
+   "title": "`HeadersLike` is declared 4 times with the same 4 members",
+   "at": "src/lib/guardrails/agentGuard/classifier.ts:41",
+   "notes": [
+    "src/lib/guardrails/agentGuard/classifier.ts:41: a copy of HeadersLike",
+    "src/lib/guardrails/agentGuard/enforcement.ts:19: a copy of HeadersLike",
+    "src/lib/guardrails/registry.ts:31: a copy of HeadersLike",
+    "src/lib/streamingCredentialTransform.ts:40: a copy of HeadersLike"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/lib/memory/store.ts#MemoryRow <-> src/lib/memory/summarization.ts#MemoryRow",
+   "title": "`MemoryRow` is declared 2 times with the same 12 members",
+   "at": "src/lib/memory/store.ts:22",
+   "notes": [
+    "src/lib/memory/store.ts:22: a copy of MemoryRow",
+    "src/lib/memory/summarization.ts:70: a copy of MemoryRow"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/lib/providers/xai/translators/claude.ts#XaiInputItem <-> src/lib/providers/xai/translators/openai-chat.ts#XaiInputItem",
+   "title": "`XaiInputItem` is declared 2 times with the same 8 members",
+   "at": "src/lib/providers/xai/translators/claude.ts:82",
+   "notes": [
+    "src/lib/providers/xai/translators/claude.ts:82: a copy of XaiInputItem",
+    "src/lib/providers/xai/translators/openai-chat.ts:72: a copy of XaiInputItem"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/lib/providers/xai/translators/gemini.ts#XaiUsage <-> src/lib/providers/xai/translators/openai-chat.ts#XaiUsage",
+   "title": "`XaiUsage` is declared 2 times with the same 5 members",
+   "at": "src/lib/providers/xai/translators/gemini.ts:158",
+   "notes": [
+    "src/lib/providers/xai/translators/gemini.ts:158: a copy of XaiUsage",
+    "src/lib/providers/xai/translators/openai-chat.ts:102: a copy of XaiUsage"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/lib/services/installers/bifrost.ts#SpawnArgs <-> src/lib/services/installers/cliproxy.ts#SpawnArgs <-> src/lib/services/installers/dario.ts#SpawnArgs <-> src/lib/services/installers/llmlingua.ts#SpawnArgs <-> src/lib/services/installers/mux.ts#SpawnArgs <-> src/lib/services/installers/ninerouter.ts#SpawnArgs <-> src/lib/services/installers/openwa.ts#SpawnArgs <-> src/lib/services/installers/singbox.ts#SpawnArgs",
+   "title": "`SpawnArgs` is declared 8 times with the same 4 members",
+   "at": "src/lib/services/installers/bifrost.ts:17",
+   "notes": [
+    "src/lib/services/installers/bifrost.ts:17: a copy of SpawnArgs",
+    "src/lib/services/installers/cliproxy.ts:54: a copy of SpawnArgs",
+    "src/lib/services/installers/dario.ts:37: a copy of SpawnArgs",
+    "src/lib/services/installers/llmlingua.ts:42: a copy of SpawnArgs",
+    "src/lib/services/installers/mux.ts:32: a copy of SpawnArgs",
+    "src/lib/services/installers/ninerouter.ts:16: a copy of SpawnArgs",
+    "src/lib/services/installers/openwa.ts:48: a copy of SpawnArgs",
+    "src/lib/services/installers/singbox.ts:67: a copy of SpawnArgs"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/lib/usage/comboForecast.ts#QuotaSnapshotView <-> src/lib/usage/comboHealth.ts#QuotaSnapshotView",
+   "title": "`QuotaSnapshotView` is declared 2 times with the same 4 members",
+   "at": "src/lib/usage/comboForecast.ts:36",
+   "notes": [
+    "src/lib/usage/comboForecast.ts:36: a copy of QuotaSnapshotView",
+    "src/lib/usage/comboHealth.ts:40: a copy of QuotaSnapshotView"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/lib/zed-oauth/keychain-reader.stub.ts#ZedCredential <-> src/lib/zed-oauth/keychain-reader.ts#ZedCredential",
+   "title": "`ZedCredential` is declared 2 times with the same 4 members",
+   "at": "src/lib/zed-oauth/keychain-reader.stub.ts:11",
+   "notes": [
+    "src/lib/zed-oauth/keychain-reader.stub.ts:11: a copy of ZedCredential",
+    "src/lib/zed-oauth/keychain-reader.ts:33: a copy of ZedCredential"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "field-leak",
    "key": "open-sse/handlers/fal/httpWebsocketReply.ts#FalHttpWebsocketReply.pending",
@@ -764,9 +1534,472 @@
    "status": "new"
   },
   {
+   "rule": "shared-state",
+   "key": "open-sse/services/combo/rrState.ts#rrCounters",
+   "title": "`rrCounters` is module state that 3 other files change",
+   "at": "open-sse/services/combo/rrState.ts:23",
+   "notes": [
+    "open-sse/services/combo/dispatchPrelude.ts:935: writes to rrCounters",
+    "open-sse/services/combo/quotaStrategies.ts:369: writes to rrCounters",
+    "open-sse/services/combo/roundRobinCombo.ts:393: writes to rrCounters"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/api-manager/ApiManagerPageClient.tsx#ApiManagerPageClient",
+   "title": "`ApiManagerPageClient` holds 18 pieces of state and 6 effects, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/api-manager/ApiManagerPageClient.tsx:110",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/api-manager/useKeyTemplateCreation.ts#useCreateDraftValues",
+   "title": "`useCreateDraftValues` holds 16 pieces of state and 0 effects, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/api-manager/useKeyTemplateCreation.ts:119",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/batch/page.tsx#BatchPage",
+   "title": "`BatchPage` holds 10 pieces of state and 7 effects, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/batch/page.tsx:33",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/cache/media/MediaPageClient.tsx#MediaPageClient",
+   "title": "`MediaPageClient` holds 16 pieces of state and 2 effects, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/cache/media/MediaPageClient.tsx:508",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/cli-code/components/ClaudeToolCard.tsx#ClaudeToolCard",
+   "title": "`ClaudeToolCard` holds 15 pieces of state and 1 effect, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/cli-code/components/ClaudeToolCard.tsx:63",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/cli-code/components/CodexToolCard.tsx#CodexToolCard",
+   "title": "`CodexToolCard` holds 25 pieces of state and 1 effect, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/cli-code/components/CodexToolCard.tsx:24",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/cli-code/components/DroidToolCard.tsx#DroidToolCard",
+   "title": "`DroidToolCard` holds 15 pieces of state and 1 effect, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/cli-code/components/DroidToolCard.tsx:23",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/cli-code/components/GrokBuildToolCard.tsx#GrokBuildToolCard",
+   "title": "`GrokBuildToolCard` holds 16 pieces of state and 1 effect, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/cli-code/components/GrokBuildToolCard.tsx:117",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/combos/page.tsx#ComboFormModal",
+   "title": "`ComboFormModal` holds 39 pieces of state and 6 effects, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/combos/page.tsx:2416",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/combos/page.tsx#CombosPageContent",
+   "title": "`CombosPageContent` holds 22 pieces of state and 1 effect, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/combos/page.tsx:1007",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/context/combos/CompressionCombosPageClient.tsx#NamedCombosManager",
+   "title": "`NamedCombosManager` holds 18 pieces of state and 1 effect, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/context/combos/CompressionCombosPageClient.tsx:56",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/conversations/page.tsx#ConversationsPageContent",
+   "title": "`ConversationsPageContent` holds 18 pieces of state and 12 effects, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/conversations/page.tsx:222",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/endpoint/ApiEndpointsTab.tsx#ApiEndpointsTab",
+   "title": "`ApiEndpointsTab` holds 18 pieces of state and 2 effects, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/endpoint/ApiEndpointsTab.tsx:65",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/endpoint/components/MCPDashboard.tsx#McpDashboardPage",
+   "title": "`McpDashboardPage` holds 14 pieces of state and 2 effects, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/endpoint/components/MCPDashboard.tsx:194",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/endpoint/EndpointPageClient.tsx#APIPageClient",
+   "title": "`APIPageClient` holds 42 pieces of state and 6 effects, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/endpoint/EndpointPageClient.tsx:155",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/HomePageClient.tsx#HomePageClient",
+   "title": "`HomePageClient` holds 16 pieces of state and 7 effects, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/HomePageClient.tsx:122",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/memory/components/QdrantConfigCard.tsx#QdrantConfigCard",
+   "title": "`QdrantConfigCard` holds 15 pieces of state and 3 effects, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/memory/components/QdrantConfigCard.tsx:32",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/memory/components/tabs/MemoriesTab.tsx#MemoriesTab",
+   "title": "`MemoriesTab` holds 21 pieces of state and 2 effects, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/memory/components/tabs/MemoriesTab.tsx:65",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/models/page.tsx#useCatalogPageState",
+   "title": "`useCatalogPageState` holds 20 pieces of state and 0 effects, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/models/page.tsx:87",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/omni-skills/OmniSkillsPageClient.tsx#OmniSkillsPageClient",
+   "title": "`OmniSkillsPageClient` holds 19 pieces of state and 1 effect, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/omni-skills/OmniSkillsPageClient.tsx:56",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/onboarding/page.tsx#OnboardingWizard",
+   "title": "`OnboardingWizard` holds 15 pieces of state and 1 effect, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/onboarding/page.tsx:42",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/playground/components/tabs/ApiTab.tsx#ApiTab",
+   "title": "`ApiTab` holds 17 pieces of state and 2 effects, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/playground/components/tabs/ApiTab.tsx:171",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/providers/[id]/components/CustomModelsSection.tsx#CustomModelsSection",
+   "title": "`CustomModelsSection` holds 22 pieces of state and 1 effect, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/providers/[id]/components/CustomModelsSection.tsx:119",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/providers/[id]/components/modals/EditConnectionModal.tsx#EditConnectionModal",
+   "title": "`EditConnectionModal` holds 16 pieces of state and 0 effects, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/providers/[id]/components/modals/EditConnectionModal.tsx:131",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/providers/[id]/components/modals/ImportCodexAuthModal.tsx#ImportCodexAuthModal",
+   "title": "`ImportCodexAuthModal` holds 19 pieces of state and 0 effects, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/providers/[id]/components/modals/ImportCodexAuthModal.tsx:105",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/providers/[id]/hooks/useProviderConnections.ts#useProviderConnections",
+   "title": "`useProviderConnections` holds 21 pieces of state and 4 effects, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/providers/[id]/hooks/useProviderConnections.ts:296",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/providers/[id]/ProviderDetailPageClient.tsx#ProviderDetailPageClient",
+   "title": "`ProviderDetailPageClient` holds 20 pieces of state and 3 effects, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/providers/[id]/ProviderDetailPageClient.tsx:86",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/providers/page.tsx#ProvidersPageContent",
+   "title": "`ProvidersPageContent` holds 23 pieces of state and 3 effects, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/providers/page.tsx:229",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/radar/page.tsx#RadarPage",
+   "title": "`RadarPage` holds 17 pieces of state and 2 effects, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/radar/page.tsx:84",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/settings/components/CacheSettingsTab.tsx#CacheSettingsTab",
+   "title": "`CacheSettingsTab` holds 27 pieces of state and 1 effect, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/settings/components/CacheSettingsTab.tsx:61",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/settings/components/FeatureFlagsGrid.tsx#FeatureFlagsGrid",
+   "title": "`FeatureFlagsGrid` holds 14 pieces of state and 4 effects, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/settings/components/FeatureFlagsGrid.tsx:73",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/settings/components/MemorySkillsTab.tsx#MemorySkillsTab",
+   "title": "`MemorySkillsTab` holds 23 pieces of state and 1 effect, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/settings/components/MemorySkillsTab.tsx:42",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/settings/components/PricingTab.tsx#PricingTab",
+   "title": "`PricingTab` holds 22 pieces of state and 1 effect, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/settings/components/PricingTab.tsx:69",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/settings/components/proxy/FreePoolTab.tsx#FreePoolTab",
+   "title": "`FreePoolTab` holds 14 pieces of state and 2 effects, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/settings/components/proxy/FreePoolTab.tsx:26",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/settings/components/ProxyRegistryManager.tsx#ProxyRegistryManager",
+   "title": "`ProxyRegistryManager` holds 37 pieces of state and 2 effects, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/settings/components/ProxyRegistryManager.tsx:65",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/settings/components/SystemStorageTab.tsx#SystemStorageTab",
+   "title": "`SystemStorageTab` holds 40 pieces of state and 1 effect, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/settings/components/SystemStorageTab.tsx:50",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/tokens/page.tsx#TokensPage",
+   "title": "`TokensPage` holds 22 pieces of state and 1 effect, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/tokens/page.tsx:53",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/translator/components/advanced/RawJsonPanel.tsx#RawJsonPanel",
+   "title": "`RawJsonPanel` holds 13 pieces of state and 3 effects, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/translator/components/advanced/RawJsonPanel.tsx:46",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/usage/components/EvalsTab.tsx#EvalsTab",
+   "title": "`EvalsTab` holds 23 pieces of state and 1 effect, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/usage/components/EvalsTab.tsx:456",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/index.tsx#ProviderLimits",
+   "title": "`ProviderLimits` holds 20 pieces of state and 5 effects, more than 15 together",
+   "at": "src/app/(dashboard)/dashboard/usage/components/ProviderLimits/index.tsx:232",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/shared/components/ConsoleLogViewer.tsx#ConsoleLogViewer",
+   "title": "`ConsoleLogViewer` holds 13 pieces of state and 3 effects, more than 15 together",
+   "at": "src/shared/components/ConsoleLogViewer.tsx:320",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/shared/components/ModelSelectModal.tsx#ModelSelectModal",
+   "title": "`ModelSelectModal` holds 13 pieces of state and 5 effects, more than 15 together",
+   "at": "src/shared/components/ModelSelectModal.tsx:117",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/shared/components/NoAuthAccountCard.tsx#NoAuthAccountCard",
+   "title": "`NoAuthAccountCard` holds 19 pieces of state and 3 effects, more than 15 together",
+   "at": "src/shared/components/NoAuthAccountCard.tsx:258",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/shared/components/OAuthModal.tsx#LegacyOAuthModal",
+   "title": "`LegacyOAuthModal` holds 19 pieces of state and 7 effects, more than 15 together",
+   "at": "src/shared/components/OAuthModal.tsx:202",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/shared/components/ProxyConfigModal.tsx#ProxyConfigModal",
+   "title": "`ProxyConfigModal` holds 18 pieces of state and 1 effect, more than 15 together",
+   "at": "src/shared/components/ProxyConfigModal.tsx:124",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/shared/components/ProxyLogger.tsx#ProxyLogger",
+   "title": "`ProxyLogger` holds 13 pieces of state and 3 effects, more than 15 together",
+   "at": "src/shared/components/ProxyLogger.tsx:85",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/shared/components/ReasoningRoutingRules.tsx#ReasoningRoutingRules",
+   "title": "`ReasoningRoutingRules` holds 24 pieces of state and 4 effects, more than 15 together",
+   "at": "src/shared/components/ReasoningRoutingRules.tsx:99",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/shared/components/RequestLoggerV2.tsx#RequestLoggerV2",
+   "title": "`RequestLoggerV2` holds 27 pieces of state and 16 effects, more than 15 together",
+   "at": "src/shared/components/RequestLoggerV2.tsx:133",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/shared/components/RequestTimeline.tsx#RequestTimeline",
+   "title": "`RequestTimeline` holds 19 pieces of state and 5 effects, more than 15 together",
+   "at": "src/shared/components/RequestTimeline.tsx:49",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/shared/components/Sidebar.tsx#Sidebar",
+   "title": "`Sidebar` holds 24 pieces of state and 2 effects, more than 15 together",
+   "at": "src/shared/components/Sidebar.tsx:137",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
    "rule": "wide-directory",
    "key": "bin/cli/commands",
-   "title": "`bin/cli/commands/` is wide: it holds 97 files and directories, more than 40",
+   "title": "`bin/cli/commands/` is wide: it holds 96 files and directories, more than 40",
    "at": "bin/cli/commands/a2a.mjs",
    "notes": [],
    "body": [],

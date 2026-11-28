@@ -5,11 +5,107 @@
  "created": "2025-10-21",
  "pushed": "2026-11-26",
  "desc": "Paradev is an open-source Codex App and Conductor alternative. Orchestrate an army coding agents in parallel with your own subscriptions.",
- "measuredAt": "2026-11-27T12:15:56.565Z",
+ "measuredAt": "2026-11-28T12:48:08.144Z",
  "commit": "09ce262b1cfb23a8db79f097bc8a9a2e5c7a0407",
- "seconds": 19.5,
- "files": 11135,
+ "seconds": 16.5,
+ "files": 11125,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "apps/desktop/src/main/lib/browser/browser-manager.ts#BrowserOpenRequest <-> apps/desktop/src/renderer/routes/_authenticated/components/GlobalBrowserLifecycle/hooks/useBrowserOpenRequests/useBrowserOpenRequests.ts#BrowserOpenRequest",
+   "title": "`BrowserOpenRequest` is declared 2 times with the same 6 members",
+   "at": "apps/desktop/src/main/lib/browser/browser-manager.ts:75",
+   "notes": [
+    "apps/desktop/src/main/lib/browser/browser-manager.ts:75: a copy of BrowserOpenRequest",
+    "apps/desktop/src/renderer/routes/_authenticated/components/GlobalBrowserLifecycle/hooks/useBrowserOpenRequests/useBrowserOpenRequests.ts:11: a copy of BrowserOpenRequest"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/desktop/src/main/lib/resource-metrics/index.ts#HostMetrics <-> apps/desktop/src/renderer/routes/_authenticated/_dashboard/components/TopBar/components/ResourceConsumption/types.ts#HostMetrics",
+   "title": "`HostMetrics` is declared 2 times with the same 6 members",
+   "at": "apps/desktop/src/main/lib/resource-metrics/index.ts:47",
+   "notes": [
+    "apps/desktop/src/main/lib/resource-metrics/index.ts:47: a copy of HostMetrics",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/components/TopBar/components/ResourceConsumption/types.ts:31: a copy of HostMetrics"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/desktop/src/main/lib/resource-metrics/index.ts#ResourceMetricsSnapshot <-> apps/desktop/src/renderer/routes/_authenticated/_dashboard/components/TopBar/components/ResourceConsumption/types.ts#ResourceMetricsSnapshot",
+   "title": "`ResourceMetricsSnapshot` is declared 2 times with the same 6 members",
+   "at": "apps/desktop/src/main/lib/resource-metrics/index.ts:56",
+   "notes": [
+    "apps/desktop/src/main/lib/resource-metrics/index.ts:56: a copy of ResourceMetricsSnapshot",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/components/TopBar/components/ResourceConsumption/types.ts:40: a copy of ResourceMetricsSnapshot"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/desktop/src/renderer/lib/pierreTree/pierreGitStatus.ts#FileStatus <-> apps/desktop/src/renderer/routes/_authenticated/_dashboard/components/StatusIndicator/StatusIndicator.tsx#FileStatus",
+   "title": "`FileStatus` is declared 2 times with the same 7 members",
+   "at": "apps/desktop/src/renderer/lib/pierreTree/pierreGitStatus.ts:6",
+   "notes": [
+    "apps/desktop/src/renderer/lib/pierreTree/pierreGitStatus.ts:6: a copy of FileStatus",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/components/StatusIndicator/StatusIndicator.tsx:10: a copy of FileStatus"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/channels/$channelId/utils/remarkEditedMark/remarkEditedMark.ts#MdNode <-> apps/desktop/src/renderer/routes/_authenticated/_dashboard/channels/$channelId/utils/remarkMentions/remarkMentions.ts#MdNode",
+   "title": "`MdNode` is declared 2 times with the same 4 members",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/channels/$channelId/utils/remarkEditedMark/remarkEditedMark.ts:4",
+   "notes": [
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/channels/$channelId/utils/remarkEditedMark/remarkEditedMark.ts:4: a copy of MdNode",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/channels/$channelId/utils/remarkMentions/remarkMentions.ts:5: a copy of MdNode"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/components/ProjectCommand/ProjectCommand.tsx#ProjectOption <-> apps/desktop/src/renderer/routes/_authenticated/_dashboard/components/ProjectPicker/ProjectPicker.tsx#ProjectOption",
+   "title": "`ProjectOption` is declared 2 times with the same 4 members",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/components/ProjectCommand/ProjectCommand.tsx:16",
+   "notes": [
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/components/ProjectCommand/ProjectCommand.tsx:16: a copy of ProjectOption",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/components/ProjectPicker/ProjectPicker.tsx:9: a copy of ProjectOption"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/pull-requests/components/PullRequestCodeTab/components/PullRequestCommentThread/PullRequestCommentThread.tsx#Comment <-> apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/DiffPane/components/CommentThread/CommentThread.tsx#Comment",
+   "title": "`Comment` is declared 2 times with the same 5 members",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/pull-requests/components/PullRequestCodeTab/components/PullRequestCommentThread/PullRequestCommentThread.tsx:25",
+   "notes": [
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/pull-requests/components/PullRequestCodeTab/components/PullRequestCommentThread/PullRequestCommentThread.tsx:25: a copy of Comment",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/DiffPane/components/CommentThread/CommentThread.tsx:27: a copy of Comment"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/mobile/modules/voice/src/VoiceAudio.android.ts#VoiceAudioNativeModule <-> apps/mobile/modules/voice/src/VoiceAudio.ios.ts#VoiceAudioNativeModule",
+   "title": "`VoiceAudioNativeModule` is declared 2 times with the same 6 members",
+   "at": "apps/mobile/modules/voice/src/VoiceAudio.android.ts:9",
+   "notes": [
+    "apps/mobile/modules/voice/src/VoiceAudio.android.ts:9: a copy of VoiceAudioNativeModule",
+    "apps/mobile/modules/voice/src/VoiceAudio.ios.ts:9: a copy of VoiceAudioNativeModule"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "import-cycle",
    "key": "apps/desktop/src/lib/trpc/routers/auto-update/index.ts <-> apps/desktop/src/lib/trpc/routers/index.ts <-> apps/desktop/src/lib/trpc/routers/settings/index.ts <-> apps/desktop/src/main/index.ts <-> apps/desktop/src/main/lib/auto-updater.ts <-> apps/desktop/src/main/lib/language.ts <-> apps/desktop/src/main/lib/menu.ts <-> apps/desktop/src/main/lib/quit-completely.ts <-> apps/desktop/src/main/lib/tray/index.ts <-> apps/desktop/src/main/windows/main.ts",
@@ -80,7 +176,9 @@
     "packages/trpc/src/router/plugins/connections.ts imports packages/trpc/src/lib/organization-plugins/index.ts"
    ],
    "body": [
-    "in the cycle: packages/trpc/src/lib/organization-plugins/bundles.ts, packages/trpc/src/lib/organization-plugins/index.ts, packages/trpc/src/lib/organization-plugins/rules.ts, packages/trpc/src/lib/organization-plugins/sync.ts, packages/trpc/src/router/plugins/connections.ts, packages/trpc/src/router/plugins/proxy/resolve-target.ts"
+    "in the cycle: packages/trpc/src/lib/organization-plugins/bundles.ts, packages/trpc/src/lib/organization-plugins/index.ts, packages/trpc/src/lib/organization-plugins/rules.ts, packages/trpc/src/lib/organization-plugins/sync.ts, packages/trpc/src/router/plugins/connections.ts, packages/trpc/src/router/plugins/proxy/resolve-target.ts",
+    "closes only through a barrel, the cheap fix:",
+    "  packages/trpc/src/router/plugins/connections.ts imports packages/trpc/src/lib/organization-plugins/index.ts: import packages/trpc/src/lib/organization-plugins/access.ts directly"
    ],
    "status": "new"
   },
@@ -913,6 +1011,51 @@
    "body": [
     "Workspaces (packages/sdk/src/resources/workspaces.ts) ◀━━▶ Superset (packages/sdk/src/client.ts)"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/channels/$channelId/components/ChannelScreen/ChannelScreen.tsx#ChannelScreen",
+   "title": "`ChannelScreen` holds 11 pieces of state and 7 effects, more than 15 together",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/channels/$channelId/components/ChannelScreen/ChannelScreen.tsx:60",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/marketing/src/app/[lang]/fight/components/FightArena/FightArena.tsx#FightArena",
+   "title": "`FightArena` holds 10 pieces of state and 8 effects, more than 15 together",
+   "at": "apps/marketing/src/app/[lang]/fight/components/FightArena/FightArena.tsx:41",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/marketing/src/app/[lang]/leaderboard/components/LeaderboardBoard/LeaderboardBoard.tsx#LeaderboardBoard",
+   "title": "`LeaderboardBoard` holds 16 pieces of state and 6 effects, more than 15 together",
+   "at": "apps/marketing/src/app/[lang]/leaderboard/components/LeaderboardBoard/LeaderboardBoard.tsx:39",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/mobile/screens/(authenticated)/workspace/[id]/WorkspaceScreen/WorkspaceScreen.tsx#WorkspaceScreen",
+   "title": "`WorkspaceScreen` holds 11 pieces of state and 18 effects, more than 15 together",
+   "at": "apps/mobile/screens/(authenticated)/workspace/[id]/WorkspaceScreen/WorkspaceScreen.tsx:161",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/chat-ui/src/components/PromptInput/components/ComposerBody/ComposerBody.tsx#ComposerBody",
+   "title": "`ComposerBody` holds 14 pieces of state and 14 effects, more than 15 together",
+   "at": "packages/chat-ui/src/components/PromptInput/components/ComposerBody/ComposerBody.tsx:248",
+   "notes": [],
+   "body": [],
    "status": "new"
   },
   {

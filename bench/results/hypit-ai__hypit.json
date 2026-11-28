@@ -5,11 +5,23 @@
  "created": "2026-07-29",
  "pushed": "2026-11-25",
  "desc": "Clone any viral video with AI agents. Not just a script, the whole workflow: swap the face, the words, the B-roll, ship 100 variants in one ",
- "measuredAt": "2026-11-27T12:07:06.466Z",
+ "measuredAt": "2026-11-28T12:41:09.923Z",
  "commit": "e4abc8b246e72600fc186d881fa831074e1060f5",
- "seconds": 3.5,
+ "seconds": 2.8,
  "files": 731,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "packages/cli/src/output.ts#CliDiagnostic <-> packages/cli/src/runtime-port.ts#CliDiagnostic",
+   "title": "`CliDiagnostic` is declared 2 times with the same 4 members",
+   "at": "packages/cli/src/output.ts:35",
+   "notes": [
+    "packages/cli/src/output.ts:35: a copy of CliDiagnostic",
+    "packages/cli/src/runtime-port.ts:23: a copy of CliDiagnostic"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "import-cycle",
    "key": "packages/elevenlabs-speech/src/index.ts <-> packages/elevenlabs-speech/src/surface.ts",

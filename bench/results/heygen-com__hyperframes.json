@@ -5,11 +5,49 @@
  "created": "2026-03-10",
  "pushed": "2026-11-26",
  "desc": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTM",
- "measuredAt": "2026-11-27T12:01:05.252Z",
+ "measuredAt": "2026-11-28T12:36:11.557Z",
  "commit": "a3c190dffe2a7361fcbebfe3ad6e75fc182b2c14",
- "seconds": 17.5,
- "files": 2573,
+ "seconds": 16.3,
+ "files": 2550,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "packages/parsers/src/gsapParser.ts#SplitAnimationsOptions <-> packages/parsers/src/gsapSerialize.ts#SplitAnimationsOptions",
+   "title": "`SplitAnimationsOptions` is declared 2 times with the same 5 members",
+   "at": "packages/parsers/src/gsapParser.ts:1901",
+   "notes": [
+    "packages/parsers/src/gsapParser.ts:1901: a copy of SplitAnimationsOptions",
+    "packages/parsers/src/gsapSerialize.ts:236: a copy of SplitAnimationsOptions"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/studio/src/components/editor/DomEditCropHandles.tsx#Rect <-> packages/studio/src/components/editor/snapEngine.ts#Rect <-> packages/studio/src/components/editor/useMotionPathData.ts#Rect <-> packages/studio/src/utils/marqueeGeometry.ts#Rect",
+   "title": "`Rect` is declared 4 times with the same 4 members",
+   "at": "packages/studio/src/components/editor/DomEditCropHandles.tsx:69",
+   "notes": [
+    "packages/studio/src/components/editor/DomEditCropHandles.tsx:69: a copy of Rect",
+    "packages/studio/src/components/editor/snapEngine.ts:78: a copy of Rect",
+    "packages/studio/src/components/editor/useMotionPathData.ts:17: a copy of Rect",
+    "packages/studio/src/utils/marqueeGeometry.ts:1: a copy of Rect"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/studio/src/hooks/useGroupCommits.ts#PatchTarget <-> packages/studio/src/utils/sourcePatcher.ts#PatchTarget",
+   "title": "`PatchTarget` is declared 2 times with the same 4 members",
+   "at": "packages/studio/src/hooks/useGroupCommits.ts:29",
+   "notes": [
+    "packages/studio/src/hooks/useGroupCommits.ts:29: a copy of PatchTarget",
+    "packages/studio/src/utils/sourcePatcher.ts:126: a copy of PatchTarget"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "import-cycle",
    "key": "packages/producer/src/services/render/stages/captureStage.ts <-> packages/producer/src/services/render/stages/extractVideosStage.ts <-> packages/producer/src/services/renderOrchestrator.ts",
@@ -523,6 +561,15 @@
    "status": "new"
   },
   {
+   "rule": "wide-component",
+   "key": "packages/studio/src/player/components/Player.tsx#Player",
+   "title": "`Player` holds 10 pieces of state and 8 effects, more than 15 together",
+   "at": "packages/studio/src/player/components/Player.tsx:118",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
    "rule": "wide-directory",
    "key": "packages/cli/src/capture",
    "title": "`packages/cli/src/capture/` is wide: it holds 47 files and directories, more than 40",
@@ -570,7 +617,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/engine/src/services",
-   "title": "`packages/engine/src/services/` is wide: it holds 57 files and directories, more than 40",
+   "title": "`packages/engine/src/services/` is wide: it holds 56 files and directories, more than 40",
    "at": "packages/engine/src/services/aacEncode.ts",
    "notes": [],
    "body": [],
@@ -579,7 +626,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/parsers/src",
-   "title": "`packages/parsers/src/` is wide: it holds 53 files and directories, more than 40",
+   "title": "`packages/parsers/src/` is wide: it holds 52 files and directories, more than 40",
    "at": "packages/parsers/src/assetPaths.ts",
    "notes": [],
    "body": [],
@@ -624,7 +671,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/studio/src/hooks",
-   "title": "`packages/studio/src/hooks/` is wide: it holds 197 files and directories, more than 40",
+   "title": "`packages/studio/src/hooks/` is wide: it holds 195 files and directories, more than 40",
    "at": "packages/studio/src/hooks/appHotkeysDispatch.ts",
    "notes": [],
    "body": [],

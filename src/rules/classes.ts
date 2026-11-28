@@ -90,6 +90,33 @@ function forwardRefs(model: Model): Finding[] {
   return out;
 }
 
+function sharedStates(model: Model, config: Config): Finding[] {
+  const min = limit(config, sharedState, 'minWriters');
+  const out: Finding[] = [];
+  for (const [key, state] of model.states) {
+    if (state.writers.size < min) continue;
+    const writers = [...state.writers].sort((a, b) => a[0].localeCompare(b[0]));
+    out.push({
+      rule: 'shared-state',
+      key,
+      title: `\`${state.name}\` is module state that ${plural(writers.length, 'other file changes', 'other files change')}`,
+      at: `${state.file}:${state.line}`,
+      notes: writers.slice(0, 8).map(([file, line]) => `${file}:${line}: writes to ${state.name}`),
+      body: writers.length > 8 ? [`and ${writers.length - 8} more writers`] : [],
+    });
+  }
+  return out;
+}
+
+const sharedState: Rule = {
+  id: 'shared-state',
+  scope: 'TypeScript',
+  summary: 'A module-level object, array, Map or Set is changed from {minWriters} or more other files: a property is assigned, or the collection is mutated (push, set, delete). The module that declares the state no longer controls it.',
+  fix: 'Keep the variable private to its module and export functions that say what the callers want to do with it.',
+  options: { minWriters: 2 },
+  run: sharedStates,
+};
+
 const fieldLeak: Rule = {
   id: 'field-leak',
   scope: 'TypeScript',
@@ -117,6 +144,7 @@ export const classRules: Rule[] = [
     run: tangles,
   },
   fieldLeak,
+  sharedState,
   wideInjection,
   {
     id: 'forward-ref',

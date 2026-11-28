@@ -5,9 +5,9 @@
  "created": "2022-07-30",
  "pushed": "2026-11-26",
  "desc": "🆙 Upscayl - #1 Free and Open Source AI Image Upscaler for Linux, MacOS and Windows.",
- "measuredAt": "2026-11-27T12:04:27.673Z",
+ "measuredAt": "2026-11-28T12:38:58.011Z",
  "commit": "a00d55fee90e0f9435d5eaa86e76700df8199af8",
- "seconds": 0.8,
+ "seconds": 0.6,
  "files": 108,
  "findings": [
   {
@@ -22,6 +22,18 @@
    "body": [
     "in the cycle: electron/main-window.ts, electron/utils/config-variables.ts, electron/utils/logit.ts"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "electron/utils/config-variables.ts#childProcesses",
+   "title": "`childProcesses` is module state that 2 other files change",
+   "at": "electron/utils/config-variables.ts:47",
+   "notes": [
+    "electron/commands/batch-upscayl.ts:68: writes to childProcesses",
+    "electron/commands/double-upscayl.ts:81: writes to childProcesses"
+   ],
+   "body": [],
    "status": "new"
   }
  ]

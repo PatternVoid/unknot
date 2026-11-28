@@ -5,11 +5,59 @@
  "created": "2026-01-29",
  "pushed": "2026-11-20",
  "desc": "短剧、漫剧制作工具 Toonflow：开源 AI 视频创作平台，集成剧本创作、智能分镜、角色与场景资产管理、图像生成和视频生成。融合无限画布、AI Agent 与可视化工作流，支持本地部署、自选模型、跨平台客户端、MCP 与插件扩展。Open-source AI short dr",
- "measuredAt": "2026-11-27T12:12:43.853Z",
+ "measuredAt": "2026-11-28T12:45:43.906Z",
  "commit": "eecf51547af47eb504822186bd3f2dee369125ff",
- "seconds": 17.8,
+ "seconds": 14.4,
  "files": 2031,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "apps/web/src/pages/workspace/panels/canvas/components/assetBrowser.vue#AssetEntry <-> apps/web/src/pages/workspace/panels/canvas/components/assetLibrary.vue#AssetEntry",
+   "title": "`AssetEntry` is declared 2 times with the same 5 members",
+   "at": "apps/web/src/pages/workspace/panels/canvas/components/assetBrowser.vue:99",
+   "notes": [
+    "apps/web/src/pages/workspace/panels/canvas/components/assetBrowser.vue:99: a copy of AssetEntry",
+    "apps/web/src/pages/workspace/panels/canvas/components/assetLibrary.vue:115: a copy of AssetEntry"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/nodes/trumanMap/src/masterArchitecture/buildingInterior.ts#RoofFrame <-> packages/nodes/trumanMap/src/masterArchitecture/chineseWallDressing.ts#RoofFrame",
+   "title": "`RoofFrame` is declared 2 times with the same 6 members",
+   "at": "packages/nodes/trumanMap/src/masterArchitecture/buildingInterior.ts:13",
+   "notes": [
+    "packages/nodes/trumanMap/src/masterArchitecture/buildingInterior.ts:13: a copy of RoofFrame",
+    "packages/nodes/trumanMap/src/masterArchitecture/chineseWallDressing.ts:71: a copy of RoofFrame"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/nodes/trumanMap/src/masterArchitecture/chineseArchKit.ts#Hole <-> packages/nodes/trumanMap/src/masterArchitecture/chineseWallDressing.ts#Hole",
+   "title": "`Hole` is declared 2 times with the same 4 members",
+   "at": "packages/nodes/trumanMap/src/masterArchitecture/chineseArchKit.ts:41",
+   "notes": [
+    "packages/nodes/trumanMap/src/masterArchitecture/chineseArchKit.ts:41: a copy of Hole",
+    "packages/nodes/trumanMap/src/masterArchitecture/chineseWallDressing.ts:9: a copy of Hole"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/nodes/trumanMap/src/stageDirector.ts#ProgramRow <-> packages/nodes/trumanMap/src/stageShots.ts#ProgramRow",
+   "title": "`ProgramRow` is declared 2 times with the same 8 members",
+   "at": "packages/nodes/trumanMap/src/stageDirector.ts:251",
+   "notes": [
+    "packages/nodes/trumanMap/src/stageDirector.ts:251: a copy of ProgramRow",
+    "packages/nodes/trumanMap/src/stageShots.ts:23: a copy of ProgramRow"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "field-leak",
    "key": "packages/nodes/trumanMap/src/masterArchitecture/guFengKit.ts#GB.up",
@@ -147,6 +195,66 @@
    "body": [
     "layers, lowest first: packages/nodes/trumanMap/src/masterObjects ◀ packages/nodes/trumanMap/src/masterTransport ◀ packages/nodes/trumanMap/src/masterArchitecture"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "apps/web/src/stores/multiTenant.ts#currentUser",
+   "title": "`currentUser` is module state that 2 other files change",
+   "at": "apps/web/src/stores/multiTenant.ts:4",
+   "notes": [
+    "apps/web/src/bootstrap/multiTenant.ts:15: writes to currentUser",
+    "apps/web/src/pages/multiTenant/index.vue:33: writes to currentUser"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "packages/nodes/trumanMap/src/masterArchitecture/shellRegistry.ts#bodyHoles",
+   "title": "`bodyHoles` is module state that 2 other files change",
+   "at": "packages/nodes/trumanMap/src/masterArchitecture/shellRegistry.ts:6",
+   "notes": [
+    "packages/nodes/trumanMap/src/masterArchitecture/architectureDetails.ts:86: writes to bodyHoles",
+    "packages/nodes/trumanMap/src/masterArchitecture/legacyBuildings.ts:171: writes to bodyHoles"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "packages/nodes/trumanMap/src/modelGeometry.ts#modelPartBatches",
+   "title": "`modelPartBatches` is module state that 2 other files change",
+   "at": "packages/nodes/trumanMap/src/modelGeometry.ts:138",
+   "notes": [
+    "packages/nodes/trumanMap/src/performanceRehearsal.ts:52: writes to modelPartBatches",
+    "packages/nodes/trumanMap/src/sceneViewport.ts:2931: writes to modelPartBatches"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "packages/nodes/trumanMap/src/roofRegistry.ts#pitchedRoofs",
+   "title": "`pitchedRoofs` is module state that 2 other files change",
+   "at": "packages/nodes/trumanMap/src/roofRegistry.ts:9",
+   "notes": [
+    "packages/nodes/trumanMap/src/assetModelParts.ts:39: writes to pitchedRoofs",
+    "packages/nodes/trumanMap/src/masterArchitecture/legacyBuildings.ts:35: writes to pitchedRoofs"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "packages/nodes/trumanMap/src/roofRegistry.ts#wallSpecs",
+   "title": "`wallSpecs` is module state that 2 other files change",
+   "at": "packages/nodes/trumanMap/src/roofRegistry.ts:17",
+   "notes": [
+    "packages/nodes/trumanMap/src/masterArchitecture/periodPublicSpaceBatchOne.ts:35: writes to wallSpecs",
+    "packages/nodes/trumanMap/src/masterArchitecture/periodResidenceSpaceBatchOne.ts:31: writes to wallSpecs"
+   ],
+   "body": [],
    "status": "new"
   },
   {

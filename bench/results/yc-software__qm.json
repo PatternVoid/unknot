@@ -5,11 +5,23 @@
  "created": "2026-07-29",
  "pushed": "2026-11-26",
  "desc": "Multiplayer agent harness for teams",
- "measuredAt": "2026-11-27T12:16:21.313Z",
+ "measuredAt": "2026-11-28T12:48:40.123Z",
  "commit": "739165cb975d454452d2e820a82d52d601a97d3e",
- "seconds": 9.1,
+ "seconds": 6.8,
  "files": 1146,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "src/api/routes/voice.ts#Caller <-> src/voice/voice.ts#Caller",
+   "title": "`Caller` is declared 2 times with the same 4 members",
+   "at": "src/api/routes/voice.ts:66",
+   "notes": [
+    "src/api/routes/voice.ts:66: a copy of Caller",
+    "src/voice/voice.ts:49: a copy of Caller"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "field-leak",
    "key": "plugins/web-ui/src/admin/governance-state.ts#GovernanceState.allowEditor",
@@ -537,6 +549,52 @@
    "body": [
     "layers, lowest first: src/util ◀ src/memory/strategies ◀ src/policy ◀ src/tenants ◀ src/audit ◀ src/persistence ◀ src/environments ◀ src/notifications ◀ src/directory ◀ src/acl ◀ src/auth ◀ src/projects ◀ src/reach ◀ src/wake ◀ src/sessions ◀ src/search ◀ src/resolution ◀ src/teams ◀ src/credentials ◀ src/model ◀ src/decisions ◀ src/ratelimit ◀ src/sandbox ◀ src/processes ◀ src/core ◀ src/files ◀ src/playgrounds ◀ src/runs ◀ src/delivery ◀ src/security ◀ src/surfaces ◀ src/slack ◀ src/connectors ◀ src/loops/sources ◀ src/mcp ◀ src/surface-cache ◀ src/surfaces/slack ◀ src/deploy ◀ src/triggers ◀ src/webhooks ◀ src/cron ◀ src/monitors ◀ src/memory ◀ src/agent ◀ src/swarms ◀ src/skills ◀ src/deployment ◀ src/admin ◀ src/core/orchestrator ◀ src/identity ◀ src/loops ◀ src/personas ◀ src/tools ◀ src/api ◀ src/agent/agent-tools ◀ src/surfaces/generic-chat ◀ src/suggestions ◀ src/api/routes"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "plugins/web-ui/src/contexts.ts#contextsState",
+   "title": "`contextsState` is module state that 6 other files change",
+   "at": "plugins/web-ui/src/contexts.ts:79",
+   "notes": [
+    "plugins/web-ui/src/apps-page.ts:902: writes to contextsState",
+    "plugins/web-ui/src/chat.ts:1956: writes to contextsState",
+    "plugins/web-ui/src/crons.ts:209: writes to contextsState",
+    "plugins/web-ui/src/files.ts:498: writes to contextsState",
+    "plugins/web-ui/src/shell.ts:1338: writes to contextsState",
+    "plugins/web-ui/src/split.ts:919: writes to contextsState"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "plugins/web-ui/src/sessions.ts#sessionsState",
+   "title": "`sessionsState` is module state that 6 other files change",
+   "at": "plugins/web-ui/src/sessions.ts:132",
+   "notes": [
+    "plugins/web-ui/src/chat.ts:613: writes to sessionsState",
+    "plugins/web-ui/src/conversations.ts:130: writes to sessionsState",
+    "plugins/web-ui/src/main.ts:35: writes to sessionsState",
+    "plugins/web-ui/src/open-message.ts:21: writes to sessionsState",
+    "plugins/web-ui/src/shell.ts:840: writes to sessionsState",
+    "plugins/web-ui/src/split.ts:413: writes to sessionsState"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "plugins/web-ui/src/shell-state.ts#appState",
+   "title": "`appState` is module state that 4 other files change",
+   "at": "plugins/web-ui/src/shell-state.ts:50",
+   "notes": [
+    "plugins/web-ui/src/app-share-embed.ts:20: writes to appState",
+    "plugins/web-ui/src/chat.ts:566: writes to appState",
+    "plugins/web-ui/src/sessions.ts:2194: writes to appState",
+    "plugins/web-ui/src/shell.ts:319: writes to appState"
+   ],
+   "body": [],
    "status": "new"
   },
   {

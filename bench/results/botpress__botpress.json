@@ -5,11 +5,35 @@
  "created": "2016-11-16",
  "pushed": "2026-11-24",
  "desc": "The open-source hub to build & deploy GPT/LLM Agents ⚡️",
- "measuredAt": "2026-11-27T12:18:15.502Z",
+ "measuredAt": "2026-11-28T12:50:09.045Z",
  "commit": "5e29a779b495f6f6e134fbd8764d2b7edf38fdcc",
- "seconds": 6.5,
+ "seconds": 5,
  "files": 2520,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "integrations/hubspot/src/hitl/events/conversation-completed.ts#HubSpotEvent <-> integrations/hubspot/src/hitl/events/operator-assigned.ts#HubSpotEvent",
+   "title": "`HubSpotEvent` is declared 2 times with the same 4 members",
+   "at": "integrations/hubspot/src/hitl/events/conversation-completed.ts:4",
+   "notes": [
+    "integrations/hubspot/src/hitl/events/conversation-completed.ts:4: a copy of HubSpotEvent",
+    "integrations/hubspot/src/hitl/events/operator-assigned.ts:5: a copy of HubSpotEvent"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "plugins/knowledge-connector/src/hooks/on-event/scheduled-sync.ts#FolderConfig <-> plugins/knowledge-connector/src/utils/find-folder-by-path.ts#FolderConfig",
+   "title": "`FolderConfig` is declared 2 times with the same 5 members",
+   "at": "plugins/knowledge-connector/src/hooks/on-event/scheduled-sync.ts:10",
+   "notes": [
+    "plugins/knowledge-connector/src/hooks/on-event/scheduled-sync.ts:10: a copy of FolderConfig",
+    "plugins/knowledge-connector/src/utils/find-folder-by-path.ts:1: a copy of FolderConfig"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "field-leak",
    "key": "packages/client/src/common/http.ts#HttpClient.retry",

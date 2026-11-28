@@ -5,11 +5,24 @@
  "created": "2025-06-19",
  "pushed": "2026-11-06",
  "desc": "A powerful GUI app and Toolkit for Claude Code - Create custom agents, manage interactive Claude Code sessions, run secure background agents",
- "measuredAt": "2026-11-27T12:13:09.622Z",
+ "measuredAt": "2026-11-28T12:46:02.193Z",
  "commit": "c24004d3bbc910bd30b49d402daec254dac26ab2",
- "seconds": 1.2,
+ "seconds": 1,
  "files": 125,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "src/components/AgentExecution.tsx#ClaudeStreamMessage <-> src/components/SessionOutputViewer.tsx#ClaudeStreamMessage <-> src/lib/outputCache.tsx#ClaudeStreamMessage",
+   "title": "`ClaudeStreamMessage` is declared 3 times with the same 5 members",
+   "at": "src/components/AgentExecution.tsx:61",
+   "notes": [
+    "src/components/AgentExecution.tsx:61: a copy of ClaudeStreamMessage",
+    "src/components/SessionOutputViewer.tsx:23: a copy of ClaudeStreamMessage",
+    "src/lib/outputCache.tsx:5: a copy of ClaudeStreamMessage"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "import-cycle",
    "key": "src/components/AgentRunsList.tsx <-> src/components/CCAgents.tsx",
@@ -39,6 +52,69 @@
    "key": "src/components/ToolWidgets.tsx",
    "title": "`src/components/ToolWidgets.tsx` is long: it has 2616 lines, more than 1500",
    "at": "src/components/ToolWidgets.tsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/App.tsx#AppContent",
+   "title": "`AppContent` holds 15 pieces of state and 5 effects, more than 15 together",
+   "at": "src/App.tsx:49",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/components/AgentExecution.tsx#AgentExecution",
+   "title": "`AgentExecution` holds 16 pieces of state and 4 effects, more than 15 together",
+   "at": "src/components/AgentExecution.tsx:84",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/components/ClaudeCodeSession.refactored.tsx#ClaudeCodeSession",
+   "title": "`ClaudeCodeSession` holds 16 pieces of state and 2 effects, more than 15 together",
+   "at": "src/components/ClaudeCodeSession.refactored.tsx:34",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/components/ClaudeCodeSession.tsx#ClaudeCodeSession",
+   "title": "`ClaudeCodeSession` holds 24 pieces of state and 8 effects, more than 15 together",
+   "at": "src/components/ClaudeCodeSession.tsx:71",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/components/FloatingPromptInput.tsx#FloatingPromptInputInner",
+   "title": "`FloatingPromptInputInner` holds 14 pieces of state and 3 effects, more than 15 together",
+   "at": "src/components/FloatingPromptInput.tsx:204",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/components/Settings.tsx#Settings",
+   "title": "`Settings` holds 17 pieces of state and 1 effect, more than 15 together",
+   "at": "src/components/Settings.tsx:60",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/components/StorageTab.tsx#StorageTab",
+   "title": "`StorageTab` holds 17 pieces of state and 2 effects, more than 15 together",
+   "at": "src/components/StorageTab.tsx:83",
    "notes": [],
    "body": [],
    "status": "new"

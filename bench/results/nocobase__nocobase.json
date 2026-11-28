@@ -5,11 +5,95 @@
  "created": "2020-10-24",
  "pushed": "2026-11-26",
  "desc": "NocoBase is the open-source platform for building, running, and evolving business systems with AI. Agents write the code and do the work, No",
- "measuredAt": "2026-11-27T12:12:01.837Z",
+ "measuredAt": "2026-11-28T12:45:07.058Z",
  "commit": "1f0b4856b258bbc172a67a3ec89294fb62dd064b",
- "seconds": 21.3,
- "files": 4954,
+ "seconds": 18.9,
+ "files": 4879,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "packages/plugins/app-plugin-agents/client/api/client.ts#Method <-> packages/plugins/app-plugin-agents/client/api/runners.ts#Method",
+   "title": "`Method` is declared 2 times with the same 4 members",
+   "at": "packages/plugins/app-plugin-agents/client/api/client.ts:77",
+   "notes": [
+    "packages/plugins/app-plugin-agents/client/api/client.ts:77: a copy of Method",
+    "packages/plugins/app-plugin-agents/client/api/runners.ts:21: a copy of Method"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/plugins/app-plugin-users/client/user-client.ts#AcceptUserInvitationInput <-> packages/plugins/app-plugin-users/server/tokens.ts#AcceptUserInvitationInput",
+   "title": "`AcceptUserInvitationInput` is declared 2 times with the same 5 members",
+   "at": "packages/plugins/app-plugin-users/client/user-client.ts:122",
+   "notes": [
+    "packages/plugins/app-plugin-users/client/user-client.ts:122: a copy of AcceptUserInvitationInput",
+    "packages/plugins/app-plugin-users/server/tokens.ts:218: a copy of AcceptUserInvitationInput"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/plugins/app-plugin-users/client/user-client.ts#ManagedUserPage <-> packages/plugins/app-plugin-users/server/tokens.ts#ManagedUserPage",
+   "title": "`ManagedUserPage` is declared 2 times with the same 4 members",
+   "at": "packages/plugins/app-plugin-users/client/user-client.ts:43",
+   "notes": [
+    "packages/plugins/app-plugin-users/client/user-client.ts:43: a copy of ManagedUserPage",
+    "packages/plugins/app-plugin-users/server/tokens.ts:100: a copy of ManagedUserPage"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/plugins/app-plugin-users/client/user-client.ts#PublicUserInvitation <-> packages/plugins/app-plugin-users/server/tokens.ts#PublicUserInvitation",
+   "title": "`PublicUserInvitation` is declared 2 times with the same 5 members",
+   "at": "packages/plugins/app-plugin-users/client/user-client.ts:113",
+   "notes": [
+    "packages/plugins/app-plugin-users/client/user-client.ts:113: a copy of PublicUserInvitation",
+    "packages/plugins/app-plugin-users/server/tokens.ts:209: a copy of PublicUserInvitation"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/plugins/app-plugin-users/client/user-client.ts#UserRoleOption <-> packages/plugins/app-plugin-users/server/tokens.ts#UserRoleOption",
+   "title": "`UserRoleOption` is declared 2 times with the same 7 members",
+   "at": "packages/plugins/app-plugin-users/client/user-client.ts:5",
+   "notes": [
+    "packages/plugins/app-plugin-users/client/user-client.ts:5: a copy of UserRoleOption",
+    "packages/plugins/app-plugin-users/server/tokens.ts:29: a copy of UserRoleOption"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/templates/app-template-examples/client/pages/customer-contacts/model.ts#Contact <-> packages/templates/app-template-examples/server/providers/customer-contacts-authorization.ts#Contact",
+   "title": "`Contact` is declared 2 times with the same 6 members",
+   "at": "packages/templates/app-template-examples/client/pages/customer-contacts/model.ts:12",
+   "notes": [
+    "packages/templates/app-template-examples/client/pages/customer-contacts/model.ts:12: a copy of Contact",
+    "packages/templates/app-template-examples/server/providers/customer-contacts-authorization.ts:24: a copy of Contact"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/templates/app-template-examples/client/pages/customer-contacts/model.ts#Customer <-> packages/templates/app-template-examples/server/providers/customer-contacts-authorization.ts#Customer",
+   "title": "`Customer` is declared 2 times with the same 5 members",
+   "at": "packages/templates/app-template-examples/client/pages/customer-contacts/model.ts:5",
+   "notes": [
+    "packages/templates/app-template-examples/client/pages/customer-contacts/model.ts:5: a copy of Customer",
+    "packages/templates/app-template-examples/server/providers/customer-contacts-authorization.ts:17: a copy of Customer"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "field-leak",
    "key": "packages/plugins/app-plugin-agents/server/online/agent/persistence/store.ts#NativeSessionStore.messages",
@@ -72,18 +156,6 @@
    "body": [
     "in the cycle: packages/app/app-host/src/management/app-command.ts, packages/app/app-host/src/management/backups.ts, packages/app/app-host/src/management/scopes.ts"
    ],
-   "status": "new"
-  },
-  {
-   "rule": "import-cycle",
-   "key": "packages/libs/db-testkit/src/index.ts <-> packages/libs/db-testkit/src/integration-contracts.ts",
-   "title": "2 files import each other",
-   "at": "packages/libs/db-testkit/src/index.ts",
-   "notes": [
-    "packages/libs/db-testkit/src/index.ts imports packages/libs/db-testkit/src/integration-contracts.ts",
-    "packages/libs/db-testkit/src/integration-contracts.ts imports packages/libs/db-testkit/src/index.ts"
-   ],
-   "body": [],
    "status": "new"
   },
   {
@@ -378,15 +450,6 @@
    "key": "ui-library/registry/agents/agent-run-history.tsx",
    "title": "`ui-library/registry/agents/agent-run-history.tsx` is long: it has 1560 lines, more than 1500",
    "at": "ui-library/registry/agents/agent-run-history.tsx:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "ui-library/website/demo/agents/agents-chat-client.tsx",
-   "title": "`ui-library/website/demo/agents/agents-chat-client.tsx` is long: it has 1869 lines, more than 1500",
-   "at": "ui-library/website/demo/agents/agents-chat-client.tsx:1",
    "notes": [],
    "body": [],
    "status": "new"
@@ -691,21 +754,6 @@
    "status": "new"
   },
   {
-   "rule": "shallow-module",
-   "key": "packages/libs/db-testkit/src/integration.ts",
-   "title": "`packages/libs/db-testkit/src/integration.ts` has 3 functions that only pass their arguments on",
-   "at": "packages/libs/db-testkit/src/integration.ts:66",
-   "notes": [
-    "packages/libs/db-testkit/src/integration.ts:66: listIndexes ━▶ getDatabaseIntegrationAdapter().listIndexes (packages/libs/db-testkit/src/index.ts)",
-    "packages/libs/db-testkit/src/integration.ts:73: listForeignKeys ━▶ getDatabaseIntegrationAdapter().listForeignKeys (packages/libs/db-testkit/src/index.ts)",
-    "packages/libs/db-testkit/src/integration.ts:80: listColumns ━▶ getDatabaseIntegrationAdapter().listColumns (packages/libs/db-testkit/src/index.ts)"
-   ],
-   "body": [
-    "each one adds a name to learn and hides nothing"
-   ],
-   "status": "new"
-  },
-  {
    "rule": "tangle",
    "key": "packages/libs/db/src/database/internal/knex/connection.ts#KnexDatabaseConnection ~ packages/libs/db/src/database/internal/knex/listener-connection.ts#RepositoryListenerConnection",
    "title": "`RepositoryListenerConnection` and `KnexDatabaseConnection` know each other",
@@ -717,6 +765,42 @@
    "body": [
     "RepositoryListenerConnection (packages/libs/db/src/database/internal/knex/listener-connection.ts) ◀━━▶ KnexDatabaseConnection (packages/libs/db/src/database/internal/knex/connection.ts)"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/plugins/app-plugin-mail/client/hooks/use-mail-composer.ts#useMailComposer",
+   "title": "`useMailComposer` holds 22 pieces of state and 5 effects, more than 15 together",
+   "at": "packages/plugins/app-plugin-mail/client/hooks/use-mail-composer.ts:50",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/plugins/app-plugin-mail/client/pages/mail-accounts-page.tsx#MailAccountsPage",
+   "title": "`MailAccountsPage` holds 19 pieces of state and 2 effects, more than 15 together",
+   "at": "packages/plugins/app-plugin-mail/client/pages/mail-accounts-page.tsx:72",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/plugins/app-plugin-mail/client/pages/mail-workspace-page.tsx#MailWorkspacePage",
+   "title": "`MailWorkspacePage` holds 22 pieces of state and 8 effects, more than 15 together",
+   "at": "packages/plugins/app-plugin-mail/client/pages/mail-workspace-page.tsx:116",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/plugins/app-plugin-releases/client/components/environment-form.tsx#EnvironmentForm",
+   "title": "`EnvironmentForm` holds 17 pieces of state and 0 effects, more than 15 together",
+   "at": "packages/plugins/app-plugin-releases/client/components/environment-form.tsx:108",
+   "notes": [],
+   "body": [],
    "status": "new"
   },
   {

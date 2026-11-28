@@ -5,22 +5,58 @@
  "created": "2026-02-08",
  "pushed": "2026-11-26",
  "desc": "The best way to control Claude Code, Codex and more from any computer or phone",
- "measuredAt": "2026-11-27T12:02:15.911Z",
+ "measuredAt": "2026-11-28T12:37:16.028Z",
  "commit": "852d86ee56a4ccf033d399775990972ac97265e0",
- "seconds": 61.7,
- "files": 4951,
+ "seconds": 48.5,
+ "files": 4912,
  "findings": [
   {
-   "rule": "field-leak",
-   "key": "apps/server/src/orchestration-v2/Adapters/OpenCodeAdapterV2.testkit.ts#OpenCodeReplayController.exited",
-   "title": "`OpenCodeReplayController.exited` is changed outside `OpenCodeReplayController`: 1 file in 1 module",
-   "at": "apps/server/src/orchestration-v2/Adapters/OpenCodeAdapterV2.testkit.ts:134",
+   "rule": "duplicate-type",
+   "key": "apps/mobile/src/features/usage/UsageDailyChart.ios.tsx#UsageDailyChartProps <-> apps/mobile/src/features/usage/UsageDailyChart.tsx#UsageDailyChartProps",
+   "title": "`UsageDailyChartProps` is declared 2 times with the same 4 members",
+   "at": "apps/mobile/src/features/usage/UsageDailyChart.ios.tsx:9",
    "notes": [
-    "apps/server/src/orchestration-v2/Adapters/OpenCode2AdapterV2.testkit.ts:180"
+    "apps/mobile/src/features/usage/UsageDailyChart.ios.tsx:9: a copy of UsageDailyChartProps",
+    "apps/mobile/src/features/usage/UsageDailyChart.tsx:8: a copy of UsageDailyChartProps"
    ],
-   "body": [
-    "OpenCodeReplayController.exited ◀━ apps/server/src/orchestration-v2/Adapters"
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/server/scripts/record-fx-acp-replay-fixture.ts#JsonRpcMessage <-> apps/server/scripts/record-grok-acp-replay-fixture.ts#JsonRpcMessage <-> apps/server/scripts/record-kiro-acp-replay-fixture.ts#JsonRpcMessage",
+   "title": "`JsonRpcMessage` is declared 3 times with the same 5 members",
+   "at": "apps/server/scripts/record-fx-acp-replay-fixture.ts:48",
+   "notes": [
+    "apps/server/scripts/record-fx-acp-replay-fixture.ts:48: a copy of JsonRpcMessage",
+    "apps/server/scripts/record-grok-acp-replay-fixture.ts:47: a copy of JsonRpcMessage",
+    "apps/server/scripts/record-kiro-acp-replay-fixture.ts:60: a copy of JsonRpcMessage"
    ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/web/src/components/chat/markdownChipPunctuation.ts#HastNode <-> apps/web/src/components/chat/markdownTextDirection.ts#HastNode",
+   "title": "`HastNode` is declared 2 times with the same 5 members",
+   "at": "apps/web/src/components/chat/markdownChipPunctuation.ts:1",
+   "notes": [
+    "apps/web/src/components/chat/markdownChipPunctuation.ts:1: a copy of HastNode",
+    "apps/web/src/components/chat/markdownTextDirection.ts:3: a copy of HastNode"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/shared/src/markdownHast.ts#MarkdownImageHastNode <-> packages/shared/src/markdownPipeline.ts#MarkdownImageHastNode",
+   "title": "`MarkdownImageHastNode` is declared 2 times with the same 5 members",
+   "at": "packages/shared/src/markdownHast.ts:9",
+   "notes": [
+    "packages/shared/src/markdownHast.ts:9: a copy of MarkdownImageHastNode",
+    "packages/shared/src/markdownPipeline.ts:42: a copy of MarkdownImageHastNode"
+   ],
+   "body": [],
    "status": "new"
   },
   {
@@ -328,15 +364,6 @@
    "key": "apps/server/src/mcp/OrchestratorMcpService.ts",
    "title": "`apps/server/src/mcp/OrchestratorMcpService.ts` is long: it has 3701 lines, more than 1500",
    "at": "apps/server/src/mcp/OrchestratorMcpService.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.testkit.ts",
-   "title": "`apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.testkit.ts` is long: it has 2692 lines, more than 1500",
-   "at": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.testkit.ts:1",
    "notes": [],
    "body": [],
    "status": "new"
@@ -1075,25 +1102,25 @@
   },
   {
    "rule": "module-cycle",
-   "key": "apps/server/src/assets <-> apps/server/src/auth <-> apps/server/src/background <-> apps/server/src/checkpointing <-> apps/server/src/cli <-> apps/server/src/cloud <-> apps/server/src/device <-> apps/server/src/environment <-> apps/server/src/feedback <-> apps/server/src/git <-> apps/server/src/guest <-> apps/server/src/htmlRender <-> apps/server/src/issue <-> apps/server/src/mcp <-> apps/server/src/mcp/toolkits/attachment <-> apps/server/src/mcp/toolkits/project <-> apps/server/src/mcpApps <-> apps/server/src/milestones <-> apps/server/src/orchestration-v2 <-> apps/server/src/orchestration-v2/Adapters <-> apps/server/src/orchestration-v2/legacy <-> apps/server/src/orchestration-v2/testkit <-> apps/server/src/peer <-> apps/server/src/persistence <-> apps/server/src/policy <-> apps/server/src/preview <-> apps/server/src/process <-> apps/server/src/project <-> apps/server/src/provider <-> apps/server/src/provider/Drivers <-> apps/server/src/pullRequest <-> apps/server/src/relay <-> apps/server/src/scheduledTasks <-> apps/server/src/secrets <-> apps/server/src/sourceControl <-> apps/server/src/speech <-> apps/server/src/telemetry <-> apps/server/src/terminal <-> apps/server/src/textGeneration <-> apps/server/src/triage <-> apps/server/src/usage <-> apps/server/src/vcs <-> apps/server/src/workflows <-> apps/server/src/workspace",
-   "title": "44 modules import each other; 176 imports go against the layers",
+   "key": "apps/server/src/assets <-> apps/server/src/auth <-> apps/server/src/background <-> apps/server/src/checkpointing <-> apps/server/src/cli <-> apps/server/src/cloud <-> apps/server/src/device <-> apps/server/src/environment <-> apps/server/src/feedback <-> apps/server/src/git <-> apps/server/src/guest <-> apps/server/src/htmlRender <-> apps/server/src/issue <-> apps/server/src/mcp <-> apps/server/src/mcp/toolkits/attachment <-> apps/server/src/mcp/toolkits/project <-> apps/server/src/mcpApps <-> apps/server/src/milestones <-> apps/server/src/orchestration-v2 <-> apps/server/src/orchestration-v2/Adapters <-> apps/server/src/orchestration-v2/legacy <-> apps/server/src/peer <-> apps/server/src/persistence <-> apps/server/src/policy <-> apps/server/src/preview <-> apps/server/src/process <-> apps/server/src/project <-> apps/server/src/provider <-> apps/server/src/provider/Drivers <-> apps/server/src/pullRequest <-> apps/server/src/relay <-> apps/server/src/scheduledTasks <-> apps/server/src/secrets <-> apps/server/src/sourceControl <-> apps/server/src/speech <-> apps/server/src/telemetry <-> apps/server/src/terminal <-> apps/server/src/textGeneration <-> apps/server/src/triage <-> apps/server/src/usage <-> apps/server/src/vcs <-> apps/server/src/workflows <-> apps/server/src/workspace",
+   "title": "43 modules import each other; 179 imports go against the layers",
    "at": "apps/server/src/auth/serverInternalPaths.ts",
    "notes": [
     "upward import: apps/server/src/auth/serverInternalPaths.ts -> apps/server/src/workspace/KnownWorkspaces.ts",
     "upward import: apps/server/src/auth/RpcAuthorization.ts -> apps/server/src/orchestration-v2/CommandPolicy.ts",
     "upward import: apps/server/src/auth/McpOAuth.ts -> apps/server/src/mcp/McpHttpServer.ts",
+    "upward import: apps/server/src/cli/browser.ts -> apps/server/src/preview/PreviewBrowserHost.ts",
     "upward import: apps/server/src/cloud/CliTokenManager.ts -> apps/server/src/process/externalLauncher.ts",
     "upward import: apps/server/src/cloud/CloudLink.ts -> apps/server/src/environment/ServerEnvironment.ts",
     "upward import: apps/server/src/environment/ServerEnvironment.ts -> apps/server/src/cli/invocation.ts",
     "upward import: apps/server/src/environment/ServerEnvironment.ts -> apps/server/src/speech/platform.ts",
-    "upward import: apps/server/src/mcp/WorktreeMcpService.ts -> apps/server/src/git/GitWorkflowService.ts",
     "upward import: apps/server/src/mcp/McpHttpServer.ts -> apps/server/src/htmlRender/HtmlRender.ts",
     "upward import: apps/server/src/mcp/McpHttpServer.ts -> apps/server/src/milestones/MilestoneEvents.ts",
     "upward import: apps/server/src/orchestration-v2/ProviderEventIngestor.ts -> apps/server/src/usage/UsageLimitSources.ts",
     "upward import: apps/server/src/orchestration-v2/ResourceCleanupService.ts -> apps/server/src/device/DeviceService.ts"
    ],
    "body": [
-    "layers, lowest first: apps/server/src/provider ◀ apps/server/src/auth ◀ apps/server/src/policy ◀ apps/server/src/vcs ◀ apps/server/src/sourceControl ◀ apps/server/src/orchestration-v2/legacy ◀ apps/server/src/cloud ◀ apps/server/src/triage ◀ apps/server/src/project ◀ apps/server/src/persistence ◀ apps/server/src/background ◀ apps/server/src/issue ◀ apps/server/src/workspace ◀ apps/server/src/orchestration-v2 ◀ apps/server/src/assets ◀ apps/server/src/checkpointing ◀ apps/server/src/mcp/toolkits/attachment ◀ apps/server/src/mcp/toolkits/project ◀ apps/server/src/mcpApps ◀ apps/server/src/secrets ◀ apps/server/src/device ◀ apps/server/src/telemetry ◀ apps/server/src/feedback ◀ apps/server/src/guest ◀ apps/server/src/environment ◀ apps/server/src/process ◀ apps/server/src/mcp ◀ apps/server/src/milestones ◀ apps/server/src/peer ◀ apps/server/src/textGeneration ◀ apps/server/src/speech ◀ apps/server/src/preview ◀ apps/server/src/orchestration-v2/testkit ◀ apps/server/src/provider/Drivers ◀ apps/server/src/orchestration-v2/Adapters ◀ apps/server/src/usage ◀ apps/server/src/pullRequest ◀ apps/server/src/git ◀ apps/server/src/scheduledTasks ◀ apps/server/src/workflows ◀ apps/server/src/cli ◀ apps/server/src/htmlRender ◀ apps/server/src/terminal ◀ apps/server/src/relay"
+    "layers, lowest first: apps/server/src/provider ◀ apps/server/src/auth ◀ apps/server/src/policy ◀ apps/server/src/cloud ◀ apps/server/src/sourceControl ◀ apps/server/src/orchestration-v2/legacy ◀ apps/server/src/project ◀ apps/server/src/vcs ◀ apps/server/src/triage ◀ apps/server/src/workspace ◀ apps/server/src/orchestration-v2 ◀ apps/server/src/assets ◀ apps/server/src/checkpointing ◀ apps/server/src/mcp/toolkits/attachment ◀ apps/server/src/mcp/toolkits/project ◀ apps/server/src/mcpApps ◀ apps/server/src/secrets ◀ apps/server/src/device ◀ apps/server/src/telemetry ◀ apps/server/src/feedback ◀ apps/server/src/guest ◀ apps/server/src/persistence ◀ apps/server/src/background ◀ apps/server/src/issue ◀ apps/server/src/environment ◀ apps/server/src/process ◀ apps/server/src/textGeneration ◀ apps/server/src/speech ◀ apps/server/src/pullRequest ◀ apps/server/src/git ◀ apps/server/src/mcp ◀ apps/server/src/milestones ◀ apps/server/src/peer ◀ apps/server/src/provider/Drivers ◀ apps/server/src/usage ◀ apps/server/src/scheduledTasks ◀ apps/server/src/workflows ◀ apps/server/src/cli ◀ apps/server/src/preview ◀ apps/server/src/orchestration-v2/Adapters ◀ apps/server/src/htmlRender ◀ apps/server/src/terminal ◀ apps/server/src/relay"
    ],
    "status": "new"
   },
@@ -1551,6 +1578,141 @@
    "status": "new"
   },
   {
+   "rule": "wide-component",
+   "key": "apps/mobile/src/features/layout/AdaptiveWorkspaceLayout.tsx#AdaptiveWorkspaceLayoutContent",
+   "title": "`AdaptiveWorkspaceLayoutContent` holds 13 pieces of state and 3 effects, more than 15 together",
+   "at": "apps/mobile/src/features/layout/AdaptiveWorkspaceLayout.tsx:265",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/mobile/src/features/threads/McpAppWebView.tsx#ThreadMcpApp",
+   "title": "`ThreadMcpApp` holds 13 pieces of state and 3 effects, more than 15 together",
+   "at": "apps/mobile/src/features/threads/McpAppWebView.tsx:94",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/mobile/src/features/threads/ThreadDetailScreen.tsx#ThreadDetailBody",
+   "title": "`ThreadDetailBody` holds 16 pieces of state and 6 effects, more than 15 together",
+   "at": "apps/mobile/src/features/threads/ThreadDetailScreen.tsx:410",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/mobile/src/features/threads/ThreadFeed.tsx#ThreadFeed",
+   "title": "`ThreadFeed` holds 14 pieces of state and 6 effects, more than 15 together",
+   "at": "apps/mobile/src/features/threads/ThreadFeed.tsx:3108",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/web/src/components/chat/ChatComposer.tsx#ChatComposer",
+   "title": "`ChatComposer` holds 16 pieces of state and 21 effects, more than 15 together",
+   "at": "apps/web/src/components/chat/ChatComposer.tsx:532",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/web/src/components/chat/MessagesTimeline.tsx#ConversationTimeline",
+   "title": "`ConversationTimeline` holds 20 pieces of state and 2 effects, more than 15 together",
+   "at": "apps/web/src/components/chat/MessagesTimeline.tsx:364",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/web/src/components/ChatView.tsx#ChatView",
+   "title": "`ChatView` holds 27 pieces of state and 14 effects, more than 15 together",
+   "at": "apps/web/src/components/ChatView.tsx:476",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/web/src/components/CommandPalette.tsx#OpenCommandPaletteDialog",
+   "title": "`OpenCommandPaletteDialog` holds 15 pieces of state and 1 effect, more than 15 together",
+   "at": "apps/web/src/components/CommandPalette.tsx:438",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/web/src/components/files/PdfViewer.tsx#PdfViewer",
+   "title": "`PdfViewer` holds 16 pieces of state and 6 effects, more than 15 together",
+   "at": "apps/web/src/components/files/PdfViewer.tsx:244",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/web/src/components/pullRequest/PullRequestCodeTab.tsx#PullRequestCodeTab",
+   "title": "`PullRequestCodeTab` holds 14 pieces of state and 4 effects, more than 15 together",
+   "at": "apps/web/src/components/pullRequest/PullRequestCodeTab.tsx:442",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/web/src/components/pullRequest/PullRequestDetailPanel.tsx#PullRequestDetailPanel",
+   "title": "`PullRequestDetailPanel` holds 20 pieces of state and 7 effects, more than 15 together",
+   "at": "apps/web/src/components/pullRequest/PullRequestDetailPanel.tsx:357",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/web/src/components/pullRequest/PullRequestsPage.tsx#PullRequestsPage",
+   "title": "`PullRequestsPage` holds 14 pieces of state and 6 effects, more than 15 together",
+   "at": "apps/web/src/components/pullRequest/PullRequestsPage.tsx:195",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/web/src/components/settings/ConnectionsSettings.tsx#ConnectionsSettingsContent",
+   "title": "`ConnectionsSettingsContent` holds 25 pieces of state and 0 effects, more than 15 together",
+   "at": "apps/web/src/components/settings/ConnectionsSettings.tsx:263",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/web/src/components/settings/ThemeEditorPanel.tsx#ThemeEditorPanel",
+   "title": "`ThemeEditorPanel` holds 18 pieces of state and 4 effects, more than 15 together",
+   "at": "apps/web/src/components/settings/ThemeEditorPanel.tsx:326",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/web/src/components/Sidebar.tsx#Sidebar",
+   "title": "`Sidebar` holds 12 pieces of state and 6 effects, more than 15 together",
+   "at": "apps/web/src/components/Sidebar.tsx:929",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
    "rule": "wide-directory",
    "key": "apps/mobile/src/features/layout/workspace",
    "title": "`apps/mobile/src/features/layout/workspace/` is wide: it holds 45 files and directories, more than 40",
@@ -1589,7 +1751,7 @@
   {
    "rule": "wide-directory",
    "key": "apps/mobile/src/lib",
-   "title": "`apps/mobile/src/lib/` is wide: it holds 127 files and directories, more than 40",
+   "title": "`apps/mobile/src/lib/` is wide: it holds 126 files and directories, more than 40",
    "at": "apps/mobile/src/lib/android-workspace-navigation.ts",
    "notes": [],
    "body": [],
@@ -1616,7 +1778,7 @@
   {
    "rule": "wide-directory",
    "key": "apps/server/src",
-   "title": "`apps/server/src/` is wide: it holds 94 files and directories, more than 40",
+   "title": "`apps/server/src/` is wide: it holds 93 files and directories, more than 40",
    "at": "apps/server/src/attachmentPaths.ts",
    "notes": [],
    "body": [],
@@ -1625,7 +1787,7 @@
   {
    "rule": "wide-directory",
    "key": "apps/server/src/orchestration-v2",
-   "title": "`apps/server/src/orchestration-v2/` is wide: it holds 94 files and directories, more than 40",
+   "title": "`apps/server/src/orchestration-v2/` is wide: it holds 92 files and directories, more than 40",
    "at": "apps/server/src/orchestration-v2/AttachmentClaims.ts",
    "notes": [],
    "body": [],
@@ -1643,7 +1805,7 @@
   {
    "rule": "wide-directory",
    "key": "apps/server/src/provider",
-   "title": "`apps/server/src/provider/` is wide: it holds 66 files and directories, more than 40",
+   "title": "`apps/server/src/provider/` is wide: it holds 64 files and directories, more than 40",
    "at": "apps/server/src/provider/AcpRegistrySessions.ts",
    "notes": [],
    "body": [],
@@ -1652,7 +1814,7 @@
   {
    "rule": "wide-directory",
    "key": "apps/web/src",
-   "title": "`apps/web/src/` is wide: it holds 129 files and directories, more than 40",
+   "title": "`apps/web/src/` is wide: it holds 128 files and directories, more than 40",
    "at": "apps/web/src/AppRoot.tsx",
    "notes": [],
    "body": [],

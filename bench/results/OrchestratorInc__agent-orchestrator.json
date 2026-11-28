@@ -5,11 +5,71 @@
  "created": "2026-02-13",
  "pushed": "2026-11-26",
  "desc": "Plan, run and supervise fleets of agents from task to merged PR. Desktop (macOS, Windows, Linux) + iPhone & Android apps.  Supports Claude C",
- "measuredAt": "2026-11-27T12:17:55.054Z",
+ "measuredAt": "2026-11-28T12:50:04.314Z",
  "commit": "4ff60101970ff40f92f006687d4ffe64b6b792ef",
- "seconds": 12.5,
+ "seconds": 9.8,
  "files": 1975,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "frontend/src/main/browser-view-host.ts#BrowserBoundsInput <-> frontend/src/preload.ts#BrowserBoundsInput",
+   "title": "`BrowserBoundsInput` is declared 2 times with the same 4 members",
+   "at": "frontend/src/main/browser-view-host.ts:228",
+   "notes": [
+    "frontend/src/main/browser-view-host.ts:228: a copy of BrowserBoundsInput",
+    "frontend/src/preload.ts:140: a copy of BrowserBoundsInput"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "frontend/src/main/settings-window-watch.ts#Rect <-> frontend/src/renderer/components/onboarding/OnboardingSchematic.tsx#Rect",
+   "title": "`Rect` is declared 2 times with the same 4 members",
+   "at": "frontend/src/main/settings-window-watch.ts:3",
+   "notes": [
+    "frontend/src/main/settings-window-watch.ts:3: a copy of Rect",
+    "frontend/src/renderer/components/onboarding/OnboardingSchematic.tsx:71: a copy of Rect"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "frontend/src/renderer/components/ClassicSessionBranchSummary.tsx#GitFacts <-> frontend/src/renderer/components/SessionBranchSummary.tsx#GitFacts",
+   "title": "`GitFacts` is declared 2 times with the same 5 members",
+   "at": "frontend/src/renderer/components/ClassicSessionBranchSummary.tsx:44",
+   "notes": [
+    "frontend/src/renderer/components/ClassicSessionBranchSummary.tsx:44: a copy of GitFacts",
+    "frontend/src/renderer/components/SessionBranchSummary.tsx:49: a copy of GitFacts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/mobile/lib/chat/types.ts#ApprovalMode <-> packages/mobile/lib/spawnApproval.ts#ApprovalMode",
+   "title": "`ApprovalMode` is declared 2 times with the same 4 members",
+   "at": "packages/mobile/lib/chat/types.ts:26",
+   "notes": [
+    "packages/mobile/lib/chat/types.ts:26: a copy of ApprovalMode",
+    "packages/mobile/lib/spawnApproval.ts:6: a copy of ApprovalMode"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/mobile/lib/cloud/CredentialFieldSection.android.tsx#CredentialFieldSectionProps <-> packages/mobile/lib/cloud/CredentialFieldSection.tsx#CredentialFieldSectionProps",
+   "title": "`CredentialFieldSectionProps` is declared 2 times with the same 4 members",
+   "at": "packages/mobile/lib/cloud/CredentialFieldSection.android.tsx:4",
+   "notes": [
+    "packages/mobile/lib/cloud/CredentialFieldSection.android.tsx:4: a copy of CredentialFieldSectionProps",
+    "packages/mobile/lib/cloud/CredentialFieldSection.tsx:8: a copy of CredentialFieldSectionProps"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "import-cycle",
    "key": "frontend/src/main/cloud-auth-local.ts <-> frontend/src/main/cloud-auth.ts",
@@ -948,6 +1008,384 @@
    "body": [
     "InspectorReviewsView ━▶ ReviewRuns ━▶ ReviewRunHistory ━▶ ReviewSummaryCard ━▶ GithubInlineComments ━▶ InlineCommentList ━▶ InlineCommentRow"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "frontend/src/renderer/components/BrowserPanel.tsx#BrowserPanelView",
+   "title": "`BrowserPanelView` holds 17 pieces of state and 16 effects, more than 15 together",
+   "at": "frontend/src/renderer/components/BrowserPanel.tsx:424",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "frontend/src/renderer/components/chat/ChatComposer.tsx#ChatComposer",
+   "title": "`ChatComposer` holds 25 pieces of state and 32 effects, more than 15 together",
+   "at": "frontend/src/renderer/components/chat/ChatComposer.tsx:264",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "frontend/src/renderer/components/chat/ChatWorkspace.tsx#ChatWorkspaceContent",
+   "title": "`ChatWorkspaceContent` holds 17 pieces of state and 14 effects, more than 15 together",
+   "at": "frontend/src/renderer/components/chat/ChatWorkspace.tsx:861",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "frontend/src/renderer/components/chat/ChatWorkspace.tsx#Timeline",
+   "title": "`Timeline` holds 23 pieces of state and 32 effects, more than 15 together",
+   "at": "frontend/src/renderer/components/chat/ChatWorkspace.tsx:3408",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "frontend/src/renderer/components/chat/CloudSessionChatSurface.tsx#CloudSessionChatSurface",
+   "title": "`CloudSessionChatSurface` holds 13 pieces of state and 12 effects, more than 15 together",
+   "at": "frontend/src/renderer/components/chat/CloudSessionChatSurface.tsx:1533",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "frontend/src/renderer/components/chat/IndependentSideChats.tsx#useIndependentSideChats",
+   "title": "`useIndependentSideChats` holds 25 pieces of state and 14 effects, more than 15 together",
+   "at": "frontend/src/renderer/components/chat/IndependentSideChats.tsx:388",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "frontend/src/renderer/components/chat/SessionChatSurface.tsx#SessionChatSurface",
+   "title": "`SessionChatSurface` holds 6 pieces of state and 21 effects, more than 15 together",
+   "at": "frontend/src/renderer/components/chat/SessionChatSurface.tsx:76",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "frontend/src/renderer/components/CommandPalette.tsx#CommandPalette",
+   "title": "`CommandPalette` holds 15 pieces of state and 11 effects, more than 15 together",
+   "at": "frontend/src/renderer/components/CommandPalette.tsx:163",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "frontend/src/renderer/components/CreateProjectFlow.tsx#CreateProjectFlow",
+   "title": "`CreateProjectFlow` holds 28 pieces of state and 4 effects, more than 15 together",
+   "at": "frontend/src/renderer/components/CreateProjectFlow.tsx:146",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "frontend/src/renderer/components/diffs/WorkspaceReviewPane.tsx#WorkspaceReviewPane",
+   "title": "`WorkspaceReviewPane` holds 5 pieces of state and 11 effects, more than 15 together",
+   "at": "frontend/src/renderer/components/diffs/WorkspaceReviewPane.tsx:174",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "frontend/src/renderer/components/FileContentPane.tsx#FileContentPane",
+   "title": "`FileContentPane` holds 7 pieces of state and 13 effects, more than 15 together",
+   "at": "frontend/src/renderer/components/FileContentPane.tsx:85",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "frontend/src/renderer/components/NewChatPage.tsx#NewChatPage",
+   "title": "`NewChatPage` holds 9 pieces of state and 11 effects, more than 15 together",
+   "at": "frontend/src/renderer/components/NewChatPage.tsx:52",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "frontend/src/renderer/components/SessionArchiveModal.tsx#SessionArchiveModal",
+   "title": "`SessionArchiveModal` holds 9 pieces of state and 7 effects, more than 15 together",
+   "at": "frontend/src/renderer/components/SessionArchiveModal.tsx:90",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "frontend/src/renderer/components/SessionArtifactsView.tsx#SessionArtifactsView",
+   "title": "`SessionArtifactsView` holds 9 pieces of state and 9 effects, more than 15 together",
+   "at": "frontend/src/renderer/components/SessionArtifactsView.tsx:671",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "frontend/src/renderer/components/SessionFileExplorer.tsx#SessionFileExplorer",
+   "title": "`SessionFileExplorer` holds 10 pieces of state and 8 effects, more than 15 together",
+   "at": "frontend/src/renderer/components/SessionFileExplorer.tsx:81",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "frontend/src/renderer/components/SessionView.tsx#SessionView",
+   "title": "`SessionView` holds 18 pieces of state and 46 effects, more than 15 together",
+   "at": "frontend/src/renderer/components/SessionView.tsx:507",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "frontend/src/renderer/components/settings/BrowserImportDialog.tsx#BrowserImportDialog",
+   "title": "`BrowserImportDialog` holds 15 pieces of state and 3 effects, more than 15 together",
+   "at": "frontend/src/renderer/components/settings/BrowserImportDialog.tsx:33",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "frontend/src/renderer/components/settings/BrowserProfilesSection.tsx#BrowserProfilesSection",
+   "title": "`BrowserProfilesSection` holds 14 pieces of state and 2 effects, more than 15 together",
+   "at": "frontend/src/renderer/components/settings/BrowserProfilesSection.tsx:30",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "frontend/src/renderer/components/settings/ConnectMobileContent.tsx#ConnectMobileContent",
+   "title": "`ConnectMobileContent` holds 7 pieces of state and 9 effects, more than 15 together",
+   "at": "frontend/src/renderer/components/settings/ConnectMobileContent.tsx:356",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "frontend/src/renderer/components/settings/harness/HarnessLoginPanel.tsx#HarnessLoginPanel",
+   "title": "`HarnessLoginPanel` holds 21 pieces of state and 11 effects, more than 15 together",
+   "at": "frontend/src/renderer/components/settings/harness/HarnessLoginPanel.tsx:39",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "frontend/src/renderer/components/settings/harness/LocalHarnessContent.tsx#LocalHarnessContent",
+   "title": "`LocalHarnessContent` holds 22 pieces of state and 17 effects, more than 15 together",
+   "at": "frontend/src/renderer/components/settings/harness/LocalHarnessContent.tsx:97",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "frontend/src/renderer/components/settings/KeyboardShortcutsContent.tsx#KeyboardShortcutsContent",
+   "title": "`KeyboardShortcutsContent` holds 15 pieces of state and 5 effects, more than 15 together",
+   "at": "frontend/src/renderer/components/settings/KeyboardShortcutsContent.tsx:103",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "frontend/src/renderer/components/TaskComposer.tsx#useTaskLaunch",
+   "title": "`useTaskLaunch` holds 17 pieces of state and 12 effects, more than 15 together",
+   "at": "frontend/src/renderer/components/TaskComposer.tsx:241",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "frontend/src/renderer/components/TerminalPane.tsx#AttachedTerminal",
+   "title": "`AttachedTerminal` holds 7 pieces of state and 9 effects, more than 15 together",
+   "at": "frontend/src/renderer/components/TerminalPane.tsx:1125",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "frontend/src/renderer/components/VideoPlayer.tsx#VideoPlayer",
+   "title": "`VideoPlayer` holds 11 pieces of state and 5 effects, more than 15 together",
+   "at": "frontend/src/renderer/components/VideoPlayer.tsx:43",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "frontend/src/renderer/hooks/useBrowserView.ts#useBrowserView",
+   "title": "`useBrowserView` holds 15 pieces of state and 27 effects, more than 15 together",
+   "at": "frontend/src/renderer/hooks/useBrowserView.ts:325",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "frontend/src/renderer/hooks/useChatFind.tsx#useChatFind",
+   "title": "`useChatFind` holds 9 pieces of state and 9 effects, more than 15 together",
+   "at": "frontend/src/renderer/hooks/useChatFind.tsx:26",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "frontend/src/renderer/routes/_shell.tsx#ShellLayout",
+   "title": "`ShellLayout` holds 8 pieces of state and 36 effects, more than 15 together",
+   "at": "frontend/src/renderer/routes/_shell.tsx:364",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/mobile/app/files/[sessionId]/file.tsx#SessionFileContent",
+   "title": "`SessionFileContent` holds 12 pieces of state and 7 effects, more than 15 together",
+   "at": "packages/mobile/app/files/[sessionId]/file.tsx:95",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/mobile/app/review/[sessionId].tsx#ReviewDetailContent",
+   "title": "`ReviewDetailContent` holds 12 pieces of state and 6 effects, more than 15 together",
+   "at": "packages/mobile/app/review/[sessionId].tsx:45",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/mobile/app/spawn.tsx#SpawnScreen",
+   "title": "`SpawnScreen` holds 32 pieces of state and 19 effects, more than 15 together",
+   "at": "packages/mobile/app/spawn.tsx:53",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/mobile/lib/chat/ChatComposer.tsx#Composer",
+   "title": "`Composer` holds 14 pieces of state and 16 effects, more than 15 together",
+   "at": "packages/mobile/lib/chat/ChatComposer.tsx:105",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/mobile/lib/chat/ChatSessionScreen.tsx#ChatSessionScreen",
+   "title": "`ChatSessionScreen` holds 19 pieces of state and 18 effects, more than 15 together",
+   "at": "packages/mobile/lib/chat/ChatSessionScreen.tsx:113",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/mobile/lib/chat/useConversation.ts#useMobileConversation",
+   "title": "`useMobileConversation` holds 17 pieces of state and 6 effects, more than 15 together",
+   "at": "packages/mobile/lib/chat/useConversation.ts:156",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/mobile/lib/cloud/CloudProvider.tsx#CloudProvider",
+   "title": "`CloudProvider` holds 15 pieces of state and 3 effects, more than 15 together",
+   "at": "packages/mobile/lib/cloud/CloudProvider.tsx:101",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/mobile/lib/cloud/CloudSessionScreen.tsx#CloudSessionScreen",
+   "title": "`CloudSessionScreen` holds 12 pieces of state and 7 effects, more than 15 together",
+   "at": "packages/mobile/lib/cloud/CloudSessionScreen.tsx:91",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/mobile/lib/cloud/useCloudConversation.ts#useCloudConversation",
+   "title": "`useCloudConversation` holds 15 pieces of state and 10 effects, more than 15 together",
+   "at": "packages/mobile/lib/cloud/useCloudConversation.ts:108",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/mobile/lib/cloud/useNewCloudProject.ts#useNewCloudProject",
+   "title": "`useNewCloudProject` holds 15 pieces of state and 4 effects, more than 15 together",
+   "at": "packages/mobile/lib/cloud/useNewCloudProject.ts:26",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/mobile/lib/localProject/useNewLocalProject.ts#useNewLocalProject",
+   "title": "`useNewLocalProject` holds 20 pieces of state and 6 effects, more than 15 together",
+   "at": "packages/mobile/lib/localProject/useNewLocalProject.ts:71",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/mobile/lib/session/TerminalSessionScreen.tsx#TerminalScreen",
+   "title": "`TerminalScreen` holds 19 pieces of state and 8 effects, more than 15 together",
+   "at": "packages/mobile/lib/session/TerminalSessionScreen.tsx:94",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/mobile/lib/store.tsx#AppProvider",
+   "title": "`AppProvider` holds 27 pieces of state and 15 effects, more than 15 together",
+   "at": "packages/mobile/lib/store.tsx:376",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/mobile/lib/worker-board-list.tsx#WorkerBoard",
+   "title": "`WorkerBoard` holds 11 pieces of state and 7 effects, more than 15 together",
+   "at": "packages/mobile/lib/worker-board-list.tsx:113",
+   "notes": [],
+   "body": [],
    "status": "new"
   },
   {

@@ -5,11 +5,95 @@
  "created": "2025-10-16",
  "pushed": "2026-11-26",
  "desc": "Open-source 3D architecture software for AECO, scan-to-BIM. Agent-friendly, browser-first, MCP, CLI.",
- "measuredAt": "2026-11-27T12:11:29.205Z",
+ "measuredAt": "2026-11-28T12:44:45.614Z",
  "commit": "48df8b301c47e7e6424fae72fa110e0fdfc64feb",
- "seconds": 15.3,
- "files": 3166,
+ "seconds": 12.3,
+ "files": 3110,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "packages/core/src/agent-operations/door-clearance.ts#PlanAabb <-> packages/core/src/lib/plan-footprint.ts#PlanAabb",
+   "title": "`PlanAabb` is declared 2 times with the same 4 members",
+   "at": "packages/core/src/agent-operations/door-clearance.ts:31",
+   "notes": [
+    "packages/core/src/agent-operations/door-clearance.ts:31: a copy of PlanAabb",
+    "packages/core/src/lib/plan-footprint.ts:23: a copy of PlanAabb"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/editor/src/components/editor/floorplan-panel.tsx#FloorplanSelectionBounds <-> packages/editor/src/lib/floorplan/types.ts#FloorplanSelectionBounds",
+   "title": "`FloorplanSelectionBounds` is declared 2 times with the same 4 members",
+   "at": "packages/editor/src/components/editor/floorplan-panel.tsx:530",
+   "notes": [
+    "packages/editor/src/components/editor/floorplan-panel.tsx:530: a copy of FloorplanSelectionBounds",
+    "packages/editor/src/lib/floorplan/types.ts:24: a copy of FloorplanSelectionBounds"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/editor/src/components/tools/select/marquee-geometry.ts#ScreenRect <-> packages/editor/src/components/tools/select/screen-rectangle-selection.ts#ScreenRect",
+   "title": "`ScreenRect` is declared 2 times with the same 4 members",
+   "at": "packages/editor/src/components/tools/select/marquee-geometry.ts:7",
+   "notes": [
+    "packages/editor/src/components/tools/select/marquee-geometry.ts:7: a copy of ScreenRect",
+    "packages/editor/src/components/tools/select/screen-rectangle-selection.ts:1: a copy of ScreenRect"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/nodes/src/duct-fitting/ports.ts#LocalPort <-> packages/nodes/src/pipe-fitting/ports.ts#LocalPort",
+   "title": "`LocalPort` is declared 2 times with the same 4 members",
+   "at": "packages/nodes/src/duct-fitting/ports.ts:18",
+   "notes": [
+    "packages/nodes/src/duct-fitting/ports.ts:18: a copy of LocalPort",
+    "packages/nodes/src/pipe-fitting/ports.ts:16: a copy of LocalPort"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/nodes/src/duct-segment/selection.tsx#CornerArrow <-> packages/nodes/src/pipe-segment/selection.tsx#CornerArrow",
+   "title": "`CornerArrow` is declared 2 times with the same 7 members",
+   "at": "packages/nodes/src/duct-segment/selection.tsx:134",
+   "notes": [
+    "packages/nodes/src/duct-segment/selection.tsx:134: a copy of CornerArrow",
+    "packages/nodes/src/pipe-segment/selection.tsx:70: a copy of CornerArrow"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/nodes/src/lawn/floorplan-move.ts#Mode <-> packages/nodes/src/rock/floorplan-affordances.ts#Mode",
+   "title": "`Mode` is declared 2 times with the same 4 members",
+   "at": "packages/nodes/src/lawn/floorplan-move.ts:100",
+   "notes": [
+    "packages/nodes/src/lawn/floorplan-move.ts:100: a copy of Mode",
+    "packages/nodes/src/rock/floorplan-affordances.ts:7: a copy of Mode"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/viewer/src/systems/wall/opening-cutout-geometry.ts#CornerRadii <-> packages/viewer/src/systems/window/window-system.tsx#CornerRadii",
+   "title": "`CornerRadii` is declared 2 times with the same 4 members",
+   "at": "packages/viewer/src/systems/wall/opening-cutout-geometry.ts:28",
+   "notes": [
+    "packages/viewer/src/systems/wall/opening-cutout-geometry.ts:28: a copy of CornerRadii",
+    "packages/viewer/src/systems/window/window-system.tsx:390: a copy of CornerRadii"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "field-leak",
    "key": "packages/ifc-converter/src/export/ifc-model.ts#IfcModel.axisContext",
@@ -785,9 +869,81 @@
    "status": "new"
   },
   {
+   "rule": "wide-component",
+   "key": "apps/ifc-converter/components/IfcConverter.tsx#IfcConverter",
+   "title": "`IfcConverter` holds 16 pieces of state and 3 effects, more than 15 together",
+   "at": "apps/ifc-converter/components/IfcConverter.tsx:38",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/editor/src/components/editor/custom-camera-controls.tsx#CustomCameraControls",
+   "title": "`CustomCameraControls` holds 0 pieces of state and 19 effects, more than 15 together",
+   "at": "packages/editor/src/components/editor/custom-camera-controls.tsx:459",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/editor/src/components/editor/floorplan-panel.tsx#FloorplanPanel",
+   "title": "`FloorplanPanel` holds 34 pieces of state and 70 effects, more than 15 together",
+   "at": "packages/editor/src/components/editor/floorplan-panel.tsx:4920",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/editor/src/components/editor/index.tsx#EditorContent",
+   "title": "`EditorContent` holds 10 pieces of state and 12 effects, more than 15 together",
+   "at": "packages/editor/src/components/editor/index.tsx:1567",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/editor/src/components/tools/shared/polygon-editor.tsx#PolygonEditor",
+   "title": "`PolygonEditor` holds 7 pieces of state and 21 effects, more than 15 together",
+   "at": "packages/editor/src/components/tools/shared/polygon-editor.tsx:419",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/nodes/src/block/selection.tsx#BlockEditor",
+   "title": "`BlockEditor` holds 19 pieces of state and 13 effects, more than 15 together",
+   "at": "packages/nodes/src/block/selection.tsx:1493",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/viewer/src/components/viewer/glb-scene.tsx#GlbScene",
+   "title": "`GlbScene` holds 3 pieces of state and 16 effects, more than 15 together",
+   "at": "packages/viewer/src/components/viewer/glb-scene.tsx:279",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/viewer/src/components/viewer/live-walkthrough-controller.tsx#LiveWalkthroughSession",
+   "title": "`LiveWalkthroughSession` holds 5 pieces of state and 15 effects, more than 15 together",
+   "at": "packages/viewer/src/components/viewer/live-walkthrough-controller.tsx:793",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
    "rule": "wide-directory",
    "key": "packages/core/src/agent-operations",
-   "title": "`packages/core/src/agent-operations/` is wide: it holds 111 files and directories, more than 40",
+   "title": "`packages/core/src/agent-operations/` is wide: it holds 110 files and directories, more than 40",
    "at": "packages/core/src/agent-operations/achieved.ts",
    "notes": [],
    "body": [],
@@ -805,7 +961,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/core/src/lib",
-   "title": "`packages/core/src/lib/` is wide: it holds 165 files and directories, more than 40",
+   "title": "`packages/core/src/lib/` is wide: it holds 164 files and directories, more than 40",
    "at": "packages/core/src/lib/absorb-wall-separators.ts",
    "notes": [],
    "body": [],
@@ -832,7 +988,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/editor/src/lib",
-   "title": "`packages/editor/src/lib/` is wide: it holds 184 files and directories, more than 40",
+   "title": "`packages/editor/src/lib/` is wide: it holds 182 files and directories, more than 40",
    "at": "packages/editor/src/lib/active-placement-surface.ts",
    "notes": [],
    "body": [],

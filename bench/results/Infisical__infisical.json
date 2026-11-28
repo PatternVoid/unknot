@@ -5,11 +5,238 @@
  "created": "2022-08-05",
  "pushed": "2026-11-26",
  "desc": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",
- "measuredAt": "2026-11-27T12:07:38.684Z",
+ "measuredAt": "2026-11-28T12:41:45.110Z",
  "commit": "264bafd356b58fd08571b925c7352192f5120947",
- "seconds": 23.6,
- "files": 8745,
+ "seconds": 21.7,
+ "files": 8712,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "backend/src/ee/services/secret-scanning-v2/secret-scanning-v2-instance-service.ts#TActor <-> backend/src/services/cert-manager-instance/cert-manager-instance-service.ts#TActor",
+   "title": "`TActor` is declared 2 times with the same 4 members",
+   "at": "backend/src/ee/services/secret-scanning-v2/secret-scanning-v2-instance-service.ts:14",
+   "notes": [
+    "backend/src/ee/services/secret-scanning-v2/secret-scanning-v2-instance-service.ts:14: a copy of TActor",
+    "backend/src/services/cert-manager-instance/cert-manager-instance-service.ts:19: a copy of TActor"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "backend/src/lib/casl/permission-filter-utils.ts#PermissionFilterConfig <-> backend/src/lib/knex/permission-filter-utils.ts#PermissionFilterConfig",
+   "title": "`PermissionFilterConfig` is declared 2 times with the same 4 members",
+   "at": "backend/src/lib/casl/permission-filter-utils.ts:4",
+   "notes": [
+    "backend/src/lib/casl/permission-filter-utils.ts:4: a copy of PermissionFilterConfig",
+    "backend/src/lib/knex/permission-filter-utils.ts:4: a copy of PermissionFilterConfig"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "backend/src/services/app-connection/azure-app-configuration/azure-app-configuration-connection-types.ts#ExchangeCodeAzureResponse <-> backend/src/services/app-connection/azure-client-secrets/azure-client-secrets-connection-types.ts#ExchangeCodeAzureResponse <-> backend/src/services/app-connection/azure-devops/azure-devops-types.ts#ExchangeCodeAzureResponse <-> backend/src/services/app-connection/azure-key-vault/azure-key-vault-connection-types.ts#ExchangeCodeAzureResponse <-> backend/src/services/integration-auth/integration-token.ts#ExchangeCodeAzureResponse",
+   "title": "`ExchangeCodeAzureResponse` is declared 5 times with the same 7 members",
+   "at": "backend/src/services/app-connection/azure-app-configuration/azure-app-configuration-connection-types.ts:30",
+   "notes": [
+    "backend/src/services/app-connection/azure-app-configuration/azure-app-configuration-connection-types.ts:30: a copy of ExchangeCodeAzureResponse",
+    "backend/src/services/app-connection/azure-client-secrets/azure-client-secrets-connection-types.ts:43: a copy of ExchangeCodeAzureResponse",
+    "backend/src/services/app-connection/azure-devops/azure-devops-types.ts:35: a copy of ExchangeCodeAzureResponse",
+    "backend/src/services/app-connection/azure-key-vault/azure-key-vault-connection-types.ts:34: a copy of ExchangeCodeAzureResponse",
+    "backend/src/services/integration-auth/integration-token.ts:9: a copy of ExchangeCodeAzureResponse"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "backend/src/services/app-connection/azure-client-secrets/azure-client-secrets-connection-types.ts#TAzureRegisteredApp <-> backend/src/services/app-connection/azure-devops/azure-devops-types.ts#TAzureRegisteredApp",
+   "title": "`TAzureRegisteredApp` is declared 2 times with the same 7 members",
+   "at": "backend/src/services/app-connection/azure-client-secrets/azure-client-secrets-connection-types.ts:53",
+   "notes": [
+    "backend/src/services/app-connection/azure-client-secrets/azure-client-secrets-connection-types.ts:53: a copy of TAzureRegisteredApp",
+    "backend/src/services/app-connection/azure-devops/azure-devops-types.ts:45: a copy of TAzureRegisteredApp"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "backend/src/services/certificate-common/certificate-constants.ts#CertKeyAlgorithm <-> backend/src/services/certificate/certificate-types.ts#CertKeyAlgorithm",
+   "title": "`CertKeyAlgorithm` is declared 2 times with the same 21 members",
+   "at": "backend/src/services/certificate-common/certificate-constants.ts:277",
+   "notes": [
+    "backend/src/services/certificate-common/certificate-constants.ts:277: a copy of CertKeyAlgorithm",
+    "backend/src/services/certificate/certificate-types.ts:23: a copy of CertKeyAlgorithm"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "backend/src/services/certificate-common/certificate-constants.ts#CertSignatureAlgorithm <-> backend/src/services/certificate/certificate-types.ts#CertSignatureAlgorithm",
+   "title": "`CertSignatureAlgorithm` is declared 2 times with the same 21 members",
+   "at": "backend/src/services/certificate-common/certificate-constants.ts:301",
+   "notes": [
+    "backend/src/services/certificate-common/certificate-constants.ts:301: a copy of CertSignatureAlgorithm",
+    "backend/src/services/certificate/certificate-types.ts:54: a copy of CertSignatureAlgorithm"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "backend/src/services/pki-sync/aws-certificate-manager/aws-certificate-manager-pki-sync-types.ts#SyncCertificatesResult <-> backend/src/services/pki-sync/aws-elastic-load-balancer/aws-elastic-load-balancer-pki-sync-types.ts#SyncCertificatesResult",
+   "title": "`SyncCertificatesResult` is declared 2 times with the same 5 members",
+   "at": "backend/src/services/pki-sync/aws-certificate-manager/aws-certificate-manager-pki-sync-types.ts:34",
+   "notes": [
+    "backend/src/services/pki-sync/aws-certificate-manager/aws-certificate-manager-pki-sync-types.ts:34: a copy of SyncCertificatesResult",
+    "backend/src/services/pki-sync/aws-elastic-load-balancer/aws-elastic-load-balancer-pki-sync-types.ts:24: a copy of SyncCertificatesResult"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "backend/src/services/pki-sync/aws-secrets-manager/aws-secrets-manager-pki-sync-types.ts#SyncCertificatesResult <-> backend/src/services/pki-sync/chef/chef-pki-sync-types.ts#SyncCertificatesResult",
+   "title": "`SyncCertificatesResult` is declared 2 times with the same 6 members",
+   "at": "backend/src/services/pki-sync/aws-secrets-manager/aws-secrets-manager-pki-sync-types.ts:33",
+   "notes": [
+    "backend/src/services/pki-sync/aws-secrets-manager/aws-secrets-manager-pki-sync-types.ts:33: a copy of SyncCertificatesResult",
+    "backend/src/services/pki-sync/chef/chef-pki-sync-types.ts:32: a copy of SyncCertificatesResult"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "frontend/src/lib/fn/date.ts#TimeUnit <-> frontend/src/pages/cert-manager/AlertingPage/components/PkiAlertModal.tsx#TimeUnit",
+   "title": "`TimeUnit` is declared 2 times with the same 4 members",
+   "at": "frontend/src/lib/fn/date.ts:48",
+   "notes": [
+    "frontend/src/lib/fn/date.ts:48: a copy of TimeUnit",
+    "frontend/src/pages/cert-manager/AlertingPage/components/PkiAlertModal.tsx:45: a copy of TimeUnit"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "frontend/src/pages/cert-manager/CertificateAuthoritiesPage/components/CreateCaWizard/types.ts#WizardStep <-> frontend/src/pages/cert-manager/CodeSigningPage/components/CreateSignerWizard/types.ts#WizardStep",
+   "title": "`WizardStep` is declared 2 times with the same 7 members",
+   "at": "frontend/src/pages/cert-manager/CertificateAuthoritiesPage/components/CreateCaWizard/types.ts:38",
+   "notes": [
+    "frontend/src/pages/cert-manager/CertificateAuthoritiesPage/components/CreateCaWizard/types.ts:38: a copy of WizardStep",
+    "frontend/src/pages/cert-manager/CodeSigningPage/components/CreateSignerWizard/types.ts:92: a copy of WizardStep"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "frontend/src/pages/cert-manager/CertificatesPage/components/CertificateModal.tsx#TCertificateDetails <-> frontend/src/pages/cert-manager/PkiSubscriberDetailsByIDPage/components/PkiSubscriberDetailsSection.tsx#TCertificateDetails",
+   "title": "`TCertificateDetails` is declared 2 times with the same 4 members",
+   "at": "frontend/src/pages/cert-manager/CertificatesPage/components/CertificateModal.tsx:95",
+   "notes": [
+    "frontend/src/pages/cert-manager/CertificatesPage/components/CertificateModal.tsx:95: a copy of TCertificateDetails",
+    "frontend/src/pages/cert-manager/PkiSubscriberDetailsByIDPage/components/PkiSubscriberDetailsSection.tsx:50: a copy of TCertificateDetails"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "frontend/src/pages/cert-manager/CodeSigningPage/components/CreateSignerWizard/types.ts#CaOption <-> frontend/src/pages/cert-manager/SignerDetailPage/components/EditSignerModal/types.ts#CaOption",
+   "title": "`CaOption` is declared 2 times with the same 6 members",
+   "at": "frontend/src/pages/cert-manager/CodeSigningPage/components/CreateSignerWizard/types.ts:8",
+   "notes": [
+    "frontend/src/pages/cert-manager/CodeSigningPage/components/CreateSignerWizard/types.ts:8: a copy of CaOption",
+    "frontend/src/pages/cert-manager/SignerDetailPage/components/EditSignerModal/types.ts:6: a copy of CaOption"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "frontend/src/pages/organization/AccessManagementPage/components/OrgIdentityTab/components/IdentitySection/IdentityAliCloudAuthForm.tsx#Props <-> frontend/src/pages/organization/AccessManagementPage/components/OrgIdentityTab/components/IdentitySection/IdentityAwsAuthForm.tsx#Props <-> frontend/src/pages/organization/AccessManagementPage/components/OrgIdentityTab/components/IdentitySection/IdentityAzureAuthForm.tsx#Props <-> frontend/src/pages/organization/AccessManagementPage/components/OrgIdentityTab/components/IdentitySection/IdentityGcpAuthForm.tsx#Props <-> frontend/src/pages/organization/AccessManagementPage/components/OrgIdentityTab/components/IdentitySection/IdentityJwtAuthForm.tsx#Props <-> frontend/src/pages/organization/AccessManagementPage/components/OrgIdentityTab/components/IdentitySection/IdentityKubernetesAuthForm.tsx#Props <-> frontend/src/pages/organization/AccessManagementPage/components/OrgIdentityTab/components/IdentitySection/IdentityOciAuthForm.tsx#Props <-> frontend/src/pages/organization/AccessManagementPage/components/OrgIdentityTab/components/IdentitySection/IdentityOidcAuthForm.tsx#Props <-> frontend/src/pages/organization/AccessManagementPage/components/OrgIdentityTab/components/IdentitySection/IdentitySpiffeAuthForm.tsx#Props <-> frontend/src/pages/organization/AccessManagementPage/components/OrgIdentityTab/components/IdentitySection/IdentityTlsCertAuthForm.tsx#Props <-> frontend/src/pages/organization/AccessManagementPage/components/OrgIdentityTab/components/IdentitySection/IdentityTokenAuthForm.tsx#Props <-> frontend/src/pages/organization/AccessManagementPage/components/OrgIdentityTab/components/IdentitySection/IdentityUniversalAuthForm.tsx#Props",
+   "title": "`Props` is declared 12 times with the same 6 members",
+   "at": "frontend/src/pages/organization/AccessManagementPage/components/OrgIdentityTab/components/IdentitySection/IdentityAliCloudAuthForm.tsx:53",
+   "notes": [
+    "frontend/src/pages/organization/AccessManagementPage/components/OrgIdentityTab/components/IdentitySection/IdentityAliCloudAuthForm.tsx:53: a copy of Props",
+    "frontend/src/pages/organization/AccessManagementPage/components/OrgIdentityTab/components/IdentitySection/IdentityAwsAuthForm.tsx:64: a copy of Props",
+    "frontend/src/pages/organization/AccessManagementPage/components/OrgIdentityTab/components/IdentitySection/IdentityAzureAuthForm.tsx:55: a copy of Props",
+    "frontend/src/pages/organization/AccessManagementPage/components/OrgIdentityTab/components/IdentitySection/IdentityGcpAuthForm.tsx:75: a copy of Props",
+    "frontend/src/pages/organization/AccessManagementPage/components/OrgIdentityTab/components/IdentitySection/IdentityJwtAuthForm.tsx:101: a copy of Props",
+    "frontend/src/pages/organization/AccessManagementPage/components/OrgIdentityTab/components/IdentitySection/IdentityKubernetesAuthForm.tsx:124: a copy of Props",
+    "frontend/src/pages/organization/AccessManagementPage/components/OrgIdentityTab/components/IdentitySection/IdentityOciAuthForm.tsx:61: a copy of Props",
+    "frontend/src/pages/organization/AccessManagementPage/components/OrgIdentityTab/components/IdentitySection/IdentityOidcAuthForm.tsx:145: a copy of Props"
+   ],
+   "body": [
+    "and 4 more copies"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "frontend/src/pages/organization/GroupDetailsByIDPage/GroupDetailsByIDPage.tsx#TabSections <-> frontend/src/pages/organization/IdentityDetailsByIDPage/components/IdentityProjectsSection/IdentityProjectRow.tsx#TabSections",
+   "title": "`TabSections` is declared 2 times with the same 4 members",
+   "at": "frontend/src/pages/organization/GroupDetailsByIDPage/GroupDetailsByIDPage.tsx:29",
+   "notes": [
+    "frontend/src/pages/organization/GroupDetailsByIDPage/GroupDetailsByIDPage.tsx:29: a copy of TabSections",
+    "frontend/src/pages/organization/IdentityDetailsByIDPage/components/IdentityProjectsSection/IdentityProjectRow.tsx:30: a copy of TabSections"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "frontend/src/pages/organization/NetworkingPage/GatewayDetailsByIDPage/components/GatewayAuthMethod/AwsStartCommandDialog.tsx#Props <-> frontend/src/pages/organization/NetworkingPage/GatewayDetailsByIDPage/components/GatewayAuthMethod/KubernetesStartCommandDialog.tsx#Props",
+   "title": "`Props` is declared 2 times with the same 4 members",
+   "at": "frontend/src/pages/organization/NetworkingPage/GatewayDetailsByIDPage/components/GatewayAuthMethod/AwsStartCommandDialog.tsx:16",
+   "notes": [
+    "frontend/src/pages/organization/NetworkingPage/GatewayDetailsByIDPage/components/GatewayAuthMethod/AwsStartCommandDialog.tsx:16: a copy of Props",
+    "frontend/src/pages/organization/NetworkingPage/GatewayDetailsByIDPage/components/GatewayAuthMethod/KubernetesStartCommandDialog.tsx:20: a copy of Props"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "frontend/src/pages/organization/SettingsPage/components/OrgEncryptionTab/AwsKmsForm.tsx#Props <-> frontend/src/pages/organization/SettingsPage/components/OrgEncryptionTab/GcpKmsForm.tsx#Props",
+   "title": "`Props` is declared 2 times with the same 6 members",
+   "at": "frontend/src/pages/organization/SettingsPage/components/OrgEncryptionTab/AwsKmsForm.tsx:88",
+   "notes": [
+    "frontend/src/pages/organization/SettingsPage/components/OrgEncryptionTab/AwsKmsForm.tsx:88: a copy of Props",
+    "frontend/src/pages/organization/SettingsPage/components/OrgEncryptionTab/GcpKmsForm.tsx:35: a copy of Props"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "frontend/src/pages/pam/PamDataExplorerPage/components/QueryPanel.tsx#QueryResult <-> frontend/src/pages/pam/PamDataExplorerPage/use-data-explorer-session.ts#QueryResult",
+   "title": "`QueryResult` is declared 2 times with the same 7 members",
+   "at": "frontend/src/pages/pam/PamDataExplorerPage/components/QueryPanel.tsx:22",
+   "notes": [
+    "frontend/src/pages/pam/PamDataExplorerPage/components/QueryPanel.tsx:22: a copy of QueryResult",
+    "frontend/src/pages/pam/PamDataExplorerPage/use-data-explorer-session.ts:47: a copy of QueryResult"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "frontend/src/views/IdentityAuthMethods/IdentityAuthMethodsCell.tsx#Props <-> frontend/src/views/IdentityAuthMethods/IdentityAuthMethodsTable.tsx#Props",
+   "title": "`Props` is declared 2 times with the same 5 members",
+   "at": "frontend/src/views/IdentityAuthMethods/IdentityAuthMethodsCell.tsx:9",
+   "notes": [
+    "frontend/src/views/IdentityAuthMethods/IdentityAuthMethodsCell.tsx:9: a copy of Props",
+    "frontend/src/views/IdentityAuthMethods/IdentityAuthMethodsTable.tsx:37: a copy of Props"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "import-cycle",
    "key": "backend/src/services/app-connection/app-connection-fns.ts <-> backend/src/services/app-connection/auth0/auth0-connection-fns.ts <-> backend/src/services/app-connection/azure-adcs/azure-adcs-connection-fns.ts <-> backend/src/services/app-connection/azure-adcs/azure-adcs-connection-service.ts <-> backend/src/services/app-connection/azure-adcs/index.ts <-> backend/src/services/app-connection/azure-app-configuration/azure-app-configuration-connection-fns.ts <-> backend/src/services/app-connection/azure-app-configuration/index.ts <-> backend/src/services/app-connection/azure-client-secrets/azure-client-secrets-connection-fns.ts <-> backend/src/services/app-connection/azure-devops/azure-devops-fns.ts <-> backend/src/services/app-connection/azure-entra-id/azure-entra-id-connection-fns.ts <-> backend/src/services/app-connection/azure-entra-id/index.ts <-> backend/src/services/app-connection/azure-key-vault/azure-key-vault-connection-fns.ts <-> backend/src/services/app-connection/camunda/camunda-connection-fns.ts <-> backend/src/services/app-connection/databricks/databricks-connection-fns.ts <-> backend/src/services/app-connection/gcp/gcp-connection-fns.ts <-> backend/src/services/app-connection/gcp/index.ts <-> backend/src/services/app-connection/github-radar/github-radar-connection-fns.ts <-> backend/src/services/app-connection/github-radar/index.ts <-> backend/src/services/app-connection/github/github-connection-fns.ts <-> backend/src/services/app-connection/github/index.ts <-> backend/src/services/app-connection/gitlab/gitlab-connection-fns.ts <-> backend/src/services/app-connection/heroku/heroku-connection-fns.ts <-> backend/src/services/app-connection/stripe/stripe-connection-fns.ts",
@@ -65,7 +292,10 @@
     "frontend/src/components/v3/platform/GatewayPicker/GatewayPicker.tsx imports frontend/src/pages/organization/NetworkingPage/components/GatewayTab/components/PoolHealthBadge.tsx",
     "frontend/src/pages/organization/NetworkingPage/components/GatewayTab/components/PoolHealthBadge.tsx imports frontend/src/components/v3/index.ts"
    ],
-   "body": [],
+   "body": [
+    "closes only through a barrel, the cheap fix:",
+    "  frontend/src/pages/organization/NetworkingPage/components/GatewayTab/components/PoolHealthBadge.tsx imports frontend/src/components/v3/index.ts: import frontend/src/components/v3/generic/Badge/Badge.tsx directly"
+   ],
    "status": "new"
   },
   {
@@ -82,7 +312,17 @@
     "frontend/src/pages/organization/IdentityDetailsByIDPage/components/index.tsx imports frontend/src/pages/organization/IdentityDetailsByIDPage/components/IdentityAuthenticationSection/IdentityAuthenticationSection.tsx"
    ],
    "body": [
-    "in the cycle: frontend/src/pages/organization/IdentityDetailsByIDPage/components/IdentityAuthenticationSection/IdentityAuthenticationSection.tsx, frontend/src/pages/organization/IdentityDetailsByIDPage/components/index.tsx, frontend/src/views/IdentityAuthMethods/IdentityAuthMethodSheet.tsx, frontend/src/views/IdentityAuthMethods/IdentityAuthMethodsCell.tsx, frontend/src/views/IdentityAuthMethods/IdentityAuthMethodsTable.tsx, frontend/src/views/IdentityAuthMethods/content/IdentityAliCloudAuthContent.tsx, frontend/src/views/IdentityAuthMethods/content/IdentityAwsAuthContent.tsx, and 16 more"
+    "in the cycle: frontend/src/pages/organization/IdentityDetailsByIDPage/components/IdentityAuthenticationSection/IdentityAuthenticationSection.tsx, frontend/src/pages/organization/IdentityDetailsByIDPage/components/index.tsx, frontend/src/views/IdentityAuthMethods/IdentityAuthMethodSheet.tsx, frontend/src/views/IdentityAuthMethods/IdentityAuthMethodsCell.tsx, frontend/src/views/IdentityAuthMethods/IdentityAuthMethodsTable.tsx, frontend/src/views/IdentityAuthMethods/content/IdentityAliCloudAuthContent.tsx, frontend/src/views/IdentityAuthMethods/content/IdentityAwsAuthContent.tsx, and 16 more",
+    "closes only through a barrel, the cheap fix:",
+    "  frontend/src/pages/organization/IdentityDetailsByIDPage/components/IdentityAuthenticationSection/IdentityAuthenticationSection.tsx imports frontend/src/views/IdentityAuthMethods/index.ts: import frontend/src/views/IdentityAuthMethods/IdentityAuthMethodsTable.tsx directly",
+    "  frontend/src/views/IdentityAuthMethods/IdentityAuthMethodSheet.tsx imports frontend/src/views/IdentityAuthMethods/content/index.ts: import frontend/src/views/IdentityAuthMethods/content/IdentityAliCloudAuthContent.tsx, frontend/src/views/IdentityAuthMethods/content/IdentityAwsAuthContent.tsx, frontend/src/views/IdentityAuthMethods/content/IdentityAzureAuthContent.tsx, frontend/src/views/IdentityAuthMethods/content/IdentityGcpAuthContent.tsx, frontend/src/views/IdentityAuthMethods/content/IdentityJwtAuthContent.tsx, frontend/src/views/IdentityAuthMethods/content/IdentityKubernetesAuthContent.tsx, frontend/src/views/IdentityAuthMethods/content/IdentityLdapAuthContent.tsx, frontend/src/views/IdentityAuthMethods/content/IdentityOciAuthContent.tsx, frontend/src/views/IdentityAuthMethods/content/IdentityOidcAuthContent.tsx, frontend/src/views/IdentityAuthMethods/content/IdentitySpiffeAuthContent.tsx, frontend/src/views/IdentityAuthMethods/content/IdentityTlsCertAuthContent.tsx, frontend/src/views/IdentityAuthMethods/content/IdentityTokenAuthContent.tsx, frontend/src/views/IdentityAuthMethods/content/IdentityUniversalAuthContent.tsx directly",
+    "  frontend/src/views/IdentityAuthMethods/IdentityAuthMethodsTable.tsx imports frontend/src/views/IdentityAuthMethods/helpers/index.ts: import frontend/src/views/IdentityAuthMethods/helpers/IdentityAuthRevokeDialog.tsx directly",
+    "  frontend/src/views/IdentityAuthMethods/content/IdentityAliCloudAuthContent.tsx imports frontend/src/views/IdentityAuthMethods/helpers/index.ts: import frontend/src/views/IdentityAuthMethods/helpers/IdentityAuthAccessTokenFields.tsx, frontend/src/views/IdentityAuthMethods/helpers/IdentityAuthFieldDisplay.tsx directly",
+    "  frontend/src/views/IdentityAuthMethods/content/IdentityAwsAuthContent.tsx imports frontend/src/views/IdentityAuthMethods/helpers/index.ts: import frontend/src/views/IdentityAuthMethods/helpers/IdentityAuthAccessTokenFields.tsx, frontend/src/views/IdentityAuthMethods/helpers/IdentityAuthFieldDisplay.tsx directly",
+    "  frontend/src/views/IdentityAuthMethods/content/IdentityAzureAuthContent.tsx imports frontend/src/views/IdentityAuthMethods/helpers/index.ts: import frontend/src/views/IdentityAuthMethods/helpers/IdentityAuthAccessTokenFields.tsx, frontend/src/views/IdentityAuthMethods/helpers/IdentityAuthFieldDisplay.tsx directly",
+    "  frontend/src/views/IdentityAuthMethods/content/IdentityGcpAuthContent.tsx imports frontend/src/views/IdentityAuthMethods/helpers/index.ts: import frontend/src/views/IdentityAuthMethods/helpers/IdentityAuthAccessTokenFields.tsx, frontend/src/views/IdentityAuthMethods/helpers/IdentityAuthFieldDisplay.tsx directly",
+    "  frontend/src/views/IdentityAuthMethods/content/IdentityJwtAuthContent.tsx imports frontend/src/views/IdentityAuthMethods/helpers/index.ts: import frontend/src/views/IdentityAuthMethods/helpers/IdentityAuthAccessTokenFields.tsx, frontend/src/views/IdentityAuthMethods/helpers/IdentityAuthFieldDisplay.tsx directly",
+    "  and 10 more"
    ],
    "status": "new"
   },
@@ -922,6 +1162,60 @@
    "body": [
     "each one adds a name to learn and hides nothing"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "frontend/src/pages/cert-manager/CertificatesPage/components/CertificateImportSheet.tsx#CertificateImportSheet",
+   "title": "`CertificateImportSheet` holds 15 pieces of state and 2 effects, more than 15 together",
+   "at": "frontend/src/pages/cert-manager/CertificatesPage/components/CertificateImportSheet.tsx:258",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "frontend/src/pages/cert-manager/CertificatesPage/components/CertificatesTable.tsx#CertificatesTable",
+   "title": "`CertificatesTable` holds 16 pieces of state and 2 effects, more than 15 together",
+   "at": "frontend/src/pages/cert-manager/CertificatesPage/components/CertificatesTable.tsx:193",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "frontend/src/pages/pam/PamAccountsPage/components/FolderApprovalsTab.tsx#FolderApprovalsTab",
+   "title": "`FolderApprovalsTab` holds 12 pieces of state and 6 effects, more than 15 together",
+   "at": "frontend/src/pages/pam/PamAccountsPage/components/FolderApprovalsTab.tsx:133",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "frontend/src/pages/secret-manager/OverviewPage/components/SecretDropzone/ImportSecretsModal.tsx#ImportSecretsContent",
+   "title": "`ImportSecretsContent` holds 14 pieces of state and 4 effects, more than 15 together",
+   "at": "frontend/src/pages/secret-manager/OverviewPage/components/SecretDropzone/ImportSecretsModal.tsx:148",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "frontend/src/pages/secret-manager/OverviewPage/components/SecretTableRow/SecretEditTableRow.tsx#SecretEditTableRow",
+   "title": "`SecretEditTableRow` holds 17 pieces of state and 14 effects, more than 15 together",
+   "at": "frontend/src/pages/secret-manager/OverviewPage/components/SecretTableRow/SecretEditTableRow.tsx:222",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "frontend/src/pages/secret-manager/OverviewPage/OverviewPage.tsx#OverviewPageContent",
+   "title": "`OverviewPageContent` holds 24 pieces of state and 20 effects, more than 15 together",
+   "at": "frontend/src/pages/secret-manager/OverviewPage/OverviewPage.tsx:437",
+   "notes": [],
+   "body": [],
    "status": "new"
   },
   {

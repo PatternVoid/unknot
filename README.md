@@ -60,31 +60,31 @@ Requires Node 20.11 or newer. Nothing to install, nothing to configure.
 ## The leaderboard
 
 <!-- leaderboard:start -->
-We ran `unknot` with zero configuration over the **104 most starred TypeScript repositories of the AI ecosystem**: 408,275 source files, 7,190 structural findings, every one published with its file and line.
+We ran `unknot` with zero configuration over the **104 most starred TypeScript repositories of the AI ecosystem**: 392,854 source files, 8,761 structural findings, every one published with its file and line.
 
 | Grade | ![A](https://img.shields.io/badge/-A-2ea043?style=flat-square) | ![B](https://img.shields.io/badge/-B-56a64b?style=flat-square) | ![C](https://img.shields.io/badge/-C-bf8700?style=flat-square) | ![D](https://img.shields.io/badge/-D-bc4c00?style=flat-square) | ![F](https://img.shields.io/badge/-F-cf222e?style=flat-square) |
 |---|---|---|---|---|---|
-| Repositories | 21 | 28 | 26 | 19 | 10 |
+| Repositories | 20 | 29 | 25 | 19 | 11 |
 
 The 15 most starred of them, and where each one stands:
 
 | Grade | Repository | Stars | Files | Knots / 1000 files | Rank |
 |---|---|---|---|---|---|
-| ![C](https://img.shields.io/badge/-C-bf8700?style=flat-square) | [morluto/rea](https://github.com/morluto/rea) | 479k | 3,380 | 32.3 | 71 of 104 |
-| ![A](https://img.shields.io/badge/-A-2ea043?style=flat-square) | [openclaw/openclaw](https://github.com/openclaw/openclaw) | 395k | 31,517 | 13.0 | 9 of 104 |
-| ![B](https://img.shields.io/badge/-B-56a64b?style=flat-square) | [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | 287k | 3,797 | 23.7 | 36 of 104 |
-| ![D](https://img.shields.io/badge/-D-bc4c00?style=flat-square) | [n8n-io/n8n](https://github.com/n8n-io/n8n) | 212k | 15,617 | 42.9 | 87 of 104 |
+| ![C](https://img.shields.io/badge/-C-bf8700?style=flat-square) | [morluto/rea](https://github.com/morluto/rea) | 479k | 3,380 | 32.3 | 70 of 104 |
+| ![A](https://img.shields.io/badge/-A-2ea043?style=flat-square) | [openclaw/openclaw](https://github.com/openclaw/openclaw) | 395k | 27,408 | 13.8 | 11 of 104 |
+| ![B](https://img.shields.io/badge/-B-56a64b?style=flat-square) | [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | 287k | 3,752 | 23.9 | 36 of 104 |
+| ![D](https://img.shields.io/badge/-D-bc4c00?style=flat-square) | [n8n-io/n8n](https://github.com/n8n-io/n8n) | 212k | 15,578 | 43.0 | 87 of 104 |
 | ![C](https://img.shields.io/badge/-C-bf8700?style=flat-square) | [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | 210k | 271 | 31.5 | 66 of 104 |
-| ![A](https://img.shields.io/badge/-A-2ea043?style=flat-square) | [stablyai/orca](https://github.com/stablyai/orca) | 139k | 30,356 | 12.8 | 8 of 104 |
-| ![A](https://img.shields.io/badge/-A-2ea043?style=flat-square) | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | 129k | 1,671 | 8.1 | 4 of 104 |
-| ![C](https://img.shields.io/badge/-C-bf8700?style=flat-square) | [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | 120k | 1,131 | 28.0 | 54 of 104 |
-| ![D](https://img.shields.io/badge/-D-bc4c00?style=flat-square) | [paperclipai/paperclip](https://github.com/paperclipai/paperclip) | 117k | 6,024 | 39.5 | 82 of 104 |
-| ![A](https://img.shields.io/badge/-A-2ea043?style=flat-square) | [supabase/supabase](https://github.com/supabase/supabase) | 116k | 6,859 | 17.3 | 20 of 104 |
-| ![D](https://img.shields.io/badge/-D-bc4c00?style=flat-square) | [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) | 109k | 1,205 | 47.2 | 94 of 104 |
+| ![A](https://img.shields.io/badge/-A-2ea043?style=flat-square) | [stablyai/orca](https://github.com/stablyai/orca) | 139k | 29,982 | 12.7 | 7 of 104 |
+| ![A](https://img.shields.io/badge/-A-2ea043?style=flat-square) | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | 129k | 1,664 | 8.1 | 4 of 104 |
+| ![C](https://img.shields.io/badge/-C-bf8700?style=flat-square) | [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | 120k | 1,131 | 28.0 | 53 of 104 |
+| ![D](https://img.shields.io/badge/-D-bc4c00?style=flat-square) | [paperclipai/paperclip](https://github.com/paperclipai/paperclip) | 117k | 6,009 | 39.6 | 81 of 104 |
+| ![A](https://img.shields.io/badge/-A-2ea043?style=flat-square) | [supabase/supabase](https://github.com/supabase/supabase) | 116k | 6,855 | 17.3 | 20 of 104 |
+| ![F](https://img.shields.io/badge/-F-cf222e?style=flat-square) | [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) | 109k | 1,129 | 49.0 | 94 of 104 |
 | ![A](https://img.shields.io/badge/-A-2ea043?style=flat-square) | [Egonex-AI/Understand-Anything](https://github.com/Egonex-AI/Understand-Anything) | 95k | 204 | 2.0 | 1 of 104 |
-| ![A](https://img.shields.io/badge/-A-2ea043?style=flat-square) | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | 94k | 1,541 | 15.2 | 15 of 104 |
+| ![A](https://img.shields.io/badge/-A-2ea043?style=flat-square) | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | 94k | 1,520 | 15.4 | 14 of 104 |
 | ![C](https://img.shields.io/badge/-C-bf8700?style=flat-square) | [koala73/worldmonitor](https://github.com/koala73/worldmonitor) | 91k | 1,316 | 31.6 | 67 of 104 |
-| ![B](https://img.shields.io/badge/-B-56a64b?style=flat-square) | [cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute) | 90k | 7,326 | 19.3 | 26 of 104 |
+| ![B](https://img.shields.io/badge/-B-56a64b?style=flat-square) | [cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute) | 90k | 7,325 | 19.3 | 25 of 104 |
 
 Cleanest of all: [Egonex-AI/Understand-Anything](https://github.com/Egonex-AI/Understand-Anything) at 2.0 knots per 1000 files. Knottiest: [teambit/bit](https://github.com/teambit/bit) at 128.5.
 
@@ -115,10 +115,13 @@ unknot score: B  24.6 knots per 1000 files (38 findings in 1808 files)
 | `import-cycle` | Files that import each other in a loop no folder cycle explains: inside one module, or through a parent folder. |
 | `tangle` | Two classes in different files that use each other. |
 | `field-leak` | Another file assigns to a field of a class with behaviour, or mutates the collection it holds. |
+| `shared-state` | A module-level object, array, Map or Set that two or more other files change. |
 | `shallow-module` | A file full of functions that only pass their own arguments to another module. |
 | `wide-injection` | A class that takes more than 9 collaborators (services, not values) through its constructor or `inject()`. |
 | `forward-ref` | `forwardRef()` used to silence a dependency cycle in NestJS or Angular. |
 | `prop-drilling` | A prop that travels through 3 or more components that only hand it down. |
+| `wide-component` | A component or custom hook with more than 15 state hooks and effects. |
+| `duplicate-type` | A type, interface, union or enum with 4 or more members declared again, same name and same members, in another file of the package. |
 | `wide-directory` | A directory with more than 40 source files and subdirectories. Migrations and generated `components/ui` folders do not count. |
 | `long-file` | A file with more than 1500 lines of code. Blank lines, comments, data tables and dictionaries are not counted. |
 
@@ -126,7 +129,7 @@ unknot score: B  24.6 knots per 1000 files (38 findings in 1808 files)
 
 One idea stands behind every rule: **deep modules, narrow interfaces** (John Ousterhout, *A Philosophy of Software Design*).
 
-**Precise by design.** An import the compiler erases is not a dependency, and neither is a lazy `import()` or a `require()` inside a function. A class named only in a type does not tangle. Reading a field is not a leak, and neither is assigning a callback slot such as `onmessage`. Binding a prop to an event of a child is using it, not drilling it. A dictionary with a few formatter functions is data, not a long file. A facade that does real work is not a shallow module. Value objects are not wide injections. Decorated controller methods are not wrappers. A parent folder and its children are one module.
+**Precise by design.** An import the compiler erases is not a dependency, and neither is a lazy `import()` or a `require()` inside a function. A class named only in a type does not tangle. Reading a field is not a leak, and neither is assigning a callback slot such as `onmessage`. Binding a prop to an event of a child is using it, not drilling it. A dictionary with a few formatter functions is data, not a long file. A facade that does real work is not a shallow module. Value objects are not wide injections. Decorated controller methods are not wrappers. A parent folder and its children are one module. A module split into a state file and one file that writes it is not shared state. The same type in two packages that cannot import each other is not a duplicate.
 
 ### Stack coverage
 
@@ -134,7 +137,7 @@ One idea stands behind every rule: **deep modules, narrow interfaces** (John Ous
 |---|---|
 | TypeScript, JavaScript | every rule, type-aware through the TypeScript compiler |
 | NestJS, Angular | providers, constructor injection, `inject()`, `forwardRef` |
-| React, Preact, Solid | components and props across files |
+| React, Preact, Solid | components and props across files, state hooks and effects |
 | Vue, Svelte, Astro | `<script>` and `<script setup>` blocks and frontmatter join the import graph under their own file names |
 | Monorepos | every `tsconfig.json`, workspaces, `references`, path aliases |
 

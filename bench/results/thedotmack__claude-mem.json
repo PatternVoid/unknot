@@ -5,11 +5,47 @@
  "created": "2025-08-31",
  "pushed": "2026-11-26",
  "desc": "Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and inject",
- "measuredAt": "2026-11-27T11:57:19.043Z",
+ "measuredAt": "2026-11-28T12:32:46.886Z",
  "commit": "9b3b78dfa53f80e7c9c447b9269ceda255ee99d9",
- "seconds": 6.5,
+ "seconds": 6,
  "files": 1131,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "src/server/generation/providers/GeminiObservationProvider.ts#GeminiBadRequestCategory <-> src/services/worker/GeminiProvider.ts#GeminiBadRequestCategory",
+   "title": "`GeminiBadRequestCategory` is declared 2 times with the same 5 members",
+   "at": "src/server/generation/providers/GeminiObservationProvider.ts:41",
+   "notes": [
+    "src/server/generation/providers/GeminiObservationProvider.ts:41: a copy of GeminiBadRequestCategory",
+    "src/services/worker/GeminiProvider.ts:191: a copy of GeminiBadRequestCategory"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/ui/my-work/src/components/focus-nav.tsx#FocusSelection <-> src/ui/my-work/src/store/store-types.ts#FocusSelection",
+   "title": "`FocusSelection` is declared 2 times with the same 4 members",
+   "at": "src/ui/my-work/src/components/focus-nav.tsx:22",
+   "notes": [
+    "src/ui/my-work/src/components/focus-nav.tsx:22: a copy of FocusSelection",
+    "src/ui/my-work/src/store/store-types.ts:86: a copy of FocusSelection"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/ui/my-work/src/data.ts#AgentTool <-> src/ui/my-work/src/setup/setup-reveal.ts#AgentTool",
+   "title": "`AgentTool` is declared 2 times with the same 4 members",
+   "at": "src/ui/my-work/src/data.ts:9",
+   "notes": [
+    "src/ui/my-work/src/data.ts:9: a copy of AgentTool",
+    "src/ui/my-work/src/setup/setup-reveal.ts:10: a copy of AgentTool"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "field-leak",
    "key": "src/services/work-view/data-source.d.mts#WorkStateSource.agentRevision",
@@ -234,6 +270,18 @@
    "status": "new"
   },
   {
+   "rule": "shared-state",
+   "key": "src/ui/my-work/src/data.ts#SAMPLE_REQUESTS",
+   "title": "`SAMPLE_REQUESTS` is module state that 2 other files change",
+   "at": "src/ui/my-work/src/data.ts:309",
+   "notes": [
+    "src/ui/my-work/src/live/sample-source.ts:94: writes to SAMPLE_REQUESTS",
+    "src/ui/my-work/src/store/slices/work-slice.ts:198: writes to SAMPLE_REQUESTS"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
    "rule": "tangle",
    "key": "src/services/worker-service.ts#WorkerService ~ src/services/worker/events/SessionEventBroadcaster.ts#SessionEventBroadcaster",
    "title": "`SessionEventBroadcaster` and `WorkerService` know each other",
@@ -259,6 +307,51 @@
    "body": [
     "SessionRoutes (src/services/worker/http/routes/SessionRoutes.ts) ◀━━▶ WorkerService (src/services/worker-service.ts)"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "integrations/eve/template/apps/web/app/_components/agent-chat-shell.tsx#AgentChatShell",
+   "title": "`AgentChatShell` holds 13 pieces of state and 4 effects, more than 15 together",
+   "at": "integrations/eve/template/apps/web/app/_components/agent-chat-shell.tsx:39",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "integrations/eve/template/apps/web/app/_components/session-chat-page.tsx#SessionChatPage",
+   "title": "`SessionChatPage` holds 7 pieces of state and 10 effects, more than 15 together",
+   "at": "integrations/eve/template/apps/web/app/_components/session-chat-page.tsx:33",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/ui/my-work/src/setup/setup-page.tsx#SetupPage",
+   "title": "`SetupPage` holds 16 pieces of state and 9 effects, more than 15 together",
+   "at": "src/ui/my-work/src/setup/setup-page.tsx:54",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/ui/viewer/App.tsx#App",
+   "title": "`App` holds 15 pieces of state and 8 effects, more than 15 together",
+   "at": "src/ui/viewer/App.tsx:63",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/ui/viewer/components/LogsModal.tsx#LogsDrawer",
+   "title": "`LogsDrawer` holds 18 pieces of state and 3 effects, more than 15 together",
+   "at": "src/ui/viewer/components/LogsModal.tsx:117",
+   "notes": [],
+   "body": [],
    "status": "new"
   },
   {

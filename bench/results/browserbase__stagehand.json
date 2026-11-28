@@ -5,11 +5,23 @@
  "created": "2024-03-24",
  "pushed": "2026-11-25",
  "desc": "The SDK to extract data and interact with any site on the web. Get started with Claude Code, Codex, Eve, Mastra, and more.",
- "measuredAt": "2026-11-27T12:11:08.809Z",
+ "measuredAt": "2026-11-28T12:44:22.224Z",
  "commit": "97ff3e1189d3205bee10127fdde992f3313ef228",
- "seconds": 2.8,
- "files": 712,
+ "seconds": 2.5,
+ "files": 710,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "packages/cli/src/lib/driver/cdp-tail.ts#CdpMessage <-> packages/cli/src/lib/driver/network-cdp-sidecar.ts#CdpMessage",
+   "title": "`CdpMessage` is declared 2 times with the same 6 members",
+   "at": "packages/cli/src/lib/driver/cdp-tail.ts:5",
+   "notes": [
+    "packages/cli/src/lib/driver/cdp-tail.ts:5: a copy of CdpMessage",
+    "packages/cli/src/lib/driver/network-cdp-sidecar.ts:7: a copy of CdpMessage"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "import-cycle",
    "key": "packages/integrations/pi-sdk/src/mcp.ts <-> packages/integrations/pi-sdk/src/session.ts",

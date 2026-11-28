@@ -5,11 +5,35 @@
  "created": "2025-04-11",
  "pushed": "2026-11-24",
  "desc": "Local, open-source AI app builder for power users ✨ v0 / Lovable / Replit / Bolt alternative 🌟 Star if you like it!",
- "measuredAt": "2026-11-27T12:13:12.455Z",
+ "measuredAt": "2026-11-28T12:46:04.970Z",
  "commit": "3abec4139ba6b6ed125b1bd72a5a441e6dd8264d",
- "seconds": 13.1,
+ "seconds": 11.4,
  "files": 1635,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "src/coolify_setup/setup_flow.ts#SetupStep <-> src/coolify_setup/state.ts#SetupStep",
+   "title": "`SetupStep` is declared 2 times with the same 8 members",
+   "at": "src/coolify_setup/setup_flow.ts:29",
+   "notes": [
+    "src/coolify_setup/setup_flow.ts:29: a copy of SetupStep",
+    "src/coolify_setup/state.ts:15: a copy of SetupStep"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/user_input/read_model.ts#UserInputOutcome <-> src/user_input/state.ts#UserInputOutcome",
+   "title": "`UserInputOutcome` is declared 2 times with the same 7 members",
+   "at": "src/user_input/read_model.ts:26",
+   "notes": [
+    "src/user_input/read_model.ts:26: a copy of UserInputOutcome",
+    "src/user_input/state.ts:123: a copy of UserInputOutcome"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "import-cycle",
    "key": "src/components/chat/AppBlueprintDesignDirection.tsx <-> src/components/chat/DyadAppBlueprintCard.tsx <-> src/components/chat/DyadCompaction.tsx <-> src/components/chat/DyadMarkdownParser.tsx <-> src/components/chat/DyadSecurityFinding.tsx <-> src/components/chat/DyadThink.tsx <-> src/components/chat/DyadWebSearchResult.tsx",
@@ -254,6 +278,69 @@
    "body": [
     "layers, lowest first: src/lib ◀ src/components/ui ◀ src/components/security ◀ src/github_ops ◀ src/screenshot ◀ src/window_infrastructure ◀ src/atoms ◀ src/components/preview_panel/plan ◀ src/hooks ◀ src/ipc/utils ◀ src/window_infrastructure/main ◀ src/db ◀ src/shared ◀ src/cloudflare_deploy ◀ src/prompts ◀ src/test_run_queue ◀ src/version_preview ◀ src/ipc/types ◀ src/ipc/shared ◀ src/main ◀ src/paths ◀ src/coolify_deploy ◀ src/coolify_setup ◀ src/neon_admin ◀ src/user_input ◀ src/app_wiring ◀ src/contexts ◀ src/components/plugins ◀ src/ipc/services/claude_code ◀ src/preview_iframe ◀ src/ipc/services ◀ src/ipc/handlers/compaction ◀ src/supabase_admin ◀ src/utils ◀ src/ipc/utils/sandbox ◀ src/pro/main/ipc/processors ◀ src/ipc/processors ◀ src/chat_stream ◀ src/pro/main/ipc/handlers/local_agent/subagents ◀ src/ipc/handlers ◀ src/plan_handoff ◀ src/pro/main/ipc/handlers/local_agent ◀ src/image_generation ◀ src/components/chat ◀ src/preview_console ◀ src/app_run ◀ src/first_prompt ◀ src/components/settings ◀ src/routes/settings/providers ◀ src/components ◀ src/components/preview_panel ◀ src/pro/ui/components/Annotator ◀ src/pro/main/ipc/handlers/local_agent/processors ◀ src/pro/main/ipc/handlers/local_agent/tools ◀ src/voice_to_text"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/components/GitHubConnector.tsx#UnconnectedGitHubConnector",
+   "title": "`UnconnectedGitHubConnector` holds 15 pieces of state and 3 effects, more than 15 together",
+   "at": "src/components/GitHubConnector.tsx:749",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/components/HelpDialog.tsx#HelpDialog",
+   "title": "`HelpDialog` holds 22 pieces of state and 7 effects, more than 15 together",
+   "at": "src/components/HelpDialog.tsx:223",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/components/ImportAppDialog.tsx#ImportAppDialog",
+   "title": "`ImportAppDialog` holds 14 pieces of state and 2 effects, more than 15 together",
+   "at": "src/components/ImportAppDialog.tsx:48",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/components/preview_panel/PreviewIframe.tsx#PreviewIframe",
+   "title": "`PreviewIframe` holds 9 pieces of state and 13 effects, more than 15 together",
+   "at": "src/components/preview_panel/PreviewIframe.tsx:119",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/components/VercelConnector.tsx#UnconnectedVercelConnector",
+   "title": "`UnconnectedVercelConnector` holds 15 pieces of state and 2 effects, more than 15 together",
+   "at": "src/components/VercelConnector.tsx:209",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/hooks/useTestRecorder.ts#useTestRecorder",
+   "title": "`useTestRecorder` holds 1 piece of state and 16 effects, more than 15 together",
+   "at": "src/hooks/useTestRecorder.ts:75",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/pages/app-details.tsx#AppDetailsPage",
+   "title": "`AppDetailsPage` holds 15 pieces of state and 2 effects, more than 15 together",
+   "at": "src/pages/app-details.tsx:99",
+   "notes": [],
+   "body": [],
    "status": "new"
   },
   {

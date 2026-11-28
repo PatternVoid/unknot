@@ -4,7 +4,7 @@ import { SEPARATOR } from './rules/types.ts';
 
 export const ALLOW_FILE = '.unknot.allow';
 const FIRST_RULES = ['module-cycle', 'tangle', 'field-leak', 'shallow-module'];
-const GROUP_RULES = new Set(['module-cycle', 'import-cycle']);
+const GROUP_RULES = new Set(['module-cycle', 'import-cycle', 'duplicate-type']);
 const HEADER = ['# Structure debt that existed when this project adopted unknot.', '# Fixing an entry never fails the run; anything not listed here does.'];
 
 export interface Baseline {

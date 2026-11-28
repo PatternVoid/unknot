@@ -5,11 +5,23 @@
  "created": "2026-01-31",
  "pushed": "2026-11-26",
  "desc": "Your own always-on AI assistant: self-hosted, open source, lightweight. Each agent runs in its own container on your machine, on the harness",
- "measuredAt": "2026-11-27T12:07:31.548Z",
+ "measuredAt": "2026-11-28T12:41:31.329Z",
  "commit": "9774cb596a32039d9464d78174ec5ed9531a9898",
  "seconds": 1.3,
- "files": 303,
+ "files": 300,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "src/mailbox/sqlite/tasks.ts#TaskUpdate <-> src/mailbox/types.ts#TaskUpdate",
+   "title": "`TaskUpdate` is declared 2 times with the same 4 members",
+   "at": "src/mailbox/sqlite/tasks.ts:81",
+   "notes": [
+    "src/mailbox/sqlite/tasks.ts:81: a copy of TaskUpdate",
+    "src/mailbox/types.ts:59: a copy of TaskUpdate"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "field-leak",
    "key": "src/community-portal/device-client.ts#DeviceClient.local",
@@ -79,7 +91,7 @@
   {
    "rule": "wide-directory",
    "key": "src",
-   "title": "`src/` is wide: it holds 68 files and directories, more than 40",
+   "title": "`src/` is wide: it holds 66 files and directories, more than 40",
    "at": "src/anchored-dir.ts",
    "notes": [],
    "body": [],

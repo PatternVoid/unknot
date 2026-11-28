@@ -5,11 +5,59 @@
  "created": "2026-03-15",
  "pushed": "2026-11-26",
  "desc": "Run agents like Hermes, LangChain Deep Agents, and OpenClaw more securely inside NVIDIA OpenShell with managed inference",
- "measuredAt": "2026-11-27T12:12:42.762Z",
+ "measuredAt": "2026-11-28T12:45:39.147Z",
  "commit": "9e197055938fde927ed5d57ba5e00f200d74b626",
- "seconds": 13.9,
- "files": 2004,
+ "seconds": 11,
+ "files": 1967,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "src/lib/config/model.ts#Primitive <-> src/lib/domain/config/export-evidence.ts#Primitive",
+   "title": "`Primitive` is declared 2 times with the same 7 members",
+   "at": "src/lib/config/model.ts:602",
+   "notes": [
+    "src/lib/config/model.ts:602: a copy of Primitive",
+    "src/lib/domain/config/export-evidence.ts:41: a copy of Primitive"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/lib/onboard.ts#RemoteProviderConfigEntry <-> src/lib/onboard/resume-provider-recovery.ts#RemoteProviderConfigEntry",
+   "title": "`RemoteProviderConfigEntry` is declared 2 times with the same 9 members",
+   "at": "src/lib/onboard.ts:248",
+   "notes": [
+    "src/lib/onboard.ts:248: a copy of RemoteProviderConfigEntry",
+    "src/lib/onboard/resume-provider-recovery.ts:16: a copy of RemoteProviderConfigEntry"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/lib/onboard/experimental/portable-runtime-readiness.ts#CommandResult <-> src/lib/onboard/experimental/portable-runtime-receipt-readiness.ts#CommandResult",
+   "title": "`CommandResult` is declared 2 times with the same 4 members",
+   "at": "src/lib/onboard/experimental/portable-runtime-readiness.ts:49",
+   "notes": [
+    "src/lib/onboard/experimental/portable-runtime-readiness.ts:49: a copy of CommandResult",
+    "src/lib/onboard/experimental/portable-runtime-receipt-readiness.ts:28: a copy of CommandResult"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/lib/onboard/preflight.ts#ContainerRuntime <-> src/lib/platform.ts#ContainerRuntime",
+   "title": "`ContainerRuntime` is declared 2 times with the same 5 members",
+   "at": "src/lib/onboard/preflight.ts:142",
+   "notes": [
+    "src/lib/onboard/preflight.ts:142: a copy of ContainerRuntime",
+    "src/lib/platform.ts:12: a copy of ContainerRuntime"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "long-file",
    "key": "nemoclaw/src/blueprint/runner.ts",
@@ -395,7 +443,7 @@
   {
    "rule": "module-cycle",
    "key": "src/lib/actions <-> src/lib/actions/dns <-> src/lib/actions/sandbox <-> src/lib/actions/sandbox/agents <-> src/lib/actions/sandbox/launch-readiness <-> src/lib/actions/sandbox/lifecycle <-> src/lib/actions/sandbox/runtime <-> src/lib/actions/sandbox/snapshot <-> src/lib/actions/telemetry <-> src/lib/adapters/docker <-> src/lib/adapters/http <-> src/lib/adapters/openshell <-> src/lib/adapters/podman <-> src/lib/adapters/sandbox <-> src/lib/adapters/telemetry <-> src/lib/advisories/checks/host <-> src/lib/agent <-> src/lib/cli <-> src/lib/config <-> src/lib/core <-> src/lib/credentials <-> src/lib/dashboard <-> src/lib/domain <-> src/lib/domain/lifecycle <-> src/lib/domain/sandbox <-> src/lib/domain/telemetry <-> src/lib/inference <-> src/lib/inference/gateway <-> src/lib/inference/llama-cpp <-> src/lib/inference/local-model-profile <-> src/lib/inference/managed-dcode <-> src/lib/inference/model-acquisition <-> src/lib/inference/native-local <-> src/lib/inference/native-nvidia <-> src/lib/inference/native-provider <-> src/lib/inference/ollama <-> src/lib/inference/serving <-> src/lib/messaging <-> src/lib/messaging/applier <-> src/lib/messaging/applier/conflict-detection <-> src/lib/messaging/channels <-> src/lib/messaging/channels/discord/hooks <-> src/lib/messaging/channels/googlechat/hooks <-> src/lib/messaging/channels/slack/hooks <-> src/lib/messaging/channels/teams/hooks <-> src/lib/messaging/channels/telegram/hooks <-> src/lib/messaging/channels/wechat/hooks <-> src/lib/messaging/channels/whatsapp/hooks <-> src/lib/messaging/compiler <-> src/lib/messaging/compiler/engines <-> src/lib/messaging/hooks <-> src/lib/messaging/hooks/common <-> src/lib/onboard <-> src/lib/onboard/compute <-> src/lib/onboard/diagnostics <-> src/lib/onboard/experimental <-> src/lib/onboard/external-component <-> src/lib/onboard/gateway <-> src/lib/onboard/gateway-binding <-> src/lib/onboard/hermes <-> src/lib/onboard/inference-providers <-> src/lib/onboard/machine <-> src/lib/onboard/managed-image <-> src/lib/onboard/managed-startup <-> src/lib/onboard/runtime-provider <-> src/lib/onboard/switchyard <-> src/lib/onboard/windows-mxc <-> src/lib/onboard/workload <-> src/lib/policy <-> src/lib/readiness <-> src/lib/sandbox <-> src/lib/sandbox-base-image <-> src/lib/security <-> src/lib/state <-> src/lib/state/audit <-> src/lib/state/migrations <-> src/lib/state/onboard-session <-> src/lib/state/registry <-> src/lib/tunnel",
-   "title": "79 modules import each other; 308 imports go against the layers",
+   "title": "79 modules import each other; 305 imports go against the layers",
    "at": "src/lib/actions/sandbox/rebuild-post-restore-phase.ts",
    "notes": [
     "upward import: src/lib/actions/sandbox/rebuild-post-restore-phase.ts -> src/lib/onboard/machine/finalization-deps.ts",
@@ -409,10 +457,10 @@
     "upward import: src/lib/adapters/openshell/providers.ts -> src/lib/inference/native-nvidia/contract.ts",
     "upward import: src/lib/adapters/openshell/sandbox-config.ts -> src/lib/config/canonical-mapping.ts",
     "upward import: src/lib/adapters/openshell/sandbox-config.ts -> src/lib/policy/sandbox-policy-validation.ts",
-    "upward import: src/lib/agent/terminal-smoke.ts -> src/lib/actions/sandbox/connect-inference-route-probe.ts"
+    "upward import: src/lib/agent/candidate.ts -> src/lib/onboard/managed-image/contract.ts"
    ],
    "body": [
-    "layers, lowest first: src/lib/core ◀ src/lib/dashboard ◀ src/lib/domain/sandbox ◀ src/lib/messaging/channels/whatsapp/hooks ◀ src/lib/onboard/gateway-binding ◀ src/lib/state/migrations ◀ src/lib/adapters/openshell ◀ src/lib/adapters/sandbox ◀ src/lib/messaging ◀ src/lib/state ◀ src/lib/inference/gateway ◀ src/lib/inference ◀ src/lib/cli ◀ src/lib/security ◀ src/lib/adapters/http ◀ src/lib/adapters/podman ◀ src/lib/domain ◀ src/lib/adapters/docker ◀ src/lib/actions/dns ◀ src/lib/inference/model-acquisition ◀ src/lib/onboard/diagnostics ◀ src/lib/state/audit ◀ src/lib/onboard/runtime-provider ◀ src/lib/onboard/compute ◀ src/lib/onboard/windows-mxc ◀ src/lib/sandbox-base-image ◀ src/lib/inference/native-provider ◀ src/lib/inference/native-nvidia ◀ src/lib/inference/managed-dcode ◀ src/lib/onboard ◀ src/lib/advisories/checks/host ◀ src/lib/domain/lifecycle ◀ src/lib/agent ◀ src/lib/onboard/managed-image ◀ src/lib/state/registry ◀ src/lib/inference/native-local ◀ src/lib/onboard/hermes ◀ src/lib/onboard/experimental ◀ src/lib/policy ◀ src/lib/config ◀ src/lib/sandbox ◀ src/lib/credentials ◀ src/lib/inference/ollama ◀ src/lib/messaging/channels/telegram/hooks ◀ src/lib/messaging/channels/wechat/hooks ◀ src/lib/readiness ◀ src/lib/inference/serving ◀ src/lib/domain/telemetry ◀ src/lib/adapters/telemetry ◀ src/lib/state/onboard-session ◀ src/lib/onboard/external-component ◀ src/lib/onboard/gateway ◀ src/lib/messaging/channels ◀ src/lib/messaging/applier/conflict-detection ◀ src/lib/messaging/hooks/common ◀ src/lib/messaging/channels/discord/hooks ◀ src/lib/messaging/channels/googlechat/hooks ◀ src/lib/onboard/managed-startup ◀ src/lib/onboard/switchyard ◀ src/lib/actions/sandbox/launch-readiness ◀ src/lib/onboard/workload ◀ src/lib/inference/llama-cpp ◀ src/lib/inference/local-model-profile ◀ src/lib/onboard/inference-providers ◀ src/lib/actions/telemetry ◀ src/lib/actions/sandbox/agents ◀ src/lib/messaging/applier ◀ src/lib/messaging/hooks ◀ src/lib/messaging/channels/slack/hooks ◀ src/lib/messaging/channels/teams/hooks ◀ src/lib/messaging/compiler ◀ src/lib/tunnel ◀ src/lib/actions/sandbox ◀ src/lib/onboard/machine ◀ src/lib/messaging/compiler/engines ◀ src/lib/actions ◀ src/lib/actions/sandbox/snapshot ◀ src/lib/actions/sandbox/lifecycle ◀ src/lib/actions/sandbox/runtime"
+    "layers, lowest first: src/lib/core ◀ src/lib/dashboard ◀ src/lib/domain/sandbox ◀ src/lib/messaging/channels/whatsapp/hooks ◀ src/lib/onboard/gateway-binding ◀ src/lib/state/migrations ◀ src/lib/adapters/openshell ◀ src/lib/adapters/sandbox ◀ src/lib/messaging ◀ src/lib/state ◀ src/lib/inference/gateway ◀ src/lib/inference ◀ src/lib/cli ◀ src/lib/security ◀ src/lib/adapters/http ◀ src/lib/adapters/podman ◀ src/lib/domain ◀ src/lib/adapters/docker ◀ src/lib/actions/dns ◀ src/lib/inference/model-acquisition ◀ src/lib/onboard/diagnostics ◀ src/lib/state/audit ◀ src/lib/onboard/runtime-provider ◀ src/lib/onboard/compute ◀ src/lib/onboard/windows-mxc ◀ src/lib/sandbox-base-image ◀ src/lib/inference/native-provider ◀ src/lib/inference/native-nvidia ◀ src/lib/inference/managed-dcode ◀ src/lib/onboard ◀ src/lib/advisories/checks/host ◀ src/lib/domain/lifecycle ◀ src/lib/agent ◀ src/lib/onboard/managed-image ◀ src/lib/state/registry ◀ src/lib/inference/native-local ◀ src/lib/onboard/hermes ◀ src/lib/onboard/experimental ◀ src/lib/policy ◀ src/lib/config ◀ src/lib/sandbox ◀ src/lib/credentials ◀ src/lib/inference/ollama ◀ src/lib/messaging/channels/telegram/hooks ◀ src/lib/messaging/channels/wechat/hooks ◀ src/lib/readiness ◀ src/lib/inference/serving ◀ src/lib/domain/telemetry ◀ src/lib/adapters/telemetry ◀ src/lib/state/onboard-session ◀ src/lib/onboard/external-component ◀ src/lib/onboard/gateway ◀ src/lib/messaging/channels ◀ src/lib/messaging/applier/conflict-detection ◀ src/lib/messaging/hooks/common ◀ src/lib/messaging/channels/discord/hooks ◀ src/lib/messaging/channels/googlechat/hooks ◀ src/lib/onboard/managed-startup ◀ src/lib/onboard/switchyard ◀ src/lib/actions/sandbox/launch-readiness ◀ src/lib/onboard/workload ◀ src/lib/actions/telemetry ◀ src/lib/actions/sandbox/agents ◀ src/lib/inference/llama-cpp ◀ src/lib/inference/local-model-profile ◀ src/lib/onboard/inference-providers ◀ src/lib/messaging/applier ◀ src/lib/messaging/hooks ◀ src/lib/messaging/channels/slack/hooks ◀ src/lib/messaging/channels/teams/hooks ◀ src/lib/messaging/compiler ◀ src/lib/tunnel ◀ src/lib/actions/sandbox ◀ src/lib/onboard/machine ◀ src/lib/messaging/compiler/engines ◀ src/lib/actions ◀ src/lib/actions/sandbox/snapshot ◀ src/lib/actions/sandbox/lifecycle ◀ src/lib/actions/sandbox/runtime"
    ],
    "status": "new"
   },
@@ -501,7 +549,7 @@
   {
    "rule": "wide-directory",
    "key": "src/lib/actions/sandbox",
-   "title": "`src/lib/actions/sandbox/` is wide: it holds 176 files and directories, more than 40",
+   "title": "`src/lib/actions/sandbox/` is wide: it holds 173 files and directories, more than 40",
    "at": "src/lib/actions/sandbox/auto-pair-approval.ts",
    "notes": [],
    "body": [],
@@ -510,7 +558,7 @@
   {
    "rule": "wide-directory",
    "key": "src/lib/adapters/openshell",
-   "title": "`src/lib/adapters/openshell/` is wide: it holds 85 files and directories, more than 40",
+   "title": "`src/lib/adapters/openshell/` is wide: it holds 83 files and directories, more than 40",
    "at": "src/lib/adapters/openshell/client.ts",
    "notes": [],
    "body": [],
@@ -519,7 +567,7 @@
   {
    "rule": "wide-directory",
    "key": "src/lib/inference",
-   "title": "`src/lib/inference/` is wide: it holds 81 files and directories, more than 40",
+   "title": "`src/lib/inference/` is wide: it holds 77 files and directories, more than 40",
    "at": "src/lib/inference/bedrock-runtime-adapter.ts",
    "notes": [],
    "body": [],
@@ -528,7 +576,7 @@
   {
    "rule": "wide-directory",
    "key": "src/lib/onboard",
-   "title": "`src/lib/onboard/` is wide: it holds 323 files and directories, more than 40",
+   "title": "`src/lib/onboard/` is wide: it holds 322 files and directories, more than 40",
    "at": "src/lib/onboard/agent-dashboard-forward.ts",
    "notes": [],
    "body": [],
@@ -537,7 +585,7 @@
   {
    "rule": "wide-directory",
    "key": "src/lib/onboard/runtime-provider",
-   "title": "`src/lib/onboard/runtime-provider/` is wide: it holds 54 files and directories, more than 40",
+   "title": "`src/lib/onboard/runtime-provider/` is wide: it holds 51 files and directories, more than 40",
    "at": "src/lib/onboard/runtime-provider/access.ts",
    "notes": [],
    "body": [],

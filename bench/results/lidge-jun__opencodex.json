@@ -5,11 +5,103 @@
  "created": "2026-06-18",
  "pushed": "2026-11-26",
  "desc": "Universal provider proxy for OpenAI Codex & Claude Code — use any LLM (Claude, Gemini, Grok, DeepSeek, Ollama…) with Codex CLI, App, SDK, an",
- "measuredAt": "2026-11-27T12:14:51.142Z",
+ "measuredAt": "2026-11-28T12:47:25.683Z",
  "commit": "8ef15263e6a4318adc15db83dd054adde07d0ee0",
- "seconds": 15.7,
+ "seconds": 13.6,
  "files": 3384,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "gui/src/components/combo-workspace-types.ts#ModelOption <-> gui/src/pages/Combos.tsx#ModelOption",
+   "title": "`ModelOption` is declared 2 times with the same 7 members",
+   "at": "gui/src/components/combo-workspace-types.ts:17",
+   "notes": [
+    "gui/src/components/combo-workspace-types.ts:17: a copy of ModelOption",
+    "gui/src/pages/Combos.tsx:39: a copy of ModelOption"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "gui/src/i18n/account-probe-copy.ts#Locale <-> gui/src/i18n/codex-cli-update-copy.ts#Locale <-> gui/src/i18n/connections-copy.ts#Locale <-> gui/src/i18n/desktop-compatibility-copy.ts#Locale <-> gui/src/i18n/gateway-clients-copy.ts#Locale <-> gui/src/i18n/getting-started-copy.ts#Locale <-> gui/src/i18n/models-overall-copy.ts#Locale <-> gui/src/i18n/remote-link-child-copy.ts#Locale <-> gui/src/i18n/remote-link-diagnostics-copy.ts#Locale <-> gui/src/i18n/shell-v2-copy.ts#Locale <-> gui/src/i18n/v2-pages/copy-table.ts#Locale <-> gui/src/status-codes.ts#Locale",
+   "title": "`Locale` is declared 12 times with the same 12 members",
+   "at": "gui/src/i18n/account-probe-copy.ts:1",
+   "notes": [
+    "gui/src/i18n/account-probe-copy.ts:1: a copy of Locale",
+    "gui/src/i18n/codex-cli-update-copy.ts:6: a copy of Locale",
+    "gui/src/i18n/connections-copy.ts:6: a copy of Locale",
+    "gui/src/i18n/desktop-compatibility-copy.ts:1: a copy of Locale",
+    "gui/src/i18n/gateway-clients-copy.ts:7: a copy of Locale",
+    "gui/src/i18n/getting-started-copy.ts:6: a copy of Locale",
+    "gui/src/i18n/models-overall-copy.ts:1: a copy of Locale",
+    "gui/src/i18n/remote-link-child-copy.ts:6: a copy of Locale"
+   ],
+   "body": [
+    "and 4 more copies"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "gui/src/pages/dashboard-shared.ts#ShadowCallData <-> gui/src/pages/models-shared.ts#ShadowCallData",
+   "title": "`ShadowCallData` is declared 2 times with the same 4 members",
+   "at": "gui/src/pages/dashboard-shared.ts:141",
+   "notes": [
+    "gui/src/pages/dashboard-shared.ts:141: a copy of ShadowCallData",
+    "gui/src/pages/models-shared.ts:194: a copy of ShadowCallData"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/routing/identity-domains.ts#ConversationStateCarriers <-> src/server/responses/account-change-state.ts#ConversationStateCarriers",
+   "title": "`ConversationStateCarriers` is declared 2 times with the same 4 members",
+   "at": "src/routing/identity-domains.ts:421",
+   "notes": [
+    "src/routing/identity-domains.ts:421: a copy of ConversationStateCarriers",
+    "src/server/responses/account-change-state.ts:58: a copy of ConversationStateCarriers"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/routing/identity-domains.ts#PortabilityDenial <-> src/server/responses/account-change-state.ts#PortabilityDenial",
+   "title": "`PortabilityDenial` is declared 2 times with the same 4 members",
+   "at": "src/routing/identity-domains.ts:411",
+   "notes": [
+    "src/routing/identity-domains.ts:411: a copy of PortabilityDenial",
+    "src/server/responses/account-change-state.ts:48: a copy of PortabilityDenial"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/server/request-log.ts#CacheDiagnosticHooks <-> src/usage/cache-diagnostic.ts#CacheDiagnosticHooks",
+   "title": "`CacheDiagnosticHooks` is declared 2 times with the same 4 members",
+   "at": "src/server/request-log.ts:114",
+   "notes": [
+    "src/server/request-log.ts:114: a copy of CacheDiagnosticHooks",
+    "src/usage/cache-diagnostic.ts:441: a copy of CacheDiagnosticHooks"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/server/responses-custom-tool-repair.ts#PendingArgumentBlock <-> src/server/responses-tool-search-repair.ts#PendingArgumentBlock",
+   "title": "`PendingArgumentBlock` is declared 2 times with the same 4 members",
+   "at": "src/server/responses-custom-tool-repair.ts:59",
+   "notes": [
+    "src/server/responses-custom-tool-repair.ts:59: a copy of PendingArgumentBlock",
+    "src/server/responses-tool-search-repair.ts:19: a copy of PendingArgumentBlock"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "import-cycle",
    "key": "gui/src/remote-link-api.ts <-> gui/src/remote-link-child-ops-api.ts",
@@ -249,6 +341,222 @@
    "body": [
     "layers, lowest first: src/lib ◀ src/oauth/devin ◀ src/responses/state ◀ src/tray ◀ src/providers ◀ src/codex ◀ src/storage ◀ src/config ◀ src/chatgpt/app-server-shim ◀ src/plugins ◀ src/quota ◀ src/remote-control ◀ src/link ◀ src/messaging ◀ src/responses ◀ src/adapters/cursor ◀ src/adapters/devin ◀ src/providers/registry ◀ src/oauth ◀ src/local-credentials ◀ src/usage ◀ src/companion ◀ src/routing/history ◀ src/claude ◀ src/combos ◀ src/grok ◀ src/adapters ◀ src/lab/conformance ◀ src/lab/events ◀ src/lab/artifacts ◀ src/lab/live ◀ src/service ◀ src/protocols ◀ src/codex/catalog ◀ src/adapters/openai-responses ◀ src/codex/internal ◀ src/server ◀ src/chat ◀ src/protocols/codecs ◀ src/client ◀ src/claude/intercept ◀ src/adapters/anthropic ◀ src/adapters/coding-agent ◀ src/adapters/codebuddy ◀ src/adapters/claude-cli ◀ src/adapters/qoder ◀ src/codex/inject ◀ src/integrations/gateway-clients ◀ src/routing ◀ src/codex/routing ◀ src/clients ◀ src/adapters/openai-chat ◀ src/adapters/devin/cloud-direct ◀ src/config/schema ◀ src/providers/quota ◀ src/oauth/account-import ◀ src/quota-pool ◀ src/integrations ◀ src/clients/config-export ◀ src/update ◀ src/sidecar ◀ src/vision ◀ src/web-search ◀ src/bridge ◀ src/protocols/encoders ◀ src/server/inference ◀ src/lab/query ◀ src/routing/compatibility ◀ src/lab/automation ◀ src/server/responses ◀ src/adapters/agy-acp ◀ src/advisor ◀ src/images ◀ src/telemetry ◀ src/codex/desktop-app ◀ src/codex/desktop-compatibility ◀ src/lab/ledger ◀ src/lab/fabric ◀ src/lab/projection ◀ src/lab/public ◀ src/server/management ◀ src/remote ◀ src/telemetry/profile ◀ src/cli ◀ src/desktop-update ◀ src/lab/observe ◀ src/adapters/m365-copilot"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "src/codex/catalog/aggregation.ts#openAiApiCollisionWarnings",
+   "title": "`openAiApiCollisionWarnings` is module state that 2 other files change",
+   "at": "src/codex/catalog/aggregation.ts:41",
+   "notes": [
+    "src/codex/catalog/build-entries.ts:346: writes to openAiApiCollisionWarnings",
+    "src/codex/catalog/routed-gather.ts:928: writes to openAiApiCollisionWarnings"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "src/providers/quota/account-cache.ts#accountQuotaCache",
+   "title": "`accountQuotaCache` is module state that 2 other files change",
+   "at": "src/providers/quota/account-cache.ts:170",
+   "notes": [
+    "src/providers/quota.ts:413: writes to accountQuotaCache",
+    "src/providers/quota/vendor-probes-oauth.ts:447: writes to accountQuotaCache"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "src/providers/quota/account-cache.ts#accountQuotaInflight",
+   "title": "`accountQuotaInflight` is module state that 2 other files change",
+   "at": "src/providers/quota/account-cache.ts:278",
+   "notes": [
+    "src/providers/quota.ts:415: writes to accountQuotaInflight",
+    "src/providers/quota/anthropic-account-quota.ts:109: writes to accountQuotaInflight"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "src/providers/quota/report-cache.ts#accountReportCurrent",
+   "title": "`accountReportCurrent` is module state that 2 other files change",
+   "at": "src/providers/quota/report-cache.ts:25",
+   "notes": [
+    "src/providers/quota.ts:427: writes to accountReportCurrent",
+    "src/providers/quota/vendor-probes-oauth.ts:418: writes to accountReportCurrent"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "src/responses/state/spill-failure.ts#admissionCounters",
+   "title": "`admissionCounters` is module state that 2 other files change",
+   "at": "src/responses/state/spill-failure.ts:124",
+   "notes": [
+    "src/responses/state.ts:468: writes to admissionCounters",
+    "src/responses/state/spill-queue.ts:238: writes to admissionCounters"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "src/server/request-log-attempt-recovery.ts#sealedCredentialRefusals",
+   "title": "`sealedCredentialRefusals` is module state that 2 other files change",
+   "at": "src/server/request-log-attempt-recovery.ts:5",
+   "notes": [
+    "src/server/credential-recovery-attempt.ts:15: writes to sealedCredentialRefusals",
+    "src/server/request-log.ts:1856: writes to sealedCredentialRefusals"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "gui/src/App.tsx#App",
+   "title": "`App` holds 16 pieces of state and 12 effects, more than 15 together",
+   "at": "gui/src/App.tsx:125",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "gui/src/components/CodexAccountPool.tsx#CodexAccountPool",
+   "title": "`CodexAccountPool` holds 21 pieces of state and 7 effects, more than 15 together",
+   "at": "gui/src/components/CodexAccountPool.tsx:52",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "gui/src/components/provider-workspace/ProviderAuthPanel.tsx#ProviderAuthPanel",
+   "title": "`ProviderAuthPanel` holds 15 pieces of state and 1 effect, more than 15 together",
+   "at": "gui/src/components/provider-workspace/ProviderAuthPanel.tsx:194",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "gui/src/components/provider-workspace/ProviderSettings.tsx#ProviderSettingsForm",
+   "title": "`ProviderSettingsForm` holds 37 pieces of state and 10 effects, more than 15 together",
+   "at": "gui/src/components/provider-workspace/ProviderSettings.tsx:108",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "gui/src/components/provider-workspace/ProviderWorkspaceShell.tsx#ProviderWorkspaceShell",
+   "title": "`ProviderWorkspaceShell` holds 17 pieces of state and 5 effects, more than 15 together",
+   "at": "gui/src/components/provider-workspace/ProviderWorkspaceShell.tsx:82",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "gui/src/hooks/useCodexAccountPool.ts#useCodexAccountPool",
+   "title": "`useCodexAccountPool` holds 16 pieces of state and 6 effects, more than 15 together",
+   "at": "gui/src/hooks/useCodexAccountPool.ts:230",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "gui/src/hooks/useProviderAccountPools.ts#useProviderAccountPools",
+   "title": "`useProviderAccountPools` holds 11 pieces of state and 5 effects, more than 15 together",
+   "at": "gui/src/hooks/useProviderAccountPools.ts:166",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "gui/src/pages/ClaudeDesktop.tsx#ClaudeDesktop",
+   "title": "`ClaudeDesktop` holds 16 pieces of state and 0 effects, more than 15 together",
+   "at": "gui/src/pages/ClaudeDesktop.tsx:265",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "gui/src/pages/Models.tsx#Models",
+   "title": "`Models` holds 74 pieces of state and 12 effects, more than 15 together",
+   "at": "gui/src/pages/Models.tsx:138",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "gui/src/pages/Providers.tsx#Providers",
+   "title": "`Providers` holds 16 pieces of state and 6 effects, more than 15 together",
+   "at": "gui/src/pages/Providers.tsx:227",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "gui/src/pages/RemoteLink.tsx#RemoteLink",
+   "title": "`RemoteLink` holds 24 pieces of state and 5 effects, more than 15 together",
+   "at": "gui/src/pages/RemoteLink.tsx:208",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "gui/src/pages/RoutingProfiles.tsx#RoutingProfiles",
+   "title": "`RoutingProfiles` holds 20 pieces of state and 3 effects, more than 15 together",
+   "at": "gui/src/pages/RoutingProfiles.tsx:245",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "gui/src/pages/Subagents.tsx#Subagents",
+   "title": "`Subagents` holds 15 pieces of state and 3 effects, more than 15 together",
+   "at": "gui/src/pages/Subagents.tsx:35",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "gui/src/pages/Tray.tsx#Tray",
+   "title": "`Tray` holds 15 pieces of state and 3 effects, more than 15 together",
+   "at": "gui/src/pages/Tray.tsx:22",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "gui/src/pages/usage-companion-panel.tsx#UsageCompanionPanel",
+   "title": "`UsageCompanionPanel` holds 12 pieces of state and 8 effects, more than 15 together",
+   "at": "gui/src/pages/usage-companion-panel.tsx:47",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "gui/src/pages/use-dashboard-data.ts#useDashboardData",
+   "title": "`useDashboardData` holds 49 pieces of state and 18 effects, more than 15 together",
+   "at": "gui/src/pages/use-dashboard-data.ts:148",
+   "notes": [],
+   "body": [],
    "status": "new"
   },
   {

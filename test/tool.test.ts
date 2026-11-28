@@ -270,7 +270,8 @@ test('init records the debt, adds the Stop hook and the agent rules, and is safe
 test('the score grades a project and every rule has a weight', async () => {
   const { RULES } = await import('../src/rules/index.ts');
   const { WEIGHTS, score, badge } = await import('../src/score.ts');
-  for (const rule of RULES) assert.ok(WEIGHTS[rule.id], rule.id);
+  for (const rule of RULES) assert.ok(rule.id in WEIGHTS, rule.id);
+  assert.equal(score([finding('duplicate-type', 'a.ts#A <-> b.ts#A'), finding('shared-state', 'a.ts#s'), finding('wide-component', 'a.tsx#A')], 50).knots, 0);
   assert.equal(score([], 50).grade, 'A');
   assert.equal(score([finding('module-cycle', 'a <-> b')], 50).knots, 14.3);
   assert.equal(score([finding('field-leak', 'x.ts#X.a'), finding('field-leak', 'x.ts#X.b')], 700).knots, 3);
@@ -412,4 +413,42 @@ test('a cycle that closes only through a barrel names the direct imports', () =>
     'src/cart/price.ts': "import { total } from './index';\nexport const price = (): number => (total.length ? 1 : 2);\n",
   });
   assert.deepEqual(bodyOf(real), [['in the cycle: src/cart/index.ts, src/cart/price.ts, src/cart/total.ts']]);
+});
+
+const findingsOf = (dir: string, rule: string) => (JSON.parse(unknot(dir, '--all', '--format', 'json').stdout).findings as Finding[]).filter((f) => f.rule === rule);
+
+test('a type declared twice with the same members in one package is a duplicate, across packages it is not', () => {
+  const user = 'export interface User {\n  id: string;\n  name: string;\n  email: string;\n  role: string;\n}\n';
+  const dir = project({
+    'tsconfig.json': TSCONFIG,
+    'package.json': '{}',
+    'src/a/user.ts': user,
+    'src/b/account.ts': 'export interface User {\n  role: string;\n  email: string;\n  id: string;\n  name: string;\n}\nexport type Pair = { a: number; b: number; c: number };\n',
+    'src/c/other.ts': 'export interface User {\n  id: number;\n  name: string;\n  email: string;\n  role: string;\n}\nexport type Pair = { a: number; b: number; c: number };\n',
+    'web/package.json': '{}',
+    'web/user.ts': user,
+  });
+  assert.deepEqual(findingsOf(dir, 'duplicate-type').map((f) => f.key), ['src/a/user.ts#User <-> src/b/account.ts#User']);
+});
+
+test('module state written from two other files is shared state; one writer, a handler slot and a regex are not', () => {
+  const dir = project({
+    'tsconfig.json': TSCONFIG,
+    'src/store.ts': 'export const cache = new Map<string, number>();\nexport const settings = { retries: 1, onDone: null as null | (() => void) };\nexport const single: string[] = [];\nexport const PATTERN = /a/g;\n',
+    'src/a.ts': "import { cache, settings, single, PATTERN } from './store';\ncache.set('a', 1);\nsettings.onDone = () => undefined;\nsingle.push('a');\nPATTERN.lastIndex = 0;\nexport const size = () => cache.size;\n",
+    'src/b.ts': "import { cache, settings, PATTERN } from './store';\nexport const slow = () => {\n  settings.retries = 5;\n  settings.onDone = () => undefined;\n  cache.delete('a');\n  PATTERN.lastIndex = 0;\n};\n",
+    'src/c.ts': "import { settings } from './store';\nexport const fast = () => {\n  settings.retries = 0;\n};\n",
+    'src/store.test-support.ts': "import { single } from './store';\nexport const reset = () => single.splice(0);\n",
+  });
+  assert.deepEqual(findingsOf(dir, 'shared-state').map((f) => f.key), ['src/store.ts#cache', 'src/store.ts#settings']);
+});
+
+test('a component with too many state hooks and effects is wide', () => {
+  const states = Array.from({ length: 14 }, (_, i) => `  const [s${i}, set${i}] = useState(${i});`).join('\n');
+  const dir = project({
+    'tsconfig.json': TSX_CONFIG,
+    'react.d.ts': 'declare module "react" {\n  export function useState<T>(v: T): [T, (v: T) => void];\n  export function useEffect(fn: () => void, deps?: unknown[]): void;\n}\ndeclare namespace JSX { interface IntrinsicElements { [name: string]: unknown } }\n',
+    'src/Wide.tsx': `import { useState, useEffect } from 'react';\nexport function Wide() {\n${states}\n  useEffect(() => { const inner = () => useState(0); void inner; }, []);\n  useEffect(() => undefined, []);\n  return <div>{s0}</div>;\n}\nexport function Narrow() {\n  const [a] = useState(0);\n  return <div>{a}</div>;\n}\n`,
+  });
+  assert.deepEqual(findingsOf(dir, 'wide-component').map((f) => f.key), ['src/Wide.tsx#Wide']);
 });

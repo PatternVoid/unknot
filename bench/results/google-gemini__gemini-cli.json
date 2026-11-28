@@ -5,11 +5,23 @@
  "created": "2025-04-17",
  "pushed": "2026-11-26",
  "desc": "An open-source AI agent that brings the power of Gemini directly into your terminal.",
- "measuredAt": "2026-11-27T11:59:57.142Z",
+ "measuredAt": "2026-11-28T12:35:09.532Z",
  "commit": "60f8082b14ffa7f10b608270232f3f57b5abbec8",
- "seconds": 10,
- "files": 1205,
+ "seconds": 10.7,
+ "files": 1129,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "packages/cli/src/nonInteractiveCli.ts#RunNonInteractiveParams <-> packages/cli/src/nonInteractiveCliAgentSession.ts#RunNonInteractiveParams",
+   "title": "`RunNonInteractiveParams` is declared 2 times with the same 5 members",
+   "at": "packages/cli/src/nonInteractiveCli.ts:62",
+   "notes": [
+    "packages/cli/src/nonInteractiveCli.ts:62: a copy of RunNonInteractiveParams",
+    "packages/cli/src/nonInteractiveCliAgentSession.ts:67: a copy of RunNonInteractiveParams"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "field-leak",
    "key": "packages/a2a-server/src/agent/task.ts#Task.eventBus",
@@ -281,8 +293,8 @@
   },
   {
    "rule": "module-cycle",
-   "key": "packages/core/src/agent <-> packages/core/src/agents <-> packages/core/src/availability <-> packages/core/src/billing <-> packages/core/src/code_assist <-> packages/core/src/code_assist/admin <-> packages/core/src/code_assist/experiments <-> packages/core/src/config <-> packages/core/src/confirmation-bus <-> packages/core/src/context <-> packages/core/src/core <-> packages/core/src/fallback <-> packages/core/src/hooks <-> packages/core/src/ide <-> packages/core/src/mcp <-> packages/core/src/mcp/token-storage <-> packages/core/src/output <-> packages/core/src/policy <-> packages/core/src/prompts <-> packages/core/src/routing <-> packages/core/src/safety <-> packages/core/src/safety/conseca <-> packages/core/src/sandbox/linux <-> packages/core/src/sandbox/macos <-> packages/core/src/sandbox/utils <-> packages/core/src/sandbox/windows <-> packages/core/src/scheduler <-> packages/core/src/services <-> packages/core/src/skills <-> packages/core/src/telemetry <-> packages/core/src/test-utils <-> packages/core/src/tools <-> packages/core/src/tools/definitions <-> packages/core/src/utils",
-   "title": "34 modules import each other; 134 imports go against the layers",
+   "key": "packages/core/src/agent <-> packages/core/src/agents <-> packages/core/src/availability <-> packages/core/src/billing <-> packages/core/src/code_assist <-> packages/core/src/code_assist/admin <-> packages/core/src/code_assist/experiments <-> packages/core/src/config <-> packages/core/src/confirmation-bus <-> packages/core/src/context <-> packages/core/src/core <-> packages/core/src/fallback <-> packages/core/src/hooks <-> packages/core/src/ide <-> packages/core/src/mcp <-> packages/core/src/mcp/token-storage <-> packages/core/src/output <-> packages/core/src/policy <-> packages/core/src/prompts <-> packages/core/src/routing <-> packages/core/src/safety <-> packages/core/src/safety/conseca <-> packages/core/src/sandbox/linux <-> packages/core/src/sandbox/macos <-> packages/core/src/sandbox/utils <-> packages/core/src/sandbox/windows <-> packages/core/src/scheduler <-> packages/core/src/services <-> packages/core/src/skills <-> packages/core/src/telemetry <-> packages/core/src/tools <-> packages/core/src/tools/definitions <-> packages/core/src/utils",
+   "title": "33 modules import each other; 133 imports go against the layers",
    "at": "packages/core/src/agent/legacy-agent-session.ts",
    "notes": [
     "upward import: packages/core/src/agent/legacy-agent-session.ts -> packages/core/src/scheduler/scheduler.ts",
@@ -299,7 +311,7 @@
     "upward import: packages/core/src/core/apiKeyCredentialStorage.ts -> packages/core/src/mcp/token-storage/hybrid-token-storage.ts"
    ],
    "body": [
-    "layers, lowest first: packages/core/src/utils ◀ packages/core/src/code_assist/experiments ◀ packages/core/src/ide ◀ packages/core/src/output ◀ packages/core/src/sandbox/utils ◀ packages/core/src/telemetry ◀ packages/core/src/routing ◀ packages/core/src/tools ◀ packages/core/src/policy ◀ packages/core/src/confirmation-bus ◀ packages/core/src/safety ◀ packages/core/src/config ◀ packages/core/src/availability ◀ packages/core/src/billing ◀ packages/core/src/code_assist/admin ◀ packages/core/src/fallback ◀ packages/core/src/safety/conseca ◀ packages/core/src/skills ◀ packages/core/src/tools/definitions ◀ packages/core/src/core ◀ packages/core/src/services ◀ packages/core/src/hooks ◀ packages/core/src/context ◀ packages/core/src/mcp/token-storage ◀ packages/core/src/code_assist ◀ packages/core/src/sandbox/linux ◀ packages/core/src/sandbox/macos ◀ packages/core/src/sandbox/windows ◀ packages/core/src/agent ◀ packages/core/src/scheduler ◀ packages/core/src/prompts ◀ packages/core/src/agents ◀ packages/core/src/mcp ◀ packages/core/src/test-utils"
+    "layers, lowest first: packages/core/src/utils ◀ packages/core/src/code_assist/experiments ◀ packages/core/src/ide ◀ packages/core/src/output ◀ packages/core/src/sandbox/utils ◀ packages/core/src/telemetry ◀ packages/core/src/routing ◀ packages/core/src/tools ◀ packages/core/src/policy ◀ packages/core/src/confirmation-bus ◀ packages/core/src/safety ◀ packages/core/src/config ◀ packages/core/src/availability ◀ packages/core/src/billing ◀ packages/core/src/code_assist/admin ◀ packages/core/src/fallback ◀ packages/core/src/safety/conseca ◀ packages/core/src/skills ◀ packages/core/src/tools/definitions ◀ packages/core/src/core ◀ packages/core/src/services ◀ packages/core/src/hooks ◀ packages/core/src/context ◀ packages/core/src/mcp/token-storage ◀ packages/core/src/code_assist ◀ packages/core/src/sandbox/linux ◀ packages/core/src/sandbox/macos ◀ packages/core/src/sandbox/windows ◀ packages/core/src/agent ◀ packages/core/src/scheduler ◀ packages/core/src/prompts ◀ packages/core/src/agents ◀ packages/core/src/mcp"
    ],
    "status": "new"
   },
@@ -330,6 +342,19 @@
    "body": [
     "each one adds a name to learn and hides nothing"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "packages/cli/src/ui/debug.ts#debugState",
+   "title": "`debugState` is module state that 3 other files change",
+   "at": "packages/cli/src/ui/debug.ts:9",
+   "notes": [
+    "packages/cli/src/ui/components/CliSpinner.tsx:50: writes to debugState",
+    "packages/cli/src/ui/hooks/useAnimatedScrollbar.ts:26: writes to debugState",
+    "packages/cli/src/ui/hooks/useSnowfall.ts:110: writes to debugState"
+   ],
+   "body": [],
    "status": "new"
   },
   {
@@ -739,10 +764,10 @@
    "status": "new"
   },
   {
-   "rule": "wide-directory",
-   "key": "evals",
-   "title": "`evals/` is wide: it holds 44 files and directories, more than 40",
-   "at": "evals/answer-vs-act.eval.ts",
+   "rule": "wide-component",
+   "key": "packages/cli/src/ui/AppContainer.tsx#AppContainer",
+   "title": "`AppContainer` holds 55 pieces of state and 34 effects, more than 15 together",
+   "at": "packages/cli/src/ui/AppContainer.tsx:338",
    "notes": [],
    "body": [],
    "status": "new"
@@ -795,7 +820,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/core/src/utils",
-   "title": "`packages/core/src/utils/` is wide: it holds 100 files and directories, more than 40",
+   "title": "`packages/core/src/utils/` is wide: it holds 99 files and directories, more than 40",
    "at": "packages/core/src/utils/agent-sanitization-utils.ts",
    "notes": [],
    "body": [],

@@ -5,11 +5,49 @@
  "created": "2023-03-06",
  "pushed": "2026-11-18",
  "desc": "Powerful AI Client",
- "measuredAt": "2026-11-27T12:05:25.936Z",
+ "measuredAt": "2026-11-28T12:39:42.491Z",
  "commit": "446bcf43e7a89a0411218821de54d87d7f3cfe11",
- "seconds": 6.4,
- "files": 1483,
+ "seconds": 4.7,
+ "files": 1476,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "src/main/session-attachment-rag/db.ts#SessionAttachmentIndexingStage <-> src/shared/types.ts#SessionAttachmentIndexingStage",
+   "title": "`SessionAttachmentIndexingStage` is declared 2 times with the same 5 members",
+   "at": "src/main/session-attachment-rag/db.ts:42",
+   "notes": [
+    "src/main/session-attachment-rag/db.ts:42: a copy of SessionAttachmentIndexingStage",
+    "src/shared/types.ts:411: a copy of SessionAttachmentIndexingStage"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/shared/providers/definitions/models/custom-openai-responses.ts#Options <-> src/shared/providers/definitions/models/custom-openai.ts#Options",
+   "title": "`Options` is declared 2 times with the same 9 members",
+   "at": "src/shared/providers/definitions/models/custom-openai-responses.ts:17",
+   "notes": [
+    "src/shared/providers/definitions/models/custom-openai-responses.ts:17: a copy of Options",
+    "src/shared/providers/definitions/models/custom-openai.ts:18: a copy of Options"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/shared/providers/definitions/models/deepseek.ts#Options <-> src/shared/providers/definitions/models/mistral-ai.ts#Options <-> src/shared/providers/definitions/models/volcengine.ts#Options <-> src/shared/providers/definitions/models/xai.ts#Options",
+   "title": "`Options` is declared 4 times with the same 6 members",
+   "at": "src/shared/providers/definitions/models/deepseek.ts:19",
+   "notes": [
+    "src/shared/providers/definitions/models/deepseek.ts:19: a copy of Options",
+    "src/shared/providers/definitions/models/mistral-ai.ts:9: a copy of Options",
+    "src/shared/providers/definitions/models/volcengine.ts:8: a copy of Options",
+    "src/shared/providers/definitions/models/xai.ts:5: a copy of Options"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "import-cycle",
    "key": "packages/chatbox-core/src/persistence/session-row-import-sql.ts <-> packages/chatbox-core/src/persistence/session-row-local-sql.ts <-> packages/chatbox-core/src/persistence/session-row-sql.ts <-> packages/chatbox-core/src/persistence/session-row-transfer-sql.ts",
@@ -154,6 +192,42 @@
    "body": [
     "layers, lowest first: src/shared/models ◀ src/shared/providers ◀ src/shared/utils ◀ src/shared/request"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/components/chat/MessageList.tsx#MessageList",
+   "title": "`MessageList` holds 9 pieces of state and 12 effects, more than 15 together",
+   "at": "src/renderer/components/chat/MessageList.tsx:94",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/components/InputBox/InputBox.tsx#InputBox",
+   "title": "`InputBox` holds 10 pieces of state and 10 effects, more than 15 together",
+   "at": "src/renderer/components/InputBox/InputBox.tsx:210",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/components/knowledge-base/KnowledgeBase.tsx#KnowledgeBasePage",
+   "title": "`KnowledgeBasePage` holds 14 pieces of state and 4 effects, more than 15 together",
+   "at": "src/renderer/components/knowledge-base/KnowledgeBase.tsx:117",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/components/settings/BackupControls.tsx#BackupControls",
+   "title": "`BackupControls` holds 16 pieces of state and 1 effect, more than 15 together",
+   "at": "src/renderer/components/settings/BackupControls.tsx:18",
+   "notes": [],
+   "body": [],
    "status": "new"
   },
   {

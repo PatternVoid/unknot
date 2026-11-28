@@ -1,6 +1,6 @@
 ---
 name: untie
-description: Fix structural findings reported by unknot (module-cycle, import-cycle, tangle, field-leak, shallow-module, wide-injection, forward-ref, prop-drilling, wide-directory, long-file) from first principles. Use when the unknot Stop hook blocks the turn, when `npx --yes unknot@0.1.3` prints findings, or when asked to untie a knot, break an import cycle, or clean up the architecture of a TypeScript or JavaScript project.
+description: Fix structural findings reported by unknot (module-cycle, import-cycle, tangle, field-leak, shared-state, shallow-module, wide-injection, forward-ref, prop-drilling, wide-component, duplicate-type, wide-directory, long-file) from first principles. Use when the unknot Stop hook blocks the turn, when `npx --yes unknot@0.1.3` prints findings, or when asked to untie a knot, break an import cycle, or clean up the architecture of a TypeScript or JavaScript project.
 ---
 
 # Untie a knot
@@ -33,10 +33,13 @@ The title says what is wrong, the notes name the exact files and lines, the last
 | `import-cycle` | Which file should not know the other? | Same as above at file level. If the loop runs through a barrel (`index.ts`), import the sibling file directly. |
 | `tangle` | Which of the two classes owns the relationship? | One owner calls both; the other side receives a callback, an event or a narrow interface and stops knowing its partner. When one class is tangled with many, it is a hub: split it by the jobs it serves or pass each collaborator only what it needs. |
 | `field-leak` | What is the outsider trying to do? | Give the class a method that says it (`pause()` instead of `paused = true`), keep the field private. Fix every leaked field of the class in one change. |
+| `shared-state` | What are the other files trying to do with this state? | Keep the variable private to its module and export functions that say it (`register(listener)` instead of `listeners.add(listener)`). |
 | `shallow-module` | What does this wrapper add? | Nothing: call the target directly and delete the wrapper. Something: put that real work into it. |
 | `wide-injection` | Which jobs does this class do? | Group the collaborators by job and split the class along those jobs. Do not hide them behind a facade. |
 | `forward-ref` | Which side is lower? | Move what both need into a third provider, or let the lower side emit an event the upper side handles. Then delete `forwardRef`. |
 | `prop-drilling` | Who owns the value and who needs it? | Let the owner render the consumer and pass it as `children`, or let the consumer read a context or a store. The components in between stop taking the prop. |
+| `wide-component` | Which features share this component? | Group the state by feature and move each group with its effects into its own hook or child component. |
+| `duplicate-type` | Which module owns this concept? | Keep one declaration there and import it everywhere else. |
 | `wide-directory` | What two or three things is this folder about? | Give each its own folder with a narrow entry point. |
 | `long-file` | Which separate concepts live in this file? | Move each behind its own small interface. Do not cut the file at arbitrary lines. |
 

@@ -5,11 +5,227 @@
  "created": "2026-04-02",
  "pushed": "2026-11-18",
  "desc": "Desktop Companion for Hermes Agent",
- "measuredAt": "2026-11-27T12:18:25.875Z",
+ "measuredAt": "2026-11-28T12:50:21.921Z",
  "commit": "adae3ce001b49d14130f9ed7f37e6dc871c2f05b",
- "seconds": 2.4,
+ "seconds": 2.1,
  "files": 625,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "src/main/config.ts#SegmentMatch <-> src/main/ssh-remote.ts#SegmentMatch",
+   "title": "`SegmentMatch` is declared 2 times with the same 5 members",
+   "at": "src/main/config.ts:725",
+   "notes": [
+    "src/main/config.ts:725: a copy of SegmentMatch",
+    "src/main/ssh-remote.ts:1130: a copy of SegmentMatch"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/main/cronjobs.ts#CronJob <-> src/renderer/src/screens/Schedules/Schedules.tsx#CronJob",
+   "title": "`CronJob` is declared 2 times with the same 14 members",
+   "at": "src/main/cronjobs.ts:24",
+   "notes": [
+    "src/main/cronjobs.ts:24: a copy of CronJob",
+    "src/renderer/src/screens/Schedules/Schedules.tsx:36: a copy of CronJob"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/main/dashboard.ts#DashboardConnection <-> src/preload/index.ts#DashboardConnection",
+   "title": "`DashboardConnection` is declared 2 times with the same 10 members",
+   "at": "src/main/dashboard.ts:43",
+   "notes": [
+    "src/main/dashboard.ts:43: a copy of DashboardConnection",
+    "src/preload/index.ts:90: a copy of DashboardConnection"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/main/dashboard.ts#DashboardStatus <-> src/preload/index.ts#DashboardStatus",
+   "title": "`DashboardStatus` is declared 2 times with the same 6 members",
+   "at": "src/main/dashboard.ts:56",
+   "notes": [
+    "src/main/dashboard.ts:56: a copy of DashboardStatus",
+    "src/preload/index.ts:103: a copy of DashboardStatus"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/main/hermes-account.ts#DeviceCodeInfo <-> src/shared/account.ts#DeviceCodeInfo",
+   "title": "`DeviceCodeInfo` is declared 2 times with the same 5 members",
+   "at": "src/main/hermes-account.ts:73",
+   "notes": [
+    "src/main/hermes-account.ts:73: a copy of DeviceCodeInfo",
+    "src/shared/account.ts:30: a copy of DeviceCodeInfo"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/main/hermes.ts#GatewayStartResult <-> src/preload/index.ts#GatewayStartResult",
+   "title": "`GatewayStartResult` is declared 2 times with the same 5 members",
+   "at": "src/main/hermes.ts:3778",
+   "notes": [
+    "src/main/hermes.ts:3778: a copy of GatewayStartResult",
+    "src/preload/index.ts:82: a copy of GatewayStartResult"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/main/installer.ts#MemoryProviderInfo <-> src/renderer/src/screens/Memory/types.ts#MemoryProviderInfo",
+   "title": "`MemoryProviderInfo` is declared 2 times with the same 5 members",
+   "at": "src/main/installer.ts:1445",
+   "notes": [
+    "src/main/installer.ts:1445: a copy of MemoryProviderInfo",
+    "src/renderer/src/screens/Memory/types.ts:28: a copy of MemoryProviderInfo"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/main/kanban.ts#KanbanBoard <-> src/renderer/src/screens/Kanban/Kanban.tsx#KanbanBoard",
+   "title": "`KanbanBoard` is declared 2 times with the same 10 members",
+   "at": "src/main/kanban.ts:34",
+   "notes": [
+    "src/main/kanban.ts:34: a copy of KanbanBoard",
+    "src/renderer/src/screens/Kanban/Kanban.tsx:45: a copy of KanbanBoard"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/main/kanban.ts#KanbanComment <-> src/renderer/src/screens/Kanban/Kanban.tsx#KanbanComment",
+   "title": "`KanbanComment` is declared 2 times with the same 5 members",
+   "at": "src/main/kanban.ts:60",
+   "notes": [
+    "src/main/kanban.ts:60: a copy of KanbanComment",
+    "src/renderer/src/screens/Kanban/Kanban.tsx:58: a copy of KanbanComment"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/main/kanban.ts#KanbanEvent <-> src/renderer/src/screens/Kanban/Kanban.tsx#KanbanEvent",
+   "title": "`KanbanEvent` is declared 2 times with the same 6 members",
+   "at": "src/main/kanban.ts:68",
+   "notes": [
+    "src/main/kanban.ts:68: a copy of KanbanEvent",
+    "src/renderer/src/screens/Kanban/Kanban.tsx:66: a copy of KanbanEvent"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/main/kanban.ts#KanbanRun <-> src/renderer/src/screens/Kanban/Kanban.tsx#KanbanRun",
+   "title": "`KanbanRun` is declared 2 times with the same 10 members",
+   "at": "src/main/kanban.ts:47",
+   "notes": [
+    "src/main/kanban.ts:47: a copy of KanbanRun",
+    "src/renderer/src/screens/Kanban/Kanban.tsx:75: a copy of KanbanRun"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/main/kanban.ts#KanbanTask <-> src/renderer/src/screens/Kanban/Kanban.tsx#KanbanTask",
+   "title": "`KanbanTask` is declared 2 times with the same 16 members",
+   "at": "src/main/kanban.ts:15",
+   "notes": [
+    "src/main/kanban.ts:15: a copy of KanbanTask",
+    "src/renderer/src/screens/Kanban/Kanban.tsx:26: a copy of KanbanTask"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/main/kanban.ts#KanbanTaskDetail <-> src/renderer/src/screens/Kanban/Kanban.tsx#KanbanTaskDetail",
+   "title": "`KanbanTaskDetail` is declared 2 times with the same 7 members",
+   "at": "src/main/kanban.ts:77",
+   "notes": [
+    "src/main/kanban.ts:77: a copy of KanbanTaskDetail",
+    "src/renderer/src/screens/Kanban/Kanban.tsx:88: a copy of KanbanTaskDetail"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/main/sessions.ts#SearchResult <-> src/renderer/src/screens/Sessions/Sessions.tsx#SearchResult",
+   "title": "`SearchResult` is declared 2 times with the same 7 members",
+   "at": "src/main/sessions.ts:181",
+   "notes": [
+    "src/main/sessions.ts:181: a copy of SearchResult",
+    "src/renderer/src/screens/Sessions/Sessions.tsx:16: a copy of SearchResult"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/main/skills.ts#InstalledSkill <-> src/renderer/src/screens/Skills/Skills.tsx#InstalledSkill",
+   "title": "`InstalledSkill` is declared 2 times with the same 4 members",
+   "at": "src/main/skills.ts:22",
+   "notes": [
+    "src/main/skills.ts:22: a copy of InstalledSkill",
+    "src/renderer/src/screens/Skills/Skills.tsx:8: a copy of InstalledSkill"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/main/tools.ts#ToolsetInfo <-> src/renderer/src/screens/Tools/Tools.tsx#ToolsetInfo",
+   "title": "`ToolsetInfo` is declared 2 times with the same 4 members",
+   "at": "src/main/tools.ts:8",
+   "notes": [
+    "src/main/tools.ts:8: a copy of ToolsetInfo",
+    "src/renderer/src/screens/Tools/Tools.tsx:10: a copy of ToolsetInfo"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/preload/index.ts#CredentialPoolEntry <-> src/renderer/src/screens/Providers/Providers.tsx#CredentialPoolEntry",
+   "title": "`CredentialPoolEntry` is declared 2 times with the same 11 members",
+   "at": "src/preload/index.ts:68",
+   "notes": [
+    "src/preload/index.ts:68: a copy of CredentialPoolEntry",
+    "src/renderer/src/screens/Providers/Providers.tsx:121: a copy of CredentialPoolEntry"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/renderer/src/components/profile/ProfileModal.tsx#ProfileInfo <-> src/renderer/src/screens/Agents/Agents.tsx#ProfileInfo",
+   "title": "`ProfileInfo` is declared 2 times with the same 13 members",
+   "at": "src/renderer/src/components/profile/ProfileModal.tsx:39",
+   "notes": [
+    "src/renderer/src/components/profile/ProfileModal.tsx:39: a copy of ProfileInfo",
+    "src/renderer/src/screens/Agents/Agents.tsx:16: a copy of ProfileInfo"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "import-cycle",
    "key": "src/main/agent-config-providers.ts <-> src/main/config.ts <-> src/main/installer.ts <-> src/main/models.ts <-> src/main/secrets/commandProvider.ts <-> src/main/secrets/envProvider.ts <-> src/main/secrets/index.ts <-> src/main/utils.ts",
@@ -103,6 +319,150 @@
    "body": [
     "layers, lowest first: src/renderer/src/screens/Office/office3d/interactions ◀ src/renderer/src/screens/Office/office3d/objects"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/src/components/profile/ProfileModal.tsx#ProfileModalEditor",
+   "title": "`ProfileModalEditor` holds 12 pieces of state and 6 effects, more than 15 together",
+   "at": "src/renderer/src/components/profile/ProfileModal.tsx:116",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/src/components/settings/useSettingsData.ts#useSettingsData",
+   "title": "`useSettingsData` holds 64 pieces of state and 10 effects, more than 15 together",
+   "at": "src/renderer/src/components/settings/useSettingsData.ts:41",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/src/screens/BotGroups/BotGroups.tsx#BotGroupsView",
+   "title": "`BotGroupsView` holds 17 pieces of state and 3 effects, more than 15 together",
+   "at": "src/renderer/src/screens/BotGroups/BotGroups.tsx:137",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/src/screens/Chat/Chat.tsx#Chat",
+   "title": "`Chat` holds 22 pieces of state and 24 effects, more than 15 together",
+   "at": "src/renderer/src/screens/Chat/Chat.tsx:138",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/src/screens/Chat/ChatInput.tsx#ChatInput",
+   "title": "`ChatInput` holds 10 pieces of state and 6 effects, more than 15 together",
+   "at": "src/renderer/src/screens/Chat/ChatInput.tsx:82",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/src/screens/Chat/WebPreviewPanel.tsx#WebPreviewPanel",
+   "title": "`WebPreviewPanel` holds 11 pieces of state and 6 effects, more than 15 together",
+   "at": "src/renderer/src/screens/Chat/WebPreviewPanel.tsx:108",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/src/screens/Discover/Discover.tsx#DiscoverContent",
+   "title": "`DiscoverContent` holds 13 pieces of state and 4 effects, more than 15 together",
+   "at": "src/renderer/src/screens/Discover/Discover.tsx:66",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/src/screens/Gateway/Gateway.tsx#GatewayContent",
+   "title": "`GatewayContent` holds 14 pieces of state and 4 effects, more than 15 together",
+   "at": "src/renderer/src/screens/Gateway/Gateway.tsx:37",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/src/screens/Kanban/Kanban.tsx#KanbanContent",
+   "title": "`KanbanContent` holds 26 pieces of state and 6 effects, more than 15 together",
+   "at": "src/renderer/src/screens/Kanban/Kanban.tsx:232",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/src/screens/Layout/Layout.tsx#Layout",
+   "title": "`Layout` holds 16 pieces of state and 11 effects, more than 15 together",
+   "at": "src/renderer/src/screens/Layout/Layout.tsx:118",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/src/screens/Layout/SidebarRecentSessions.tsx#SidebarRecentSessions",
+   "title": "`SidebarRecentSessions` holds 14 pieces of state and 11 effects, more than 15 together",
+   "at": "src/renderer/src/screens/Layout/SidebarRecentSessions.tsx:194",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/src/screens/Office/Office.tsx#Office",
+   "title": "`Office` holds 18 pieces of state and 12 effects, more than 15 together",
+   "at": "src/renderer/src/screens/Office/Office.tsx:80",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/src/screens/Providers/Providers.tsx#ProvidersScreen",
+   "title": "`ProvidersScreen` holds 26 pieces of state and 11 effects, more than 15 together",
+   "at": "src/renderer/src/screens/Providers/Providers.tsx:135",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/src/screens/Schedules/Schedules.tsx#Schedules",
+   "title": "`Schedules` holds 18 pieces of state and 2 effects, more than 15 together",
+   "at": "src/renderer/src/screens/Schedules/Schedules.tsx:60",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/src/screens/Sessions/Sessions.tsx#ScopedSessions",
+   "title": "`ScopedSessions` holds 17 pieces of state and 12 effects, more than 15 together",
+   "at": "src/renderer/src/screens/Sessions/Sessions.tsx:368",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/src/screens/Tools/Tools.tsx#Tools",
+   "title": "`Tools` holds 16 pieces of state and 2 effects, more than 15 together",
+   "at": "src/renderer/src/screens/Tools/Tools.tsx:312",
+   "notes": [],
+   "body": [],
    "status": "new"
   },
   {

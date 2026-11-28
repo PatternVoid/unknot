@@ -5,11 +5,97 @@
  "created": "2026-04-01",
  "pushed": "2026-11-24",
  "desc": "runs anywhere. uses anything",
- "measuredAt": "2026-11-27T12:06:51.279Z",
+ "measuredAt": "2026-11-28T12:40:55.188Z",
  "commit": "9b92b89ccbaf7fc070b5ee0c01a2126bb7930643",
- "seconds": 10.8,
- "files": 2590,
+ "seconds": 8.3,
+ "files": 2585,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "src/components/AutoUpdater.tsx#Props <-> src/components/AutoUpdaterWrapper.tsx#Props <-> src/components/NativeAutoUpdater.tsx#Props <-> src/components/PackageManagerAutoUpdater.tsx#Props",
+   "title": "`Props` is declared 4 times with the same 6 members",
+   "at": "src/components/AutoUpdater.tsx:17",
+   "notes": [
+    "src/components/AutoUpdater.tsx:17: a copy of Props",
+    "src/components/AutoUpdaterWrapper.tsx:13: a copy of Props",
+    "src/components/NativeAutoUpdater.tsx:40: a copy of Props",
+    "src/components/PackageManagerAutoUpdater.tsx:13: a copy of Props"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/entrypoints/agentSdkTypes.ts#CronJitterConfig <-> src/utils/cronTasks.ts#CronJitterConfig",
+   "title": "`CronJitterConfig` is declared 2 times with the same 6 members",
+   "at": "src/entrypoints/agentSdkTypes.ts:98",
+   "notes": [
+    "src/entrypoints/agentSdkTypes.ts:98: a copy of CronJitterConfig",
+    "src/utils/cronTasks.ts:315: a copy of CronJitterConfig"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/entrypoints/sdk/shared.ts#ListSessionsOptions <-> src/utils/listSessionsImpl.ts#ListSessionsOptions",
+   "title": "`ListSessionsOptions` is declared 2 times with the same 4 members",
+   "at": "src/entrypoints/sdk/shared.ts:352",
+   "notes": [
+    "src/entrypoints/sdk/shared.ts:352: a copy of ListSessionsOptions",
+    "src/utils/listSessionsImpl.ts:47: a copy of ListSessionsOptions"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/ink/bidi.ts#ClusteredChar <-> src/ink/output.ts#ClusteredChar",
+   "title": "`ClusteredChar` is declared 2 times with the same 4 members",
+   "at": "src/ink/bidi.ts:19",
+   "notes": [
+    "src/ink/bidi.ts:19: a copy of ClusteredChar",
+    "src/ink/output.ts:38: a copy of ClusteredChar"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/services/api/openaiShim.ts#OpenAIMessage <-> src/services/api/openaiShim/ollamaAdapter.ts#OpenAIMessage",
+   "title": "`OpenAIMessage` is declared 2 times with the same 6 members",
+   "at": "src/services/api/openaiShim.ts:182",
+   "notes": [
+    "src/services/api/openaiShim.ts:182: a copy of OpenAIMessage",
+    "src/services/api/openaiShim/ollamaAdapter.ts:3: a copy of OpenAIMessage"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/types/permissions.ts#PermissionExplanation <-> src/utils/permissions/permissionExplainer.ts#PermissionExplanation",
+   "title": "`PermissionExplanation` is declared 2 times with the same 4 members",
+   "at": "src/types/permissions.ts:406",
+   "notes": [
+    "src/types/permissions.ts:406: a copy of PermissionExplanation",
+    "src/utils/permissions/permissionExplainer.ts:28: a copy of PermissionExplanation"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "web/src/components/Head.astro#Props <-> web/src/layouts/BaseLayout.astro#Props",
+   "title": "`Props` is declared 2 times with the same 5 members",
+   "at": "web/src/components/Head.astro:4",
+   "notes": [
+    "web/src/components/Head.astro:4: a copy of Props",
+    "web/src/layouts/BaseLayout.astro:8: a copy of Props"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "import-cycle",
    "key": "src/components/MessageRow.tsx <-> src/components/Messages.tsx",
@@ -516,6 +602,114 @@
    "body": [
     "each one adds a name to learn and hides nothing"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "src/ink/instances.ts#instances",
+   "title": "`instances` is module state that 2 other files change",
+   "at": "src/ink/instances.ts:9",
+   "notes": [
+    "src/ink/ink.tsx:1670: writes to instances",
+    "src/ink/root.ts:103: writes to instances"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "src/ink/node-cache.ts#nodeCache",
+   "title": "`nodeCache` is module state that 2 other files change",
+   "at": "src/ink/node-cache.ts:18",
+   "notes": [
+    "src/ink/dom.ts:240: writes to nodeCache",
+    "src/ink/render-node-to-output.ts:571: writes to nodeCache"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "src/services/claudeAiLimits.ts#statusListeners",
+   "title": "`statusListeners` is module state that 2 other files change",
+   "at": "src/services/claudeAiLimits.ts:183",
+   "notes": [
+    "src/cli/print.ts:1342: writes to statusListeners",
+    "src/services/claudeAiLimitsHook.ts:15: writes to statusListeners"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/commands/plugin/BrowseMarketplace.tsx#BrowseMarketplace",
+   "title": "`BrowseMarketplace` holds 14 pieces of state and 3 effects, more than 15 together",
+   "at": "src/commands/plugin/BrowseMarketplace.tsx:50",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/commands/plugin/DiscoverPlugins.tsx#DiscoverPlugins",
+   "title": "`DiscoverPlugins` holds 14 pieces of state and 3 effects, more than 15 together",
+   "at": "src/commands/plugin/DiscoverPlugins.tsx:48",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/commands/plugin/ManagePlugins.tsx#ManagePlugins",
+   "title": "`ManagePlugins` holds 14 pieces of state and 6 effects, more than 15 together",
+   "at": "src/commands/plugin/ManagePlugins.tsx:400",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/components/LogSelector.tsx#LogSelector",
+   "title": "`LogSelector` holds 17 pieces of state and 9 effects, more than 15 together",
+   "at": "src/components/LogSelector.tsx:227",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/components/PromptInput/PromptInput.tsx#PromptInput",
+   "title": "`PromptInput` holds 17 pieces of state and 11 effects, more than 15 together",
+   "at": "src/components/PromptInput/PromptInput.tsx:202",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/components/ProviderManager.tsx#ProviderManager",
+   "title": "`ProviderManager` holds 41 pieces of state and 5 effects, more than 15 together",
+   "at": "src/components/ProviderManager.tsx:940",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/components/Settings/Config.tsx#Config",
+   "title": "`Config` holds 14 pieces of state and 2 effects, more than 15 together",
+   "at": "src/components/Settings/Config.tsx:92",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/screens/REPL.tsx#REPL",
+   "title": "`REPL` holds 65 pieces of state and 39 effects, more than 15 together",
+   "at": "src/screens/REPL.tsx:650",
+   "notes": [],
+   "body": [],
    "status": "new"
   },
   {

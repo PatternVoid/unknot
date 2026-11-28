@@ -5,11 +5,84 @@
  "created": "2023-02-23",
  "pushed": "2026-11-26",
  "desc": "FastGPT is a knowledge-based platform built on the LLMs, offers a comprehensive suite of out-of-the-box capabilities such as data processing",
- "measuredAt": "2026-11-27T12:09:20.649Z",
+ "measuredAt": "2026-11-28T12:43:04.322Z",
  "commit": "668e9668673f4de605847ab1dfd0ae9bd40f1df5",
- "seconds": 32.5,
+ "seconds": 29.7,
  "files": 4055,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "packages/service/common/vectorDB/oceanbase/controller.ts#GetProps <-> packages/service/common/vectorDB/opengauss/controller.ts#GetProps <-> packages/service/common/vectorDB/pg/controller.ts#GetProps",
+   "title": "`GetProps` is declared 3 times with the same 5 members",
+   "at": "packages/service/common/vectorDB/oceanbase/controller.ts:15",
+   "notes": [
+    "packages/service/common/vectorDB/oceanbase/controller.ts:15: a copy of GetProps",
+    "packages/service/common/vectorDB/opengauss/controller.ts:57: a copy of GetProps",
+    "packages/service/common/vectorDB/pg/controller.ts:63: a copy of GetProps"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/web/components/common/charts/BarChartComponent.tsx#TooltipItem <-> packages/web/components/common/charts/LineChartComponent.tsx#TooltipItem",
+   "title": "`TooltipItem` is declared 2 times with the same 5 members",
+   "at": "packages/web/components/common/charts/BarChartComponent.tsx:25",
+   "notes": [
+    "packages/web/components/common/charts/BarChartComponent.tsx:25: a copy of TooltipItem",
+    "packages/web/components/common/charts/LineChartComponent.tsx:29: a copy of TooltipItem"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/web/components/common/MyMenu/index.tsx#MenuItemType <-> packages/web/components/common/MyMenu/Multiple.tsx#MenuItemType",
+   "title": "`MenuItemType` is declared 2 times with the same 4 members",
+   "at": "packages/web/components/common/MyMenu/index.tsx:23",
+   "notes": [
+    "packages/web/components/common/MyMenu/index.tsx:23: a copy of MenuItemType",
+    "packages/web/components/common/MyMenu/Multiple.tsx:18: a copy of MenuItemType"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/web/components/common/MyMenu/index.tsx#MenuSizeType <-> packages/web/components/common/MyMenu/Multiple.tsx#MenuSizeType",
+   "title": "`MenuSizeType` is declared 2 times with the same 4 members",
+   "at": "packages/web/components/common/MyMenu/index.tsx:24",
+   "notes": [
+    "packages/web/components/common/MyMenu/index.tsx:24: a copy of MenuSizeType",
+    "packages/web/components/common/MyMenu/Multiple.tsx:20: a copy of MenuSizeType"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "projects/app/src/pageComponents/dataset/detail/NavBar.tsx#TabEnum <-> projects/app/src/pages/dataset/detail/index.tsx#TabEnum",
+   "title": "`TabEnum` is declared 2 times with the same 5 members",
+   "at": "projects/app/src/pageComponents/dataset/detail/NavBar.tsx:13",
+   "notes": [
+    "projects/app/src/pageComponents/dataset/detail/NavBar.tsx:13: a copy of TabEnum",
+    "projects/app/src/pages/dataset/detail/index.tsx:35: a copy of TabEnum"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "projects/app/src/pageComponents/login/ForgetPasswordForm.tsx#RegisterType <-> projects/app/src/pageComponents/login/RegisterForm.tsx#RegisterType",
+   "title": "`RegisterType` is declared 2 times with the same 4 members",
+   "at": "projects/app/src/pageComponents/login/ForgetPasswordForm.tsx:24",
+   "notes": [
+    "projects/app/src/pageComponents/login/ForgetPasswordForm.tsx:24: a copy of RegisterType",
+    "projects/app/src/pageComponents/login/RegisterForm.tsx:34: a copy of RegisterType"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "import-cycle",
    "key": "packages/service/core/dataset/apiDataset/custom/api.ts <-> packages/service/core/dataset/apiDataset/index.ts <-> packages/service/core/dataset/read.ts",
@@ -409,6 +482,24 @@
    "body": [
     "each one adds a name to learn and hides nothing"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/web/components/common/Textarea/PromptEditor/plugins/SkillPickerPlugin/index.tsx#SkillPickerPlugin",
+   "title": "`SkillPickerPlugin` holds 13 pieces of state and 5 effects, more than 15 together",
+   "at": "packages/web/components/common/Textarea/PromptEditor/plugins/SkillPickerPlugin/index.tsx:130",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "projects/app/src/pageComponents/chat/SandboxEditor/hook.tsx#useSandboxFileStore",
+   "title": "`useSandboxFileStore` holds 12 pieces of state and 4 effects, more than 15 together",
+   "at": "projects/app/src/pageComponents/chat/SandboxEditor/hook.tsx:429",
+   "notes": [],
+   "body": [],
    "status": "new"
   }
  ]

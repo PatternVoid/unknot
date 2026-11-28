@@ -5,11 +5,23 @@
  "created": "2023-06-19",
  "pushed": "2026-11-26",
  "desc": "The Frontend Stack for Agents & Generative UI. React, Angular, Mobile, Slack, and more.  Makers of the AG-UI Protocol",
- "measuredAt": "2026-11-27T12:06:12.764Z",
+ "measuredAt": "2026-11-28T12:40:16.845Z",
  "commit": "9d0881d42199382889dad5a1d3362b1742d352c6",
- "seconds": 37,
- "files": 9447,
+ "seconds": 27.8,
+ "files": 1470,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "packages/runtime/src/v1-deprecated/agents/langgraph/events.ts#CustomEventNames <-> packages/runtime/src/v1-deprecated/lib/runtime/agent-integrations/langgraph/consts.ts#CustomEventNames",
+   "title": "`CustomEventNames` is declared 2 times with the same 4 members",
+   "at": "packages/runtime/src/v1-deprecated/agents/langgraph/events.ts:30",
+   "notes": [
+    "packages/runtime/src/v1-deprecated/agents/langgraph/events.ts:30: a copy of CustomEventNames",
+    "packages/runtime/src/v1-deprecated/lib/runtime/agent-integrations/langgraph/consts.ts:66: a copy of CustomEventNames"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "field-leak",
    "key": "packages/core/src/agent.ts#ProxiedCopilotRuntimeAgent.credentials",
@@ -187,51 +199,6 @@
    "status": "new"
   },
   {
-   "rule": "long-file",
-   "key": "showcase/harness/src/orchestrator.ts",
-   "title": "`showcase/harness/src/orchestrator.ts` is long: it has 2542 lines, more than 1500",
-   "at": "showcase/harness/src/orchestrator.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "showcase/harness/src/probes/drivers/d4-chat-roundtrip.ts",
-   "title": "`showcase/harness/src/probes/drivers/d4-chat-roundtrip.ts` is long: it has 1641 lines, more than 1500",
-   "at": "showcase/harness/src/probes/drivers/d4-chat-roundtrip.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "showcase/harness/src/probes/drivers/d6-all-pills.ts",
-   "title": "`showcase/harness/src/probes/drivers/d6-all-pills.ts` is long: it has 1828 lines, more than 1500",
-   "at": "showcase/harness/src/probes/drivers/d6-all-pills.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "showcase/integrations/claude-sdk-typescript/src/agent_server.ts",
-   "title": "`showcase/integrations/claude-sdk-typescript/src/agent_server.ts` is long: it has 1859 lines, more than 1500",
-   "at": "showcase/integrations/claude-sdk-typescript/src/agent_server.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "showcase/scripts/create-integration/index.ts",
-   "title": "`showcase/scripts/create-integration/index.ts` is long: it has 1796 lines, more than 1500",
-   "at": "showcase/scripts/create-integration/index.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
    "rule": "module-cycle",
    "key": "packages/a2ui-renderer/src/react-renderer/core <-> packages/a2ui-renderer/src/react-renderer/hooks",
    "title": "2 modules import each other; 1 import goes against the layers",
@@ -361,30 +328,6 @@
    "status": "new"
   },
   {
-   "rule": "module-cycle",
-   "key": "showcase/shell-docs/src/components <-> showcase/shell-docs/src/components/ai <-> showcase/shell-docs/src/components/ask <-> showcase/shell-docs/src/components/brand <-> showcase/shell-docs/src/components/docs-mdx <-> showcase/shell-docs/src/components/docs-mdx/prompts <-> showcase/shell-docs/src/components/docs-mdx/showcase <-> showcase/shell-docs/src/components/feedback <-> showcase/shell-docs/src/components/icons <-> showcase/shell-docs/src/components/layout <-> showcase/shell-docs/src/components/stack <-> showcase/shell-docs/src/components/standard-catalog <-> showcase/shell-docs/src/components/telemetry <-> showcase/shell-docs/src/lib <-> showcase/shell-docs/src/lib/telemetry <-> showcase/shell-docs/src/proto",
-   "title": "16 modules import each other; 16 imports go against the layers",
-   "at": "showcase/shell-docs/src/components/framework-picker.tsx",
-   "notes": [
-    "upward import: showcase/shell-docs/src/components/framework-picker.tsx -> showcase/shell-docs/src/proto/data.ts",
-    "upward import: showcase/shell-docs/src/components/ai/docs-layout.tsx -> showcase/shell-docs/src/components/ask/handoff.ts",
-    "upward import: showcase/shell-docs/src/lib/live-docs.ts -> showcase/shell-docs/src/components/docs-mdx/data.ts",
-    "upward import: showcase/shell-docs/src/lib/live-docs.ts -> showcase/shell-docs/src/components/docs-mdx/showcase/framework-gates.tsx",
-    "upward import: showcase/shell-docs/src/lib/catalog-nav.ts -> showcase/shell-docs/src/components/standard-catalog/catalog-reference.ts",
-    "upward import: showcase/shell-docs/src/lib/feedback.ts -> showcase/shell-docs/src/components/feedback/schema.ts",
-    "upward import: showcase/shell-docs/src/lib/telemetry/analytics.ts -> showcase/shell-docs/src/proto/data.ts",
-    "upward import: showcase/shell-docs/src/proto/live-tree.tsx -> showcase/shell-docs/src/components/standard-catalog/catalog-reference.ts",
-    "upward import: showcase/shell-docs/src/proto/live-article.tsx -> showcase/shell-docs/src/components/docs-mdx/showcase/snippet.tsx",
-    "upward import: showcase/shell-docs/src/proto/layout-client.tsx -> showcase/shell-docs/src/components/ai/docs-layout.tsx",
-    "upward import: showcase/shell-docs/src/proto/layout-client.tsx -> showcase/shell-docs/src/components/ai/stack-agents.tsx",
-    "upward import: showcase/shell-docs/src/proto/home-d.tsx -> showcase/shell-docs/src/components/telemetry/homepage.ts"
-   ],
-   "body": [
-    "layers, lowest first: showcase/shell-docs/src/lib ◀ showcase/shell-docs/src/components/brand ◀ showcase/shell-docs/src/components/feedback ◀ showcase/shell-docs/src/components/icons ◀ showcase/shell-docs/src/components/layout ◀ showcase/shell-docs/src/components/stack ◀ showcase/shell-docs/src/lib/telemetry ◀ showcase/shell-docs/src/components/docs-mdx/prompts ◀ showcase/shell-docs/src/components ◀ showcase/shell-docs/src/proto ◀ showcase/shell-docs/src/components/docs-mdx ◀ showcase/shell-docs/src/components/docs-mdx/showcase ◀ showcase/shell-docs/src/components/standard-catalog ◀ showcase/shell-docs/src/components/telemetry ◀ showcase/shell-docs/src/components/ai ◀ showcase/shell-docs/src/components/ask"
-   ],
-   "status": "new"
-  },
-  {
    "rule": "shallow-module",
    "key": "packages/core/src/core/core.ts",
    "title": "`packages/core/src/core/core.ts` has 36 functions that only pass their arguments on",
@@ -447,244 +390,46 @@
    "status": "new"
   },
   {
+   "rule": "wide-component",
+   "key": "packages/react-core/src/v1-deprecated/components/copilot-provider/copilotkit.tsx#CopilotKitInternal",
+   "title": "`CopilotKitInternal` holds 16 pieces of state and 3 effects, more than 15 together",
+   "at": "packages/react-core/src/v1-deprecated/components/copilot-provider/copilotkit.tsx:224",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/react-core/src/v2/components/chat/CopilotChat.tsx#CopilotChat",
+   "title": "`CopilotChat` holds 7 pieces of state and 10 effects, more than 15 together",
+   "at": "packages/react-core/src/v2/components/chat/CopilotChat.tsx:124",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/react-core/src/v2/components/chat/CopilotChatMessageView.tsx#CopilotChatMessageView",
+   "title": "`CopilotChatMessageView` holds 3 pieces of state and 13 effects, more than 15 together",
+   "at": "packages/react-core/src/v2/components/chat/CopilotChatMessageView.tsx:612",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/react-core/src/v2/providers/CopilotKitProvider.tsx#CopilotKitProvider",
+   "title": "`CopilotKitProvider` holds 11 pieces of state and 21 effects, more than 15 together",
+   "at": "packages/react-core/src/v2/providers/CopilotKitProvider.tsx:433",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
    "rule": "wide-directory",
    "key": "packages/angular/src/lib/components/chat",
    "title": "`packages/angular/src/lib/components/chat/` is wide: it holds 44 files and directories, more than 40",
    "at": "packages/angular/src/lib/components/chat/copilot-chat-assistant-message-buttons.ts",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "showcase/harness/src/probes/scripts",
-   "title": "`showcase/harness/src/probes/scripts/` is wide: it holds 47 files and directories, more than 40",
-   "at": "showcase/harness/src/probes/scripts/_beautiful-chat-shared.ts",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "showcase/integrations/ag2/src/app/demos",
-   "title": "`showcase/integrations/ag2/src/app/demos/` is wide: it holds 42 files and directories, more than 40",
-   "at": "showcase/integrations/ag2/src/app/demos/layout.tsx",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "showcase/integrations/agno/src/app/demos",
-   "title": "`showcase/integrations/agno/src/app/demos/` is wide: it holds 42 files and directories, more than 40",
-   "at": "showcase/integrations/agno/src/app/demos/layout.tsx",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "showcase/integrations/built-in-agent/src/app/demos",
-   "title": "`showcase/integrations/built-in-agent/src/app/demos/` is wide: it holds 43 files and directories, more than 40",
-   "at": "showcase/integrations/built-in-agent/src/app/demos/layout.tsx",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "showcase/integrations/claude-sdk-python/src/app/demos",
-   "title": "`showcase/integrations/claude-sdk-python/src/app/demos/` is wide: it holds 42 files and directories, more than 40",
-   "at": "showcase/integrations/claude-sdk-python/src/app/demos/layout.tsx",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "showcase/integrations/claude-sdk-typescript/src/app/demos",
-   "title": "`showcase/integrations/claude-sdk-typescript/src/app/demos/` is wide: it holds 42 files and directories, more than 40",
-   "at": "showcase/integrations/claude-sdk-typescript/src/app/demos/layout.tsx",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "showcase/integrations/cloudflare-agents/src/app/demos",
-   "title": "`showcase/integrations/cloudflare-agents/src/app/demos/` is wide: it holds 43 files and directories, more than 40",
-   "at": "showcase/integrations/cloudflare-agents/src/app/demos/layout.tsx",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "showcase/integrations/crewai-conversational-flows/src/app/demos",
-   "title": "`showcase/integrations/crewai-conversational-flows/src/app/demos/` is wide: it holds 44 files and directories, more than 40",
-   "at": "showcase/integrations/crewai-conversational-flows/src/app/demos/layout.tsx",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "showcase/integrations/crewai-crews/src/app/demos",
-   "title": "`showcase/integrations/crewai-crews/src/app/demos/` is wide: it holds 44 files and directories, more than 40",
-   "at": "showcase/integrations/crewai-crews/src/app/demos/layout.tsx",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "showcase/integrations/google-adk/src/app/demos",
-   "title": "`showcase/integrations/google-adk/src/app/demos/` is wide: it holds 41 files and directories, more than 40",
-   "at": "showcase/integrations/google-adk/src/app/demos",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "showcase/integrations/langgraph-fastapi/src/app/demos",
-   "title": "`showcase/integrations/langgraph-fastapi/src/app/demos/` is wide: it holds 43 files and directories, more than 40",
-   "at": "showcase/integrations/langgraph-fastapi/src/app/demos/layout.tsx",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "showcase/integrations/langgraph-python/src/app/demos",
-   "title": "`showcase/integrations/langgraph-python/src/app/demos/` is wide: it holds 43 files and directories, more than 40",
-   "at": "showcase/integrations/langgraph-python/src/app/demos/layout.tsx",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "showcase/integrations/langgraph-typescript/src/app/demos",
-   "title": "`showcase/integrations/langgraph-typescript/src/app/demos/` is wide: it holds 43 files and directories, more than 40",
-   "at": "showcase/integrations/langgraph-typescript/src/app/demos/layout.tsx",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "showcase/integrations/langroid/src/app/demos",
-   "title": "`showcase/integrations/langroid/src/app/demos/` is wide: it holds 42 files and directories, more than 40",
-   "at": "showcase/integrations/langroid/src/app/demos/layout.tsx",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "showcase/integrations/llamaindex/src/app/demos",
-   "title": "`showcase/integrations/llamaindex/src/app/demos/` is wide: it holds 42 files and directories, more than 40",
-   "at": "showcase/integrations/llamaindex/src/app/demos/layout.tsx",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "showcase/integrations/mastra/src/app/demos",
-   "title": "`showcase/integrations/mastra/src/app/demos/` is wide: it holds 46 files and directories, more than 40",
-   "at": "showcase/integrations/mastra/src/app/demos/layout.tsx",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "showcase/integrations/ms-agent-dotnet/src/app/demos",
-   "title": "`showcase/integrations/ms-agent-dotnet/src/app/demos/` is wide: it holds 43 files and directories, more than 40",
-   "at": "showcase/integrations/ms-agent-dotnet/src/app/demos/layout.tsx",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "showcase/integrations/ms-agent-harness-dotnet/src/app/demos",
-   "title": "`showcase/integrations/ms-agent-harness-dotnet/src/app/demos/` is wide: it holds 41 files and directories, more than 40",
-   "at": "showcase/integrations/ms-agent-harness-dotnet/src/app/demos/layout.tsx",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "showcase/integrations/ms-agent-python/src/app/demos",
-   "title": "`showcase/integrations/ms-agent-python/src/app/demos/` is wide: it holds 42 files and directories, more than 40",
-   "at": "showcase/integrations/ms-agent-python/src/app/demos/layout.tsx",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "showcase/integrations/openai-agents-python/src/app/demos",
-   "title": "`showcase/integrations/openai-agents-python/src/app/demos/` is wide: it holds 42 files and directories, more than 40",
-   "at": "showcase/integrations/openai-agents-python/src/app/demos/layout.tsx",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "showcase/integrations/pydantic-ai/src/app/demos",
-   "title": "`showcase/integrations/pydantic-ai/src/app/demos/` is wide: it holds 42 files and directories, more than 40",
-   "at": "showcase/integrations/pydantic-ai/src/app/demos/layout.tsx",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "showcase/integrations/spring-ai/src/app/demos",
-   "title": "`showcase/integrations/spring-ai/src/app/demos/` is wide: it holds 42 files and directories, more than 40",
-   "at": "showcase/integrations/spring-ai/src/app/demos/layout.tsx",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "showcase/integrations/strands-typescript/src/app/demos",
-   "title": "`showcase/integrations/strands-typescript/src/app/demos/` is wide: it holds 43 files and directories, more than 40",
-   "at": "showcase/integrations/strands-typescript/src/app/demos/layout.tsx",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "showcase/integrations/strands/src/app/demos",
-   "title": "`showcase/integrations/strands/src/app/demos/` is wide: it holds 43 files and directories, more than 40",
-   "at": "showcase/integrations/strands/src/app/demos/layout.tsx",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "showcase/scripts",
-   "title": "`showcase/scripts/` is wide: it holds 71 files and directories, more than 40",
-   "at": "showcase/scripts/advance-latest-tag.ts",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "showcase/shell-dashboard/src/components",
-   "title": "`showcase/shell-dashboard/src/components/` is wide: it holds 44 files and directories, more than 40",
-   "at": "showcase/shell-dashboard/src/components/adaptive-legend.tsx",
    "notes": [],
    "body": [],
    "status": "new"

@@ -5,11 +5,47 @@
  "created": "2025-09-24",
  "pushed": "2026-11-26",
  "desc": "Open-source generative UI framework: agents stream layout data, and apps render it with native components in React, Angular, Lit, Flutter, S",
- "measuredAt": "2026-11-27T12:14:54.125Z",
+ "measuredAt": "2026-11-28T12:47:31.534Z",
  "commit": "36725eee042da90c526f469f94246f96e16fdc35",
- "seconds": 6,
- "files": 751,
+ "seconds": 4.6,
+ "files": 554,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "tools/composer/src/lib/components-data-v09.ts#ComponentDoc <-> tools/composer/src/lib/components-data.ts#ComponentDoc",
+   "title": "`ComponentDoc` is declared 2 times with the same 5 members",
+   "at": "tools/composer/src/lib/components-data-v09.ts:33",
+   "notes": [
+    "tools/composer/src/lib/components-data-v09.ts:33: a copy of ComponentDoc",
+    "tools/composer/src/lib/components-data.ts:33: a copy of ComponentDoc"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "tools/composer/src/lib/components-data-v09.ts#ComponentProp <-> tools/composer/src/lib/components-data.ts#ComponentProp",
+   "title": "`ComponentProp` is declared 2 times with the same 5 members",
+   "at": "tools/composer/src/lib/components-data-v09.ts:19",
+   "notes": [
+    "tools/composer/src/lib/components-data-v09.ts:19: a copy of ComponentProp",
+    "tools/composer/src/lib/components-data.ts:19: a copy of ComponentProp"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "typescript/renderers/angular/src/basic-catalog.ts#BasicCatalogOptions <-> typescript/renderers/angular/src/v0_9/catalog/basic/basic-catalog.ts#BasicCatalogOptions",
+   "title": "`BasicCatalogOptions` is declared 2 times with the same 6 members",
+   "at": "typescript/renderers/angular/src/basic-catalog.ts:89",
+   "notes": [
+    "typescript/renderers/angular/src/basic-catalog.ts:89: a copy of BasicCatalogOptions",
+    "typescript/renderers/angular/src/v0_9/catalog/basic/basic-catalog.ts:98: a copy of BasicCatalogOptions"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "field-leak",
    "key": "typescript/agents/a2ui_agent/src/inference-formats/express/compiler.ts#ExpressScopeSession.supersededComponents",
@@ -69,33 +105,6 @@
    "at": "typescript/core/web_core/src/resolution/generic-binder.ts:1",
    "notes": [],
    "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "module-cycle",
-   "key": "samples/client/angular/projects/lib/src/catalog <-> samples/client/angular/projects/lib/src/core",
-   "title": "2 modules import each other; 2 imports go against the layers",
-   "at": "samples/client/angular/projects/lib/src/catalog/angular_wc_host.ts",
-   "notes": [
-    "upward import: samples/client/angular/projects/lib/src/catalog/angular_wc_host.ts -> samples/client/angular/projects/lib/src/core/accessibility.ts",
-    "upward import: samples/client/angular/projects/lib/src/catalog/angular_wc_host.ts -> samples/client/angular/projects/lib/src/core/component-binder.service.ts"
-   ],
-   "body": [
-    "layers, lowest first: samples/client/angular/projects/lib/src/catalog ◀ samples/client/angular/projects/lib/src/core"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "module-cycle",
-   "key": "samples/community/client/angular/projects/a2a-chat-canvas/src/lib/interfaces <-> samples/community/client/angular/projects/a2a-chat-canvas/src/lib/services",
-   "title": "2 modules import each other; 1 import goes against the layers",
-   "at": "samples/community/client/angular/projects/a2a-chat-canvas/src/lib/interfaces/markdown-renderer-service.ts",
-   "notes": [
-    "upward import: samples/community/client/angular/projects/a2a-chat-canvas/src/lib/interfaces/markdown-renderer-service.ts -> samples/community/client/angular/projects/a2a-chat-canvas/src/lib/services/sanitizer-markdown-renderer-service.ts"
-   ],
-   "body": [
-    "layers, lowest first: samples/community/client/angular/projects/a2a-chat-canvas/src/lib/interfaces ◀ samples/community/client/angular/projects/a2a-chat-canvas/src/lib/services"
-   ],
    "status": "new"
   },
   {
@@ -180,6 +189,15 @@
    "body": [
     "A2uiController (typescript/core/web_core/src/universal/a2ui-controller.ts) ◀━━▶ A2uiLitElement (typescript/core/web_core/src/universal/a2ui-lit-element.ts)"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "typescript/renderers/react/a2ui_explorer/src/App.tsx#App",
+   "title": "`App` holds 17 pieces of state and 8 effects, more than 15 together",
+   "at": "typescript/renderers/react/a2ui_explorer/src/App.tsx:123",
+   "notes": [],
+   "body": [],
    "status": "new"
   }
  ]

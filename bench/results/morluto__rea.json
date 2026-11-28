@@ -5,11 +5,35 @@
  "created": "2026-04-14",
  "pushed": "2026-11-26",
  "desc": "Reverse engineer anything with agents, from app behavior down to native binaries.",
- "measuredAt": "2026-11-27T11:55:20.621Z",
+ "measuredAt": "2026-11-28T12:30:59.784Z",
  "commit": "e8b257866eb3fb4b14706cd994501df4f19f4ee7",
- "seconds": 16.4,
+ "seconds": 15,
  "files": 3380,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "src/artifacts/releaseExposure/memberClassification.ts#NativeFormat <-> src/artifacts/ReleaseExposureReader.ts#NativeFormat",
+   "title": "`NativeFormat` is declared 2 times with the same 4 members",
+   "at": "src/artifacts/releaseExposure/memberClassification.ts:18",
+   "notes": [
+    "src/artifacts/releaseExposure/memberClassification.ts:18: a copy of NativeFormat",
+    "src/artifacts/ReleaseExposureReader.ts:206: a copy of NativeFormat"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/filesystem/OwnedDirectoryHandle.ts#CloseState <-> src/filesystem/OwnedFileHandle.ts#CloseState",
+   "title": "`CloseState` is declared 2 times with the same 4 members",
+   "at": "src/filesystem/OwnedDirectoryHandle.ts:3",
+   "notes": [
+    "src/filesystem/OwnedDirectoryHandle.ts:3: a copy of CloseState",
+    "src/filesystem/OwnedFileHandle.ts:13: a copy of CloseState"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "field-leak",
    "key": "src/application/desktop/DesktopCheckpointRecorder.ts#CheckpointRecorder.openedFiles",

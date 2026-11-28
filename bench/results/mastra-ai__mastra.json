@@ -5,11 +5,146 @@
  "created": "2024-08-06",
  "pushed": "2026-11-26",
  "desc": "Mastra is the modern TypeScript framework for AI-powered applications and agents.",
- "measuredAt": "2026-11-27T12:09:41.222Z",
+ "measuredAt": "2026-11-28T12:43:08.252Z",
  "commit": "da7f47fc46c2e1e81a830133b5c2f3c4d80b82f6",
- "seconds": 70.6,
- "files": 10605,
+ "seconds": 58.2,
+ "files": 10512,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "client-sdks/client-js/src/resources/a2a.ts#A2AStreamEventData <-> client-sdks/client-js/src/utils/process-a2a-stream.ts#A2AStreamEventData",
+   "title": "`A2AStreamEventData` is declared 2 times with the same 4 members",
+   "at": "client-sdks/client-js/src/resources/a2a.ts:70",
+   "notes": [
+    "client-sdks/client-js/src/resources/a2a.ts:70: a copy of A2AStreamEventData",
+    "client-sdks/client-js/src/utils/process-a2a-stream.ts:4: a copy of A2AStreamEventData"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "docs/src/components/mobile-docs-dropdown.tsx#DocsTab <-> docs/src/theme/Navbar/tab-switcher.tsx#DocsTab",
+   "title": "`DocsTab` is declared 2 times with the same 4 members",
+   "at": "docs/src/components/mobile-docs-dropdown.tsx:10",
+   "notes": [
+    "docs/src/components/mobile-docs-dropdown.tsx:10: a copy of DocsTab",
+    "docs/src/theme/Navbar/tab-switcher.tsx:5: a copy of DocsTab"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "explorations/longmemeval/src/commands/prepare.ts#FailuresFile <-> explorations/longmemeval/src/commands/run.ts#FailuresFile",
+   "title": "`FailuresFile` is declared 2 times with the same 7 members",
+   "at": "explorations/longmemeval/src/commands/prepare.ts:123",
+   "notes": [
+    "explorations/longmemeval/src/commands/prepare.ts:123: a copy of FailuresFile",
+    "explorations/longmemeval/src/commands/run.ts:34: a copy of FailuresFile"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/cli/src/commands/api/input.ts#JsonValue <-> packages/cli/src/commands/experiment/runtime.ts#JsonValue",
+   "title": "`JsonValue` is declared 2 times with the same 6 members",
+   "at": "packages/cli/src/commands/api/input.ts:4",
+   "notes": [
+    "packages/cli/src/commands/api/input.ts:4: a copy of JsonValue",
+    "packages/cli/src/commands/experiment/runtime.ts:30: a copy of JsonValue"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/core/src/datasets/snapshot.ts#JsonValue <-> packages/core/src/workflows/builder/authoring-schema.ts#JsonValue",
+   "title": "`JsonValue` is declared 2 times with the same 6 members",
+   "at": "packages/core/src/datasets/snapshot.ts:20",
+   "notes": [
+    "packages/core/src/datasets/snapshot.ts:20: a copy of JsonValue",
+    "packages/core/src/workflows/builder/authoring-schema.ts:460: a copy of JsonValue"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/playground-ui/src/domains/agents/chat/memory-sidebar/agent-thread-sidebar.tsx#ConfigBadgeProps <-> packages/playground-ui/src/domains/memory/components/memory-sidebar-view.tsx#ConfigBadgeProps",
+   "title": "`ConfigBadgeProps` is declared 2 times with the same 4 members",
+   "at": "packages/playground-ui/src/domains/agents/chat/memory-sidebar/agent-thread-sidebar.tsx:51",
+   "notes": [
+    "packages/playground-ui/src/domains/agents/chat/memory-sidebar/agent-thread-sidebar.tsx:51: a copy of ConfigBadgeProps",
+    "packages/playground-ui/src/domains/memory/components/memory-sidebar-view.tsx:22: a copy of ConfigBadgeProps"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/playground-ui/src/ds/components/LogsDataList/logs-data-list-cells.tsx#LogLevel <-> packages/playground-ui/src/ds/components/LogStream/log-level-styles.ts#LogLevel",
+   "title": "`LogLevel` is declared 2 times with the same 5 members",
+   "at": "packages/playground-ui/src/ds/components/LogsDataList/logs-data-list-cells.tsx:10",
+   "notes": [
+    "packages/playground-ui/src/ds/components/LogsDataList/logs-data-list-cells.tsx:10: a copy of LogLevel",
+    "packages/playground-ui/src/ds/components/LogStream/log-level-styles.ts:1: a copy of LogLevel"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/playground/src/domains/agent-builder/hooks/use-autosave-agent.ts#AutosaveStatus <-> packages/playground/src/domains/agent-builder/hooks/use-autosave-skill.ts#AutosaveStatus",
+   "title": "`AutosaveStatus` is declared 2 times with the same 4 members",
+   "at": "packages/playground/src/domains/agent-builder/hooks/use-autosave-agent.ts:9",
+   "notes": [
+    "packages/playground/src/domains/agent-builder/hooks/use-autosave-agent.ts:9: a copy of AutosaveStatus",
+    "packages/playground/src/domains/agent-builder/hooks/use-autosave-skill.ts:12: a copy of AutosaveStatus"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/server/src/server/handlers/skills-sh-shared.ts#SkillFilesResponse <-> packages/server/src/server/handlers/workspace.ts#SkillFilesResponse",
+   "title": "`SkillFilesResponse` is declared 2 times with the same 5 members",
+   "at": "packages/server/src/server/handlers/skills-sh-shared.ts:67",
+   "notes": [
+    "packages/server/src/server/handlers/skills-sh-shared.ts:67: a copy of SkillFilesResponse",
+    "packages/server/src/server/handlers/workspace.ts:1395: a copy of SkillFilesResponse"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "stores/clickhouse/src/storage/db/utils.ts#IntervalUnit <-> stores/clickhouse/src/storage/index.ts#IntervalUnit",
+   "title": "`IntervalUnit` is declared 2 times with the same 11 members",
+   "at": "stores/clickhouse/src/storage/db/utils.ts:127",
+   "notes": [
+    "stores/clickhouse/src/storage/db/utils.ts:127: a copy of IntervalUnit",
+    "stores/clickhouse/src/storage/index.ts:40: a copy of IntervalUnit"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "workspaces/_test-utils/src/filesystem/domains/directory-ops.ts#TestContext <-> workspaces/_test-utils/src/filesystem/domains/error-handling.ts#TestContext <-> workspaces/_test-utils/src/filesystem/domains/file-operations.ts#TestContext <-> workspaces/_test-utils/src/filesystem/domains/mount-config.ts#TestContext <-> workspaces/_test-utils/src/filesystem/domains/path-operations.ts#TestContext",
+   "title": "`TestContext` is declared 5 times with the same 6 members",
+   "at": "workspaces/_test-utils/src/filesystem/domains/directory-ops.ts:11",
+   "notes": [
+    "workspaces/_test-utils/src/filesystem/domains/directory-ops.ts:11: a copy of TestContext",
+    "workspaces/_test-utils/src/filesystem/domains/error-handling.ts:12: a copy of TestContext",
+    "workspaces/_test-utils/src/filesystem/domains/file-operations.ts:12: a copy of TestContext",
+    "workspaces/_test-utils/src/filesystem/domains/mount-config.ts:11: a copy of TestContext",
+    "workspaces/_test-utils/src/filesystem/domains/path-operations.ts:11: a copy of TestContext"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "field-leak",
    "key": "mastracode/tui/src/tui/components/background-activity-selector.ts#BackgroundActivitySelectorComponent.focused",
@@ -567,7 +702,10 @@
     "packages/_internals/voice/src/voice/default-voice.ts imports packages/_internals/voice/src/voice/index.ts",
     "packages/_internals/voice/src/voice/index.ts imports packages/_internals/voice/src/voice/default-voice.ts"
    ],
-   "body": [],
+   "body": [
+    "closes only through a barrel, the cheap fix:",
+    "  packages/_internals/voice/src/voice/default-voice.ts imports packages/_internals/voice/src/voice/index.ts: import packages/_internals/voice/src/voice/voice.ts directly"
+   ],
    "status": "new"
   },
   {
@@ -581,7 +719,9 @@
     "packages/agent-builder/src/workflows/template-builder/template-builder.ts imports packages/agent-builder/src/index.ts"
    ],
    "body": [
-    "in the cycle: packages/agent-builder/src/index.ts, packages/agent-builder/src/workflows/index.ts, packages/agent-builder/src/workflows/template-builder/template-builder.ts, packages/agent-builder/src/workflows/workflow-map.ts"
+    "in the cycle: packages/agent-builder/src/index.ts, packages/agent-builder/src/workflows/index.ts, packages/agent-builder/src/workflows/template-builder/template-builder.ts, packages/agent-builder/src/workflows/workflow-map.ts",
+    "closes only through a barrel, the cheap fix:",
+    "  packages/agent-builder/src/workflows/template-builder/template-builder.ts imports packages/agent-builder/src/index.ts: import packages/agent-builder/src/agent/index.ts directly"
    ],
    "status": "new"
   },
@@ -620,7 +760,10 @@
     "packages/core/src/agent/message-list/index.ts imports packages/core/src/agent/message-list/utils/convert-messages.ts",
     "packages/core/src/agent/message-list/utils/convert-messages.ts imports packages/core/src/agent/message-list/index.ts"
    ],
-   "body": [],
+   "body": [
+    "closes only through a barrel, the cheap fix:",
+    "  packages/core/src/agent/message-list/utils/convert-messages.ts imports packages/core/src/agent/message-list/index.ts: import packages/core/src/agent/message-list/message-list.ts directly"
+   ],
    "status": "new"
   },
   {
@@ -646,7 +789,10 @@
     "packages/core/src/storage/domains/observability/inmemory.ts imports packages/core/src/storage/utils.ts",
     "packages/core/src/storage/utils.ts imports packages/core/src/storage/constants.ts"
    ],
-   "body": [],
+   "body": [
+    "closes only through a barrel, the cheap fix:",
+    "  packages/core/src/storage/constants.ts imports packages/core/src/storage/domains/observability/index.ts: import packages/core/src/storage/domains/observability/tracing.ts directly"
+   ],
    "status": "new"
   },
   {
@@ -754,7 +900,11 @@
     "packages/playground/src/domains/agent-builder/hooks/use-builder-filtered-models.ts imports packages/playground/src/domains/agent-builder/hooks/use-agent-builder-allowed-models.ts"
    ],
    "body": [
-    "in the cycle: packages/playground/src/domains/agent-builder/hooks/use-agent-builder-allowed-models.ts, packages/playground/src/domains/agent-builder/hooks/use-builder-filtered-models.ts, packages/playground/src/domains/agent-builder/index.ts, packages/playground/src/domains/llm/components/index.ts, packages/playground/src/domains/llm/components/llm-models.tsx, packages/playground/src/domains/llm/components/llm-providers.tsx, packages/playground/src/domains/llm/index.ts"
+    "in the cycle: packages/playground/src/domains/agent-builder/hooks/use-agent-builder-allowed-models.ts, packages/playground/src/domains/agent-builder/hooks/use-builder-filtered-models.ts, packages/playground/src/domains/agent-builder/index.ts, packages/playground/src/domains/llm/components/index.ts, packages/playground/src/domains/llm/components/llm-models.tsx, packages/playground/src/domains/llm/components/llm-providers.tsx, packages/playground/src/domains/llm/index.ts",
+    "closes only through a barrel, the cheap fix:",
+    "  packages/playground/src/domains/agent-builder/hooks/use-agent-builder-allowed-models.ts imports packages/playground/src/domains/llm/index.ts: import packages/playground/src/domains/llm/hooks/use-filtered-models.ts directly",
+    "  packages/playground/src/domains/llm/components/llm-models.tsx imports packages/playground/src/domains/agent-builder/index.ts: import packages/playground/src/domains/agent-builder/hooks/use-builder-filtered-models.ts, packages/playground/src/domains/agent-builder/hooks/use-builder-settings.ts directly",
+    "  packages/playground/src/domains/llm/components/llm-providers.tsx imports packages/playground/src/domains/agent-builder/index.ts: import packages/playground/src/domains/agent-builder/hooks/use-builder-filtered-models.ts, packages/playground/src/domains/agent-builder/hooks/use-builder-settings.ts directly"
    ],
    "status": "new"
   },
@@ -769,7 +919,9 @@
     "packages/playground/src/domains/agents/index.tsx imports packages/playground/src/domains/agents/components/agent-chat.tsx"
    ],
    "body": [
-    "in the cycle: packages/playground/src/domains/agents/components/agent-chat.tsx, packages/playground/src/domains/agents/components/agent-playground/agent-playground-test-chat.tsx, packages/playground/src/domains/agents/components/agent-playground/agent-playground-view.tsx, packages/playground/src/domains/agents/components/agent-playground/index.ts, packages/playground/src/domains/agents/index.tsx, packages/playground/src/lib/ai-ui/thread.tsx"
+    "in the cycle: packages/playground/src/domains/agents/components/agent-chat.tsx, packages/playground/src/domains/agents/components/agent-playground/agent-playground-test-chat.tsx, packages/playground/src/domains/agents/components/agent-playground/agent-playground-view.tsx, packages/playground/src/domains/agents/components/agent-playground/index.ts, packages/playground/src/domains/agents/index.tsx, packages/playground/src/lib/ai-ui/thread.tsx",
+    "closes only through a barrel, the cheap fix:",
+    "  packages/playground/src/lib/ai-ui/thread.tsx imports packages/playground/src/domains/agents/index.tsx: import packages/playground/src/domains/agents/components/browser-view/browser-thumbnail.tsx, packages/playground/src/domains/agents/context/browser-session-context.tsx directly"
    ],
    "status": "new"
   },
@@ -1122,24 +1274,6 @@
    "key": "packages/core/src/loop/network/index.ts",
    "title": "`packages/core/src/loop/network/index.ts` is long: it has 2366 lines, more than 1500",
    "at": "packages/core/src/loop/network/index.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "packages/core/src/loop/test-utils/options.ts",
-   "title": "`packages/core/src/loop/test-utils/options.ts` is long: it has 4129 lines, more than 1500",
-   "at": "packages/core/src/loop/test-utils/options.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "packages/core/src/loop/test-utils/streamObject.ts",
-   "title": "`packages/core/src/loop/test-utils/streamObject.ts` is long: it has 2588 lines, more than 1500",
-   "at": "packages/core/src/loop/test-utils/streamObject.ts:1",
    "notes": [],
    "body": [],
    "status": "new"
@@ -1599,7 +1733,7 @@
   {
    "rule": "module-cycle",
    "key": "mastracode/factory/src/board-engine <-> mastracode/factory/src/boards <-> mastracode/factory/src/environment <-> mastracode/factory/src/integrations <-> mastracode/factory/src/integrations/github <-> mastracode/factory/src/metrics <-> mastracode/factory/src/routes <-> mastracode/factory/src/rules <-> mastracode/factory/src/sandbox <-> mastracode/factory/src/session <-> mastracode/factory/src/storage/domains/audit <-> mastracode/factory/src/storage/domains/boards <-> mastracode/factory/src/storage/domains/projects <-> mastracode/factory/src/storage/domains/source-control <-> mastracode/factory/src/storage/domains/work-items <-> mastracode/factory/src/tools <-> mastracode/factory/src/voice <-> mastracode/factory/src/work-items <-> mastracode/factory/src/work-items/providers",
-   "title": "19 modules import each other; 68 imports go against the layers",
+   "title": "19 modules import each other; 67 imports go against the layers",
    "at": "mastracode/factory/src/environment/heads.ts",
    "notes": [
     "upward import: mastracode/factory/src/environment/heads.ts -> mastracode/factory/src/integrations/github/commits.ts",
@@ -3037,6 +3171,15 @@
    "status": "new"
   },
   {
+   "rule": "wide-component",
+   "key": "packages/playground-ui/src/domains/knowledge/components/KnowledgePageExplorer.tsx#KnowledgePageExplorer",
+   "title": "`KnowledgePageExplorer` holds 13 pieces of state and 3 effects, more than 15 together",
+   "at": "packages/playground-ui/src/domains/knowledge/components/KnowledgePageExplorer.tsx:951",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
    "rule": "wide-directory",
    "key": "mastracode/factory-ui/src/hooks",
    "title": "`mastracode/factory-ui/src/hooks/` is wide: it holds 61 files and directories, more than 40",
@@ -3093,7 +3236,7 @@
   {
    "rule": "wide-directory",
    "key": "mastracode/factory/src/routes",
-   "title": "`mastracode/factory/src/routes/` is wide: it holds 43 files and directories, more than 40",
+   "title": "`mastracode/factory/src/routes/` is wide: it holds 42 files and directories, more than 40",
    "at": "mastracode/factory/src/routes/attention-parked.ts",
    "notes": [],
    "body": [],
@@ -3138,7 +3281,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/core/src",
-   "title": "`packages/core/src/` is wide: it holds 64 files and directories, more than 40",
+   "title": "`packages/core/src/` is wide: it holds 63 files and directories, more than 40",
    "at": "packages/core/src/base.ts",
    "notes": [],
    "body": [],
@@ -3201,7 +3344,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/server/src/server/handlers",
-   "title": "`packages/server/src/server/handlers/` is wide: it holds 65 files and directories, more than 40",
+   "title": "`packages/server/src/server/handlers/` is wide: it holds 64 files and directories, more than 40",
    "at": "packages/server/src/server/handlers/a2a.ts",
    "notes": [],
    "body": [],

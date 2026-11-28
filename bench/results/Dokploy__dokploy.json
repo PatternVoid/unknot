@@ -5,11 +5,63 @@
  "created": "2024-04-19",
  "pushed": "2026-11-26",
  "desc": "Open Source Alternative to Vercel, Netlify and Heroku.",
- "measuredAt": "2026-11-27T12:06:19.124Z",
+ "measuredAt": "2026-11-28T12:40:23.252Z",
  "commit": "6b02c8d541ec2f6d58994af01b556a8e9f4a8c55",
- "seconds": 5.1,
+ "seconds": 4.8,
  "files": 1000,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "apps/dokploy/components/dashboard/application/advanced/show-resources.tsx#ServiceType <-> apps/dokploy/components/dashboard/networks/assign-networks.tsx#ServiceType",
+   "title": "`ServiceType` is declared 2 times with the same 7 members",
+   "at": "apps/dokploy/components/dashboard/application/advanced/show-resources.tsx:91",
+   "notes": [
+    "apps/dokploy/components/dashboard/application/advanced/show-resources.tsx:91: a copy of ServiceType",
+    "apps/dokploy/components/dashboard/networks/assign-networks.tsx:32: a copy of ServiceType"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/dokploy/components/dashboard/compose/containers/show-compose-containers.tsx#Props <-> apps/dokploy/components/dashboard/compose/logs/show.tsx#Props <-> apps/dokploy/components/dashboard/monitoring/free/container/show-free-compose-monitoring.tsx#Props",
+   "title": "`Props` is declared 3 times with the same 4 members",
+   "at": "apps/dokploy/components/dashboard/compose/containers/show-compose-containers.tsx:54",
+   "notes": [
+    "apps/dokploy/components/dashboard/compose/containers/show-compose-containers.tsx:54: a copy of Props",
+    "apps/dokploy/components/dashboard/compose/logs/show.tsx:35: a copy of Props",
+    "apps/dokploy/components/dashboard/monitoring/free/container/show-free-compose-monitoring.tsx:26: a copy of Props"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/dokploy/components/dashboard/sandbox/sandbox-console.tsx#ServerMessage <-> apps/dokploy/server/wss/sandbox-exec.ts#ServerMessage",
+   "title": "`ServerMessage` is declared 2 times with the same 5 members",
+   "at": "apps/dokploy/components/dashboard/sandbox/sandbox-console.tsx:13",
+   "notes": [
+    "apps/dokploy/components/dashboard/sandbox/sandbox-console.tsx:13: a copy of ServerMessage",
+    "apps/dokploy/server/wss/sandbox-exec.ts:16: a copy of ServerMessage"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/dokploy/pages/dashboard/project/[projectId]/environment/[environmentId]/services/libsql/[libsqlId].tsx#TabState <-> apps/dokploy/pages/dashboard/project/[projectId]/environment/[environmentId]/services/mariadb/[mariadbId].tsx#TabState <-> apps/dokploy/pages/dashboard/project/[projectId]/environment/[environmentId]/services/mongo/[mongoId].tsx#TabState <-> apps/dokploy/pages/dashboard/project/[projectId]/environment/[environmentId]/services/mysql/[mysqlId].tsx#TabState <-> apps/dokploy/pages/dashboard/project/[projectId]/environment/[environmentId]/services/postgres/[postgresId].tsx#TabState",
+   "title": "`TabState` is declared 5 times with the same 5 members",
+   "at": "apps/dokploy/pages/dashboard/project/[projectId]/environment/[environmentId]/services/libsql/[libsqlId].tsx:52",
+   "notes": [
+    "apps/dokploy/pages/dashboard/project/[projectId]/environment/[environmentId]/services/libsql/[libsqlId].tsx:52: a copy of TabState",
+    "apps/dokploy/pages/dashboard/project/[projectId]/environment/[environmentId]/services/mariadb/[mariadbId].tsx:53: a copy of TabState",
+    "apps/dokploy/pages/dashboard/project/[projectId]/environment/[environmentId]/services/mongo/[mongoId].tsx:53: a copy of TabState",
+    "apps/dokploy/pages/dashboard/project/[projectId]/environment/[environmentId]/services/mysql/[mysqlId].tsx:53: a copy of TabState",
+    "apps/dokploy/pages/dashboard/project/[projectId]/environment/[environmentId]/services/postgres/[postgresId].tsx:53: a copy of TabState"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "import-cycle",
    "key": "apps/dokploy/components/dashboard/monitoring/free/container/docker-memory-chart.tsx <-> apps/dokploy/components/dashboard/monitoring/free/container/show-free-container-monitoring.tsx",
@@ -58,7 +110,10 @@
     "packages/server/src/utils/volume-backups/index.ts imports packages/server/src/utils/volume-backups/restore.ts",
     "packages/server/src/utils/volume-backups/restore.ts imports packages/server/src/index.ts"
    ],
-   "body": [],
+   "body": [
+    "closes only through a barrel, the cheap fix:",
+    "  packages/server/src/utils/volume-backups/restore.ts imports packages/server/src/index.ts: import packages/server/src/constants/index.ts, packages/server/src/services/application.ts, packages/server/src/services/compose.ts, packages/server/src/services/destination.ts, packages/server/src/utils/backups/utils.ts directly"
+   ],
    "status": "new"
   },
   {

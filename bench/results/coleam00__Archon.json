@@ -5,11 +5,23 @@
  "created": "2025-02-07",
  "pushed": "2026-11-26",
  "desc": "The first open-source harness builder for AI coding. Make AI coding deterministic and repeatable.",
- "measuredAt": "2026-11-27T12:12:15.790Z",
+ "measuredAt": "2026-11-28T12:45:19.032Z",
  "commit": "8b013fbaddc2b92cbbaae2a9c4a7f1407f5259c2",
- "seconds": 8.1,
- "files": 1641,
+ "seconds": 7.2,
+ "files": 1598,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "packages/web/src/experiments/console/components/AgentCredentialCard.tsx#OpencodePhase <-> packages/web/src/experiments/console/components/ModelPickerField.tsx#OpencodePhase",
+   "title": "`OpencodePhase` is declared 2 times with the same 4 members",
+   "at": "packages/web/src/experiments/console/components/AgentCredentialCard.tsx:481",
+   "notes": [
+    "packages/web/src/experiments/console/components/AgentCredentialCard.tsx:481: a copy of OpencodePhase",
+    "packages/web/src/experiments/console/components/ModelPickerField.tsx:216: a copy of OpencodePhase"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "field-leak",
    "key": "packages/cli/src/utils/owned-run-lease.ts#OwnedRunLease.executionSubmitted",
@@ -217,6 +229,30 @@
    "status": "new"
   },
   {
+   "rule": "shared-state",
+   "key": "packages/workflows/src/dag/run-control.ts#lastNodeActivityUpdate",
+   "title": "`lastNodeActivityUpdate` is module state that 2 other files change",
+   "at": "packages/workflows/src/dag/run-control.ts:108",
+   "notes": [
+    "packages/workflows/src/dag/nodes/agent/agent-stream.ts:403: writes to lastNodeActivityUpdate",
+    "packages/workflows/src/dag/nodes/agent/agent.ts:126: writes to lastNodeActivityUpdate"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "packages/workflows/src/dag/run-control.ts#lastNodeCancelCheck",
+   "title": "`lastNodeCancelCheck` is module state that 2 other files change",
+   "at": "packages/workflows/src/dag/run-control.ts:7",
+   "notes": [
+    "packages/workflows/src/dag/nodes/agent/agent-stream.ts:333: writes to lastNodeCancelCheck",
+    "packages/workflows/src/dag/nodes/agent/agent.ts:125: writes to lastNodeCancelCheck"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
    "rule": "wide-directory",
    "key": "packages/cli/src/commands",
    "title": "`packages/cli/src/commands/` is wide: it holds 113 files and directories, more than 40",
@@ -246,7 +282,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/workflows/src",
-   "title": "`packages/workflows/src/` is wide: it holds 183 files and directories, more than 40",
+   "title": "`packages/workflows/src/` is wide: it holds 179 files and directories, more than 40",
    "at": "packages/workflows/src/artifact-pointer.ts",
    "notes": [],
    "body": [],

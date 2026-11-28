@@ -5,11 +5,23 @@
  "created": "2025-08-05",
  "pushed": "2026-11-25",
  "desc": "Spec-driven development (SDD) for AI coding assistants.",
- "measuredAt": "2026-11-27T12:03:43.658Z",
+ "measuredAt": "2026-11-28T12:38:23.349Z",
  "commit": "f1cd852f4edce22b8df9548a4df889172ca8ff25",
- "seconds": 1.4,
+ "seconds": 1.1,
  "files": 248,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "src/core/openspec-root.ts#PathKind <-> src/core/store/operations.ts#PathKind",
+   "title": "`PathKind` is declared 2 times with the same 4 members",
+   "at": "src/core/openspec-root.ts:24",
+   "notes": [
+    "src/core/openspec-root.ts:24: a copy of PathKind",
+    "src/core/store/operations.ts:62: a copy of PathKind"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "import-cycle",
    "key": "src/core/migration.ts <-> src/core/profile-sync-drift.ts <-> src/core/released-output-sweep.ts <-> src/core/shared/command-reconcile.ts <-> src/core/shared/shared-skill-install.ts",

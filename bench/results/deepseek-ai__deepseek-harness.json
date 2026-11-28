@@ -5,11 +5,35 @@
  "created": "2026-08-13",
  "pushed": "2026-11-22",
  "desc": "DeepSeek Harness: Everything is a Plugin.",
- "measuredAt": "2026-11-27T11:55:20.630Z",
+ "measuredAt": "2026-11-28T12:30:59.789Z",
  "commit": "4b399c39a6d1479cd84ca591b4d7c88e24d38a96",
- "seconds": 93.2,
- "files": 3797,
+ "seconds": 82.3,
+ "files": 3752,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "packages/client/ui-trajectory/src/client/layout.ts#UsageLike <-> packages/client/ui-trajectory/src/client/TrajectoryView.tsx#UsageLike",
+   "title": "`UsageLike` is declared 2 times with the same 5 members",
+   "at": "packages/client/ui-trajectory/src/client/layout.ts:49",
+   "notes": [
+    "packages/client/ui-trajectory/src/client/layout.ts:49: a copy of UsageLike",
+    "packages/client/ui-trajectory/src/client/TrajectoryView.tsx:90: a copy of UsageLike"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/session/session-persistence-jsonl/src/migration-verifier.ts#VerificationRequest <-> packages/session/session-persistence-jsonl/src/worker.ts#VerificationRequest",
+   "title": "`VerificationRequest` is declared 2 times with the same 5 members",
+   "at": "packages/session/session-persistence-jsonl/src/migration-verifier.ts:9",
+   "notes": [
+    "packages/session/session-persistence-jsonl/src/migration-verifier.ts:9: a copy of VerificationRequest",
+    "packages/session/session-persistence-jsonl/src/worker.ts:8: a copy of VerificationRequest"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "field-leak",
    "key": "packages/ptc-runtime/ptc-runtime-node/src/output-ledger.ts#OutputLedger.truncated",
@@ -549,6 +573,60 @@
    "status": "new"
   },
   {
+   "rule": "wide-component",
+   "key": "packages/client/ui-directory-picker-browse/src/client/DirectoryBrowser.tsx#DirectoryBrowser",
+   "title": "`DirectoryBrowser` holds 12 pieces of state and 8 effects, more than 15 together",
+   "at": "packages/client/ui-directory-picker-browse/src/client/DirectoryBrowser.tsx:273",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/client/ui-trajectory/src/client/TrajectoryTable.tsx#TrajectoryTable",
+   "title": "`TrajectoryTable` holds 10 pieces of state and 8 effects, more than 15 together",
+   "at": "packages/client/ui-trajectory/src/client/TrajectoryTable.tsx:2095",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/client/ui-trajectory/src/client/TrajectoryView.tsx#TrajectoryView",
+   "title": "`TrajectoryView` holds 13 pieces of state and 4 effects, more than 15 together",
+   "at": "packages/client/ui-trajectory/src/client/TrajectoryView.tsx:134",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/client/ui-workspace/src/client/rows/WorkspaceBrowser.tsx#WorkspaceBrowser",
+   "title": "`WorkspaceBrowser` holds 7 pieces of state and 9 effects, more than 15 together",
+   "at": "packages/client/ui-workspace/src/client/rows/WorkspaceBrowser.tsx:906",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/experimental/client-ui-forge/src/client/ChangesTab.tsx#ChangesView",
+   "title": "`ChangesView` holds 21 pieces of state and 10 effects, more than 15 together",
+   "at": "packages/experimental/client-ui-forge/src/client/ChangesTab.tsx:569",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/experimental/liveshare/src/client/ShareEditPanel.tsx#useShareEdit",
+   "title": "`useShareEdit` holds 16 pieces of state and 3 effects, more than 15 together",
+   "at": "packages/experimental/liveshare/src/client/ShareEditPanel.tsx:98",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
    "rule": "wide-directory",
    "key": "apps/desktop/scripts",
    "title": "`apps/desktop/scripts/` is wide: it holds 98 files and directories, more than 40",
@@ -569,7 +647,7 @@
   {
    "rule": "wide-directory",
    "key": "packages",
-   "title": "`packages/` is wide: it holds 55 files and directories, more than 40",
+   "title": "`packages/` is wide: it holds 54 files and directories, more than 40",
    "at": "packages",
    "notes": [],
    "body": [],
@@ -632,7 +710,7 @@
   {
    "rule": "wide-directory",
    "key": "scripts",
-   "title": "`scripts/` is wide: it holds 201 files and directories, more than 40",
+   "title": "`scripts/` is wide: it holds 200 files and directories, more than 40",
    "at": "scripts/agent-note-tree.ts",
    "notes": [],
    "body": [],

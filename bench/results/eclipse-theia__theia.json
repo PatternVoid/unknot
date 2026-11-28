@@ -5,11 +5,59 @@
  "created": "2017-02-24",
  "pushed": "2026-11-26",
  "desc": "Eclipse Theia is an open-source platform for building custom IDEs and tools for browser and desktop. It includes Theia AI, the vendor-neutra",
- "measuredAt": "2026-11-27T12:13:29.466Z",
+ "measuredAt": "2026-11-28T12:46:21.000Z",
  "commit": "4f8c4094892dabc1530d23ea94eb7b525acfa28a",
- "seconds": 19.3,
- "files": 2745,
+ "seconds": 16.8,
+ "files": 2744,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "packages/plugin-ext/src/common/plugin-api-rpc-model.ts#MarkerSeverity <-> packages/plugin-ext/src/plugin/types-impl.ts#MarkerSeverity",
+   "title": "`MarkerSeverity` is declared 2 times with the same 4 members",
+   "at": "packages/plugin-ext/src/common/plugin-api-rpc-model.ts:227",
+   "notes": [
+    "packages/plugin-ext/src/common/plugin-api-rpc-model.ts:227: a copy of MarkerSeverity",
+    "packages/plugin-ext/src/plugin/types-impl.ts:1145: a copy of MarkerSeverity"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/plugin-ext/src/common/plugin-api-rpc.ts#NotebookEditorRevealType <-> packages/plugin-ext/src/plugin/types-impl.ts#NotebookEditorRevealType",
+   "title": "`NotebookEditorRevealType` is declared 2 times with the same 4 members",
+   "at": "packages/plugin-ext/src/common/plugin-api-rpc.ts:2726",
+   "notes": [
+    "packages/plugin-ext/src/common/plugin-api-rpc.ts:2726: a copy of NotebookEditorRevealType",
+    "packages/plugin-ext/src/plugin/types-impl.ts:1172: a copy of NotebookEditorRevealType"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/plugin-ext/src/common/plugin-api-rpc.ts#TextEditorRevealType <-> packages/plugin-ext/src/plugin/types-impl.ts#TextEditorRevealType",
+   "title": "`TextEditorRevealType` is declared 2 times with the same 4 members",
+   "at": "packages/plugin-ext/src/common/plugin-api-rpc.ts:1324",
+   "notes": [
+    "packages/plugin-ext/src/common/plugin-api-rpc.ts:1324: a copy of TextEditorRevealType",
+    "packages/plugin-ext/src/plugin/types-impl.ts:761: a copy of TextEditorRevealType"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/plugin-ext/src/hosted/node/hosted-plugin-process.ts#IPCConnectionOptions <-> packages/plugin-ext/src/hosted/node/hosted-plugin.ts#IPCConnectionOptions",
+   "title": "`IPCConnectionOptions` is declared 2 times with the same 4 members",
+   "at": "packages/plugin-ext/src/hosted/node/hosted-plugin-process.ts:31",
+   "notes": [
+    "packages/plugin-ext/src/hosted/node/hosted-plugin-process.ts:31: a copy of IPCConnectionOptions",
+    "packages/plugin-ext/src/hosted/node/hosted-plugin.ts:23: a copy of IPCConnectionOptions"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "field-leak",
    "key": "packages/ai-chat-ui/src/browser/chat-find/chat-find-widget.tsx#ChatFindWidget.fallbackFocusTarget",

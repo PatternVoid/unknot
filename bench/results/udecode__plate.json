@@ -5,11 +5,59 @@
  "created": "2019-12-02",
  "pushed": "2026-11-26",
  "desc": "Rich-text editor with AI and shadcn/ui",
- "measuredAt": "2026-11-27T12:15:27.484Z",
+ "measuredAt": "2026-11-28T12:47:58.025Z",
  "commit": "01f2e4360db75f776ae475bb4999b32fc9ea4f39",
- "seconds": 31,
+ "seconds": 23.9,
  "files": 2406,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "apps/www/src/app/(app)/examples/plite/_examples/yjs-collaboration.tsx#PeerId <-> apps/www/src/app/(app)/examples/plite/_examples/yjs-hocuspocus.tsx#PeerId",
+   "title": "`PeerId` is declared 2 times with the same 4 members",
+   "at": "apps/www/src/app/(app)/examples/plite/_examples/yjs-collaboration.tsx:49",
+   "notes": [
+    "apps/www/src/app/(app)/examples/plite/_examples/yjs-collaboration.tsx:49: a copy of PeerId",
+    "apps/www/src/app/(app)/examples/plite/_examples/yjs-hocuspocus.tsx:64: a copy of PeerId"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/www/src/registry/bases/base/floating-popover.tsx#FloatingAnchor <-> apps/www/src/registry/bases/radix/floating-popover.tsx#FloatingAnchor",
+   "title": "`FloatingAnchor` is declared 2 times with the same 4 members",
+   "at": "apps/www/src/registry/bases/base/floating-popover.tsx:13",
+   "notes": [
+    "apps/www/src/registry/bases/base/floating-popover.tsx:13: a copy of FloatingAnchor",
+    "apps/www/src/registry/bases/radix/floating-popover.tsx:10: a copy of FloatingAnchor"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/platejs/src/docx/export/lib/internal/docx-document.ts#VTree <-> packages/platejs/src/docx/export/lib/internal/html-to-docx.ts#VTree",
+   "title": "`VTree` is declared 2 times with the same 4 members",
+   "at": "packages/platejs/src/docx/export/lib/internal/docx-document.ts:87",
+   "notes": [
+    "packages/platejs/src/docx/export/lib/internal/docx-document.ts:87: a copy of VTree",
+    "packages/platejs/src/docx/export/lib/internal/html-to-docx.ts:42: a copy of VTree"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/platejs/src/docx/export/lib/internal/render-document-file.ts#VNodeType <-> packages/platejs/src/docx/export/lib/internal/xml-builder.ts#VNodeType",
+   "title": "`VNodeType` is declared 2 times with the same 4 members",
+   "at": "packages/platejs/src/docx/export/lib/internal/render-document-file.ts:54",
+   "notes": [
+    "packages/platejs/src/docx/export/lib/internal/render-document-file.ts:54: a copy of VNodeType",
+    "packages/platejs/src/docx/export/lib/internal/xml-builder.ts:292: a copy of VNodeType"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "field-leak",
    "key": "packages/platejs/src/docx/export/lib/internal/docx-document.ts#DocxDocument.documentXML",
@@ -150,7 +198,10 @@
     "packages/platejs/src/static/components/index.ts imports packages/platejs/src/static/components/PlateStatic.tsx"
    ],
    "body": [
-    "in the cycle: packages/platejs/src/static/components/PlateStatic.tsx, packages/platejs/src/static/components/index.ts, packages/platejs/src/static/pluginRenderLeafStatic.internal.tsx, packages/platejs/src/static/pluginRenderTextStatic.internal.tsx"
+    "in the cycle: packages/platejs/src/static/components/PlateStatic.tsx, packages/platejs/src/static/components/index.ts, packages/platejs/src/static/pluginRenderLeafStatic.internal.tsx, packages/platejs/src/static/pluginRenderTextStatic.internal.tsx",
+    "closes only through a barrel, the cheap fix:",
+    "  packages/platejs/src/static/pluginRenderLeafStatic.internal.tsx imports packages/platejs/src/static/components/index.ts: import packages/platejs/src/static/components/plite-nodes.tsx directly",
+    "  packages/platejs/src/static/pluginRenderTextStatic.internal.tsx imports packages/platejs/src/static/components/index.ts: import packages/platejs/src/static/components/plite-nodes.tsx directly"
    ],
    "status": "new"
   },
@@ -1050,6 +1101,177 @@
    "status": "new"
   },
   {
+   "rule": "shared-state",
+   "key": "packages/plitejs/src/dom/utils/weak-maps.ts#EDITOR_TO_ELEMENT",
+   "title": "`EDITOR_TO_ELEMENT` is module state that 2 other files change",
+   "at": "packages/plitejs/src/dom/utils/weak-maps.ts:50",
+   "notes": [
+    "packages/plitejs/src/react/editable/input-router.ts:963: writes to EDITOR_TO_ELEMENT",
+    "packages/plitejs/src/react/editable/selection-reconciler.ts:1213: writes to EDITOR_TO_ELEMENT"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "packages/plitejs/src/dom/utils/weak-maps.ts#EDITOR_TO_KEY_TO_ELEMENT",
+   "title": "`EDITOR_TO_KEY_TO_ELEMENT` is module state that 3 other files change",
+   "at": "packages/plitejs/src/dom/utils/weak-maps.ts:79",
+   "notes": [
+    "packages/plitejs/src/dom/plugin/dom-editor.ts:886: writes to EDITOR_TO_KEY_TO_ELEMENT",
+    "packages/plitejs/src/dom/plugin/with-dom.ts:195: writes to EDITOR_TO_KEY_TO_ELEMENT",
+    "packages/plitejs/src/react/hooks/use-plite-node-ref.tsx:719: writes to EDITOR_TO_KEY_TO_ELEMENT"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "packages/plitejs/src/dom/utils/weak-maps.ts#EDITOR_TO_PENDING_ACTION",
+   "title": "`EDITOR_TO_PENDING_ACTION` is module state that 2 other files change",
+   "at": "packages/plitejs/src/dom/utils/weak-maps.ts:130",
+   "notes": [
+    "packages/plitejs/src/dom/plugin/with-dom.ts:98: writes to EDITOR_TO_PENDING_ACTION",
+    "packages/plitejs/src/react/hooks/android-input-manager/android-input-manager.ts:208: writes to EDITOR_TO_PENDING_ACTION"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "packages/plitejs/src/dom/utils/weak-maps.ts#EDITOR_TO_PENDING_DIFFS",
+   "title": "`EDITOR_TO_PENDING_DIFFS` is module state that 2 other files change",
+   "at": "packages/plitejs/src/dom/utils/weak-maps.ts:120",
+   "notes": [
+    "packages/plitejs/src/dom/plugin/with-dom.ts:81: writes to EDITOR_TO_PENDING_DIFFS",
+    "packages/plitejs/src/react/hooks/android-input-manager/android-input-manager.ts:376: writes to EDITOR_TO_PENDING_DIFFS"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "packages/plitejs/src/dom/utils/weak-maps.ts#EDITOR_TO_PENDING_INSERTION_MARKS",
+   "title": "`EDITOR_TO_PENDING_INSERTION_MARKS` is module state that 4 other files change",
+   "at": "packages/plitejs/src/dom/utils/weak-maps.ts:106",
+   "notes": [
+    "packages/plitejs/src/dom/plugin/with-dom.ts:58: writes to EDITOR_TO_PENDING_INSERTION_MARKS",
+    "packages/plitejs/src/react/editable/composition-state.ts:769: writes to EDITOR_TO_PENDING_INSERTION_MARKS",
+    "packages/plitejs/src/react/editable/input-state.ts:515: writes to EDITOR_TO_PENDING_INSERTION_MARKS",
+    "packages/plitejs/src/react/hooks/android-input-manager/android-input-manager.ts:346: writes to EDITOR_TO_PENDING_INSERTION_MARKS"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "packages/plitejs/src/dom/utils/weak-maps.ts#EDITOR_TO_PENDING_SELECTION",
+   "title": "`EDITOR_TO_PENDING_SELECTION` is module state that 3 other files change",
+   "at": "packages/plitejs/src/dom/utils/weak-maps.ts:135",
+   "notes": [
+    "packages/plitejs/src/dom/plugin/with-dom.ts:86: writes to EDITOR_TO_PENDING_SELECTION",
+    "packages/plitejs/src/react/hooks/android-input-manager/android-input-manager.ts:191: writes to EDITOR_TO_PENDING_SELECTION",
+    "packages/plitejs/src/react/plugin/with-react.ts:98: writes to EDITOR_TO_PENDING_SELECTION"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "packages/plitejs/src/dom/utils/weak-maps.ts#EDITOR_TO_USER_MARKS",
+   "title": "`EDITOR_TO_USER_MARKS` is module state that 4 other files change",
+   "at": "packages/plitejs/src/dom/utils/weak-maps.ts:111",
+   "notes": [
+    "packages/plitejs/src/dom/plugin/with-dom.ts:60: writes to EDITOR_TO_USER_MARKS",
+    "packages/plitejs/src/react/editable/composition-state.ts:813: writes to EDITOR_TO_USER_MARKS",
+    "packages/plitejs/src/react/editable/input-state.ts:523: writes to EDITOR_TO_USER_MARKS",
+    "packages/plitejs/src/react/hooks/android-input-manager/android-input-manager.ts:332: writes to EDITOR_TO_USER_MARKS"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "packages/plitejs/src/dom/utils/weak-maps.ts#EDITOR_TO_USER_SELECTION",
+   "title": "`EDITOR_TO_USER_SELECTION` is module state that 2 other files change",
+   "at": "packages/plitejs/src/dom/utils/weak-maps.ts:92",
+   "notes": [
+    "packages/plitejs/src/dom/plugin/with-dom.ts:47: writes to EDITOR_TO_USER_SELECTION",
+    "packages/plitejs/src/react/editable/selection-reconciler.ts:891: writes to EDITOR_TO_USER_SELECTION"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "packages/plitejs/src/dom/utils/weak-maps.ts#ELEMENT_TO_NODE",
+   "title": "`ELEMENT_TO_NODE` is module state that 3 other files change",
+   "at": "packages/plitejs/src/dom/utils/weak-maps.ts:67",
+   "notes": [
+    "packages/plitejs/src/dom/plugin/dom-editor.ts:890: writes to ELEMENT_TO_NODE",
+    "packages/plitejs/src/react/editable/selection-reconciler.ts:1215: writes to ELEMENT_TO_NODE",
+    "packages/plitejs/src/react/hooks/use-plite-node-ref.tsx:252: writes to ELEMENT_TO_NODE"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "packages/plitejs/src/dom/utils/weak-maps.ts#IS_COMPOSING",
+   "title": "`IS_COMPOSING` is module state that 2 other files change",
+   "at": "packages/plitejs/src/dom/utils/weak-maps.ts:90",
+   "notes": [
+    "packages/plitejs/src/react/editable/editable-dom-runtime.ts:2029: writes to IS_COMPOSING",
+    "packages/plitejs/src/react/editable/input-controller.ts:490: writes to IS_COMPOSING"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "packages/plitejs/src/dom/utils/weak-maps.ts#IS_FOCUSED",
+   "title": "`IS_FOCUSED` is module state that 7 other files change",
+   "at": "packages/plitejs/src/dom/utils/weak-maps.ts:89",
+   "notes": [
+    "packages/plitejs/src/dom/plugin/dom-editor.ts:1626: writes to IS_FOCUSED",
+    "packages/plitejs/src/dom/plugin/dom-root-runtime.ts:1183: writes to IS_FOCUSED",
+    "packages/plitejs/src/react/editable/external-text-runtime.ts:996: writes to IS_FOCUSED",
+    "packages/plitejs/src/react/editable/runtime-root-lifecycle.ts:70: writes to IS_FOCUSED",
+    "packages/plitejs/src/react/editable/selection-controller.ts:1265: writes to IS_FOCUSED",
+    "packages/plitejs/src/react/editable/selection-reconciler.ts:286: writes to IS_FOCUSED",
+    "packages/plitejs/src/react/hooks/focus-plite-editable.ts:79: writes to IS_FOCUSED"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "packages/plitejs/src/dom/utils/weak-maps.ts#IS_NODE_MAP_DIRTY",
+   "title": "`IS_NODE_MAP_DIRTY` is module state that 3 other files change",
+   "at": "packages/plitejs/src/dom/utils/weak-maps.ts:41",
+   "notes": [
+    "packages/plitejs/src/dom/plugin/with-dom.ts:107: writes to IS_NODE_MAP_DIRTY",
+    "packages/plitejs/src/react/components/editable-text-blocks.tsx:970: writes to IS_NODE_MAP_DIRTY",
+    "packages/plitejs/src/react/editable/editable-dom-runtime.ts:1217: writes to IS_NODE_MAP_DIRTY"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "packages/plitejs/src/dom/utils/weak-maps.ts#NODE_TO_ELEMENT",
+   "title": "`NODE_TO_ELEMENT` is module state that 4 other files change",
+   "at": "packages/plitejs/src/dom/utils/weak-maps.ts:69",
+   "notes": [
+    "packages/plitejs/src/dom/plugin/dom-editor.ts:891: writes to NODE_TO_ELEMENT",
+    "packages/plitejs/src/react/editable/input-router.ts:964: writes to NODE_TO_ELEMENT",
+    "packages/plitejs/src/react/editable/selection-reconciler.ts:1214: writes to NODE_TO_ELEMENT",
+    "packages/plitejs/src/react/hooks/use-plite-node-ref.tsx:723: writes to NODE_TO_ELEMENT"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
    "rule": "tangle",
    "key": "packages/plitejs/src/react/editable/editable-dom-runtime.ts#EditableDOMRuntime ~ packages/plitejs/src/react/editable/external-text-runtime.ts#ExternalTextRuntime",
    "title": "`ExternalTextRuntime` and `EditableDOMRuntime` know each other",
@@ -1075,6 +1297,15 @@
    "body": [
     "RenderContractMonitor (packages/plitejs/src/react/editable/render-contract-monitor.ts) ◀━━▶ EditableDOMRuntime (packages/plitejs/src/react/editable/editable-dom-runtime.ts)"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/www/src/app/dev/editor-perf/page.tsx#EditorPerfPage",
+   "title": "`EditorPerfPage` holds 25 pieces of state and 3 effects, more than 15 together",
+   "at": "apps/www/src/app/dev/editor-perf/page.tsx:4064",
+   "notes": [],
+   "body": [],
    "status": "new"
   },
   {

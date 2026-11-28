@@ -5,11 +5,582 @@
  "created": "2019-10-12",
  "pushed": "2026-11-26",
  "desc": "The Postgres development platform. Supabase gives you a dedicated Postgres database to build your web, mobile, and AI applications.",
- "measuredAt": "2026-11-27T11:58:53.076Z",
+ "measuredAt": "2026-11-28T12:34:07.897Z",
  "commit": "5d897958ec4895281fd2b482091ed45ed019ed40",
- "seconds": 12.2,
- "files": 6859,
+ "seconds": 13.7,
+ "files": 6855,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "apps/docs/components/GuidesSidebar.tsx#TOCHeader <-> apps/docs/features/docs/GuidesMdx.client.tsx#TOCHeader",
+   "title": "`TOCHeader` is declared 2 times with the same 4 members",
+   "at": "apps/docs/components/GuidesSidebar.tsx:21",
+   "notes": [
+    "apps/docs/components/GuidesSidebar.tsx:21: a copy of TOCHeader",
+    "apps/docs/features/docs/GuidesMdx.client.tsx:9: a copy of TOCHeader"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/studio/compat/next/link.tsx#QueryValue <-> apps/studio/compat/next/router.ts#QueryValue",
+   "title": "`QueryValue` is declared 2 times with the same 6 members",
+   "at": "apps/studio/compat/next/link.tsx:21",
+   "notes": [
+    "apps/studio/compat/next/link.tsx:21: a copy of QueryValue",
+    "apps/studio/compat/next/router.ts:23: a copy of QueryValue"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/studio/compat/next/link.tsx#UrlObject <-> apps/studio/compat/next/router.ts#UrlObject",
+   "title": "`UrlObject` is declared 2 times with the same 4 members",
+   "at": "apps/studio/compat/next/link.tsx:22",
+   "notes": [
+    "apps/studio/compat/next/link.tsx:22: a copy of UrlObject",
+    "apps/studio/compat/next/router.ts:24: a copy of UrlObject"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/studio/components/interfaces/Connect/ConnectionIcon.tsx#ConnectionIconProps <-> apps/studio/components/interfaces/ConnectSheet/ConnectionIcon.tsx#ConnectionIconProps",
+   "title": "`ConnectionIconProps` is declared 2 times with the same 5 members",
+   "at": "apps/studio/components/interfaces/Connect/ConnectionIcon.tsx:7",
+   "notes": [
+    "apps/studio/components/interfaces/Connect/ConnectionIcon.tsx:7: a copy of ConnectionIconProps",
+    "apps/studio/components/interfaces/ConnectSheet/ConnectionIcon.tsx:6: a copy of ConnectionIconProps"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/studio/components/interfaces/Connect/DatabaseSettings.utils.ts#ConnectionStrings <-> apps/studio/components/interfaces/ConnectSheet/DatabaseSettings.utils.ts#ConnectionStrings",
+   "title": "`ConnectionStrings` is declared 2 times with the same 9 members",
+   "at": "apps/studio/components/interfaces/Connect/DatabaseSettings.utils.ts:1",
+   "notes": [
+    "apps/studio/components/interfaces/Connect/DatabaseSettings.utils.ts:1: a copy of ConnectionStrings",
+    "apps/studio/components/interfaces/ConnectSheet/DatabaseSettings.utils.ts:32: a copy of ConnectionStrings"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/studio/components/interfaces/Observability/ObservabilityOverview.utils.ts#ServiceHealthData <-> apps/studio/components/interfaces/Observability/useServiceHealthMetrics.ts#ServiceHealthData",
+   "title": "`ServiceHealthData` is declared 2 times with the same 10 members",
+   "at": "apps/studio/components/interfaces/Observability/ObservabilityOverview.utils.ts:21",
+   "notes": [
+    "apps/studio/components/interfaces/Observability/ObservabilityOverview.utils.ts:21: a copy of ServiceHealthData",
+    "apps/studio/components/interfaces/Observability/useServiceHealthMetrics.ts:33: a copy of ServiceHealthData"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/studio/components/interfaces/Observability/ObservabilityOverview.utils.ts#ServiceKey <-> apps/studio/components/interfaces/Observability/useServiceHealthMetrics.ts#ServiceKey",
+   "title": "`ServiceKey` is declared 2 times with the same 7 members",
+   "at": "apps/studio/components/interfaces/Observability/ObservabilityOverview.utils.ts:10",
+   "notes": [
+    "apps/studio/components/interfaces/Observability/ObservabilityOverview.utils.ts:10: a copy of ServiceKey",
+    "apps/studio/components/interfaces/Observability/useServiceHealthMetrics.ts:24: a copy of ServiceKey"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/studio/components/interfaces/ProjectHome/ProjectUsage.metrics.ts#LogsBarChartDatum <-> apps/studio/components/interfaces/ProjectHome/ProjectUsageSection.tsx#LogsBarChartDatum",
+   "title": "`LogsBarChartDatum` is declared 2 times with the same 4 members",
+   "at": "apps/studio/components/interfaces/ProjectHome/ProjectUsage.metrics.ts:6",
+   "notes": [
+    "apps/studio/components/interfaces/ProjectHome/ProjectUsage.metrics.ts:6: a copy of LogsBarChartDatum",
+    "apps/studio/components/interfaces/ProjectHome/ProjectUsageSection.tsx:28: a copy of LogsBarChartDatum"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/studio/components/interfaces/Storage/StorageExplorer/StorageExplorer.utils.tsx#UploadProgress <-> apps/studio/state/storage-explorer.tsx#UploadProgress",
+   "title": "`UploadProgress` is declared 2 times with the same 5 members",
+   "at": "apps/studio/components/interfaces/Storage/StorageExplorer/StorageExplorer.utils.tsx:15",
+   "notes": [
+    "apps/studio/components/interfaces/Storage/StorageExplorer/StorageExplorer.utils.tsx:15: a copy of UploadProgress",
+    "apps/studio/state/storage-explorer.tsx:78: a copy of UploadProgress"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/ui-library/components/tanstack-db-generator/index.tsx#PackageManager <-> apps/ui-library/lib/install-command.ts#PackageManager",
+   "title": "`PackageManager` is declared 2 times with the same 4 members",
+   "at": "apps/ui-library/components/tanstack-db-generator/index.tsx:11",
+   "notes": [
+    "apps/ui-library/components/tanstack-db-generator/index.tsx:11: a copy of PackageManager",
+    "apps/ui-library/lib/install-command.ts:1: a copy of PackageManager"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/ui-library/registry/default/blocks/password-based-auth-tanstack/routeTree.gen.ts#RootRouteChildren <-> apps/ui-library/registry/default/blocks/social-auth-tanstack/routeTree.gen.ts#RootRouteChildren",
+   "title": "`RootRouteChildren` is declared 2 times with the same 9 members",
+   "at": "apps/ui-library/registry/default/blocks/password-based-auth-tanstack/routeTree.gen.ts:250",
+   "notes": [
+    "apps/ui-library/registry/default/blocks/password-based-auth-tanstack/routeTree.gen.ts:250: a copy of RootRouteChildren",
+    "apps/ui-library/registry/default/blocks/social-auth-tanstack/routeTree.gen.ts:251: a copy of RootRouteChildren"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/www/app/(products)/auth/_components/ApiSectionClient.tsx#ApiExample <-> apps/www/app/(products)/database/_components/ApiSectionClient.tsx#ApiExample <-> apps/www/app/(products)/storage/_components/ApiSectionClient.tsx#ApiExample",
+   "title": "`ApiExample` is declared 3 times with the same 4 members",
+   "at": "apps/www/app/(products)/auth/_components/ApiSectionClient.tsx:13",
+   "notes": [
+    "apps/www/app/(products)/auth/_components/ApiSectionClient.tsx:13: a copy of ApiExample",
+    "apps/www/app/(products)/database/_components/ApiSectionClient.tsx:13: a copy of ApiExample",
+    "apps/www/app/(products)/storage/_components/ApiSectionClient.tsx:13: a copy of ApiExample"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/www/app/blog/[slug]/BlogPostClient.tsx#BlogPostPageProps <-> apps/www/app/blog/[slug]/page.tsx#BlogPostPageProps",
+   "title": "`BlogPostPageProps` is declared 2 times with the same 5 members",
+   "at": "apps/www/app/blog/[slug]/BlogPostClient.tsx:7",
+   "notes": [
+    "apps/www/app/blog/[slug]/BlogPostClient.tsx:7: a copy of BlogPostPageProps",
+    "apps/www/app/blog/[slug]/page.tsx:38: a copy of BlogPostPageProps"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/www/app/state-of-startups/components/DecorativeProgressBar.tsx#ProgressBarProps <-> apps/www/components/SurveyResults/DecorativeProgressBar.tsx#ProgressBarProps",
+   "title": "`ProgressBarProps` is declared 2 times with the same 5 members",
+   "at": "apps/www/app/state-of-startups/components/DecorativeProgressBar.tsx:3",
+   "notes": [
+    "apps/www/app/state-of-startups/components/DecorativeProgressBar.tsx:3: a copy of ProgressBarProps",
+    "apps/www/components/SurveyResults/DecorativeProgressBar.tsx:1: a copy of ProgressBarProps"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/www/app/state-of-startups/components/StateOfStartupsHeader.tsx#TextBlockProps <-> apps/www/components/SurveyResults/StateOfStartupsHeader.tsx#TextBlockProps",
+   "title": "`TextBlockProps` is declared 2 times with the same 4 members",
+   "at": "apps/www/app/state-of-startups/components/StateOfStartupsHeader.tsx:43",
+   "notes": [
+    "apps/www/app/state-of-startups/components/StateOfStartupsHeader.tsx:43: a copy of TextBlockProps",
+    "apps/www/components/SurveyResults/StateOfStartupsHeader.tsx:43: a copy of TextBlockProps"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/www/components/Forms/ApplyToSupaSquadForm.tsx#FormItem <-> apps/www/components/Forms/RequestADemoForm.tsx#FormItem <-> apps/www/components/Forms/TalkToPartnershipTeamForm.tsx#FormItem",
+   "title": "`FormItem` is declared 3 times with the same 6 members",
+   "at": "apps/www/components/Forms/ApplyToSupaSquadForm.tsx:41",
+   "notes": [
+    "apps/www/components/Forms/ApplyToSupaSquadForm.tsx:41: a copy of FormItem",
+    "apps/www/components/Forms/RequestADemoForm.tsx:14: a copy of FormItem",
+    "apps/www/components/Forms/TalkToPartnershipTeamForm.tsx:13: a copy of FormItem"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/www/components/LaunchWeek/11/LW11Meetups.tsx#Meetup <-> apps/www/components/LaunchWeek/X/LWXMeetups.tsx#Meetup",
+   "title": "`Meetup` is declared 2 times with the same 6 members",
+   "at": "apps/www/components/LaunchWeek/11/LW11Meetups.tsx:9",
+   "notes": [
+    "apps/www/components/LaunchWeek/11/LW11Meetups.tsx:9: a copy of Meetup",
+    "apps/www/components/LaunchWeek/X/LWXMeetups.tsx:9: a copy of Meetup"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/www/components/LaunchWeek/11/Releases/data/lw11_build_stage.tsx#AdventLink <-> apps/www/components/LaunchWeek/12/Releases/data/lw12_build_stage.tsx#AdventLink <-> apps/www/components/LaunchWeek/13/Releases/data/lw13_build_stage.tsx#AdventLink <-> apps/www/components/LaunchWeek/14/Releases/data/lw14_build_stage.tsx#AdventLink <-> apps/www/components/LaunchWeek/X/Releases/data/lwx_advent_days.tsx#AdventLink",
+   "title": "`AdventLink` is declared 5 times with the same 4 members",
+   "at": "apps/www/components/LaunchWeek/11/Releases/data/lw11_build_stage.tsx:17",
+   "notes": [
+    "apps/www/components/LaunchWeek/11/Releases/data/lw11_build_stage.tsx:17: a copy of AdventLink",
+    "apps/www/components/LaunchWeek/12/Releases/data/lw12_build_stage.tsx:18: a copy of AdventLink",
+    "apps/www/components/LaunchWeek/13/Releases/data/lw13_build_stage.tsx:19: a copy of AdventLink",
+    "apps/www/components/LaunchWeek/14/Releases/data/lw14_build_stage.tsx:20: a copy of AdventLink",
+    "apps/www/components/LaunchWeek/X/Releases/data/lwx_advent_days.tsx:13: a copy of AdventLink"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/www/components/LaunchWeek/11/Releases/data/lw11_data.tsx#StepLink <-> apps/www/components/LaunchWeek/12/Releases/data/lw12_data.tsx#StepLink <-> apps/www/components/LaunchWeek/13/Releases/data/lw13_data.tsx#StepLink <-> apps/www/components/LaunchWeek/14/Releases/data/lw14_data.tsx#StepLink <-> apps/www/components/LaunchWeek/15/data/lw15_data.tsx#StepLink <-> apps/www/components/LaunchWeek/X/Releases/data/lwx_data.tsx#StepLink",
+   "title": "`StepLink` is declared 6 times with the same 4 members",
+   "at": "apps/www/components/LaunchWeek/11/Releases/data/lw11_data.tsx:7",
+   "notes": [
+    "apps/www/components/LaunchWeek/11/Releases/data/lw11_data.tsx:7: a copy of StepLink",
+    "apps/www/components/LaunchWeek/12/Releases/data/lw12_data.tsx:6: a copy of StepLink",
+    "apps/www/components/LaunchWeek/13/Releases/data/lw13_data.tsx:5: a copy of StepLink",
+    "apps/www/components/LaunchWeek/14/Releases/data/lw14_data.tsx:5: a copy of StepLink",
+    "apps/www/components/LaunchWeek/15/data/lw15_data.tsx:5: a copy of StepLink",
+    "apps/www/components/LaunchWeek/X/Releases/data/lwx_data.tsx:5: a copy of StepLink"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/www/components/LaunchWeek/11/Releases/data/lw11_data.tsx#StepLinkType <-> apps/www/components/LaunchWeek/12/Releases/data/lw12_data.tsx#StepLinkType <-> apps/www/components/LaunchWeek/13/Releases/data/lw13_data.tsx#StepLinkType <-> apps/www/components/LaunchWeek/14/Releases/data/lw14_data.tsx#StepLinkType <-> apps/www/components/LaunchWeek/15/data/lw15_data.tsx#StepLinkType",
+   "title": "`StepLinkType` is declared 5 times with the same 6 members",
+   "at": "apps/www/components/LaunchWeek/11/Releases/data/lw11_data.tsx:5",
+   "notes": [
+    "apps/www/components/LaunchWeek/11/Releases/data/lw11_data.tsx:5: a copy of StepLinkType",
+    "apps/www/components/LaunchWeek/12/Releases/data/lw12_data.tsx:4: a copy of StepLinkType",
+    "apps/www/components/LaunchWeek/13/Releases/data/lw13_data.tsx:3: a copy of StepLinkType",
+    "apps/www/components/LaunchWeek/14/Releases/data/lw14_data.tsx:3: a copy of StepLinkType",
+    "apps/www/components/LaunchWeek/15/data/lw15_data.tsx:3: a copy of StepLinkType"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/www/components/LaunchWeek/11/Releases/data/lw11_data.tsx#WeekDayProps <-> apps/www/components/LaunchWeek/12/Releases/data/lw12_data.tsx#WeekDayProps <-> apps/www/components/LaunchWeek/13/Releases/data/lw13_data.tsx#WeekDayProps <-> apps/www/components/LaunchWeek/14/Releases/data/lw14_data.tsx#WeekDayProps <-> apps/www/components/LaunchWeek/15/data/lw15_data.tsx#WeekDayProps",
+   "title": "`WeekDayProps` is declared 5 times with the same 15 members",
+   "at": "apps/www/components/LaunchWeek/11/Releases/data/lw11_data.tsx:39",
+   "notes": [
+    "apps/www/components/LaunchWeek/11/Releases/data/lw11_data.tsx:39: a copy of WeekDayProps",
+    "apps/www/components/LaunchWeek/12/Releases/data/lw12_data.tsx:40: a copy of WeekDayProps",
+    "apps/www/components/LaunchWeek/13/Releases/data/lw13_data.tsx:39: a copy of WeekDayProps",
+    "apps/www/components/LaunchWeek/14/Releases/data/lw14_data.tsx:39: a copy of WeekDayProps",
+    "apps/www/components/LaunchWeek/15/data/lw15_data.tsx:39: a copy of WeekDayProps"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/www/components/LaunchWeek/12/Releases/data/lw12_build_stage.tsx#AdventDay <-> apps/www/components/LaunchWeek/13/Releases/data/lw13_build_stage.tsx#AdventDay <-> apps/www/components/LaunchWeek/14/Releases/data/lw14_build_stage.tsx#AdventDay",
+   "title": "`AdventDay` is declared 3 times with the same 9 members",
+   "at": "apps/www/components/LaunchWeek/12/Releases/data/lw12_build_stage.tsx:6",
+   "notes": [
+    "apps/www/components/LaunchWeek/12/Releases/data/lw12_build_stage.tsx:6: a copy of AdventDay",
+    "apps/www/components/LaunchWeek/13/Releases/data/lw13_build_stage.tsx:7: a copy of AdventDay",
+    "apps/www/components/LaunchWeek/14/Releases/data/lw14_build_stage.tsx:8: a copy of AdventDay"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/www/components/LaunchWeek/12/Releases/data/lw12_data.tsx#StepProps <-> apps/www/components/LaunchWeek/13/Releases/data/lw13_data.tsx#StepProps <-> apps/www/components/LaunchWeek/14/Releases/data/lw14_data.tsx#StepProps <-> apps/www/components/LaunchWeek/15/data/lw15_data.tsx#StepProps",
+   "title": "`StepProps` is declared 4 times with the same 18 members",
+   "at": "apps/www/components/LaunchWeek/12/Releases/data/lw12_data.tsx:13",
+   "notes": [
+    "apps/www/components/LaunchWeek/12/Releases/data/lw12_data.tsx:13: a copy of StepProps",
+    "apps/www/components/LaunchWeek/13/Releases/data/lw13_data.tsx:12: a copy of StepProps",
+    "apps/www/components/LaunchWeek/14/Releases/data/lw14_data.tsx:12: a copy of StepProps",
+    "apps/www/components/LaunchWeek/15/data/lw15_data.tsx:12: a copy of StepProps"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/www/components/LaunchWeek/14/ActionButton.tsx#ActionButtonProps <-> apps/www/components/LaunchWeek/15/ActionButton.tsx#ActionButtonProps",
+   "title": "`ActionButtonProps` is declared 2 times with the same 5 members",
+   "at": "apps/www/components/LaunchWeek/14/ActionButton.tsx:54",
+   "notes": [
+    "apps/www/components/LaunchWeek/14/ActionButton.tsx:54: a copy of ActionButtonProps",
+    "apps/www/components/LaunchWeek/15/ActionButton.tsx:54: a copy of ActionButtonProps"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/www/components/LaunchWeek/14/hooks/use-conf-data.tsx#TicketState <-> apps/www/components/LaunchWeek/15/hooks/use-conf-data.tsx#TicketState",
+   "title": "`TicketState` is declared 2 times with the same 4 members",
+   "at": "apps/www/components/LaunchWeek/14/hooks/use-conf-data.tsx:10",
+   "notes": [
+    "apps/www/components/LaunchWeek/14/hooks/use-conf-data.tsx:10: a copy of TicketState",
+    "apps/www/components/LaunchWeek/15/hooks/use-conf-data.tsx:10: a copy of TicketState"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/www/components/LaunchWeek/7/LaunchWeekPrizeCard.tsx#animateFromType <-> apps/www/components/LaunchWeek/8/LaunchWeekPrizeCard.tsx#animateFromType",
+   "title": "`animateFromType` is declared 2 times with the same 5 members",
+   "at": "apps/www/components/LaunchWeek/7/LaunchWeekPrizeCard.tsx:5",
+   "notes": [
+    "apps/www/components/LaunchWeek/7/LaunchWeekPrizeCard.tsx:5: a copy of animateFromType",
+    "apps/www/components/LaunchWeek/8/LaunchWeekPrizeCard.tsx:6: a copy of animateFromType"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/www/components/Modules/Cron/CronSQLSection.tsx#Props <-> apps/www/components/Modules/Queues/QueuesAPISection.tsx#Props <-> apps/www/components/Modules/Queues/QueuesSQLSection.tsx#Props",
+   "title": "`Props` is declared 3 times with the same 6 members",
+   "at": "apps/www/components/Modules/Cron/CronSQLSection.tsx:16",
+   "notes": [
+    "apps/www/components/Modules/Cron/CronSQLSection.tsx:16: a copy of Props",
+    "apps/www/components/Modules/Queues/QueuesAPISection.tsx:23: a copy of Props",
+    "apps/www/components/Modules/Queues/QueuesSQLSection.tsx:18: a copy of Props"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/www/components/Nav/DevelopersDropdown.tsx#LinkProps <-> apps/www/components/Nav/SolutionsDropdown.tsx#LinkProps",
+   "title": "`LinkProps` is declared 2 times with the same 5 members",
+   "at": "apps/www/components/Nav/DevelopersDropdown.tsx:8",
+   "notes": [
+    "apps/www/components/Nav/DevelopersDropdown.tsx:8: a copy of LinkProps",
+    "apps/www/components/Nav/SolutionsDropdown.tsx:9: a copy of LinkProps"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/www/components/Sections/HighlightCards.tsx#Highlight <-> apps/www/components/Sections/HighlightColumns.tsx#Highlight",
+   "title": "`Highlight` is declared 2 times with the same 4 members",
+   "at": "apps/www/components/Sections/HighlightCards.tsx:7",
+   "notes": [
+    "apps/www/components/Sections/HighlightCards.tsx:7: a copy of Highlight",
+    "apps/www/components/Sections/HighlightColumns.tsx:4: a copy of Highlight"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/www/components/Sections/SingleQuote.tsx#Quote <-> apps/www/data/solutions/innovation-teams.tsx#Quote",
+   "title": "`Quote` is declared 2 times with the same 6 members",
+   "at": "apps/www/components/Sections/SingleQuote.tsx:16",
+   "notes": [
+    "apps/www/components/Sections/SingleQuote.tsx:16: a copy of Quote",
+    "apps/www/data/solutions/innovation-teams.tsx:46: a copy of Quote"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/www/data/open-source/contributing/supasquad.utils.tsx#Highlight <-> apps/www/data/solutions/solutions.utils.tsx#Highlight",
+   "title": "`Highlight` is declared 2 times with the same 4 members",
+   "at": "apps/www/data/open-source/contributing/supasquad.utils.tsx:78",
+   "notes": [
+    "apps/www/data/open-source/contributing/supasquad.utils.tsx:78: a copy of Highlight",
+    "apps/www/data/solutions/solutions.utils.tsx:50: a copy of Highlight"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/www/data/open-source/contributing/supasquad.utils.tsx#Quote <-> apps/www/data/solutions/solutions.utils.tsx#Quote",
+   "title": "`Quote` is declared 2 times with the same 5 members",
+   "at": "apps/www/data/open-source/contributing/supasquad.utils.tsx:65",
+   "notes": [
+    "apps/www/data/open-source/contributing/supasquad.utils.tsx:65: a copy of Quote",
+    "apps/www/data/solutions/solutions.utils.tsx:37: a copy of Quote"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/www/data/open-source/contributing/supasquad.utils.tsx#Testimonials <-> apps/www/data/solutions/solutions.utils.tsx#Testimonials",
+   "title": "`Testimonials` is declared 2 times with the same 4 members",
+   "at": "apps/www/data/open-source/contributing/supasquad.utils.tsx:106",
+   "notes": [
+    "apps/www/data/open-source/contributing/supasquad.utils.tsx:106: a copy of Testimonials",
+    "apps/www/data/solutions/solutions.utils.tsx:77: a copy of Testimonials"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/www/lib/contribute.types.ts#Json <-> apps/www/lib/database.types.ts#Json",
+   "title": "`Json` is declared 2 times with the same 6 members",
+   "at": "apps/www/lib/contribute.types.ts:1",
+   "notes": [
+    "apps/www/lib/contribute.types.ts:1: a copy of Json",
+    "apps/www/lib/database.types.ts:1: a copy of Json"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/www/pages/events/[slug].tsx#CompanyType <-> apps/www/types/post.ts#CompanyType",
+   "title": "`CompanyType` is declared 2 times with the same 4 members",
+   "at": "apps/www/pages/events/[slug].tsx:52",
+   "notes": [
+    "apps/www/pages/events/[slug].tsx:52: a copy of CompanyType",
+    "apps/www/types/post.ts:64: a copy of CompanyType"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/www/pages/events/[slug].tsx#CTA <-> apps/www/types/post.ts#CTA",
+   "title": "`CTA` is declared 2 times with the same 5 members",
+   "at": "apps/www/pages/events/[slug].tsx:44",
+   "notes": [
+    "apps/www/pages/events/[slug].tsx:44: a copy of CTA",
+    "apps/www/types/post.ts:56: a copy of CTA"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/www/pages/events/[slug].tsx#EventType <-> apps/www/types/post.ts#EventType",
+   "title": "`EventType` is declared 2 times with the same 6 members",
+   "at": "apps/www/pages/events/[slug].tsx:42",
+   "notes": [
+    "apps/www/pages/events/[slug].tsx:42: a copy of EventType",
+    "apps/www/types/post.ts:54: a copy of EventType"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "blocks/vue/registry/default/dropzone/nuxtjs/app/components/dropzone.vue#DropzoneProps <-> blocks/vue/registry/default/dropzone/vue/components/dropzone.vue#DropzoneProps",
+   "title": "`DropzoneProps` is declared 2 times with the same 15 members",
+   "at": "blocks/vue/registry/default/dropzone/nuxtjs/app/components/dropzone.vue:14",
+   "notes": [
+    "blocks/vue/registry/default/dropzone/nuxtjs/app/components/dropzone.vue:14: a copy of DropzoneProps",
+    "blocks/vue/registry/default/dropzone/vue/components/dropzone.vue:14: a copy of DropzoneProps"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "blocks/vue/registry/default/dropzone/nuxtjs/app/components/dropzone.vue#File <-> blocks/vue/registry/default/dropzone/vue/components/dropzone.vue#File",
+   "title": "`File` is declared 2 times with the same 6 members",
+   "at": "blocks/vue/registry/default/dropzone/nuxtjs/app/components/dropzone.vue:5",
+   "notes": [
+    "blocks/vue/registry/default/dropzone/nuxtjs/app/components/dropzone.vue:5: a copy of File",
+    "blocks/vue/registry/default/dropzone/vue/components/dropzone.vue:5: a copy of File"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "blocks/vue/registry/default/dropzone/nuxtjs/app/composables/useSupabaseUpload.ts#UseSupabaseUploadOptions <-> blocks/vue/registry/default/dropzone/vue/composables/useSupabaseUpload.ts#UseSupabaseUploadOptions",
+   "title": "`UseSupabaseUploadOptions` is declared 2 times with the same 7 members",
+   "at": "blocks/vue/registry/default/dropzone/nuxtjs/app/composables/useSupabaseUpload.ts:14",
+   "notes": [
+    "blocks/vue/registry/default/dropzone/nuxtjs/app/composables/useSupabaseUpload.ts:14: a copy of UseSupabaseUploadOptions",
+    "blocks/vue/registry/default/dropzone/vue/composables/useSupabaseUpload.ts:14: a copy of UseSupabaseUploadOptions"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "blocks/vue/registry/default/realtime-chat/nuxtjs/app/components/realtime-chat.vue#RealtimeChatProps <-> blocks/vue/registry/default/realtime-chat/vue/components/realtime-chat.vue#RealtimeChatProps",
+   "title": "`RealtimeChatProps` is declared 2 times with the same 4 members",
+   "at": "blocks/vue/registry/default/realtime-chat/nuxtjs/app/components/realtime-chat.vue:16",
+   "notes": [
+    "blocks/vue/registry/default/realtime-chat/nuxtjs/app/components/realtime-chat.vue:16: a copy of RealtimeChatProps",
+    "blocks/vue/registry/default/realtime-chat/vue/components/realtime-chat.vue:16: a copy of RealtimeChatProps"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "blocks/vue/registry/default/realtime-chat/nuxtjs/app/composables/useRealtimeChat.ts#ChatMessage <-> blocks/vue/registry/default/realtime-chat/vue/composables/useRealtimeChat.ts#ChatMessage",
+   "title": "`ChatMessage` is declared 2 times with the same 4 members",
+   "at": "blocks/vue/registry/default/realtime-chat/nuxtjs/app/composables/useRealtimeChat.ts:11",
+   "notes": [
+    "blocks/vue/registry/default/realtime-chat/nuxtjs/app/composables/useRealtimeChat.ts:11: a copy of ChatMessage",
+    "blocks/vue/registry/default/realtime-chat/vue/composables/useRealtimeChat.ts:11: a copy of ChatMessage"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "blocks/vue/registry/default/realtime-cursor/nuxtjs/app/composables/useRealtimeCursors.ts#CursorEventPayload <-> blocks/vue/registry/default/realtime-cursor/vue/composables/useRealtimeCursors.ts#CursorEventPayload",
+   "title": "`CursorEventPayload` is declared 2 times with the same 4 members",
+   "at": "blocks/vue/registry/default/realtime-cursor/nuxtjs/app/composables/useRealtimeCursors.ts:57",
+   "notes": [
+    "blocks/vue/registry/default/realtime-cursor/nuxtjs/app/composables/useRealtimeCursors.ts:57: a copy of CursorEventPayload",
+    "blocks/vue/registry/default/realtime-cursor/vue/composables/useRealtimeCursors.ts:57: a copy of CursorEventPayload"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/common/database-types.ts#Json <-> packages/common/marketplace.types.ts#Json",
+   "title": "`Json` is declared 2 times with the same 6 members",
+   "at": "packages/common/database-types.ts:1",
+   "notes": [
+    "packages/common/database-types.ts:1: a copy of Json",
+    "packages/common/marketplace.types.ts:1: a copy of Json"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/ui-patterns/src/Chart/charts/chart-bar.tsx#ChartHighlight <-> packages/ui-patterns/src/Chart/charts/chart-line.tsx#ChartHighlight",
+   "title": "`ChartHighlight` is declared 2 times with the same 5 members",
+   "at": "packages/ui-patterns/src/Chart/charts/chart-bar.tsx:37",
+   "notes": [
+    "packages/ui-patterns/src/Chart/charts/chart-bar.tsx:37: a copy of ChartHighlight",
+    "packages/ui-patterns/src/Chart/charts/chart-line.tsx:35: a copy of ChartHighlight"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/ui-patterns/src/Chart/charts/chart-bar.tsx#ChartHighlightAction <-> packages/ui-patterns/src/Chart/charts/chart-line.tsx#ChartHighlightAction",
+   "title": "`ChartHighlightAction` is declared 2 times with the same 5 members",
+   "at": "packages/ui-patterns/src/Chart/charts/chart-bar.tsx:45",
+   "notes": [
+    "packages/ui-patterns/src/Chart/charts/chart-bar.tsx:45: a copy of ChartHighlightAction",
+    "packages/ui-patterns/src/Chart/charts/chart-line.tsx:43: a copy of ChartHighlightAction"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "import-cycle",
    "key": "apps/docs/components/Navigation/NavigationMenu/NavigationMenu.tsx <-> apps/docs/components/Navigation/NavigationMenu/NavigationMenuGuideList.tsx",
@@ -462,6 +1033,69 @@
    "body": [
     "GoPageRenderer ━▶ TemplateSwitch ━▶ LeadGenTemplate ━▶ SectionRenderer"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/studio/components/interfaces/Database/Policies/PolicyEditorPanel/index.tsx#PolicyEditorPanel",
+   "title": "`PolicyEditorPanel` holds 14 pieces of state and 2 effects, more than 15 together",
+   "at": "apps/studio/components/interfaces/Database/Policies/PolicyEditorPanel/index.tsx:88",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/studio/components/interfaces/Platform/Webhooks/PlatformWebhooksPage.tsx#PlatformWebhooksPage",
+   "title": "`PlatformWebhooksPage` holds 10 pieces of state and 6 effects, more than 15 together",
+   "at": "apps/studio/components/interfaces/Platform/Webhooks/PlatformWebhooksPage.tsx:87",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/studio/components/interfaces/ProjectCreation/ProjectCreationForm.tsx#ProjectCreationForm",
+   "title": "`ProjectCreationForm` holds 4 pieces of state and 12 effects, more than 15 together",
+   "at": "apps/studio/components/interfaces/ProjectCreation/ProjectCreationForm.tsx:114",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/studio/components/interfaces/QueryInsights/QueryInsightsTable/QueryInsightsTable.tsx#QueryInsightsTable",
+   "title": "`QueryInsightsTable` holds 9 pieces of state and 7 effects, more than 15 together",
+   "at": "apps/studio/components/interfaces/QueryInsights/QueryInsightsTable/QueryInsightsTable.tsx:45",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/studio/components/interfaces/UnifiedLogs/UnifiedLogs.tsx#UnifiedLogs",
+   "title": "`UnifiedLogs` holds 13 pieces of state and 6 effects, more than 15 together",
+   "at": "apps/studio/components/interfaces/UnifiedLogs/UnifiedLogs.tsx:142",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/studio/components/layouts/SQLEditorLayout/SQLEditorNavV2/SQLEditorNav.tsx#SQLEditorNav",
+   "title": "`SQLEditorNav` holds 11 pieces of state and 7 effects, more than 15 together",
+   "at": "apps/studio/components/layouts/SQLEditorLayout/SQLEditorNavV2/SQLEditorNav.tsx:57",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/ui-patterns/src/FilterBar/FilterCondition.tsx#FilterCondition",
+   "title": "`FilterCondition` holds 6 pieces of state and 10 effects, more than 15 together",
+   "at": "packages/ui-patterns/src/FilterBar/FilterCondition.tsx:23",
+   "notes": [],
+   "body": [],
    "status": "new"
   },
   {

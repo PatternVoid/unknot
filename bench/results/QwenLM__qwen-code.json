@@ -5,11 +5,239 @@
  "created": "2025-06-26",
  "pushed": "2026-11-26",
  "desc": "An open-source AI coding agent that lives in your terminal.",
- "measuredAt": "2026-11-27T12:07:36.594Z",
+ "measuredAt": "2026-11-28T12:41:37.925Z",
  "commit": "e00cf68b5f237da6cfa5c0f541fac845a160b60b",
- "seconds": 80.5,
- "files": 7063,
+ "seconds": 71,
+ "files": 6948,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "packages/browser-use/src/playwright/runtime-helpers.ts#KeyboardModifier <-> packages/browser-use/src/sdk/types.ts#KeyboardModifier",
+   "title": "`KeyboardModifier` is declared 2 times with the same 5 members",
+   "at": "packages/browser-use/src/playwright/runtime-helpers.ts:27",
+   "notes": [
+    "packages/browser-use/src/playwright/runtime-helpers.ts:27: a copy of KeyboardModifier",
+    "packages/browser-use/src/sdk/types.ts:70: a copy of KeyboardModifier"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/cli/src/ui/auth/AuthDialog.tsx#MainOption <-> packages/cli/src/ui/opentui/dialogs-auth.tsx#MainOption",
+   "title": "`MainOption` is declared 2 times with the same 5 members",
+   "at": "packages/cli/src/ui/auth/AuthDialog.tsx:47",
+   "notes": [
+    "packages/cli/src/ui/auth/AuthDialog.tsx:47: a copy of MainOption",
+    "packages/cli/src/ui/opentui/dialogs-auth.tsx:122: a copy of MainOption"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/cli/src/ui/auth/AuthDialog.tsx#ViewLevel <-> packages/cli/src/ui/opentui/dialogs-auth.tsx#ViewLevel",
+   "title": "`ViewLevel` is declared 2 times with the same 6 members",
+   "at": "packages/cli/src/ui/auth/AuthDialog.tsx:39",
+   "notes": [
+    "packages/cli/src/ui/auth/AuthDialog.tsx:39: a copy of ViewLevel",
+    "packages/cli/src/ui/opentui/dialogs-auth.tsx:114: a copy of ViewLevel"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/cli/src/ui/components/Help.tsx#CommandGroup <-> packages/cli/src/ui/opentui/help-content.ts#CommandGroup",
+   "title": "`CommandGroup` is declared 2 times with the same 4 members",
+   "at": "packages/cli/src/ui/components/Help.tsx:34",
+   "notes": [
+    "packages/cli/src/ui/components/Help.tsx:34: a copy of CommandGroup",
+    "packages/cli/src/ui/opentui/help-content.ts:93: a copy of CommandGroup"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/cli/src/ui/components/RewindSelector.tsx#RestoreOption <-> packages/cli/src/ui/opentui/session-rewind.tsx#RestoreOption",
+   "title": "`RestoreOption` is declared 2 times with the same 4 members",
+   "at": "packages/cli/src/ui/components/RewindSelector.tsx:19",
+   "notes": [
+    "packages/cli/src/ui/components/RewindSelector.tsx:19: a copy of RestoreOption",
+    "packages/cli/src/ui/opentui/session-rewind.tsx:31: a copy of RestoreOption"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/cli/src/ui/context-menu/ContentMouseController.tsx#ClickRecord <-> packages/cli/src/ui/selection/use-text-selection.tsx#ClickRecord",
+   "title": "`ClickRecord` is declared 2 times with the same 4 members",
+   "at": "packages/cli/src/ui/context-menu/ContentMouseController.tsx:53",
+   "notes": [
+    "packages/cli/src/ui/context-menu/ContentMouseController.tsx:53: a copy of ClickRecord",
+    "packages/cli/src/ui/selection/use-text-selection.tsx:109: a copy of ClickRecord"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/core/src/managed-runtime/managed-session-inbox.ts#ManagedSessionJsonValue <-> packages/core/src/managed-runtime/managed-session-records.ts#ManagedSessionJsonValue",
+   "title": "`ManagedSessionJsonValue` is declared 2 times with the same 6 members",
+   "at": "packages/core/src/managed-runtime/managed-session-inbox.ts:25",
+   "notes": [
+    "packages/core/src/managed-runtime/managed-session-inbox.ts:25: a copy of ManagedSessionJsonValue",
+    "packages/core/src/managed-runtime/managed-session-records.ts:23: a copy of ManagedSessionJsonValue"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/core/src/omni/policy/tools/clip-audio.ts#OutputFormat <-> packages/core/src/omni/policy/tools/extract-audio.ts#OutputFormat",
+   "title": "`OutputFormat` is declared 2 times with the same 4 members",
+   "at": "packages/core/src/omni/policy/tools/clip-audio.ts:41",
+   "notes": [
+    "packages/core/src/omni/policy/tools/clip-audio.ts:41: a copy of OutputFormat",
+    "packages/core/src/omni/policy/tools/extract-audio.ts:45: a copy of OutputFormat"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/harness/cli/src/ink/bidi.ts#ClusteredChar <-> packages/harness/cli/src/ink/output.ts#ClusteredChar",
+   "title": "`ClusteredChar` is declared 2 times with the same 4 members",
+   "at": "packages/harness/cli/src/ink/bidi.ts:30",
+   "notes": [
+    "packages/harness/cli/src/ink/bidi.ts:30: a copy of ClusteredChar",
+    "packages/harness/cli/src/ink/output.ts:48: a copy of ClusteredChar"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/harness/cli/src/ui/components/McpToolDetailView.tsx#McpToolLike <-> packages/harness/cli/src/ui/components/McpToolListView.tsx#McpToolLike",
+   "title": "`McpToolLike` is declared 2 times with the same 4 members",
+   "at": "packages/harness/cli/src/ui/components/McpToolDetailView.tsx:28",
+   "notes": [
+    "packages/harness/cli/src/ui/components/McpToolDetailView.tsx:28: a copy of McpToolLike",
+    "packages/harness/cli/src/ui/components/McpToolListView.tsx:33: a copy of McpToolLike"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/harness/core/src/memory/auto-memory-prompt.ts#CliManagedMemoryPromptRoot <-> packages/harness/core/src/memory/memory-generation-prompt.ts#CliManagedMemoryPromptRoot",
+   "title": "`CliManagedMemoryPromptRoot` is declared 2 times with the same 5 members",
+   "at": "packages/harness/core/src/memory/auto-memory-prompt.ts:268",
+   "notes": [
+    "packages/harness/core/src/memory/auto-memory-prompt.ts:268: a copy of CliManagedMemoryPromptRoot",
+    "packages/harness/core/src/memory/memory-generation-prompt.ts:281: a copy of CliManagedMemoryPromptRoot"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/harness/core/src/services/transcript/append-channel.ts#AppendChannelOptions <-> packages/harness/core/src/sessions/infra/writer/append-channel-options.ts#AppendChannelOptions",
+   "title": "`AppendChannelOptions` is declared 2 times with the same 5 members",
+   "at": "packages/harness/core/src/services/transcript/append-channel.ts:47",
+   "notes": [
+    "packages/harness/core/src/services/transcript/append-channel.ts:47: a copy of AppendChannelOptions",
+    "packages/harness/core/src/sessions/infra/writer/append-channel-options.ts:10: a copy of AppendChannelOptions"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/harness/core/src/services/transcript/append-channel.ts#AppendRequest <-> packages/harness/core/src/sessions/infra/writer/append-channel.ts#AppendRequest",
+   "title": "`AppendRequest` is declared 2 times with the same 5 members",
+   "at": "packages/harness/core/src/services/transcript/append-channel.ts:76",
+   "notes": [
+    "packages/harness/core/src/services/transcript/append-channel.ts:76: a copy of AppendRequest",
+    "packages/harness/core/src/sessions/infra/writer/append-channel.ts:17: a copy of AppendRequest"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/harness/core/src/services/transcript/append-coordinator.ts#WriterCoordinatorOptions <-> packages/harness/core/src/sessions/infra/writer/writer-coordinator-options.ts#WriterCoordinatorOptions",
+   "title": "`WriterCoordinatorOptions` is declared 2 times with the same 4 members",
+   "at": "packages/harness/core/src/services/transcript/append-coordinator.ts:21",
+   "notes": [
+    "packages/harness/core/src/services/transcript/append-coordinator.ts:21: a copy of WriterCoordinatorOptions",
+    "packages/harness/core/src/sessions/infra/writer/writer-coordinator-options.ts:11: a copy of WriterCoordinatorOptions"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/harness/core/src/services/transcript/session-writer.ts#SessionTranscriptWriterOptions <-> packages/harness/core/src/sessions/domain/impl/writer/session-transcript-writer-impl.ts#SessionTranscriptWriterOptions",
+   "title": "`SessionTranscriptWriterOptions` is declared 2 times with the same 7 members",
+   "at": "packages/harness/core/src/services/transcript/session-writer.ts:49",
+   "notes": [
+    "packages/harness/core/src/services/transcript/session-writer.ts:49: a copy of SessionTranscriptWriterOptions",
+    "packages/harness/core/src/sessions/domain/impl/writer/session-transcript-writer-impl.ts:21: a copy of SessionTranscriptWriterOptions"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/harness/core/src/tool-executor/streaming/tool-execution-result.ts#ToolExecutionResult <-> packages/harness/core/src/tools/streaming-tool-executor.ts#ToolExecutionResult",
+   "title": "`ToolExecutionResult` is declared 2 times with the same 13 members",
+   "at": "packages/harness/core/src/tool-executor/streaming/tool-execution-result.ts:21",
+   "notes": [
+    "packages/harness/core/src/tool-executor/streaming/tool-execution-result.ts:21: a copy of ToolExecutionResult",
+    "packages/harness/core/src/tools/streaming-tool-executor.ts:80: a copy of ToolExecutionResult"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/sdk-typescript/src/daemon-mcp/tool.ts#SdkMcpToolDefinition <-> packages/sdk-typescript/src/mcp/tool.ts#SdkMcpToolDefinition",
+   "title": "`SdkMcpToolDefinition` is declared 2 times with the same 4 members",
+   "at": "packages/sdk-typescript/src/daemon-mcp/tool.ts:41",
+   "notes": [
+    "packages/sdk-typescript/src/daemon-mcp/tool.ts:41: a copy of SdkMcpToolDefinition",
+    "packages/sdk-typescript/src/mcp/tool.ts:41: a copy of SdkMcpToolDefinition"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/sdk-typescript/src/daemon/AcpHttpTransport.ts#JsonRpcRequest <-> packages/sdk-typescript/src/daemon/AcpWsTransport.ts#JsonRpcRequest",
+   "title": "`JsonRpcRequest` is declared 2 times with the same 4 members",
+   "at": "packages/sdk-typescript/src/daemon/AcpHttpTransport.ts:66",
+   "notes": [
+    "packages/sdk-typescript/src/daemon/AcpHttpTransport.ts:66: a copy of JsonRpcRequest",
+    "packages/sdk-typescript/src/daemon/AcpWsTransport.ts:29: a copy of JsonRpcRequest"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/sdk-typescript/src/daemon/AcpHttpTransport.ts#JsonRpcResponse <-> packages/sdk-typescript/src/daemon/AcpWsTransport.ts#JsonRpcResponse",
+   "title": "`JsonRpcResponse` is declared 2 times with the same 4 members",
+   "at": "packages/sdk-typescript/src/daemon/AcpHttpTransport.ts:73",
+   "notes": [
+    "packages/sdk-typescript/src/daemon/AcpHttpTransport.ts:73: a copy of JsonRpcResponse",
+    "packages/sdk-typescript/src/daemon/AcpWsTransport.ts:36: a copy of JsonRpcResponse"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "field-leak",
    "key": "packages/cli/src/acp-integration/session/Session.ts#Session.pendingRecoveredAgentsNotice",
@@ -88,12 +316,11 @@
   {
    "rule": "field-leak",
    "key": "packages/cli/src/serve/hosted-workspace-broker.ts#HostedWorkspaceBroker.runtime",
-   "title": "`HostedWorkspaceBroker.runtime` is changed outside `HostedWorkspaceBroker`: 3 files in 2 modules",
+   "title": "`HostedWorkspaceBroker.runtime` is changed outside `HostedWorkspaceBroker`: 2 files in 2 modules",
    "at": "packages/cli/src/serve/hosted-workspace-broker.ts:225",
    "notes": [
     "packages/cli/src/serve/hosted-workspace-tool-turn.ts:4436",
-    "packages/cli/src/serve/hosted-harness-session/turn.ts:508",
-    "packages/cli/src/serve/hosted-harness-session-wake.test-helper.ts:812"
+    "packages/cli/src/serve/hosted-harness-session/turn.ts:508"
    ],
    "body": [
     "HostedWorkspaceBroker.runtime ◀━ packages/cli/src/serve, packages/cli/src/serve/hosted-harness-session",
@@ -2820,8 +3047,8 @@
   },
   {
    "rule": "module-cycle",
-   "key": "packages/cli/src/acp-integration <-> packages/cli/src/acp-integration/session <-> packages/cli/src/commands <-> packages/cli/src/commands/channel <-> packages/cli/src/commands/extensions <-> packages/cli/src/commands/review/lib <-> packages/cli/src/config <-> packages/cli/src/dualOutput <-> packages/cli/src/memory-import <-> packages/cli/src/nonInteractive <-> packages/cli/src/peerMessaging <-> packages/cli/src/runtime <-> packages/cli/src/serve <-> packages/cli/src/services <-> packages/cli/src/services/housekeeping <-> packages/cli/src/services/prompt-processors <-> packages/cli/src/startup <-> packages/cli/src/test-utils <-> packages/cli/src/ui <-> packages/cli/src/ui/auth <-> packages/cli/src/ui/commands <-> packages/cli/src/ui/components <-> packages/cli/src/ui/components/background-view <-> packages/cli/src/ui/components/hooks <-> packages/cli/src/ui/components/mcp <-> packages/cli/src/ui/components/messages <-> packages/cli/src/ui/components/shared <-> packages/cli/src/ui/context-menu <-> packages/cli/src/ui/contexts <-> packages/cli/src/ui/hooks <-> packages/cli/src/ui/selection <-> packages/cli/src/ui/themes <-> packages/cli/src/ui/utils <-> packages/cli/src/ui/utils/export <-> packages/cli/src/ui/voice",
-   "title": "35 modules import each other; 79 imports go against the layers",
+   "key": "packages/cli/src/acp-integration <-> packages/cli/src/acp-integration/session <-> packages/cli/src/commands <-> packages/cli/src/commands/channel <-> packages/cli/src/commands/extensions <-> packages/cli/src/commands/review/lib <-> packages/cli/src/config <-> packages/cli/src/dualOutput <-> packages/cli/src/memory-import <-> packages/cli/src/nonInteractive <-> packages/cli/src/peerMessaging <-> packages/cli/src/runtime <-> packages/cli/src/serve <-> packages/cli/src/services <-> packages/cli/src/services/housekeeping <-> packages/cli/src/services/prompt-processors <-> packages/cli/src/startup <-> packages/cli/src/ui <-> packages/cli/src/ui/auth <-> packages/cli/src/ui/commands <-> packages/cli/src/ui/components <-> packages/cli/src/ui/components/background-view <-> packages/cli/src/ui/components/hooks <-> packages/cli/src/ui/components/mcp <-> packages/cli/src/ui/components/messages <-> packages/cli/src/ui/components/shared <-> packages/cli/src/ui/context-menu <-> packages/cli/src/ui/contexts <-> packages/cli/src/ui/hooks <-> packages/cli/src/ui/selection <-> packages/cli/src/ui/themes <-> packages/cli/src/ui/utils <-> packages/cli/src/ui/utils/export <-> packages/cli/src/ui/voice",
+   "title": "34 modules import each other; 77 imports go against the layers",
    "at": "packages/cli/src/config/hook-approvals.ts",
    "notes": [
     "upward import: packages/cli/src/config/hook-approvals.ts -> packages/cli/src/ui/utils/textUtils.ts",
@@ -2838,7 +3065,7 @@
     "upward import: packages/cli/src/ui/hooks/useBackgroundTaskView.ts -> packages/cli/src/ui/components/background-view/agent-forest.ts"
    ],
    "body": [
-    "layers, lowest first: packages/cli/src/config ◀ packages/cli/src/commands/extensions ◀ packages/cli/src/memory-import ◀ packages/cli/src/peerMessaging ◀ packages/cli/src/runtime ◀ packages/cli/src/services/housekeeping ◀ packages/cli/src/startup ◀ packages/cli/src/ui/themes ◀ packages/cli/src/ui/utils ◀ packages/cli/src/ui/contexts ◀ packages/cli/src/ui/commands ◀ packages/cli/src/ui/hooks ◀ packages/cli/src/ui/selection ◀ packages/cli/src/ui/context-menu ◀ packages/cli/src/ui/components/shared ◀ packages/cli/src/ui/components/hooks ◀ packages/cli/src/ui/components/mcp ◀ packages/cli/src/ui/components/messages ◀ packages/cli/src/ui/components/background-view ◀ packages/cli/src/services ◀ packages/cli/src/commands/review/lib ◀ packages/cli/src/nonInteractive ◀ packages/cli/src/acp-integration ◀ packages/cli/src/acp-integration/session ◀ packages/cli/src/dualOutput ◀ packages/cli/src/ui ◀ packages/cli/src/services/prompt-processors ◀ packages/cli/src/ui/voice ◀ packages/cli/src/serve ◀ packages/cli/src/commands/channel ◀ packages/cli/src/test-utils ◀ packages/cli/src/ui/components ◀ packages/cli/src/ui/auth ◀ packages/cli/src/ui/utils/export ◀ packages/cli/src/commands"
+    "layers, lowest first: packages/cli/src/config ◀ packages/cli/src/commands/extensions ◀ packages/cli/src/memory-import ◀ packages/cli/src/peerMessaging ◀ packages/cli/src/runtime ◀ packages/cli/src/services/housekeeping ◀ packages/cli/src/startup ◀ packages/cli/src/ui/themes ◀ packages/cli/src/ui/utils ◀ packages/cli/src/ui/contexts ◀ packages/cli/src/ui/commands ◀ packages/cli/src/ui/hooks ◀ packages/cli/src/ui/selection ◀ packages/cli/src/ui/context-menu ◀ packages/cli/src/ui/components/shared ◀ packages/cli/src/ui/components/hooks ◀ packages/cli/src/ui/components/mcp ◀ packages/cli/src/ui/components/messages ◀ packages/cli/src/ui/components/background-view ◀ packages/cli/src/services ◀ packages/cli/src/commands/review/lib ◀ packages/cli/src/nonInteractive ◀ packages/cli/src/acp-integration ◀ packages/cli/src/acp-integration/session ◀ packages/cli/src/dualOutput ◀ packages/cli/src/ui ◀ packages/cli/src/services/prompt-processors ◀ packages/cli/src/ui/voice ◀ packages/cli/src/serve ◀ packages/cli/src/commands/channel ◀ packages/cli/src/ui/components ◀ packages/cli/src/ui/auth ◀ packages/cli/src/ui/utils/export ◀ packages/cli/src/commands"
    ],
    "status": "new"
   },
@@ -2876,8 +3103,8 @@
   },
   {
    "rule": "module-cycle",
-   "key": "packages/core/src/agents <-> packages/core/src/agents/arena <-> packages/core/src/agents/backends <-> packages/core/src/agents/runtime <-> packages/core/src/agents/session-agents <-> packages/core/src/agents/team <-> packages/core/src/agents/workspace-agents <-> packages/core/src/code-mode <-> packages/core/src/config <-> packages/core/src/confirmation-bus <-> packages/core/src/core <-> packages/core/src/core/loggingContentGenerator <-> packages/core/src/core/openaiContentGenerator <-> packages/core/src/core/openaiContentGenerator/provider <-> packages/core/src/event-bus <-> packages/core/src/extension <-> packages/core/src/extension/agent-plugins-v1 <-> packages/core/src/goals <-> packages/core/src/hooks <-> packages/core/src/ide <-> packages/core/src/ipc <-> packages/core/src/managed-runtime <-> packages/core/src/mcp <-> packages/core/src/mcp/token-storage <-> packages/core/src/memory <-> packages/core/src/models <-> packages/core/src/mods <-> packages/core/src/omni <-> packages/core/src/omni/policy <-> packages/core/src/permissions <-> packages/core/src/prompts <-> packages/core/src/providers <-> packages/core/src/qwen <-> packages/core/src/resources <-> packages/core/src/sandbox <-> packages/core/src/services <-> packages/core/src/services/media-memory <-> packages/core/src/services/microcompaction <-> packages/core/src/services/visionBridge <-> packages/core/src/skills <-> packages/core/src/subagents <-> packages/core/src/telemetry <-> packages/core/src/test-utils <-> packages/core/src/tools <-> packages/core/src/tools/agent <-> packages/core/src/tools/artifact <-> packages/core/src/utils",
-   "title": "47 modules import each other; 298 imports go against the layers",
+   "key": "packages/core/src/agents <-> packages/core/src/agents/arena <-> packages/core/src/agents/backends <-> packages/core/src/agents/runtime <-> packages/core/src/agents/session-agents <-> packages/core/src/agents/team <-> packages/core/src/agents/workspace-agents <-> packages/core/src/code-mode <-> packages/core/src/config <-> packages/core/src/confirmation-bus <-> packages/core/src/core <-> packages/core/src/core/loggingContentGenerator <-> packages/core/src/core/openaiContentGenerator <-> packages/core/src/core/openaiContentGenerator/provider <-> packages/core/src/event-bus <-> packages/core/src/extension <-> packages/core/src/extension/agent-plugins-v1 <-> packages/core/src/goals <-> packages/core/src/hooks <-> packages/core/src/ide <-> packages/core/src/ipc <-> packages/core/src/managed-runtime <-> packages/core/src/mcp <-> packages/core/src/mcp/token-storage <-> packages/core/src/memory <-> packages/core/src/models <-> packages/core/src/mods <-> packages/core/src/omni <-> packages/core/src/omni/policy <-> packages/core/src/permissions <-> packages/core/src/prompts <-> packages/core/src/providers <-> packages/core/src/qwen <-> packages/core/src/resources <-> packages/core/src/sandbox <-> packages/core/src/services <-> packages/core/src/services/media-memory <-> packages/core/src/services/microcompaction <-> packages/core/src/services/visionBridge <-> packages/core/src/skills <-> packages/core/src/subagents <-> packages/core/src/telemetry <-> packages/core/src/tools <-> packages/core/src/tools/agent <-> packages/core/src/tools/artifact <-> packages/core/src/utils",
+   "title": "46 modules import each other; 297 imports go against the layers",
    "at": "packages/core/src/agents/forkedAgent.ts",
    "notes": [
     "upward import: packages/core/src/agents/forkedAgent.ts -> packages/core/src/models/content-generator-config.ts",
@@ -2894,7 +3121,7 @@
     "upward import: packages/core/src/core/client.ts -> packages/core/src/agents/forkedAgent.ts"
    ],
    "body": [
-    "layers, lowest first: packages/core/src/utils ◀ packages/core/src/code-mode ◀ packages/core/src/confirmation-bus ◀ packages/core/src/core/openaiContentGenerator/provider ◀ packages/core/src/extension/agent-plugins-v1 ◀ packages/core/src/prompts ◀ packages/core/src/resources ◀ packages/core/src/telemetry ◀ packages/core/src/hooks ◀ packages/core/src/services ◀ packages/core/src/sandbox ◀ packages/core/src/skills ◀ packages/core/src/config ◀ packages/core/src/ide ◀ packages/core/src/mcp ◀ packages/core/src/mcp/token-storage ◀ packages/core/src/agents/team ◀ packages/core/src/ipc ◀ packages/core/src/tools ◀ packages/core/src/goals ◀ packages/core/src/mods ◀ packages/core/src/services/microcompaction ◀ packages/core/src/core ◀ packages/core/src/event-bus ◀ packages/core/src/permissions ◀ packages/core/src/services/visionBridge ◀ packages/core/src/agents/runtime ◀ packages/core/src/services/media-memory ◀ packages/core/src/omni/policy ◀ packages/core/src/agents ◀ packages/core/src/core/openaiContentGenerator ◀ packages/core/src/qwen ◀ packages/core/src/models ◀ packages/core/src/subagents ◀ packages/core/src/tools/agent ◀ packages/core/src/agents/session-agents ◀ packages/core/src/agents/workspace-agents ◀ packages/core/src/extension ◀ packages/core/src/omni ◀ packages/core/src/memory ◀ packages/core/src/core/loggingContentGenerator ◀ packages/core/src/providers ◀ packages/core/src/agents/backends ◀ packages/core/src/managed-runtime ◀ packages/core/src/agents/arena ◀ packages/core/src/tools/artifact ◀ packages/core/src/test-utils"
+    "layers, lowest first: packages/core/src/utils ◀ packages/core/src/code-mode ◀ packages/core/src/confirmation-bus ◀ packages/core/src/core/openaiContentGenerator/provider ◀ packages/core/src/extension/agent-plugins-v1 ◀ packages/core/src/prompts ◀ packages/core/src/resources ◀ packages/core/src/telemetry ◀ packages/core/src/hooks ◀ packages/core/src/services ◀ packages/core/src/sandbox ◀ packages/core/src/skills ◀ packages/core/src/config ◀ packages/core/src/ide ◀ packages/core/src/mcp ◀ packages/core/src/mcp/token-storage ◀ packages/core/src/agents/team ◀ packages/core/src/ipc ◀ packages/core/src/tools ◀ packages/core/src/goals ◀ packages/core/src/mods ◀ packages/core/src/services/microcompaction ◀ packages/core/src/core ◀ packages/core/src/event-bus ◀ packages/core/src/permissions ◀ packages/core/src/services/visionBridge ◀ packages/core/src/agents/runtime ◀ packages/core/src/services/media-memory ◀ packages/core/src/omni/policy ◀ packages/core/src/agents ◀ packages/core/src/core/openaiContentGenerator ◀ packages/core/src/qwen ◀ packages/core/src/models ◀ packages/core/src/subagents ◀ packages/core/src/tools/agent ◀ packages/core/src/agents/session-agents ◀ packages/core/src/agents/workspace-agents ◀ packages/core/src/extension ◀ packages/core/src/omni ◀ packages/core/src/memory ◀ packages/core/src/core/loggingContentGenerator ◀ packages/core/src/providers ◀ packages/core/src/agents/backends ◀ packages/core/src/managed-runtime ◀ packages/core/src/agents/arena ◀ packages/core/src/tools/artifact"
    ],
    "status": "new"
   },
@@ -3205,6 +3432,68 @@
    "body": [
     "each one adds a name to learn and hides nothing"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "packages/harness/cli/src/ink/instances.ts#instances",
+   "title": "`instances` is module state that 2 other files change",
+   "at": "packages/harness/cli/src/ink/instances.ts:19",
+   "notes": [
+    "packages/harness/cli/src/ink/ink.tsx:1427: writes to instances",
+    "packages/harness/cli/src/ink/root.ts:111: writes to instances"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "packages/harness/cli/src/ink/node-cache.ts#nodeCache",
+   "title": "`nodeCache` is module state that 2 other files change",
+   "at": "packages/harness/cli/src/ink/node-cache.ts:28",
+   "notes": [
+    "packages/harness/cli/src/ink/dom.ts:250: writes to nodeCache",
+    "packages/harness/cli/src/ink/render-node-to-output.ts:562: writes to nodeCache"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "packages/harness/cli/src/ui/debug.ts#debugState",
+   "title": "`debugState` is module state that 4 other files change",
+   "at": "packages/harness/cli/src/ui/debug.ts:10",
+   "notes": [
+    "packages/harness/cli/src/ui/components/CliSpinner.tsx:21: writes to debugState",
+    "packages/harness/cli/src/ui/components/messages/ToolShared.tsx:58: writes to debugState",
+    "packages/harness/cli/src/ui/hooks/useAnimatedScrollbar.ts:29: writes to debugState",
+    "packages/harness/cli/src/ui/hooks/useSnowfall.ts:111: writes to debugState"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "packages/harness/core/src/mcp/oauthState.ts#mcpClientRequiresOAuth",
+   "title": "`mcpClientRequiresOAuth` is module state that 2 other files change",
+   "at": "packages/harness/core/src/mcp/oauthState.ts:20",
+   "notes": [
+    "packages/harness/core/src/mcp/client/mcpClient.ts:1332: writes to mcpClientRequiresOAuth",
+    "packages/harness/core/src/mcp/connector/httpAuthentication.ts:83: writes to mcpClientRequiresOAuth"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "packages/harness/core/src/mcp/oauthState.ts#mcpServerRequiresOAuth",
+   "title": "`mcpServerRequiresOAuth` is module state that 2 other files change",
+   "at": "packages/harness/core/src/mcp/oauthState.ts:13",
+   "notes": [
+    "packages/harness/core/src/mcp/client/mcpClient.ts:1331: writes to mcpServerRequiresOAuth",
+    "packages/harness/core/src/mcp/connector/httpAuthentication.ts:81: writes to mcpServerRequiresOAuth"
+   ],
+   "body": [],
    "status": "new"
   },
   {
@@ -3824,6 +4113,456 @@
    "status": "new"
   },
   {
+   "rule": "wide-component",
+   "key": "integrations/test-failure-explorer/src/app/App.tsx#ReportApp",
+   "title": "`ReportApp` holds 17 pieces of state and 5 effects, more than 15 together",
+   "at": "integrations/test-failure-explorer/src/app/App.tsx:49",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/cli/src/ui/AppContainer.tsx#AppContainer",
+   "title": "`AppContainer` holds 51 pieces of state and 48 effects, more than 15 together",
+   "at": "packages/cli/src/ui/AppContainer.tsx:868",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/cli/src/ui/auth/useProviderSetupFlow.ts#useProviderSetupFlow",
+   "title": "`useProviderSetupFlow` holds 22 pieces of state and 0 effects, more than 15 together",
+   "at": "packages/cli/src/ui/auth/useProviderSetupFlow.ts:118",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/cli/src/ui/components/InputPrompt.tsx#InputPrompt",
+   "title": "`InputPrompt` holds 13 pieces of state and 10 effects, more than 15 together",
+   "at": "packages/cli/src/ui/components/InputPrompt.tsx:190",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/cli/src/ui/components/PermissionsDialog.tsx#PermissionsDialog",
+   "title": "`PermissionsDialog` holds 15 pieces of state and 2 effects, more than 15 together",
+   "at": "packages/cli/src/ui/components/PermissionsDialog.tsx:148",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/cli/src/ui/components/SettingsDialog.tsx#SettingsDialog",
+   "title": "`SettingsDialog` holds 18 pieces of state and 6 effects, more than 15 together",
+   "at": "packages/cli/src/ui/components/SettingsDialog.tsx:135",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/cli/src/ui/hooks/slashCommandProcessor.ts#useSlashCommandProcessor",
+   "title": "`useSlashCommandProcessor` holds 9 pieces of state and 9 effects, more than 15 together",
+   "at": "packages/cli/src/ui/hooks/slashCommandProcessor.ts:229",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/cli/src/ui/hooks/use-llm-stream.ts#useLlmStream",
+   "title": "`useLlmStream` holds 10 pieces of state and 27 effects, more than 15 together",
+   "at": "packages/cli/src/ui/hooks/use-llm-stream.ts:810",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/cli/src/ui/opentui/dialogs-settings.tsx#OpenTuiSettingsDialog",
+   "title": "`OpenTuiSettingsDialog` holds 14 pieces of state and 5 effects, more than 15 together",
+   "at": "packages/cli/src/ui/opentui/dialogs-settings.tsx:296",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/cli/src/ui/opentui/ExtensionDiscoverTab.tsx#OpenTuiExtensionDiscoverTab",
+   "title": "`OpenTuiExtensionDiscoverTab` holds 11 pieces of state and 8 effects, more than 15 together",
+   "at": "packages/cli/src/ui/opentui/ExtensionDiscoverTab.tsx:75",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/cli/src/ui/opentui/input-prompt.tsx#OpenTuiInputPrompt",
+   "title": "`OpenTuiInputPrompt` holds 9 pieces of state and 15 effects, more than 15 together",
+   "at": "packages/cli/src/ui/opentui/input-prompt.tsx:318",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/cli/src/ui/opentui/opentui-app-shell.tsx#OpenTuiApp",
+   "title": "`OpenTuiApp` holds 13 pieces of state and 22 effects, more than 15 together",
+   "at": "packages/cli/src/ui/opentui/opentui-app-shell.tsx:326",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/cli/src/ui/opentui/start-opentui-ui.tsx#OpenTuiEntryApp",
+   "title": "`OpenTuiEntryApp` holds 5 pieces of state and 11 effects, more than 15 together",
+   "at": "packages/cli/src/ui/opentui/start-opentui-ui.tsx:157",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/harness/cli/src/ui/AppContainer.tsx#AppContainer",
+   "title": "`AppContainer` holds 45 pieces of state and 37 effects, more than 15 together",
+   "at": "packages/harness/cli/src/ui/AppContainer.tsx:452",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/harness/cli/src/ui/components/InputPrompt.tsx#InputPrompt",
+   "title": "`InputPrompt` holds 6 pieces of state and 11 effects, more than 15 together",
+   "at": "packages/harness/cli/src/ui/components/InputPrompt.tsx:359",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/harness/cli/src/ui/components/McpBrowser.tsx#McpBrowser",
+   "title": "`McpBrowser` holds 12 pieces of state and 8 effects, more than 15 together",
+   "at": "packages/harness/cli/src/ui/components/McpBrowser.tsx:470",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/harness/cli/src/ui/components/SessionBrowser.tsx#useSessionBrowserState",
+   "title": "`useSessionBrowserState` holds 20 pieces of state and 3 effects, more than 15 together",
+   "at": "packages/harness/cli/src/ui/components/SessionBrowser.tsx:519",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/harness/cli/src/ui/hooks/useLocalTuiSessionOrchestrator.ts#useLocalTuiSessionOrchestrator",
+   "title": "`useLocalTuiSessionOrchestrator` holds 3 pieces of state and 18 effects, more than 15 together",
+   "at": "packages/harness/cli/src/ui/hooks/useLocalTuiSessionOrchestrator.ts:754",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/vscode-ide-companion/src/webview/EmbeddedApp.tsx#EmbeddedApp",
+   "title": "`EmbeddedApp` holds 26 pieces of state and 11 effects, more than 15 together",
+   "at": "packages/vscode-ide-companion/src/webview/EmbeddedApp.tsx:363",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/web-shell/client/App.tsx#App",
+   "title": "`App` holds 155 pieces of state and 160 effects, more than 15 together",
+   "at": "packages/web-shell/client/App.tsx:3735",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/web-shell/client/components/agents/AgentCreatePage.tsx#AgentCreatePage",
+   "title": "`AgentCreatePage` holds 29 pieces of state and 3 effects, more than 15 together",
+   "at": "packages/web-shell/client/components/agents/AgentCreatePage.tsx:131",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/web-shell/client/components/agents/AgentsManagerPage.tsx#AgentsManagerPage",
+   "title": "`AgentsManagerPage` holds 14 pieces of state and 6 effects, more than 15 together",
+   "at": "packages/web-shell/client/components/agents/AgentsManagerPage.tsx:134",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/web-shell/client/components/artifacts/TrajectoryPanel.tsx#TrajectoryPanel",
+   "title": "`TrajectoryPanel` holds 15 pieces of state and 22 effects, more than 15 together",
+   "at": "packages/web-shell/client/components/artifacts/TrajectoryPanel.tsx:329",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/web-shell/client/components/artifacts/WorkspaceFileBrowser.tsx#WorkspaceFileBrowser",
+   "title": "`WorkspaceFileBrowser` holds 18 pieces of state and 5 effects, more than 15 together",
+   "at": "packages/web-shell/client/components/artifacts/WorkspaceFileBrowser.tsx:93",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/web-shell/client/components/BranchPickerPopover.tsx#BranchPickerPopover",
+   "title": "`BranchPickerPopover` holds 28 pieces of state and 10 effects, more than 15 together",
+   "at": "packages/web-shell/client/components/BranchPickerPopover.tsx:444",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/web-shell/client/components/channels/ChannelPairingRequests.tsx#ChannelPairingRequests",
+   "title": "`ChannelPairingRequests` holds 14 pieces of state and 3 effects, more than 15 together",
+   "at": "packages/web-shell/client/components/channels/ChannelPairingRequests.tsx:102",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/web-shell/client/components/ChatEditor.tsx#ChatEditor",
+   "title": "`ChatEditor` holds 19 pieces of state and 21 effects, more than 15 together",
+   "at": "packages/web-shell/client/components/ChatEditor.tsx:1981",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/web-shell/client/components/ConversationSearch.tsx#ConversationSearch",
+   "title": "`ConversationSearch` holds 10 pieces of state and 8 effects, more than 15 together",
+   "at": "packages/web-shell/client/components/ConversationSearch.tsx:52",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/web-shell/client/components/dialogs/AddWorkspaceDialog.tsx#AddWorkspaceDialog",
+   "title": "`AddWorkspaceDialog` holds 24 pieces of state and 11 effects, more than 15 together",
+   "at": "packages/web-shell/client/components/dialogs/AddWorkspaceDialog.tsx:147",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/web-shell/client/components/dialogs/GitDialog.tsx#GitDialog",
+   "title": "`GitDialog` holds 17 pieces of state and 3 effects, more than 15 together",
+   "at": "packages/web-shell/client/components/dialogs/GitDialog.tsx:56",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/web-shell/client/components/dialogs/ScheduledTasksDialog.tsx#ScheduledTasksDialog",
+   "title": "`ScheduledTasksDialog` holds 37 pieces of state and 8 effects, more than 15 together",
+   "at": "packages/web-shell/client/components/dialogs/ScheduledTasksDialog.tsx:657",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/web-shell/client/components/extensions/ExtensionsManagerPage.tsx#NativeExtensionsManagerPage",
+   "title": "`NativeExtensionsManagerPage` holds 29 pieces of state and 8 effects, more than 15 together",
+   "at": "packages/web-shell/client/components/extensions/ExtensionsManagerPage.tsx:449",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/web-shell/client/components/managed/ManagedExtensionInstaller.tsx#ManagedExtensionInstaller",
+   "title": "`ManagedExtensionInstaller` holds 22 pieces of state and 2 effects, more than 15 together",
+   "at": "packages/web-shell/client/components/managed/ManagedExtensionInstaller.tsx:141",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/web-shell/client/components/managed/ManagedSessionsPage.tsx#ManagedSessionsContent",
+   "title": "`ManagedSessionsContent` holds 28 pieces of state and 22 effects, more than 15 together",
+   "at": "packages/web-shell/client/components/managed/ManagedSessionsPage.tsx:362",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/web-shell/client/components/managed/use-managed-actions.ts#useManagedActions",
+   "title": "`useManagedActions` holds 10 pieces of state and 6 effects, more than 15 together",
+   "at": "packages/web-shell/client/components/managed/use-managed-actions.ts:105",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/web-shell/client/components/managed/WorkspaceBindingCreator.tsx#WorkspaceBindingCreator",
+   "title": "`WorkspaceBindingCreator` holds 43 pieces of state and 9 effects, more than 15 together",
+   "at": "packages/web-shell/client/components/managed/WorkspaceBindingCreator.tsx:224",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/web-shell/client/components/mcp/McpManagerPage.tsx#McpManagerPage",
+   "title": "`McpManagerPage` holds 23 pieces of state and 3 effects, more than 15 together",
+   "at": "packages/web-shell/client/components/mcp/McpManagerPage.tsx:286",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/web-shell/client/components/MessageList.tsx#MessageList",
+   "title": "`MessageList` holds 11 pieces of state and 37 effects, more than 15 together",
+   "at": "packages/web-shell/client/components/MessageList.tsx:3063",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/web-shell/client/components/messages/AskUserQuestion.tsx#AskUserQuestion",
+   "title": "`AskUserQuestion` holds 10 pieces of state and 6 effects, more than 15 together",
+   "at": "packages/web-shell/client/components/messages/AskUserQuestion.tsx:209",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/web-shell/client/components/messages/AuthMessage.tsx#AuthMessage",
+   "title": "`AuthMessage` holds 28 pieces of state and 6 effects, more than 15 together",
+   "at": "packages/web-shell/client/components/messages/AuthMessage.tsx:163",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/web-shell/client/components/messages/EnhancedMarkdownTable.tsx#EnhancedTable",
+   "title": "`EnhancedTable` holds 23 pieces of state and 19 effects, more than 15 together",
+   "at": "packages/web-shell/client/components/messages/EnhancedMarkdownTable.tsx:1616",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/web-shell/client/components/messages/TasksStatusMessage.tsx#TasksStatusMessage",
+   "title": "`TasksStatusMessage` holds 8 pieces of state and 8 effects, more than 15 together",
+   "at": "packages/web-shell/client/components/messages/TasksStatusMessage.tsx:360",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/web-shell/client/components/SessionOverviewPanel.tsx#SessionOverviewPanelInner",
+   "title": "`SessionOverviewPanelInner` holds 21 pieces of state and 10 effects, more than 15 together",
+   "at": "packages/web-shell/client/components/SessionOverviewPanel.tsx:319",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/web-shell/client/components/sidebar/StandaloneRecents.tsx#StandaloneRecents",
+   "title": "`StandaloneRecents` holds 12 pieces of state and 6 effects, more than 15 together",
+   "at": "packages/web-shell/client/components/sidebar/StandaloneRecents.tsx:122",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/web-shell/client/components/sidebar/WebShellSidebar.tsx#WebShellSidebar",
+   "title": "`WebShellSidebar` holds 70 pieces of state and 46 effects, more than 15 together",
+   "at": "packages/web-shell/client/components/sidebar/WebShellSidebar.tsx:1266",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/web-shell/client/components/sidebar/WorkspaceSection.tsx#WorkspaceSection",
+   "title": "`WorkspaceSection` holds 10 pieces of state and 14 effects, more than 15 together",
+   "at": "packages/web-shell/client/components/sidebar/WorkspaceSection.tsx:279",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/web-shell/client/components/SplitView.tsx#SplitView",
+   "title": "`SplitView` holds 8 pieces of state and 14 effects, more than 15 together",
+   "at": "packages/web-shell/client/components/SplitView.tsx:189",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/web-shell/client/components/WaitingMinigame.tsx#WaitingMinigame",
+   "title": "`WaitingMinigame` holds 14 pieces of state and 17 effects, more than 15 together",
+   "at": "packages/web-shell/client/components/WaitingMinigame.tsx:240",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/web-shell/client/daemon/session/DaemonSessionProvider.tsx#DaemonSessionProvider",
+   "title": "`DaemonSessionProvider` holds 11 pieces of state and 10 effects, more than 15 together",
+   "at": "packages/web-shell/client/daemon/session/DaemonSessionProvider.tsx:1001",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/web-shell/client/hooks/useComposerCore.ts#useComposerCore",
+   "title": "`useComposerCore` holds 17 pieces of state and 31 effects, more than 15 together",
+   "at": "packages/web-shell/client/hooks/useComposerCore.ts:1705",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
    "rule": "wide-directory",
    "key": "packages/acp-bridge/src",
    "title": "`packages/acp-bridge/src/` is wide: it holds 56 files and directories, more than 40",
@@ -3844,7 +4583,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/cli/src/commands/review/lib",
-   "title": "`packages/cli/src/commands/review/lib/` is wide: it holds 75 files and directories, more than 40",
+   "title": "`packages/cli/src/commands/review/lib/` is wide: it holds 74 files and directories, more than 40",
    "at": "packages/cli/src/commands/review/lib/agent-briefs.ts",
    "notes": [],
    "body": [],
@@ -3862,7 +4601,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/cli/src/serve",
-   "title": "`packages/cli/src/serve/` is wide: it holds 308 files and directories, more than 40",
+   "title": "`packages/cli/src/serve/` is wide: it holds 301 files and directories, more than 40",
    "at": "packages/cli/src/serve/acp-child-extra-args.ts",
    "notes": [],
    "body": [],
@@ -3925,7 +4664,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/cli/src/utils",
-   "title": "`packages/cli/src/utils/` is wide: it holds 76 files and directories, more than 40",
+   "title": "`packages/cli/src/utils/` is wide: it holds 75 files and directories, more than 40",
    "at": "packages/cli/src/utils/acp-startup-profiler.ts",
    "notes": [],
    "body": [],
@@ -3943,7 +4682,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/core/src/managed-runtime",
-   "title": "`packages/core/src/managed-runtime/` is wide: it holds 82 files and directories, more than 40",
+   "title": "`packages/core/src/managed-runtime/` is wide: it holds 80 files and directories, more than 40",
    "at": "packages/core/src/managed-runtime/embedded-harness-scheduler.ts",
    "notes": [],
    "body": [],
@@ -3961,7 +4700,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/core/src/services",
-   "title": "`packages/core/src/services/` is wide: it holds 82 files and directories, more than 40",
+   "title": "`packages/core/src/services/` is wide: it holds 81 files and directories, more than 40",
    "at": "packages/core/src/services/api-user-prompt.ts",
    "notes": [],
    "body": [],
@@ -3988,7 +4727,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/core/src/utils",
-   "title": "`packages/core/src/utils/` is wide: it holds 163 files and directories, more than 40",
+   "title": "`packages/core/src/utils/` is wide: it holds 161 files and directories, more than 40",
    "at": "packages/core/src/utils/abortController.ts",
    "notes": [],
    "body": [],
@@ -4060,7 +4799,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/harness/core/src",
-   "title": "`packages/harness/core/src/` is wide: it holds 58 files and directories, more than 40",
+   "title": "`packages/harness/core/src/` is wide: it holds 57 files and directories, more than 40",
    "at": "packages/harness/core/src/index.ts",
    "notes": [],
    "body": [],
@@ -4096,7 +4835,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/harness/core/src/utils",
-   "title": "`packages/harness/core/src/utils/` is wide: it holds 186 files and directories, more than 40",
+   "title": "`packages/harness/core/src/utils/` is wide: it holds 185 files and directories, more than 40",
    "at": "packages/harness/core/src/utils/CircularBuffer.ts",
    "notes": [],
    "body": [],
@@ -4132,7 +4871,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/web-shell/client/components/managed",
-   "title": "`packages/web-shell/client/components/managed/` is wide: it holds 95 files and directories, more than 40",
+   "title": "`packages/web-shell/client/components/managed/` is wide: it holds 88 files and directories, more than 40",
    "at": "packages/web-shell/client/components/managed/ManagedActivityView.tsx",
    "notes": [],
    "body": [],

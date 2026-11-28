@@ -5,11 +5,72 @@
  "created": "2026-06-10",
  "pushed": "2026-11-25",
  "desc": "MiMo Code: Where Models and Agents Co-Evolve",
- "measuredAt": "2026-11-27T12:18:36.864Z",
+ "measuredAt": "2026-11-28T12:50:32.301Z",
  "commit": "c538fab349373356623acea5bb80defa7fc279c0",
- "seconds": 4.9,
+ "seconds": 4.3,
  "files": 747,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "packages/cli/src/cli/cmd/tui/component/dialog-session-list.tsx#WorkspaceStatus <-> packages/cli/src/cli/cmd/tui/context/project.tsx#WorkspaceStatus",
+   "title": "`WorkspaceStatus` is declared 2 times with the same 4 members",
+   "at": "packages/cli/src/cli/cmd/tui/component/dialog-session-list.tsx:24",
+   "notes": [
+    "packages/cli/src/cli/cmd/tui/component/dialog-session-list.tsx:24: a copy of WorkspaceStatus",
+    "packages/cli/src/cli/cmd/tui/context/project.tsx:7: a copy of WorkspaceStatus"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/cli/src/plugin/codex.ts#PendingOAuth <-> packages/cli/src/plugin/xai.ts#PendingOAuth",
+   "title": "`PendingOAuth` is declared 2 times with the same 4 members",
+   "at": "packages/cli/src/plugin/codex.ts:242",
+   "notes": [
+    "packages/cli/src/plugin/codex.ts:242: a copy of PendingOAuth",
+    "packages/cli/src/plugin/xai.ts:296: a copy of PendingOAuth"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/cli/src/session/codex-import.ts#ImportStats <-> packages/cli/src/session/external-import.ts#ImportStats <-> packages/cli/src/session/opencode-import.ts#ImportStats",
+   "title": "`ImportStats` is declared 3 times with the same 5 members",
+   "at": "packages/cli/src/session/codex-import.ts:263",
+   "notes": [
+    "packages/cli/src/session/codex-import.ts:263: a copy of ImportStats",
+    "packages/cli/src/session/external-import.ts:18: a copy of ImportStats",
+    "packages/cli/src/session/opencode-import.ts:75: a copy of ImportStats"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/sdk/src/server.ts#ServerOptions <-> packages/sdk/src/v2/server.ts#ServerOptions",
+   "title": "`ServerOptions` is declared 2 times with the same 5 members",
+   "at": "packages/sdk/src/server.ts:5",
+   "notes": [
+    "packages/sdk/src/server.ts:5: a copy of ServerOptions",
+    "packages/sdk/src/v2/server.ts:5: a copy of ServerOptions"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/sdk/src/server.ts#TuiOptions <-> packages/sdk/src/v2/server.ts#TuiOptions",
+   "title": "`TuiOptions` is declared 2 times with the same 6 members",
+   "at": "packages/sdk/src/server.ts:13",
+   "notes": [
+    "packages/sdk/src/server.ts:13: a copy of TuiOptions",
+    "packages/sdk/src/v2/server.ts:13: a copy of TuiOptions"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "import-cycle",
    "key": "packages/cli/src/cli/cmd/tui/component/dialog-mimo-login.tsx <-> packages/cli/src/cli/cmd/tui/component/dialog-model.tsx <-> packages/cli/src/cli/cmd/tui/component/dialog-provider.tsx",
@@ -133,6 +194,18 @@
    "body": [
     "layers, lowest first: packages/cli/src/cli/cmd/tui/context ◀ packages/cli/src/cli/cmd/tui/feature-plugins/home ◀ packages/cli/src/cli/cmd/tui/ui ◀ packages/cli/src/cli/cmd/tui/util ◀ packages/cli/src/cli/cmd/tui/component/prompt ◀ packages/cli/src/cli/cmd/tui/component ◀ packages/cli/src/cli/cmd/tui/feature-plugins/system ◀ packages/cli/src/cli/cmd/tui/feature-plugins/sidebar ◀ packages/cli/src/cli/cmd/tui/plugin ◀ packages/cli/src/cli/cmd/tui/routes/session"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "packages/cli/src/inbox/controller-ref.ts#liveClaimRuns",
+   "title": "`liveClaimRuns` is module state that 2 other files change",
+   "at": "packages/cli/src/inbox/controller-ref.ts:11",
+   "notes": [
+    "packages/cli/src/inbox/controller.ts:403: writes to liveClaimRuns",
+    "packages/cli/src/session/prompt.ts:4139: writes to liveClaimRuns"
+   ],
+   "body": [],
    "status": "new"
   },
   {

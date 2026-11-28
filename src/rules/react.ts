@@ -66,4 +66,33 @@ const drilling: Rule = {
   run: propDrilling,
 };
 
-export const reactRules: Rule[] = [drilling];
+function wideComponents(model: Model, config: Config): Finding[] {
+  const max = limit(config, wideComponent, 'max');
+  const seen = new Set<string>();
+  const out: Finding[] = [];
+  for (const h of model.hooks) {
+    const key = `${h.file}#${h.name}`;
+    if (h.state + h.effects <= max || seen.has(key)) continue;
+    seen.add(key);
+    out.push({
+      rule: 'wide-component',
+      key,
+      title: `\`${h.name}\` holds ${plural(h.state, 'piece', 'pieces')} of state and ${plural(h.effects, 'effect', 'effects')}, more than ${max} together`,
+      at: `${h.file}:${h.line}`,
+      notes: [],
+      body: [],
+    });
+  }
+  return out;
+}
+
+const wideComponent: Rule = {
+  id: 'wide-component',
+  scope: 'React, Preact, Solid',
+  summary: 'A component or a custom hook declares more than {max} state hooks and effects (useState, useReducer, useEffect and the like). It is several features sharing one function, and every render runs all of them.',
+  fix: 'Group the state by the feature it serves and move each group with its effects into its own hook or child component.',
+  options: { max: 15 },
+  run: wideComponents,
+};
+
+export const reactRules: Rule[] = [drilling, wideComponent];

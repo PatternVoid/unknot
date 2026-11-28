@@ -5,11 +5,35 @@
  "created": "2025-10-04",
  "pushed": "2026-11-26",
  "desc": "Enhancement suite for Gemini, AI Studio, Claude, ChatGPT & DeepSeek — plus a prompt manager for any website, DeepSeek Harness included. / 面向",
- "measuredAt": "2026-11-27T12:14:04.333Z",
+ "measuredAt": "2026-11-28T12:46:50.558Z",
  "commit": "74a411daea52c08cf4fec9fd8d59f9966561ce2b",
- "seconds": 7.7,
- "files": 1949,
+ "seconds": 6.9,
+ "files": 1946,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "src/core/types/sync.ts#PromptExportPayload <-> src/features/backup/types/backup.ts#PromptExportPayload",
+   "title": "`PromptExportPayload` is declared 2 times with the same 4 members",
+   "at": "src/core/types/sync.ts:105",
+   "notes": [
+    "src/core/types/sync.ts:105: a copy of PromptExportPayload",
+    "src/features/backup/types/backup.ts:27: a copy of PromptExportPayload"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/core/types/sync.ts#PromptItem <-> src/features/backup/types/backup.ts#PromptItem",
+   "title": "`PromptItem` is declared 2 times with the same 7 members",
+   "at": "src/core/types/sync.ts:69",
+   "notes": [
+    "src/core/types/sync.ts:69: a copy of PromptItem",
+    "src/features/backup/types/backup.ts:8: a copy of PromptItem"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "field-leak",
    "key": "src/features/timeline/TimelineHierarchyGeometry.ts#TimelineHierarchyGeometry.markerLevelEnabled",
@@ -500,6 +524,15 @@
    "body": [
     "FeaturesView ━▶ CreationRow ━▶ FeatureRow ━▶ RowOptions ━▶ RangeControl"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/pages/popup/hooks/usePopupPlugins.ts#usePopupPlugins",
+   "title": "`usePopupPlugins` holds 12 pieces of state and 5 effects, more than 15 together",
+   "at": "src/pages/popup/hooks/usePopupPlugins.ts:57",
+   "notes": [],
+   "body": [],
    "status": "new"
   },
   {

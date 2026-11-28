@@ -5,11 +5,73 @@
  "created": "2022-11-30",
  "pushed": "2026-11-25",
  "desc": "Trigger.dev – build and deploy durable AI agents and workflows",
- "measuredAt": "2026-11-27T12:15:24.234Z",
+ "measuredAt": "2026-11-28T12:47:53.366Z",
  "commit": "e0e60ff6ca5e4214f91fef2b231dc14d937bdba3",
- "seconds": 25.8,
- "files": 3940,
+ "seconds": 19.5,
+ "files": 3930,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "apps/webapp/app/components/dashboard-agent/alert-creation/draftPatch.ts#ToolPart <-> apps/webapp/app/components/dashboard-agent/pending-intents.ts#ToolPart",
+   "title": "`ToolPart` is declared 2 times with the same 4 members",
+   "at": "apps/webapp/app/components/dashboard-agent/alert-creation/draftPatch.ts:280",
+   "notes": [
+    "apps/webapp/app/components/dashboard-agent/alert-creation/draftPatch.ts:280: a copy of ToolPart",
+    "apps/webapp/app/components/dashboard-agent/pending-intents.ts:5: a copy of ToolPart"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/webapp/app/components/run/RunTimeline.tsx#TimelineEventVariant <-> apps/webapp/app/utils/timelineSpanEvents.ts#TimelineEventVariant",
+   "title": "`TimelineEventVariant` is declared 2 times with the same 6 members",
+   "at": "apps/webapp/app/components/run/RunTimeline.tsx:20",
+   "notes": [
+    "apps/webapp/app/components/run/RunTimeline.tsx:20: a copy of TimelineEventVariant",
+    "apps/webapp/app/utils/timelineSpanEvents.ts:6: a copy of TimelineEventVariant"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/webapp/app/routes/admin.llm-models.$modelId.tsx#TierData <-> apps/webapp/app/routes/admin.llm-models.new.tsx#TierData",
+   "title": "`TierData` is declared 2 times with the same 5 members",
+   "at": "apps/webapp/app/routes/admin.llm-models.$modelId.tsx:483",
+   "notes": [
+    "apps/webapp/app/routes/admin.llm-models.$modelId.tsx:483: a copy of TierData",
+    "apps/webapp/app/routes/admin.llm-models.new.tsx:425: a copy of TierData"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/webapp/app/services/runsReplicationService.server.ts#Transaction <-> apps/webapp/app/services/sessionsReplicationService.server.ts#Transaction <-> apps/webapp/app/services/webhookDeliveriesReplicationService.server.ts#Transaction",
+   "title": "`Transaction` is declared 3 times with the same 6 members",
+   "at": "apps/webapp/app/services/runsReplicationService.server.ts:59",
+   "notes": [
+    "apps/webapp/app/services/runsReplicationService.server.ts:59: a copy of Transaction",
+    "apps/webapp/app/services/sessionsReplicationService.server.ts:34: a copy of Transaction",
+    "apps/webapp/app/services/webhookDeliveriesReplicationService.server.ts:38: a copy of Transaction"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/webapp/app/v3/services/setBranchesAddOn.server.ts#Input <-> apps/webapp/app/v3/services/setSchedulesAddOn.server.ts#Input <-> apps/webapp/app/v3/services/setSeatsAddOn.server.ts#Input",
+   "title": "`Input` is declared 3 times with the same 4 members",
+   "at": "apps/webapp/app/v3/services/setBranchesAddOn.server.ts:8",
+   "notes": [
+    "apps/webapp/app/v3/services/setBranchesAddOn.server.ts:8: a copy of Input",
+    "apps/webapp/app/v3/services/setSchedulesAddOn.server.ts:8: a copy of Input",
+    "apps/webapp/app/v3/services/setSeatsAddOn.server.ts:8: a copy of Input"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "field-leak",
    "key": "packages/cli-v3/src/dev/backgroundWorker.ts#BackgroundWorker.serverWorker",
@@ -1038,6 +1100,69 @@
    "body": [
     "DeploymentService (apps/webapp/app/v3/services/deployment.server.ts) ◀━━▶ TimeoutDeploymentService (apps/webapp/app/v3/services/timeoutDeployment.server.ts)"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/webapp/app/components/alerts/CreationTranscript.tsx#CreationTranscript",
+   "title": "`CreationTranscript` holds 15 pieces of state and 1 effect, more than 15 together",
+   "at": "apps/webapp/app/components/alerts/CreationTranscript.tsx:65",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/webapp/app/components/dashboard-agent/DashboardAgent.tsx#DashboardAgent",
+   "title": "`DashboardAgent` holds 12 pieces of state and 5 effects, more than 15 together",
+   "at": "apps/webapp/app/components/dashboard-agent/DashboardAgent.tsx:57",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/webapp/app/components/dashboard-agent/DashboardAgentChat.tsx#DashboardAgentChat",
+   "title": "`DashboardAgentChat` holds 5 pieces of state and 13 effects, more than 15 together",
+   "at": "apps/webapp/app/components/dashboard-agent/DashboardAgentChat.tsx:95",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/webapp/app/components/dashboard-agent/DashboardAgentPanel.tsx#DashboardAgentPanel",
+   "title": "`DashboardAgentPanel` holds 25 pieces of state and 13 effects, more than 15 together",
+   "at": "apps/webapp/app/components/dashboard-agent/DashboardAgentPanel.tsx:155",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/webapp/app/components/integrations/VercelOnboardingModal.tsx#VercelOnboardingModal",
+   "title": "`VercelOnboardingModal` holds 11 pieces of state and 18 effects, more than 15 together",
+   "at": "apps/webapp/app/components/integrations/VercelOnboardingModal.tsx:89",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/webapp/app/components/sessions/v1/trace/SessionTraceTab.tsx#SessionTraceTree",
+   "title": "`SessionTraceTree` holds 12 pieces of state and 16 effects, more than 15 together",
+   "at": "apps/webapp/app/components/sessions/v1/trace/SessionTraceTab.tsx:311",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.logs/route.tsx#LogsList",
+   "title": "`LogsList` holds 12 pieces of state and 4 effects, more than 15 together",
+   "at": "apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.logs/route.tsx:338",
+   "notes": [],
+   "body": [],
    "status": "new"
   },
   {

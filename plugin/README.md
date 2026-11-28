@@ -9,11 +9,11 @@ Architecture guard for TypeScript and JavaScript code written with AI agents. Th
 | Component | What it does |
 |---|---|
 | Stop hook | After a turn that changed source files it runs the `unknot` linter on the project. With a new knot in the code Claude gets the report, with exact files and lines, and keeps working until the structure is clean. |
-| `/unknot:untie` | The skill Claude follows to fix each of the 10 kinds of finding from first principles instead of moving code around to hide it. |
+| `/unknot:untie` | The skill Claude follows to fix each of the 13 kinds of finding from first principles instead of moving code around to hide it. |
 | `/unknot:check` | Runs the report on demand. `--all` shows the known debt too. |
 | `/unknot:score` | Grades the codebase from A to F in knots per 1000 files, on the same scale as the public leaderboard of popular AI repositories. |
 
-The 10 rules: `module-cycle`, `import-cycle`, `tangle`, `field-leak`, `shallow-module`, `wide-injection`, `forward-ref`, `prop-drilling`, `wide-directory`, `long-file`. They work on TypeScript, JavaScript, NestJS, Angular, React, Preact, Solid, Vue, Svelte and Astro, with zero configuration.
+The 13 rules: `module-cycle`, `import-cycle`, `tangle`, `field-leak`, `shared-state`, `shallow-module`, `wide-injection`, `forward-ref`, `prop-drilling`, `wide-component`, `duplicate-type`, `wide-directory`, `long-file`. They work on TypeScript, JavaScript, NestJS, Angular, React, Preact, Solid, Vue, Svelte and Astro, with zero configuration.
 
 ## How it behaves
 

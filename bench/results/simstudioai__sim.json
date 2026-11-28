@@ -5,11 +5,292 @@
  "created": "2025-01-05",
  "pushed": "2026-11-25",
  "desc": "Sim is the collaborative workspace to build, deploy, and monitor AI agents and workflows. Used by 100,000+ builders.",
- "measuredAt": "2026-11-27T12:08:08.205Z",
+ "measuredAt": "2026-11-28T12:41:57.705Z",
  "commit": "1814ccd70e21906216bca2a08f95d6a2841db406",
- "seconds": 49.3,
- "files": 18644,
+ "seconds": 43.3,
+ "files": 18622,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "apps/sim/app/api/providers/openrouter/models/route.ts#OpenRouterModelInfo <-> apps/sim/stores/providers/types.ts#OpenRouterModelInfo",
+   "title": "`OpenRouterModelInfo` is declared 2 times with the same 5 members",
+   "at": "apps/sim/app/api/providers/openrouter/models/route.ts:27",
+   "notes": [
+    "apps/sim/app/api/providers/openrouter/models/route.ts:27: a copy of OpenRouterModelInfo",
+    "apps/sim/stores/providers/types.ts:12: a copy of OpenRouterModelInfo"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/sim/app/api/v1/admin/types.ts#VariableType <-> apps/sim/stores/variables/types.ts#VariableType",
+   "title": "`VariableType` is declared 2 times with the same 6 members",
+   "at": "apps/sim/app/api/v1/admin/types.ts:211",
+   "notes": [
+    "apps/sim/app/api/v1/admin/types.ts:211: a copy of VariableType",
+    "apps/sim/stores/variables/types.ts:5: a copy of VariableType"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/sim/app/workspace/[workspaceId]/files/files.tsx#SaveStatus <-> apps/sim/app/workspace/[workspaceId]/knowledge/[id]/[documentId]/document.tsx#SaveStatus <-> apps/sim/hooks/use-autosave.ts#SaveStatus",
+   "title": "`SaveStatus` is declared 3 times with the same 4 members",
+   "at": "apps/sim/app/workspace/[workspaceId]/files/files.tsx:176",
+   "notes": [
+    "apps/sim/app/workspace/[workspaceId]/files/files.tsx:176: a copy of SaveStatus",
+    "apps/sim/app/workspace/[workspaceId]/knowledge/[id]/[documentId]/document.tsx:96: a copy of SaveStatus",
+    "apps/sim/hooks/use-autosave.ts:9: a copy of SaveStatus"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/sim/connectors/google-docs/google-docs.ts#DriveFile <-> apps/sim/connectors/google-slides/google-slides.ts#DriveFile",
+   "title": "`DriveFile` is declared 2 times with the same 7 members",
+   "at": "apps/sim/connectors/google-docs/google-docs.ts:55",
+   "notes": [
+    "apps/sim/connectors/google-docs/google-docs.ts:55: a copy of DriveFile",
+    "apps/sim/connectors/google-slides/google-slides.ts:45: a copy of DriveFile"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/sim/ee/workspace-forking/lib/lineage/fork-lock-order.integration.ts#CheckResult <-> apps/sim/scripts/test-mcp-host-e2e.ts#CheckResult",
+   "title": "`CheckResult` is declared 2 times with the same 4 members",
+   "at": "apps/sim/ee/workspace-forking/lib/lineage/fork-lock-order.integration.ts:50",
+   "notes": [
+    "apps/sim/ee/workspace-forking/lib/lineage/fork-lock-order.integration.ts:50: a copy of CheckResult",
+    "apps/sim/scripts/test-mcp-host-e2e.ts:35: a copy of CheckResult"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/sim/hooks/queries/resume-execution.ts#PauseContextDetail <-> apps/sim/lib/workflows/executor/human-in-the-loop-manager.ts#PauseContextDetail",
+   "title": "`PauseContextDetail` is declared 2 times with the same 4 members",
+   "at": "apps/sim/hooks/queries/resume-execution.ts:79",
+   "notes": [
+    "apps/sim/hooks/queries/resume-execution.ts:79: a copy of PauseContextDetail",
+    "apps/sim/lib/workflows/executor/human-in-the-loop-manager.ts:448: a copy of PauseContextDetail"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/sim/hooks/queries/resume-execution.ts#PausedExecutionSummary <-> apps/sim/lib/workflows/executor/human-in-the-loop-manager.ts#PausedExecutionSummary",
+   "title": "`PausedExecutionSummary` is declared 2 times with the same 12 members",
+   "at": "apps/sim/hooks/queries/resume-execution.ts:60",
+   "notes": [
+    "apps/sim/hooks/queries/resume-execution.ts:60: a copy of PausedExecutionSummary",
+    "apps/sim/lib/workflows/executor/human-in-the-loop-manager.ts:378: a copy of PausedExecutionSummary"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/sim/lib/api/contracts/tools/windchill.ts#WindchillAttributeValue <-> apps/sim/tools/windchill/types.ts#WindchillAttributeValue",
+   "title": "`WindchillAttributeValue` is declared 2 times with the same 6 members",
+   "at": "apps/sim/lib/api/contracts/tools/windchill.ts:56",
+   "notes": [
+    "apps/sim/lib/api/contracts/tools/windchill.ts:56: a copy of WindchillAttributeValue",
+    "apps/sim/tools/windchill/types.ts:296: a copy of WindchillAttributeValue"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/sim/lib/chat-deployments/application/update-chat-deployment.ts#ChatAuthType <-> apps/sim/lib/chat-deployments/application/workflow-chat-deployment.ts#ChatAuthType <-> apps/sim/lib/workflows/application/chat-deployments.ts#ChatAuthType",
+   "title": "`ChatAuthType` is declared 3 times with the same 4 members",
+   "at": "apps/sim/lib/chat-deployments/application/update-chat-deployment.ts:33",
+   "notes": [
+    "apps/sim/lib/chat-deployments/application/update-chat-deployment.ts:33: a copy of ChatAuthType",
+    "apps/sim/lib/chat-deployments/application/workflow-chat-deployment.ts:53: a copy of ChatAuthType",
+    "apps/sim/lib/workflows/application/chat-deployments.ts:24: a copy of ChatAuthType"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/sim/lib/core/outbox/service.integration.ts#QueryPlan <-> apps/sim/lib/mothership/jobs/lane.integration.ts#QueryPlan",
+   "title": "`QueryPlan` is declared 2 times with the same 5 members",
+   "at": "apps/sim/lib/core/outbox/service.integration.ts:41",
+   "notes": [
+    "apps/sim/lib/core/outbox/service.integration.ts:41: a copy of QueryPlan",
+    "apps/sim/lib/mothership/jobs/lane.integration.ts:171: a copy of QueryPlan"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/sim/lib/internal/clickhouse/client.ts#ClickHouseConnectionConfig <-> apps/sim/tools/clickhouse/types.ts#ClickHouseConnectionConfig",
+   "title": "`ClickHouseConnectionConfig` is declared 2 times with the same 6 members",
+   "at": "apps/sim/lib/internal/clickhouse/client.ts:10",
+   "notes": [
+    "apps/sim/lib/internal/clickhouse/client.ts:10: a copy of ClickHouseConnectionConfig",
+    "apps/sim/tools/clickhouse/types.ts:52: a copy of ClickHouseConnectionConfig"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/sim/lib/knowledge/application/documents.ts#KnowledgeDocumentInput <-> apps/sim/lib/knowledge/orchestration/documents.ts#KnowledgeDocumentInput",
+   "title": "`KnowledgeDocumentInput` is declared 2 times with the same 12 members",
+   "at": "apps/sim/lib/knowledge/application/documents.ts:136",
+   "notes": [
+    "apps/sim/lib/knowledge/application/documents.ts:136: a copy of KnowledgeDocumentInput",
+    "apps/sim/lib/knowledge/orchestration/documents.ts:42: a copy of KnowledgeDocumentInput"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/sim/tools/ashby/upload_candidate_file.ts#Params <-> apps/sim/tools/ashby/upload_resume.ts#Params",
+   "title": "`Params` is declared 2 times with the same 5 members",
+   "at": "apps/sim/tools/ashby/upload_candidate_file.ts:6",
+   "notes": [
+    "apps/sim/tools/ashby/upload_candidate_file.ts:6: a copy of Params",
+    "apps/sim/tools/ashby/upload_resume.ts:6: a copy of Params"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/sim/tools/checkr/utils.ts#QueryValue <-> apps/sim/tools/coda/utils.ts#QueryValue <-> apps/sim/tools/fivetran/utils.ts#QueryValue <-> apps/sim/tools/smartlead/utils.ts#QueryValue",
+   "title": "`QueryValue` is declared 4 times with the same 5 members",
+   "at": "apps/sim/tools/checkr/utils.ts:64",
+   "notes": [
+    "apps/sim/tools/checkr/utils.ts:64: a copy of QueryValue",
+    "apps/sim/tools/coda/utils.ts:21: a copy of QueryValue",
+    "apps/sim/tools/fivetran/utils.ts:108: a copy of QueryValue",
+    "apps/sim/tools/smartlead/utils.ts:26: a copy of QueryValue"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/sim/tools/kalshi/get_candlesticks.ts#BidAskDistribution <-> apps/sim/tools/kalshi/get_event_candlesticks.ts#BidAskDistribution",
+   "title": "`BidAskDistribution` is declared 2 times with the same 8 members",
+   "at": "apps/sim/tools/kalshi/get_candlesticks.ts:109",
+   "notes": [
+    "apps/sim/tools/kalshi/get_candlesticks.ts:109: a copy of BidAskDistribution",
+    "apps/sim/tools/kalshi/get_event_candlesticks.ts:105: a copy of BidAskDistribution"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/sim/tools/posthog/create_experiment.ts#Experiment <-> apps/sim/tools/posthog/list_experiments.ts#Experiment",
+   "title": "`Experiment` is declared 2 times with the same 12 members",
+   "at": "apps/sim/tools/posthog/create_experiment.ts:19",
+   "notes": [
+    "apps/sim/tools/posthog/create_experiment.ts:19: a copy of Experiment",
+    "apps/sim/tools/posthog/list_experiments.ts:13: a copy of Experiment"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/sim/tools/posthog/create_feature_flag.ts#FeatureFlag <-> apps/sim/tools/posthog/list_feature_flags.ts#FeatureFlag <-> apps/sim/tools/posthog/update_feature_flag.ts#FeatureFlag",
+   "title": "`FeatureFlag` is declared 3 times with the same 11 members",
+   "at": "apps/sim/tools/posthog/create_feature_flag.ts:18",
+   "notes": [
+    "apps/sim/tools/posthog/create_feature_flag.ts:18: a copy of FeatureFlag",
+    "apps/sim/tools/posthog/list_feature_flags.ts:13: a copy of FeatureFlag",
+    "apps/sim/tools/posthog/update_feature_flag.ts:19: a copy of FeatureFlag"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/sim/tools/posthog/create_survey.ts#PostHogSurvey <-> apps/sim/tools/posthog/update_survey.ts#PostHogSurvey",
+   "title": "`PostHogSurvey` is declared 2 times with the same 15 members",
+   "at": "apps/sim/tools/posthog/create_survey.ts:33",
+   "notes": [
+    "apps/sim/tools/posthog/create_survey.ts:33: a copy of PostHogSurvey",
+    "apps/sim/tools/posthog/update_survey.ts:35: a copy of PostHogSurvey"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/sim/tools/posthog/create_survey.ts#PostHogSurveyQuestion <-> apps/sim/tools/posthog/update_survey.ts#PostHogSurveyQuestion",
+   "title": "`PostHogSurveyQuestion` is declared 2 times with the same 8 members",
+   "at": "apps/sim/tools/posthog/create_survey.ts:4",
+   "notes": [
+    "apps/sim/tools/posthog/create_survey.ts:4: a copy of PostHogSurveyQuestion",
+    "apps/sim/tools/posthog/update_survey.ts:4: a copy of PostHogSurveyQuestion"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/sim/tools/posthog/get_event_definition.ts#EventDefinition <-> apps/sim/tools/posthog/update_event_definition.ts#EventDefinition",
+   "title": "`EventDefinition` is declared 2 times with the same 11 members",
+   "at": "apps/sim/tools/posthog/get_event_definition.ts:12",
+   "notes": [
+    "apps/sim/tools/posthog/get_event_definition.ts:12: a copy of EventDefinition",
+    "apps/sim/tools/posthog/update_event_definition.ts:15: a copy of EventDefinition"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/sim/tools/posthog/get_property_definition.ts#PropertyDefinition <-> apps/sim/tools/posthog/update_property_definition.ts#PropertyDefinition",
+   "title": "`PropertyDefinition` is declared 2 times with the same 14 members",
+   "at": "apps/sim/tools/posthog/get_property_definition.ts:12",
+   "notes": [
+    "apps/sim/tools/posthog/get_property_definition.ts:12: a copy of PropertyDefinition",
+    "apps/sim/tools/posthog/update_property_definition.ts:16: a copy of PropertyDefinition"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/sim/tools/reddit/list_my_subreddits.ts#RedditSubredditSummary <-> apps/sim/tools/reddit/search_subreddits.ts#RedditSubredditSummary",
+   "title": "`RedditSubredditSummary` is declared 2 times with the same 12 members",
+   "at": "apps/sim/tools/reddit/list_my_subreddits.ts:4",
+   "notes": [
+    "apps/sim/tools/reddit/list_my_subreddits.ts:4: a copy of RedditSubredditSummary",
+    "apps/sim/tools/reddit/search_subreddits.ts:7: a copy of RedditSubredditSummary"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "scripts/check-sql-date-binding.ts#SyntaxNode <-> scripts/check-tool-request-boundary.ts#SyntaxNode",
+   "title": "`SyntaxNode` is declared 2 times with the same 4 members",
+   "at": "scripts/check-sql-date-binding.ts:51",
+   "notes": [
+    "scripts/check-sql-date-binding.ts:51: a copy of SyntaxNode",
+    "scripts/check-tool-request-boundary.ts:60: a copy of SyntaxNode"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "import-cycle",
    "key": "apps/sim/app/workspace/[workspaceId]/logs/components/dashboard/components/index.ts <-> apps/sim/app/workspace/[workspaceId]/logs/components/dashboard/components/workflows-list/index.ts <-> apps/sim/app/workspace/[workspaceId]/logs/components/dashboard/components/workflows-list/workflows-list.tsx",
@@ -20,7 +301,10 @@
     "apps/sim/app/workspace/[workspaceId]/logs/components/dashboard/components/workflows-list/index.ts imports apps/sim/app/workspace/[workspaceId]/logs/components/dashboard/components/workflows-list/workflows-list.tsx",
     "apps/sim/app/workspace/[workspaceId]/logs/components/dashboard/components/workflows-list/workflows-list.tsx imports apps/sim/app/workspace/[workspaceId]/logs/components/dashboard/components/index.ts"
    ],
-   "body": [],
+   "body": [
+    "closes only through a barrel, the cheap fix:",
+    "  apps/sim/app/workspace/[workspaceId]/logs/components/dashboard/components/workflows-list/workflows-list.tsx imports apps/sim/app/workspace/[workspaceId]/logs/components/dashboard/components/index.ts: import apps/sim/app/workspace/[workspaceId]/logs/components/dashboard/components/status-bar/status-bar.tsx directly"
+   ],
    "status": "new"
   },
   {
@@ -133,7 +417,10 @@
     "packages/db/index.ts imports packages/db/triggers.ts",
     "packages/db/triggers.ts imports packages/db/index.ts"
    ],
-   "body": [],
+   "body": [
+    "closes only through a barrel, the cheap fix:",
+    "  packages/db/triggers.ts imports packages/db/index.ts: import packages/db/db.ts directly"
+   ],
    "status": "new"
   },
   {
@@ -159,7 +446,10 @@
     "packages/emcn/src/components/index.ts imports packages/emcn/src/components/code/copy-code-button.tsx"
    ],
    "body": [
-    "in the cycle: packages/emcn/src/components/code/copy-code-button.tsx, packages/emcn/src/components/index.ts, packages/emcn/src/components/secret-reveal/secret-reveal.tsx, packages/emcn/src/index.ts"
+    "in the cycle: packages/emcn/src/components/code/copy-code-button.tsx, packages/emcn/src/components/index.ts, packages/emcn/src/components/secret-reveal/secret-reveal.tsx, packages/emcn/src/index.ts",
+    "closes only through a barrel, the cheap fix:",
+    "  packages/emcn/src/components/code/copy-code-button.tsx imports packages/emcn/src/index.ts: import packages/emcn/src/components/button/button.tsx, packages/emcn/src/icons/check.tsx, packages/emcn/src/icons/duplicate.tsx directly",
+    "  packages/emcn/src/components/secret-reveal/secret-reveal.tsx imports packages/emcn/src/index.ts: import packages/emcn/src/components/button/button.tsx, packages/emcn/src/icons/check.tsx, packages/emcn/src/icons/duplicate.tsx directly"
    ],
    "status": "new"
   },
@@ -947,7 +1237,7 @@
   {
    "rule": "module-cycle",
    "key": "apps/sim/app/(auth)/components <-> apps/sim/app/_shell <-> apps/sim/app/_shell/providers <-> apps/sim/app/api/auth/oauth/credentials <-> apps/sim/app/api/copilot/confirm <-> apps/sim/app/api/copilot/tool-permission <-> apps/sim/app/api/desktop/tool/authorize <-> apps/sim/app/api/desktop/tool/lease <-> apps/sim/app/api/files <-> apps/sim/app/api/files/uploads <-> apps/sim/app/api/internal/file-doc/access <-> apps/sim/app/api/knowledge <-> apps/sim/app/api/knowledge/[id]/connectors <-> apps/sim/app/api/knowledge/[id]/connectors/[connectorId] <-> apps/sim/app/api/knowledge/connectors/directory-sync <-> apps/sim/app/api/marketplace/aws/register <-> apps/sim/app/api/mothership/chat/resources <-> apps/sim/app/api/mothership/chat/stream <-> apps/sim/app/api/mothership/chats/[chatId] <-> apps/sim/app/api/mothership/memories/access <-> apps/sim/app/api/mothership/wake <-> apps/sim/app/api/organizations/[id]/billing-plan <-> apps/sim/app/api/v1/admin/dashboard/aws-marketplace-licenses <-> apps/sim/app/api/v1/admin/outbox/[id]/requeue <-> apps/sim/app/api/v1/admin/outbox/[id]/resolve <-> apps/sim/app/api/v1/knowledge <-> apps/sim/app/api/v2/files <-> apps/sim/app/api/v2/files/uploads <-> apps/sim/app/api/v2/files/uploads/[uploadId]/parts <-> apps/sim/app/api/v2/knowledge <-> apps/sim/app/api/v2/knowledge/[knowledgeBaseId]/connectors/[connectorId] <-> apps/sim/app/api/v2/knowledge/[knowledgeBaseId]/documents/[documentId]/content <-> apps/sim/app/api/v2/knowledge/[knowledgeBaseId]/documents/uploads <-> apps/sim/app/api/v2/knowledge/[knowledgeBaseId]/documents/uploads/[uploadId]/parts <-> apps/sim/app/api/v2/lib <-> apps/sim/app/api/v2/organizations/[organizationId]/access-requests <-> apps/sim/app/api/v2/tables/imports <-> apps/sim/app/api/v2/tables/imports/[importId]/parts <-> apps/sim/app/api/v2/workspaces/[workspaceId]/access-requests <-> apps/sim/app/api/v2/workspaces/[workspaceId]/access-requests/[requestId]/cancel <-> apps/sim/app/api/v2/workspaces/[workspaceId]/access-requests/discovery <-> apps/sim/app/api/workspaces/[id] <-> apps/sim/app/desktop/auth <-> apps/sim/app/desktop/components/desktop-handoff-shell <-> apps/sim/app/desktop/connect <-> apps/sim/app/o/[organizationId]/providers <-> apps/sim/app/workspace/[workspaceId]/components <-> apps/sim/app/workspace/[workspaceId]/components/folders <-> apps/sim/app/workspace/[workspaceId]/components/integration-tabs-header <-> apps/sim/app/workspace/[workspaceId]/components/presence <-> apps/sim/app/workspace/[workspaceId]/components/resource <-> apps/sim/app/workspace/[workspaceId]/components/resource-tile <-> apps/sim/app/workspace/[workspaceId]/components/workspace-chrome <-> apps/sim/app/workspace/[workspaceId]/files/components/file-viewer/rich-markdown-editor <-> apps/sim/app/workspace/[workspaceId]/home <-> apps/sim/app/workspace/[workspaceId]/home/components/chat-plan-modal <-> apps/sim/app/workspace/[workspaceId]/home/components/message-content/components <-> apps/sim/app/workspace/[workspaceId]/home/components/mothership-view/components/resource-registry <-> apps/sim/app/workspace/[workspaceId]/home/hooks <-> apps/sim/app/workspace/[workspaceId]/home/hooks/preview <-> apps/sim/app/workspace/[workspaceId]/home/hooks/stream <-> apps/sim/app/workspace/[workspaceId]/integrations <-> apps/sim/app/workspace/[workspaceId]/logs <-> apps/sim/app/workspace/[workspaceId]/providers <-> apps/sim/app/workspace/[workspaceId]/settings <-> apps/sim/app/workspace/[workspaceId]/settings/[section] <-> apps/sim/app/workspace/[workspaceId]/settings/components/general <-> apps/sim/app/workspace/[workspaceId]/settings/components/settings-header <-> apps/sim/app/workspace/[workspaceId]/settings/components/settings-panel <-> apps/sim/app/workspace/[workspaceId]/settings/components/settings-resource-row <-> apps/sim/app/workspace/[workspaceId]/settings/hooks <-> apps/sim/app/workspace/[workspaceId]/tables/[tableId] <-> apps/sim/app/workspace/[workspaceId]/tables/components/import-csv-dialog <-> apps/sim/app/workspace/[workspaceId]/tables/components/import-progress-menu <-> apps/sim/app/workspace/[workspaceId]/w/[workflowId]/utils <-> apps/sim/app/workspace/[workspaceId]/w/components/sidebar <-> apps/sim/app/workspace/[workspaceId]/w/hooks <-> apps/sim/app/workspace/providers <-> apps/sim/background <-> apps/sim/blocks <-> apps/sim/blocks/custom <-> apps/sim/blocks/visibility <-> apps/sim/components <-> apps/sim/components/emails <-> apps/sim/components/emails/components <-> apps/sim/components/emails/credential-groups <-> apps/sim/components/icons <-> apps/sim/components/settings <-> apps/sim/components/ui <-> apps/sim/connectors <-> apps/sim/connectors/coda <-> apps/sim/connectors/confluence <-> apps/sim/connectors/github <-> apps/sim/connectors/gitlab <-> apps/sim/connectors/gitlab/permission-config <-> apps/sim/connectors/google-drive <-> apps/sim/connectors/google-workspace <-> apps/sim/connectors/slack <-> apps/sim/ee/access-control/hooks <-> apps/sim/ee/access-control/utils <-> apps/sim/ee/access-requests/components <-> apps/sim/ee/access-requests/lib <-> apps/sim/ee/access-requests/lib/application <-> apps/sim/ee/scim/lib <-> apps/sim/ee/scim/lib/application/admin <-> apps/sim/ee/scim/lib/application/groups <-> apps/sim/ee/scim/lib/application/users <-> apps/sim/ee/scim/lib/identity <-> apps/sim/ee/scim/lib/projection <-> apps/sim/ee/scim/lib/protocol <-> apps/sim/ee/scim/lib/reconcile <-> apps/sim/ee/scim/lib/repository <-> apps/sim/ee/session-policy/components <-> apps/sim/ee/session-policy/hooks <-> apps/sim/ee/workspace-forking/application <-> apps/sim/ee/workspace-forking/hooks <-> apps/sim/ee/workspace-forking/lib <-> apps/sim/ee/workspace-forking/lib/copy <-> apps/sim/ee/workspace-forking/lib/lineage <-> apps/sim/ee/workspace-forking/lib/mapping <-> apps/sim/ee/workspace-forking/lib/promote <-> apps/sim/ee/workspace-forking/lib/remap <-> apps/sim/enrichments <-> apps/sim/executor <-> apps/sim/executor/dag <-> apps/sim/executor/errors <-> apps/sim/executor/execution <-> apps/sim/executor/handlers/agent <-> apps/sim/executor/human-in-the-loop <-> apps/sim/executor/orchestrators <-> apps/sim/executor/utils <-> apps/sim/executor/variables <-> apps/sim/executor/variables/resolvers <-> apps/sim/hooks <-> apps/sim/hooks/queries <-> apps/sim/hooks/queries/oauth <-> apps/sim/hooks/queries/utils <-> apps/sim/lib/admin <-> apps/sim/lib/analytics <-> apps/sim/lib/api <-> apps/sim/lib/api-key <-> apps/sim/lib/api-key/application <-> apps/sim/lib/api-key/orchestration <-> apps/sim/lib/api/application <-> apps/sim/lib/api/contracts <-> apps/sim/lib/api/contracts/knowledge <-> apps/sim/lib/api/contracts/selectors <-> apps/sim/lib/api/contracts/tools <-> apps/sim/lib/api/contracts/tools/communication <-> apps/sim/lib/api/contracts/v1/admin <-> apps/sim/lib/api/contracts/v1/knowledge <-> apps/sim/lib/api/contracts/v1/tables <-> apps/sim/lib/api/contracts/v2 <-> apps/sim/lib/api/mcp <-> apps/sim/lib/api/server <-> apps/sim/lib/api/server/routes <-> apps/sim/lib/assistant-actions <-> apps/sim/lib/assistant-actions/application <-> apps/sim/lib/atlassian <-> apps/sim/lib/audit-logs <-> apps/sim/lib/auth <-> apps/sim/lib/auth/connectors <-> apps/sim/lib/auth/sso <-> apps/sim/lib/auth/sso/application <-> apps/sim/lib/benchmarks <-> apps/sim/lib/billing <-> apps/sim/lib/billing/activity-rollup <-> apps/sim/lib/billing/application <-> apps/sim/lib/billing/application/member-usage-limits <-> apps/sim/lib/billing/application/organization-billing <-> apps/sim/lib/billing/application/organization-usage <-> apps/sim/lib/billing/aws-marketplace <-> apps/sim/lib/billing/aws-marketplace/application <-> apps/sim/lib/billing/calculations <-> apps/sim/lib/billing/core <-> apps/sim/lib/billing/credits <-> apps/sim/lib/billing/organizations <-> apps/sim/lib/billing/storage <-> apps/sim/lib/billing/subscriptions <-> apps/sim/lib/billing/validation <-> apps/sim/lib/billing/webhooks <-> apps/sim/lib/browser-agent <-> apps/sim/lib/catalog/application <-> apps/sim/lib/catalog/projection <-> apps/sim/lib/changelog <-> apps/sim/lib/changelog/application <-> apps/sim/lib/chat-deployments <-> apps/sim/lib/chat-deployments/application <-> apps/sim/lib/chunkers <-> apps/sim/lib/cleanup <-> apps/sim/lib/collab-doc <-> apps/sim/lib/computer-use <-> apps/sim/lib/computer-use/application <-> apps/sim/lib/concurrency <-> apps/sim/lib/consent <-> apps/sim/lib/content <-> apps/sim/lib/core <-> apps/sim/lib/core/admission <-> apps/sim/lib/core/application <-> apps/sim/lib/core/async-jobs <-> apps/sim/lib/core/config <-> apps/sim/lib/core/errors <-> apps/sim/lib/core/execution-limits <-> apps/sim/lib/core/idempotency <-> apps/sim/lib/core/network <-> apps/sim/lib/core/orchestration <-> apps/sim/lib/core/outbox <-> apps/sim/lib/core/rate-limiter <-> apps/sim/lib/core/rate-limiter/storage <-> apps/sim/lib/core/security <-> apps/sim/lib/core/security/egress <-> apps/sim/lib/core/utils <-> apps/sim/lib/credential-groups <-> apps/sim/lib/credential-groups/application <-> apps/sim/lib/credentials <-> apps/sim/lib/credentials/api <-> apps/sim/lib/credentials/application <-> apps/sim/lib/credentials/client-credential-accounts <-> apps/sim/lib/credentials/database-connections <-> apps/sim/lib/credentials/orchestration <-> apps/sim/lib/credentials/token-service-accounts <-> apps/sim/lib/credentials/workload-identity <-> apps/sim/lib/custom-tools <-> apps/sim/lib/custom-tools/application <-> apps/sim/lib/dashboards <-> apps/sim/lib/dashboards/application <-> apps/sim/lib/data-drains <-> apps/sim/lib/data-drains/application <-> apps/sim/lib/data-drains/destinations <-> apps/sim/lib/db <-> apps/sim/lib/desktop <-> apps/sim/lib/desktop/application <-> apps/sim/lib/desktop/executor <-> apps/sim/lib/embeddings <-> apps/sim/lib/environment <-> apps/sim/lib/events <-> apps/sim/lib/execution <-> apps/sim/lib/execution/code-placeholders <-> apps/sim/lib/execution/payloads <-> apps/sim/lib/execution/remote-sandbox <-> apps/sim/lib/execution/sandbox <-> apps/sim/lib/execution/sandbox/brokers <-> apps/sim/lib/favicon <-> apps/sim/lib/file-parsers <-> apps/sim/lib/file-retention <-> apps/sim/lib/folders <-> apps/sim/lib/function-execution <-> apps/sim/lib/function-execution/application <-> apps/sim/lib/guardrails <-> apps/sim/lib/imap <-> apps/sim/lib/integrations <-> apps/sim/lib/internal/aws <-> apps/sim/lib/internal/custom-tools <-> apps/sim/lib/internal/file <-> apps/sim/lib/internal/function <-> apps/sim/lib/internal/knowledge <-> apps/sim/lib/internal/llm <-> apps/sim/lib/internal/mcp <-> apps/sim/lib/internal/mistral <-> apps/sim/lib/internal/mssql <-> apps/sim/lib/internal/mysql <-> apps/sim/lib/internal/oci <-> apps/sim/lib/internal/oracledb <-> apps/sim/lib/internal/postgresql <-> apps/sim/lib/internal/principals <-> apps/sim/lib/internal/slack <-> apps/sim/lib/internal/tool-operations <-> apps/sim/lib/internal/vanta <-> apps/sim/lib/internal/workflows <-> apps/sim/lib/invitations <-> apps/sim/lib/invitations/application <-> apps/sim/lib/knowledge <-> apps/sim/lib/knowledge/__integration__ <-> apps/sim/lib/knowledge/access <-> apps/sim/lib/knowledge/api <-> apps/sim/lib/knowledge/application <-> apps/sim/lib/knowledge/application/slack-search <-> apps/sim/lib/knowledge/chunks <-> apps/sim/lib/knowledge/connectors <-> apps/sim/lib/knowledge/documents <-> apps/sim/lib/knowledge/orchestration <-> apps/sim/lib/knowledge/projection <-> apps/sim/lib/knowledge/search <-> apps/sim/lib/knowledge/search/history <-> apps/sim/lib/knowledge/tags <-> apps/sim/lib/knowledge/transfer <-> apps/sim/lib/landing <-> apps/sim/lib/logs <-> apps/sim/lib/logs/application <-> apps/sim/lib/logs/execution <-> apps/sim/lib/logs/execution/snapshot <-> apps/sim/lib/logs/execution/trace-spans <-> apps/sim/lib/mcp <-> apps/sim/lib/mcp/application <-> apps/sim/lib/mcp/oauth <-> apps/sim/lib/mcp/orchestration <-> apps/sim/lib/memory <-> apps/sim/lib/memory/application <-> apps/sim/lib/messaging <-> apps/sim/lib/messaging/email <-> apps/sim/lib/model-router <-> apps/sim/lib/monitoring <-> apps/sim/lib/mothership <-> apps/sim/lib/mothership/agent-cli <-> apps/sim/lib/mothership/application <-> apps/sim/lib/mothership/assistant <-> apps/sim/lib/mothership/async-runs <-> apps/sim/lib/mothership/auth <-> apps/sim/lib/mothership/billing <-> apps/sim/lib/mothership/chat <-> apps/sim/lib/mothership/chat/application <-> apps/sim/lib/mothership/content-delivery <-> apps/sim/lib/mothership/file-owners <-> apps/sim/lib/mothership/inbox <-> apps/sim/lib/mothership/integrations/application <-> apps/sim/lib/mothership/memories <-> apps/sim/lib/mothership/memories/application <-> apps/sim/lib/mothership/memory <-> apps/sim/lib/mothership/memory/application <-> apps/sim/lib/mothership/persistence/tool-confirm <-> apps/sim/lib/mothership/persistence/tool-permission <-> apps/sim/lib/mothership/request <-> apps/sim/lib/mothership/request/application <-> apps/sim/lib/mothership/request/context <-> apps/sim/lib/mothership/request/handlers <-> apps/sim/lib/mothership/request/lifecycle <-> apps/sim/lib/mothership/request/session <-> apps/sim/lib/mothership/request/tools <-> apps/sim/lib/mothership/request/worker <-> apps/sim/lib/mothership/resources <-> apps/sim/lib/mothership/server <-> apps/sim/lib/mothership/tasks <-> apps/sim/lib/mothership/tasks/application <-> apps/sim/lib/mothership/tool-executor <-> apps/sim/lib/mothership/tools <-> apps/sim/lib/mothership/tools/client <-> apps/sim/lib/mothership/tools/handlers <-> apps/sim/lib/mothership/tools/handlers/workflow <-> apps/sim/lib/mothership/tools/registry <-> apps/sim/lib/mothership/tools/server <-> apps/sim/lib/mothership/tools/server/files <-> apps/sim/lib/mothership/transport <-> apps/sim/lib/mothership/vfs <-> apps/sim/lib/navigation <-> apps/sim/lib/oauth <-> apps/sim/lib/organization-secrets <-> apps/sim/lib/organization-secrets/application <-> apps/sim/lib/organizations <-> apps/sim/lib/organizations/application <-> apps/sim/lib/organizations/members <-> apps/sim/lib/people <-> apps/sim/lib/people/application <-> apps/sim/lib/people/sync <-> apps/sim/lib/permission-groups <-> apps/sim/lib/permission-groups/application <-> apps/sim/lib/posthog <-> apps/sim/lib/projects <-> apps/sim/lib/projects/application <-> apps/sim/lib/projects/files <-> apps/sim/lib/projects/files/api <-> apps/sim/lib/projects/files/application <-> apps/sim/lib/public-shares <-> apps/sim/lib/realtime <-> apps/sim/lib/resource-policies <-> apps/sim/lib/sandboxes/application <-> apps/sim/lib/search <-> apps/sim/lib/secrets/application <-> apps/sim/lib/secrets/references <-> apps/sim/lib/selectors <-> apps/sim/lib/selectors/application <-> apps/sim/lib/selectors/client <-> apps/sim/lib/selectors/server <-> apps/sim/lib/settings <-> apps/sim/lib/settings/application <-> apps/sim/lib/sim-links <-> apps/sim/lib/sim-links/application <-> apps/sim/lib/sim-search <-> apps/sim/lib/sim-search/live <-> apps/sim/lib/skills <-> apps/sim/lib/skills/application <-> apps/sim/lib/skills/orchestration <-> apps/sim/lib/slack-search <-> apps/sim/lib/slack-search/handlers <-> apps/sim/lib/speech <-> apps/sim/lib/table <-> apps/sim/lib/table/analytics <-> apps/sim/lib/table/api <-> apps/sim/lib/table/application <-> apps/sim/lib/table/column-types <-> apps/sim/lib/table/columns <-> apps/sim/lib/table/jobs <-> apps/sim/lib/table/llm <-> apps/sim/lib/table/orchestration <-> apps/sim/lib/table/query-builder <-> apps/sim/lib/table/rows <-> apps/sim/lib/table/views <-> apps/sim/lib/table/workflow-groups <-> apps/sim/lib/telemetry <-> apps/sim/lib/terminal <-> apps/sim/lib/tokenization <-> apps/sim/lib/tools <-> apps/sim/lib/uploads <-> apps/sim/lib/uploads/client <-> apps/sim/lib/uploads/contexts/copilot <-> apps/sim/lib/uploads/contexts/execution <-> apps/sim/lib/uploads/contexts/knowledge-base <-> apps/sim/lib/uploads/contexts/organization-assistant <-> apps/sim/lib/uploads/contexts/organization-logo <-> apps/sim/lib/uploads/contexts/workspace <-> apps/sim/lib/uploads/core <-> apps/sim/lib/uploads/documents <-> apps/sim/lib/uploads/server <-> apps/sim/lib/uploads/upload-session <-> apps/sim/lib/uploads/utils <-> apps/sim/lib/users <-> apps/sim/lib/users/application <-> apps/sim/lib/webhooks <-> apps/sim/lib/webhooks/polling <-> apps/sim/lib/webhooks/providers <-> apps/sim/lib/workflow-tests <-> apps/sim/lib/workflow-tests/application <-> apps/sim/lib/workflows <-> apps/sim/lib/workflows/api <-> apps/sim/lib/workflows/application <-> apps/sim/lib/workflows/autolayout <-> apps/sim/lib/workflows/blocks <-> apps/sim/lib/workflows/canonical <-> apps/sim/lib/workflows/code <-> apps/sim/lib/workflows/code/apply <-> apps/sim/lib/workflows/code/catalog <-> apps/sim/lib/workflows/code/corpus <-> apps/sim/lib/workflows/comparison <-> apps/sim/lib/workflows/credentials <-> apps/sim/lib/workflows/custom-blocks <-> apps/sim/lib/workflows/custom-blocks/application <-> apps/sim/lib/workflows/custom-tools <-> apps/sim/lib/workflows/diff <-> apps/sim/lib/workflows/editing <-> apps/sim/lib/workflows/executor <-> apps/sim/lib/workflows/migrations <-> apps/sim/lib/workflows/operations <-> apps/sim/lib/workflows/orchestration <-> apps/sim/lib/workflows/persistence <-> apps/sim/lib/workflows/references <-> apps/sim/lib/workflows/sanitization <-> apps/sim/lib/workflows/schedules <-> apps/sim/lib/workflows/search-replace <-> apps/sim/lib/workflows/search-replace/resources <-> apps/sim/lib/workflows/skills <-> apps/sim/lib/workflows/streaming <-> apps/sim/lib/workflows/subblocks <-> apps/sim/lib/workflows/tool-input <-> apps/sim/lib/workflows/triggers <-> apps/sim/lib/workspace-events <-> apps/sim/lib/workspace-files <-> apps/sim/lib/workspace-files/api <-> apps/sim/lib/workspace-files/application <-> apps/sim/lib/workspace-files/orchestration <-> apps/sim/lib/workspace-files/search <-> apps/sim/lib/workspace-source/api <-> apps/sim/lib/workspace-source/application <-> apps/sim/lib/workspace-source/lease <-> apps/sim/lib/workspace-source/staging <-> apps/sim/lib/workspaces <-> apps/sim/lib/workspaces/access <-> apps/sim/lib/workspaces/application <-> apps/sim/lib/workspaces/operations <-> apps/sim/lib/workspaces/permissions <-> apps/sim/providers <-> apps/sim/sandboxes <-> apps/sim/serializer <-> apps/sim/stores <-> apps/sim/stores/execution <-> apps/sim/stores/modals/search <-> apps/sim/stores/mothership-effort <-> apps/sim/stores/panel <-> apps/sim/stores/undo-redo <-> apps/sim/stores/variables <-> apps/sim/stores/workflow-diff <-> apps/sim/stores/workflows <-> apps/sim/stores/workflows/registry <-> apps/sim/stores/workflows/subblock <-> apps/sim/stores/workflows/workflow <-> apps/sim/tools <-> apps/sim/tools/ashby <-> apps/sim/tools/bitbucket <-> apps/sim/tools/confluence <-> apps/sim/tools/crowdstrike <-> apps/sim/tools/datadog <-> apps/sim/tools/emailbison <-> apps/sim/tools/gitlab <-> apps/sim/tools/gmail <-> apps/sim/tools/hex <-> apps/sim/tools/instantly <-> apps/sim/tools/jira <-> apps/sim/tools/jotform <-> apps/sim/tools/langsmith <-> apps/sim/tools/launchdarkly <-> apps/sim/tools/linq <-> apps/sim/tools/microsoft_teams <-> apps/sim/tools/mistral <-> apps/sim/tools/monday <-> apps/sim/tools/new_relic <-> apps/sim/tools/otter <-> apps/sim/tools/outlook <-> apps/sim/tools/plane <-> apps/sim/tools/quickbooks <-> apps/sim/tools/reddit <-> apps/sim/tools/sendgrid <-> apps/sim/tools/sentry <-> apps/sim/tools/shared <-> apps/sim/tools/sharepoint <-> apps/sim/tools/snowflake <-> apps/sim/tools/spotify <-> apps/sim/tools/square <-> apps/sim/triggers <-> apps/sim/triggers/azure_devops <-> apps/sim/triggers/grain <-> apps/sim/triggers/granola <-> apps/sim/triggers/helpscout <-> apps/sim/triggers/linq <-> apps/sim/triggers/resend <-> apps/sim/triggers/slack",
-   "title": "523 modules import each other; 1526 imports go against the layers",
+   "title": "523 modules import each other; 1527 imports go against the layers",
    "at": "apps/sim/app/api/mothership/memories/access/route.ts",
    "notes": [
     "upward import: apps/sim/app/api/mothership/memories/access/route.ts -> apps/sim/lib/mothership/memories/application/resolve-access.ts",
@@ -964,7 +1254,7 @@
     "upward import: apps/sim/blocks/utils.ts -> apps/sim/lib/workflows/sanitization/references.ts"
    ],
    "body": [
-    "layers, lowest first: apps/sim/lib/core/orchestration ◀ apps/sim/ee/scim/lib/protocol ◀ apps/sim/lib/workspace-source/lease ◀ apps/sim/lib/core/application ◀ apps/sim/lib/api/application ◀ apps/sim/lib/billing/aws-marketplace/application ◀ apps/sim/tools/shared ◀ apps/sim/lib/mothership/assistant ◀ apps/sim/tools/ashby ◀ apps/sim/tools/crowdstrike ◀ apps/sim/tools/datadog ◀ apps/sim/tools/emailbison ◀ apps/sim/tools/gitlab ◀ apps/sim/tools/hex ◀ apps/sim/tools/instantly ◀ apps/sim/tools/jotform ◀ apps/sim/tools/langsmith ◀ apps/sim/tools/launchdarkly ◀ apps/sim/tools/new_relic ◀ apps/sim/tools/otter ◀ apps/sim/tools/plane ◀ apps/sim/tools/sentry ◀ apps/sim/tools/square ◀ apps/sim/lib/core/utils ◀ apps/sim/lib/execution/code-placeholders ◀ apps/sim/lib/landing ◀ apps/sim/lib/content ◀ apps/sim/lib/core/config ◀ apps/sim/components/emails/components ◀ apps/sim/components/emails/credential-groups ◀ apps/sim/lib/concurrency ◀ apps/sim/lib/core/admission ◀ apps/sim/lib/core/async-jobs ◀ apps/sim/lib/core/rate-limiter/storage ◀ apps/sim/lib/core/security/egress ◀ apps/sim/lib/dashboards ◀ apps/sim/lib/knowledge/projection ◀ apps/sim/lib/messaging ◀ apps/sim/lib/sim-links ◀ apps/sim/lib/speech ◀ apps/sim/stores/panel ◀ apps/sim/lib/billing/core ◀ apps/sim/lib/tools ◀ apps/sim/lib/api/contracts ◀ apps/sim/ee/session-policy/hooks ◀ apps/sim/lib/core/security ◀ apps/sim/components/ui ◀ apps/sim/lib/internal/mssql ◀ apps/sim/lib/internal/mysql ◀ apps/sim/lib/internal/postgresql ◀ apps/sim/lib/organization-secrets ◀ apps/sim/tools/bitbucket ◀ apps/sim/tools/monday ◀ apps/sim/tools/reddit ◀ apps/sim/tools/snowflake ◀ apps/sim/lib/core/network ◀ apps/sim/lib/data-drains/destinations ◀ apps/sim/lib/data-drains/application ◀ apps/sim/tools/quickbooks ◀ apps/sim/tools/sharepoint ◀ apps/sim/tools/spotify ◀ apps/sim/lib/uploads/utils ◀ apps/sim/components/icons ◀ apps/sim/lib/api/contracts/tools/communication ◀ apps/sim/tools/gmail ◀ apps/sim/tools/linq ◀ apps/sim/tools/microsoft_teams ◀ apps/sim/tools/mistral ◀ apps/sim/tools/outlook ◀ apps/sim/tools/sendgrid ◀ apps/sim/lib/credentials/token-service-accounts ◀ apps/sim/lib/permission-groups ◀ apps/sim/lib/oauth ◀ apps/sim/lib/core/errors ◀ apps/sim/executor/errors ◀ apps/sim/lib/credentials/database-connections ◀ apps/sim/lib/internal/oci ◀ apps/sim/executor/utils ◀ apps/sim/executor/dag ◀ apps/sim/executor/human-in-the-loop ◀ apps/sim/lib/core ◀ apps/sim/lib/api-key/orchestration ◀ apps/sim/lib/resource-policies ◀ apps/sim/lib/uploads/contexts/workspace ◀ apps/sim/lib/folders ◀ apps/sim/lib/execution ◀ apps/sim/lib/knowledge/connectors ◀ apps/sim/lib/uploads/core ◀ apps/sim/lib/file-parsers ◀ apps/sim/lib/chunkers ◀ apps/sim/lib/uploads/contexts/copilot ◀ apps/sim/lib/uploads/contexts/knowledge-base ◀ apps/sim/lib/knowledge/documents ◀ apps/sim/lib/atlassian ◀ apps/sim/tools/confluence ◀ apps/sim/tools/jira ◀ apps/sim/lib/mothership/async-runs ◀ apps/sim/lib/workspaces/application ◀ apps/sim/lib/changelog/application ◀ apps/sim/lib/memory/application ◀ apps/sim/lib/workflow-tests/application ◀ apps/sim/lib/workflows/custom-blocks/application ◀ apps/sim/lib/workflows/persistence ◀ apps/sim/lib/workspace-files/application ◀ apps/sim/lib/execution/sandbox/brokers ◀ apps/sim/blocks ◀ apps/sim/app/workspace/[workspaceId]/components/resource-tile ◀ apps/sim/app/workspace/[workspaceId]/settings/components/settings-resource-row ◀ apps/sim/lib/credential-groups ◀ apps/sim/lib/auth/connectors ◀ apps/sim/lib/mothership/auth ◀ apps/sim/lib/execution/payloads ◀ apps/sim/executor/variables/resolvers ◀ apps/sim/lib/monitoring ◀ apps/sim/lib/knowledge/access ◀ apps/sim/lib/auth ◀ apps/sim/app/api/knowledge/connectors/directory-sync ◀ apps/sim/lib/messaging/email ◀ apps/sim/lib/workspace-files ◀ apps/sim/lib/mothership/vfs ◀ apps/sim/lib/realtime ◀ apps/sim/lib/dashboards/application ◀ apps/sim/lib/uploads ◀ apps/sim/lib/workspace-files/orchestration ◀ apps/sim/hooks/queries/utils ◀ apps/sim/ee/access-control/hooks ◀ apps/sim/lib/posthog ◀ apps/sim/components ◀ apps/sim/app/workspace/[workspaceId]/components/integration-tabs-header ◀ apps/sim/connectors/coda ◀ apps/sim/connectors/confluence ◀ apps/sim/connectors/gitlab ◀ apps/sim/connectors/slack ◀ apps/sim/triggers/azure_devops ◀ apps/sim/triggers/grain ◀ apps/sim/triggers/granola ◀ apps/sim/triggers/helpscout ◀ apps/sim/triggers/linq ◀ apps/sim/triggers/resend ◀ apps/sim/triggers/slack ◀ apps/sim/lib/db ◀ apps/sim/lib/auth/sso ◀ apps/sim/lib/billing/activity-rollup ◀ apps/sim/lib/changelog ◀ apps/sim/lib/credentials/workload-identity ◀ apps/sim/lib/mcp ◀ apps/sim/lib/api/server/routes ◀ apps/sim/ee/scim/lib ◀ apps/sim/lib/knowledge/application ◀ apps/sim/lib/knowledge/search/history ◀ apps/sim/lib/billing/organizations ◀ apps/sim/lib/mothership/request/session ◀ apps/sim/lib/table ◀ apps/sim/lib/api/contracts/v1/tables ◀ apps/sim/lib/workspaces/permissions ◀ apps/sim/lib/events ◀ apps/sim/lib/mothership/persistence/tool-confirm ◀ apps/sim/lib/mothership/persistence/tool-permission ◀ apps/sim/lib/permission-groups/application ◀ apps/sim/lib/skills ◀ apps/sim/executor ◀ apps/sim/lib/logs/execution/trace-spans ◀ apps/sim/lib/workflows/search-replace/resources ◀ apps/sim/hooks/queries ◀ apps/sim/app/workspace/[workspaceId]/tables/components/import-csv-dialog ◀ apps/sim/app/workspace/[workspaceId]/tables/components/import-progress-menu ◀ apps/sim/ee/workspace-forking/hooks ◀ apps/sim/lib/api/contracts/v2 ◀ apps/sim/lib/api/contracts/tools ◀ apps/sim/lib/api/server ◀ apps/sim/lib/custom-tools ◀ apps/sim/lib/data-drains ◀ apps/sim/lib/workflows/subblocks ◀ apps/sim/lib/selectors ◀ apps/sim/lib/api/contracts/selectors ◀ apps/sim/lib/selectors/client ◀ apps/sim/lib/mothership/application ◀ apps/sim/lib/workflows/references ◀ apps/sim/ee/workspace-forking/lib/remap ◀ apps/sim/lib/credentials ◀ apps/sim/app/api/auth/oauth/credentials ◀ apps/sim/lib/environment ◀ apps/sim/lib/internal/aws ◀ apps/sim/connectors ◀ apps/sim/lib/internal/oracledb ◀ apps/sim/tools ◀ apps/sim/blocks/custom ◀ apps/sim/blocks/visibility ◀ apps/sim/enrichments ◀ apps/sim/lib/search ◀ apps/sim/lib/workflows/tool-input ◀ apps/sim/lib/secrets/references ◀ apps/sim/lib/secrets/application ◀ apps/sim/lib/mothership/resources ◀ apps/sim/lib/mothership/tools ◀ apps/sim/triggers ◀ apps/sim/lib/core/execution-limits ◀ apps/sim/lib/workflows/custom-blocks ◀ apps/sim/lib/navigation ◀ apps/sim/lib/slack-search ◀ apps/sim/lib/core/outbox ◀ apps/sim/lib/api ◀ apps/sim/app/api/v2/lib ◀ apps/sim/lib/chat-deployments ◀ apps/sim/lib/people ◀ apps/sim/ee/scim/lib/repository ◀ apps/sim/lib/workflows/custom-tools ◀ apps/sim/lib/custom-tools/application ◀ apps/sim/lib/workflows/skills ◀ apps/sim/lib/skills/orchestration ◀ apps/sim/lib/skills/application ◀ apps/sim/lib/execution/remote-sandbox ◀ apps/sim/lib/workspaces ◀ apps/sim/app/workspace/[workspaceId]/components/presence ◀ apps/sim/lib/mothership/memory ◀ apps/sim/lib/billing ◀ apps/sim/components/emails ◀ apps/sim/lib/workflows/schedules ◀ apps/sim/lib/workflows/triggers ◀ apps/sim/stores/modals/search ◀ apps/sim/providers ◀ apps/sim/lib/api-key ◀ apps/sim/lib/tokenization ◀ apps/sim/lib/integrations ◀ apps/sim/lib/sim-search ◀ apps/sim/lib/mothership/chat/application ◀ apps/sim/app/api/mothership/chat/resources ◀ apps/sim/lib/computer-use/application ◀ apps/sim/lib/uploads/server ◀ apps/sim/lib/uploads/contexts/execution ◀ apps/sim/lib/internal/tool-operations ◀ apps/sim/lib/knowledge/search ◀ apps/sim/lib/desktop ◀ apps/sim/hooks/queries/oauth ◀ apps/sim/lib/browser-agent ◀ apps/sim/app/workspace/[workspaceId]/home/components/message-content/components ◀ apps/sim/lib/computer-use ◀ apps/sim/lib/terminal ◀ apps/sim/lib/billing/credits ◀ apps/sim/lib/billing/application/member-usage-limits ◀ apps/sim/lib/billing/application/organization-usage ◀ apps/sim/lib/billing/subscriptions ◀ apps/sim/lib/audit-logs ◀ apps/sim/lib/billing/calculations ◀ apps/sim/lib/logs/execution ◀ apps/sim/lib/logs/application ◀ apps/sim/lib/workflows/executor ◀ apps/sim/lib/workflows/blocks ◀ apps/sim/lib/workflows/autolayout ◀ apps/sim/lib/workflows/streaming ◀ apps/sim/ee/access-control/utils ◀ apps/sim/lib/table/rows ◀ apps/sim/lib/table/column-types ◀ apps/sim/lib/table/jobs ◀ apps/sim/lib/table/query-builder ◀ apps/sim/lib/table/analytics ◀ apps/sim/lib/table/columns ◀ apps/sim/lib/table/views ◀ apps/sim/lib/table/workflow-groups ◀ apps/sim/lib/workflows/search-replace ◀ apps/sim/lib/table/application ◀ apps/sim/lib/table/api ◀ apps/sim/app/api/v2/tables/imports ◀ apps/sim/app/api/v2/tables/imports/[importId]/parts ◀ apps/sim/lib/mothership/chat ◀ apps/sim/ee/workspace-forking/lib/mapping ◀ apps/sim/lib/billing/storage ◀ apps/sim/lib/projects ◀ apps/sim/lib/workspace-files/api ◀ apps/sim/lib/workspace-source/staging ◀ apps/sim/lib/cleanup ◀ apps/sim/lib/core/rate-limiter ◀ apps/sim/connectors/github ◀ apps/sim/lib/embeddings ◀ apps/sim/lib/public-shares ◀ apps/sim/lib/sandboxes/application ◀ apps/sim/lib/credential-groups/application ◀ apps/sim/lib/mothership/request/tools ◀ apps/sim/lib/assistant-actions/application ◀ apps/sim/lib/knowledge ◀ apps/sim/app/api/files ◀ apps/sim/lib/internal/mistral ◀ apps/sim/lib/internal/slack ◀ apps/sim/lib/internal/vanta ◀ apps/sim/lib/credentials/client-credential-accounts ◀ apps/sim/lib/api/contracts/knowledge ◀ apps/sim/connectors/gitlab/permission-config ◀ apps/sim/lib/api/contracts/v1/knowledge ◀ apps/sim/lib/knowledge/tags ◀ apps/sim/lib/knowledge/orchestration ◀ apps/sim/lib/knowledge/transfer ◀ apps/sim/lib/uploads/client ◀ apps/sim/app/workspace/[workspaceId]/settings/hooks ◀ apps/sim/lib/workflows ◀ apps/sim/lib/workspaces/operations ◀ apps/sim/ee/workspace-forking/lib/lineage ◀ apps/sim/ee/workspace-forking/lib/copy ◀ apps/sim/lib/workflows/editing ◀ apps/sim/lib/catalog/projection ◀ apps/sim/lib/catalog/application ◀ apps/sim/hooks ◀ apps/sim/app/_shell ◀ apps/sim/app/workspace/[workspaceId]/components ◀ apps/sim/app/workspace/[workspaceId]/components/resource ◀ apps/sim/app/workspace/[workspaceId]/components/folders ◀ apps/sim/app/workspace/[workspaceId]/files/components/file-viewer/rich-markdown-editor ◀ apps/sim/lib/uploads/documents ◀ apps/sim/lib/knowledge/api ◀ apps/sim/app/api/knowledge ◀ apps/sim/app/api/knowledge/[id]/connectors ◀ apps/sim/app/api/knowledge/[id]/connectors/[connectorId] ◀ apps/sim/app/api/v2/knowledge/[knowledgeBaseId]/connectors/[connectorId] ◀ apps/sim/app/api/v2/knowledge/[knowledgeBaseId]/documents/[documentId]/content ◀ apps/sim/app/api/v2/knowledge/[knowledgeBaseId]/documents/uploads ◀ apps/sim/app/api/v2/knowledge/[knowledgeBaseId]/documents/uploads/[uploadId]/parts ◀ apps/sim/lib/desktop/executor ◀ apps/sim/lib/mothership/request ◀ apps/sim/app/api/copilot/confirm ◀ apps/sim/app/api/copilot/tool-permission ◀ apps/sim/app/api/desktop/tool/authorize ◀ apps/sim/lib/mothership/billing ◀ apps/sim/lib/uploads/upload-session ◀ apps/sim/app/api/v2/files/uploads ◀ apps/sim/app/api/v2/files/uploads/[uploadId]/parts ◀ apps/sim/lib/mothership/content-delivery ◀ apps/sim/lib/projects/files/api ◀ apps/sim/lib/uploads/contexts/organization-assistant ◀ apps/sim/lib/uploads/contexts/organization-logo ◀ apps/sim/lib/internal/principals ◀ apps/sim/lib/internal/custom-tools ◀ apps/sim/lib/internal/knowledge ◀ apps/sim/lib/mothership/request/worker ◀ apps/sim/lib/mothership/server ◀ apps/sim/lib/model-router ◀ apps/sim/lib/mothership/memories ◀ apps/sim/lib/users/application ◀ apps/sim/lib/api-key/application ◀ apps/sim/lib/billing/application ◀ apps/sim/lib/settings ◀ apps/sim/lib/webhooks ◀ apps/sim/lib/workspace-events ◀ apps/sim/lib/workflows/orchestration ◀ apps/sim/lib/workflows/sanitization ◀ apps/sim/executor/orchestrators ◀ apps/sim/executor/variables ◀ apps/sim/lib/imap ◀ apps/sim/lib/webhooks/providers ◀ apps/sim/lib/core/idempotency ◀ apps/sim/lib/webhooks/polling ◀ apps/sim/lib/workflows/code/corpus ◀ apps/sim/lib/workflows/migrations ◀ apps/sim/lib/workflows/code/catalog ◀ apps/sim/lib/workflows/code/apply ◀ apps/sim/lib/workflows/credentials ◀ apps/sim/lib/logs ◀ apps/sim/serializer ◀ apps/sim/app/workspace/[workspaceId]/providers ◀ apps/sim/app/workspace/[workspaceId]/logs ◀ apps/sim/lib/mcp/application ◀ apps/sim/lib/mothership/integrations/application ◀ apps/sim/lib/mothership ◀ apps/sim/lib/internal/llm ◀ apps/sim/lib/guardrails ◀ apps/sim/stores/mothership-effort ◀ apps/sim/ee/workspace-forking/lib/promote ◀ apps/sim/lib/knowledge/application/slack-search ◀ apps/sim/lib/credentials/orchestration ◀ apps/sim/lib/slack-search/handlers ◀ apps/sim/lib/credentials/application ◀ apps/sim/lib/desktop/application ◀ apps/sim/app/api/desktop/tool/lease ◀ apps/sim/lib/favicon ◀ apps/sim/app/workspace/[workspaceId]/home/components/mothership-view/components/resource-registry ◀ apps/sim/app/workspace/[workspaceId]/home/hooks/preview ◀ apps/sim/components/settings ◀ apps/sim/app/workspace/[workspaceId]/settings ◀ apps/sim/app/workspace/[workspaceId]/settings/components/settings-panel ◀ apps/sim/app/workspace/[workspaceId]/settings/components/general ◀ apps/sim/ee/session-policy/components ◀ apps/sim/lib/workflows/application ◀ apps/sim/lib/chat-deployments/application ◀ apps/sim/lib/internal/workflows ◀ apps/sim/lib/workflows/api ◀ apps/sim/lib/execution/sandbox ◀ apps/sim/lib/mothership/tools/server/files ◀ apps/sim/lib/workflow-tests ◀ apps/sim/sandboxes ◀ apps/sim/lib/sim-search/live ◀ apps/sim/lib/mcp/oauth ◀ apps/sim/lib/internal/mcp ◀ apps/sim/lib/memory ◀ apps/sim/lib/selectors/server ◀ apps/sim/lib/selectors/application ◀ apps/sim/lib/workspace-files/search ◀ apps/sim/stores/workflows/workflow ◀ apps/sim/stores/workflows/registry ◀ apps/sim/app/workspace/providers ◀ apps/sim/app/o/[organizationId]/providers ◀ apps/sim/stores/execution ◀ apps/sim/stores/workflows/subblock ◀ apps/sim/stores/variables ◀ apps/sim/ee/access-requests/lib ◀ apps/sim/ee/access-requests/components ◀ apps/sim/app/workspace/[workspaceId]/integrations ◀ apps/sim/app/workspace/[workspaceId]/tables/[tableId] ◀ apps/sim/lib/billing/validation ◀ apps/sim/lib/invitations ◀ apps/sim/lib/api/contracts/v1/admin ◀ apps/sim/lib/organizations/application ◀ apps/sim/lib/invitations/application ◀ apps/sim/lib/collab-doc ◀ apps/sim/app/api/internal/file-doc/access ◀ apps/sim/lib/projects/files/application ◀ apps/sim/lib/mothership/file-owners ◀ apps/sim/lib/consent ◀ apps/sim/lib/analytics ◀ apps/sim/lib/telemetry ◀ apps/sim/app/_shell/providers ◀ apps/sim/lib/mothership/tasks/application ◀ apps/sim/lib/organizations ◀ apps/sim/lib/settings/application ◀ apps/sim/lib/sim-links/application ◀ apps/sim/lib/organizations/members ◀ apps/sim/ee/scim/lib/projection ◀ apps/sim/ee/scim/lib/reconcile ◀ apps/sim/ee/access-requests/lib/application ◀ apps/sim/app/api/v2/organizations/[organizationId]/access-requests ◀ apps/sim/app/api/v2/workspaces/[workspaceId]/access-requests ◀ apps/sim/app/api/v2/workspaces/[workspaceId]/access-requests/[requestId]/cancel ◀ apps/sim/app/api/v2/workspaces/[workspaceId]/access-requests/discovery ◀ apps/sim/ee/scim/lib/identity ◀ apps/sim/lib/mothership/request/lifecycle ◀ apps/sim/lib/benchmarks ◀ apps/sim/lib/mothership/inbox ◀ apps/sim/lib/mothership/memory/application ◀ apps/sim/lib/mothership/tasks ◀ apps/sim/lib/users ◀ apps/sim/lib/workspaces/access ◀ apps/sim/lib/mothership/request/application ◀ apps/sim/app/api/mothership/chat/stream ◀ apps/sim/app/api/workspaces/[id] ◀ apps/sim/ee/scim/lib/application/groups ◀ apps/sim/lib/projects/application ◀ apps/sim/lib/mothership/tools/server ◀ apps/sim/lib/mothership/tools/registry ◀ apps/sim/lib/mothership/tools/handlers ◀ apps/sim/lib/mothership/agent-cli ◀ apps/sim/lib/workflows/operations ◀ apps/sim/executor/execution ◀ apps/sim/lib/billing/aws-marketplace ◀ apps/sim/app/api/marketplace/aws/register ◀ apps/sim/app/api/v1/admin/dashboard/aws-marketplace-licenses ◀ apps/sim/lib/file-retention ◀ apps/sim/lib/projects/files ◀ apps/sim/background ◀ apps/sim/connectors/google-workspace ◀ apps/sim/connectors/google-drive ◀ apps/sim/stores/workflows ◀ apps/sim/app/workspace/[workspaceId]/w/[workflowId]/utils ◀ apps/sim/lib/workflows/diff ◀ apps/sim/stores/workflow-diff ◀ apps/sim/app/workspace/[workspaceId]/w/hooks ◀ apps/sim/lib/mothership/tools/client ◀ apps/sim/app/workspace/[workspaceId]/home/hooks/stream ◀ apps/sim/app/workspace/[workspaceId]/home/hooks ◀ apps/sim/app/workspace/[workspaceId]/home/components/chat-plan-modal ◀ apps/sim/stores ◀ apps/sim/ee/workspace-forking/application ◀ apps/sim/ee/workspace-forking/lib ◀ apps/sim/lib/billing/application/organization-billing ◀ apps/sim/app/api/organizations/[id]/billing-plan ◀ apps/sim/lib/mothership/tool-executor ◀ apps/sim/lib/mothership/tools/handlers/workflow ◀ apps/sim/lib/workflows/canonical ◀ apps/sim/lib/workflows/comparison ◀ apps/sim/lib/workspace-source/application ◀ apps/sim/lib/workflows/code ◀ apps/sim/lib/workspace-source/api ◀ apps/sim/app/api/mothership/memories/access ◀ apps/sim/app/api/v1/admin/outbox/[id]/requeue ◀ apps/sim/app/api/v1/admin/outbox/[id]/resolve ◀ apps/sim/lib/billing/webhooks ◀ apps/sim/lib/admin ◀ apps/sim/app/api/v1/knowledge ◀ apps/sim/app/api/v2/knowledge ◀ apps/sim/app/workspace/[workspaceId]/components/workspace-chrome ◀ apps/sim/app/workspace/[workspaceId]/w/components/sidebar ◀ apps/sim/ee/scim/lib/application/admin ◀ apps/sim/lib/assistant-actions ◀ apps/sim/lib/mothership/request/handlers ◀ apps/sim/lib/mothership/request/context ◀ apps/sim/lib/function-execution ◀ apps/sim/lib/internal/file ◀ apps/sim/lib/knowledge/__integration__ ◀ apps/sim/lib/mothership/memories/application ◀ apps/sim/lib/mothership/transport ◀ apps/sim/lib/people/application ◀ apps/sim/lib/people/sync ◀ apps/sim/lib/logs/execution/snapshot ◀ apps/sim/ee/scim/lib/application/users ◀ apps/sim/app/api/mothership/wake ◀ apps/sim/executor/handlers/agent ◀ apps/sim/lib/mcp/orchestration ◀ apps/sim/lib/api/mcp ◀ apps/sim/app/api/v2/files ◀ apps/sim/app/api/files/uploads ◀ apps/sim/lib/credentials/api ◀ apps/sim/stores/undo-redo ◀ apps/sim/app/workspace/[workspaceId]/settings/components/settings-header ◀ apps/sim/app/workspace/[workspaceId]/settings/[section] ◀ apps/sim/lib/organization-secrets/application ◀ apps/sim/app/workspace/[workspaceId]/home ◀ apps/sim/app/api/mothership/chats/[chatId] ◀ apps/sim/lib/table/orchestration ◀ apps/sim/app/(auth)/components ◀ apps/sim/app/desktop/components/desktop-handoff-shell ◀ apps/sim/app/desktop/auth ◀ apps/sim/app/desktop/connect ◀ apps/sim/lib/function-execution/application ◀ apps/sim/lib/table/llm ◀ apps/sim/lib/internal/function ◀ apps/sim/lib/knowledge/chunks ◀ apps/sim/lib/auth/sso/application"
+    "layers, lowest first: apps/sim/lib/core/orchestration ◀ apps/sim/ee/scim/lib/protocol ◀ apps/sim/lib/workspace-source/lease ◀ apps/sim/lib/core/application ◀ apps/sim/lib/api/application ◀ apps/sim/lib/billing/aws-marketplace/application ◀ apps/sim/tools/shared ◀ apps/sim/lib/mothership/assistant ◀ apps/sim/tools/ashby ◀ apps/sim/tools/crowdstrike ◀ apps/sim/tools/datadog ◀ apps/sim/tools/emailbison ◀ apps/sim/tools/gitlab ◀ apps/sim/tools/hex ◀ apps/sim/tools/instantly ◀ apps/sim/tools/jotform ◀ apps/sim/tools/langsmith ◀ apps/sim/tools/launchdarkly ◀ apps/sim/tools/new_relic ◀ apps/sim/tools/otter ◀ apps/sim/tools/plane ◀ apps/sim/tools/sentry ◀ apps/sim/tools/square ◀ apps/sim/lib/core/utils ◀ apps/sim/lib/execution/code-placeholders ◀ apps/sim/lib/landing ◀ apps/sim/lib/content ◀ apps/sim/lib/core/config ◀ apps/sim/components/emails/components ◀ apps/sim/components/emails/credential-groups ◀ apps/sim/lib/concurrency ◀ apps/sim/lib/core/admission ◀ apps/sim/lib/core/async-jobs ◀ apps/sim/lib/core/rate-limiter/storage ◀ apps/sim/lib/core/security/egress ◀ apps/sim/lib/dashboards ◀ apps/sim/lib/knowledge/projection ◀ apps/sim/lib/messaging ◀ apps/sim/lib/sim-links ◀ apps/sim/lib/speech ◀ apps/sim/stores/panel ◀ apps/sim/lib/billing/core ◀ apps/sim/lib/tools ◀ apps/sim/lib/api/contracts ◀ apps/sim/ee/session-policy/hooks ◀ apps/sim/lib/core/security ◀ apps/sim/components/ui ◀ apps/sim/lib/internal/mssql ◀ apps/sim/lib/internal/mysql ◀ apps/sim/lib/internal/postgresql ◀ apps/sim/lib/organization-secrets ◀ apps/sim/tools/bitbucket ◀ apps/sim/tools/monday ◀ apps/sim/tools/reddit ◀ apps/sim/tools/snowflake ◀ apps/sim/lib/core/network ◀ apps/sim/lib/data-drains/destinations ◀ apps/sim/lib/data-drains/application ◀ apps/sim/tools/quickbooks ◀ apps/sim/tools/sharepoint ◀ apps/sim/tools/spotify ◀ apps/sim/lib/uploads/utils ◀ apps/sim/components/icons ◀ apps/sim/lib/api/contracts/tools/communication ◀ apps/sim/tools/gmail ◀ apps/sim/tools/linq ◀ apps/sim/tools/microsoft_teams ◀ apps/sim/tools/mistral ◀ apps/sim/tools/outlook ◀ apps/sim/tools/sendgrid ◀ apps/sim/lib/credentials/token-service-accounts ◀ apps/sim/lib/permission-groups ◀ apps/sim/lib/oauth ◀ apps/sim/lib/core/errors ◀ apps/sim/executor/errors ◀ apps/sim/lib/credentials/database-connections ◀ apps/sim/lib/internal/oci ◀ apps/sim/executor/utils ◀ apps/sim/executor/dag ◀ apps/sim/executor/human-in-the-loop ◀ apps/sim/lib/core ◀ apps/sim/lib/api-key/orchestration ◀ apps/sim/lib/resource-policies ◀ apps/sim/lib/uploads/contexts/workspace ◀ apps/sim/lib/folders ◀ apps/sim/lib/execution ◀ apps/sim/lib/knowledge/connectors ◀ apps/sim/lib/uploads/core ◀ apps/sim/lib/file-parsers ◀ apps/sim/lib/chunkers ◀ apps/sim/lib/uploads/contexts/copilot ◀ apps/sim/lib/uploads/contexts/knowledge-base ◀ apps/sim/lib/knowledge/documents ◀ apps/sim/lib/atlassian ◀ apps/sim/tools/confluence ◀ apps/sim/tools/jira ◀ apps/sim/lib/mothership/async-runs ◀ apps/sim/lib/workspaces/application ◀ apps/sim/lib/changelog/application ◀ apps/sim/lib/memory/application ◀ apps/sim/lib/workflow-tests/application ◀ apps/sim/lib/workflows/custom-blocks/application ◀ apps/sim/lib/workspace-files/application ◀ apps/sim/lib/execution/sandbox/brokers ◀ apps/sim/lib/credential-groups ◀ apps/sim/lib/auth/connectors ◀ apps/sim/lib/workflows/persistence ◀ apps/sim/lib/mothership/auth ◀ apps/sim/blocks ◀ apps/sim/app/workspace/[workspaceId]/components/resource-tile ◀ apps/sim/app/workspace/[workspaceId]/settings/components/settings-resource-row ◀ apps/sim/lib/execution/payloads ◀ apps/sim/executor/variables/resolvers ◀ apps/sim/lib/monitoring ◀ apps/sim/lib/knowledge/access ◀ apps/sim/lib/auth ◀ apps/sim/app/api/knowledge/connectors/directory-sync ◀ apps/sim/lib/messaging/email ◀ apps/sim/lib/workspace-files ◀ apps/sim/lib/mothership/vfs ◀ apps/sim/lib/realtime ◀ apps/sim/lib/dashboards/application ◀ apps/sim/lib/uploads ◀ apps/sim/lib/workspace-files/orchestration ◀ apps/sim/hooks/queries/utils ◀ apps/sim/ee/access-control/hooks ◀ apps/sim/lib/posthog ◀ apps/sim/components ◀ apps/sim/app/workspace/[workspaceId]/components/integration-tabs-header ◀ apps/sim/connectors/coda ◀ apps/sim/connectors/confluence ◀ apps/sim/connectors/gitlab ◀ apps/sim/connectors/slack ◀ apps/sim/triggers/azure_devops ◀ apps/sim/triggers/grain ◀ apps/sim/triggers/granola ◀ apps/sim/triggers/helpscout ◀ apps/sim/triggers/linq ◀ apps/sim/triggers/resend ◀ apps/sim/triggers/slack ◀ apps/sim/lib/db ◀ apps/sim/lib/auth/sso ◀ apps/sim/lib/billing/activity-rollup ◀ apps/sim/lib/changelog ◀ apps/sim/lib/credentials/workload-identity ◀ apps/sim/lib/mcp ◀ apps/sim/lib/api/server/routes ◀ apps/sim/ee/scim/lib ◀ apps/sim/lib/knowledge/application ◀ apps/sim/lib/knowledge/search/history ◀ apps/sim/lib/billing/organizations ◀ apps/sim/lib/mothership/request/session ◀ apps/sim/lib/table ◀ apps/sim/lib/api/contracts/v1/tables ◀ apps/sim/lib/workspaces/permissions ◀ apps/sim/lib/events ◀ apps/sim/lib/mothership/persistence/tool-confirm ◀ apps/sim/lib/mothership/persistence/tool-permission ◀ apps/sim/lib/permission-groups/application ◀ apps/sim/lib/skills ◀ apps/sim/executor ◀ apps/sim/lib/logs/execution/trace-spans ◀ apps/sim/lib/workflows/search-replace/resources ◀ apps/sim/hooks/queries ◀ apps/sim/app/workspace/[workspaceId]/tables/components/import-csv-dialog ◀ apps/sim/app/workspace/[workspaceId]/tables/components/import-progress-menu ◀ apps/sim/ee/workspace-forking/hooks ◀ apps/sim/lib/api/contracts/v2 ◀ apps/sim/lib/api/contracts/tools ◀ apps/sim/lib/api/server ◀ apps/sim/lib/custom-tools ◀ apps/sim/lib/data-drains ◀ apps/sim/lib/workflows/subblocks ◀ apps/sim/lib/selectors ◀ apps/sim/lib/api/contracts/selectors ◀ apps/sim/lib/selectors/client ◀ apps/sim/lib/mothership/application ◀ apps/sim/lib/workflows/references ◀ apps/sim/ee/workspace-forking/lib/remap ◀ apps/sim/lib/credentials ◀ apps/sim/app/api/auth/oauth/credentials ◀ apps/sim/lib/environment ◀ apps/sim/lib/internal/aws ◀ apps/sim/connectors ◀ apps/sim/lib/internal/oracledb ◀ apps/sim/tools ◀ apps/sim/blocks/custom ◀ apps/sim/blocks/visibility ◀ apps/sim/enrichments ◀ apps/sim/lib/search ◀ apps/sim/lib/workflows/tool-input ◀ apps/sim/lib/secrets/references ◀ apps/sim/lib/secrets/application ◀ apps/sim/lib/mothership/resources ◀ apps/sim/lib/mothership/tools ◀ apps/sim/lib/core/execution-limits ◀ apps/sim/lib/workflows/custom-blocks ◀ apps/sim/lib/navigation ◀ apps/sim/lib/slack-search ◀ apps/sim/triggers ◀ apps/sim/lib/core/outbox ◀ apps/sim/lib/api ◀ apps/sim/app/api/v2/lib ◀ apps/sim/lib/chat-deployments ◀ apps/sim/lib/people ◀ apps/sim/ee/scim/lib/repository ◀ apps/sim/lib/workflows/custom-tools ◀ apps/sim/lib/custom-tools/application ◀ apps/sim/lib/workflows/skills ◀ apps/sim/lib/skills/orchestration ◀ apps/sim/lib/skills/application ◀ apps/sim/lib/execution/remote-sandbox ◀ apps/sim/lib/workspaces ◀ apps/sim/app/workspace/[workspaceId]/components/presence ◀ apps/sim/lib/mothership/memory ◀ apps/sim/lib/billing ◀ apps/sim/components/emails ◀ apps/sim/lib/workflows/schedules ◀ apps/sim/lib/workflows/triggers ◀ apps/sim/lib/workflows/code/corpus ◀ apps/sim/stores/modals/search ◀ apps/sim/providers ◀ apps/sim/lib/api-key ◀ apps/sim/lib/tokenization ◀ apps/sim/lib/integrations ◀ apps/sim/lib/sim-search ◀ apps/sim/lib/mothership/chat/application ◀ apps/sim/app/api/mothership/chat/resources ◀ apps/sim/lib/computer-use/application ◀ apps/sim/lib/uploads/server ◀ apps/sim/lib/uploads/contexts/execution ◀ apps/sim/lib/internal/tool-operations ◀ apps/sim/lib/knowledge/search ◀ apps/sim/lib/desktop ◀ apps/sim/hooks/queries/oauth ◀ apps/sim/lib/browser-agent ◀ apps/sim/app/workspace/[workspaceId]/home/components/message-content/components ◀ apps/sim/lib/computer-use ◀ apps/sim/lib/terminal ◀ apps/sim/lib/billing/credits ◀ apps/sim/lib/billing/application/member-usage-limits ◀ apps/sim/lib/billing/application/organization-usage ◀ apps/sim/lib/billing/subscriptions ◀ apps/sim/lib/audit-logs ◀ apps/sim/lib/billing/calculations ◀ apps/sim/lib/logs/execution ◀ apps/sim/lib/logs/application ◀ apps/sim/lib/workflows/executor ◀ apps/sim/lib/workflows/blocks ◀ apps/sim/lib/workflows/autolayout ◀ apps/sim/lib/workflows/streaming ◀ apps/sim/ee/access-control/utils ◀ apps/sim/lib/table/rows ◀ apps/sim/lib/table/column-types ◀ apps/sim/lib/table/jobs ◀ apps/sim/lib/table/query-builder ◀ apps/sim/lib/table/analytics ◀ apps/sim/lib/table/columns ◀ apps/sim/lib/table/views ◀ apps/sim/lib/table/workflow-groups ◀ apps/sim/lib/workflows/search-replace ◀ apps/sim/lib/table/application ◀ apps/sim/lib/table/api ◀ apps/sim/app/api/v2/tables/imports ◀ apps/sim/app/api/v2/tables/imports/[importId]/parts ◀ apps/sim/lib/mothership/chat ◀ apps/sim/ee/workspace-forking/lib/mapping ◀ apps/sim/lib/billing/storage ◀ apps/sim/lib/projects ◀ apps/sim/lib/workspace-files/api ◀ apps/sim/lib/workspace-source/staging ◀ apps/sim/lib/cleanup ◀ apps/sim/lib/core/rate-limiter ◀ apps/sim/connectors/github ◀ apps/sim/lib/embeddings ◀ apps/sim/lib/public-shares ◀ apps/sim/lib/sandboxes/application ◀ apps/sim/lib/credential-groups/application ◀ apps/sim/lib/mothership/request/tools ◀ apps/sim/lib/assistant-actions/application ◀ apps/sim/lib/knowledge ◀ apps/sim/app/api/files ◀ apps/sim/lib/internal/mistral ◀ apps/sim/lib/internal/slack ◀ apps/sim/lib/internal/vanta ◀ apps/sim/lib/credentials/client-credential-accounts ◀ apps/sim/lib/api/contracts/knowledge ◀ apps/sim/connectors/gitlab/permission-config ◀ apps/sim/lib/api/contracts/v1/knowledge ◀ apps/sim/lib/knowledge/tags ◀ apps/sim/lib/knowledge/orchestration ◀ apps/sim/lib/knowledge/transfer ◀ apps/sim/lib/uploads/client ◀ apps/sim/app/workspace/[workspaceId]/settings/hooks ◀ apps/sim/lib/workflows ◀ apps/sim/lib/workspaces/operations ◀ apps/sim/ee/workspace-forking/lib/lineage ◀ apps/sim/ee/workspace-forking/lib/copy ◀ apps/sim/hooks ◀ apps/sim/app/_shell ◀ apps/sim/app/workspace/[workspaceId]/components ◀ apps/sim/app/workspace/[workspaceId]/components/resource ◀ apps/sim/app/workspace/[workspaceId]/components/folders ◀ apps/sim/app/workspace/[workspaceId]/files/components/file-viewer/rich-markdown-editor ◀ apps/sim/lib/uploads/documents ◀ apps/sim/lib/knowledge/api ◀ apps/sim/app/api/knowledge ◀ apps/sim/app/api/knowledge/[id]/connectors ◀ apps/sim/app/api/knowledge/[id]/connectors/[connectorId] ◀ apps/sim/app/api/v2/knowledge/[knowledgeBaseId]/connectors/[connectorId] ◀ apps/sim/app/api/v2/knowledge/[knowledgeBaseId]/documents/[documentId]/content ◀ apps/sim/app/api/v2/knowledge/[knowledgeBaseId]/documents/uploads ◀ apps/sim/app/api/v2/knowledge/[knowledgeBaseId]/documents/uploads/[uploadId]/parts ◀ apps/sim/lib/workflows/editing ◀ apps/sim/lib/catalog/projection ◀ apps/sim/lib/catalog/application ◀ apps/sim/lib/desktop/executor ◀ apps/sim/lib/mothership/request ◀ apps/sim/app/api/copilot/confirm ◀ apps/sim/app/api/copilot/tool-permission ◀ apps/sim/app/api/desktop/tool/authorize ◀ apps/sim/lib/mothership/billing ◀ apps/sim/lib/uploads/upload-session ◀ apps/sim/app/api/v2/files/uploads ◀ apps/sim/app/api/v2/files/uploads/[uploadId]/parts ◀ apps/sim/lib/mothership/content-delivery ◀ apps/sim/lib/projects/files/api ◀ apps/sim/lib/uploads/contexts/organization-assistant ◀ apps/sim/lib/uploads/contexts/organization-logo ◀ apps/sim/lib/internal/principals ◀ apps/sim/lib/internal/custom-tools ◀ apps/sim/lib/internal/knowledge ◀ apps/sim/lib/mothership/request/worker ◀ apps/sim/lib/mothership/server ◀ apps/sim/lib/model-router ◀ apps/sim/lib/mothership/memories ◀ apps/sim/lib/users/application ◀ apps/sim/lib/api-key/application ◀ apps/sim/lib/billing/application ◀ apps/sim/lib/settings ◀ apps/sim/lib/webhooks ◀ apps/sim/lib/workspace-events ◀ apps/sim/lib/workflows/orchestration ◀ apps/sim/lib/workflows/sanitization ◀ apps/sim/executor/orchestrators ◀ apps/sim/executor/variables ◀ apps/sim/lib/imap ◀ apps/sim/lib/webhooks/providers ◀ apps/sim/lib/core/idempotency ◀ apps/sim/lib/webhooks/polling ◀ apps/sim/lib/workflows/migrations ◀ apps/sim/lib/workflows/code/catalog ◀ apps/sim/lib/workflows/code/apply ◀ apps/sim/lib/workflows/credentials ◀ apps/sim/lib/logs ◀ apps/sim/serializer ◀ apps/sim/app/workspace/[workspaceId]/providers ◀ apps/sim/app/workspace/[workspaceId]/logs ◀ apps/sim/lib/mcp/application ◀ apps/sim/lib/mothership/integrations/application ◀ apps/sim/lib/mothership ◀ apps/sim/lib/internal/llm ◀ apps/sim/lib/guardrails ◀ apps/sim/stores/mothership-effort ◀ apps/sim/ee/workspace-forking/lib/promote ◀ apps/sim/lib/knowledge/application/slack-search ◀ apps/sim/lib/credentials/orchestration ◀ apps/sim/lib/slack-search/handlers ◀ apps/sim/lib/credentials/application ◀ apps/sim/lib/desktop/application ◀ apps/sim/app/api/desktop/tool/lease ◀ apps/sim/lib/favicon ◀ apps/sim/app/workspace/[workspaceId]/home/components/mothership-view/components/resource-registry ◀ apps/sim/app/workspace/[workspaceId]/home/hooks/preview ◀ apps/sim/components/settings ◀ apps/sim/app/workspace/[workspaceId]/settings ◀ apps/sim/app/workspace/[workspaceId]/settings/components/settings-panel ◀ apps/sim/app/workspace/[workspaceId]/settings/components/general ◀ apps/sim/ee/session-policy/components ◀ apps/sim/lib/workflows/application ◀ apps/sim/lib/chat-deployments/application ◀ apps/sim/lib/internal/workflows ◀ apps/sim/lib/workflows/api ◀ apps/sim/lib/execution/sandbox ◀ apps/sim/lib/mothership/tools/server/files ◀ apps/sim/lib/workflow-tests ◀ apps/sim/sandboxes ◀ apps/sim/lib/sim-search/live ◀ apps/sim/lib/mcp/oauth ◀ apps/sim/lib/internal/mcp ◀ apps/sim/lib/memory ◀ apps/sim/lib/selectors/server ◀ apps/sim/lib/selectors/application ◀ apps/sim/lib/workspace-files/search ◀ apps/sim/stores/workflows/workflow ◀ apps/sim/stores/workflows/registry ◀ apps/sim/app/workspace/providers ◀ apps/sim/app/o/[organizationId]/providers ◀ apps/sim/stores/execution ◀ apps/sim/stores/workflows/subblock ◀ apps/sim/stores/variables ◀ apps/sim/ee/access-requests/lib ◀ apps/sim/ee/access-requests/components ◀ apps/sim/app/workspace/[workspaceId]/integrations ◀ apps/sim/app/workspace/[workspaceId]/tables/[tableId] ◀ apps/sim/lib/billing/validation ◀ apps/sim/lib/invitations ◀ apps/sim/lib/api/contracts/v1/admin ◀ apps/sim/lib/organizations/application ◀ apps/sim/lib/invitations/application ◀ apps/sim/lib/collab-doc ◀ apps/sim/app/api/internal/file-doc/access ◀ apps/sim/lib/projects/files/application ◀ apps/sim/lib/mothership/file-owners ◀ apps/sim/lib/consent ◀ apps/sim/lib/analytics ◀ apps/sim/lib/telemetry ◀ apps/sim/app/_shell/providers ◀ apps/sim/lib/mothership/tasks/application ◀ apps/sim/lib/organizations ◀ apps/sim/lib/settings/application ◀ apps/sim/lib/sim-links/application ◀ apps/sim/lib/organizations/members ◀ apps/sim/ee/scim/lib/projection ◀ apps/sim/ee/scim/lib/reconcile ◀ apps/sim/ee/access-requests/lib/application ◀ apps/sim/app/api/v2/organizations/[organizationId]/access-requests ◀ apps/sim/app/api/v2/workspaces/[workspaceId]/access-requests ◀ apps/sim/app/api/v2/workspaces/[workspaceId]/access-requests/[requestId]/cancel ◀ apps/sim/app/api/v2/workspaces/[workspaceId]/access-requests/discovery ◀ apps/sim/ee/scim/lib/identity ◀ apps/sim/lib/mothership/request/lifecycle ◀ apps/sim/lib/benchmarks ◀ apps/sim/lib/mothership/inbox ◀ apps/sim/lib/mothership/memory/application ◀ apps/sim/lib/mothership/tasks ◀ apps/sim/lib/users ◀ apps/sim/lib/workspaces/access ◀ apps/sim/lib/mothership/request/application ◀ apps/sim/app/api/mothership/chat/stream ◀ apps/sim/app/api/workspaces/[id] ◀ apps/sim/ee/scim/lib/application/groups ◀ apps/sim/lib/projects/application ◀ apps/sim/lib/mothership/tools/server ◀ apps/sim/lib/mothership/tools/registry ◀ apps/sim/lib/mothership/tools/handlers ◀ apps/sim/lib/mothership/agent-cli ◀ apps/sim/lib/workflows/operations ◀ apps/sim/executor/execution ◀ apps/sim/lib/billing/aws-marketplace ◀ apps/sim/app/api/marketplace/aws/register ◀ apps/sim/app/api/v1/admin/dashboard/aws-marketplace-licenses ◀ apps/sim/lib/file-retention ◀ apps/sim/lib/projects/files ◀ apps/sim/background ◀ apps/sim/connectors/google-workspace ◀ apps/sim/connectors/google-drive ◀ apps/sim/lib/mothership/tools/client ◀ apps/sim/app/workspace/[workspaceId]/home/hooks/stream ◀ apps/sim/app/workspace/[workspaceId]/home/hooks ◀ apps/sim/app/workspace/[workspaceId]/home/components/chat-plan-modal ◀ apps/sim/stores ◀ apps/sim/ee/workspace-forking/application ◀ apps/sim/ee/workspace-forking/lib ◀ apps/sim/lib/billing/application/organization-billing ◀ apps/sim/app/api/organizations/[id]/billing-plan ◀ apps/sim/lib/mothership/tool-executor ◀ apps/sim/lib/mothership/tools/handlers/workflow ◀ apps/sim/lib/workflows/canonical ◀ apps/sim/lib/workflows/comparison ◀ apps/sim/lib/workflows/diff ◀ apps/sim/lib/workspace-source/application ◀ apps/sim/lib/workflows/code ◀ apps/sim/lib/workspace-source/api ◀ apps/sim/stores/workflow-diff ◀ apps/sim/app/workspace/[workspaceId]/w/hooks ◀ apps/sim/stores/workflows ◀ apps/sim/app/api/mothership/memories/access ◀ apps/sim/app/api/v1/admin/outbox/[id]/requeue ◀ apps/sim/app/api/v1/admin/outbox/[id]/resolve ◀ apps/sim/lib/billing/webhooks ◀ apps/sim/lib/admin ◀ apps/sim/app/api/v1/knowledge ◀ apps/sim/app/api/v2/knowledge ◀ apps/sim/app/workspace/[workspaceId]/components/workspace-chrome ◀ apps/sim/app/workspace/[workspaceId]/w/components/sidebar ◀ apps/sim/ee/scim/lib/application/admin ◀ apps/sim/lib/assistant-actions ◀ apps/sim/lib/mothership/request/handlers ◀ apps/sim/lib/mothership/request/context ◀ apps/sim/lib/function-execution ◀ apps/sim/lib/internal/file ◀ apps/sim/lib/knowledge/__integration__ ◀ apps/sim/lib/mothership/memories/application ◀ apps/sim/lib/mothership/transport ◀ apps/sim/lib/people/application ◀ apps/sim/lib/people/sync ◀ apps/sim/app/workspace/[workspaceId]/w/[workflowId]/utils ◀ apps/sim/lib/logs/execution/snapshot ◀ apps/sim/ee/scim/lib/application/users ◀ apps/sim/app/api/mothership/wake ◀ apps/sim/executor/handlers/agent ◀ apps/sim/lib/mcp/orchestration ◀ apps/sim/lib/api/mcp ◀ apps/sim/app/api/v2/files ◀ apps/sim/app/api/files/uploads ◀ apps/sim/lib/credentials/api ◀ apps/sim/stores/undo-redo ◀ apps/sim/app/workspace/[workspaceId]/settings/components/settings-header ◀ apps/sim/app/workspace/[workspaceId]/settings/[section] ◀ apps/sim/lib/organization-secrets/application ◀ apps/sim/app/workspace/[workspaceId]/home ◀ apps/sim/app/api/mothership/chats/[chatId] ◀ apps/sim/lib/table/orchestration ◀ apps/sim/app/(auth)/components ◀ apps/sim/app/desktop/components/desktop-handoff-shell ◀ apps/sim/app/desktop/auth ◀ apps/sim/app/desktop/connect ◀ apps/sim/lib/function-execution/application ◀ apps/sim/lib/table/llm ◀ apps/sim/lib/internal/function ◀ apps/sim/lib/knowledge/chunks ◀ apps/sim/lib/auth/sso/application"
    ],
    "status": "new"
   },
@@ -1216,6 +1506,153 @@
    "status": "new"
   },
   {
+   "rule": "shared-state",
+   "key": "apps/realtime/src/env.ts#env",
+   "title": "`env` is module state that 2 other files change",
+   "at": "apps/realtime/src/env.ts:34",
+   "notes": [
+    "apps/realtime/src/handlers/file-doc-capabilities.integration.ts:166: writes to env",
+    "apps/realtime/src/handlers/file-doc-project.integration.ts:163: writes to env"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/sim/app/(landing)/components/product-demo/components/composer-loop/composer-loop.tsx#ComposerPass",
+   "title": "`ComposerPass` holds 12 pieces of state and 6 effects, more than 15 together",
+   "at": "apps/sim/app/(landing)/components/product-demo/components/composer-loop/composer-loop.tsx:257",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/sim/app/workspace/[workspaceId]/files/components/file-viewer/rich-markdown-editor/rich-markdown-editor.tsx#LoadedRichMarkdownEditor",
+   "title": "`LoadedRichMarkdownEditor` holds 8 pieces of state and 8 effects, more than 15 together",
+   "at": "apps/sim/app/workspace/[workspaceId]/files/components/file-viewer/rich-markdown-editor/rich-markdown-editor.tsx:494",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/sim/app/workspace/[workspaceId]/files/files.tsx#FilesContent",
+   "title": "`FilesContent` holds 14 pieces of state and 6 effects, more than 15 together",
+   "at": "apps/sim/app/workspace/[workspaceId]/files/files.tsx:269",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/sim/app/workspace/[workspaceId]/home/components/mothership-view/components/resource-content/components/browser-session/browser-session.tsx#BrowserSession",
+   "title": "`BrowserSession` holds 15 pieces of state and 23 effects, more than 15 together",
+   "at": "apps/sim/app/workspace/[workspaceId]/home/components/mothership-view/components/resource-content/components/browser-session/browser-session.tsx:426",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/sim/app/workspace/[workspaceId]/home/hooks/use-chat.ts#useChat",
+   "title": "`useChat` holds 13 pieces of state and 14 effects, more than 15 together",
+   "at": "apps/sim/app/workspace/[workspaceId]/home/hooks/use-chat.ts:768",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/sim/app/workspace/[workspaceId]/knowledge/[id]/base.tsx#KnowledgeBase",
+   "title": "`KnowledgeBase` holds 15 pieces of state and 2 effects, more than 15 together",
+   "at": "apps/sim/app/workspace/[workspaceId]/knowledge/[id]/base.tsx:307",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/sim/app/workspace/[workspaceId]/settings/components/mcp/components/mcp-server-form-modal/mcp-server-form-modal.tsx#McpServerFormModal",
+   "title": "`McpServerFormModal` holds 17 pieces of state and 1 effect, more than 15 together",
+   "at": "apps/sim/app/workspace/[workspaceId]/settings/components/mcp/components/mcp-server-form-modal/mcp-server-form-modal.tsx:318",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/sim/app/workspace/[workspaceId]/tables/[tableId]/components/table-grid/table-grid.tsx#TableGrid",
+   "title": "`TableGrid` holds 22 pieces of state and 22 effects, more than 15 together",
+   "at": "apps/sim/app/workspace/[workspaceId]/tables/[tableId]/components/table-grid/table-grid.tsx:447",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/sim/app/workspace/[workspaceId]/tables/[tableId]/table.tsx#Table",
+   "title": "`Table` holds 15 pieces of state and 7 effects, more than 15 together",
+   "at": "apps/sim/app/workspace/[workspaceId]/tables/[tableId]/table.tsx:197",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/sim/app/workspace/[workspaceId]/w/[workflowId]/components/panel/components/deploy/components/deploy-modal/deploy-modal.tsx#DeployModal",
+   "title": "`DeployModal` holds 15 pieces of state and 3 effects, more than 15 together",
+   "at": "apps/sim/app/workspace/[workspaceId]/w/[workflowId]/components/panel/components/deploy/components/deploy-modal/deploy-modal.tsx:88",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/sim/app/workspace/[workspaceId]/w/[workflowId]/components/panel/components/editor/components/sub-block/components/code/code.tsx#Code",
+   "title": "`Code` holds 10 pieces of state and 6 effects, more than 15 together",
+   "at": "apps/sim/app/workspace/[workspaceId]/w/[workflowId]/components/panel/components/editor/components/sub-block/components/code/code.tsx:284",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/sim/app/workspace/[workspaceId]/w/[workflowId]/components/terminal/terminal.tsx#Terminal",
+   "title": "`Terminal` holds 8 pieces of state and 10 effects, more than 15 together",
+   "at": "apps/sim/app/workspace/[workspaceId]/w/[workflowId]/components/terminal/terminal.tsx:554",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/sim/app/workspace/[workspaceId]/w/[workflowId]/workflow.tsx#WorkflowContent",
+   "title": "`WorkflowContent` holds 9 pieces of state and 34 effects, more than 15 together",
+   "at": "apps/sim/app/workspace/[workspaceId]/w/[workflowId]/workflow.tsx:323",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/sim/app/workspace/[workspaceId]/w/components/sidebar/components/workspace-header/workspace-header.tsx#WorkspaceHeaderImpl",
+   "title": "`WorkspaceHeaderImpl` holds 17 pieces of state and 4 effects, more than 15 together",
+   "at": "apps/sim/app/workspace/[workspaceId]/w/components/sidebar/components/workspace-header/workspace-header.tsx:128",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/workflow-renderer/src/note/block-view.tsx#NoteBlockView",
+   "title": "`NoteBlockView` holds 9 pieces of state and 9 effects, more than 15 together",
+   "at": "packages/workflow-renderer/src/note/block-view.tsx:507",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
    "rule": "wide-directory",
    "key": "apps/desktop/src/main",
    "title": "`apps/desktop/src/main/` is wide: it holds 52 files and directories, more than 40",
@@ -1245,7 +1682,7 @@
   {
    "rule": "wide-directory",
    "key": "apps/sim/app/workspace/[workspaceId]/files/components/file-viewer/rich-markdown-editor",
-   "title": "`apps/sim/app/workspace/[workspaceId]/files/components/file-viewer/rich-markdown-editor/` is wide: it holds 45 files and directories, more than 40",
+   "title": "`apps/sim/app/workspace/[workspaceId]/files/components/file-viewer/rich-markdown-editor/` is wide: it holds 44 files and directories, more than 40",
    "at": "apps/sim/app/workspace/[workspaceId]/files/components/file-viewer/rich-markdown-editor/block-image-paragraph.ts",
    "notes": [],
    "body": [],
@@ -1344,7 +1781,7 @@
   {
    "rule": "wide-directory",
    "key": "apps/sim/lib/api/contracts/v2",
-   "title": "`apps/sim/lib/api/contracts/v2/` is wide: it holds 54 files and directories, more than 40",
+   "title": "`apps/sim/lib/api/contracts/v2/` is wide: it holds 53 files and directories, more than 40",
    "at": "apps/sim/lib/api/contracts/v2/access-requests.ts",
    "notes": [],
    "body": [],
@@ -1425,7 +1862,7 @@
   {
    "rule": "wide-directory",
    "key": "apps/sim/lib/knowledge/connectors",
-   "title": "`apps/sim/lib/knowledge/connectors/` is wide: it holds 48 files and directories, more than 40",
+   "title": "`apps/sim/lib/knowledge/connectors/` is wide: it holds 47 files and directories, more than 40",
    "at": "apps/sim/lib/knowledge/connectors/access-modes.ts",
    "notes": [],
    "body": [],
@@ -1524,7 +1961,7 @@
   {
    "rule": "wide-directory",
    "key": "apps/sim/providers",
-   "title": "`apps/sim/providers/` is wide: it holds 69 files and directories, more than 40",
+   "title": "`apps/sim/providers/` is wide: it holds 68 files and directories, more than 40",
    "at": "apps/sim/providers/attachments.ts",
    "notes": [],
    "body": [],

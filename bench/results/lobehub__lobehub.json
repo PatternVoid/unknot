@@ -5,11 +5,328 @@
  "created": "2023-05-21",
  "pushed": "2026-11-26",
  "desc": "🤯 LobeHub - Super-Agents on Your Team. Add super-agents to the chats your team already uses.They take on work by themselves and get better ",
- "measuredAt": "2026-11-27T12:01:36.288Z",
+ "measuredAt": "2026-11-28T12:36:39.714Z",
  "commit": "67122497752484b4877652c2bc079fcf3da91cb5",
- "seconds": 111.8,
- "files": 15752,
+ "seconds": 86.1,
+ "files": 15720,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "apps/cli/src/auth/refresh.ts#TokenResponse <-> apps/cli/src/commands/login.ts#TokenResponse",
+   "title": "`TokenResponse` is declared 2 times with the same 4 members",
+   "at": "apps/cli/src/auth/refresh.ts:168",
+   "notes": [
+    "apps/cli/src/auth/refresh.ts:168: a copy of TokenResponse",
+    "apps/cli/src/commands/login.ts:33: a copy of TokenResponse"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/desktop/src/main/modules/screenCapture/CaptureService.ts#DisplayBounds <-> apps/desktop/src/main/modules/screenCapture/WindowSourceService.ts#DisplayBounds",
+   "title": "`DisplayBounds` is declared 2 times with the same 4 members",
+   "at": "apps/desktop/src/main/modules/screenCapture/CaptureService.ts:12",
+   "notes": [
+    "apps/desktop/src/main/modules/screenCapture/CaptureService.ts:12: a copy of DisplayBounds",
+    "apps/desktop/src/main/modules/screenCapture/WindowSourceService.ts:26: a copy of DisplayBounds"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/workbench/app/stubs/loadI18nNamespaceModule.client.ts#LoadI18nNamespaceModuleParams <-> apps/workbench/app/stubs/loadI18nNamespaceModule.ts#LoadI18nNamespaceModuleParams <-> apps/workbench/src/localReport/stubs/loadI18nNamespaceModule.ts#LoadI18nNamespaceModuleParams",
+   "title": "`LoadI18nNamespaceModuleParams` is declared 3 times with the same 4 members",
+   "at": "apps/workbench/app/stubs/loadI18nNamespaceModule.client.ts:28",
+   "notes": [
+    "apps/workbench/app/stubs/loadI18nNamespaceModule.client.ts:28: a copy of LoadI18nNamespaceModuleParams",
+    "apps/workbench/app/stubs/loadI18nNamespaceModule.ts:15: a copy of LoadI18nNamespaceModuleParams",
+    "apps/workbench/src/localReport/stubs/loadI18nNamespaceModule.ts:26: a copy of LoadI18nNamespaceModuleParams"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/builtin-tool-cloud-sandbox/src/client/Intervention/EditLocalFile/index.tsx#EditLocalFileParams <-> packages/builtin-tool-cloud-sandbox/src/types/params.ts#EditLocalFileParams",
+   "title": "`EditLocalFileParams` is declared 2 times with the same 4 members",
+   "at": "packages/builtin-tool-cloud-sandbox/src/client/Intervention/EditLocalFile/index.tsx:8",
+   "notes": [
+    "packages/builtin-tool-cloud-sandbox/src/client/Intervention/EditLocalFile/index.tsx:8: a copy of EditLocalFileParams",
+    "packages/builtin-tool-cloud-sandbox/src/types/params.ts:19: a copy of EditLocalFileParams"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/builtin-tool-task/src/listTasks.ts#ListTasksParams <-> packages/builtin-tool-task/src/types.ts#ListTasksParams",
+   "title": "`ListTasksParams` is declared 2 times with the same 7 members",
+   "at": "packages/builtin-tool-task/src/listTasks.ts:8",
+   "notes": [
+    "packages/builtin-tool-task/src/listTasks.ts:8: a copy of ListTasksParams",
+    "packages/builtin-tool-task/src/types.ts:147: a copy of ListTasksParams"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/database/src/repositories/dataImporter/deprecated/index.ts#ImportResult <-> packages/database/src/repositories/dataImporter/index.ts#ImportResult",
+   "title": "`ImportResult` is declared 2 times with the same 4 members",
+   "at": "packages/database/src/repositories/dataImporter/deprecated/index.ts:20",
+   "notes": [
+    "packages/database/src/repositories/dataImporter/deprecated/index.ts:20: a copy of ImportResult",
+    "packages/database/src/repositories/dataImporter/index.ts:13: a copy of ImportResult"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/heterogeneous-agents/src/adapters/codex/items.ts#CodexFileChangeEntry <-> packages/heterogeneous-agents/src/spawn/codexFileChangeTracker.ts#CodexFileChangeEntry",
+   "title": "`CodexFileChangeEntry` is declared 2 times with the same 5 members",
+   "at": "packages/heterogeneous-agents/src/adapters/codex/items.ts:38",
+   "notes": [
+    "packages/heterogeneous-agents/src/adapters/codex/items.ts:38: a copy of CodexFileChangeEntry",
+    "packages/heterogeneous-agents/src/spawn/codexFileChangeTracker.ts:6: a copy of CodexFileChangeEntry"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/model-runtime/src/providers/google/generateObject.ts#HarmCategory <-> packages/model-runtime/src/providers/google/index.ts#HarmCategory",
+   "title": "`HarmCategory` is declared 2 times with the same 4 members",
+   "at": "packages/model-runtime/src/providers/google/generateObject.ts:12",
+   "notes": [
+    "packages/model-runtime/src/providers/google/generateObject.ts:12: a copy of HarmCategory",
+    "packages/model-runtime/src/providers/google/index.ts:95: a copy of HarmCategory"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/shared-tool-ui/src/Inspector/RunCommand/index.tsx#RunCommandArgs <-> packages/shared-tool-ui/src/Render/RunCommand/index.tsx#RunCommandArgs",
+   "title": "`RunCommandArgs` is declared 2 times with the same 4 members",
+   "at": "packages/shared-tool-ui/src/Inspector/RunCommand/index.tsx:44",
+   "notes": [
+    "packages/shared-tool-ui/src/Inspector/RunCommand/index.tsx:44: a copy of RunCommandArgs",
+    "packages/shared-tool-ui/src/Render/RunCommand/index.tsx:16: a copy of RunCommandArgs"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/ssrf-safe-fetch/index.browser.ts#SSRFOptions <-> packages/ssrf-safe-fetch/policy.ts#SSRFOptions",
+   "title": "`SSRFOptions` is declared 2 times with the same 4 members",
+   "at": "packages/ssrf-safe-fetch/index.browser.ts:11",
+   "notes": [
+    "packages/ssrf-safe-fetch/index.browser.ts:11: a copy of SSRFOptions",
+    "packages/ssrf-safe-fetch/policy.ts:9: a copy of SSRFOptions"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/style-equivalence/src/report/api.ts#FollowInfo <-> packages/style-equivalence/src/server/follow.ts#FollowInfo",
+   "title": "`FollowInfo` is declared 2 times with the same 6 members",
+   "at": "packages/style-equivalence/src/report/api.ts:13",
+   "notes": [
+    "packages/style-equivalence/src/report/api.ts:13: a copy of FollowInfo",
+    "packages/style-equivalence/src/server/follow.ts:56: a copy of FollowInfo"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/style-equivalence/src/report/api.ts#ReviewState <-> packages/style-equivalence/src/review/state.ts#ReviewState",
+   "title": "`ReviewState` is declared 2 times with the same 5 members",
+   "at": "packages/style-equivalence/src/report/api.ts:170",
+   "notes": [
+    "packages/style-equivalence/src/report/api.ts:170: a copy of ReviewState",
+    "packages/style-equivalence/src/review/state.ts:6: a copy of ReviewState"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "plugins/vite/platformResolve.ts#Platform <-> plugins/vite/sharedRendererConfig.ts#Platform",
+   "title": "`Platform` is declared 2 times with the same 4 members",
+   "at": "plugins/vite/platformResolve.ts:5",
+   "notes": [
+    "plugins/vite/platformResolve.ts:5: a copy of Platform",
+    "plugins/vite/sharedRendererConfig.ts:490: a copy of Platform"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/features/AgentTasks/AgentTaskDetail/TaskParentBar.tsx#TaskStatus <-> src/features/AgentTasks/AgentTaskDetail/TaskSubtasks.tsx#TaskStatus <-> src/features/AgentTasks/features/TaskSubtaskProgressTag.tsx#TaskStatus",
+   "title": "`TaskStatus` is declared 3 times with the same 6 members",
+   "at": "src/features/AgentTasks/AgentTaskDetail/TaskParentBar.tsx:25",
+   "notes": [
+    "src/features/AgentTasks/AgentTaskDetail/TaskParentBar.tsx:25: a copy of TaskStatus",
+    "src/features/AgentTasks/AgentTaskDetail/TaskSubtasks.tsx:47: a copy of TaskStatus",
+    "src/features/AgentTasks/features/TaskSubtaskProgressTag.tsx:10: a copy of TaskStatus"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/features/ChatInput/ActionBar/Token/TokenProgress.tsx#TokenProgressItem <-> src/features/Conversation/Messages/components/Extras/Usage/UsageDetail/TokenProgress.tsx#TokenProgressItem",
+   "title": "`TokenProgressItem` is declared 2 times with the same 4 members",
+   "at": "src/features/ChatInput/ActionBar/Token/TokenProgress.tsx:5",
+   "notes": [
+    "src/features/ChatInput/ActionBar/Token/TokenProgress.tsx:5: a copy of TokenProgressItem",
+    "src/features/Conversation/Messages/components/Extras/Usage/UsageDetail/TokenProgress.tsx:5: a copy of TokenProgressItem"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/features/Conversation/Messages/GroupTasks/TaskItem/TaskTitle.tsx#TaskMetrics <-> src/features/Conversation/Messages/Tasks/TaskItem/TaskTitle.tsx#TaskMetrics",
+   "title": "`TaskMetrics` is declared 2 times with the same 5 members",
+   "at": "src/features/Conversation/Messages/GroupTasks/TaskItem/TaskTitle.tsx:13",
+   "notes": [
+    "src/features/Conversation/Messages/GroupTasks/TaskItem/TaskTitle.tsx:13: a copy of TaskMetrics",
+    "src/features/Conversation/Messages/Tasks/TaskItem/TaskTitle.tsx:12: a copy of TaskMetrics"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/features/Conversation/store/slices/data/reducer.ts#UpdateMessageExtra <-> src/store/chat/slices/message/reducer.ts#UpdateMessageExtra",
+   "title": "`UpdateMessageExtra` is declared 2 times with the same 4 members",
+   "at": "src/features/Conversation/store/slices/data/reducer.ts:74",
+   "notes": [
+    "src/features/Conversation/store/slices/data/reducer.ts:74: a copy of UpdateMessageExtra",
+    "src/store/chat/slices/message/reducer.ts:81: a copy of UpdateMessageExtra"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/features/Conversation/store/slices/data/reducer.ts#UpdateMessageTools <-> src/store/chat/slices/message/reducer.ts#UpdateMessageTools",
+   "title": "`UpdateMessageTools` is declared 2 times with the same 4 members",
+   "at": "src/features/Conversation/store/slices/data/reducer.ts:55",
+   "notes": [
+    "src/features/Conversation/store/slices/data/reducer.ts:55: a copy of UpdateMessageTools",
+    "src/store/chat/slices/message/reducer.ts:63: a copy of UpdateMessageTools"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/features/Conversation/store/slices/data/reducer.ts#UpdatePluginState <-> src/store/chat/slices/message/reducer.ts#UpdatePluginState",
+   "title": "`UpdatePluginState` is declared 2 times with the same 4 members",
+   "at": "src/features/Conversation/store/slices/data/reducer.ts:42",
+   "notes": [
+    "src/features/Conversation/store/slices/data/reducer.ts:42: a copy of UpdatePluginState",
+    "src/store/chat/slices/message/reducer.ts:43: a copy of UpdatePluginState"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/features/Messenger/platforms.ts#MessengerPlatform <-> src/services/messenger.ts#MessengerPlatform",
+   "title": "`MessengerPlatform` is declared 2 times with the same 5 members",
+   "at": "src/features/Messenger/platforms.ts:6",
+   "notes": [
+    "src/features/Messenger/platforms.ts:6: a copy of MessengerPlatform",
+    "src/services/messenger.ts:5: a copy of MessengerPlatform"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/features/ResourceManager/components/Explorer/ToolBar/BatchActionsDropdown.tsx#MultiSelectActionType <-> src/features/ResourceManager/store/action.ts#MultiSelectActionType",
+   "title": "`MultiSelectActionType` is declared 2 times with the same 6 members",
+   "at": "src/features/ResourceManager/components/Explorer/ToolBar/BatchActionsDropdown.tsx:23",
+   "notes": [
+    "src/features/ResourceManager/components/Explorer/ToolBar/BatchActionsDropdown.tsx:23: a copy of MultiSelectActionType",
+    "src/features/ResourceManager/store/action.ts:37: a copy of MultiSelectActionType"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/routes/(main)/eval/bench/[benchmarkId]/features/RunCreateModal/Content.tsx#AgentOption <-> src/routes/(main)/eval/bench/[benchmarkId]/features/RunEditModal/Content.tsx#AgentOption",
+   "title": "`AgentOption` is declared 2 times with the same 5 members",
+   "at": "src/routes/(main)/eval/bench/[benchmarkId]/features/RunCreateModal/Content.tsx:72",
+   "notes": [
+    "src/routes/(main)/eval/bench/[benchmarkId]/features/RunCreateModal/Content.tsx:72: a copy of AgentOption",
+    "src/routes/(main)/eval/bench/[benchmarkId]/features/RunEditModal/Content.tsx:43: a copy of AgentOption"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/routes/(main)/eval/features/DatasetImportModal/Content.tsx#MappingTarget <-> src/routes/(main)/eval/features/DatasetImportModal/MappingStep.tsx#MappingTarget",
+   "title": "`MappingTarget` is declared 2 times with the same 7 members",
+   "at": "src/routes/(main)/eval/features/DatasetImportModal/Content.tsx:22",
+   "notes": [
+    "src/routes/(main)/eval/features/DatasetImportModal/Content.tsx:22: a copy of MappingTarget",
+    "src/routes/(main)/eval/features/DatasetImportModal/MappingStep.tsx:43: a copy of MappingTarget"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/store/image/slices/generationBatch/reducer.ts#GenerationBatchDispatch <-> src/store/music/slices/generationBatch/reducer.ts#GenerationBatchDispatch <-> src/store/video/slices/generationBatch/reducer.ts#GenerationBatchDispatch",
+   "title": "`GenerationBatchDispatch` is declared 3 times with the same 5 members",
+   "at": "src/store/image/slices/generationBatch/reducer.ts:34",
+   "notes": [
+    "src/store/image/slices/generationBatch/reducer.ts:34: a copy of GenerationBatchDispatch",
+    "src/store/music/slices/generationBatch/reducer.ts:34: a copy of GenerationBatchDispatch",
+    "src/store/video/slices/generationBatch/reducer.ts:34: a copy of GenerationBatchDispatch"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/store/image/slices/generationBatch/reducer.ts#UpdateGenerationInBatchAction <-> src/store/music/slices/generationBatch/reducer.ts#UpdateGenerationInBatchAction <-> src/store/video/slices/generationBatch/reducer.ts#UpdateGenerationInBatchAction",
+   "title": "`UpdateGenerationInBatchAction` is declared 3 times with the same 4 members",
+   "at": "src/store/image/slices/generationBatch/reducer.ts:5",
+   "notes": [
+    "src/store/image/slices/generationBatch/reducer.ts:5: a copy of UpdateGenerationInBatchAction",
+    "src/store/music/slices/generationBatch/reducer.ts:5: a copy of UpdateGenerationInBatchAction",
+    "src/store/video/slices/generationBatch/reducer.ts:5: a copy of UpdateGenerationInBatchAction"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/store/image/slices/generationTopic/initialState.ts#GenerationTopicState <-> src/store/music/slices/generationTopic/initialState.ts#GenerationTopicState <-> src/store/video/slices/generationTopic/initialState.ts#GenerationTopicState",
+   "title": "`GenerationTopicState` is declared 3 times with the same 6 members",
+   "at": "src/store/image/slices/generationTopic/initialState.ts:6",
+   "notes": [
+    "src/store/image/slices/generationTopic/initialState.ts:6: a copy of GenerationTopicState",
+    "src/store/music/slices/generationTopic/initialState.ts:6: a copy of GenerationTopicState",
+    "src/store/video/slices/generationTopic/initialState.ts:6: a copy of GenerationTopicState"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "field-leak",
    "key": "apps/desktop/src/main/core/App.ts#App.isInstallingUpdate",
@@ -167,7 +484,10 @@
     "src/components/Skeleton/index.ts imports src/components/Skeleton/Settings/Page.tsx"
    ],
    "body": [
-    "in the cycle: src/components/Skeleton/Settings/Page.tsx, src/components/Skeleton/Settings/tabs/OAuthApps.tsx, src/components/Skeleton/Settings/tabs/index.ts, src/components/Skeleton/index.ts, src/features/Settings/oauth-apps/features/AppDetailSkeleton.tsx, src/features/Settings/oauth-apps/features/AppListSkeleton.tsx"
+    "in the cycle: src/components/Skeleton/Settings/Page.tsx, src/components/Skeleton/Settings/tabs/OAuthApps.tsx, src/components/Skeleton/Settings/tabs/index.ts, src/components/Skeleton/index.ts, src/features/Settings/oauth-apps/features/AppDetailSkeleton.tsx, src/features/Settings/oauth-apps/features/AppListSkeleton.tsx",
+    "closes only through a barrel, the cheap fix:",
+    "  src/features/Settings/oauth-apps/features/AppDetailSkeleton.tsx imports src/components/Skeleton/index.ts: import src/components/Skeleton/Bar.tsx directly",
+    "  src/features/Settings/oauth-apps/features/AppListSkeleton.tsx imports src/components/Skeleton/index.ts: import src/components/Skeleton/Bar.tsx directly"
    ],
    "status": "new"
   },
@@ -186,7 +506,10 @@
     "src/features/Acceptance/Viewer/index.tsx imports src/features/Acceptance/Viewer/Conversation/CollaboratorConversationRail.tsx"
    ],
    "body": [
-    "in the cycle: src/features/Acceptance/Viewer/Conversation/CollaboratorConversationRail.tsx, src/features/Acceptance/Viewer/Conversation/CollaboratorTopicPanel.tsx, src/features/Acceptance/Viewer/index.tsx, src/features/Acceptance/index.ts, src/features/Conversation/ChatList/components/CompressedMemberRow.tsx, src/features/Conversation/ChatList/index.tsx, src/features/Conversation/Messages/Verify/index.tsx, and 2 more"
+    "in the cycle: src/features/Acceptance/Viewer/Conversation/CollaboratorConversationRail.tsx, src/features/Acceptance/Viewer/Conversation/CollaboratorTopicPanel.tsx, src/features/Acceptance/Viewer/index.tsx, src/features/Acceptance/index.ts, src/features/Conversation/ChatList/components/CompressedMemberRow.tsx, src/features/Conversation/ChatList/index.tsx, src/features/Conversation/Messages/Verify/index.tsx, and 2 more",
+    "closes only through a barrel, the cheap fix:",
+    "  src/features/Acceptance/Viewer/Conversation/CollaboratorTopicPanel.tsx imports src/features/Conversation/index.ts: import src/features/Conversation/ConversationProvider.tsx, src/features/Conversation/Messages/index.tsx directly",
+    "  src/features/Conversation/Messages/Verify/index.tsx imports src/features/Acceptance/index.ts: import src/features/Acceptance/Run/CheckerDock.tsx, src/features/Acceptance/Run/RunResult.tsx directly"
    ],
    "status": "new"
   },
@@ -530,7 +853,7 @@
     "upward import: apps/server/src/routers/lambda/agentAvailability.ts -> apps/server/src/services/agentAvailability/index.ts"
    ],
    "body": [
-    "layers, lowest first: packages/database/src/models ◀ apps/server/src/modules/Mecha/ModelParams ◀ apps/server/src/services/agentQuota ◀ apps/server/src/services/agentSignal/persistence ◀ apps/server/src/services/agentSignal/services/selfIteration/dispatch ◀ apps/server/src/services/dashboard ◀ apps/server/src/services/notification ◀ apps/server/src/services/search ◀ apps/server/src/utils ◀ packages/database/src/repositories/aiInfra ◀ packages/database/src/repositories/canvasFile ◀ packages/database/src/repositories/goal ◀ packages/database/src/repositories/knowledge ◀ packages/database/src/repositories/taskRunClaim ◀ src/libs/mcp ◀ src/store/user ◀ src/components/Error ◀ src/features/ClarificationQuestions ◀ src/features/Conversation/Markdown ◀ src/libs/analytics ◀ src/components/Analytics ◀ src/features/User/UserLoginOrSignup ◀ src/services/import ◀ src/services/onboardingMetrics ◀ src/store/agent/utils ◀ src/store/chat ◀ src/features/ChatInput/InputEditor/ReferArtboard ◀ src/features/Conversation/Messages/User/components/FileListViewer ◀ src/features/HeteroSessionImport ◀ src/hooks ◀ src/components/Cell ◀ src/components/CodeEditorPane ◀ src/components/FormInput ◀ src/components/KeyValueEditor ◀ src/components/StreamingMarkdown ◀ src/components/TextArea ◀ src/features/ShareModal/SharePdf ◀ src/features/SocialShare ◀ src/features/SuggestQuestions ◀ src/services ◀ src/features/AgentDeleteConfirm ◀ src/styles ◀ src/components ◀ src/components/CopyableLabel ◀ src/components/Descriptions ◀ src/components/DiscreteSlider ◀ src/components/DotsLoading ◀ src/components/Editor ◀ src/components/GeneratingBorder ◀ src/components/ImageItem ◀ src/components/InlineTable ◀ src/components/ListSkeleton ◀ src/components/LiteTable ◀ src/components/ModelSelect ◀ src/components/Notification ◀ src/components/RatingOverview ◀ src/components/SettingCard ◀ src/components/TailMarquee ◀ src/components/server ◀ src/features/Conversation/Markdown/plugins/ScmEvent ◀ src/features/Conversation/Messages/AssistantGroup/Tool/Detail/Arguments ◀ src/features/Conversation/components/Thinking ◀ src/features/Home/components ◀ src/features/Home/components/GroupBlock ◀ src/features/Home/components/RailCard ◀ src/business/client/hooks ◀ src/features/AgentTasks/AgentTaskDetail/scheduler ◀ src/features/CreateVisibilityField ◀ src/features/EditLock ◀ src/features/Projects/ProjectCreator ◀ src/features/TopicCreatorAvatar ◀ src/libs/replica ◀ src/libs/swr ◀ src/components/AsyncError ◀ src/components/AsyncBoundary ◀ src/features/AgentTransferMigration ◀ src/features/Work/ShareVisitorDocumentModal ◀ src/store/agent/slices/knowledge ◀ src/store/agentSignal ◀ src/store/aiInfra/slices/aiModel ◀ src/store/changelog ◀ src/components/ChangelogModal ◀ src/store/device/gitReview ◀ src/store/device/gitStatus ◀ src/store/expertise ◀ src/store/integration ◀ src/store/localFilePreview ◀ src/store/messenger ◀ src/store/projectFile ◀ src/store/projectWorkingDirectory ◀ src/store/sandbox ◀ src/store/searchChannel ◀ src/store/task/slices/list ◀ src/store/tool/slices/agentDocumentSkills ◀ src/store/tool/slices/agentSkills ◀ src/store/tool/slices/projectSkills ◀ src/store/user/slices/auth ◀ src/features/GroupAvatar ◀ src/features/AgentGroupAvatar ◀ src/store/work ◀ src/features/CanvasStorage ◀ src/utils ◀ apps/server/src/services/changelog ◀ apps/server/src/services/workspacePermission ◀ apps/server/src/services/resourcePermission ◀ apps/server/src/services/knowledgeBaseAccess ◀ apps/server/src/services/documentAccess ◀ src/components/CollapsibleContent ◀ src/features/EntityLink ◀ src/features/Integrations/Linear ◀ src/features/MCPPluginDetail/Schema ◀ src/features/Messenger ◀ src/features/Onboarding/steps/AgentPickerStep ◀ src/features/ResourceManager/components/Header/hooks ◀ src/store/agentDocument ◀ src/store/dashboard ◀ src/store/documentComment ◀ src/store/resourcePermission ◀ src/store/tool/slices/composioStore ◀ src/store/tool/slices/lobehubSkillStore ◀ src/features/Workspace ◀ src/features/Portal/components/PortalMoreMenu ◀ src/features/Settings/provider ◀ src/store/agent ◀ src/store/global ◀ src/components/EmojiPicker ◀ src/features/DesktopLayoutContainer ◀ src/components/Skeleton/NavPanel ◀ src/features/Home/CustomizeModal ◀ src/features/NavPanel/hooks ◀ src/features/WideScreenContainer ◀ src/store/discover/slices/market ◀ src/store/page/slices/list ◀ packages/trpc/src/lambda ◀ packages/trpc/src/middleware ◀ packages/business-server/src/trpc-middlewares ◀ src/store/agent/selectors ◀ src/features/AgentBreadcrumb ◀ src/features/AgentChannel ◀ src/features/AgentNotFound ◀ src/features/AgentRoute ◀ src/features/HomeLayout ◀ src/helpers/parserPlaceholder ◀ src/routes/(main)/home/_layout ◀ src/store/home ◀ src/features/AddAgentMemberModal ◀ src/features/Conversation/MessageForward/TopicForwardModal ◀ src/features/DataImporter ◀ src/store/serverConfig ◀ src/features/Artboard ◀ src/features/Dashboard/hooks ◀ src/features/Setting ◀ src/libs/bootMetrics ◀ src/store/channel ◀ src/store/mcpApp ◀ src/store/project ◀ packages/trpc/src/lambda/middleware ◀ src/components/Skeleton ◀ src/features/AgentSetting ◀ src/features/Projects/Review ◀ src/features/RightPanel ◀ src/features/SharePopover ◀ src/features/Conversation/store ◀ src/features/Conversation/ChatItem/components ◀ src/features/Conversation/Messages/components/Extras ◀ src/features/Conversation/components/History ◀ src/helpers ◀ apps/server/src/modules/AgentRuntime/executors ◀ src/features/Conversation/Messages/EditedFilesCard ◀ src/store/tool/slices/builtin ◀ src/store/tool/slices/connector ◀ src/store/tool/slices/plugin ◀ src/store/tool/slices/customPlugin ◀ src/store/tool ◀ src/features/Connectors ◀ src/features/MCP/MCPInstallProgress/InstallError ◀ src/store/chat/utils ◀ src/features/Conversation/store/utils ◀ src/services/message ◀ src/features/ShareModal ◀ src/features/Conversation/components/ShareMessageModal ◀ src/features/TopicDoctorModal ◀ src/store/chat/slices/operation ◀ src/features/AgentAvatarActivity ◀ src/store/chat/slices/message/selectors ◀ src/features/Conversation/TodoProgress ◀ src/features/Conversation/WorkingSidebar/Canvas ◀ src/features/CanvasModal ◀ src/store/stats ◀ packages/database/src/models/message ◀ apps/server/src/services/agentSignal/sources/hydration ◀ packages/database/src/repositories/messageApproval ◀ packages/database/src/repositories/topicDoctor ◀ src/store/electron ◀ src/features/Artboard/data ◀ src/features/ChatInput/ControlBar/DraftGit ◀ src/features/Electron/system ◀ src/features/User ◀ src/business/client/features/User ◀ src/features/SettingsSwitch ◀ src/features/User/UserPanel ◀ src/hooks/useHotkeys ◀ src/features/Favorites ◀ src/spa/BootShell ◀ apps/server/src/services/file ◀ apps/server/src/services/aiChat ◀ src/features/NavPanel/components ◀ src/features/NavPanel/switcher ◀ src/features/WorkingDirectory ◀ src/store/device ◀ src/features/DeviceManager/DeviceHealth ◀ src/features/Electron/connection/AutoEnrollWorkspaceDevice ◀ src/features/TopicPullRequests ◀ src/features/AgentSidebar/Topic/utils ◀ packages/database/src/models/agent ◀ packages/database/src/models/project ◀ packages/database/src/models/task ◀ apps/server/src/services/taskGraph ◀ packages/database/src/models/work ◀ apps/server/src/services/artboard/publish ◀ apps/server/src/services/canvas ◀ packages/database/src/repositories/agentDeletion ◀ packages/database/src/repositories/agentGroup ◀ apps/server/src/services/resourceTransferRequest ◀ packages/database/src/repositories/agentTransfer ◀ packages/database/src/repositories/channel ◀ packages/database/src/repositories/projectCoordinator ◀ packages/database/src/repositories/projectEnvironment ◀ packages/database/src/repositories/project ◀ packages/database/src/repositories/projectDirectory ◀ packages/database/src/repositories/taskSubtree ◀ apps/server/src/modules/AgentRuntime ◀ apps/server/src/services/agentSignal/store/adapters/redis ◀ apps/server/src/services/agentSignal/runtime/backend ◀ apps/server/src/services/agentSignal/services/selfIteration/feedback ◀ apps/server/src/services/editLock ◀ apps/server/src/services/resourceEvents ◀ apps/server/src/services/scm/oauth ◀ apps/server/src/services/understanding ◀ apps/server/src/services/deviceGateway ◀ apps/server/src/services/worktreeCleanup ◀ src/features/ChatInput/hooks ◀ src/features/ChatInput/ActionBar/components ◀ src/features/AttachmentInput ◀ src/store/file ◀ src/components/DragUploadZone ◀ src/features/AgentIdentityModal ◀ src/features/EditingPopover ◀ src/features/FileViewer ◀ src/features/FileViewer/Renderer/PDF ◀ src/features/ChatInput/Desktop/ContextContainer/ContextItem ◀ apps/server/src/modules/KeyVaultsEncrypt ◀ apps/server/src/services/oauthDeviceFlow ◀ src/store/tool/selectors ◀ src/features/MCPApp ◀ src/features/PluginAvatar ◀ src/features/PluginDevModal ◀ src/features/Connectors/CustomConnectorModal ◀ src/features/PluginSettings ◀ src/features/PluginDetailModal ◀ src/features/SkillsList ◀ apps/server/src/services/conversationWake ◀ apps/server/src/services/bot/platforms ◀ apps/server/src/services/redis ◀ apps/server/src/services/agentIdentity/providers ◀ apps/server/src/services/skill ◀ src/store/document ◀ src/features/AgentTasks/shared ◀ src/features/ResourceManager/store ◀ src/features/NavHeader ◀ src/features/Portal/components ◀ src/features/SelfLearning/SurfaceGate ◀ src/features/Settings/skill ◀ src/store/aiInfra ◀ src/features/ChatInput ◀ src/features/Conversation/Messages/components/Extras/Usage ◀ src/features/Conversation/Messages/Assistant/Extra ◀ src/features/ModelSelect ◀ src/helpers/toolEngineering ◀ src/services/artworkGeneration ◀ src/store/chat/slices/topic ◀ src/store/chat/slices/agentRun/actions/lifecycle ◀ src/store/chat/slices/forward ◀ src/store/chat/slices/portal ◀ src/features/Portal ◀ src/store/goal ◀ src/features/AgentGoals/GoalClarification ◀ src/store/brief/slices/list ◀ src/features/DeviceManager ◀ src/features/ChatTerminal ◀ src/features/Acceptance/Report/TerminalEvidence ◀ src/features/ConnectAgent ◀ src/features/ExecutionTargetPicker ◀ src/features/PluginDevModal/MCPManifestForm ◀ src/features/MCP/MCPSettings ◀ src/features/ResourcePermission ◀ src/features/HeterogeneousAgent/ExecutionEnvironment ◀ src/features/HomeSidebar/Body/Agent/List/AgentGroupItem ◀ apps/server/src/modules/ModelRuntime ◀ apps/server/src/services/tts ◀ apps/server/src/services/document ◀ apps/server/src/services/fileParse ◀ apps/server/src/modules/ContentChunk ◀ apps/server/src/services/chunk ◀ apps/server/src/services/notebook ◀ apps/server/src/services/task ◀ apps/server/src/services/artboard ◀ src/features/Conversation ◀ src/features/ChatMiniMap ◀ packages/business-server/src/lambda-routers ◀ apps/server/src/services ◀ src/features/NavPanel ◀ src/features/HomeSidebar ◀ src/routes/(main)/group/_layout/Sidebar ◀ apps/server/src/services/aiAgent ◀ apps/server/src/services/goal/supervisor ◀ src/store/task ◀ src/features/AgentTasks/hooks ◀ apps/server/src/services/sandbox ◀ apps/server/src/services/agentDocuments ◀ apps/server/src/services/pageCollab ◀ apps/server/src/services/agentDocumentVfs ◀ apps/server/src/services/skillManagement ◀ apps/server/src/services/agentDocumentVfs/mounts/skills/providers ◀ apps/server/src/services/userSkill ◀ apps/server/src/services/webBrowsing ◀ packages/database/src/server ◀ apps/server/src/services/agentRuntime/hooks ◀ apps/server/src/services/generation ◀ apps/server/src/routers/lambda/video ◀ apps/server/src/services/llmGenerationTracing ◀ packages/app-config/src ◀ packages/database/src/core ◀ packages/trpc/src/async ◀ src/libs/composio ◀ apps/server/src/services/composio ◀ src/features/Acceptance/Viewer/Evidence ◀ src/features/Acceptance/Report ◀ src/features/EditorCanvas ◀ src/features/PageEditor/store ◀ apps/server/src/globalConfig ◀ apps/server/src/modules/AgentRuntime/llmRelay ◀ apps/server/src/services/agent ◀ apps/server/src/services/agentGroup ◀ apps/server/src/services/aiGeneration ◀ apps/server/src/services/followUpAction ◀ apps/server/src/services/knowledgeBase ◀ apps/server/src/services/memory/userMemory ◀ apps/server/src/services/memory/userMemory/extract ◀ apps/server/src/services/onboarding ◀ apps/server/src/services/systemAgent ◀ apps/server/src/services/verify ◀ apps/server/src/services/expertise ◀ apps/server/src/workflows/expertiseHistory ◀ apps/server/src/workflows/expertiseRejection ◀ apps/server/src/services/goal ◀ apps/server/src/routers/lambda/_helpers ◀ apps/server/src/services/gateway ◀ src/services/document ◀ src/services/resource ◀ src/store/file/slices/resource ◀ src/store/file/slices/document ◀ src/store/home/slices/recent ◀ src/store/tool/slices/builtin/executors ◀ src/features/Conversation/hooks ◀ src/features/Conversation/MessageForward ◀ src/features/Conversation/Messages ◀ src/features/Conversation/Messages/components/FileChunks ◀ src/features/Conversation/Messages/components/MessageActionBar ◀ src/features/Conversation/components/Reaction ◀ src/features/Conversation/Messages/Assistant/Actions ◀ src/features/Conversation/Messages/AssistantGroup/Actions ◀ src/store/utils ◀ src/features/TaskLabels ◀ src/store/agentGroup ◀ src/features/GroupNotFound ◀ src/store/agentQuota ◀ src/features/AgentQuotaCalendar ◀ src/features/SubscriptionAccounts ◀ src/features/Settings/subscription-accounts ◀ src/store/brief ◀ src/store/discover ◀ src/components/MarketSkillIcon ◀ src/features/AgentSkillDetail ◀ src/features/CommunitySkillDetail ◀ src/layout/AuthProvider/MarketAuth ◀ src/features/SkillStore ◀ src/store/eval ◀ src/store/followUpAction ◀ src/features/Conversation/FollowUp ◀ src/features/Conversation/ChatItem ◀ src/store/image ◀ src/store/library ◀ src/features/Projects/KnowledgeBases ◀ src/store/mention ◀ src/store/notebook ◀ src/store/oauthApp ◀ src/features/Settings/oauth-apps/features ◀ src/store/session ◀ src/components/ChatGroupWizard ◀ src/store/topicComment ◀ src/features/TopicComment ◀ src/store/tree ◀ src/store/userMemory ◀ src/services/chat/mecha ◀ src/features/ModelSwitchPanel/components/ControlsForm ◀ src/store/video ◀ src/features/Conversation/Messages/components ◀ src/features/CollectionModal ◀ src/features/Conversation/Messages/User/Actions ◀ src/features/Conversation/Messages/Contexts ◀ src/features/Conversation/Messages/User ◀ src/features/RouteMeta ◀ apps/server/src/services/mcp ◀ src/features/DailyBrief ◀ src/features/Dashboard/utils ◀ src/features/Dashboard/WidgetCard ◀ src/features/Dashboard/WidgetCard/views ◀ src/store/document/slices/editor ◀ apps/server/src/services/channel ◀ apps/server/src/services/agentRuntime ◀ apps/server/src/services/agentRunBoard ◀ src/components/Skeleton/Conversation ◀ src/features/Conversation/components ◀ src/features/Conversation/ChatList ◀ src/features/AgentTasks/features ◀ src/store/verify ◀ src/features/Acceptance/Viewer ◀ apps/server/src/services/agentSignal ◀ apps/server/src/services/aiAgent/shareGate ◀ apps/server/src/services/agentShare ◀ apps/server/src/services/aiAgent/evalGate ◀ apps/server/src/services/channel/agentAccess ◀ src/features/ChatInput/store ◀ src/features/ChatInput/ActionBar/Token ◀ src/features/ChatInput/ActionBar/Upload ◀ src/features/ChatInput/InputEditor ◀ src/features/ChatInput/InputEditor/ActionTag ◀ src/features/ChatInput/InputEditor/ImageRefTag ◀ src/features/ChatInput/InputEditor/ReferTopic ◀ src/features/ChatInput/InputEditor/ReferDocument ◀ src/features/ChatInput/VoiceMessage ◀ src/features/Conversation/SplitDropZone ◀ src/features/EditorModal ◀ src/features/Marketplace ◀ src/routes/(main)/community/features ◀ src/features/MCPPluginDetail/Deployment ◀ src/routes/(main)/community/(list)/features ◀ src/routes/(main)/community/(list)/features/SortButton ◀ src/routes/(main)/community/components ◀ src/routes/(main)/community/(detail)/features ◀ src/features/Work ◀ src/features/Conversation/Messages/MessageWorks ◀ apps/server/src/services/connector ◀ apps/server/src/services/inboundWebhook/kinds/mcpEvents ◀ apps/server/src/services/widget ◀ src/features/ChatInput/ControlBar ◀ src/features/AgentSidebar/Topic ◀ src/features/SettingsSearch ◀ src/features/Settings/hooks ◀ src/features/Settings/notification ◀ src/store/page ◀ src/store/document/slices/document ◀ src/features/PageEditor ◀ apps/server/src/services/agentSignal/procedure ◀ apps/server/src/services/agentSignal/services/selfIteration/reflection ◀ apps/server/src/services/agentSignal/services/selfIteration/review ◀ apps/server/src/services/agentSignal/policies/reviewNightly ◀ apps/server/src/workflows/agentSignal ◀ apps/server/src/services/agentIdentity/wake ◀ apps/server/src/services/bot/wake ◀ apps/server/src/services/bot/AgentBridgeService ◀ apps/server/src/services/market ◀ apps/server/src/services/connectorData ◀ apps/server/src/services/discover ◀ apps/server/src/services/taskTemplate ◀ apps/server/src/services/toolExecution ◀ src/components/Skeleton/Settings/tabs ◀ src/features/ServiceModel ◀ src/features/Settings/common/features/Appearance ◀ src/features/Settings/common/features/Common ◀ src/features/Settings/creds/features ◀ src/features/EnvironmentsAndCreds ◀ src/features/Settings/image/features ◀ src/features/WorkspaceSetting/Labels ◀ src/features/TaskLabels/Settings ◀ src/features/Settings/labels ◀ src/features/Acceptance ◀ src/features/AgentGoals/CreateGoalModal ◀ src/features/Artboard/Finalize ◀ src/features/AgentGoals ◀ src/features/Conversation/ChatInput/LinkedGoalTray ◀ src/features/Settings/skill/features ◀ src/features/Integrations ◀ src/features/Projects/CreateFromGithub ◀ src/features/EnvironmentManager ◀ src/features/Projects/LinearSync ◀ src/features/Settings/environments ◀ src/features/Projects/WorkingDirectories ◀ src/features/Projects/Members ◀ src/features/AgentGoals/ProcessControl ◀ src/features/AgentGoals/Experiments ◀ src/features/AgentGoals/GoalDecision ◀ src/features/Conversation/Messages/GoalTaskCard ◀ src/features/Portal/GoalMetric ◀ apps/server/src/services/scm ◀ src/business/client ◀ src/features/AuthShell ◀ src/features/ChatInput/Dictation ◀ src/features/ChatInput/ActionBar ◀ src/features/Recommendations ◀ src/features/Conversation/WorkingSidebar/Overview ◀ src/features/AgentSidebar/Topic/TopicListContent/ThreadList ◀ src/features/Conversation/WorkingSidebar/GoalSection ◀ src/features/Conversation/WorkingSidebar/ProgressSection ◀ src/features/Portal/Thread ◀ src/features/MemberProfileCard ◀ src/features/AgentProfileCard ◀ apps/server/src/services/agentRuntime/CompletionLifecycle ◀ apps/server/src/services/agentIdentity ◀ apps/server/src/services/aiAgent/pipeline ◀ apps/server/src/services/aiAgent/steerQueue ◀ apps/server/src/services/inboundWebhook ◀ apps/server/src/services/trash ◀ apps/server/src/services/message ◀ apps/server/src/workflows/inboundWebhook ◀ apps/server/src/services/linear ◀ src/features/Channels ◀ src/store/chat/slices/agentRun/actions/dispatch ◀ src/store/chat/slices/agentRun/actions/entries ◀ src/features/Projects/Layout ◀ src/features/ResourceManager/hooks ◀ src/features/ResourceManager/components/Explorer ◀ src/features/Settings/features ◀ src/features/Settings/about ◀ src/features/Settings/advanced ◀ src/features/Settings/apikey ◀ src/features/Settings/appearance ◀ src/features/Settings/conversation ◀ src/features/Settings/creds ◀ src/features/Settings/hotkey ◀ src/features/Settings/labs ◀ src/features/Settings/profile ◀ src/features/Settings/proxy ◀ src/features/Settings/service-model ◀ src/features/Settings/stats ◀ src/features/Settings/storage ◀ src/features/Settings/system-tools ◀ src/features/Settings/trash ◀ src/features/ToolSetting ◀ src/features/Settings/tools ◀ src/services/llmRelay ◀ src/services/chat ◀ src/features/AgentSetting/store ◀ src/features/AgentSetting/AgentGraphRuntime ◀ src/features/AgentSettingsPage ◀ src/store/chat/agents/transports ◀ src/store/chat/slices/agentRun/actions/transports/client ◀ src/features/Conversation/Messages/AssistantGroup/Tool/Detail/Intervention ◀ src/store/chat/slices/agentRun/actions/transports/gateway ◀ src/features/PageEditor/collab ◀ src/store/chat/slices/agentRun/actions/transports/gateway/gatewayEventHandler ◀ src/store/chat/slices/agentRun/actions/transports/hetero ◀ src/store/chat/slices/agentRun/actions/entries/conversationLifecycle ◀ apps/server/src/routers/async ◀ apps/server/src/routers/lambda/image ◀ apps/server/src/routers/lambda/music ◀ apps/server/src/services/dataExport ◀ apps/server/src/services/agentSignal/services/selfIteration/tools ◀ apps/server/src/services/agentSignal/policies/analyzeIntent/actions ◀ apps/server/src/services/bot ◀ apps/server/src/services/taskResultBridge ◀ apps/server/src/services/taskLifecycle ◀ src/features/AgentProfileTabs ◀ src/features/AgentMail ◀ src/features/Artboard/Verify ◀ src/features/Conversation/ChatList/utils ◀ src/features/AgentSidebar/Topic/hooks/topicHoverPrefetch ◀ src/features/Conversation/store/slices/data ◀ src/features/Conversation/InterventionBar ◀ src/features/Conversation/ChatInput ◀ src/features/AgentTasks/AgentTaskDetail/TopicChatDrawer ◀ src/features/Dashboard ◀ src/features/MCP/MCPInstallProgress ◀ src/features/HomeInbox ◀ src/features/Home ◀ src/routes/(main)/home ◀ src/features/HomeSidebar/Body/Agent/List ◀ src/features/Home/AgentSelect ◀ src/features/AgentSidebar/Header/Agent ◀ src/features/ShareVisitorTopics ◀ src/features/AgentSidebar ◀ src/routes/(main)/agent/_layout ◀ src/features/HomeSidebar/hooks ◀ src/features/AgentVisibility ◀ src/features/HomeSidebar/Body/Agent ◀ src/features/HomeSidebar/Body/Agent/List/AgentItem ◀ src/features/PageEditor/Copilot/AgentSelector ◀ src/features/AgentTopicManager/MoveTopicsModal ◀ src/features/PrivateAgentLinkNotice ◀ src/features/PageEditor/Copilot/TopicSelector ◀ src/features/PageEditor/RightPanel ◀ src/features/PageEditor/Copilot ◀ src/features/AgentTaskManager ◀ src/features/PageEditor/History ◀ src/features/AgentTasks ◀ src/features/ResourceManager/components/Explorer/hooks ◀ src/features/ResourceManager/components/Explorer/ListView ◀ src/features/ResourceManager/components/Explorer/ToolBar ◀ src/features/ResourceManager/components/Explorer/MasonryView ◀ apps/server/src/services/acceptanceReview ◀ apps/server/src/services/projectReview ◀ apps/server/src/services/taskRunner ◀ apps/server/src/services/brief ◀ apps/server/src/services/agentSignal/services/briefs ◀ apps/server/src/services/taskRecommendation ◀ apps/server/src/services/verify/acceptanceService ◀ apps/server/src/routers/lambda/task ◀ src/libs/oidc-provider ◀ apps/server/src/services/heterogeneousAgent ◀ apps/server/src/services/workRegistration ◀ apps/server/src/services/bot/platforms/wechat ◀ apps/server/src/services/onboardingProgress ◀ apps/server/src/workflows/onboardingTaskRecommendation ◀ src/features/Acceptance/Viewer/Evidence/Video ◀ src/features/Artboard/Comments ◀ src/features/Artboard/Viewport ◀ src/features/Conversation/Error ◀ src/features/Conversation/store/slices/generation ◀ src/features/LocalFile ◀ src/features/Conversation/Markdown/plugins/LocalFileLink ◀ src/features/ChatInput/InputEditor/LocalFileTag ◀ src/features/Conversation/Messages/User/components ◀ src/features/Portal/TopicComments ◀ src/features/PageEditor/DocumentComments ◀ src/features/PageEditor/Header ◀ src/features/Projects ◀ src/features/SkillStore/SkillDetail ◀ src/features/SkillStore/SkillList/LobeHub ◀ src/features/WorkspaceSetting ◀ apps/server/src/routers/lambda ◀ apps/server/src/services/agentAvailability ◀ apps/server/src/services/agentEvalConnector ◀ apps/server/src/services/agentRuntime/AgentRuntimeService ◀ apps/server/src/services/agentEvalRun ◀ apps/server/src/services/agentEvalMemory ◀ apps/server/src/services/agentSignal/policies ◀ apps/server/src/services/agentSignal/processors ◀ apps/server/src/services/bot/platforms/slack ◀ apps/server/src/services/messenger/oauth ◀ apps/server/src/services/messenger/installations ◀ apps/server/src/services/messenger/push ◀ apps/server/src/services/understanding/service ◀ apps/server/src/workflows/onboardingUnderstanding ◀ src/components/Skeleton/Settings ◀ src/features/Messenger/IntegrationDetail ◀ src/features/Acceptance/Viewer/Comments ◀ src/features/Acceptance/Viewer/Review ◀ src/features/Acceptance/Viewer/Plan ◀ src/features/AgentGoals/ProcessControl/Graph ◀ src/features/Acceptance/Viewer/Flow ◀ src/features/AgentGoals/ProcessControl/BatchGate ◀ src/features/Artboard/Canvas ◀ src/features/AgentHome ◀ src/features/Electron/connection ◀ src/features/DesktopOnboarding/steps ◀ src/features/Electron/titlebar ◀ src/features/Onboarding ◀ src/features/RecommendTaskTemplates ◀ src/features/SkillStore/SkillImportModal ◀ src/routes/(popup)/_layout ◀ src/features/ResourceHome ◀ src/features/PageExplorer ◀ src/features/DocumentModal ◀ src/features/WorkGallery ◀ src/routes/(main)/agent/features ◀ src/routes/(main)/agent/features/Conversation ◀ src/features/FloatingChatPanel ◀ src/routes/(popup)/agent/[aid] ◀ src/routes/(popup)/agent/[aid]/[tid] ◀ apps/server/src/modules/Mecha/ContextEngineering/providers ◀ apps/server/src/services/bot/platforms/discord ◀ apps/server/src/services/bot/platforms/telegram ◀ apps/server/src/services/messenger ◀ apps/server/src/services/toolExecution/serverRuntimes/message ◀ src/features/Acceptance/Viewer/Conversation ◀ src/features/Acceptance/Viewer/History ◀ src/features/Acceptance/Viewer/Checks ◀ src/features/AgentProfileArtwork ◀ src/features/ArtworkStudio ◀ src/features/AgentArtworkStudio ◀ src/features/AgentSidebar/Topic/hooks ◀ src/features/AgentSidebar/Topic/List/Item ◀ src/features/AgentTopicManager ◀ src/features/Dashboard/WidgetDetail ◀ src/features/Dashboard/WidgetPreview ◀ src/features/DevFeatureFlagPanel ◀ src/features/DevDock ◀ src/features/Conversation/ChatList/components/AutoScroll ◀ src/features/Conversation/ChatList/hooks ◀ src/routes/(main)/group/features/Conversation ◀ src/routes/(popup)/group/[gid]/[tid] ◀ src/features/Electron/shell ◀ src/features/Electron/TabHost ◀ src/features/DevDock/widgets ◀ src/features/BackgroundActivity/ProcessExplorer ◀ src/features/Electron/navigation ◀ src/routes/(main)/group/_layout ◀ src/routes/(popup)/processes ◀ src/features/HomeSidebar/Body ◀ src/features/Home/Recents ◀ src/features/MCP ◀ src/features/MCPPluginDetail ◀ src/features/ResourceManager ◀ src/features/MobileShell ◀ src/features/Pages ◀ src/routes/(main)/group/features ◀ src/spa/initialize ◀ apps/server/src/routers/lambda/_schema ◀ apps/server/src/routers/lambda/sandboxStorage ◀ apps/server/src/services/agentSignal/policies/analyzeIntent ◀ apps/server/src/services/agentSignal/services ◀ src/features/AgentDocumentPage ◀ src/features/AgentViewAll ◀ src/spa/router ◀ src/features/Artboard/Board ◀ src/features/Artboard/Gallery ◀ src/features/Conversation/Messages/AgentCouncil/components ◀ src/features/Conversation/Messages/AssistantGroup/components ◀ src/features/Conversation/Messages/Assistant/components ◀ src/features/Home/InputArea ◀ src/features/Home/NewModelShortcuts ◀ src/features/Marketplace/Agents ◀ src/features/Marketplace/Catalog ◀ src/features/Electron/titlebar/TabBar ◀ src/features/Electron/titlebar/TabBar/hooks ◀ apps/server/src/services/bot/platforms/feishu ◀ apps/server/src/services/project ◀ apps/server/src/services/toolExecution/serverRuntimes ◀ apps/server/src/modules/AgentRuntime/adapters ◀ src/features/Conversation/AgentWelcome ◀ src/features/Acceptance/Viewer/Header ◀ apps/server/src/services/agentSignal/scenarios ◀ apps/server/src/services/bot/BotMessageRouter ◀ src/features/ResourceManager/utils ◀ src/features/HomeSidebar/Body/Agent/AllAgentsDrawer ◀ src/features/Portal/Document ◀ src/features/SkillViewer ◀ src/features/AgentGoals/ProcessControl/BatchPlan ◀ src/features/Acceptance/Viewer/Gate ◀ src/features/Conversation/Messages/CompressedGroup ◀ src/features/Automations ◀ src/features/AgentWebhook ◀ src/features/Webhooks ◀ src/features/Settings/webhooks ◀ src/features/Settings/oauth-apps ◀ src/features/Settings/memory ◀ src/features/Settings/devices ◀ src/features/Settings/automations ◀ src/features/Projects/Workspace ◀ apps/server/src/routers/lambda/aiAgent ◀ apps/server/src/services/agentSignal/services/selfIteration/completion ◀ src/features/DeviceManager/DeviceActivity ◀ src/features/Conversation/WorkingSidebar/PullRequest ◀ src/features/BackgroundActivity ◀ src/features/AgentSidebar/Topic/TopicListContent/FlatMode ◀ src/features/AgentSidebar/Topic/TopicListContent/ByTimeMode ◀ src/features/AgentSidebar/Topic/TopicListContent/ByStatusMode ◀ src/features/AgentSidebar/Topic/TopicListContent/ByProjectMode ◀ src/features/AgentSidebar/Topic/TopicListContent/ByDeviceMode ◀ src/features/AgentSidebar/Topic/TopicListContent/ByAgentMode ◀ src/routes/(main)/community/(list)/mcp/features/List ◀ src/features/MCPPluginDetail/Score ◀ src/features/MCPPluginDetail/Overview ◀ src/features/MCP/MCPDetail ◀ src/features/Conversation/Messages/AssistantGroup ◀ src/features/Artboard/Conversation ◀ src/features/Conversation/WorkingSidebar ◀ src/features/AgentSkillModal ◀ src/features/Conversation/ChatItem/components/MessageContent ◀ apps/server/src/routers/tools/_helpers ◀ apps/server/src/routers/lambda/acceptance ◀ apps/server/src/services/widget/sandbox ◀ apps/server/src/services/taskReview ◀ src/store/tool/slices/mcpStore ◀ src/components/FeedbackModal ◀ src/features/Billboard ◀ src/features/HomeSidebar/Footer ◀ src/store/video/slices/generationTopic ◀ src/store/image/slices/generationTopic ◀ src/layout/GlobalProvider ◀ src/features/AgentTasks/CreateTaskModal ◀ src/features/CommandMenu ◀ src/features/Apps ◀ src/features/AgentTasks/AgentTaskList/selection ◀ src/features/AgentTasks/ScheduledTaskTable ◀ src/features/AgentTasks/AgentTaskList ◀ src/store/agent/slices/artwork ◀ src/spa ◀ src/layout/SPAGlobalProvider ◀ src/store/video/slices/generationConfig ◀ src/store/toolResultPayload ◀ src/store/music"
+    "layers, lowest first: packages/database/src/models ◀ apps/server/src/modules/Mecha/ModelParams ◀ apps/server/src/services/agentQuota ◀ apps/server/src/services/agentSignal/persistence ◀ apps/server/src/services/agentSignal/services/selfIteration/dispatch ◀ apps/server/src/services/dashboard ◀ apps/server/src/services/notification ◀ apps/server/src/services/search ◀ apps/server/src/utils ◀ packages/database/src/repositories/aiInfra ◀ packages/database/src/repositories/canvasFile ◀ packages/database/src/repositories/goal ◀ packages/database/src/repositories/knowledge ◀ packages/database/src/repositories/taskRunClaim ◀ src/libs/mcp ◀ src/store/user ◀ src/components/Error ◀ src/features/ClarificationQuestions ◀ src/features/Conversation/Markdown ◀ src/libs/analytics ◀ src/components/Analytics ◀ src/features/User/UserLoginOrSignup ◀ src/services/import ◀ src/services/onboardingMetrics ◀ src/store/agent/utils ◀ src/store/chat ◀ src/features/ChatInput/InputEditor/ReferArtboard ◀ src/features/Conversation/Messages/User/components/FileListViewer ◀ src/features/HeteroSessionImport ◀ src/hooks ◀ src/components/Cell ◀ src/components/CodeEditorPane ◀ src/components/FormInput ◀ src/components/KeyValueEditor ◀ src/components/StreamingMarkdown ◀ src/components/TextArea ◀ src/features/ShareModal/SharePdf ◀ src/features/SocialShare ◀ src/features/SuggestQuestions ◀ src/services ◀ src/features/AgentDeleteConfirm ◀ src/styles ◀ src/components ◀ src/components/CopyableLabel ◀ src/components/Descriptions ◀ src/components/DiscreteSlider ◀ src/components/DotsLoading ◀ src/components/Editor ◀ src/components/GeneratingBorder ◀ src/components/ImageItem ◀ src/components/InlineTable ◀ src/components/ListSkeleton ◀ src/components/LiteTable ◀ src/components/ModelSelect ◀ src/components/Notification ◀ src/components/RatingOverview ◀ src/components/SettingCard ◀ src/components/TailMarquee ◀ src/components/server ◀ src/features/Conversation/Markdown/plugins/ScmEvent ◀ src/features/Conversation/Messages/AssistantGroup/Tool/Detail/Arguments ◀ src/features/Conversation/components/Thinking ◀ src/features/Home/components ◀ src/features/Home/components/GroupBlock ◀ src/features/Home/components/RailCard ◀ src/business/client/hooks ◀ src/features/AgentTasks/AgentTaskDetail/scheduler ◀ src/features/CreateVisibilityField ◀ src/features/EditLock ◀ src/features/Projects/ProjectCreator ◀ src/features/TopicCreatorAvatar ◀ src/libs/replica ◀ src/libs/swr ◀ src/components/AsyncError ◀ src/components/AsyncBoundary ◀ src/features/AgentTransferMigration ◀ src/features/Work/ShareVisitorDocumentModal ◀ src/store/agent/slices/knowledge ◀ src/store/agentSignal ◀ src/store/aiInfra/slices/aiModel ◀ src/store/changelog ◀ src/components/ChangelogModal ◀ src/store/device/gitReview ◀ src/store/device/gitStatus ◀ src/store/expertise ◀ src/store/integration ◀ src/store/localFilePreview ◀ src/store/messenger ◀ src/store/projectFile ◀ src/store/projectWorkingDirectory ◀ src/store/sandbox ◀ src/store/searchChannel ◀ src/store/task/slices/list ◀ src/store/tool/slices/agentDocumentSkills ◀ src/store/tool/slices/agentSkills ◀ src/store/tool/slices/projectSkills ◀ src/store/user/slices/auth ◀ src/features/GroupAvatar ◀ src/features/AgentGroupAvatar ◀ src/store/work ◀ src/features/CanvasStorage ◀ src/utils ◀ apps/server/src/services/changelog ◀ apps/server/src/services/workspacePermission ◀ apps/server/src/services/resourcePermission ◀ apps/server/src/services/knowledgeBaseAccess ◀ apps/server/src/services/documentAccess ◀ src/components/CollapsibleContent ◀ src/features/EntityLink ◀ src/features/Integrations/Linear ◀ src/features/MCPPluginDetail/Schema ◀ src/features/Messenger ◀ src/features/Onboarding/steps/AgentPickerStep ◀ src/features/ResourceManager/components/Header/hooks ◀ src/store/agentDocument ◀ src/store/dashboard ◀ src/store/documentComment ◀ src/store/resourcePermission ◀ src/store/tool/slices/composioStore ◀ src/store/tool/slices/lobehubSkillStore ◀ src/features/Workspace ◀ src/features/Portal/components/PortalMoreMenu ◀ src/features/Settings/provider ◀ src/store/agent ◀ src/store/global ◀ src/components/EmojiPicker ◀ src/features/DesktopLayoutContainer ◀ src/components/Skeleton/NavPanel ◀ src/features/Home/CustomizeModal ◀ src/features/NavPanel/hooks ◀ src/features/WideScreenContainer ◀ src/store/discover/slices/market ◀ src/store/page/slices/list ◀ packages/trpc/src/lambda ◀ packages/trpc/src/middleware ◀ packages/business-server/src/trpc-middlewares ◀ src/store/agent/selectors ◀ src/features/AgentBreadcrumb ◀ src/features/AgentChannel ◀ src/features/AgentNotFound ◀ src/features/AgentRoute ◀ src/features/HomeLayout ◀ src/helpers/parserPlaceholder ◀ src/routes/(main)/home/_layout ◀ src/store/home ◀ src/features/AddAgentMemberModal ◀ src/features/Conversation/MessageForward/TopicForwardModal ◀ src/features/DataImporter ◀ src/store/serverConfig ◀ src/features/Artboard ◀ src/features/Dashboard/hooks ◀ src/features/Setting ◀ src/libs/bootMetrics ◀ src/store/channel ◀ src/store/mcpApp ◀ src/store/project ◀ packages/trpc/src/lambda/middleware ◀ src/components/Skeleton ◀ src/features/AgentSetting ◀ src/features/Projects/Review ◀ src/features/RightPanel ◀ src/features/SharePopover ◀ src/features/Conversation/store ◀ src/features/Conversation/ChatItem/components ◀ src/features/Conversation/Messages/components/Extras ◀ src/features/Conversation/components/History ◀ src/helpers ◀ apps/server/src/modules/AgentRuntime/executors ◀ src/features/Conversation/Messages/EditedFilesCard ◀ src/store/tool/slices/builtin ◀ src/store/tool/slices/connector ◀ src/store/tool/slices/plugin ◀ src/store/tool/slices/customPlugin ◀ src/store/tool ◀ src/features/Connectors ◀ src/features/MCP/MCPInstallProgress/InstallError ◀ src/store/chat/utils ◀ src/features/Conversation/store/utils ◀ src/services/message ◀ src/features/ShareModal ◀ src/features/Conversation/components/ShareMessageModal ◀ src/features/TopicDoctorModal ◀ src/store/chat/slices/operation ◀ src/features/AgentAvatarActivity ◀ src/store/chat/slices/message/selectors ◀ src/features/Conversation/TodoProgress ◀ src/features/Conversation/WorkingSidebar/Canvas ◀ src/features/CanvasModal ◀ src/store/stats ◀ packages/database/src/models/message ◀ apps/server/src/services/agentSignal/sources/hydration ◀ packages/database/src/repositories/messageApproval ◀ packages/database/src/repositories/topicDoctor ◀ src/store/electron ◀ src/features/Artboard/data ◀ src/features/ChatInput/ControlBar/DraftGit ◀ src/features/Electron/system ◀ src/features/User ◀ src/business/client/features/User ◀ src/features/SettingsSwitch ◀ src/features/User/UserPanel ◀ src/hooks/useHotkeys ◀ src/features/Favorites ◀ src/spa/BootShell ◀ apps/server/src/services/file ◀ apps/server/src/services/aiChat ◀ src/features/NavPanel/components ◀ src/features/NavPanel/switcher ◀ src/features/WorkingDirectory ◀ src/store/device ◀ src/features/DeviceManager/DeviceHealth ◀ src/features/Electron/connection/AutoEnrollWorkspaceDevice ◀ src/features/TopicPullRequests ◀ src/features/AgentSidebar/Topic/utils ◀ packages/database/src/models/agent ◀ packages/database/src/models/project ◀ packages/database/src/models/task ◀ apps/server/src/services/taskGraph ◀ packages/database/src/models/work ◀ apps/server/src/services/artboard/publish ◀ apps/server/src/services/canvas ◀ packages/database/src/repositories/agentDeletion ◀ packages/database/src/repositories/agentGroup ◀ apps/server/src/services/resourceTransferRequest ◀ packages/database/src/repositories/agentTransfer ◀ packages/database/src/repositories/channel ◀ packages/database/src/repositories/projectCoordinator ◀ packages/database/src/repositories/projectEnvironment ◀ packages/database/src/repositories/project ◀ packages/database/src/repositories/projectDirectory ◀ packages/database/src/repositories/taskSubtree ◀ apps/server/src/modules/AgentRuntime ◀ apps/server/src/services/agentSignal/store/adapters/redis ◀ apps/server/src/services/agentSignal/runtime/backend ◀ apps/server/src/services/agentSignal/services/selfIteration/feedback ◀ apps/server/src/services/editLock ◀ apps/server/src/services/resourceEvents ◀ apps/server/src/services/scm/oauth ◀ apps/server/src/services/understanding ◀ apps/server/src/services/deviceGateway ◀ apps/server/src/services/worktreeCleanup ◀ src/features/ChatInput/hooks ◀ src/features/ChatInput/ActionBar/components ◀ src/features/AttachmentInput ◀ src/store/file ◀ src/components/DragUploadZone ◀ src/features/AgentIdentityModal ◀ src/features/EditingPopover ◀ src/features/FileViewer ◀ src/features/FileViewer/Renderer/PDF ◀ src/features/ChatInput/Desktop/ContextContainer/ContextItem ◀ apps/server/src/modules/KeyVaultsEncrypt ◀ apps/server/src/services/oauthDeviceFlow ◀ src/store/tool/selectors ◀ src/features/MCPApp ◀ src/features/PluginAvatar ◀ src/features/PluginDevModal ◀ src/features/Connectors/CustomConnectorModal ◀ src/features/PluginSettings ◀ src/features/PluginDetailModal ◀ src/features/SkillsList ◀ apps/server/src/services/conversationWake ◀ apps/server/src/services/bot/platforms ◀ apps/server/src/services/redis ◀ apps/server/src/services/agentIdentity/providers ◀ apps/server/src/services/skill ◀ src/store/document ◀ src/features/AgentTasks/shared ◀ src/features/ResourceManager/store ◀ src/features/NavHeader ◀ src/features/Portal/components ◀ src/features/SelfLearning/SurfaceGate ◀ src/features/Settings/skill ◀ src/store/aiInfra ◀ src/features/ChatInput ◀ src/features/Conversation/Messages/components/Extras/Usage ◀ src/features/Conversation/Messages/Assistant/Extra ◀ src/features/ModelSelect ◀ src/helpers/toolEngineering ◀ src/services/artworkGeneration ◀ src/store/chat/slices/topic ◀ src/store/chat/slices/agentRun/actions/lifecycle ◀ src/store/chat/slices/forward ◀ src/store/chat/slices/portal ◀ src/features/Portal ◀ src/store/goal ◀ src/features/AgentGoals/GoalClarification ◀ src/store/brief/slices/list ◀ src/features/DeviceManager ◀ src/features/ChatTerminal ◀ src/features/Acceptance/Report/TerminalEvidence ◀ src/features/ConnectAgent ◀ src/features/ExecutionTargetPicker ◀ src/features/PluginDevModal/MCPManifestForm ◀ src/features/MCP/MCPSettings ◀ src/features/ResourcePermission ◀ src/features/HeterogeneousAgent/ExecutionEnvironment ◀ src/features/HomeSidebar/Body/Agent/List/AgentGroupItem ◀ apps/server/src/modules/ModelRuntime ◀ apps/server/src/services/tts ◀ apps/server/src/services/document ◀ apps/server/src/services/fileParse ◀ apps/server/src/modules/ContentChunk ◀ apps/server/src/services/chunk ◀ apps/server/src/services/notebook ◀ apps/server/src/services/task ◀ apps/server/src/services/artboard ◀ src/features/Conversation ◀ src/features/ChatMiniMap ◀ packages/business-server/src/lambda-routers ◀ apps/server/src/services ◀ src/features/NavPanel ◀ src/features/HomeSidebar ◀ src/routes/(main)/group/_layout/Sidebar ◀ apps/server/src/services/aiAgent ◀ apps/server/src/services/goal/supervisor ◀ src/store/task ◀ src/features/AgentTasks/hooks ◀ apps/server/src/services/sandbox ◀ apps/server/src/services/agentDocuments ◀ apps/server/src/services/pageCollab ◀ apps/server/src/services/agentDocumentVfs ◀ apps/server/src/services/skillManagement ◀ apps/server/src/services/agentDocumentVfs/mounts/skills/providers ◀ apps/server/src/services/userSkill ◀ apps/server/src/services/webBrowsing ◀ packages/database/src/server ◀ apps/server/src/services/agentRuntime/hooks ◀ apps/server/src/services/generation ◀ apps/server/src/routers/lambda/video ◀ apps/server/src/services/llmGenerationTracing ◀ packages/app-config/src ◀ packages/database/src/core ◀ packages/trpc/src/async ◀ src/libs/composio ◀ apps/server/src/services/composio ◀ src/features/Acceptance/Viewer/Evidence ◀ src/features/Acceptance/Report ◀ src/features/EditorCanvas ◀ src/features/PageEditor/store ◀ apps/server/src/globalConfig ◀ apps/server/src/modules/AgentRuntime/llmRelay ◀ apps/server/src/services/agent ◀ apps/server/src/services/agentGroup ◀ apps/server/src/services/aiGeneration ◀ apps/server/src/services/followUpAction ◀ apps/server/src/services/knowledgeBase ◀ apps/server/src/services/memory/userMemory ◀ apps/server/src/services/memory/userMemory/extract ◀ apps/server/src/services/onboarding ◀ apps/server/src/services/systemAgent ◀ apps/server/src/services/verify ◀ apps/server/src/services/expertise ◀ apps/server/src/workflows/expertiseHistory ◀ apps/server/src/workflows/expertiseRejection ◀ apps/server/src/services/goal ◀ apps/server/src/routers/lambda/_helpers ◀ apps/server/src/services/gateway ◀ src/services/document ◀ src/services/resource ◀ src/store/file/slices/resource ◀ src/store/file/slices/document ◀ src/store/home/slices/recent ◀ src/store/tool/slices/builtin/executors ◀ src/features/Conversation/hooks ◀ src/features/Conversation/MessageForward ◀ src/features/Conversation/Messages ◀ src/features/Conversation/Messages/components/FileChunks ◀ src/features/Conversation/Messages/components/MessageActionBar ◀ src/features/Conversation/components/Reaction ◀ src/features/Conversation/Messages/Assistant/Actions ◀ src/features/Conversation/Messages/AssistantGroup/Actions ◀ src/store/utils ◀ src/features/TaskLabels ◀ src/store/agentGroup ◀ src/features/GroupNotFound ◀ src/store/agentQuota ◀ src/features/AgentQuotaCalendar ◀ src/features/SubscriptionAccounts ◀ src/features/Settings/subscription-accounts ◀ src/store/brief ◀ src/store/discover ◀ src/components/MarketSkillIcon ◀ src/features/AgentSkillDetail ◀ src/features/CommunitySkillDetail ◀ src/layout/AuthProvider/MarketAuth ◀ src/features/SkillStore ◀ src/store/eval ◀ src/store/followUpAction ◀ src/features/Conversation/FollowUp ◀ src/features/Conversation/ChatItem ◀ src/store/image ◀ src/store/library ◀ src/features/Projects/KnowledgeBases ◀ src/store/mention ◀ src/store/notebook ◀ src/store/oauthApp ◀ src/features/Settings/oauth-apps/features ◀ src/store/session ◀ src/components/ChatGroupWizard ◀ src/store/topicComment ◀ src/features/TopicComment ◀ src/store/tree ◀ src/store/userMemory ◀ src/services/chat/mecha ◀ src/features/ModelSwitchPanel/components/ControlsForm ◀ src/store/video ◀ src/features/Conversation/Messages/components ◀ src/features/CollectionModal ◀ src/features/Conversation/Messages/User/Actions ◀ src/features/Conversation/Messages/Contexts ◀ src/features/Conversation/Messages/User ◀ src/features/RouteMeta ◀ apps/server/src/services/mcp ◀ src/features/DailyBrief ◀ src/features/Dashboard/utils ◀ src/features/Dashboard/WidgetCard ◀ src/features/Dashboard/WidgetCard/views ◀ apps/server/src/services/channel ◀ apps/server/src/services/agentRuntime ◀ apps/server/src/services/agentRunBoard ◀ src/components/Skeleton/Conversation ◀ src/features/Conversation/components ◀ src/features/Conversation/ChatList ◀ src/features/AgentTasks/features ◀ src/store/document/slices/editor ◀ src/store/verify ◀ src/features/Acceptance/Viewer ◀ apps/server/src/services/agentSignal ◀ apps/server/src/services/aiAgent/shareGate ◀ apps/server/src/services/agentShare ◀ apps/server/src/services/aiAgent/evalGate ◀ apps/server/src/services/channel/agentAccess ◀ src/features/ChatInput/store ◀ src/features/ChatInput/ActionBar/Token ◀ src/features/ChatInput/ActionBar/Upload ◀ src/features/ChatInput/InputEditor ◀ src/features/ChatInput/InputEditor/ActionTag ◀ src/features/ChatInput/InputEditor/ImageRefTag ◀ src/features/ChatInput/InputEditor/ReferTopic ◀ src/features/ChatInput/InputEditor/ReferDocument ◀ src/features/ChatInput/VoiceMessage ◀ src/features/Conversation/SplitDropZone ◀ src/features/EditorModal ◀ src/features/Marketplace ◀ src/routes/(main)/community/features ◀ src/features/MCPPluginDetail/Deployment ◀ src/routes/(main)/community/(list)/features ◀ src/routes/(main)/community/(list)/features/SortButton ◀ src/routes/(main)/community/components ◀ src/routes/(main)/community/(detail)/features ◀ src/features/Work ◀ src/features/Conversation/Messages/MessageWorks ◀ apps/server/src/services/connector ◀ apps/server/src/services/inboundWebhook/kinds/mcpEvents ◀ apps/server/src/services/widget ◀ src/features/ChatInput/ControlBar ◀ src/features/AgentSidebar/Topic ◀ src/features/SettingsSearch ◀ src/features/Settings/hooks ◀ src/features/Settings/notification ◀ src/store/page ◀ src/store/document/slices/document ◀ src/features/PageEditor ◀ apps/server/src/services/agentSignal/procedure ◀ apps/server/src/services/agentSignal/services/selfIteration/reflection ◀ apps/server/src/services/agentSignal/services/selfIteration/review ◀ apps/server/src/services/agentSignal/policies/reviewNightly ◀ apps/server/src/workflows/agentSignal ◀ apps/server/src/services/agentIdentity/wake ◀ apps/server/src/services/bot/wake ◀ apps/server/src/services/bot/AgentBridgeService ◀ apps/server/src/services/market ◀ apps/server/src/services/connectorData ◀ apps/server/src/services/discover ◀ apps/server/src/services/taskTemplate ◀ apps/server/src/services/toolExecution ◀ src/components/Skeleton/Settings/tabs ◀ src/features/ServiceModel ◀ src/features/Settings/common/features/Appearance ◀ src/features/Settings/common/features/Common ◀ src/features/Settings/creds/features ◀ src/features/EnvironmentsAndCreds ◀ src/features/Settings/image/features ◀ src/features/WorkspaceSetting/Labels ◀ src/features/TaskLabels/Settings ◀ src/features/Settings/labels ◀ src/features/Acceptance ◀ src/features/AgentGoals/CreateGoalModal ◀ src/features/Artboard/Finalize ◀ src/features/AgentGoals ◀ src/features/Conversation/ChatInput/LinkedGoalTray ◀ src/features/Settings/skill/features ◀ src/features/Integrations ◀ src/features/Projects/CreateFromGithub ◀ src/features/EnvironmentManager ◀ src/features/Projects/LinearSync ◀ src/features/Settings/environments ◀ src/features/Projects/WorkingDirectories ◀ src/features/Projects/Members ◀ src/features/AgentGoals/ProcessControl ◀ src/features/AgentGoals/Experiments ◀ src/features/AgentGoals/GoalDecision ◀ src/features/Conversation/Messages/GoalTaskCard ◀ src/features/Portal/GoalMetric ◀ apps/server/src/services/scm ◀ src/business/client ◀ src/features/AuthShell ◀ src/features/ChatInput/Dictation ◀ src/features/ChatInput/ActionBar ◀ src/features/Recommendations ◀ src/features/Conversation/WorkingSidebar/Overview ◀ src/features/AgentSidebar/Topic/TopicListContent/ThreadList ◀ src/features/Conversation/WorkingSidebar/GoalSection ◀ src/features/Conversation/WorkingSidebar/ProgressSection ◀ src/features/Portal/Thread ◀ src/features/MemberProfileCard ◀ src/features/AgentProfileCard ◀ apps/server/src/services/agentRuntime/CompletionLifecycle ◀ apps/server/src/services/agentIdentity ◀ apps/server/src/services/aiAgent/pipeline ◀ apps/server/src/services/aiAgent/steerQueue ◀ apps/server/src/services/inboundWebhook ◀ apps/server/src/services/trash ◀ apps/server/src/services/message ◀ apps/server/src/workflows/inboundWebhook ◀ apps/server/src/services/linear ◀ src/features/Channels ◀ src/store/chat/slices/agentRun/actions/dispatch ◀ src/store/chat/slices/agentRun/actions/entries ◀ src/features/Projects/Layout ◀ src/features/ResourceManager/hooks ◀ src/features/ResourceManager/components/Explorer ◀ src/features/Settings/features ◀ src/features/Settings/about ◀ src/features/Settings/advanced ◀ src/features/Settings/apikey ◀ src/features/Settings/appearance ◀ src/features/Settings/conversation ◀ src/features/Settings/creds ◀ src/features/Settings/hotkey ◀ src/features/Settings/labs ◀ src/features/Settings/profile ◀ src/features/Settings/proxy ◀ src/features/Settings/service-model ◀ src/features/Settings/stats ◀ src/features/Settings/storage ◀ src/features/Settings/system-tools ◀ src/features/Settings/trash ◀ src/features/ToolSetting ◀ src/features/Settings/tools ◀ src/services/llmRelay ◀ src/services/chat ◀ src/features/AgentSetting/store ◀ src/features/AgentSetting/AgentGraphRuntime ◀ src/features/AgentSettingsPage ◀ src/store/chat/agents/transports ◀ src/store/chat/slices/agentRun/actions/transports/client ◀ src/features/Conversation/Messages/AssistantGroup/Tool/Detail/Intervention ◀ src/store/chat/slices/agentRun/actions/transports/gateway ◀ src/features/PageEditor/collab ◀ src/store/chat/slices/agentRun/actions/transports/gateway/gatewayEventHandler ◀ src/store/chat/slices/agentRun/actions/transports/hetero ◀ src/store/chat/slices/agentRun/actions/entries/conversationLifecycle ◀ apps/server/src/routers/async ◀ apps/server/src/routers/lambda/image ◀ apps/server/src/routers/lambda/music ◀ apps/server/src/services/dataExport ◀ apps/server/src/services/agentSignal/services/selfIteration/tools ◀ apps/server/src/services/agentSignal/policies/analyzeIntent/actions ◀ apps/server/src/services/bot ◀ apps/server/src/services/taskResultBridge ◀ apps/server/src/services/taskLifecycle ◀ src/features/AgentProfileTabs ◀ src/features/AgentMail ◀ src/features/Artboard/Verify ◀ src/features/Conversation/ChatList/utils ◀ src/features/AgentSidebar/Topic/hooks/topicHoverPrefetch ◀ src/features/Conversation/store/slices/data ◀ src/features/Conversation/InterventionBar ◀ src/features/Conversation/ChatInput ◀ src/features/AgentTasks/AgentTaskDetail/TopicChatDrawer ◀ src/features/Dashboard ◀ src/features/MCP/MCPInstallProgress ◀ src/features/HomeInbox ◀ src/features/Home ◀ src/routes/(main)/home ◀ src/features/HomeSidebar/Body/Agent/List ◀ src/features/Home/AgentSelect ◀ src/features/AgentSidebar/Header/Agent ◀ src/features/ShareVisitorTopics ◀ src/features/AgentSidebar ◀ src/routes/(main)/agent/_layout ◀ src/features/HomeSidebar/hooks ◀ src/features/AgentVisibility ◀ src/features/HomeSidebar/Body/Agent ◀ src/features/HomeSidebar/Body/Agent/List/AgentItem ◀ src/features/PageEditor/Copilot/AgentSelector ◀ src/features/AgentTopicManager/MoveTopicsModal ◀ src/features/PrivateAgentLinkNotice ◀ src/features/PageEditor/Copilot/TopicSelector ◀ src/features/PageEditor/RightPanel ◀ src/features/PageEditor/Copilot ◀ src/features/AgentTaskManager ◀ src/features/PageEditor/History ◀ src/features/AgentTasks ◀ src/features/ResourceManager/components/Explorer/hooks ◀ src/features/ResourceManager/components/Explorer/ListView ◀ src/features/ResourceManager/components/Explorer/ToolBar ◀ src/features/ResourceManager/components/Explorer/MasonryView ◀ apps/server/src/services/acceptanceReview ◀ apps/server/src/services/projectReview ◀ apps/server/src/services/taskRunner ◀ apps/server/src/services/brief ◀ apps/server/src/services/agentSignal/services/briefs ◀ apps/server/src/services/taskRecommendation ◀ apps/server/src/services/verify/acceptanceService ◀ apps/server/src/routers/lambda/task ◀ src/libs/oidc-provider ◀ apps/server/src/services/heterogeneousAgent ◀ apps/server/src/services/workRegistration ◀ apps/server/src/services/bot/platforms/wechat ◀ apps/server/src/services/onboardingProgress ◀ apps/server/src/workflows/onboardingTaskRecommendation ◀ src/features/Acceptance/Viewer/Evidence/Video ◀ src/features/Artboard/Comments ◀ src/features/Artboard/Viewport ◀ src/features/Conversation/Error ◀ src/features/Conversation/store/slices/generation ◀ src/features/LocalFile ◀ src/features/Conversation/Markdown/plugins/LocalFileLink ◀ src/features/ChatInput/InputEditor/LocalFileTag ◀ src/features/Conversation/Messages/User/components ◀ src/features/Portal/TopicComments ◀ src/features/PageEditor/DocumentComments ◀ src/features/PageEditor/Header ◀ src/features/Projects ◀ src/features/SkillStore/SkillDetail ◀ src/features/SkillStore/SkillList/LobeHub ◀ src/features/WorkspaceSetting ◀ apps/server/src/routers/lambda ◀ apps/server/src/services/agentAvailability ◀ apps/server/src/services/agentEvalConnector ◀ apps/server/src/services/agentRuntime/AgentRuntimeService ◀ apps/server/src/services/agentEvalRun ◀ apps/server/src/services/agentEvalMemory ◀ apps/server/src/services/agentSignal/policies ◀ apps/server/src/services/agentSignal/processors ◀ apps/server/src/services/bot/platforms/slack ◀ apps/server/src/services/messenger/oauth ◀ apps/server/src/services/messenger/installations ◀ apps/server/src/services/messenger/push ◀ apps/server/src/services/understanding/service ◀ apps/server/src/workflows/onboardingUnderstanding ◀ src/components/Skeleton/Settings ◀ src/features/Messenger/IntegrationDetail ◀ src/features/Acceptance/Viewer/Comments ◀ src/features/Acceptance/Viewer/Review ◀ src/features/Acceptance/Viewer/Plan ◀ src/features/AgentGoals/ProcessControl/Graph ◀ src/features/Acceptance/Viewer/Flow ◀ src/features/AgentGoals/ProcessControl/BatchGate ◀ src/features/Artboard/Canvas ◀ src/features/AgentHome ◀ src/features/Electron/connection ◀ src/features/DesktopOnboarding/steps ◀ src/features/Electron/titlebar ◀ src/features/Onboarding ◀ src/features/RecommendTaskTemplates ◀ src/features/SkillStore/SkillImportModal ◀ src/routes/(popup)/_layout ◀ src/features/ResourceHome ◀ src/features/PageExplorer ◀ src/features/DocumentModal ◀ src/features/WorkGallery ◀ src/routes/(main)/agent/features ◀ src/routes/(main)/agent/features/Conversation ◀ src/features/FloatingChatPanel ◀ src/routes/(popup)/agent/[aid] ◀ src/routes/(popup)/agent/[aid]/[tid] ◀ apps/server/src/modules/Mecha/ContextEngineering/providers ◀ apps/server/src/services/bot/platforms/discord ◀ apps/server/src/services/bot/platforms/telegram ◀ apps/server/src/services/messenger ◀ apps/server/src/services/toolExecution/serverRuntimes/message ◀ src/features/Acceptance/Viewer/Conversation ◀ src/features/Acceptance/Viewer/History ◀ src/features/Acceptance/Viewer/Checks ◀ src/features/AgentProfileArtwork ◀ src/features/ArtworkStudio ◀ src/features/AgentArtworkStudio ◀ src/features/AgentSidebar/Topic/hooks ◀ src/features/AgentSidebar/Topic/List/Item ◀ src/features/AgentTopicManager ◀ src/features/Dashboard/WidgetDetail ◀ src/features/Dashboard/WidgetPreview ◀ src/features/DevFeatureFlagPanel ◀ src/features/DevDock ◀ src/features/Conversation/ChatList/components/AutoScroll ◀ src/features/Conversation/ChatList/hooks ◀ src/routes/(main)/group/features/Conversation ◀ src/routes/(popup)/group/[gid]/[tid] ◀ src/features/Electron/shell ◀ src/features/Electron/TabHost ◀ src/features/DevDock/widgets ◀ src/features/BackgroundActivity/ProcessExplorer ◀ src/features/Electron/navigation ◀ src/routes/(main)/group/_layout ◀ src/routes/(popup)/processes ◀ src/features/HomeSidebar/Body ◀ src/features/Home/Recents ◀ src/features/MCP ◀ src/features/MCPPluginDetail ◀ src/features/ResourceManager ◀ src/features/MobileShell ◀ src/features/Pages ◀ src/routes/(main)/group/features ◀ src/spa/initialize ◀ apps/server/src/routers/lambda/_schema ◀ apps/server/src/routers/lambda/sandboxStorage ◀ apps/server/src/services/agentSignal/policies/analyzeIntent ◀ apps/server/src/services/agentSignal/services ◀ src/features/AgentDocumentPage ◀ src/features/AgentViewAll ◀ src/spa/router ◀ src/features/Artboard/Board ◀ src/features/Artboard/Gallery ◀ src/features/Conversation/Messages/AgentCouncil/components ◀ src/features/Conversation/Messages/AssistantGroup/components ◀ src/features/Conversation/Messages/Assistant/components ◀ src/features/Home/InputArea ◀ src/features/Home/NewModelShortcuts ◀ src/features/Marketplace/Agents ◀ src/features/Marketplace/Catalog ◀ src/features/Electron/titlebar/TabBar ◀ src/features/Electron/titlebar/TabBar/hooks ◀ apps/server/src/services/bot/platforms/feishu ◀ apps/server/src/services/project ◀ apps/server/src/services/toolExecution/serverRuntimes ◀ apps/server/src/modules/AgentRuntime/adapters ◀ src/features/Conversation/AgentWelcome ◀ src/features/Acceptance/Viewer/Header ◀ apps/server/src/services/agentSignal/scenarios ◀ apps/server/src/services/bot/BotMessageRouter ◀ src/features/ResourceManager/utils ◀ src/features/HomeSidebar/Body/Agent/AllAgentsDrawer ◀ src/features/Portal/Document ◀ src/features/SkillViewer ◀ src/features/AgentGoals/ProcessControl/BatchPlan ◀ src/features/Acceptance/Viewer/Gate ◀ src/features/Conversation/Messages/CompressedGroup ◀ src/features/Automations ◀ src/features/AgentWebhook ◀ src/features/Webhooks ◀ src/features/Settings/webhooks ◀ src/features/Settings/oauth-apps ◀ src/features/Settings/memory ◀ src/features/Settings/devices ◀ src/features/Settings/automations ◀ src/features/Projects/Workspace ◀ apps/server/src/routers/lambda/aiAgent ◀ apps/server/src/services/agentSignal/services/selfIteration/completion ◀ src/features/DeviceManager/DeviceActivity ◀ src/features/Conversation/WorkingSidebar/PullRequest ◀ src/features/BackgroundActivity ◀ src/features/AgentSidebar/Topic/TopicListContent/FlatMode ◀ src/features/AgentSidebar/Topic/TopicListContent/ByTimeMode ◀ src/features/AgentSidebar/Topic/TopicListContent/ByStatusMode ◀ src/features/AgentSidebar/Topic/TopicListContent/ByProjectMode ◀ src/features/AgentSidebar/Topic/TopicListContent/ByDeviceMode ◀ src/features/AgentSidebar/Topic/TopicListContent/ByAgentMode ◀ src/routes/(main)/community/(list)/mcp/features/List ◀ src/features/MCPPluginDetail/Score ◀ src/features/MCPPluginDetail/Overview ◀ src/features/MCP/MCPDetail ◀ src/features/Conversation/Messages/AssistantGroup ◀ src/features/Artboard/Conversation ◀ src/features/Conversation/WorkingSidebar ◀ src/features/AgentSkillModal ◀ src/features/Conversation/ChatItem/components/MessageContent ◀ apps/server/src/routers/tools/_helpers ◀ apps/server/src/routers/lambda/acceptance ◀ apps/server/src/services/widget/sandbox ◀ apps/server/src/services/taskReview ◀ src/store/tool/slices/mcpStore ◀ src/components/FeedbackModal ◀ src/features/Billboard ◀ src/features/HomeSidebar/Footer ◀ src/store/video/slices/generationTopic ◀ src/store/image/slices/generationTopic ◀ src/layout/GlobalProvider ◀ src/features/AgentTasks/CreateTaskModal ◀ src/features/CommandMenu ◀ src/features/Apps ◀ src/features/AgentTasks/AgentTaskList/selection ◀ src/features/AgentTasks/ScheduledTaskTable ◀ src/features/AgentTasks/AgentTaskList ◀ src/store/agent/slices/artwork ◀ src/spa ◀ src/layout/SPAGlobalProvider ◀ src/store/video/slices/generationConfig ◀ src/store/toolResultPayload ◀ src/store/music"
    ],
    "status": "new"
   },
@@ -1158,6 +1481,18 @@
    "status": "new"
   },
   {
+   "rule": "shared-state",
+   "key": "apps/server/src/services/heterogeneousAgent/HeterogeneousPersistenceHandler/operationState.ts#operationStates",
+   "title": "`operationStates` is module state that 2 other files change",
+   "at": "apps/server/src/services/heterogeneousAgent/HeterogeneousPersistenceHandler/operationState.ts:62",
+   "notes": [
+    "apps/server/src/services/heterogeneousAgent/HeterogeneousPersistenceHandler/index.ts:338: writes to operationStates",
+    "apps/server/src/services/heterogeneousAgent/HeterogeneousPersistenceHandler/stateSync.ts:196: writes to operationStates"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
    "rule": "tangle",
    "key": "apps/desktop/src/main/controllers/AuthCtr.ts#AuthCtr ~ apps/desktop/src/main/core/App.ts#App",
    "title": "`AuthCtr` and `App` know each other",
@@ -1536,9 +1871,90 @@
    "status": "new"
   },
   {
+   "rule": "wide-component",
+   "key": "src/features/AgentChannel/PlatformDetail/index.tsx#PlatformDetail",
+   "title": "`PlatformDetail` holds 14 pieces of state and 6 effects, more than 15 together",
+   "at": "src/features/AgentChannel/PlatformDetail/index.tsx:207",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/features/AgentTasks/AgentTaskList/CreateTaskInlineEntry.tsx#CreateTaskInlineEntry",
+   "title": "`CreateTaskInlineEntry` holds 16 pieces of state and 7 effects, more than 15 together",
+   "at": "src/features/AgentTasks/AgentTaskList/CreateTaskInlineEntry.tsx:111",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/features/CommunityWorkspaceSettings/index.tsx#CommunityWorkspaceSettings",
+   "title": "`CommunityWorkspaceSettings` holds 15 pieces of state and 1 effect, more than 15 together",
+   "at": "src/features/CommunityWorkspaceSettings/index.tsx:261",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/features/DesktopOnboarding/steps/LoginStep.tsx#LoginStep",
+   "title": "`LoginStep` holds 10 pieces of state and 7 effects, more than 15 together",
+   "at": "src/features/DesktopOnboarding/steps/LoginStep.tsx:66",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/features/FileViewer/Renderer/Image/index.tsx#ImageViewer",
+   "title": "`ImageViewer` holds 14 pieces of state and 4 effects, more than 15 together",
+   "at": "src/features/FileViewer/Renderer/Image/index.tsx:98",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/features/LobeBench/Environments/index.tsx#LobeBenchEnvironments",
+   "title": "`LobeBenchEnvironments` holds 15 pieces of state and 1 effect, more than 15 together",
+   "at": "src/features/LobeBench/Environments/index.tsx:129",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/features/MemoryRules/ComposeModal.tsx#ComposeContent",
+   "title": "`ComposeContent` holds 15 pieces of state and 1 effect, more than 15 together",
+   "at": "src/features/MemoryRules/ComposeModal.tsx:98",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/layout/AuthProvider/MarketAuth/MarketAuthProvider.tsx#MarketAuthProvider",
+   "title": "`MarketAuthProvider` holds 13 pieces of state and 4 effects, more than 15 together",
+   "at": "src/layout/AuthProvider/MarketAuth/MarketAuthProvider.tsx:138",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/routes/(main)/eval/features/DatasetImportModal/Content.tsx#DatasetImportContent",
+   "title": "`DatasetImportContent` holds 16 pieces of state and 3 effects, more than 15 together",
+   "at": "src/routes/(main)/eval/features/DatasetImportModal/Content.tsx:36",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
    "rule": "wide-directory",
    "key": "apps/cli/src/commands",
-   "title": "`apps/cli/src/commands/` is wide: it holds 71 files and directories, more than 40",
+   "title": "`apps/cli/src/commands/` is wide: it holds 70 files and directories, more than 40",
    "at": "apps/cli/src/commands/agent-group.ts",
    "notes": [],
    "body": [],
@@ -1592,7 +2008,7 @@
   {
    "rule": "wide-directory",
    "key": "apps/server/src/services/goal",
-   "title": "`apps/server/src/services/goal/` is wide: it holds 51 files and directories, more than 40",
+   "title": "`apps/server/src/services/goal/` is wide: it holds 50 files and directories, more than 40",
    "at": "apps/server/src/services/goal/abandonedRun.ts",
    "notes": [],
    "body": [],
@@ -1700,7 +2116,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/locales/src/default",
-   "title": "`packages/locales/src/default/` is wide: it holds 63 files and directories, more than 40",
+   "title": "`packages/locales/src/default/` is wide: it holds 62 files and directories, more than 40",
    "at": "packages/locales/src/default/agent.ts",
    "notes": [],
    "body": [],

@@ -5,11 +5,218 @@
  "created": "2021-08-26",
  "pushed": "2026-11-25",
  "desc": "The open-source communication infrastructure for agents and products",
- "measuredAt": "2026-11-27T12:05:41.943Z",
+ "measuredAt": "2026-11-28T12:39:55.986Z",
  "commit": "14400ef5434668ede3b088403caad1b997524335",
- "seconds": 12.5,
- "files": 7529,
+ "seconds": 11.6,
+ "files": 7526,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "apps/api/src/app/environments-v1/usecases/output-renderers/base-translation-renderer.usecase.ts#TranslationContext <-> apps/api/src/app/environments-v1/usecases/output-renderers/controls-translation.service.ts#TranslationContext <-> apps/api/src/app/environments-v1/usecases/output-renderers/email-output-renderer.usecase.ts#TranslationContext",
+   "title": "`TranslationContext` is declared 3 times with the same 4 members",
+   "at": "apps/api/src/app/environments-v1/usecases/output-renderers/base-translation-renderer.usecase.ts:8",
+   "notes": [
+    "apps/api/src/app/environments-v1/usecases/output-renderers/base-translation-renderer.usecase.ts:8: a copy of TranslationContext",
+    "apps/api/src/app/environments-v1/usecases/output-renderers/controls-translation.service.ts:8: a copy of TranslationContext",
+    "apps/api/src/app/environments-v1/usecases/output-renderers/email-output-renderer.usecase.ts:49: a copy of TranslationContext"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/api/src/app/integrations/usecases/generate-chat-oath-url/generate-slack-oath-url/generate-slack-oauth-url.usecase.ts#StateData <-> apps/api/src/app/integrations/usecases/generate-chat-oath-url/generate-webex-oath-url/generate-webex-oauth-url.usecase.ts#StateData",
+   "title": "`StateData` is declared 2 times with the same 12 members",
+   "at": "apps/api/src/app/integrations/usecases/generate-chat-oath-url/generate-slack-oath-url/generate-slack-oauth-url.usecase.ts:32",
+   "notes": [
+    "apps/api/src/app/integrations/usecases/generate-chat-oath-url/generate-slack-oath-url/generate-slack-oauth-url.usecase.ts:32: a copy of StateData",
+    "apps/api/src/app/integrations/usecases/generate-chat-oath-url/generate-webex-oath-url/generate-webex-oauth-url.usecase.ts:14: a copy of StateData"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/dashboard/src/api/activity.ts#ActivityResponse <-> apps/dashboard/src/hooks/use-fetch-activities.ts#ActivityResponse",
+   "title": "`ActivityResponse` is declared 2 times with the same 5 members",
+   "at": "apps/dashboard/src/api/activity.ts:28",
+   "notes": [
+    "apps/dashboard/src/api/activity.ts:28: a copy of ActivityResponse",
+    "apps/dashboard/src/hooks/use-fetch-activities.ts:18: a copy of ActivityResponse"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/dashboard/src/components/agents/imessage-guide-panels.tsx#ConnectStatus <-> apps/dashboard/src/components/agents/whatsapp-connect-and-test-panel.tsx#ConnectStatus",
+   "title": "`ConnectStatus` is declared 2 times with the same 5 members",
+   "at": "apps/dashboard/src/components/agents/imessage-guide-panels.tsx:17",
+   "notes": [
+    "apps/dashboard/src/components/agents/imessage-guide-panels.tsx:17: a copy of ConnectStatus",
+    "apps/dashboard/src/components/agents/whatsapp-connect-and-test-panel.tsx:16: a copy of ConnectStatus"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/dashboard/src/components/analytics/charts/interaction-trend-chart.tsx#CustomTickProps <-> apps/dashboard/src/components/analytics/charts/workflow-runs-trend-chart.tsx#CustomTickProps",
+   "title": "`CustomTickProps` is declared 2 times with the same 4 members",
+   "at": "apps/dashboard/src/components/analytics/charts/interaction-trend-chart.tsx:99",
+   "notes": [
+    "apps/dashboard/src/components/analytics/charts/interaction-trend-chart.tsx:99: a copy of CustomTickProps",
+    "apps/dashboard/src/components/analytics/charts/workflow-runs-trend-chart.tsx:73: a copy of CustomTickProps"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/dashboard/src/components/billing/plan.tsx#DisplayedPlan <-> apps/dashboard/src/components/billing/plans-row.tsx#DisplayedPlan",
+   "title": "`DisplayedPlan` is declared 2 times with the same 4 members",
+   "at": "apps/dashboard/src/components/billing/plan.tsx:52",
+   "notes": [
+    "apps/dashboard/src/components/billing/plan.tsx:52: a copy of DisplayedPlan",
+    "apps/dashboard/src/components/billing/plans-row.tsx:11: a copy of DisplayedPlan"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/dashboard/src/components/side-navigation/organization-dropdown-clerk.tsx#OrganizationAvatarProps <-> apps/dashboard/src/utils/better-auth/components/organization-dropdown.tsx#OrganizationAvatarProps",
+   "title": "`OrganizationAvatarProps` is declared 2 times with the same 4 members",
+   "at": "apps/dashboard/src/components/side-navigation/organization-dropdown-clerk.tsx:44",
+   "notes": [
+    "apps/dashboard/src/components/side-navigation/organization-dropdown-clerk.tsx:44: a copy of OrganizationAvatarProps",
+    "apps/dashboard/src/utils/better-auth/components/organization-dropdown.tsx:30: a copy of OrganizationAvatarProps"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/dashboard/src/components/welcome/ai-prompts/framework-prompts/react-native-prompt.ts#PromptConfig <-> apps/dashboard/src/components/welcome/ai-prompts/framework-prompts/types.ts#PromptConfig <-> apps/dashboard/src/components/welcome/ai-prompts/simple-prompt-getter.ts#PromptConfig",
+   "title": "`PromptConfig` is declared 3 times with the same 4 members",
+   "at": "apps/dashboard/src/components/welcome/ai-prompts/framework-prompts/react-native-prompt.ts:360",
+   "notes": [
+    "apps/dashboard/src/components/welcome/ai-prompts/framework-prompts/react-native-prompt.ts:360: a copy of PromptConfig",
+    "apps/dashboard/src/components/welcome/ai-prompts/framework-prompts/types.ts:4: a copy of PromptConfig",
+    "apps/dashboard/src/components/welcome/ai-prompts/simple-prompt-getter.ts:23: a copy of PromptConfig"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/dashboard/src/pages/agents-setup-page.tsx#LoadingPhase <-> apps/dashboard/src/pages/inbox-usecase-page.tsx#LoadingPhase",
+   "title": "`LoadingPhase` is declared 2 times with the same 4 members",
+   "at": "apps/dashboard/src/pages/agents-setup-page.tsx:52",
+   "notes": [
+    "apps/dashboard/src/pages/agents-setup-page.tsx:52: a copy of LoadingPhase",
+    "apps/dashboard/src/pages/inbox-usecase-page.tsx:21: a copy of LoadingPhase"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "libs/application-generic/src/dtos/workflow/controls/in-app-control.dto.ts#RedirectTargetEnum <-> libs/application-generic/src/dtos/workflow/generate-preview-response.dto.ts#RedirectTargetEnum",
+   "title": "`RedirectTargetEnum` is declared 2 times with the same 5 members",
+   "at": "libs/application-generic/src/dtos/workflow/controls/in-app-control.dto.ts:7",
+   "notes": [
+    "libs/application-generic/src/dtos/workflow/controls/in-app-control.dto.ts:7: a copy of RedirectTargetEnum",
+    "libs/application-generic/src/dtos/workflow/generate-preview-response.dto.ts:16: a copy of RedirectTargetEnum"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "libs/application-generic/src/http/headers.types.ts#HttpResponseHeaderKeysEnum <-> libs/application-generic/src/http/utils.types.ts#HttpResponseHeaderKeysEnum",
+   "title": "`HttpResponseHeaderKeysEnum` is declared 2 times with the same 9 members",
+   "at": "libs/application-generic/src/http/headers.types.ts:22",
+   "notes": [
+    "libs/application-generic/src/http/headers.types.ts:22: a copy of HttpResponseHeaderKeysEnum",
+    "libs/application-generic/src/http/utils.types.ts:4: a copy of HttpResponseHeaderKeysEnum"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/novu/src/commands/connect/pipeline/ai-sdk/wire-env.ts#EnvMergeResult <-> packages/novu/src/commands/connect/pipeline/chat-sdk/wire-env.ts#EnvMergeResult",
+   "title": "`EnvMergeResult` is declared 2 times with the same 4 members",
+   "at": "packages/novu/src/commands/connect/pipeline/ai-sdk/wire-env.ts:19",
+   "notes": [
+    "packages/novu/src/commands/connect/pipeline/ai-sdk/wire-env.ts:19: a copy of EnvMergeResult",
+    "packages/novu/src/commands/connect/pipeline/chat-sdk/wire-env.ts:14: a copy of EnvMergeResult"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/novu/src/commands/init/helpers/get-pkg-manager.ts#PackageManager <-> packages/novu/src/commands/step/utils/package-manager.ts#PackageManager",
+   "title": "`PackageManager` is declared 2 times with the same 4 members",
+   "at": "packages/novu/src/commands/init/helpers/get-pkg-manager.ts:1",
+   "notes": [
+    "packages/novu/src/commands/init/helpers/get-pkg-manager.ts:1: a copy of PackageManager",
+    "packages/novu/src/commands/step/utils/package-manager.ts:20: a copy of PackageManager"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/shared/src/dto/notification-templates/create-template.dto.ts#IPreferenceChannelsDto <-> packages/shared/src/dto/workflows/create-workflow-deprecated.dto.ts#IPreferenceChannelsDto",
+   "title": "`IPreferenceChannelsDto` is declared 2 times with the same 6 members",
+   "at": "packages/shared/src/dto/notification-templates/create-template.dto.ts:4",
+   "notes": [
+    "packages/shared/src/dto/notification-templates/create-template.dto.ts:4: a copy of IPreferenceChannelsDto",
+    "packages/shared/src/dto/workflows/create-workflow-deprecated.dto.ts:4: a copy of IPreferenceChannelsDto"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/stateless/src/lib/novu.ts#RegisterableProvider <-> packages/stateless/src/lib/provider/provider.store.ts#RegisterableProvider",
+   "title": "`RegisterableProvider` is declared 2 times with the same 5 members",
+   "at": "packages/stateless/src/lib/novu.ts:19",
+   "notes": [
+    "packages/stateless/src/lib/novu.ts:19: a copy of RegisterableProvider",
+    "packages/stateless/src/lib/provider/provider.store.ts:5: a copy of RegisterableProvider"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "playground/nextjs/src/pages/api/grafana-endpoint.ts#ResponseData <-> playground/nextjs/src/pages/api/opsgenie-endpoint.ts#ResponseData <-> playground/nextjs/src/pages/api/pagerduty-endpoint.ts#ResponseData",
+   "title": "`ResponseData` is declared 3 times with the same 4 members",
+   "at": "playground/nextjs/src/pages/api/grafana-endpoint.ts:45",
+   "notes": [
+    "playground/nextjs/src/pages/api/grafana-endpoint.ts:45: a copy of ResponseData",
+    "playground/nextjs/src/pages/api/opsgenie-endpoint.ts:46: a copy of ResponseData",
+    "playground/nextjs/src/pages/api/pagerduty-endpoint.ts:46: a copy of ResponseData"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "playground/nextjs/src/pages/api/send-email-thread.ts#SentMessage <-> playground/nextjs/src/pages/send-email-thread/index.tsx#SentMessage",
+   "title": "`SentMessage` is declared 2 times with the same 4 members",
+   "at": "playground/nextjs/src/pages/api/send-email-thread.ts:26",
+   "notes": [
+    "playground/nextjs/src/pages/api/send-email-thread.ts:26: a copy of SentMessage",
+    "playground/nextjs/src/pages/send-email-thread/index.tsx:10: a copy of SentMessage"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "field-leak",
    "key": "packages/js/src/preferences/preference.ts#Preference.schedule",
@@ -543,7 +750,10 @@
     "apps/api/src/app/blueprint/usecases/get-grouped-blueprints/get-grouped-blueprints.usecase.ts imports apps/api/src/app/blueprint/usecases/get-grouped-blueprints/index.ts",
     "apps/api/src/app/blueprint/usecases/get-grouped-blueprints/index.ts imports apps/api/src/app/blueprint/usecases/get-grouped-blueprints/get-grouped-blueprints.usecase.ts"
    ],
-   "body": [],
+   "body": [
+    "closes only through a barrel, the cheap fix:",
+    "  apps/api/src/app/blueprint/usecases/get-grouped-blueprints/get-grouped-blueprints.usecase.ts imports apps/api/src/app/blueprint/usecases/get-grouped-blueprints/index.ts: import apps/api/src/app/blueprint/usecases/get-grouped-blueprints/consts.ts directly"
+   ],
    "status": "new"
   },
   {
@@ -649,7 +859,10 @@
     "apps/dashboard/src/utils/self-hosted/organization-switcher.tsx imports apps/dashboard/src/utils/self-hosted/index.tsx"
    ],
    "body": [
-    "in the cycle: apps/dashboard/src/utils/self-hosted/index.tsx, apps/dashboard/src/utils/self-hosted/organization-switcher.tsx, apps/dashboard/src/utils/self-hosted/user-button.tsx"
+    "in the cycle: apps/dashboard/src/utils/self-hosted/index.tsx, apps/dashboard/src/utils/self-hosted/organization-switcher.tsx, apps/dashboard/src/utils/self-hosted/user-button.tsx",
+    "closes only through a barrel, the cheap fix:",
+    "  apps/dashboard/src/utils/self-hosted/organization-switcher.tsx imports apps/dashboard/src/utils/self-hosted/index.tsx: import apps/dashboard/src/utils/self-hosted/organization.resource.tsx directly",
+    "  apps/dashboard/src/utils/self-hosted/user-button.tsx imports apps/dashboard/src/utils/self-hosted/index.tsx: import apps/dashboard/src/utils/self-hosted/user.resource.tsx directly"
    ],
    "status": "new"
   },
@@ -663,7 +876,10 @@
     "libs/dal/src/repositories/topic/index.ts imports libs/dal/src/repositories/topic/topic-subscribers.repository.ts",
     "libs/dal/src/repositories/topic/topic-subscribers.repository.ts imports libs/dal/src/index.ts"
    ],
-   "body": [],
+   "body": [
+    "closes only through a barrel, the cheap fix:",
+    "  libs/dal/src/repositories/topic/topic-subscribers.repository.ts imports libs/dal/src/index.ts: import libs/dal/src/shared/exceptions/dal.exception.ts directly"
+   ],
    "status": "new"
   },
   {
@@ -740,7 +956,10 @@
     "packages/js/src/ui/components/primitives/Popover/index.ts imports packages/js/src/ui/components/primitives/Popover/PopoverClose.tsx"
    ],
    "body": [
-    "in the cycle: packages/js/src/ui/components/primitives/Popover/PopoverClose.tsx, packages/js/src/ui/components/primitives/Popover/PopoverTrigger.tsx, packages/js/src/ui/components/primitives/Popover/index.ts"
+    "in the cycle: packages/js/src/ui/components/primitives/Popover/PopoverClose.tsx, packages/js/src/ui/components/primitives/Popover/PopoverTrigger.tsx, packages/js/src/ui/components/primitives/Popover/index.ts",
+    "closes only through a barrel, the cheap fix:",
+    "  packages/js/src/ui/components/primitives/Popover/PopoverClose.tsx imports packages/js/src/ui/components/primitives/Popover/index.ts: import packages/js/src/ui/components/primitives/Popover/PopoverRoot.tsx directly",
+    "  packages/js/src/ui/components/primitives/Popover/PopoverTrigger.tsx imports packages/js/src/ui/components/primitives/Popover/index.ts: import packages/js/src/ui/components/primitives/Popover/PopoverRoot.tsx directly"
    ],
    "status": "new"
   },
@@ -1693,6 +1912,33 @@
    "status": "new"
   },
   {
+   "rule": "wide-component",
+   "key": "apps/dashboard/src/components/agents/create-agent-dialog.tsx#CreateAgentDialog",
+   "title": "`CreateAgentDialog` holds 18 pieces of state and 6 effects, more than 15 together",
+   "at": "apps/dashboard/src/components/agents/create-agent-dialog.tsx:150",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/dashboard/src/components/onboarding/connect-agent/connect-agent-step.tsx#ConnectAgentStep",
+   "title": "`ConnectAgentStep` holds 19 pieces of state and 8 effects, more than 15 together",
+   "at": "apps/dashboard/src/components/onboarding/connect-agent/connect-agent-step.tsx:124",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "playground/nextjs/src/pages/fcm-web-push/index.tsx#FcmWebPushPage",
+   "title": "`FcmWebPushPage` holds 15 pieces of state and 2 effects, more than 15 together",
+   "at": "playground/nextjs/src/pages/fcm-web-push/index.tsx:191",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
    "rule": "wide-directory",
    "key": "apps/api/src/app",
    "title": "`apps/api/src/app/` is wide: it holds 57 files and directories, more than 40",
@@ -1821,7 +2067,7 @@
   {
    "rule": "wide-directory",
    "key": "libs/application-generic/src/services",
-   "title": "`libs/application-generic/src/services/` is wide: it holds 44 files and directories, more than 40",
+   "title": "`libs/application-generic/src/services/` is wide: it holds 43 files and directories, more than 40",
    "at": "libs/application-generic/src/services/agent-entitlements.service.ts",
    "notes": [],
    "body": [],

@@ -5,11 +5,83 @@
  "created": "2026-01-09",
  "pushed": "2026-11-26",
  "desc": "Teams-first Multi-agent orchestration for Claude Code",
- "measuredAt": "2026-11-27T12:05:35.561Z",
+ "measuredAt": "2026-11-28T12:39:50.249Z",
  "commit": "b8fe8682ae5b3696d96ef43225c06b7461327a26",
- "seconds": 5,
+ "seconds": 3.8,
  "files": 654,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "src/hooks/autopilot/pipeline-types.ts#AutopilotTeamAgentType <-> src/shared/types.ts#AutopilotTeamAgentType",
+   "title": "`AutopilotTeamAgentType` is declared 2 times with the same 6 members",
+   "at": "src/hooks/autopilot/pipeline-types.ts:112",
+   "notes": [
+    "src/hooks/autopilot/pipeline-types.ts:112: a copy of AutopilotTeamAgentType",
+    "src/shared/types.ts:21: a copy of AutopilotTeamAgentType"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/hooks/setup/index.ts#SetupInput <-> src/hooks/setup/types.ts#SetupInput",
+   "title": "`SetupInput` is declared 2 times with the same 6 members",
+   "at": "src/hooks/setup/index.ts:22",
+   "notes": [
+    "src/hooks/setup/index.ts:22: a copy of SetupInput",
+    "src/hooks/setup/types.ts:5: a copy of SetupInput"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/hooks/setup/index.ts#SetupResult <-> src/hooks/setup/types.ts#SetupResult",
+   "title": "`SetupResult` is declared 2 times with the same 4 members",
+   "at": "src/hooks/setup/index.ts:31",
+   "notes": [
+    "src/hooks/setup/index.ts:31: a copy of SetupResult",
+    "src/hooks/setup/types.ts:14: a copy of SetupResult"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/team/dispatch-queue.ts#TeamDispatchRequest <-> src/team/types.ts#TeamDispatchRequest",
+   "title": "`TeamDispatchRequest` is declared 2 times with the same 19 members",
+   "at": "src/team/dispatch-queue.ts:29",
+   "notes": [
+    "src/team/dispatch-queue.ts:29: a copy of TeamDispatchRequest",
+    "src/team/types.ts:617: a copy of TeamDispatchRequest"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/team/dispatch-queue.ts#TeamDispatchRequestInput <-> src/team/types.ts#TeamDispatchRequestInput",
+   "title": "`TeamDispatchRequestInput` is declared 2 times with the same 10 members",
+   "at": "src/team/dispatch-queue.ts:51",
+   "notes": [
+    "src/team/dispatch-queue.ts:51: a copy of TeamDispatchRequestInput",
+    "src/team/types.ts:640: a copy of TeamDispatchRequestInput"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/team/dispatch-queue.ts#TeamDispatchRequestStatus <-> src/team/types.ts#TeamDispatchRequestStatus",
+   "title": "`TeamDispatchRequestStatus` is declared 2 times with the same 4 members",
+   "at": "src/team/dispatch-queue.ts:26",
+   "notes": [
+    "src/team/dispatch-queue.ts:26: a copy of TeamDispatchRequestStatus",
+    "src/team/types.ts:613: a copy of TeamDispatchRequestStatus"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "import-cycle",
    "key": "src/features/builtin-skills/runtime-guidance.ts <-> src/features/builtin-skills/skills.ts <-> src/features/delegation-enforcer.ts <-> src/team/model-contract.ts",

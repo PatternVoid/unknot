@@ -5,11 +5,179 @@
  "created": "2025-12-31",
  "pushed": "2026-11-26",
  "desc": "⌥ Coding agent with the IDE wired in. Built by Stencil Labs.",
- "measuredAt": "2026-11-27T12:05:50.218Z",
+ "measuredAt": "2026-11-28T12:40:03.914Z",
  "commit": "e951857c66a407a163d1eb8b09aa57f12c5b8564",
- "seconds": 35.4,
- "files": 3720,
+ "seconds": 33.6,
+ "files": 3715,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "packages/ai/src/providers/openai-chat-wire.ts#ChatModel <-> packages/ai/src/providers/openai-responses-wire.ts#ChatModel",
+   "title": "`ChatModel` is declared 2 times with the same 78 members",
+   "at": "packages/ai/src/providers/openai-chat-wire.ts:17",
+   "notes": [
+    "packages/ai/src/providers/openai-chat-wire.ts:17: a copy of ChatModel",
+    "packages/ai/src/providers/openai-responses-wire.ts:6098: a copy of ChatModel"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/ai/src/providers/openai-chat-wire.ts#ReasoningEffort <-> packages/ai/src/providers/openai-responses-wire.ts#ReasoningEffort",
+   "title": "`ReasoningEffort` is declared 2 times with the same 8 members",
+   "at": "packages/ai/src/providers/openai-chat-wire.ts:119",
+   "notes": [
+    "packages/ai/src/providers/openai-chat-wire.ts:119: a copy of ReasoningEffort",
+    "packages/ai/src/providers/openai-responses-wire.ts:6340: a copy of ReasoningEffort"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/coding-agent/src/cli/ttsr-cli.ts#TtsrMatchContext <-> packages/coding-agent/src/export/ttsr.ts#TtsrMatchContext",
+   "title": "`TtsrMatchContext` is declared 2 times with the same 4 members",
+   "at": "packages/coding-agent/src/cli/ttsr-cli.ts:44",
+   "notes": [
+    "packages/coding-agent/src/cli/ttsr-cli.ts:44: a copy of TtsrMatchContext",
+    "packages/coding-agent/src/export/ttsr.ts:24: a copy of TtsrMatchContext"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/coding-agent/src/extensibility/extensions/types.ts#ToolResultEvent <-> packages/coding-agent/src/extensibility/hooks/types.ts#ToolResultEvent",
+   "title": "`ToolResultEvent` is declared 2 times with the same 7 members",
+   "at": "packages/coding-agent/src/extensibility/extensions/types.ts:1688",
+   "notes": [
+    "packages/coding-agent/src/extensibility/extensions/types.ts:1688: a copy of ToolResultEvent",
+    "packages/coding-agent/src/extensibility/hooks/types.ts:388: a copy of ToolResultEvent"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/coding-agent/src/tools/browser/cmux/cmux-tab.ts#BoundingBox <-> packages/coding-agent/src/tools/browser/tern/tern-tab.ts#BoundingBox",
+   "title": "`BoundingBox` is declared 2 times with the same 4 members",
+   "at": "packages/coding-agent/src/tools/browser/cmux/cmux-tab.ts:150",
+   "notes": [
+    "packages/coding-agent/src/tools/browser/cmux/cmux-tab.ts:150: a copy of BoundingBox",
+    "packages/coding-agent/src/tools/browser/tern/tern-tab.ts:202: a copy of BoundingBox"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/coding-agent/src/tools/browser/cmux/cmux-tab.ts#WaitUntil <-> packages/coding-agent/src/tools/browser/tern/tern-tab.ts#WaitUntil",
+   "title": "`WaitUntil` is declared 2 times with the same 4 members",
+   "at": "packages/coding-agent/src/tools/browser/cmux/cmux-tab.ts:116",
+   "notes": [
+    "packages/coding-agent/src/tools/browser/cmux/cmux-tab.ts:116: a copy of WaitUntil",
+    "packages/coding-agent/src/tools/browser/tern/tern-tab.ts:194: a copy of WaitUntil"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/coding-agent/src/tools/details/todo.ts#TodoStatus <-> packages/coding-agent/src/ui/tools/todo.tsx#TodoStatus",
+   "title": "`TodoStatus` is declared 2 times with the same 4 members",
+   "at": "packages/coding-agent/src/tools/details/todo.ts:11",
+   "notes": [
+    "packages/coding-agent/src/tools/details/todo.ts:11: a copy of TodoStatus",
+    "packages/coding-agent/src/ui/tools/todo.tsx:23: a copy of TodoStatus"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/coding-agent/src/tools/details/vibe.ts#VibeOp <-> packages/coding-agent/src/ui/tools/vibe.tsx#VibeOp",
+   "title": "`VibeOp` is declared 2 times with the same 5 members",
+   "at": "packages/coding-agent/src/tools/details/vibe.ts:2",
+   "notes": [
+    "packages/coding-agent/src/tools/details/vibe.ts:2: a copy of VibeOp",
+    "packages/coding-agent/src/ui/tools/vibe.tsx:20: a copy of VibeOp"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/coding-agent/src/tools/details/vibe.ts#VibeSessionState <-> packages/coding-agent/src/ui/tools/vibe.tsx#VibeSessionState",
+   "title": "`VibeSessionState` is declared 2 times with the same 4 members",
+   "at": "packages/coding-agent/src/tools/details/vibe.ts:24",
+   "notes": [
+    "packages/coding-agent/src/tools/details/vibe.ts:24: a copy of VibeSessionState",
+    "packages/coding-agent/src/ui/tools/vibe.tsx:22: a copy of VibeSessionState"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/metaharness/src/experiments.ts#ArmProjection <-> packages/metaharness/src/web/app.tsx#ArmProjection",
+   "title": "`ArmProjection` is declared 2 times with the same 5 members",
+   "at": "packages/metaharness/src/experiments.ts:9",
+   "notes": [
+    "packages/metaharness/src/experiments.ts:9: a copy of ArmProjection",
+    "packages/metaharness/src/web/app.tsx:55: a copy of ArmProjection"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/metaharness/src/experiments.ts#ArmSummary <-> packages/metaharness/src/web/app.tsx#ArmSummary",
+   "title": "`ArmSummary` is declared 2 times with the same 7 members",
+   "at": "packages/metaharness/src/experiments.ts:18",
+   "notes": [
+    "packages/metaharness/src/experiments.ts:18: a copy of ArmSummary",
+    "packages/metaharness/src/web/app.tsx:63: a copy of ArmSummary"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/metaharness/src/experiments.ts#ExperimentDetail <-> packages/metaharness/src/web/app.tsx#ExperimentDetail",
+   "title": "`ExperimentDetail` is declared 2 times with the same 5 members",
+   "at": "packages/metaharness/src/experiments.ts:48",
+   "notes": [
+    "packages/metaharness/src/experiments.ts:48: a copy of ExperimentDetail",
+    "packages/metaharness/src/web/app.tsx:88: a copy of ExperimentDetail"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/mnemopi/src/core/beam/types.ts#JsonPrimitive <-> packages/mnemopi/src/mcp-tools.ts#JsonPrimitive",
+   "title": "`JsonPrimitive` is declared 2 times with the same 4 members",
+   "at": "packages/mnemopi/src/core/beam/types.ts:4",
+   "notes": [
+    "packages/mnemopi/src/core/beam/types.ts:4: a copy of JsonPrimitive",
+    "packages/mnemopi/src/mcp-tools.ts:8: a copy of JsonPrimitive"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/stats/src/aggregator.ts#TimeRange <-> packages/stats/src/client/types.ts#TimeRange",
+   "title": "`TimeRange` is declared 2 times with the same 8 members",
+   "at": "packages/stats/src/aggregator.ts:495",
+   "notes": [
+    "packages/stats/src/aggregator.ts:495: a copy of TimeRange",
+    "packages/stats/src/client/types.ts:67: a copy of TimeRange"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "field-leak",
    "key": "packages/ai/src/utils/event-stream.ts#EventStream.queue",
@@ -1377,7 +1545,7 @@
   {
    "rule": "module-cycle",
    "key": "packages/coding-agent/src/activity <-> packages/coding-agent/src/advisor <-> packages/coding-agent/src/async <-> packages/coding-agent/src/auto-parallel <-> packages/coding-agent/src/auto-prewalk <-> packages/coding-agent/src/auto-thinking <-> packages/coding-agent/src/autocomplete <-> packages/coding-agent/src/autolearn <-> packages/coding-agent/src/autoresearch <-> packages/coding-agent/src/binja <-> packages/coding-agent/src/blob-broker <-> packages/coding-agent/src/capability <-> packages/coding-agent/src/cleanse <-> packages/coding-agent/src/cli <-> packages/coding-agent/src/collab <-> packages/coding-agent/src/commands <-> packages/coding-agent/src/commit <-> packages/coding-agent/src/commit/conventional <-> packages/coding-agent/src/commit/selective <-> packages/coding-agent/src/compress <-> packages/coding-agent/src/config <-> packages/coding-agent/src/daemon <-> packages/coding-agent/src/daemon/modules <-> packages/coding-agent/src/dap <-> packages/coding-agent/src/debug <-> packages/coding-agent/src/disasm <-> packages/coding-agent/src/discovery <-> packages/coding-agent/src/downloads <-> packages/coding-agent/src/edit <-> packages/coding-agent/src/eval <-> packages/coding-agent/src/eval/js <-> packages/coding-agent/src/eval/js/shared <-> packages/coding-agent/src/eval/py <-> packages/coding-agent/src/eval/speculation <-> packages/coding-agent/src/exa <-> packages/coding-agent/src/exec <-> packages/coding-agent/src/export <-> packages/coding-agent/src/export/html <-> packages/coding-agent/src/extensibility <-> packages/coding-agent/src/extensibility/custom-commands/bundled/annotate <-> packages/coding-agent/src/extensibility/custom-commands/bundled/review <-> packages/coding-agent/src/extensibility/custom-tools <-> packages/coding-agent/src/extensibility/extensions <-> packages/coding-agent/src/extensibility/inventory <-> packages/coding-agent/src/extensibility/plugins <-> packages/coding-agent/src/extensibility/plugins/marketplace <-> packages/coding-agent/src/ghidra <-> packages/coding-agent/src/goals <-> packages/coding-agent/src/goals/tools <-> packages/coding-agent/src/hindsight <-> packages/coding-agent/src/ida <-> packages/coding-agent/src/if-bench <-> packages/coding-agent/src/internal-urls <-> packages/coding-agent/src/irc <-> packages/coding-agent/src/job-widgets <-> packages/coding-agent/src/judgment <-> packages/coding-agent/src/launch <-> packages/coding-agent/src/live <-> packages/coding-agent/src/lsp <-> packages/coding-agent/src/lsp/mux <-> packages/coding-agent/src/mcp <-> packages/coding-agent/src/mcp/host <-> packages/coding-agent/src/memories <-> packages/coding-agent/src/memory-backend <-> packages/coding-agent/src/mnemopi <-> packages/coding-agent/src/modes <-> packages/coding-agent/src/modes/acp <-> packages/coding-agent/src/modes/components/extensions <-> packages/coding-agent/src/modes/controllers <-> packages/coding-agent/src/modes/interactive <-> packages/coding-agent/src/modes/rpc <-> packages/coding-agent/src/modes/utils <-> packages/coding-agent/src/modes/view-model/chrome <-> packages/coding-agent/src/modes/view-model/overlays <-> packages/coding-agent/src/modes/view-model/prompt <-> packages/coding-agent/src/modes/view-model/status-line <-> packages/coding-agent/src/plan-mode <-> packages/coding-agent/src/predict <-> packages/coding-agent/src/registry <-> packages/coding-agent/src/secrets <-> packages/coding-agent/src/security <-> packages/coding-agent/src/session <-> packages/coding-agent/src/session/transcript <-> packages/coding-agent/src/sharpshooter <-> packages/coding-agent/src/skillshare <-> packages/coding-agent/src/slash-commands <-> packages/coding-agent/src/slash-commands/helpers <-> packages/coding-agent/src/spotlight <-> packages/coding-agent/src/ssh <-> packages/coding-agent/src/stats <-> packages/coding-agent/src/stencil <-> packages/coding-agent/src/stream <-> packages/coding-agent/src/stt <-> packages/coding-agent/src/subprocess <-> packages/coding-agent/src/task <-> packages/coding-agent/src/thread <-> packages/coding-agent/src/tiny <-> packages/coding-agent/src/tools <-> packages/coding-agent/src/tools/browser <-> packages/coding-agent/src/tools/browser/relay <-> packages/coding-agent/src/tools/browser/relay/chrome <-> packages/coding-agent/src/tools/browser/tern <-> packages/coding-agent/src/tools/computer <-> packages/coding-agent/src/tools/details <-> packages/coding-agent/src/tools/jfind <-> packages/coding-agent/src/tts <-> packages/coding-agent/src/ui/apps <-> packages/coding-agent/src/ui/apps/autoresearch <-> packages/coding-agent/src/ui/apps/git <-> packages/coding-agent/src/ui/apps/live-visualizer <-> packages/coding-agent/src/ui/apps/protocol-probe <-> packages/coding-agent/src/ui/apps/ps-top <-> packages/coding-agent/src/ui/apps/raw-sse <-> packages/coding-agent/src/ui/apps/shell-visualizer <-> packages/coding-agent/src/ui/composer <-> packages/coding-agent/src/ui/dock <-> packages/coding-agent/src/ui/forms <-> packages/coding-agent/src/ui/forms/html-form <-> packages/coding-agent/src/ui/overlays <-> packages/coding-agent/src/ui/overlays/advisor-config <-> packages/coding-agent/src/ui/overlays/panels <-> packages/coding-agent/src/ui/overlays/pickers <-> packages/coding-agent/src/ui/overlays/plugins <-> packages/coding-agent/src/ui/overlays/settings <-> packages/coding-agent/src/ui/setup <-> packages/coding-agent/src/ui/setup/scenes <-> packages/coding-agent/src/ui/status <-> packages/coding-agent/src/ui/styles/advisor-config <-> packages/coding-agent/src/ui/styles/apps/autoresearch <-> packages/coding-agent/src/ui/styles/apps/git <-> packages/coding-agent/src/ui/styles/apps/live-visualizer <-> packages/coding-agent/src/ui/styles/apps/ps-top <-> packages/coding-agent/src/ui/styles/apps/shell-visualizer <-> packages/coding-agent/src/ui/styles/composer <-> packages/coding-agent/src/ui/styles/dock <-> packages/coding-agent/src/ui/styles/figures <-> packages/coding-agent/src/ui/styles/forms <-> packages/coding-agent/src/ui/styles/messages <-> packages/coding-agent/src/ui/styles/overlays <-> packages/coding-agent/src/ui/styles/panels <-> packages/coding-agent/src/ui/styles/pickers <-> packages/coding-agent/src/ui/styles/settings <-> packages/coding-agent/src/ui/styles/setup <-> packages/coding-agent/src/ui/styles/status <-> packages/coding-agent/src/ui/styles/tools <-> packages/coding-agent/src/ui/styles/transcript <-> packages/coding-agent/src/ui/tools <-> packages/coding-agent/src/ui/tools/task <-> packages/coding-agent/src/ui/transcript <-> packages/coding-agent/src/ui/transcript/figures <-> packages/coding-agent/src/ui/transcript/messages <-> packages/coding-agent/src/utils <-> packages/coding-agent/src/vibe <-> packages/coding-agent/src/web <-> packages/coding-agent/src/web/scrapers <-> packages/coding-agent/src/web/search <-> packages/coding-agent/src/web/search/providers <-> packages/coding-agent/src/worktree",
-   "title": "158 modules import each other; 759 imports go against the layers",
+   "title": "158 modules import each other; 742 imports go against the layers",
    "at": "packages/coding-agent/src/advisor/runtime.ts",
    "notes": [
     "upward import: packages/coding-agent/src/advisor/runtime.ts -> packages/coding-agent/src/eval/state.ts",
@@ -1545,6 +1713,15 @@
    "status": "new"
   },
   {
+   "rule": "wide-component",
+   "key": "packages/browser-relay/extension/panel/app.tsx#App",
+   "title": "`App` holds 18 pieces of state and 8 effects, more than 15 together",
+   "at": "packages/browser-relay/extension/panel/app.tsx:230",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
    "rule": "wide-directory",
    "key": "packages/ai/src/providers",
    "title": "`packages/ai/src/providers/` is wide: it holds 92 files and directories, more than 40",
@@ -1601,7 +1778,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/coding-agent/src/tools",
-   "title": "`packages/coding-agent/src/tools/` is wide: it holds 119 files and directories, more than 40",
+   "title": "`packages/coding-agent/src/tools/` is wide: it holds 118 files and directories, more than 40",
    "at": "packages/coding-agent/src/tools/acp-bridge.ts",
    "notes": [],
    "body": [],
@@ -1628,7 +1805,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/coding-agent/src/ui/styles/tools",
-   "title": "`packages/coding-agent/src/ui/styles/tools/` is wide: it holds 45 files and directories, more than 40",
+   "title": "`packages/coding-agent/src/ui/styles/tools/` is wide: it holds 44 files and directories, more than 40",
    "at": "packages/coding-agent/src/ui/styles/tools/agent-common.ts",
    "notes": [],
    "body": [],
@@ -1637,7 +1814,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/coding-agent/src/ui/tools",
-   "title": "`packages/coding-agent/src/ui/tools/` is wide: it holds 46 files and directories, more than 40",
+   "title": "`packages/coding-agent/src/ui/tools/` is wide: it holds 45 files and directories, more than 40",
    "at": "packages/coding-agent/src/ui/tools/agent-common.tsx",
    "notes": [],
    "body": [],

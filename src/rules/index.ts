@@ -1,12 +1,13 @@
 import { enabled, SetupError, type Config } from '../config.ts';
 import type { Model } from '../model.ts';
 import { classRules } from './classes.ts';
+import { copyRules } from './copies.ts';
 import { graphRules } from './graph.ts';
 import { reactRules } from './react.ts';
 import { shapeRules } from './shape.ts';
 import type { Finding, Rule } from './types.ts';
 
-export const RULES: Rule[] = [...graphRules, ...classRules, ...shapeRules, ...reactRules];
+export const RULES: Rule[] = [...graphRules, ...classRules, ...shapeRules, ...reactRules, ...copyRules];
 
 export function runRules(model: Model, config: Config): Finding[] {
   return RULES.filter((rule) => enabled(config, rule.id))

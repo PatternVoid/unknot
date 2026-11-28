@@ -57,10 +57,11 @@ ${ranked.map((r, i) => row(r, i + 1)).join('\n')}
 - Weights: module cycle 5; import cycle, tangle, field leak, forwardRef 3; wide injection, shallow module, prop drilling 2; long file, wide directory 1.
 - One design decision counts once. Field leaks count once per class, prop drilling once per component it starts in, and tangles as the number of hub classes that explain them: a god object tangled with 27 services is one knot, not 27. A pair already reported as forwardRef is not counted again as a tangle.
 - The score divides by the number of files plus 300, so a handful of findings in a small project does not sink it.
-- Only hand-written product source is read: tests, generated files, vendored code, examples and benchmarks are left out.
+- Only hand-written product source is read: tests, generated files, vendored code, examples, demos and benchmarks are left out.
 - Grades: A up to 18 knots per 1000 files, B up to 27, C up to 36, D up to 48, F above. Repositories under ${MIN_FILES} source files are scanned and left out of the ranking.
 - Every finding with its files and lines is in [bench/results/](bench/results).
-- Checked by hand, twice. Independent reviewers verified 260 findings line by line against the source: 95 from 8 repositories across the ranking, then 165 from the 10 lowest-graded ones. Every cause of a miss became a rule fix with a test, and all ${scanned.length} repositories were measured again at the same commits. The samples and every verdict are in [bench/audit/](bench/audit).
+- Checked by hand, twice. Independent reviewers verified 260 findings line by line against the source: 95 from 8 repositories across the ranking, then 165 from the 10 lowest-graded ones. Every cause of a miss became a rule fix with a test, and all ${scanned.length} repositories were measured again at the same commits. The rules added in 0.1.3 (\`duplicate-type\`, \`shared-state\`, \`wide-component\`) went through the same check on 46 findings before release. The samples and every verdict are in [bench/audit/](bench/audit).
+- The grade counts the ten rules the ranking started with, so grades stay comparable between versions; the three newer rules are reported in every scan.
 
 Run it yourself:
 

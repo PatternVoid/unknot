@@ -5,11 +5,61 @@
  "created": "2023-05-18",
  "pushed": "2026-11-26",
  "desc": "🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One ope",
- "measuredAt": "2026-11-27T12:06:31.375Z",
+ "measuredAt": "2026-11-28T12:40:34.497Z",
  "commit": "8a9655560a435a269c2ba865fd6c01c81c3cc6fc",
- "seconds": 14.8,
- "files": 5483,
+ "seconds": 13.5,
+ "files": 5480,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "web/src/ee/features/multi-tenant-sso/server/ssoConfigRouter.ts#SsoConfigRow <-> web/src/ee/features/sso-settings/components/SsoConfigsTable/SsoConfigsTable.tsx#SsoConfigRow",
+   "title": "`SsoConfigRow` is declared 2 times with the same 5 members",
+   "at": "web/src/ee/features/multi-tenant-sso/server/ssoConfigRouter.ts:16",
+   "notes": [
+    "web/src/ee/features/multi-tenant-sso/server/ssoConfigRouter.ts:16: a copy of SsoConfigRow",
+    "web/src/ee/features/sso-settings/components/SsoConfigsTable/SsoConfigsTable.tsx:9: a copy of SsoConfigRow"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "web/src/features/datasets/components/DatasetItemField.tsx#DatasetError <-> web/src/features/datasets/components/DatasetItemFieldSchemaErrors.tsx#DatasetError <-> web/src/features/datasets/hooks/useDatasetItemValidation.ts#DatasetError",
+   "title": "`DatasetError` is declared 3 times with the same 4 members",
+   "at": "web/src/features/datasets/components/DatasetItemField.tsx:24",
+   "notes": [
+    "web/src/features/datasets/components/DatasetItemField.tsx:24: a copy of DatasetError",
+    "web/src/features/datasets/components/DatasetItemFieldSchemaErrors.tsx:3: a copy of DatasetError",
+    "web/src/features/datasets/hooks/useDatasetItemValidation.ts:15: a copy of DatasetError"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "web/src/features/score-analytics/components/cards/DistributionBooleanCard.tsx#DistributionTab <-> web/src/features/score-analytics/components/cards/DistributionCategoricalCard.tsx#DistributionTab <-> web/src/features/score-analytics/components/cards/DistributionNumericCard.tsx#DistributionTab",
+   "title": "`DistributionTab` is declared 3 times with the same 4 members",
+   "at": "web/src/features/score-analytics/components/cards/DistributionBooleanCard.tsx:16",
+   "notes": [
+    "web/src/features/score-analytics/components/cards/DistributionBooleanCard.tsx:16: a copy of DistributionTab",
+    "web/src/features/score-analytics/components/cards/DistributionCategoricalCard.tsx:17: a copy of DistributionTab",
+    "web/src/features/score-analytics/components/cards/DistributionNumericCard.tsx:17: a copy of DistributionTab"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "web/src/features/score-analytics/hooks/useScoreAnalyticsQuery.ts#ObjectType <-> web/src/features/score-analytics/lib/analytics-url-state.ts#ObjectType",
+   "title": "`ObjectType` is declared 2 times with the same 5 members",
+   "at": "web/src/features/score-analytics/hooks/useScoreAnalyticsQuery.ts:23",
+   "notes": [
+    "web/src/features/score-analytics/hooks/useScoreAnalyticsQuery.ts:23: a copy of ObjectType",
+    "web/src/features/score-analytics/lib/analytics-url-state.ts:3: a copy of ObjectType"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "import-cycle",
    "key": "packages/shared/src/index.ts <-> packages/shared/src/server/services/DashboardService/types.ts",
@@ -19,7 +69,10 @@
     "packages/shared/src/index.ts imports packages/shared/src/server/services/DashboardService/types.ts",
     "packages/shared/src/server/services/DashboardService/types.ts imports packages/shared/src/index.ts"
    ],
-   "body": [],
+   "body": [
+    "closes only through a barrel, the cheap fix:",
+    "  packages/shared/src/server/services/DashboardService/types.ts imports packages/shared/src/index.ts: import packages/shared/src/interfaces/filters.ts directly"
+   ],
    "status": "new"
   },
   {
@@ -1066,25 +1119,18 @@
    "status": "new"
   },
   {
-   "rule": "shallow-module",
-   "key": "packages/shared/scripts/seeder/utils/clickhouse-builder.ts",
-   "title": "`packages/shared/scripts/seeder/utils/clickhouse-builder.ts` has 4 functions that only pass their arguments on",
-   "at": "packages/shared/scripts/seeder/utils/clickhouse-builder.ts:92",
-   "notes": [
-    "packages/shared/scripts/seeder/utils/clickhouse-builder.ts:92: ClickHouseQueryBuilder.executeTracesInsert ━▶ createTracesCh (packages/shared/src/server/test-utils/clickhouse-helpers.ts)",
-    "packages/shared/scripts/seeder/utils/clickhouse-builder.ts:102: ClickHouseQueryBuilder.executeObservationsInsert ━▶ createObservationsCh (packages/shared/src/server/test-utils/clickhouse-helpers.ts)",
-    "packages/shared/scripts/seeder/utils/clickhouse-builder.ts:112: ClickHouseQueryBuilder.executeDatasetRunItemsInsert ━▶ createDatasetRunItemsCh (packages/shared/src/server/test-utils/clickhouse-helpers.ts)",
-    "packages/shared/scripts/seeder/utils/clickhouse-builder.ts:122: ClickHouseQueryBuilder.executeScoresInsert ━▶ createScoresCh (packages/shared/src/server/test-utils/clickhouse-helpers.ts)"
-   ],
-   "body": [
-    "each one adds a name to learn and hides nothing"
-   ],
+   "rule": "wide-component",
+   "key": "web/src/features/playground/page/context/PlaygroundProvider.tsx#PlaygroundProvider",
+   "title": "`PlaygroundProvider` holds 11 pieces of state and 7 effects, more than 15 together",
+   "at": "web/src/features/playground/page/context/PlaygroundProvider.tsx:112",
+   "notes": [],
+   "body": [],
    "status": "new"
   },
   {
    "rule": "wide-directory",
    "key": "packages/shared/src/server",
-   "title": "`packages/shared/src/server/` is wide: it holds 52 files and directories, more than 40",
+   "title": "`packages/shared/src/server/` is wide: it holds 51 files and directories, more than 40",
    "at": "packages/shared/src/server/automations.ts",
    "notes": [],
    "body": [],

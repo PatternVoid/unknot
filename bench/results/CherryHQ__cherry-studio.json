@@ -5,11 +5,143 @@
  "created": "2024-05-24",
  "pushed": "2026-11-26",
  "desc": "Your AI workspace for models, agents, and productivity.",
- "measuredAt": "2026-11-27T12:04:00.352Z",
+ "measuredAt": "2026-11-28T12:38:34.939Z",
  "commit": "ed40bb22327298a2baf81238e771b79a82a11ffa",
- "seconds": 29.1,
- "files": 6587,
+ "seconds": 23.1,
+ "files": 6584,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "src/main/ai/observability/core/AiTurnTrace.ts#AgentRuntimeTraceContext <-> src/main/ai/runtime/types.ts#AgentRuntimeTraceContext",
+   "title": "`AgentRuntimeTraceContext` is declared 2 times with the same 6 members",
+   "at": "src/main/ai/observability/core/AiTurnTrace.ts:25",
+   "notes": [
+    "src/main/ai/observability/core/AiTurnTrace.ts:25: a copy of AgentRuntimeTraceContext",
+    "src/main/ai/runtime/types.ts:70: a copy of AgentRuntimeTraceContext"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/main/services/openClawProviderTypes.ts#Model <-> src/renderer/types/model.ts#Model",
+   "title": "`Model` is declared 2 times with the same 12 members",
+   "at": "src/main/services/openClawProviderTypes.ts:36",
+   "notes": [
+    "src/main/services/openClawProviderTypes.ts:36: a copy of Model",
+    "src/renderer/types/model.ts:33: a copy of Model"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/main/services/openClawProviderTypes.ts#ModelType <-> src/renderer/types/model.ts#ModelType",
+   "title": "`ModelType` is declared 2 times with the same 7 members",
+   "at": "src/main/services/openClawProviderTypes.ts:18",
+   "notes": [
+    "src/main/services/openClawProviderTypes.ts:18: a copy of ModelType",
+    "src/renderer/types/model.ts:3: a copy of ModelType"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/renderer/components/chat/resourceList/base/ResourceListContext.ts#ResourceListGroupReorderPayload <-> src/renderer/utils/chat/resourceListBase.ts#ResourceListGroupReorderPayload",
+   "title": "`ResourceListGroupReorderPayload` is declared 2 times with the same 6 members",
+   "at": "src/renderer/components/chat/resourceList/base/ResourceListContext.ts:90",
+   "notes": [
+    "src/renderer/components/chat/resourceList/base/ResourceListContext.ts:90: a copy of ResourceListGroupReorderPayload",
+    "src/renderer/utils/chat/resourceListBase.ts:25: a copy of ResourceListGroupReorderPayload"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/renderer/components/chat/resourceList/base/ResourceListContext.ts#ResourceListItemReorderPayload <-> src/renderer/utils/chat/resourceListBase.ts#ResourceListItemReorderPayload",
+   "title": "`ResourceListItemReorderPayload` is declared 2 times with the same 9 members",
+   "at": "src/renderer/components/chat/resourceList/base/ResourceListContext.ts:78",
+   "notes": [
+    "src/renderer/components/chat/resourceList/base/ResourceListContext.ts:78: a copy of ResourceListItemReorderPayload",
+    "src/renderer/utils/chat/resourceListBase.ts:13: a copy of ResourceListItemReorderPayload"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/renderer/components/RichEditor/command.ts#Command <-> src/renderer/components/RichEditor/types.ts#Command",
+   "title": "`Command` is declared 2 times with the same 11 members",
+   "at": "src/renderer/components/RichEditor/command.ts:39",
+   "notes": [
+    "src/renderer/components/RichEditor/command.ts:39: a copy of Command",
+    "src/renderer/components/RichEditor/types.ts:265: a copy of Command"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/renderer/components/RichEditor/command.ts#CommandCategory <-> src/renderer/components/RichEditor/types.ts#CommandCategory",
+   "title": "`CommandCategory` is declared 2 times with the same 6 members",
+   "at": "src/renderer/components/RichEditor/command.ts:54",
+   "notes": [
+    "src/renderer/components/RichEditor/command.ts:54: a copy of CommandCategory",
+    "src/renderer/components/RichEditor/types.ts:256: a copy of CommandCategory"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/renderer/pages/code/cliConfig/resolvers.ts#PiApi <-> src/shared/ai/piModelCompatibility.ts#PiApi",
+   "title": "`PiApi` is declared 2 times with the same 4 members",
+   "at": "src/renderer/pages/code/cliConfig/resolvers.ts:21",
+   "notes": [
+    "src/renderer/pages/code/cliConfig/resolvers.ts:21: a copy of PiApi",
+    "src/shared/ai/piModelCompatibility.ts:8: a copy of PiApi"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/renderer/services/PyodideService.ts#PyodideOutput <-> src/renderer/workers/pyodide.worker.ts#PyodideOutput",
+   "title": "`PyodideOutput` is declared 2 times with the same 4 members",
+   "at": "src/renderer/services/PyodideService.ts:18",
+   "notes": [
+    "src/renderer/services/PyodideService.ts:18: a copy of PyodideOutput",
+    "src/renderer/workers/pyodide.worker.ts:10: a copy of PyodideOutput"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/renderer/types/error.ts#SerializedError <-> src/shared/types/error.ts#SerializedError",
+   "title": "`SerializedError` is declared 2 times with the same 4 members",
+   "at": "src/renderer/types/error.ts:40",
+   "notes": [
+    "src/renderer/types/error.ts:40: a copy of SerializedError",
+    "src/shared/types/error.ts:21: a copy of SerializedError"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/renderer/windows/quickAssistant/chat/ChatWindow.tsx#Props <-> src/renderer/windows/quickAssistant/chat/components/Messages.tsx#Props",
+   "title": "`Props` is declared 2 times with the same 5 members",
+   "at": "src/renderer/windows/quickAssistant/chat/ChatWindow.tsx:9",
+   "notes": [
+    "src/renderer/windows/quickAssistant/chat/ChatWindow.tsx:9: a copy of Props",
+    "src/renderer/windows/quickAssistant/chat/components/Messages.tsx:15: a copy of Props"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "field-leak",
    "key": "packages/agent-runtime-pi/src/sessionEvents.ts#SessionEvents.summaryFailure",
@@ -108,7 +240,13 @@
     "src/main/ai/channels/index.ts imports src/main/ai/channels/ChannelMessageHandler.ts"
    ],
    "body": [
-    "in the cycle: src/main/ai/channels/ChannelManager.ts, src/main/ai/channels/ChannelMessageHandler.ts, src/main/ai/channels/index.ts, src/main/ai/mcp/servers/cherryAutonomyTools.ts, src/main/ai/mcp/servers/cherryBuiltinTools.ts, src/main/ai/mcp/servers/cherryDocumentTools.ts, src/main/ai/runtime/agentMcpServers.ts, and 10 more"
+    "in the cycle: src/main/ai/channels/ChannelManager.ts, src/main/ai/channels/ChannelMessageHandler.ts, src/main/ai/channels/index.ts, src/main/ai/mcp/servers/cherryAutonomyTools.ts, src/main/ai/mcp/servers/cherryBuiltinTools.ts, src/main/ai/mcp/servers/cherryDocumentTools.ts, src/main/ai/runtime/agentMcpServers.ts, and 10 more",
+    "closes only through a barrel, the cheap fix:",
+    "  src/main/ai/channels/ChannelMessageHandler.ts imports src/main/ai/streamManager/index.ts: import src/main/ai/streamManager/api/startAgentSessionRun.ts, src/main/ai/streamManager/listeners/ChannelAdapterListener.ts directly",
+    "  src/main/ai/mcp/servers/cherryAutonomyTools.ts imports src/main/ai/channels/index.ts: import src/main/ai/channels/channelCommands.ts, src/main/ai/channels/security/OutputSanitizer.ts, src/main/ai/channels/security/WorkspaceFileGuard.ts directly",
+    "  src/main/ai/mcp/servers/cherryDocumentTools.ts imports src/main/ai/channels/index.ts: import src/main/ai/channels/security/WorkspaceFileGuard.ts, src/main/ai/channels/security/localFileResolver.ts directly",
+    "  src/main/ai/streamManager/context/AgentChatContextProvider.ts imports src/main/ai/runtime/claudeCode/index.ts: import src/main/ai/runtime/claudeCode/claudeContext.ts directly",
+    "  src/main/ai/streamManager/listeners/ChannelAdapterListener.ts imports src/main/ai/channels/index.ts: import src/main/ai/channels/security/OutputSanitizer.ts directly"
    ],
    "status": "new"
   },
@@ -1439,6 +1577,213 @@
    "body": [
     "WebMcpTools (src/main/features/browser/session/WebMcpTools.ts) ◀━━▶ GuestSession (src/main/features/browser/session/GuestSession.ts)"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/file-preview/src/plugins/pdf/PdfFilePreview.tsx#PdfFilePreview",
+   "title": "`PdfFilePreview` holds 10 pieces of state and 11 effects, more than 15 together",
+   "at": "packages/file-preview/src/plugins/pdf/PdfFilePreview.tsx:119",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/components/chat/messages/MessageList.tsx#MessageList",
+   "title": "`MessageList` holds 5 pieces of state and 12 effects, more than 15 together",
+   "at": "src/renderer/components/chat/messages/MessageList.tsx:201",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/components/chat/panes/ArtifactPane.tsx#ArtifactPaneView",
+   "title": "`ArtifactPaneView` holds 9 pieces of state and 13 effects, more than 15 together",
+   "at": "src/renderer/components/chat/panes/ArtifactPane.tsx:317",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/components/chat/panes/Shell/RightPanel.tsx#RightPanelProvider",
+   "title": "`RightPanelProvider` holds 10 pieces of state and 6 effects, more than 15 together",
+   "at": "src/renderer/components/chat/panes/Shell/RightPanel.tsx:184",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/components/CodeViewer.tsx#CodeViewer",
+   "title": "`CodeViewer` holds 4 pieces of state and 16 effects, more than 15 together",
+   "at": "src/renderer/components/CodeViewer.tsx:129",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/components/composer/ComposerSurfaceRuntime.tsx#ComposerSurfaceRuntime",
+   "title": "`ComposerSurfaceRuntime` holds 3 pieces of state and 24 effects, more than 15 together",
+   "at": "src/renderer/components/composer/ComposerSurfaceRuntime.tsx:577",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/components/composer/variants/AgentComposer.tsx#AgentComposerInner",
+   "title": "`AgentComposerInner` holds 8 pieces of state and 16 effects, more than 15 together",
+   "at": "src/renderer/components/composer/variants/AgentComposer.tsx:522",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/components/composer/variants/ChatComposer.tsx#ChatComposerInner",
+   "title": "`ChatComposerInner` holds 12 pieces of state and 18 effects, more than 15 together",
+   "at": "src/renderer/components/composer/variants/ChatComposer.tsx:368",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/components/ModelSelector/ModelSelector.tsx#ModelSelector",
+   "title": "`ModelSelector` holds 9 pieces of state and 9 effects, more than 15 together",
+   "at": "src/renderer/components/ModelSelector/ModelSelector.tsx:406",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/components/QuickPanel/QuickPanelProvider.tsx#QuickPanelProvider",
+   "title": "`QuickPanelProvider` holds 23 pieces of state and 1 effect, more than 15 together",
+   "at": "src/renderer/components/QuickPanel/QuickPanelProvider.tsx:23",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/components/QuickPanel/QuickPanelView.tsx#QuickPanelView",
+   "title": "`QuickPanelView` holds 9 pieces of state and 12 effects, more than 15 together",
+   "at": "src/renderer/components/QuickPanel/QuickPanelView.tsx:102",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/hooks/resourceCatalog/useResourceCatalogController.ts#useResourceCatalogController",
+   "title": "`useResourceCatalogController` holds 17 pieces of state and 3 effects, more than 15 together",
+   "at": "src/renderer/hooks/resourceCatalog/useResourceCatalogController.ts:69",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/pages/agents/AgentPage.tsx#AgentPage",
+   "title": "`AgentPage` holds 12 pieces of state and 13 effects, more than 15 together",
+   "at": "src/renderer/pages/agents/AgentPage.tsx:109",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/pages/agents/components/AgentRightPane/AgentRightPane.tsx#AgentRightPaneStateProvider",
+   "title": "`AgentRightPaneStateProvider` holds 10 pieces of state and 9 effects, more than 15 together",
+   "at": "src/renderer/pages/agents/components/AgentRightPane/AgentRightPane.tsx:612",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/pages/files/FilesPage.tsx#FilesPage",
+   "title": "`FilesPage` holds 8 pieces of state and 9 effects, more than 15 together",
+   "at": "src/renderer/pages/files/FilesPage.tsx:271",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/pages/knowledge/KnowledgePageProvider.tsx#KnowledgePageProvider",
+   "title": "`KnowledgePageProvider` holds 21 pieces of state and 3 effects, more than 15 together",
+   "at": "src/renderer/pages/knowledge/KnowledgePageProvider.tsx:116",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/pages/notes/NotesPage.tsx#NotesPage",
+   "title": "`NotesPage` holds 5 pieces of state and 11 effects, more than 15 together",
+   "at": "src/renderer/pages/notes/NotesPage.tsx:67",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/pages/settings/McpSettings/McpSettings.tsx#McpSettingsContent",
+   "title": "`McpSettingsContent` holds 11 pieces of state and 5 effects, more than 15 together",
+   "at": "src/renderer/pages/settings/McpSettings/McpSettings.tsx:74",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/pages/settings/ProviderSettings/ConnectionSettings/ProviderApiSetupDialog.tsx#ProviderApiSetupDialog",
+   "title": "`ProviderApiSetupDialog` holds 14 pieces of state and 4 effects, more than 15 together",
+   "at": "src/renderer/pages/settings/ProviderSettings/ConnectionSettings/ProviderApiSetupDialog.tsx:77",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/pages/settings/ProviderSettings/ProviderList/ProviderEditorDrawer.tsx#ProviderEditorDrawer",
+   "title": "`ProviderEditorDrawer` holds 15 pieces of state and 3 effects, more than 15 together",
+   "at": "src/renderer/pages/settings/ProviderSettings/ProviderList/ProviderEditorDrawer.tsx:142",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/pages/settings/VoiceSettings/VoiceSettings.tsx#VoiceSettings",
+   "title": "`VoiceSettings` holds 23 pieces of state and 11 effects, more than 15 together",
+   "at": "src/renderer/pages/settings/VoiceSettings/VoiceSettings.tsx:205",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/windows/quickAssistant/home/HomeWindow.tsx#HomeWindow",
+   "title": "`HomeWindow` holds 11 pieces of state and 6 effects, more than 15 together",
+   "at": "src/renderer/windows/quickAssistant/home/HomeWindow.tsx:78",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/renderer/windows/selection/action/components/ActionTranslate.tsx#ActionTranslate",
+   "title": "`ActionTranslate` holds 12 pieces of state and 4 effects, more than 15 together",
+   "at": "src/renderer/windows/selection/action/components/ActionTranslate.tsx:43",
+   "notes": [],
+   "body": [],
    "status": "new"
   },
   {

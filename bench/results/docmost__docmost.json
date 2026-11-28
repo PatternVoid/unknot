@@ -5,11 +5,35 @@
  "created": "2023-08-03",
  "pushed": "2026-11-25",
  "desc": "Docmost is an open-source collaborative wiki and documentation software. It is an open-source alternative to Confluence and Notion.",
- "measuredAt": "2026-11-27T12:13:14.477Z",
+ "measuredAt": "2026-11-28T12:46:05.909Z",
  "commit": "1f5e550518fcffa996ebc91939bc8639e171da2b",
- "seconds": 4.7,
- "files": 1808,
+ "seconds": 4,
+ "files": 1807,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "apps/client/src/features/editor/components/bubble-menu/node-selector.tsx#BubbleMenuItem <-> apps/client/src/features/editor/components/bubble-menu/text-alignment-selector.tsx#BubbleMenuItem",
+   "title": "`BubbleMenuItem` is declared 2 times with the same 4 members",
+   "at": "apps/client/src/features/editor/components/bubble-menu/node-selector.tsx:31",
+   "notes": [
+    "apps/client/src/features/editor/components/bubble-menu/node-selector.tsx:31: a copy of BubbleMenuItem",
+    "apps/client/src/features/editor/components/bubble-menu/text-alignment-selector.tsx:22: a copy of BubbleMenuItem"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/server/src/integrations/transactional/emails/siem-destination-disabled-email.tsx#Props <-> apps/server/src/integrations/transactional/emails/siem-destination-failing-email.tsx#Props",
+   "title": "`Props` is declared 2 times with the same 5 members",
+   "at": "apps/server/src/integrations/transactional/emails/siem-destination-disabled-email.tsx:6",
+   "notes": [
+    "apps/server/src/integrations/transactional/emails/siem-destination-disabled-email.tsx:6: a copy of Props",
+    "apps/server/src/integrations/transactional/emails/siem-destination-failing-email.tsx:6: a copy of Props"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "field-leak",
    "key": "apps/server/src/core/integration/registry/integration-provider.interface.ts#IntegrationProvider.definition",
@@ -113,7 +137,9 @@
     "apps/client/src/ee/api-key/index.ts imports apps/client/src/ee/api-key/components/create-api-key-modal.tsx"
    ],
    "body": [
-    "in the cycle: apps/client/src/ee/api-key/components/create-api-key-modal.tsx, apps/client/src/ee/api-key/components/revoke-api-key-modal.tsx, apps/client/src/ee/api-key/components/update-api-key-modal.tsx, apps/client/src/ee/api-key/index.ts, apps/client/src/ee/api-key/queries/api-key-query.ts"
+    "in the cycle: apps/client/src/ee/api-key/components/create-api-key-modal.tsx, apps/client/src/ee/api-key/components/revoke-api-key-modal.tsx, apps/client/src/ee/api-key/components/update-api-key-modal.tsx, apps/client/src/ee/api-key/index.ts, apps/client/src/ee/api-key/queries/api-key-query.ts",
+    "closes only through a barrel, the cheap fix:",
+    "  apps/client/src/ee/api-key/queries/api-key-query.ts imports apps/client/src/ee/api-key/index.ts: import apps/client/src/ee/api-key/services/api-key-service.ts directly"
    ],
    "status": "new"
   },
@@ -141,7 +167,16 @@
     "apps/client/src/ee/mfa/index.ts imports apps/client/src/ee/mfa/components/mfa-backup-codes-modal.tsx"
    ],
    "body": [
-    "in the cycle: apps/client/src/ee/mfa/components/mfa-backup-codes-modal.tsx, apps/client/src/ee/mfa/components/mfa-challenge.tsx, apps/client/src/ee/mfa/components/mfa-disable-modal.tsx, apps/client/src/ee/mfa/components/mfa-settings.tsx, apps/client/src/ee/mfa/components/mfa-setup-modal.tsx, apps/client/src/ee/mfa/hooks/use-mfa-page-protection.ts, apps/client/src/ee/mfa/index.ts, and 2 more"
+    "in the cycle: apps/client/src/ee/mfa/components/mfa-backup-codes-modal.tsx, apps/client/src/ee/mfa/components/mfa-challenge.tsx, apps/client/src/ee/mfa/components/mfa-disable-modal.tsx, apps/client/src/ee/mfa/components/mfa-settings.tsx, apps/client/src/ee/mfa/components/mfa-setup-modal.tsx, apps/client/src/ee/mfa/hooks/use-mfa-page-protection.ts, apps/client/src/ee/mfa/index.ts, and 2 more",
+    "closes only through a barrel, the cheap fix:",
+    "  apps/client/src/ee/mfa/components/mfa-backup-codes-modal.tsx imports apps/client/src/ee/mfa/index.ts: import apps/client/src/ee/mfa/services/mfa-service.ts directly",
+    "  apps/client/src/ee/mfa/components/mfa-challenge.tsx imports apps/client/src/ee/mfa/index.ts: import apps/client/src/ee/mfa/services/mfa-service.ts directly",
+    "  apps/client/src/ee/mfa/components/mfa-disable-modal.tsx imports apps/client/src/ee/mfa/index.ts: import apps/client/src/ee/mfa/services/mfa-service.ts directly",
+    "  apps/client/src/ee/mfa/components/mfa-settings.tsx imports apps/client/src/ee/mfa/index.ts: import apps/client/src/ee/mfa/components/mfa-backup-codes-modal.tsx, apps/client/src/ee/mfa/components/mfa-disable-modal.tsx, apps/client/src/ee/mfa/components/mfa-setup-modal.tsx, apps/client/src/ee/mfa/services/mfa-service.ts directly",
+    "  apps/client/src/ee/mfa/components/mfa-setup-modal.tsx imports apps/client/src/ee/mfa/index.ts: import apps/client/src/ee/mfa/services/mfa-service.ts directly",
+    "  apps/client/src/ee/mfa/hooks/use-mfa-page-protection.ts imports apps/client/src/ee/mfa/index.ts: import apps/client/src/ee/mfa/services/mfa-service.ts directly",
+    "  apps/client/src/ee/mfa/pages/mfa-challenge-page.tsx imports apps/client/src/ee/mfa/index.ts: import apps/client/src/ee/mfa/components/mfa-challenge.tsx, apps/client/src/ee/mfa/hooks/use-mfa-page-protection.ts directly",
+    "  apps/client/src/ee/mfa/pages/mfa-setup-required-page.tsx imports apps/client/src/ee/mfa/index.ts: import apps/client/src/ee/mfa/components/mfa-setup-modal.tsx, apps/client/src/ee/mfa/hooks/use-mfa-page-protection.ts directly"
    ],
    "status": "new"
   },
@@ -155,7 +190,11 @@
     "apps/client/src/ee/page-permission/index.ts imports apps/client/src/ee/page-permission/components/page-permission-list.tsx"
    ],
    "body": [
-    "in the cycle: apps/client/src/ee/page-permission/components/page-permission-list.tsx, apps/client/src/ee/page-permission/components/page-permission-tab.tsx, apps/client/src/ee/page-permission/components/page-share-modal.tsx, apps/client/src/ee/page-permission/index.ts"
+    "in the cycle: apps/client/src/ee/page-permission/components/page-permission-list.tsx, apps/client/src/ee/page-permission/components/page-permission-tab.tsx, apps/client/src/ee/page-permission/components/page-share-modal.tsx, apps/client/src/ee/page-permission/index.ts",
+    "closes only through a barrel, the cheap fix:",
+    "  apps/client/src/ee/page-permission/components/page-permission-list.tsx imports apps/client/src/ee/page-permission/index.ts: import apps/client/src/ee/page-permission/components/page-permission-item.tsx directly",
+    "  apps/client/src/ee/page-permission/components/page-permission-tab.tsx imports apps/client/src/ee/page-permission/index.ts: import apps/client/src/ee/page-permission/components/general-access-select.tsx, apps/client/src/ee/page-permission/components/page-permission-list.tsx directly",
+    "  apps/client/src/ee/page-permission/components/page-share-modal.tsx imports apps/client/src/ee/page-permission/index.ts: import apps/client/src/ee/page-permission/components/page-permission-tab.tsx directly"
    ],
    "status": "new"
   },

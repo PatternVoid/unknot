@@ -5,11 +5,60 @@
  "created": "2025-12-28",
  "pushed": "2026-11-26",
  "desc": "The workspace to stay in the loop and on top of agents - shape, decide, plan, annotate, review code, share with team, and send all feedback ",
- "measuredAt": "2026-11-27T12:18:05.792Z",
+ "measuredAt": "2026-11-28T12:50:07.540Z",
  "commit": "791ad2485a566639325164978847091ffd3b0824",
- "seconds": 42.3,
- "files": 3304,
+ "seconds": 35.9,
+ "files": 3295,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "apps/pi-extension/plannotator-browser.ts#PlanReviewDecision <-> apps/pi-extension/server/serverPlan.ts#PlanReviewDecision",
+   "title": "`PlanReviewDecision` is declared 2 times with the same 7 members",
+   "at": "apps/pi-extension/plannotator-browser.ts:79",
+   "notes": [
+    "apps/pi-extension/plannotator-browser.ts:79: a copy of PlanReviewDecision",
+    "apps/pi-extension/server/serverPlan.ts:88: a copy of PlanReviewDecision"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/inbox/compose/launchTip.ts#Box <-> packages/inbox/sidebarTip.ts#Box",
+   "title": "`Box` is declared 2 times with the same 6 members",
+   "at": "packages/inbox/compose/launchTip.ts:70",
+   "notes": [
+    "packages/inbox/compose/launchTip.ts:70: a copy of Box",
+    "packages/inbox/sidebarTip.ts:59: a copy of Box"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/inbox/composerDrag.ts#Box <-> packages/inbox/gridMove.ts#Box <-> packages/inbox/settle.ts#Box",
+   "title": "`Box` is declared 3 times with the same 4 members",
+   "at": "packages/inbox/composerDrag.ts:70",
+   "notes": [
+    "packages/inbox/composerDrag.ts:70: a copy of Box",
+    "packages/inbox/gridMove.ts:8: a copy of Box",
+    "packages/inbox/settle.ts:79: a copy of Box"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/system/src/layout/types.ts#Rect <-> packages/system/src/view/camera.ts#Rect",
+   "title": "`Rect` is declared 2 times with the same 4 members",
+   "at": "packages/system/src/layout/types.ts:5",
+   "notes": [
+    "packages/system/src/layout/types.ts:5: a copy of Rect",
+    "packages/system/src/view/camera.ts:18: a copy of Rect"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "field-leak",
    "key": "packages/diagrams/src/paint.ts#Painter.parts",
@@ -839,6 +888,249 @@
    "body": [
     "SidebarContainer ━▶ FileBrowser ━▶ DirSection ━▶ TreeNode"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/editor/App.tsx#App",
+   "title": "`App` holds 126 pieces of state and 58 effects, more than 15 together",
+   "at": "packages/editor/App.tsx:528",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/inbox/App.tsx#Inbox",
+   "title": "`Inbox` holds 90 pieces of state and 75 effects, more than 15 together",
+   "at": "packages/inbox/App.tsx:295",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/inbox/components/AttachmentPane.tsx#AttachmentPane",
+   "title": "`AttachmentPane` holds 34 pieces of state and 45 effects, more than 15 together",
+   "at": "packages/inbox/components/AttachmentPane.tsx:363",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/inbox/components/ImageAttachmentView.tsx#ImageAttachmentView",
+   "title": "`ImageAttachmentView` holds 12 pieces of state and 10 effects, more than 15 together",
+   "at": "packages/inbox/components/ImageAttachmentView.tsx:87",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/inbox/components/PairFlow.tsx#PairFlow",
+   "title": "`PairFlow` holds 12 pieces of state and 4 effects, more than 15 together",
+   "at": "packages/inbox/components/PairFlow.tsx:101",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/inbox/components/ReviewPane.tsx#ReviewPane",
+   "title": "`ReviewPane` holds 20 pieces of state and 16 effects, more than 15 together",
+   "at": "packages/inbox/components/ReviewPane.tsx:157",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/inbox/components/Thread.tsx#ThreadPane",
+   "title": "`ThreadPane` holds 52 pieces of state and 56 effects, more than 15 together",
+   "at": "packages/inbox/components/Thread.tsx:220",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/inbox/components/VideoAttachmentView.tsx#VideoAttachmentView",
+   "title": "`VideoAttachmentView` holds 15 pieces of state and 6 effects, more than 15 together",
+   "at": "packages/inbox/components/VideoAttachmentView.tsx:116",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/inbox/compose/ComposeDialog.tsx#ComposeDialog",
+   "title": "`ComposeDialog` holds 33 pieces of state and 28 effects, more than 15 together",
+   "at": "packages/inbox/compose/ComposeDialog.tsx:218",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/inbox/decisions/DecisionMode.tsx#DecisionMode",
+   "title": "`DecisionMode` holds 16 pieces of state and 10 effects, more than 15 together",
+   "at": "packages/inbox/decisions/DecisionMode.tsx:169",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/inbox/floaters/FloaterBox.tsx#FloaterBox",
+   "title": "`FloaterBox` holds 9 pieces of state and 7 effects, more than 15 together",
+   "at": "packages/inbox/floaters/FloaterBox.tsx:79",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/inbox/prs/SheetPage.tsx#SheetPage",
+   "title": "`SheetPage` holds 11 pieces of state and 7 effects, more than 15 together",
+   "at": "packages/inbox/prs/SheetPage.tsx:140",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/inbox/pulls/PullReview.tsx#LayerReview",
+   "title": "`LayerReview` holds 21 pieces of state and 19 effects, more than 15 together",
+   "at": "packages/inbox/pulls/PullReview.tsx:307",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/inbox/search/SearchPalette.tsx#SearchPalette",
+   "title": "`SearchPalette` holds 11 pieces of state and 12 effects, more than 15 together",
+   "at": "packages/inbox/search/SearchPalette.tsx:457",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/inbox/system/SetupDialog.tsx#SystemSetupDialog",
+   "title": "`SystemSetupDialog` holds 16 pieces of state and 5 effects, more than 15 together",
+   "at": "packages/inbox/system/SetupDialog.tsx:54",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/review-editor/App.tsx#ReviewApp",
+   "title": "`ReviewApp` holds 123 pieces of state and 45 effects, more than 15 together",
+   "at": "packages/review-editor/App.tsx:474",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/review-editor/components/AllFilesCodeView.tsx#AllFilesCodeViewBody",
+   "title": "`AllFilesCodeViewBody` holds 12 pieces of state and 52 effects, more than 15 together",
+   "at": "packages/review-editor/components/AllFilesCodeView.tsx:910",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/review-editor/components/DiffViewer.tsx#DiffViewer",
+   "title": "`DiffViewer` holds 5 pieces of state and 14 effects, more than 15 together",
+   "at": "packages/review-editor/components/DiffViewer.tsx:344",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/review-editor/hooks/useAnnotationToolbar.ts#useAnnotationToolbar",
+   "title": "`useAnnotationToolbar` holds 13 pieces of state and 4 effects, more than 15 together",
+   "at": "packages/review-editor/hooks/useAnnotationToolbar.ts:73",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/system/src/view/SystemView.tsx#SystemView",
+   "title": "`SystemView` holds 9 pieces of state and 10 effects, more than 15 together",
+   "at": "packages/system/src/view/SystemView.tsx:95",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/ui/components/CommentPopover.tsx#CommentPopover",
+   "title": "`CommentPopover` holds 11 pieces of state and 14 effects, more than 15 together",
+   "at": "packages/ui/components/CommentPopover.tsx:415",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/ui/components/html-embed/HtmlEmbedBlock.tsx#HtmlEmbedBlock",
+   "title": "`HtmlEmbedBlock` holds 12 pieces of state and 8 effects, more than 15 together",
+   "at": "packages/ui/components/html-embed/HtmlEmbedBlock.tsx:261",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/ui/components/html-viewer/HtmlViewer.tsx#HtmlViewer",
+   "title": "`HtmlViewer` holds 13 pieces of state and 29 effects, more than 15 together",
+   "at": "packages/ui/components/html-viewer/HtmlViewer.tsx:699",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/ui/components/ImageLightbox.tsx#ImageLightbox",
+   "title": "`ImageLightbox` holds 15 pieces of state and 6 effects, more than 15 together",
+   "at": "packages/ui/components/ImageLightbox.tsx:190",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/ui/components/MarkdownContentsRail.tsx#MarkdownContentsRail",
+   "title": "`MarkdownContentsRail` holds 8 pieces of state and 10 effects, more than 15 together",
+   "at": "packages/ui/components/MarkdownContentsRail.tsx:378",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/ui/components/Settings.tsx#Settings",
+   "title": "`Settings` holds 21 pieces of state and 7 effects, more than 15 together",
+   "at": "packages/ui/components/Settings.tsx:681",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/ui/components/Viewer.tsx#Viewer",
+   "title": "`Viewer` holds 16 pieces of state and 13 effects, more than 15 together",
+   "at": "packages/ui/components/Viewer.tsx:894",
+   "notes": [],
+   "body": [],
    "status": "new"
   },
   {

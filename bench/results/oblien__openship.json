@@ -5,11 +5,71 @@
  "created": "2026-03-05",
  "pushed": "2026-11-26",
  "desc": "Self-hosted deployment platform",
- "measuredAt": "2026-11-27T12:17:23.019Z",
+ "measuredAt": "2026-11-28T12:49:33.372Z",
  "commit": "d27058efc043aa5e9beb7d55b11bd1cebed3886f",
- "seconds": 19,
+ "seconds": 14.9,
  "files": 3873,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "apps/api/src/modules/service-terminal/service-terminal.controller.ts#ConnState <-> apps/api/src/modules/terminal/terminal.controller.ts#ConnState",
+   "title": "`ConnState` is declared 2 times with the same 9 members",
+   "at": "apps/api/src/modules/service-terminal/service-terminal.controller.ts:410",
+   "notes": [
+    "apps/api/src/modules/service-terminal/service-terminal.controller.ts:410: a copy of ConnState",
+    "apps/api/src/modules/terminal/terminal.controller.ts:276: a copy of ConnState"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/api/src/modules/service-terminal/service-terminal.controller.ts#ControlOut <-> apps/api/src/modules/terminal/terminal.controller.ts#ControlOut",
+   "title": "`ControlOut` is declared 2 times with the same 4 members",
+   "at": "apps/api/src/modules/service-terminal/service-terminal.controller.ts:93",
+   "notes": [
+    "apps/api/src/modules/service-terminal/service-terminal.controller.ts:93: a copy of ControlOut",
+    "apps/api/src/modules/terminal/terminal.controller.ts:99: a copy of ControlOut"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/dashboard/src/app/(auth)/select-organization/page.tsx#MemberRole <-> apps/dashboard/src/app/(dashboard)/settings/_components/TeamTab.tsx#MemberRole",
+   "title": "`MemberRole` is declared 2 times with the same 4 members",
+   "at": "apps/dashboard/src/app/(auth)/select-organization/page.tsx:31",
+   "notes": [
+    "apps/dashboard/src/app/(auth)/select-organization/page.tsx:31: a copy of MemberRole",
+    "apps/dashboard/src/app/(dashboard)/settings/_components/TeamTab.tsx:46: a copy of MemberRole"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/dashboard/src/app/(dashboard)/(deployment)/deploy/[slug]/components/DnsConfiguration.tsx#DnsRecord <-> apps/dashboard/src/app/(dashboard)/projects/[id]/components/DomainSettings.tsx#DnsRecord",
+   "title": "`DnsRecord` is declared 2 times with the same 4 members",
+   "at": "apps/dashboard/src/app/(dashboard)/(deployment)/deploy/[slug]/components/DnsConfiguration.tsx:11",
+   "notes": [
+    "apps/dashboard/src/app/(dashboard)/(deployment)/deploy/[slug]/components/DnsConfiguration.tsx:11: a copy of DnsRecord",
+    "apps/dashboard/src/app/(dashboard)/projects/[id]/components/DomainSettings.tsx:54: a copy of DnsRecord"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/dashboard/src/app/(dashboard)/deployments/types.ts#DeploymentStats <-> apps/dashboard/src/components/deployments/types.ts#DeploymentStats",
+   "title": "`DeploymentStats` is declared 2 times with the same 6 members",
+   "at": "apps/dashboard/src/app/(dashboard)/deployments/types.ts:83",
+   "notes": [
+    "apps/dashboard/src/app/(dashboard)/deployments/types.ts:83: a copy of DeploymentStats",
+    "apps/dashboard/src/components/deployments/types.ts:36: a copy of DeploymentStats"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "import-cycle",
    "key": "packages/adapters/src/system/checks.ts <-> packages/adapters/src/system/installer.ts <-> packages/adapters/src/system/proxy/consent.ts <-> packages/adapters/src/system/proxy/ensure-container-edge.ts <-> packages/adapters/src/system/proxy/index.ts <-> packages/adapters/src/system/proxy/takeover.ts",
@@ -478,6 +538,294 @@
    "body": [
     "ComposeDeploymentBody ━▶ ComposeLogTerminal ━▶ BuildTerminal ━▶ TerminalSurface"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/dashboard/src/app/(dashboard)/apps/new/[appId]/page.tsx#AppInstallPage",
+   "title": "`AppInstallPage` holds 34 pieces of state and 13 effects, more than 15 together",
+   "at": "apps/dashboard/src/app/(dashboard)/apps/new/[appId]/page.tsx:216",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/dashboard/src/app/(dashboard)/apps/new/mail/page.tsx#MailWizardInner",
+   "title": "`MailWizardInner` holds 17 pieces of state and 3 effects, more than 15 together",
+   "at": "apps/dashboard/src/app/(dashboard)/apps/new/mail/page.tsx:53",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/dashboard/src/app/(dashboard)/emails/_components/admin/sending-tab.tsx#SendingTab",
+   "title": "`SendingTab` holds 18 pieces of state and 1 effect, more than 15 together",
+   "at": "apps/dashboard/src/app/(dashboard)/emails/_components/admin/sending-tab.tsx:88",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/dashboard/src/app/(dashboard)/emails/_components/mail-console.tsx#MailConsoleInner",
+   "title": "`MailConsoleInner` holds 23 pieces of state and 2 effects, more than 15 together",
+   "at": "apps/dashboard/src/app/(dashboard)/emails/_components/mail-console.tsx:85",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/dashboard/src/app/(dashboard)/issues/IssuesView.tsx#IssuesView",
+   "title": "`IssuesView` holds 12 pieces of state and 4 effects, more than 15 together",
+   "at": "apps/dashboard/src/app/(dashboard)/issues/IssuesView.tsx:65",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/dashboard/src/app/(dashboard)/projects/[id]/components/DomainSettings.tsx#DomainSettings",
+   "title": "`DomainSettings` holds 41 pieces of state and 15 effects, more than 15 together",
+   "at": "apps/dashboard/src/app/(dashboard)/projects/[id]/components/DomainSettings.tsx:347",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/dashboard/src/app/(dashboard)/projects/[id]/components/logs/TerminalLogs.tsx#TerminalLogs",
+   "title": "`TerminalLogs` holds 4 pieces of state and 15 effects, more than 15 together",
+   "at": "apps/dashboard/src/app/(dashboard)/projects/[id]/components/logs/TerminalLogs.tsx:60",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/dashboard/src/app/(dashboard)/projects/[id]/components/RouteRules.tsx#RouteRules",
+   "title": "`RouteRules` holds 17 pieces of state and 1 effect, more than 15 together",
+   "at": "apps/dashboard/src/app/(dashboard)/projects/[id]/components/RouteRules.tsx:38",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/dashboard/src/app/(dashboard)/projects/[id]/components/services/AddServiceModal.tsx#AddServiceForm",
+   "title": "`AddServiceForm` holds 19 pieces of state and 1 effect, more than 15 together",
+   "at": "apps/dashboard/src/app/(dashboard)/projects/[id]/components/services/AddServiceModal.tsx:273",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/dashboard/src/app/(dashboard)/projects/[id]/components/services/ServiceDetailPanel.tsx#ServiceDetailPanel",
+   "title": "`ServiceDetailPanel` holds 21 pieces of state and 6 effects, more than 15 together",
+   "at": "apps/dashboard/src/app/(dashboard)/projects/[id]/components/services/ServiceDetailPanel.tsx:92",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/dashboard/src/app/(dashboard)/projects/[id]/components/services/ServiceSettingsForm.tsx#ServiceSettingsForm",
+   "title": "`ServiceSettingsForm` holds 30 pieces of state and 1 effect, more than 15 together",
+   "at": "apps/dashboard/src/app/(dashboard)/projects/[id]/components/services/ServiceSettingsForm.tsx:71",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/dashboard/src/app/(dashboard)/projects/[id]/components/UseInProjectModal.tsx#ProjectConnectionForm",
+   "title": "`ProjectConnectionForm` holds 12 pieces of state and 5 effects, more than 15 together",
+   "at": "apps/dashboard/src/app/(dashboard)/projects/[id]/components/UseInProjectModal.tsx:74",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/dashboard/src/app/(dashboard)/servers/[serverId]/page.tsx#ServerDetail",
+   "title": "`ServerDetail` holds 18 pieces of state and 8 effects, more than 15 together",
+   "at": "apps/dashboard/src/app/(dashboard)/servers/[serverId]/page.tsx:71",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/dashboard/src/app/(dashboard)/servers/page.tsx#ServerInventoryPage",
+   "title": "`ServerInventoryPage` holds 14 pieces of state and 5 effects, more than 15 together",
+   "at": "apps/dashboard/src/app/(dashboard)/servers/page.tsx:76",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/dashboard/src/app/(onboarding)/onboarding/_components/ssh-step.tsx#SshStep",
+   "title": "`SshStep` holds 16 pieces of state and 1 effect, more than 15 together",
+   "at": "apps/dashboard/src/app/(onboarding)/onboarding/_components/ssh-step.tsx:16",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/dashboard/src/components/actions/WorkflowSetup.tsx#SetupForm",
+   "title": "`SetupForm` holds 30 pieces of state and 6 effects, more than 15 together",
+   "at": "apps/dashboard/src/components/actions/WorkflowSetup.tsx:107",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/dashboard/src/components/assistant/AssistantWorkspace.tsx#ConversationWorkspace",
+   "title": "`ConversationWorkspace` holds 14 pieces of state and 6 effects, more than 15 together",
+   "at": "apps/dashboard/src/components/assistant/AssistantWorkspace.tsx:306",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/dashboard/src/components/backup/CreateDestinationModal.tsx#ConfigureForm",
+   "title": "`ConfigureForm` holds 17 pieces of state and 1 effect, more than 15 together",
+   "at": "apps/dashboard/src/components/backup/CreateDestinationModal.tsx:351",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/dashboard/src/components/backup/PolicyEditor.tsx#PolicyEditor",
+   "title": "`PolicyEditor` holds 27 pieces of state and 1 effect, more than 15 together",
+   "at": "apps/dashboard/src/components/backup/PolicyEditor.tsx:170",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/dashboard/src/components/instance/InstanceLocation.tsx#InstanceMoveDialog",
+   "title": "`InstanceMoveDialog` holds 16 pieces of state and 2 effects, more than 15 together",
+   "at": "apps/dashboard/src/components/instance/InstanceLocation.tsx:397",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/dashboard/src/components/jobs/JobForm.tsx#JobFormContent",
+   "title": "`JobFormContent` holds 23 pieces of state and 1 effect, more than 15 together",
+   "at": "apps/dashboard/src/components/jobs/JobForm.tsx:56",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/dashboard/src/components/migration/PlatformMigrationWizard.tsx#PlatformMigrationWizard",
+   "title": "`PlatformMigrationWizard` holds 33 pieces of state and 5 effects, more than 15 together",
+   "at": "apps/dashboard/src/components/migration/PlatformMigrationWizard.tsx:37",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/dashboard/src/components/migration/ServerMigrationWizard.tsx#ServerMigrationWizard",
+   "title": "`ServerMigrationWizard` holds 37 pieces of state and 10 effects, more than 15 together",
+   "at": "apps/dashboard/src/components/migration/ServerMigrationWizard.tsx:253",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/dashboard/src/components/servers/clusters/NetworkWizard.tsx#NetworkWizard",
+   "title": "`NetworkWizard` holds 20 pieces of state and 4 effects, more than 15 together",
+   "at": "apps/dashboard/src/components/servers/clusters/NetworkWizard.tsx:47",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/dashboard/src/components/servers/server-form.tsx#ConnectedServerForm",
+   "title": "`ConnectedServerForm` holds 20 pieces of state and 2 effects, more than 15 together",
+   "at": "apps/dashboard/src/components/servers/server-form.tsx:80",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/dashboard/src/components/topology/ClusterDatabasePanel.tsx#ClusterDatabasePanelContent",
+   "title": "`ClusterDatabasePanelContent` holds 23 pieces of state and 3 effects, more than 15 together",
+   "at": "apps/dashboard/src/components/topology/ClusterDatabasePanel.tsx:70",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/dashboard/src/components/topology/ClusterVolumePanel.tsx#ClusterVolumePanel",
+   "title": "`ClusterVolumePanel` holds 15 pieces of state and 2 effects, more than 15 together",
+   "at": "apps/dashboard/src/components/topology/ClusterVolumePanel.tsx:26",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/dashboard/src/components/topology/ProjectTopology.tsx#ProjectTopology",
+   "title": "`ProjectTopology` holds 15 pieces of state and 3 effects, more than 15 together",
+   "at": "apps/dashboard/src/components/topology/ProjectTopology.tsx:84",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/dashboard/src/context/GitHubContext.tsx#GitHubProvider",
+   "title": "`GitHubProvider` holds 12 pieces of state and 6 effects, more than 15 together",
+   "at": "apps/dashboard/src/context/GitHubContext.tsx:150",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/dashboard/src/context/ProjectSettingsContext.tsx#ProjectSettingsState",
+   "title": "`ProjectSettingsState` holds 13 pieces of state and 10 effects, more than 15 together",
+   "at": "apps/dashboard/src/context/ProjectSettingsContext.tsx:350",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/email/client/components/context/command-palette-context.tsx#CommandPalette",
+   "title": "`CommandPalette` holds 14 pieces of state and 5 effects, more than 15 together",
+   "at": "apps/email/client/components/context/command-palette-context.tsx:175",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/email/client/components/create/email-composer.tsx#EmailComposer",
+   "title": "`EmailComposer` holds 16 pieces of state and 8 effects, more than 15 together",
+   "at": "apps/email/client/components/create/email-composer.tsx:104",
+   "notes": [],
+   "body": [],
    "status": "new"
   },
   {

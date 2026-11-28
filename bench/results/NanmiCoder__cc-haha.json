@@ -5,11 +5,269 @@
  "created": "2026-03-31",
  "pushed": "2026-11-26",
  "desc": "本地优先的跨平台 Claude Code / AI Agent 桌面工作台：多 Agent 协作、Git Worktree、代码 Diff、技能市场、多模型、Computer Use、桌面宠物；支持微信、飞书、钉钉及 H5 等远程访问。 | Local-first Claude ",
- "measuredAt": "2026-11-27T12:16:42.161Z",
+ "measuredAt": "2026-11-28T12:48:50.306Z",
  "commit": "caf7d65188b3723af016a3948edee8526d1b96e5",
- "seconds": 19.4,
- "files": 3810,
+ "seconds": 15,
+ "files": 3799,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "adapters/common/attachment/attachment-types.ts#ImPlatform <-> adapters/common/pairing.ts#ImPlatform",
+   "title": "`ImPlatform` is declared 2 times with the same 8 members",
+   "at": "adapters/common/attachment/attachment-types.ts:9",
+   "notes": [
+    "adapters/common/attachment/attachment-types.ts:9: a copy of ImPlatform",
+    "adapters/common/pairing.ts:16: a copy of ImPlatform"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "adapters/common/chat-runtime.ts#ChatRuntimeState <-> adapters/dingtalk/index.ts#ChatRuntimeState <-> adapters/feishu/index.ts#ChatRuntimeState <-> adapters/telegram/index.ts#ChatRuntimeState <-> adapters/wechat/index.ts#ChatRuntimeState <-> adapters/whatsapp/index.ts#ChatRuntimeState",
+   "title": "`ChatRuntimeState` is declared 6 times with the same 4 members",
+   "at": "adapters/common/chat-runtime.ts:47",
+   "notes": [
+    "adapters/common/chat-runtime.ts:47: a copy of ChatRuntimeState",
+    "adapters/dingtalk/index.ts:112: a copy of ChatRuntimeState",
+    "adapters/feishu/index.ts:125: a copy of ChatRuntimeState",
+    "adapters/telegram/index.ts:86: a copy of ChatRuntimeState",
+    "adapters/wechat/index.ts:152: a copy of ChatRuntimeState",
+    "adapters/whatsapp/index.ts:103: a copy of ChatRuntimeState"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "desktop/electron/services/nativeAppearance.ts#AppliedAppearance <-> desktop/src/lib/desktopHost/types.ts#AppliedAppearance",
+   "title": "`AppliedAppearance` is declared 2 times with the same 5 members",
+   "at": "desktop/electron/services/nativeAppearance.ts:48",
+   "notes": [
+    "desktop/electron/services/nativeAppearance.ts:48: a copy of AppliedAppearance",
+    "desktop/src/lib/desktopHost/types.ts:60: a copy of AppliedAppearance"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "desktop/electron/services/preview.ts#PreviewBounds <-> desktop/src/lib/desktopHost/types.ts#PreviewBounds",
+   "title": "`PreviewBounds` is declared 2 times with the same 4 members",
+   "at": "desktop/electron/services/preview.ts:7",
+   "notes": [
+    "desktop/electron/services/preview.ts:7: a copy of PreviewBounds",
+    "desktop/src/lib/desktopHost/types.ts:145: a copy of PreviewBounds"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "desktop/electron/services/terminal.ts#TerminalExitPayload <-> desktop/src/api/terminal.ts#TerminalExitPayload",
+   "title": "`TerminalExitPayload` is declared 2 times with the same 4 members",
+   "at": "desktop/electron/services/terminal.ts:35",
+   "notes": [
+    "desktop/electron/services/terminal.ts:35: a copy of TerminalExitPayload",
+    "desktop/src/api/terminal.ts:15: a copy of TerminalExitPayload"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "desktop/src/api/diagnostics.ts#LocalIndexState <-> desktop/src/types/session.ts#LocalIndexState",
+   "title": "`LocalIndexState` is declared 2 times with the same 4 members",
+   "at": "desktop/src/api/diagnostics.ts:47",
+   "notes": [
+    "desktop/src/api/diagnostics.ts:47: a copy of LocalIndexState",
+    "desktop/src/types/session.ts:9: a copy of LocalIndexState"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "desktop/src/api/diagnostics.ts#LocalIndexStatus <-> desktop/src/types/session.ts#LocalIndexStatus",
+   "title": "`LocalIndexStatus` is declared 2 times with the same 9 members",
+   "at": "desktop/src/api/diagnostics.ts:49",
+   "notes": [
+    "desktop/src/api/diagnostics.ts:49: a copy of LocalIndexStatus",
+    "desktop/src/types/session.ts:11: a copy of LocalIndexStatus"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "desktop/src/types/provider.ts#ModelMapping <-> desktop/src/types/providerPreset.ts#ModelMapping",
+   "title": "`ModelMapping` is declared 2 times with the same 5 members",
+   "at": "desktop/src/types/provider.ts:24",
+   "notes": [
+    "desktop/src/types/provider.ts:24: a copy of ModelMapping",
+    "desktop/src/types/providerPreset.ts:5: a copy of ModelMapping"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "scripts/quality-gate/mock-llm/planModeModelSwitch.ts#ToolBlock <-> scripts/quality-gate/mock-llm/teamRuntimeControls.ts#ToolBlock",
+   "title": "`ToolBlock` is declared 2 times with the same 7 members",
+   "at": "scripts/quality-gate/mock-llm/planModeModelSwitch.ts:14",
+   "notes": [
+    "scripts/quality-gate/mock-llm/planModeModelSwitch.ts:14: a copy of ToolBlock",
+    "scripts/quality-gate/mock-llm/teamRuntimeControls.ts:26: a copy of ToolBlock"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "scripts/refresh-windows-update-metadata.ts#UpdateFileMetadata <-> scripts/release-update-metadata.ts#UpdateFileMetadata",
+   "title": "`UpdateFileMetadata` is declared 2 times with the same 5 members",
+   "at": "scripts/refresh-windows-update-metadata.ts:9",
+   "notes": [
+    "scripts/refresh-windows-update-metadata.ts:9: a copy of UpdateFileMetadata",
+    "scripts/release-update-metadata.ts:7: a copy of UpdateFileMetadata"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/components/AutoUpdater.tsx#Props <-> src/components/AutoUpdaterWrapper.tsx#Props <-> src/components/NativeAutoUpdater.tsx#Props <-> src/components/PackageManagerAutoUpdater.tsx#Props",
+   "title": "`Props` is declared 4 times with the same 6 members",
+   "at": "src/components/AutoUpdater.tsx:15",
+   "notes": [
+    "src/components/AutoUpdater.tsx:15: a copy of Props",
+    "src/components/AutoUpdaterWrapper.tsx:11: a copy of Props",
+    "src/components/NativeAutoUpdater.tsx:43: a copy of Props",
+    "src/components/PackageManagerAutoUpdater.tsx:12: a copy of Props"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/entrypoints/agentSdkTypes.ts#CronJitterConfig <-> src/utils/cronTasks.ts#CronJitterConfig",
+   "title": "`CronJitterConfig` is declared 2 times with the same 6 members",
+   "at": "src/entrypoints/agentSdkTypes.ts:298",
+   "notes": [
+    "src/entrypoints/agentSdkTypes.ts:298: a copy of CronJitterConfig",
+    "src/utils/cronTasks.ts:471: a copy of CronJitterConfig"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/history.ts#StoredPastedContent <-> src/server/services/promptHistoryService.ts#StoredPastedContent",
+   "title": "`StoredPastedContent` is declared 2 times with the same 6 members",
+   "at": "src/history.ts:31",
+   "notes": [
+    "src/history.ts:31: a copy of StoredPastedContent",
+    "src/server/services/promptHistoryService.ts:17: a copy of StoredPastedContent"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/ink/bidi.ts#ClusteredChar <-> src/ink/output.ts#ClusteredChar",
+   "title": "`ClusteredChar` is declared 2 times with the same 4 members",
+   "at": "src/ink/bidi.ts:19",
+   "notes": [
+    "src/ink/bidi.ts:19: a copy of ClusteredChar",
+    "src/ink/output.ts:38: a copy of ClusteredChar"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/server/services/conversationService.ts#AttachmentRef <-> src/server/ws/events.ts#AttachmentRef",
+   "title": "`AttachmentRef` is declared 2 times with the same 6 members",
+   "at": "src/server/services/conversationService.ts:173",
+   "notes": [
+    "src/server/services/conversationService.ts:173: a copy of AttachmentRef",
+    "src/server/ws/events.ts:52: a copy of AttachmentRef"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/server/services/localIndex/types.ts#PersistedWorktreeSession <-> src/types/logs.ts#PersistedWorktreeSession",
+   "title": "`PersistedWorktreeSession` is declared 2 times with the same 9 members",
+   "at": "src/server/services/localIndex/types.ts:27",
+   "notes": [
+    "src/server/services/localIndex/types.ts:27: a copy of PersistedWorktreeSession",
+    "src/types/logs.ts:149: a copy of PersistedWorktreeSession"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/server/services/promptOptimizeService.ts#Pending <-> src/server/services/sideQuestionService.ts#Pending",
+   "title": "`Pending` is declared 2 times with the same 4 members",
+   "at": "src/server/services/promptOptimizeService.ts:21",
+   "notes": [
+    "src/server/services/promptOptimizeService.ts:21: a copy of Pending",
+    "src/server/services/sideQuestionService.ts:19: a copy of Pending"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/types/permissions.ts#ClassifierResult <-> src/utils/permissions/bashClassifier.ts#ClassifierResult",
+   "title": "`ClassifierResult` is declared 2 times with the same 4 members",
+   "at": "src/types/permissions.ts:335",
+   "notes": [
+    "src/types/permissions.ts:335: a copy of ClassifierResult",
+    "src/utils/permissions/bashClassifier.ts:5: a copy of ClassifierResult"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/types/permissions.ts#PermissionExplanation <-> src/utils/permissions/permissionExplainer.ts#PermissionExplanation",
+   "title": "`PermissionExplanation` is declared 2 times with the same 4 members",
+   "at": "src/types/permissions.ts:410",
+   "notes": [
+    "src/types/permissions.ts:410: a copy of PermissionExplanation",
+    "src/utils/permissions/permissionExplainer.ts:28: a copy of PermissionExplanation"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/vendor/computer-use-mcp/toolCalls.ts#CuCallTelemetry <-> src/vendor/computer-use-mcp/windowsLegacyToolCalls.ts#CuCallTelemetry",
+   "title": "`CuCallTelemetry` is declared 2 times with the same 5 members",
+   "at": "src/vendor/computer-use-mcp/toolCalls.ts:108",
+   "notes": [
+    "src/vendor/computer-use-mcp/toolCalls.ts:108: a copy of CuCallTelemetry",
+    "src/vendor/computer-use-mcp/windowsLegacyToolCalls.ts:81: a copy of CuCallTelemetry"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/vendor/computer-use-mcp/toolCalls.ts#CuErrorKind <-> src/vendor/computer-use-mcp/windowsLegacyToolCalls.ts#CuErrorKind",
+   "title": "`CuErrorKind` is declared 2 times with the same 16 members",
+   "at": "src/vendor/computer-use-mcp/toolCalls.ts:85",
+   "notes": [
+    "src/vendor/computer-use-mcp/toolCalls.ts:85: a copy of CuErrorKind",
+    "src/vendor/computer-use-mcp/windowsLegacyToolCalls.ts:58: a copy of CuErrorKind"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "field-leak",
    "key": "src/ink/events/dispatcher.ts#Dispatcher.currentUpdatePriority",
@@ -766,6 +1024,252 @@
    "status": "new"
   },
   {
+   "rule": "shared-state",
+   "key": "src/ink/instances.ts#instances",
+   "title": "`instances` is module state that 2 other files change",
+   "at": "src/ink/instances.ts:9",
+   "notes": [
+    "src/ink/ink.tsx:1526: writes to instances",
+    "src/ink/root.ts:103: writes to instances"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "src/ink/node-cache.ts#nodeCache",
+   "title": "`nodeCache` is module state that 2 other files change",
+   "at": "src/ink/node-cache.ts:18",
+   "notes": [
+    "src/ink/dom.ts:240: writes to nodeCache",
+    "src/ink/render-node-to-output.ts:536: writes to nodeCache"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "src/services/claudeAiLimits.ts#statusListeners",
+   "title": "`statusListeners` is module state that 2 other files change",
+   "at": "src/services/claudeAiLimits.ts:182",
+   "notes": [
+    "src/cli/print.ts:1544: writes to statusListeners",
+    "src/services/claudeAiLimitsHook.ts:15: writes to statusListeners"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "src/utils/secureStorage/macOsKeychainHelpers.ts#keychainCacheState",
+   "title": "`keychainCacheState` is module state that 2 other files change",
+   "at": "src/utils/secureStorage/macOsKeychainHelpers.ts:71",
+   "notes": [
+    "src/services/openaiAuth/storage.ts:249: writes to keychainCacheState",
+    "src/utils/secureStorage/macOsKeychainStorage.ts:44: writes to keychainCacheState"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "desktop/src/components/chat/ChatInput.tsx#ChatInput",
+   "title": "`ChatInput` holds 22 pieces of state and 19 effects, more than 15 together",
+   "at": "desktop/src/components/chat/ChatInput.tsx:187",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "desktop/src/components/chat/MessageList.tsx#MessageList",
+   "title": "`MessageList` holds 14 pieces of state and 23 effects, more than 15 together",
+   "at": "desktop/src/components/chat/MessageList.tsx:2419",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "desktop/src/components/chat/RepositoryLaunchControls.tsx#RepositoryLaunchControls",
+   "title": "`RepositoryLaunchControls` holds 15 pieces of state and 11 effects, more than 15 together",
+   "at": "desktop/src/components/chat/RepositoryLaunchControls.tsx:177",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "desktop/src/components/layout/Sidebar.tsx#Sidebar",
+   "title": "`Sidebar` holds 26 pieces of state and 11 effects, more than 15 together",
+   "at": "desktop/src/components/layout/Sidebar.tsx:132",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "desktop/src/components/tasks/NewTaskModal.tsx#NewTaskModal",
+   "title": "`NewTaskModal` holds 26 pieces of state and 1 effect, more than 15 together",
+   "at": "desktop/src/components/tasks/NewTaskModal.tsx:37",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "desktop/src/components/trajectory/TrajectoryView.tsx#TrajectoryView",
+   "title": "`TrajectoryView` holds 12 pieces of state and 8 effects, more than 15 together",
+   "at": "desktop/src/components/trajectory/TrajectoryView.tsx:58",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "desktop/src/components/workbench/WorkspaceReviewTab.tsx#WorkspaceReviewTab",
+   "title": "`WorkspaceReviewTab` holds 13 pieces of state and 4 effects, more than 15 together",
+   "at": "desktop/src/components/workbench/WorkspaceReviewTab.tsx:205",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "desktop/src/features/pets/PetApp.tsx#PetApp",
+   "title": "`PetApp` holds 11 pieces of state and 10 effects, more than 15 together",
+   "at": "desktop/src/features/pets/PetApp.tsx:64",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "desktop/src/features/pets/PetSettings.tsx#PetSettings",
+   "title": "`PetSettings` holds 14 pieces of state and 2 effects, more than 15 together",
+   "at": "desktop/src/features/pets/PetSettings.tsx:79",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "desktop/src/pages/AdapterSettings.tsx#AdapterSettings",
+   "title": "`AdapterSettings` holds 53 pieces of state and 7 effects, more than 15 together",
+   "at": "desktop/src/pages/AdapterSettings.tsx:215",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "desktop/src/pages/EmptySession.tsx#EmptySession",
+   "title": "`EmptySession` holds 26 pieces of state and 11 effects, more than 15 together",
+   "at": "desktop/src/pages/EmptySession.tsx:204",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "desktop/src/pages/settings/GeneralSettings.tsx#GeneralSettings",
+   "title": "`GeneralSettings` holds 34 pieces of state and 10 effects, more than 15 together",
+   "at": "desktop/src/pages/settings/GeneralSettings.tsx:89",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "desktop/src/pages/settings/ProviderSettings.tsx#ProviderFormModal",
+   "title": "`ProviderFormModal` holds 32 pieces of state and 2 effects, more than 15 together",
+   "at": "desktop/src/pages/settings/ProviderSettings.tsx:1457",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "mobile/src/app/chat/[id].tsx#ChatSession",
+   "title": "`ChatSession` holds 42 pieces of state and 13 effects, more than 15 together",
+   "at": "mobile/src/app/chat/[id].tsx:154",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "mobile/src/app/new.tsx#NewTask",
+   "title": "`NewTask` holds 19 pieces of state and 4 effects, more than 15 together",
+   "at": "mobile/src/app/new.tsx:58",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/commands/plugin/BrowseMarketplace.tsx#BrowseMarketplace",
+   "title": "`BrowseMarketplace` holds 14 pieces of state and 3 effects, more than 15 together",
+   "at": "src/commands/plugin/BrowseMarketplace.tsx:49",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/commands/plugin/DiscoverPlugins.tsx#DiscoverPlugins",
+   "title": "`DiscoverPlugins` holds 14 pieces of state and 3 effects, more than 15 together",
+   "at": "src/commands/plugin/DiscoverPlugins.tsx:48",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/commands/plugin/ManagePlugins.tsx#ManagePlugins",
+   "title": "`ManagePlugins` holds 14 pieces of state and 6 effects, more than 15 together",
+   "at": "src/commands/plugin/ManagePlugins.tsx:397",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/components/LogSelector.tsx#LogSelector",
+   "title": "`LogSelector` holds 17 pieces of state and 8 effects, more than 15 together",
+   "at": "src/components/LogSelector.tsx:143",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/components/PromptInput/PromptInput.tsx#PromptInput",
+   "title": "`PromptInput` holds 18 pieces of state and 13 effects, more than 15 together",
+   "at": "src/components/PromptInput/PromptInput.tsx:196",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/components/Settings/Config.tsx#Config",
+   "title": "`Config` holds 15 pieces of state and 2 effects, more than 15 together",
+   "at": "src/components/Settings/Config.tsx:87",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/screens/REPL.tsx#REPL",
+   "title": "`REPL` holds 63 pieces of state and 34 effects, more than 15 together",
+   "at": "src/screens/REPL.tsx:577",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
    "rule": "wide-directory",
    "key": "desktop/electron/services",
    "title": "`desktop/electron/services/` is wide: it holds 52 files and directories, more than 40",
@@ -885,7 +1389,7 @@
   {
    "rule": "wide-directory",
    "key": "src/server/services",
-   "title": "`src/server/services/` is wide: it holds 120 files and directories, more than 40",
+   "title": "`src/server/services/` is wide: it holds 119 files and directories, more than 40",
    "at": "src/server/services/adapterService.ts",
    "notes": [],
    "body": [],

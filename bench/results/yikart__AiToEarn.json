@@ -5,11 +5,47 @@
  "created": "2025-02-24",
  "pushed": "2026-11-26",
  "desc": "Let's use AI to Earn!",
- "measuredAt": "2026-11-27T12:10:19.657Z",
+ "measuredAt": "2026-11-28T12:43:42.788Z",
  "commit": "218833291ee3b39e5dd6e6a7af2d156893cc9fc6",
- "seconds": 6.6,
+ "seconds": 5.5,
  "files": 1437,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "project/aitoearn-web/src/app/[lng]/websit/plugin-guide/PluginGuideContent.tsx#GuideImageProps <-> project/aitoearn-web/src/app/[lng]/websit/plugin-update-docs/PluginUpdateDocsContent.tsx#GuideImageProps",
+   "title": "`GuideImageProps` is declared 2 times with the same 5 members",
+   "at": "project/aitoearn-web/src/app/[lng]/websit/plugin-guide/PluginGuideContent.tsx:137",
+   "notes": [
+    "project/aitoearn-web/src/app/[lng]/websit/plugin-guide/PluginGuideContent.tsx:137: a copy of GuideImageProps",
+    "project/aitoearn-web/src/app/[lng]/websit/plugin-update-docs/PluginUpdateDocsContent.tsx:74: a copy of GuideImageProps"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "project/aitoearn-web/src/components/ui/NotificationCenter.tsx#NotificationType <-> project/aitoearn-web/src/utils/ui/notification.ts#NotificationType",
+   "title": "`NotificationType` is declared 2 times with the same 5 members",
+   "at": "project/aitoearn-web/src/components/ui/NotificationCenter.tsx:12",
+   "notes": [
+    "project/aitoearn-web/src/components/ui/NotificationCenter.tsx:12: a copy of NotificationType",
+    "project/aitoearn-web/src/utils/ui/notification.ts:6: a copy of NotificationType"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "project/aitoearn-web/src/store/plugin/types/baseTypes.ts#WxSphEventInfo <-> project/aitoearn-web/src/store/plugin/types/publish.types.ts#WxSphEventInfo",
+   "title": "`WxSphEventInfo` is declared 2 times with the same 4 members",
+   "at": "project/aitoearn-web/src/store/plugin/types/baseTypes.ts:228",
+   "notes": [
+    "project/aitoearn-web/src/store/plugin/types/baseTypes.ts:228: a copy of WxSphEventInfo",
+    "project/aitoearn-web/src/store/plugin/types/publish.types.ts:54: a copy of WxSphEventInfo"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "import-cycle",
    "key": "project/aitoearn-web/src/components/PublishDialog/compoents/DesktopPublishContent/PublishDialogDraftPanel.tsx <-> project/aitoearn-web/src/components/PublishDialog/compoents/DesktopPublishContent/index.tsx <-> project/aitoearn-web/src/components/PublishDialog/index.tsx <-> project/aitoearn-web/src/components/draft-box/components/DraftContentModule/index.tsx",
@@ -267,6 +303,24 @@
    "body": [
     "each one adds a name to learn and hides nothing"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "project/aitoearn-web/src/app/layout/ConfigManagerDialog/index.tsx#ConfigManagerDialog",
+   "title": "`ConfigManagerDialog` holds 17 pieces of state and 2 effects, more than 15 together",
+   "at": "project/aitoearn-web/src/app/layout/ConfigManagerDialog/index.tsx:207",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "project/aitoearn-web/src/components/Chat/Share/ShareModal.tsx#ShareModal",
+   "title": "`ShareModal` holds 12 pieces of state and 4 effects, more than 15 together",
+   "at": "project/aitoearn-web/src/components/Chat/Share/ShareModal.tsx:65",
+   "notes": [],
+   "body": [],
    "status": "new"
   },
   {

@@ -5,11 +5,263 @@
  "created": "2025-03-10",
  "pushed": "2026-11-26",
  "desc": "Kilo is the all-in-one agentic engineering platform. Build, ship, and iterate faster with the most popular open source coding agent.",
- "measuredAt": "2026-11-27T12:10:36.641Z",
+ "measuredAt": "2026-11-28T12:43:56.936Z",
  "commit": "b12e612bd3ad9c4073ea57caaf0197fad7f98d63",
- "seconds": 16,
- "files": 4086,
+ "seconds": 12.5,
+ "files": 4062,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "packages/core/src/filesystem/fff.bun.ts#Picker <-> packages/core/src/filesystem/fff.node.ts#Picker",
+   "title": "`Picker` is declared 2 times with the same 11 members",
+   "at": "packages/core/src/filesystem/fff.bun.ts:61",
+   "notes": [
+    "packages/core/src/filesystem/fff.bun.ts:61: a copy of Picker",
+    "packages/core/src/filesystem/fff.node.ts:77: a copy of Picker"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/kilo-indexing/src/indexing/interfaces/manager.ts#IndexingState <-> packages/kilo-indexing/src/indexing/state-manager.ts#IndexingState",
+   "title": "`IndexingState` is declared 2 times with the same 4 members",
+   "at": "packages/kilo-indexing/src/indexing/interfaces/manager.ts:37",
+   "notes": [
+    "packages/kilo-indexing/src/indexing/interfaces/manager.ts:37: a copy of IndexingState",
+    "packages/kilo-indexing/src/indexing/state-manager.ts:3: a copy of IndexingState"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/kilo-vscode/src/agent-manager/multi-version.ts#ModelAllocation <-> packages/kilo-vscode/webview-ui/src/types/messages/agent-manager.ts#ModelAllocation",
+   "title": "`ModelAllocation` is declared 2 times with the same 4 members",
+   "at": "packages/kilo-vscode/src/agent-manager/multi-version.ts:3",
+   "notes": [
+    "packages/kilo-vscode/src/agent-manager/multi-version.ts:3: a copy of ModelAllocation",
+    "packages/kilo-vscode/webview-ui/src/types/messages/agent-manager.ts:214: a copy of ModelAllocation"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/kilo-vscode/src/diff/types.ts#DiffImageSide <-> packages/kilo-vscode/webview-ui/src/types/messages/agent-manager.ts#DiffImageSide",
+   "title": "`DiffImageSide` is declared 2 times with the same 4 members",
+   "at": "packages/kilo-vscode/src/diff/types.ts:44",
+   "notes": [
+    "packages/kilo-vscode/src/diff/types.ts:44: a copy of DiffImageSide",
+    "packages/kilo-vscode/webview-ui/src/types/messages/agent-manager.ts:143: a copy of DiffImageSide"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/kilo-vscode/src/kilo-provider/file-search-items.ts#FileSearchItem <-> packages/kilo-vscode/webview-ui/src/types/messages/extension-messages.ts#FileSearchItem",
+   "title": "`FileSearchItem` is declared 2 times with the same 4 members",
+   "at": "packages/kilo-vscode/src/kilo-provider/file-search-items.ts:1",
+   "notes": [
+    "packages/kilo-vscode/src/kilo-provider/file-search-items.ts:1: a copy of FileSearchItem",
+    "packages/kilo-vscode/webview-ui/src/types/messages/extension-messages.ts:645: a copy of FileSearchItem"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/kilo-vscode/src/KiloProvider.ts#MessageLoadMode <-> packages/kilo-vscode/webview-ui/src/types/messages/sessions.ts#MessageLoadMode",
+   "title": "`MessageLoadMode` is declared 2 times with the same 4 members",
+   "at": "packages/kilo-vscode/src/KiloProvider.ts:225",
+   "notes": [
+    "packages/kilo-vscode/src/KiloProvider.ts:225: a copy of MessageLoadMode",
+    "packages/kilo-vscode/webview-ui/src/types/messages/sessions.ts:89: a copy of MessageLoadMode"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/kilo-vscode/src/legacy-migration/legacy-types.ts#MigrationSessionInfo <-> packages/kilo-vscode/webview-ui/src/types/messages/migration.ts#MigrationSessionInfo",
+   "title": "`MigrationSessionInfo` is declared 2 times with the same 4 members",
+   "at": "packages/kilo-vscode/src/legacy-migration/legacy-types.ts:1",
+   "notes": [
+    "packages/kilo-vscode/src/legacy-migration/legacy-types.ts:1: a copy of MigrationSessionInfo",
+    "packages/kilo-vscode/webview-ui/src/types/messages/migration.ts:1: a copy of MigrationSessionInfo"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/kilo-vscode/src/legacy-migration/migration-types.ts#MigrationResultItem <-> packages/kilo-vscode/webview-ui/src/types/messages/migration.ts#MigrationResultItem",
+   "title": "`MigrationResultItem` is declared 2 times with the same 4 members",
+   "at": "packages/kilo-vscode/src/legacy-migration/migration-types.ts:1",
+   "notes": [
+    "packages/kilo-vscode/src/legacy-migration/migration-types.ts:1: a copy of MigrationResultItem",
+    "packages/kilo-vscode/webview-ui/src/types/messages/migration.ts:8: a copy of MigrationResultItem"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/kilo-vscode/src/services/autocomplete/continuedev/core/autocomplete/util/types.ts#AutocompleteInput <-> packages/kilo-vscode/src/services/autocomplete/types.ts#AutocompleteInput",
+   "title": "`AutocompleteInput` is declared 2 times with the same 11 members",
+   "at": "packages/kilo-vscode/src/services/autocomplete/continuedev/core/autocomplete/util/types.ts:10",
+   "notes": [
+    "packages/kilo-vscode/src/services/autocomplete/continuedev/core/autocomplete/util/types.ts:10: a copy of AutocompleteInput",
+    "packages/kilo-vscode/src/services/autocomplete/types.ts:31: a copy of AutocompleteInput"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/kilo-vscode/src/services/browser-automation/browser-broker.ts#BrowserElement <-> packages/kilo-vscode/webview-ui/browser/types.ts#BrowserElement",
+   "title": "`BrowserElement` is declared 2 times with the same 10 members",
+   "at": "packages/kilo-vscode/src/services/browser-automation/browser-broker.ts:57",
+   "notes": [
+    "packages/kilo-vscode/src/services/browser-automation/browser-broker.ts:57: a copy of BrowserElement",
+    "packages/kilo-vscode/webview-ui/browser/types.ts:21: a copy of BrowserElement"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/kilo-vscode/src/services/caffeination/service.ts#CaffeinationState <-> packages/kilo-vscode/webview-ui/src/types/messages/agent-manager.ts#CaffeinationState",
+   "title": "`CaffeinationState` is declared 2 times with the same 4 members",
+   "at": "packages/kilo-vscode/src/services/caffeination/service.ts:7",
+   "notes": [
+    "packages/kilo-vscode/src/services/caffeination/service.ts:7: a copy of CaffeinationState",
+    "packages/kilo-vscode/webview-ui/src/types/messages/agent-manager.ts:115: a copy of CaffeinationState"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/kilo-vscode/src/services/cli-backend/connection-service.ts#ConnectionState <-> packages/kilo-vscode/webview-ui/src/types/messages/connection.ts#ConnectionState",
+   "title": "`ConnectionState` is declared 2 times with the same 4 members",
+   "at": "packages/kilo-vscode/src/services/cli-backend/connection-service.ts:11",
+   "notes": [
+    "packages/kilo-vscode/src/services/cli-backend/connection-service.ts:11: a copy of ConnectionState",
+    "packages/kilo-vscode/webview-ui/src/types/messages/connection.ts:2: a copy of ConnectionState"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/kilo-vscode/src/services/mcp-auth/service.ts#McpAuthStatus <-> packages/kilo-vscode/webview-ui/src/types/messages/extension-messages.ts#McpAuthStatus",
+   "title": "`McpAuthStatus` is declared 2 times with the same 9 members",
+   "at": "packages/kilo-vscode/src/services/mcp-auth/service.ts:16",
+   "notes": [
+    "packages/kilo-vscode/src/services/mcp-auth/service.ts:16: a copy of McpAuthStatus",
+    "packages/kilo-vscode/webview-ui/src/types/messages/extension-messages.ts:1678: a copy of McpAuthStatus"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/kilo-web-ui/src/components/console.tsx#Tone <-> packages/kilo-web-ui/src/components/tag.tsx#Tone",
+   "title": "`Tone` is declared 2 times with the same 6 members",
+   "at": "packages/kilo-web-ui/src/components/console.tsx:16",
+   "notes": [
+    "packages/kilo-web-ui/src/components/console.tsx:16: a copy of Tone",
+    "packages/kilo-web-ui/src/components/tag.tsx:3: a copy of Tone"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/opencode/src/cli/cmd/run/footer.ts#CycleResult <-> packages/opencode/src/cli/cmd/run/runtime.lifecycle.ts#CycleResult",
+   "title": "`CycleResult` is declared 2 times with the same 4 members",
+   "at": "packages/opencode/src/cli/cmd/run/footer.ts:63",
+   "notes": [
+    "packages/opencode/src/cli/cmd/run/footer.ts:63: a copy of CycleResult",
+    "packages/opencode/src/cli/cmd/run/runtime.lifecycle.ts:42: a copy of CycleResult"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/opencode/src/plugin/openai/codex.ts#PendingOAuth <-> packages/opencode/src/plugin/xai.ts#PendingOAuth",
+   "title": "`PendingOAuth` is declared 2 times with the same 4 members",
+   "at": "packages/opencode/src/plugin/openai/codex.ts:269",
+   "notes": [
+    "packages/opencode/src/plugin/openai/codex.ts:269: a copy of PendingOAuth",
+    "packages/opencode/src/plugin/xai.ts:387: a copy of PendingOAuth"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/plugin/src/v2/effect/context.ts#PluginContext <-> packages/plugin/src/v2/promise/context.ts#PluginContext",
+   "title": "`PluginContext` is declared 2 times with the same 9 members",
+   "at": "packages/plugin/src/v2/effect/context.ts:12",
+   "notes": [
+    "packages/plugin/src/v2/effect/context.ts:12: a copy of PluginContext",
+    "packages/plugin/src/v2/promise/context.ts:12: a copy of PluginContext"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/schema/src/session-message.ts#ToolState <-> packages/schema/src/v1/session.ts#ToolState",
+   "title": "`ToolState` is declared 2 times with the same 4 members",
+   "at": "packages/schema/src/session-message.ts:119",
+   "notes": [
+    "packages/schema/src/session-message.ts:119: a copy of ToolState",
+    "packages/schema/src/v1/session.ts:343: a copy of ToolState"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/sdk/js/src/server.ts#ServerOptions <-> packages/sdk/js/src/v2/server.ts#ServerOptions",
+   "title": "`ServerOptions` is declared 2 times with the same 5 members",
+   "at": "packages/sdk/js/src/server.ts:38",
+   "notes": [
+    "packages/sdk/js/src/server.ts:38: a copy of ServerOptions",
+    "packages/sdk/js/src/v2/server.ts:38: a copy of ServerOptions"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/sdk/js/src/server.ts#TuiOptions <-> packages/sdk/js/src/v2/server.ts#TuiOptions",
+   "title": "`TuiOptions` is declared 2 times with the same 6 members",
+   "at": "packages/sdk/js/src/server.ts:46",
+   "notes": [
+    "packages/sdk/js/src/server.ts:46: a copy of TuiOptions",
+    "packages/sdk/js/src/v2/server.ts:46: a copy of TuiOptions"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/tui/src/component/workspace-label.tsx#WorkspaceStatus <-> packages/tui/src/context/project.tsx#WorkspaceStatus",
+   "title": "`WorkspaceStatus` is declared 2 times with the same 4 members",
+   "at": "packages/tui/src/component/workspace-label.tsx:3",
+   "notes": [
+    "packages/tui/src/component/workspace-label.tsx:3: a copy of WorkspaceStatus",
+    "packages/tui/src/context/project.tsx:7: a copy of WorkspaceStatus"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "field-leak",
    "key": "packages/effect-drizzle-sqlite/src/sqlite-core/effect/db.ts#SQLiteEffectDatabase.$cache",
@@ -536,6 +788,123 @@
    "body": [
     "ChatView ━▶ MessageList ━▶ TranscriptRowView ━▶ VscodeUserMessage"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/kilo-console/src/routes/config/state/agents.ts#useAgentBuilder",
+   "title": "`useAgentBuilder` holds 21 pieces of state and 2 effects, more than 15 together",
+   "at": "packages/kilo-console/src/routes/config/state/agents.ts:127",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/kilo-console/src/routes/config/state/mcp.ts#useMcpSettings",
+   "title": "`useMcpSettings` holds 19 pieces of state and 0 effects, more than 15 together",
+   "at": "packages/kilo-console/src/routes/config/state/mcp.ts:328",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/kilo-console/src/routes/config/state/providers.ts#useProviderSettings",
+   "title": "`useProviderSettings` holds 25 pieces of state and 0 effects, more than 15 together",
+   "at": "packages/kilo-console/src/routes/config/state/providers.ts:71",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/kilo-console/src/routes/projects/ProjectConsoleRoute.tsx#ProjectConsoleRoute",
+   "title": "`ProjectConsoleRoute` holds 16 pieces of state and 11 effects, more than 15 together",
+   "at": "packages/kilo-console/src/routes/projects/ProjectConsoleRoute.tsx:165",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/kilo-vscode/webview-ui/agent-manager/AgentManagerApp.tsx#AgentManagerContent",
+   "title": "`AgentManagerContent` holds 21 pieces of state and 13 effects, more than 15 together",
+   "at": "packages/kilo-vscode/webview-ui/agent-manager/AgentManagerApp.tsx:223",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/kilo-vscode/webview-ui/agent-manager/NewWorktreeDialog.tsx#NewWorktreeDialog",
+   "title": "`NewWorktreeDialog` holds 28 pieces of state and 7 effects, more than 15 together",
+   "at": "packages/kilo-vscode/webview-ui/agent-manager/NewWorktreeDialog.tsx:188",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/kilo-vscode/webview-ui/diff-viewer/DiffViewerApp.tsx#DiffViewerContent",
+   "title": "`DiffViewerContent` holds 29 pieces of state and 2 effects, more than 15 together",
+   "at": "packages/kilo-vscode/webview-ui/diff-viewer/DiffViewerApp.tsx:47",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/kilo-vscode/webview-ui/src/components/chat/MessageList.tsx#MessageList",
+   "title": "`MessageList` holds 11 pieces of state and 19 effects, more than 15 together",
+   "at": "packages/kilo-vscode/webview-ui/src/components/chat/MessageList.tsx:114",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/kilo-vscode/webview-ui/src/components/chat/PromptInput.tsx#PromptInput",
+   "title": "`PromptInput` holds 12 pieces of state and 7 effects, more than 15 together",
+   "at": "packages/kilo-vscode/webview-ui/src/components/chat/PromptInput.tsx:269",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/kilo-vscode/webview-ui/src/components/settings/AgentBehaviourTab.tsx#AgentBehaviourTab",
+   "title": "`AgentBehaviourTab` holds 11 pieces of state and 5 effects, more than 15 together",
+   "at": "packages/kilo-vscode/webview-ui/src/components/settings/AgentBehaviourTab.tsx:69",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/kilo-vscode/webview-ui/src/components/shared/ModelSelector.tsx#ModelSelectorBase",
+   "title": "`ModelSelectorBase` holds 13 pieces of state and 5 effects, more than 15 together",
+   "at": "packages/kilo-vscode/webview-ui/src/components/shared/ModelSelector.tsx:153",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/kilo-vscode/webview-ui/src/context/config.tsx#ConfigProvider",
+   "title": "`ConfigProvider` holds 23 pieces of state and 0 effects, more than 15 together",
+   "at": "packages/kilo-vscode/webview-ui/src/context/config.tsx:245",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/kilo-vscode/webview-ui/src/context/session.tsx#SessionProvider",
+   "title": "`SessionProvider` holds 34 pieces of state and 4 effects, more than 15 together",
+   "at": "packages/kilo-vscode/webview-ui/src/context/session.tsx:142",
+   "notes": [],
+   "body": [],
    "status": "new"
   },
   {

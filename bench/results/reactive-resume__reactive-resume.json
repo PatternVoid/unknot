@@ -5,11 +5,35 @@
  "created": "2020-03-25",
  "pushed": "2026-11-20",
  "desc": "A one-of-a-kind resume builder that keeps your privacy in mind. Completely secure, customizable, portable, open-source and free forever. Try",
- "measuredAt": "2026-11-27T12:05:12.675Z",
+ "measuredAt": "2026-11-28T12:39:34.841Z",
  "commit": "897bcf8e740a4ee918ac27d0dc17e1edd105446a",
- "seconds": 6.9,
- "files": 1489,
+ "seconds": 5.3,
+ "files": 1488,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "apps/mobile/src/ui/BoardDrag.tsx#Rect <-> apps/mobile/src/ui/Menu.tsx#Rect",
+   "title": "`Rect` is declared 2 times with the same 4 members",
+   "at": "apps/mobile/src/ui/BoardDrag.tsx:68",
+   "notes": [
+    "apps/mobile/src/ui/BoardDrag.tsx:68: a copy of Rect",
+    "apps/mobile/src/ui/Menu.tsx:20: a copy of Rect"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/web/src/features/resume/editor/design/template-group.tsx#Filter <-> apps/web/src/features/templates/gallery.tsx#Filter",
+   "title": "`Filter` is declared 2 times with the same 4 members",
+   "at": "apps/web/src/features/resume/editor/design/template-group.tsx:25",
+   "notes": [
+    "apps/web/src/features/resume/editor/design/template-group.tsx:25: a copy of Filter",
+    "apps/web/src/features/templates/gallery.tsx:23: a copy of Filter"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "import-cycle",
    "key": "apps/web/src/features/career/workspace/fit-local.tsx <-> apps/web/src/features/career/workspace/fit.tsx",
@@ -147,6 +171,15 @@
    "body": [
     "layers, lowest first: packages/pdf/src/templates/shared ◀ packages/pdf/src/semantic ◀ packages/pdf/src/templates/azurill ◀ packages/pdf/src/templates/bronzor ◀ packages/pdf/src/templates/chikorita ◀ packages/pdf/src/templates/ditgar ◀ packages/pdf/src/templates/ditto ◀ packages/pdf/src/templates/gengar ◀ packages/pdf/src/templates/glalie ◀ packages/pdf/src/templates/kakuna ◀ packages/pdf/src/templates/lapras ◀ packages/pdf/src/templates/leafish ◀ packages/pdf/src/templates/meowth ◀ packages/pdf/src/templates/onyx ◀ packages/pdf/src/templates/persian ◀ packages/pdf/src/templates/pikachu ◀ packages/pdf/src/templates/porygon ◀ packages/pdf/src/templates/rhyhorn ◀ packages/pdf/src/templates/scizor ◀ packages/pdf/src/templates/smeargle"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "apps/web/src/features/career/offer-entry.tsx#OfferForm",
+   "title": "`OfferForm` holds 15 pieces of state and 1 effect, more than 15 together",
+   "at": "apps/web/src/features/career/offer-entry.tsx:255",
+   "notes": [],
+   "body": [],
    "status": "new"
   },
   {

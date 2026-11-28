@@ -5,11 +5,466 @@
  "created": "2025-06-02",
  "pushed": "2026-11-25",
  "desc": "🌊 The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conversational AI systems.",
- "measuredAt": "2026-11-27T12:01:49.982Z",
+ "measuredAt": "2026-11-28T12:36:55.261Z",
  "commit": "48b04dce286a1df4af0411923821cf63399d7c8b",
- "seconds": 16.3,
- "files": 2440,
+ "seconds": 12.8,
+ "files": 2439,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "plugins/ruflo-bbs-federation/hooks/status.ts#Stats <-> plugins/ruflo-browser/hooks/status.ts#Stats <-> plugins/ruflo-business-pods/hooks/status.ts#Stats",
+   "title": "`Stats` is declared 3 times with the same 4 members",
+   "at": "plugins/ruflo-bbs-federation/hooks/status.ts:2",
+   "notes": [
+    "plugins/ruflo-bbs-federation/hooks/status.ts:2: a copy of Stats",
+    "plugins/ruflo-browser/hooks/status.ts:2: a copy of Stats",
+    "plugins/ruflo-business-pods/hooks/status.ts:2: a copy of Stats"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "plugins/ruflo-console/hooks/data/recall.ts#ReadStatus <-> plugins/ruflo-console/hooks/data/snapshot.ts#ReadStatus",
+   "title": "`ReadStatus` is declared 2 times with the same 5 members",
+   "at": "plugins/ruflo-console/hooks/data/recall.ts:330",
+   "notes": [
+    "plugins/ruflo-console/hooks/data/recall.ts:330: a copy of ReadStatus",
+    "plugins/ruflo-console/hooks/data/snapshot.ts:103: a copy of ReadStatus"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "plugins/ruflo-console/hooks/grounding.ts#BrainStatus <-> plugins/ruflo-mods/hooks/grounding.ts#BrainStatus",
+   "title": "`BrainStatus` is declared 2 times with the same 4 members",
+   "at": "plugins/ruflo-console/hooks/grounding.ts:18",
+   "notes": [
+    "plugins/ruflo-console/hooks/grounding.ts:18: a copy of BrainStatus",
+    "plugins/ruflo-mods/hooks/grounding.ts:7: a copy of BrainStatus"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "plugins/ruflo-console/hooks/secure.ts#Severity <-> plugins/ruflo-protector/hooks/rules.ts#Severity",
+   "title": "`Severity` is declared 2 times with the same 4 members",
+   "at": "plugins/ruflo-console/hooks/secure.ts:21",
+   "notes": [
+    "plugins/ruflo-console/hooks/secure.ts:21: a copy of Severity",
+    "plugins/ruflo-protector/hooks/rules.ts:4: a copy of Severity"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "plugins/ruflo-console/hooks/text-weight.ts#TextWeight <-> plugins/ruflo-swarm/hooks/text-weight.ts#TextWeight",
+   "title": "`TextWeight` is declared 2 times with the same 4 members",
+   "at": "plugins/ruflo-console/hooks/text-weight.ts:10",
+   "notes": [
+    "plugins/ruflo-console/hooks/text-weight.ts:10: a copy of TextWeight",
+    "plugins/ruflo-swarm/hooks/text-weight.ts:10: a copy of TextWeight"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "plugins/ruflo-console/hooks/toast-policy.ts#Digest <-> plugins/ruflo-mods/hooks/toast/policy.ts#Digest <-> plugins/ruflo-protector/hooks/toast-policy.ts#Digest <-> plugins/ruflo-swarm/hooks/toast-policy.ts#Digest",
+   "title": "`Digest` is declared 4 times with the same 7 members",
+   "at": "plugins/ruflo-console/hooks/toast-policy.ts:112",
+   "notes": [
+    "plugins/ruflo-console/hooks/toast-policy.ts:112: a copy of Digest",
+    "plugins/ruflo-mods/hooks/toast/policy.ts:112: a copy of Digest",
+    "plugins/ruflo-protector/hooks/toast-policy.ts:112: a copy of Digest",
+    "plugins/ruflo-swarm/hooks/toast-policy.ts:112: a copy of Digest"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "plugins/ruflo-console/hooks/toast-policy.ts#ToasterDeps <-> plugins/ruflo-mods/hooks/toast/policy.ts#ToasterDeps <-> plugins/ruflo-protector/hooks/toast-policy.ts#ToasterDeps <-> plugins/ruflo-swarm/hooks/toast-policy.ts#ToasterDeps",
+   "title": "`ToasterDeps` is declared 4 times with the same 10 members",
+   "at": "plugins/ruflo-console/hooks/toast-policy.ts:182",
+   "notes": [
+    "plugins/ruflo-console/hooks/toast-policy.ts:182: a copy of ToasterDeps",
+    "plugins/ruflo-mods/hooks/toast/policy.ts:182: a copy of ToasterDeps",
+    "plugins/ruflo-protector/hooks/toast-policy.ts:182: a copy of ToasterDeps",
+    "plugins/ruflo-swarm/hooks/toast-policy.ts:182: a copy of ToasterDeps"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "plugins/ruflo-console/hooks/toast-policy.ts#ToastInput <-> plugins/ruflo-mods/hooks/toast/policy.ts#ToastInput <-> plugins/ruflo-protector/hooks/toast-policy.ts#ToastInput <-> plugins/ruflo-swarm/hooks/toast-policy.ts#ToastInput",
+   "title": "`ToastInput` is declared 4 times with the same 5 members",
+   "at": "plugins/ruflo-console/hooks/toast-policy.ts:172",
+   "notes": [
+    "plugins/ruflo-console/hooks/toast-policy.ts:172: a copy of ToastInput",
+    "plugins/ruflo-mods/hooks/toast/policy.ts:172: a copy of ToastInput",
+    "plugins/ruflo-protector/hooks/toast-policy.ts:172: a copy of ToastInput",
+    "plugins/ruflo-swarm/hooks/toast-policy.ts:172: a copy of ToastInput"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "plugins/ruflo-console/hooks/toast-policy.ts#ToastLevel <-> plugins/ruflo-mods/hooks/toast/policy.ts#ToastLevel <-> plugins/ruflo-protector/hooks/toast-policy.ts#ToastLevel <-> plugins/ruflo-swarm/hooks/toast-policy.ts#ToastLevel",
+   "title": "`ToastLevel` is declared 4 times with the same 4 members",
+   "at": "plugins/ruflo-console/hooks/toast-policy.ts:12",
+   "notes": [
+    "plugins/ruflo-console/hooks/toast-policy.ts:12: a copy of ToastLevel",
+    "plugins/ruflo-mods/hooks/toast/policy.ts:12: a copy of ToastLevel",
+    "plugins/ruflo-protector/hooks/toast-policy.ts:12: a copy of ToastLevel",
+    "plugins/ruflo-swarm/hooks/toast-policy.ts:12: a copy of ToastLevel"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "plugins/ruflo-console/hooks/toast-policy.ts#Why <-> plugins/ruflo-mods/hooks/toast/policy.ts#Why <-> plugins/ruflo-protector/hooks/toast-policy.ts#Why <-> plugins/ruflo-swarm/hooks/toast-policy.ts#Why",
+   "title": "`Why` is declared 4 times with the same 9 members",
+   "at": "plugins/ruflo-console/hooks/toast-policy.ts:17",
+   "notes": [
+    "plugins/ruflo-console/hooks/toast-policy.ts:17: a copy of Why",
+    "plugins/ruflo-mods/hooks/toast/policy.ts:17: a copy of Why",
+    "plugins/ruflo-protector/hooks/toast-policy.ts:17: a copy of Why",
+    "plugins/ruflo-swarm/hooks/toast-policy.ts:17: a copy of Why"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "plugins/ruflo-daa/hooks/command.ts#CommandDeps <-> plugins/ruflo-ddd/hooks/command.ts#CommandDeps <-> plugins/ruflo-deepseek-harness/hooks/command.ts#CommandDeps <-> plugins/ruflo-docs/hooks/command.ts#CommandDeps <-> plugins/ruflo-federation/hooks/command.ts#CommandDeps",
+   "title": "`CommandDeps` is declared 5 times with the same 4 members",
+   "at": "plugins/ruflo-daa/hooks/command.ts:7",
+   "notes": [
+    "plugins/ruflo-daa/hooks/command.ts:7: a copy of CommandDeps",
+    "plugins/ruflo-ddd/hooks/command.ts:7: a copy of CommandDeps",
+    "plugins/ruflo-deepseek-harness/hooks/command.ts:7: a copy of CommandDeps",
+    "plugins/ruflo-docs/hooks/command.ts:7: a copy of CommandDeps",
+    "plugins/ruflo-federation/hooks/command.ts:7: a copy of CommandDeps"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "plugins/ruflo-goals/hooks/command.ts#CommandDeps <-> plugins/ruflo-intelligence/hooks/command.ts#CommandDeps <-> plugins/ruflo-iot-cognitum/hooks/command.ts#CommandDeps",
+   "title": "`CommandDeps` is declared 3 times with the same 4 members",
+   "at": "plugins/ruflo-goals/hooks/command.ts:5",
+   "notes": [
+    "plugins/ruflo-goals/hooks/command.ts:5: a copy of CommandDeps",
+    "plugins/ruflo-intelligence/hooks/command.ts:5: a copy of CommandDeps",
+    "plugins/ruflo-iot-cognitum/hooks/command.ts:5: a copy of CommandDeps"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "plugins/ruflo-goals/hooks/status.ts#Stats <-> plugins/ruflo-intelligence/hooks/status.ts#Stats <-> plugins/ruflo-iot-cognitum/hooks/status.ts#Stats",
+   "title": "`Stats` is declared 3 times with the same 4 members",
+   "at": "plugins/ruflo-goals/hooks/status.ts:2",
+   "notes": [
+    "plugins/ruflo-goals/hooks/status.ts:2: a copy of Stats",
+    "plugins/ruflo-intelligence/hooks/status.ts:2: a copy of Stats",
+    "plugins/ruflo-iot-cognitum/hooks/status.ts:2: a copy of Stats"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "plugins/ruflo-jujutsu/hooks/register.ts#Session <-> plugins/ruflo-knowledge-graph/hooks/register.ts#Session <-> plugins/ruflo-loop-workers/hooks/register.ts#Session <-> plugins/ruflo-market-data/hooks/register.ts#Session <-> plugins/ruflo-metaharness/hooks/register.ts#Session",
+   "title": "`Session` is declared 5 times with the same 5 members",
+   "at": "plugins/ruflo-jujutsu/hooks/register.ts:14",
+   "notes": [
+    "plugins/ruflo-jujutsu/hooks/register.ts:14: a copy of Session",
+    "plugins/ruflo-knowledge-graph/hooks/register.ts:14: a copy of Session",
+    "plugins/ruflo-loop-workers/hooks/register.ts:14: a copy of Session",
+    "plugins/ruflo-market-data/hooks/register.ts:14: a copy of Session",
+    "plugins/ruflo-metaharness/hooks/register.ts:14: a copy of Session"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "plugins/ruflo-rag-memory/hooks/register.ts#Session <-> plugins/ruflo-ruvector/hooks/register.ts#Session <-> plugins/ruflo-ruvllm/hooks/register.ts#Session <-> plugins/ruflo-rvf/hooks/register.ts#Session",
+   "title": "`Session` is declared 4 times with the same 4 members",
+   "at": "plugins/ruflo-rag-memory/hooks/register.ts:14",
+   "notes": [
+    "plugins/ruflo-rag-memory/hooks/register.ts:14: a copy of Session",
+    "plugins/ruflo-ruvector/hooks/register.ts:14: a copy of Session",
+    "plugins/ruflo-ruvllm/hooks/register.ts:14: a copy of Session",
+    "plugins/ruflo-rvf/hooks/register.ts:14: a copy of Session"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "plugins/ruflo-security-audit/hooks/status.ts#Stats <-> plugins/ruflo-sparc/hooks/status.ts#Stats <-> plugins/ruflo-testgen/hooks/status.ts#Stats <-> plugins/ruflo-workflows/hooks/status.ts#Stats",
+   "title": "`Stats` is declared 4 times with the same 4 members",
+   "at": "plugins/ruflo-security-audit/hooks/status.ts:2",
+   "notes": [
+    "plugins/ruflo-security-audit/hooks/status.ts:2: a copy of Stats",
+    "plugins/ruflo-sparc/hooks/status.ts:2: a copy of Stats",
+    "plugins/ruflo-testgen/hooks/status.ts:2: a copy of Stats",
+    "plugins/ruflo-workflows/hooks/status.ts:2: a copy of Stats"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "v3/@claude-flow/claims/src/api/mcp-tools.ts#IssuePriority <-> v3/@claude-flow/claims/src/domain/types.ts#IssuePriority",
+   "title": "`IssuePriority` is declared 2 times with the same 4 members",
+   "at": "v3/@claude-flow/claims/src/api/mcp-tools.ts:104",
+   "notes": [
+    "v3/@claude-flow/claims/src/api/mcp-tools.ts:104: a copy of IssuePriority",
+    "v3/@claude-flow/claims/src/domain/types.ts:51: a copy of IssuePriority"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "v3/@claude-flow/cli/src/appliance/gguf-engine.ts#GenerateRequest <-> v3/@claude-flow/cli/src/appliance/ruvllm-bridge.ts#GenerateRequest",
+   "title": "`GenerateRequest` is declared 2 times with the same 6 members",
+   "at": "v3/@claude-flow/cli/src/appliance/gguf-engine.ts:56",
+   "notes": [
+    "v3/@claude-flow/cli/src/appliance/gguf-engine.ts:56: a copy of GenerateRequest",
+    "v3/@claude-flow/cli/src/appliance/ruvllm-bridge.ts:39: a copy of GenerateRequest"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "v3/@claude-flow/cli/src/mcp-tools/agent-execute-core.ts#ClaudeModel <-> v3/@claude-flow/cli/src/mcp-tools/agent-tools.ts#ClaudeModel",
+   "title": "`ClaudeModel` is declared 2 times with the same 5 members",
+   "at": "v3/@claude-flow/cli/src/mcp-tools/agent-execute-core.ts:22",
+   "notes": [
+    "v3/@claude-flow/cli/src/mcp-tools/agent-execute-core.ts:22: a copy of ClaudeModel",
+    "v3/@claude-flow/cli/src/mcp-tools/agent-tools.ts:30: a copy of ClaudeModel"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "v3/@claude-flow/cli/src/mcp-tools/claims-tools.ts#ClaimStatus <-> v3/@claude-flow/cli/src/services/claim-service.ts#ClaimStatus",
+   "title": "`ClaimStatus` is declared 2 times with the same 7 members",
+   "at": "v3/@claude-flow/cli/src/mcp-tools/claims-tools.ts:24",
+   "notes": [
+    "v3/@claude-flow/cli/src/mcp-tools/claims-tools.ts:24: a copy of ClaimStatus",
+    "v3/@claude-flow/cli/src/services/claim-service.ts:30: a copy of ClaimStatus"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "v3/@claude-flow/cli/src/mcp-tools/claims-tools.ts#StealReason <-> v3/@claude-flow/cli/src/services/claim-service.ts#StealReason",
+   "title": "`StealReason` is declared 2 times with the same 4 members",
+   "at": "v3/@claude-flow/cli/src/mcp-tools/claims-tools.ts:25",
+   "notes": [
+    "v3/@claude-flow/cli/src/mcp-tools/claims-tools.ts:25: a copy of StealReason",
+    "v3/@claude-flow/cli/src/services/claim-service.ts:39: a copy of StealReason"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "v3/@claude-flow/embeddings/src/normalization.ts#NormalizationType <-> v3/@claude-flow/embeddings/src/types.ts#NormalizationType",
+   "title": "`NormalizationType` is declared 2 times with the same 5 members",
+   "at": "v3/@claude-flow/embeddings/src/normalization.ts:15",
+   "notes": [
+    "v3/@claude-flow/embeddings/src/normalization.ts:15: a copy of NormalizationType",
+    "v3/@claude-flow/embeddings/src/types.ts:27: a copy of NormalizationType"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "v3/@claude-flow/plugins/src/integrations/ruvector/ruvector-bridge.ts#PgQueryResult <-> v3/@claude-flow/plugins/src/integrations/ruvector/streaming.ts#PgQueryResult",
+   "title": "`PgQueryResult` is declared 2 times with the same 4 members",
+   "at": "v3/@claude-flow/plugins/src/integrations/ruvector/ruvector-bridge.ts:64",
+   "notes": [
+    "v3/@claude-flow/plugins/src/integrations/ruvector/ruvector-bridge.ts:64: a copy of PgQueryResult",
+    "v3/@claude-flow/plugins/src/integrations/ruvector/streaming.ts:38: a copy of PgQueryResult"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "v3/@claude-flow/plugins/src/integrations/ruvector/ruvector-bridge.ts#Pool <-> v3/@claude-flow/plugins/src/integrations/ruvector/streaming.ts#Pool",
+   "title": "`Pool` is declared 2 times with the same 7 members",
+   "at": "v3/@claude-flow/plugins/src/integrations/ruvector/ruvector-bridge.ts:49",
+   "notes": [
+    "v3/@claude-flow/plugins/src/integrations/ruvector/ruvector-bridge.ts:49: a copy of Pool",
+    "v3/@claude-flow/plugins/src/integrations/ruvector/streaming.ts:48: a copy of Pool"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "v3/@claude-flow/plugins/src/registry/enhanced-plugin-registry.ts#ExtensionPointCollection <-> v3/@claude-flow/plugins/src/registry/plugin-registry.ts#ExtensionPointCollection",
+   "title": "`ExtensionPointCollection` is declared 2 times with the same 8 members",
+   "at": "v3/@claude-flow/plugins/src/registry/enhanced-plugin-registry.ts:88",
+   "notes": [
+    "v3/@claude-flow/plugins/src/registry/enhanced-plugin-registry.ts:88: a copy of ExtensionPointCollection",
+    "v3/@claude-flow/plugins/src/registry/plugin-registry.ts:58: a copy of ExtensionPointCollection"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "v3/@claude-flow/plugins/src/registry/enhanced-plugin-registry.ts#PluginEntry <-> v3/@claude-flow/plugins/src/registry/plugin-registry.ts#PluginEntry",
+   "title": "`PluginEntry` is declared 2 times with the same 6 members",
+   "at": "v3/@claude-flow/plugins/src/registry/enhanced-plugin-registry.ts:71",
+   "notes": [
+    "v3/@claude-flow/plugins/src/registry/enhanced-plugin-registry.ts:71: a copy of PluginEntry",
+    "v3/@claude-flow/plugins/src/registry/plugin-registry.ts:42: a copy of PluginEntry"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "v3/@claude-flow/plugins/src/registry/enhanced-plugin-registry.ts#RegistryStats <-> v3/@claude-flow/plugins/src/registry/plugin-registry.ts#RegistryStats",
+   "title": "`RegistryStats` is declared 2 times with the same 10 members",
+   "at": "v3/@claude-flow/plugins/src/registry/enhanced-plugin-registry.ts:123",
+   "notes": [
+    "v3/@claude-flow/plugins/src/registry/enhanced-plugin-registry.ts:123: a copy of RegistryStats",
+    "v3/@claude-flow/plugins/src/registry/plugin-registry.ts:82: a copy of RegistryStats"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "v3/@claude-flow/shared/src/core/interfaces/task.interface.ts#TaskPriority <-> v3/@claude-flow/shared/src/types.ts#TaskPriority",
+   "title": "`TaskPriority` is declared 2 times with the same 4 members",
+   "at": "v3/@claude-flow/shared/src/core/interfaces/task.interface.ts:9",
+   "notes": [
+    "v3/@claude-flow/shared/src/core/interfaces/task.interface.ts:9: a copy of TaskPriority",
+    "v3/@claude-flow/shared/src/types.ts:113: a copy of TaskPriority"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "v3/goal_ui/src/components/AgentStep.tsx#StepStatus <-> v3/goal_ui/src/components/DevelopmentStep.tsx#StepStatus",
+   "title": "`StepStatus` is declared 2 times with the same 4 members",
+   "at": "v3/goal_ui/src/components/AgentStep.tsx:5",
+   "notes": [
+    "v3/goal_ui/src/components/AgentStep.tsx:5: a copy of StepStatus",
+    "v3/goal_ui/src/components/DevelopmentStep.tsx:5: a copy of StepStatus"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "v3/goal_ui/src/components/WidgetCustomizer.tsx#WidgetConfig <-> v3/goal_ui/src/pages/Index.tsx#WidgetConfig",
+   "title": "`WidgetConfig` is declared 2 times with the same 21 members",
+   "at": "v3/goal_ui/src/components/WidgetCustomizer.tsx:12",
+   "notes": [
+    "v3/goal_ui/src/components/WidgetCustomizer.tsx:12: a copy of WidgetConfig",
+    "v3/goal_ui/src/pages/Index.tsx:43: a copy of WidgetConfig"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "v3/plugins/cognitive-kernel/src/bridges/cognitive-bridge.ts#WasmModuleStatus <-> v3/plugins/cognitive-kernel/src/bridges/sona-bridge.ts#WasmModuleStatus",
+   "title": "`WasmModuleStatus` is declared 2 times with the same 4 members",
+   "at": "v3/plugins/cognitive-kernel/src/bridges/cognitive-bridge.ts:13",
+   "notes": [
+    "v3/plugins/cognitive-kernel/src/bridges/cognitive-bridge.ts:13: a copy of WasmModuleStatus",
+    "v3/plugins/cognitive-kernel/src/bridges/sona-bridge.ts:13: a copy of WasmModuleStatus"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "v3/plugins/hyperbolic-reasoning/src/bridges/gnn-bridge.ts#WasmModuleStatus <-> v3/plugins/hyperbolic-reasoning/src/bridges/hyperbolic-bridge.ts#WasmModuleStatus",
+   "title": "`WasmModuleStatus` is declared 2 times with the same 4 members",
+   "at": "v3/plugins/hyperbolic-reasoning/src/bridges/gnn-bridge.ts:20",
+   "notes": [
+    "v3/plugins/hyperbolic-reasoning/src/bridges/gnn-bridge.ts:20: a copy of WasmModuleStatus",
+    "v3/plugins/hyperbolic-reasoning/src/bridges/hyperbolic-bridge.ts:30: a copy of WasmModuleStatus"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "v3/plugins/neural-coordination/src/bridges/attention-bridge.ts#WasmModuleStatus <-> v3/plugins/neural-coordination/src/bridges/nervous-system-bridge.ts#WasmModuleStatus",
+   "title": "`WasmModuleStatus` is declared 2 times with the same 4 members",
+   "at": "v3/plugins/neural-coordination/src/bridges/attention-bridge.ts:11",
+   "notes": [
+    "v3/plugins/neural-coordination/src/bridges/attention-bridge.ts:11: a copy of WasmModuleStatus",
+    "v3/plugins/neural-coordination/src/bridges/nervous-system-bridge.ts:13: a copy of WasmModuleStatus"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "v3/plugins/perf-optimizer/src/bridges/fpga-bridge.ts#WasmModuleStatus <-> v3/plugins/perf-optimizer/src/bridges/sparse-bridge.ts#WasmModuleStatus",
+   "title": "`WasmModuleStatus` is declared 2 times with the same 4 members",
+   "at": "v3/plugins/perf-optimizer/src/bridges/fpga-bridge.ts:18",
+   "notes": [
+    "v3/plugins/perf-optimizer/src/bridges/fpga-bridge.ts:18: a copy of WasmModuleStatus",
+    "v3/plugins/perf-optimizer/src/bridges/sparse-bridge.ts:16: a copy of WasmModuleStatus"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "v3/plugins/quantum-optimizer/src/bridges/dag-bridge.ts#WasmModuleStatus <-> v3/plugins/quantum-optimizer/src/bridges/exotic-bridge.ts#WasmModuleStatus",
+   "title": "`WasmModuleStatus` is declared 2 times with the same 4 members",
+   "at": "v3/plugins/quantum-optimizer/src/bridges/dag-bridge.ts:22",
+   "notes": [
+    "v3/plugins/quantum-optimizer/src/bridges/dag-bridge.ts:22: a copy of WasmModuleStatus",
+    "v3/plugins/quantum-optimizer/src/bridges/exotic-bridge.ts:24: a copy of WasmModuleStatus"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "v3/plugins/test-intelligence/src/bridges/learning-bridge.ts#WasmModuleStatus <-> v3/plugins/test-intelligence/src/bridges/sona-bridge.ts#WasmModuleStatus",
+   "title": "`WasmModuleStatus` is declared 2 times with the same 4 members",
+   "at": "v3/plugins/test-intelligence/src/bridges/learning-bridge.ts:31",
+   "notes": [
+    "v3/plugins/test-intelligence/src/bridges/learning-bridge.ts:31: a copy of WasmModuleStatus",
+    "v3/plugins/test-intelligence/src/bridges/sona-bridge.ts:17: a copy of WasmModuleStatus"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "field-leak",
    "key": "plugins/ruflo-protector/hooks/engine.ts#Engine.degraded",
@@ -399,6 +854,27 @@
    "body": [
     "each one adds a name to learn and hides nothing"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "plugins/ruflo-console/hooks/wf-live.ts#afterRead",
+   "title": "`afterRead` is module state that 2 other files change",
+   "at": "plugins/ruflo-console/hooks/wf-live.ts:22",
+   "notes": [
+    "plugins/ruflo-console/hooks/wf-convo-live.ts:55: writes to afterRead",
+    "plugins/ruflo-console/hooks/wf-wire.ts:52: writes to afterRead"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "v3/goal_ui/src/pages/Index.tsx#Index",
+   "title": "`Index` holds 16 pieces of state and 3 effects, more than 15 together",
+   "at": "v3/goal_ui/src/pages/Index.tsx:128",
+   "notes": [],
+   "body": [],
    "status": "new"
   },
   {

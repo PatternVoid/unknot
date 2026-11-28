@@ -5,11 +5,597 @@
  "created": "2022-12-03",
  "pushed": "2026-11-25",
  "desc": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents",
- "measuredAt": "2026-11-27T12:11:48.290Z",
+ "measuredAt": "2026-11-28T12:44:46.275Z",
  "commit": "98c6c8e9750a6c38bff94913b1a3ee192e4f2065",
- "seconds": 115.1,
+ "seconds": 99.6,
  "files": 22314,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "packages/pieces/community/air-ops/src/lib/actions/get-execution.ts#AirOpsApp <-> packages/pieces/community/air-ops/src/lib/actions/run-workflow-async.ts#AirOpsApp <-> packages/pieces/community/air-ops/src/lib/actions/run-workflow.ts#AirOpsApp",
+   "title": "`AirOpsApp` is declared 3 times with the same 11 members",
+   "at": "packages/pieces/community/air-ops/src/lib/actions/get-execution.ts:78",
+   "notes": [
+    "packages/pieces/community/air-ops/src/lib/actions/get-execution.ts:78: a copy of AirOpsApp",
+    "packages/pieces/community/air-ops/src/lib/actions/run-workflow-async.ts:96: a copy of AirOpsApp",
+    "packages/pieces/community/air-ops/src/lib/actions/run-workflow.ts:96: a copy of AirOpsApp"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/pieces/community/contiguity/src/lib/common/http-client.ts#ContiguityRequestConfig <-> packages/pieces/community/contiguity/src/lib/common/request.ts#ContiguityRequestConfig",
+   "title": "`ContiguityRequestConfig` is declared 2 times with the same 4 members",
+   "at": "packages/pieces/community/contiguity/src/lib/common/http-client.ts:5",
+   "notes": [
+    "packages/pieces/community/contiguity/src/lib/common/http-client.ts:5: a copy of ContiguityRequestConfig",
+    "packages/pieces/community/contiguity/src/lib/common/request.ts:5: a copy of ContiguityRequestConfig"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/pieces/community/cursor/src/lib/triggers/agent-pull-request-created.ts#Agent <-> packages/pieces/community/cursor/src/lib/triggers/agent-status-equals.ts#Agent <-> packages/pieces/community/cursor/src/lib/triggers/new-agent.ts#Agent",
+   "title": "`Agent` is declared 3 times with the same 7 members",
+   "at": "packages/pieces/community/cursor/src/lib/triggers/agent-pull-request-created.ts:6",
+   "notes": [
+    "packages/pieces/community/cursor/src/lib/triggers/agent-pull-request-created.ts:6: a copy of Agent",
+    "packages/pieces/community/cursor/src/lib/triggers/agent-status-equals.ts:7: a copy of Agent",
+    "packages/pieces/community/cursor/src/lib/triggers/new-agent.ts:6: a copy of Agent"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/pieces/community/descript/src/lib/actions/get-job-status.ts#JobResult <-> packages/pieces/community/descript/src/lib/triggers/job-completed.ts#JobResult",
+   "title": "`JobResult` is declared 2 times with the same 9 members",
+   "at": "packages/pieces/community/descript/src/lib/actions/get-job-status.ts:6",
+   "notes": [
+    "packages/pieces/community/descript/src/lib/actions/get-job-status.ts:6: a copy of JobResult",
+    "packages/pieces/community/descript/src/lib/triggers/job-completed.ts:16: a copy of JobResult"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/pieces/community/freshservice/src/lib/triggers/new-requester.ts#FreshserviceRequester <-> packages/pieces/community/freshservice/src/lib/triggers/updated-requester.ts#FreshserviceRequester",
+   "title": "`FreshserviceRequester` is declared 2 times with the same 9 members",
+   "at": "packages/pieces/community/freshservice/src/lib/triggers/new-requester.ts:15",
+   "notes": [
+    "packages/pieces/community/freshservice/src/lib/triggers/new-requester.ts:15: a copy of FreshserviceRequester",
+    "packages/pieces/community/freshservice/src/lib/triggers/updated-requester.ts:15: a copy of FreshserviceRequester"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/pieces/community/freshservice/src/lib/triggers/new-ticket.ts#FreshserviceTicket <-> packages/pieces/community/freshservice/src/lib/triggers/updated-ticket.ts#FreshserviceTicket",
+   "title": "`FreshserviceTicket` is declared 2 times with the same 13 members",
+   "at": "packages/pieces/community/freshservice/src/lib/triggers/new-ticket.ts:15",
+   "notes": [
+    "packages/pieces/community/freshservice/src/lib/triggers/new-ticket.ts:15: a copy of FreshserviceTicket",
+    "packages/pieces/community/freshservice/src/lib/triggers/updated-ticket.ts:15: a copy of FreshserviceTicket"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/pieces/community/ghostcms/src/lib/common/client.ts#QueryValue <-> packages/pieces/community/ghostcms/src/lib/common/resources.ts#QueryValue",
+   "title": "`QueryValue` is declared 2 times with the same 5 members",
+   "at": "packages/pieces/community/ghostcms/src/lib/common/client.ts:4",
+   "notes": [
+    "packages/pieces/community/ghostcms/src/lib/common/client.ts:4: a copy of QueryValue",
+    "packages/pieces/community/ghostcms/src/lib/common/resources.ts:4: a copy of QueryValue"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/pieces/community/google-bigquery/src/lib/actions/find-one-row.ts#QueryResponse <-> packages/pieces/community/google-bigquery/src/lib/actions/find-or-create-row.ts#QueryResponse <-> packages/pieces/community/google-bigquery/src/lib/triggers/new-row.ts#QueryResponse <-> packages/pieces/community/google-bigquery/src/lib/triggers/updated-row.ts#QueryResponse",
+   "title": "`QueryResponse` is declared 4 times with the same 4 members",
+   "at": "packages/pieces/community/google-bigquery/src/lib/actions/find-one-row.ts:17",
+   "notes": [
+    "packages/pieces/community/google-bigquery/src/lib/actions/find-one-row.ts:17: a copy of QueryResponse",
+    "packages/pieces/community/google-bigquery/src/lib/actions/find-or-create-row.ts:17: a copy of QueryResponse",
+    "packages/pieces/community/google-bigquery/src/lib/triggers/new-row.ts:47: a copy of QueryResponse",
+    "packages/pieces/community/google-bigquery/src/lib/triggers/updated-row.ts:53: a copy of QueryResponse"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/pieces/community/google-drive/src/lib/action/drive-list-files.ts#ListFilesResult <-> packages/pieces/community/google-drive/src/lib/action/list-files.action.ts#ListFilesResult",
+   "title": "`ListFilesResult` is declared 2 times with the same 4 members",
+   "at": "packages/pieces/community/google-drive/src/lib/action/drive-list-files.ts:8",
+   "notes": [
+    "packages/pieces/community/google-drive/src/lib/action/drive-list-files.ts:8: a copy of ListFilesResult",
+    "packages/pieces/community/google-drive/src/lib/action/list-files.action.ts:9: a copy of ListFilesResult"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/pieces/community/google-sheets/src/lib/actions/delete-multiple-rows.ts#BuildDeletionRangesParams <-> packages/pieces/community/google-sheets/src/lib/actions/sheets-delete-multiple-rows.ts#BuildDeletionRangesParams",
+   "title": "`BuildDeletionRangesParams` is declared 2 times with the same 4 members",
+   "at": "packages/pieces/community/google-sheets/src/lib/actions/delete-multiple-rows.ts:117",
+   "notes": [
+    "packages/pieces/community/google-sheets/src/lib/actions/delete-multiple-rows.ts:117: a copy of BuildDeletionRangesParams",
+    "packages/pieces/community/google-sheets/src/lib/actions/sheets-delete-multiple-rows.ts:114: a copy of BuildDeletionRangesParams"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/pieces/community/google-sheets/src/lib/actions/insert-row.action.ts#AppendGoogleSheetValuesParams <-> packages/pieces/community/google-sheets/src/lib/actions/sheets-add-row.ts#AppendGoogleSheetValuesParams",
+   "title": "`AppendGoogleSheetValuesParams` is declared 2 times with the same 6 members",
+   "at": "packages/pieces/community/google-sheets/src/lib/actions/insert-row.action.ts:130",
+   "notes": [
+    "packages/pieces/community/google-sheets/src/lib/actions/insert-row.action.ts:130: a copy of AppendGoogleSheetValuesParams",
+    "packages/pieces/community/google-sheets/src/lib/actions/sheets-add-row.ts:134: a copy of AppendGoogleSheetValuesParams"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/pieces/community/mastodon/src/lib/actions/get-media.ts#MediaAttachment <-> packages/pieces/community/mastodon/src/lib/actions/upload-media.ts#MediaAttachment",
+   "title": "`MediaAttachment` is declared 2 times with the same 5 members",
+   "at": "packages/pieces/community/mastodon/src/lib/actions/get-media.ts:49",
+   "notes": [
+    "packages/pieces/community/mastodon/src/lib/actions/get-media.ts:49: a copy of MediaAttachment",
+    "packages/pieces/community/mastodon/src/lib/actions/upload-media.ts:90: a copy of MediaAttachment"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/pieces/community/microsoft-onedrive/src/lib/actions/onedrive-create-sharing-link.ts#GraphPermission <-> packages/pieces/community/microsoft-onedrive/src/lib/actions/onedrive-invite-to-item.ts#GraphPermission <-> packages/pieces/community/microsoft-onedrive/src/lib/actions/onedrive-list-item-permissions.ts#GraphPermission <-> packages/pieces/community/microsoft-onedrive/src/lib/actions/onedrive-update-item-permission.ts#GraphPermission",
+   "title": "`GraphPermission` is declared 4 times with the same 12 members",
+   "at": "packages/pieces/community/microsoft-onedrive/src/lib/actions/onedrive-create-sharing-link.ts:136",
+   "notes": [
+    "packages/pieces/community/microsoft-onedrive/src/lib/actions/onedrive-create-sharing-link.ts:136: a copy of GraphPermission",
+    "packages/pieces/community/microsoft-onedrive/src/lib/actions/onedrive-invite-to-item.ts:126: a copy of GraphPermission",
+    "packages/pieces/community/microsoft-onedrive/src/lib/actions/onedrive-list-item-permissions.ts:85: a copy of GraphPermission",
+    "packages/pieces/community/microsoft-onedrive/src/lib/actions/onedrive-update-item-permission.ts:100: a copy of GraphPermission"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/pieces/community/microsoft-onedrive/src/lib/actions/onedrive-create-sharing-link.ts#OneDrivePermission <-> packages/pieces/community/microsoft-onedrive/src/lib/actions/onedrive-invite-to-item.ts#OneDrivePermission <-> packages/pieces/community/microsoft-onedrive/src/lib/actions/onedrive-list-item-permissions.ts#OneDrivePermission <-> packages/pieces/community/microsoft-onedrive/src/lib/actions/onedrive-update-item-permission.ts#OneDrivePermission",
+   "title": "`OneDrivePermission` is declared 4 times with the same 17 members",
+   "at": "packages/pieces/community/microsoft-onedrive/src/lib/actions/onedrive-create-sharing-link.ts:151",
+   "notes": [
+    "packages/pieces/community/microsoft-onedrive/src/lib/actions/onedrive-create-sharing-link.ts:151: a copy of OneDrivePermission",
+    "packages/pieces/community/microsoft-onedrive/src/lib/actions/onedrive-invite-to-item.ts:141: a copy of OneDrivePermission",
+    "packages/pieces/community/microsoft-onedrive/src/lib/actions/onedrive-list-item-permissions.ts:100: a copy of OneDrivePermission",
+    "packages/pieces/community/microsoft-onedrive/src/lib/actions/onedrive-update-item-permission.ts:115: a copy of OneDrivePermission"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/pieces/community/monday/src/lib/actions/ai/docs/create-doc-block.ts#DocBlock <-> packages/pieces/community/monday/src/lib/actions/ai/docs/update-doc-block.ts#DocBlock",
+   "title": "`DocBlock` is declared 2 times with the same 5 members",
+   "at": "packages/pieces/community/monday/src/lib/actions/ai/docs/create-doc-block.ts:102",
+   "notes": [
+    "packages/pieces/community/monday/src/lib/actions/ai/docs/create-doc-block.ts:102: a copy of DocBlock",
+    "packages/pieces/community/monday/src/lib/actions/ai/docs/update-doc-block.ts:66: a copy of DocBlock"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/pieces/community/pipedrive/src/lib/common/types.ts#PipedriveDealV2 <-> packages/pieces/community/pipedrive/src/lib/trigger/new-deal.ts#PipedriveDealV2 <-> packages/pieces/community/pipedrive/src/lib/trigger/updated-deal-stage.ts#PipedriveDealV2 <-> packages/pieces/community/pipedrive/src/lib/trigger/updated-deal.ts#PipedriveDealV2",
+   "title": "`PipedriveDealV2` is declared 4 times with the same 41 members",
+   "at": "packages/pieces/community/pipedrive/src/lib/common/types.ts:2",
+   "notes": [
+    "packages/pieces/community/pipedrive/src/lib/common/types.ts:2: a copy of PipedriveDealV2",
+    "packages/pieces/community/pipedrive/src/lib/trigger/new-deal.ts:16: a copy of PipedriveDealV2",
+    "packages/pieces/community/pipedrive/src/lib/trigger/updated-deal-stage.ts:21: a copy of PipedriveDealV2",
+    "packages/pieces/community/pipedrive/src/lib/trigger/updated-deal.ts:22: a copy of PipedriveDealV2"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/pieces/community/pipedrive/src/lib/common/types.ts#PipedriveLeadV2 <-> packages/pieces/community/pipedrive/src/lib/trigger/new-lead.ts#PipedriveLeadV2",
+   "title": "`PipedriveLeadV2` is declared 2 times with the same 21 members",
+   "at": "packages/pieces/community/pipedrive/src/lib/common/types.ts:199",
+   "notes": [
+    "packages/pieces/community/pipedrive/src/lib/common/types.ts:199: a copy of PipedriveLeadV2",
+    "packages/pieces/community/pipedrive/src/lib/trigger/new-lead.ts:14: a copy of PipedriveLeadV2"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/pieces/community/pipedrive/src/lib/common/types.ts#PipedriveNoteV2 <-> packages/pieces/community/pipedrive/src/lib/trigger/new-note.ts#PipedriveNoteV2",
+   "title": "`PipedriveNoteV2` is declared 2 times with the same 11 members",
+   "at": "packages/pieces/community/pipedrive/src/lib/common/types.ts:224",
+   "notes": [
+    "packages/pieces/community/pipedrive/src/lib/common/types.ts:224: a copy of PipedriveNoteV2",
+    "packages/pieces/community/pipedrive/src/lib/trigger/new-note.ts:11: a copy of PipedriveNoteV2"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/pieces/community/pipedrive/src/lib/common/types.ts#PipedrivePersonV2 <-> packages/pieces/community/pipedrive/src/lib/trigger/new-person.ts#PipedrivePersonV2 <-> packages/pieces/community/pipedrive/src/lib/trigger/person-matching-filter.ts#PipedrivePersonV2 <-> packages/pieces/community/pipedrive/src/lib/trigger/updated-person.ts#PipedrivePersonV2",
+   "title": "`PipedrivePersonV2` is declared 4 times with the same 38 members",
+   "at": "packages/pieces/community/pipedrive/src/lib/common/types.ts:100",
+   "notes": [
+    "packages/pieces/community/pipedrive/src/lib/common/types.ts:100: a copy of PipedrivePersonV2",
+    "packages/pieces/community/pipedrive/src/lib/trigger/new-person.ts:15: a copy of PipedrivePersonV2",
+    "packages/pieces/community/pipedrive/src/lib/trigger/person-matching-filter.ts:16: a copy of PipedrivePersonV2",
+    "packages/pieces/community/pipedrive/src/lib/trigger/updated-person.ts:15: a copy of PipedrivePersonV2"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/pieces/community/pipedrive/src/lib/trigger/new-organization.ts#PipedriveOrganizationV2 <-> packages/pieces/community/pipedrive/src/lib/trigger/organization-matching-filter.ts#PipedriveOrganizationV2 <-> packages/pieces/community/pipedrive/src/lib/trigger/updated-organization.ts#PipedriveOrganizationV2",
+   "title": "`PipedriveOrganizationV2` is declared 3 times with the same 34 members",
+   "at": "packages/pieces/community/pipedrive/src/lib/trigger/new-organization.ts:15",
+   "notes": [
+    "packages/pieces/community/pipedrive/src/lib/trigger/new-organization.ts:15: a copy of PipedriveOrganizationV2",
+    "packages/pieces/community/pipedrive/src/lib/trigger/organization-matching-filter.ts:16: a copy of PipedriveOrganizationV2",
+    "packages/pieces/community/pipedrive/src/lib/trigger/updated-organization.ts:15: a copy of PipedriveOrganizationV2"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/pieces/community/pipedrive/src/lib/trigger/updated-deal-stage.ts#PipedriveStageV2 <-> packages/pieces/community/pipedrive/src/lib/trigger/updated-deal.ts#PipedriveStageV2",
+   "title": "`PipedriveStageV2` is declared 2 times with the same 10 members",
+   "at": "packages/pieces/community/pipedrive/src/lib/trigger/updated-deal-stage.ts:65",
+   "notes": [
+    "packages/pieces/community/pipedrive/src/lib/trigger/updated-deal-stage.ts:65: a copy of PipedriveStageV2",
+    "packages/pieces/community/pipedrive/src/lib/trigger/updated-deal.ts:66: a copy of PipedriveStageV2"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/pieces/community/quickbooks/src/actions/find-customer.ts#QuickBooksAddress <-> packages/pieces/community/quickbooks/src/actions/find-invoice.ts#QuickBooksAddress",
+   "title": "`QuickBooksAddress` is declared 2 times with the same 14 members",
+   "at": "packages/pieces/community/quickbooks/src/actions/find-customer.ts:97",
+   "notes": [
+    "packages/pieces/community/quickbooks/src/actions/find-customer.ts:97: a copy of QuickBooksAddress",
+    "packages/pieces/community/quickbooks/src/actions/find-invoice.ts:10: a copy of QuickBooksAddress"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/pieces/community/respaid/src/lib/triggers/new_successful_collection_paid_to_creditor.ts#NewPaidTriggerPayload <-> packages/pieces/community/respaid/src/lib/triggers/new_successful_collection_via_legal_officer.ts#NewPaidTriggerPayload",
+   "title": "`NewPaidTriggerPayload` is declared 2 times with the same 9 members",
+   "at": "packages/pieces/community/respaid/src/lib/triggers/new_successful_collection_paid_to_creditor.ts:6",
+   "notes": [
+    "packages/pieces/community/respaid/src/lib/triggers/new_successful_collection_paid_to_creditor.ts:6: a copy of NewPaidTriggerPayload",
+    "packages/pieces/community/respaid/src/lib/triggers/new_successful_collection_via_legal_officer.ts:6: a copy of NewPaidTriggerPayload"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/pieces/community/respaid/src/lib/triggers/new_successful_partial_payment_to_creditor.ts#NewPaidTriggerPayload <-> packages/pieces/community/respaid/src/lib/triggers/new_successful_partial_payment_via_respaid.ts#NewPaidTriggerPayload",
+   "title": "`NewPaidTriggerPayload` is declared 2 times with the same 11 members",
+   "at": "packages/pieces/community/respaid/src/lib/triggers/new_successful_partial_payment_to_creditor.ts:6",
+   "notes": [
+    "packages/pieces/community/respaid/src/lib/triggers/new_successful_partial_payment_to_creditor.ts:6: a copy of NewPaidTriggerPayload",
+    "packages/pieces/community/respaid/src/lib/triggers/new_successful_partial_payment_via_respaid.ts:6: a copy of NewPaidTriggerPayload"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/pieces/community/sage-accounting/src/lib/actions/create-other-payment.ts#PaymentLineInput <-> packages/pieces/community/sage-accounting/src/lib/actions/create-other-receipt.ts#PaymentLineInput",
+   "title": "`PaymentLineInput` is declared 2 times with the same 4 members",
+   "at": "packages/pieces/community/sage-accounting/src/lib/actions/create-other-payment.ts:78",
+   "notes": [
+    "packages/pieces/community/sage-accounting/src/lib/actions/create-other-payment.ts:78: a copy of PaymentLineInput",
+    "packages/pieces/community/sage-accounting/src/lib/actions/create-other-receipt.ts:78: a copy of PaymentLineInput"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/pieces/community/sage-accounting/src/lib/actions/create-purchase-invoice.ts#InvoiceLineInput <-> packages/pieces/community/sage-accounting/src/lib/actions/update-purchase-invoice.ts#InvoiceLineInput",
+   "title": "`InvoiceLineInput` is declared 2 times with the same 8 members",
+   "at": "packages/pieces/community/sage-accounting/src/lib/actions/create-purchase-invoice.ts:96",
+   "notes": [
+    "packages/pieces/community/sage-accounting/src/lib/actions/create-purchase-invoice.ts:96: a copy of InvoiceLineInput",
+    "packages/pieces/community/sage-accounting/src/lib/actions/update-purchase-invoice.ts:100: a copy of InvoiceLineInput"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/pieces/community/sage-accounting/src/lib/actions/create-sales-invoice.ts#InvoiceLineInput <-> packages/pieces/community/sage-accounting/src/lib/actions/update-sales-invoice.ts#InvoiceLineInput",
+   "title": "`InvoiceLineInput` is declared 2 times with the same 10 members",
+   "at": "packages/pieces/community/sage-accounting/src/lib/actions/create-sales-invoice.ts:185",
+   "notes": [
+    "packages/pieces/community/sage-accounting/src/lib/actions/create-sales-invoice.ts:185: a copy of InvoiceLineInput",
+    "packages/pieces/community/sage-accounting/src/lib/actions/update-sales-invoice.ts:189: a copy of InvoiceLineInput"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/pieces/community/sage-accounting/src/lib/actions/create-sales-quote.ts#QuoteLineInput <-> packages/pieces/community/sage-accounting/src/lib/actions/update-sales-quote.ts#QuoteLineInput",
+   "title": "`QuoteLineInput` is declared 2 times with the same 10 members",
+   "at": "packages/pieces/community/sage-accounting/src/lib/actions/create-sales-quote.ts:185",
+   "notes": [
+    "packages/pieces/community/sage-accounting/src/lib/actions/create-sales-quote.ts:185: a copy of QuoteLineInput",
+    "packages/pieces/community/sage-accounting/src/lib/actions/update-sales-quote.ts:189: a copy of QuoteLineInput"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/pieces/community/seek-table/src/lib/common/props.ts#Cube <-> packages/pieces/community/seek-table/src/lib/triggers/new-csv-cube.trigger.ts#Cube",
+   "title": "`Cube` is declared 2 times with the same 6 members",
+   "at": "packages/pieces/community/seek-table/src/lib/common/props.ts:6",
+   "notes": [
+    "packages/pieces/community/seek-table/src/lib/common/props.ts:6: a copy of Cube",
+    "packages/pieces/community/seek-table/src/lib/triggers/new-csv-cube.trigger.ts:15: a copy of Cube"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/pieces/community/telegram-bot/src/lib/action/get-file.action.ts#TelegramFileInfo <-> packages/pieces/community/telegram-bot/src/lib/action/telegram-get-file.ts#TelegramFileInfo",
+   "title": "`TelegramFileInfo` is declared 2 times with the same 4 members",
+   "at": "packages/pieces/community/telegram-bot/src/lib/action/get-file.action.ts:7",
+   "notes": [
+    "packages/pieces/community/telegram-bot/src/lib/action/get-file.action.ts:7: a copy of TelegramFileInfo",
+    "packages/pieces/community/telegram-bot/src/lib/action/telegram-get-file.ts:7: a copy of TelegramFileInfo"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/pieces/community/telegram-bot/src/lib/action/send-media-group.action.ts#MediaItem <-> packages/pieces/community/telegram-bot/src/lib/action/telegram-send-media-group.ts#MediaItem",
+   "title": "`MediaItem` is declared 2 times with the same 4 members",
+   "at": "packages/pieces/community/telegram-bot/src/lib/action/send-media-group.action.ts:9",
+   "notes": [
+    "packages/pieces/community/telegram-bot/src/lib/action/send-media-group.action.ts:9: a copy of MediaItem",
+    "packages/pieces/community/telegram-bot/src/lib/action/telegram-send-media-group.ts:9: a copy of MediaItem"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/pieces/community/tenzo/src/lib/triggers/new-summary-payments.trigger.ts#SalesByDay <-> packages/pieces/community/tenzo/src/lib/triggers/new-summary-sales.trigger.ts#SalesByDay",
+   "title": "`SalesByDay` is declared 2 times with the same 15 members",
+   "at": "packages/pieces/community/tenzo/src/lib/triggers/new-summary-payments.trigger.ts:24",
+   "notes": [
+    "packages/pieces/community/tenzo/src/lib/triggers/new-summary-payments.trigger.ts:24: a copy of SalesByDay",
+    "packages/pieces/community/tenzo/src/lib/triggers/new-summary-sales.trigger.ts:20: a copy of SalesByDay"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/pieces/community/weekdone/src/lib/actions/create-item.ts#WeekdoneItem <-> packages/pieces/community/weekdone/src/lib/actions/update-item.ts#WeekdoneItem <-> packages/pieces/community/weekdone/src/lib/triggers/new-item.ts#WeekdoneItem",
+   "title": "`WeekdoneItem` is declared 3 times with the same 15 members",
+   "at": "packages/pieces/community/weekdone/src/lib/actions/create-item.ts:6",
+   "notes": [
+    "packages/pieces/community/weekdone/src/lib/actions/create-item.ts:6: a copy of WeekdoneItem",
+    "packages/pieces/community/weekdone/src/lib/actions/update-item.ts:5: a copy of WeekdoneItem",
+    "packages/pieces/community/weekdone/src/lib/triggers/new-item.ts:17: a copy of WeekdoneItem"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/pieces/community/weekdone/src/lib/actions/create-objective.ts#WeekdoneObjective <-> packages/pieces/community/weekdone/src/lib/actions/update-objective.ts#WeekdoneObjective <-> packages/pieces/community/weekdone/src/lib/triggers/new-objective.ts#WeekdoneObjective",
+   "title": "`WeekdoneObjective` is declared 3 times with the same 11 members",
+   "at": "packages/pieces/community/weekdone/src/lib/actions/create-objective.ts:6",
+   "notes": [
+    "packages/pieces/community/weekdone/src/lib/actions/create-objective.ts:6: a copy of WeekdoneObjective",
+    "packages/pieces/community/weekdone/src/lib/actions/update-objective.ts:5: a copy of WeekdoneObjective",
+    "packages/pieces/community/weekdone/src/lib/triggers/new-objective.ts:17: a copy of WeekdoneObjective"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/pieces/community/wufoo/src/lib/actions/find-submission-by-field.ts#WufooEntry <-> packages/pieces/community/wufoo/src/lib/actions/get-entry-details.ts#WufooEntry",
+   "title": "`WufooEntry` is declared 2 times with the same 6 members",
+   "at": "packages/pieces/community/wufoo/src/lib/actions/find-submission-by-field.ts:229",
+   "notes": [
+    "packages/pieces/community/wufoo/src/lib/actions/find-submission-by-field.ts:229: a copy of WufooEntry",
+    "packages/pieces/community/wufoo/src/lib/actions/get-entry-details.ts:317: a copy of WufooEntry"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/pieces/community/zendesk/src/lib/actions/find-group.ts#ZendeskGroup <-> packages/pieces/community/zendesk/src/lib/common/props.ts#ZendeskGroup",
+   "title": "`ZendeskGroup` is declared 2 times with the same 5 members",
+   "at": "packages/pieces/community/zendesk/src/lib/actions/find-group.ts:10",
+   "notes": [
+    "packages/pieces/community/zendesk/src/lib/actions/find-group.ts:10: a copy of ZendeskGroup",
+    "packages/pieces/community/zendesk/src/lib/common/props.ts:74: a copy of ZendeskGroup"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/pieces/community/zendesk/src/lib/trigger/new-action-on-ticket.ts#ZendeskTicket <-> packages/pieces/community/zendesk/src/lib/trigger/new-suspended-ticket.ts#ZendeskTicket <-> packages/pieces/community/zendesk/src/lib/trigger/tag-added-to-ticket.ts#ZendeskTicket",
+   "title": "`ZendeskTicket` is declared 3 times with the same 11 members",
+   "at": "packages/pieces/community/zendesk/src/lib/trigger/new-action-on-ticket.ts:15",
+   "notes": [
+    "packages/pieces/community/zendesk/src/lib/trigger/new-action-on-ticket.ts:15: a copy of ZendeskTicket",
+    "packages/pieces/community/zendesk/src/lib/trigger/new-suspended-ticket.ts:15: a copy of ZendeskTicket",
+    "packages/pieces/community/zendesk/src/lib/trigger/tag-added-to-ticket.ts:15: a copy of ZendeskTicket"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/server/api/src/app/database/migration/common/1696245170061-add-piece-type-and-package-type-to-flow-version.ts#Step <-> packages/server/api/src/app/database/migration/common/1696245170062-add-piece-type-and-package-type-to-flow-template.ts#Step",
+   "title": "`Step` is declared 2 times with the same 4 members",
+   "at": "packages/server/api/src/app/database/migration/common/1696245170061-add-piece-type-and-package-type-to-flow-version.ts:161",
+   "notes": [
+    "packages/server/api/src/app/database/migration/common/1696245170061-add-piece-type-and-package-type-to-flow-version.ts:161: a copy of Step",
+    "packages/server/api/src/app/database/migration/common/1696245170062-add-piece-type-and-package-type-to-flow-template.ts:134: a copy of Step"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/server/api/src/app/database/migration/common/1696245170061-add-piece-type-and-package-type-to-flow-version.ts#StepType <-> packages/server/api/src/app/database/migration/common/1696245170062-add-piece-type-and-package-type-to-flow-template.ts#StepType <-> packages/server/api/src/app/database/migration/common/1697969398200-store-code-inside-flow.ts#StepType",
+   "title": "`StepType` is declared 3 times with the same 8 members",
+   "at": "packages/server/api/src/app/database/migration/common/1696245170061-add-piece-type-and-package-type-to-flow-version.ts:128",
+   "notes": [
+    "packages/server/api/src/app/database/migration/common/1696245170061-add-piece-type-and-package-type-to-flow-version.ts:128: a copy of StepType",
+    "packages/server/api/src/app/database/migration/common/1696245170062-add-piece-type-and-package-type-to-flow-template.ts:101: a copy of StepType",
+    "packages/server/api/src/app/database/migration/common/1697969398200-store-code-inside-flow.ts:223: a copy of StepType"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/server/api/src/app/database/migration/common/1747346473001-ChangeExternalIdsForTables.ts#Step <-> packages/server/api/src/app/database/migration/common/1748253670449-UpgradePieceVersionsToLatest.ts#Step",
+   "title": "`Step` is declared 2 times with the same 4 members",
+   "at": "packages/server/api/src/app/database/migration/common/1747346473001-ChangeExternalIdsForTables.ts:196",
+   "notes": [
+    "packages/server/api/src/app/database/migration/common/1747346473001-ChangeExternalIdsForTables.ts:196: a copy of Step",
+    "packages/server/api/src/app/database/migration/common/1748253670449-UpgradePieceVersionsToLatest.ts:175: a copy of Step"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/server/api/src/app/database/migration/common/1747346473001-ChangeExternalIdsForTables.ts#StepType <-> packages/server/api/src/app/database/migration/common/1748253670449-UpgradePieceVersionsToLatest.ts#StepType",
+   "title": "`StepType` is declared 2 times with the same 6 members",
+   "at": "packages/server/api/src/app/database/migration/common/1747346473001-ChangeExternalIdsForTables.ts:153",
+   "notes": [
+    "packages/server/api/src/app/database/migration/common/1747346473001-ChangeExternalIdsForTables.ts:153: a copy of StepType",
+    "packages/server/api/src/app/database/migration/common/1748253670449-UpgradePieceVersionsToLatest.ts:133: a copy of StepType"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/server/api/src/app/database/migration/postgres/1745272231418-RenameTodoPostiveVariantName.ts#StatusOption <-> packages/server/api/src/app/database/migration/sqlite/1745269828603-RenameTodoVariantName.ts#StatusOption",
+   "title": "`StatusOption` is declared 2 times with the same 4 members",
+   "at": "packages/server/api/src/app/database/migration/postgres/1745272231418-RenameTodoPostiveVariantName.ts:6",
+   "notes": [
+    "packages/server/api/src/app/database/migration/postgres/1745272231418-RenameTodoPostiveVariantName.ts:6: a copy of StatusOption",
+    "packages/server/api/src/app/database/migration/sqlite/1745269828603-RenameTodoVariantName.ts:6: a copy of StatusOption"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/server/api/src/app/database/migration/postgres/1748352614033-AddMcpToolEntity.ts#McpPieceToolData <-> packages/server/api/src/app/database/migration/postgres/1748996336492-MigrateMcpFlowsToBeTools.ts#McpPieceToolData <-> packages/server/api/src/app/database/migration/sqlite/1748365593414-AddMcpToolEntitySQLITE.ts#McpPieceToolData",
+   "title": "`McpPieceToolData` is declared 3 times with the same 5 members",
+   "at": "packages/server/api/src/app/database/migration/postgres/1748352614033-AddMcpToolEntity.ts:20",
+   "notes": [
+    "packages/server/api/src/app/database/migration/postgres/1748352614033-AddMcpToolEntity.ts:20: a copy of McpPieceToolData",
+    "packages/server/api/src/app/database/migration/postgres/1748996336492-MigrateMcpFlowsToBeTools.ts:16: a copy of McpPieceToolData",
+    "packages/server/api/src/app/database/migration/sqlite/1748365593414-AddMcpToolEntitySQLITE.ts:24: a copy of McpPieceToolData"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/server/api/src/app/database/migration/postgres/1748352614033-AddMcpToolEntity.ts#McpTool <-> packages/server/api/src/app/database/migration/postgres/1748996336492-MigrateMcpFlowsToBeTools.ts#McpTool <-> packages/server/api/src/app/database/migration/sqlite/1748365593414-AddMcpToolEntitySQLITE.ts#McpTool",
+   "title": "`McpTool` is declared 3 times with the same 7 members",
+   "at": "packages/server/api/src/app/database/migration/postgres/1748352614033-AddMcpToolEntity.ts:28",
+   "notes": [
+    "packages/server/api/src/app/database/migration/postgres/1748352614033-AddMcpToolEntity.ts:28: a copy of McpTool",
+    "packages/server/api/src/app/database/migration/postgres/1748996336492-MigrateMcpFlowsToBeTools.ts:24: a copy of McpTool",
+    "packages/server/api/src/app/database/migration/sqlite/1748365593414-AddMcpToolEntitySQLITE.ts:32: a copy of McpTool"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/server/api/src/app/database/migration/postgres/1763377380235-AddIconToProject.ts#ColorName <-> packages/server/api/src/app/database/migration/postgres/1763644863137-AddProjectType.ts#ColorName <-> packages/server/api/src/app/database/migration/sqlite/1763378269381-AddIconToProjectSqlite.ts#ColorName <-> packages/server/api/src/app/database/migration/sqlite/1763896147042-AddProjectTypeSqlite.ts#ColorName",
+   "title": "`ColorName` is declared 4 times with the same 12 members",
+   "at": "packages/server/api/src/app/database/migration/postgres/1763377380235-AddIconToProject.ts:3",
+   "notes": [
+    "packages/server/api/src/app/database/migration/postgres/1763377380235-AddIconToProject.ts:3: a copy of ColorName",
+    "packages/server/api/src/app/database/migration/postgres/1763644863137-AddProjectType.ts:12: a copy of ColorName",
+    "packages/server/api/src/app/database/migration/sqlite/1763378269381-AddIconToProjectSqlite.ts:3: a copy of ColorName",
+    "packages/server/api/src/app/database/migration/sqlite/1763896147042-AddProjectTypeSqlite.ts:9: a copy of ColorName"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/server/api/src/app/database/migration/postgres/1764777773932-CreateTemplateTable.ts#TemplateCategory <-> packages/server/api/src/app/database/migration/postgres/1765993826655-MigrateOldTemplatesToNewSchema.ts#TemplateCategory <-> packages/server/api/src/app/database/migration/postgres/1767624311536-MigrateOldTemplateCategoriesToDynamicOne.ts#TemplateCategory",
+   "title": "`TemplateCategory` is declared 3 times with the same 12 members",
+   "at": "packages/server/api/src/app/database/migration/postgres/1764777773932-CreateTemplateTable.ts:10",
+   "notes": [
+    "packages/server/api/src/app/database/migration/postgres/1764777773932-CreateTemplateTable.ts:10: a copy of TemplateCategory",
+    "packages/server/api/src/app/database/migration/postgres/1765993826655-MigrateOldTemplatesToNewSchema.ts:10: a copy of TemplateCategory",
+    "packages/server/api/src/app/database/migration/postgres/1767624311536-MigrateOldTemplateCategoriesToDynamicOne.ts:5: a copy of TemplateCategory"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/web/src/features/chat/lib/use-conversation-indicators.ts#SocketEvent <-> packages/web/src/features/chat/lib/use-streaming-reducer.ts#SocketEvent",
+   "title": "`SocketEvent` is declared 2 times with the same 4 members",
+   "at": "packages/web/src/features/chat/lib/use-conversation-indicators.ts:216",
+   "notes": [
+    "packages/web/src/features/chat/lib/use-conversation-indicators.ts:216: a copy of SocketEvent",
+    "packages/web/src/features/chat/lib/use-streaming-reducer.ts:389: a copy of SocketEvent"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "field-leak",
    "key": "packages/core/execution/src/lib/flow-run/execution/step-output.ts#GenericStepOutput.input",
@@ -562,7 +1148,10 @@
     "packages/pieces/community/giftbit/src/index.ts imports packages/pieces/community/giftbit/src/lib/actions/send-reward.ts",
     "packages/pieces/community/giftbit/src/lib/actions/send-reward.ts imports packages/pieces/community/giftbit/src/index.ts"
    ],
-   "body": [],
+   "body": [
+    "closes only through a barrel, the cheap fix:",
+    "  packages/pieces/community/giftbit/src/lib/actions/send-reward.ts imports packages/pieces/community/giftbit/src/index.ts: import packages/pieces/community/giftbit/src/lib/common/auth.ts directly"
+   ],
    "status": "new"
   },
   {
@@ -641,7 +1230,14 @@
     "packages/pieces/community/grist/src/lib/actions/create-record.action.ts imports packages/pieces/community/grist/src/index.ts"
    ],
    "body": [
-    "in the cycle: packages/pieces/community/grist/src/index.ts, packages/pieces/community/grist/src/lib/actions/create-record.action.ts, packages/pieces/community/grist/src/lib/actions/search-record.action.ts, packages/pieces/community/grist/src/lib/actions/update-record.action.ts, packages/pieces/community/grist/src/lib/actions/upload-attachments-to-document.action.ts, packages/pieces/community/grist/src/lib/triggers/new-record.trigger.ts, packages/pieces/community/grist/src/lib/triggers/updated-record.trigger.ts"
+    "in the cycle: packages/pieces/community/grist/src/index.ts, packages/pieces/community/grist/src/lib/actions/create-record.action.ts, packages/pieces/community/grist/src/lib/actions/search-record.action.ts, packages/pieces/community/grist/src/lib/actions/update-record.action.ts, packages/pieces/community/grist/src/lib/actions/upload-attachments-to-document.action.ts, packages/pieces/community/grist/src/lib/triggers/new-record.trigger.ts, packages/pieces/community/grist/src/lib/triggers/updated-record.trigger.ts",
+    "closes only through a barrel, the cheap fix:",
+    "  packages/pieces/community/grist/src/lib/actions/create-record.action.ts imports packages/pieces/community/grist/src/index.ts: import packages/pieces/community/grist/src/lib/auth.ts directly",
+    "  packages/pieces/community/grist/src/lib/actions/search-record.action.ts imports packages/pieces/community/grist/src/index.ts: import packages/pieces/community/grist/src/lib/auth.ts directly",
+    "  packages/pieces/community/grist/src/lib/actions/update-record.action.ts imports packages/pieces/community/grist/src/index.ts: import packages/pieces/community/grist/src/lib/auth.ts directly",
+    "  packages/pieces/community/grist/src/lib/actions/upload-attachments-to-document.action.ts imports packages/pieces/community/grist/src/index.ts: import packages/pieces/community/grist/src/lib/auth.ts directly",
+    "  packages/pieces/community/grist/src/lib/triggers/new-record.trigger.ts imports packages/pieces/community/grist/src/index.ts: import packages/pieces/community/grist/src/lib/auth.ts directly",
+    "  packages/pieces/community/grist/src/lib/triggers/updated-record.trigger.ts imports packages/pieces/community/grist/src/index.ts: import packages/pieces/community/grist/src/lib/auth.ts directly"
    ],
    "status": "new"
   },
@@ -941,7 +1537,13 @@
     "packages/pieces/community/metabase/src/lib/actions/get-question.ts imports packages/pieces/community/metabase/src/index.ts"
    ],
    "body": [
-    "in the cycle: packages/pieces/community/metabase/src/index.ts, packages/pieces/community/metabase/src/lib/actions/embed-question.ts, packages/pieces/community/metabase/src/lib/actions/get-dashboard.ts, packages/pieces/community/metabase/src/lib/actions/get-graph-question.ts, packages/pieces/community/metabase/src/lib/actions/get-png-rendering.ts, packages/pieces/community/metabase/src/lib/actions/get-question.ts"
+    "in the cycle: packages/pieces/community/metabase/src/index.ts, packages/pieces/community/metabase/src/lib/actions/embed-question.ts, packages/pieces/community/metabase/src/lib/actions/get-dashboard.ts, packages/pieces/community/metabase/src/lib/actions/get-graph-question.ts, packages/pieces/community/metabase/src/lib/actions/get-png-rendering.ts, packages/pieces/community/metabase/src/lib/actions/get-question.ts",
+    "closes only through a barrel, the cheap fix:",
+    "  packages/pieces/community/metabase/src/lib/actions/embed-question.ts imports packages/pieces/community/metabase/src/index.ts: import packages/pieces/community/metabase/src/lib/auth.ts directly",
+    "  packages/pieces/community/metabase/src/lib/actions/get-dashboard.ts imports packages/pieces/community/metabase/src/index.ts: import packages/pieces/community/metabase/src/lib/auth.ts directly",
+    "  packages/pieces/community/metabase/src/lib/actions/get-graph-question.ts imports packages/pieces/community/metabase/src/index.ts: import packages/pieces/community/metabase/src/lib/auth.ts directly",
+    "  packages/pieces/community/metabase/src/lib/actions/get-png-rendering.ts imports packages/pieces/community/metabase/src/index.ts: import packages/pieces/community/metabase/src/lib/auth.ts directly",
+    "  packages/pieces/community/metabase/src/lib/actions/get-question.ts imports packages/pieces/community/metabase/src/index.ts: import packages/pieces/community/metabase/src/lib/auth.ts directly"
    ],
    "status": "new"
   },
@@ -980,7 +1582,17 @@
     "packages/pieces/community/mysql/src/lib/actions/execute-query.ts imports packages/pieces/community/mysql/src/index.ts"
    ],
    "body": [
-    "in the cycle: packages/pieces/community/mysql/src/index.ts, packages/pieces/community/mysql/src/lib/actions/ai/index.ts, packages/pieces/community/mysql/src/lib/actions/ai/queries/call-procedure.ts, packages/pieces/community/mysql/src/lib/actions/ai/queries/explain-query.ts, packages/pieces/community/mysql/src/lib/actions/ai/queries/run-select-query.ts, packages/pieces/community/mysql/src/lib/actions/ai/rows/count-rows.ts, packages/pieces/community/mysql/src/lib/actions/ai/rows/delete-rows.ts, and 23 more"
+    "in the cycle: packages/pieces/community/mysql/src/index.ts, packages/pieces/community/mysql/src/lib/actions/ai/index.ts, packages/pieces/community/mysql/src/lib/actions/ai/queries/call-procedure.ts, packages/pieces/community/mysql/src/lib/actions/ai/queries/explain-query.ts, packages/pieces/community/mysql/src/lib/actions/ai/queries/run-select-query.ts, packages/pieces/community/mysql/src/lib/actions/ai/rows/count-rows.ts, packages/pieces/community/mysql/src/lib/actions/ai/rows/delete-rows.ts, and 23 more",
+    "closes only through a barrel, the cheap fix:",
+    "  packages/pieces/community/mysql/src/lib/actions/ai/queries/call-procedure.ts imports packages/pieces/community/mysql/src/index.ts: import packages/pieces/community/mysql/src/lib/auth.ts directly",
+    "  packages/pieces/community/mysql/src/lib/actions/ai/queries/explain-query.ts imports packages/pieces/community/mysql/src/index.ts: import packages/pieces/community/mysql/src/lib/auth.ts directly",
+    "  packages/pieces/community/mysql/src/lib/actions/ai/queries/run-select-query.ts imports packages/pieces/community/mysql/src/index.ts: import packages/pieces/community/mysql/src/lib/auth.ts directly",
+    "  packages/pieces/community/mysql/src/lib/actions/ai/rows/count-rows.ts imports packages/pieces/community/mysql/src/index.ts: import packages/pieces/community/mysql/src/lib/auth.ts directly",
+    "  packages/pieces/community/mysql/src/lib/actions/ai/rows/delete-rows.ts imports packages/pieces/community/mysql/src/index.ts: import packages/pieces/community/mysql/src/lib/auth.ts directly",
+    "  packages/pieces/community/mysql/src/lib/actions/ai/rows/find-rows.ts imports packages/pieces/community/mysql/src/index.ts: import packages/pieces/community/mysql/src/lib/auth.ts directly",
+    "  packages/pieces/community/mysql/src/lib/actions/ai/rows/get-row-by-key.ts imports packages/pieces/community/mysql/src/index.ts: import packages/pieces/community/mysql/src/lib/auth.ts directly",
+    "  packages/pieces/community/mysql/src/lib/actions/ai/rows/insert-rows.ts imports packages/pieces/community/mysql/src/index.ts: import packages/pieces/community/mysql/src/lib/auth.ts directly",
+    "  and 18 more"
    ],
    "status": "new"
   },
@@ -1325,7 +1937,17 @@
     "packages/pieces/community/shopify/src/lib/actions/adjust-inventory-level.ts imports packages/pieces/community/shopify/src/index.ts"
    ],
    "body": [
-    "in the cycle: packages/pieces/community/shopify/src/index.ts, packages/pieces/community/shopify/src/lib/actions/adjust-inventory-level.ts, packages/pieces/community/shopify/src/lib/actions/ai/activate-inventory-at-location.ts, packages/pieces/community/shopify/src/lib/actions/ai/add-discount-redeem-codes.ts, packages/pieces/community/shopify/src/lib/actions/ai/add-product-media.ts, packages/pieces/community/shopify/src/lib/actions/ai/add-products-to-collection.ts, packages/pieces/community/shopify/src/lib/actions/ai/add-tags.ts, and 285 more"
+    "in the cycle: packages/pieces/community/shopify/src/index.ts, packages/pieces/community/shopify/src/lib/actions/adjust-inventory-level.ts, packages/pieces/community/shopify/src/lib/actions/ai/activate-inventory-at-location.ts, packages/pieces/community/shopify/src/lib/actions/ai/add-discount-redeem-codes.ts, packages/pieces/community/shopify/src/lib/actions/ai/add-product-media.ts, packages/pieces/community/shopify/src/lib/actions/ai/add-products-to-collection.ts, packages/pieces/community/shopify/src/lib/actions/ai/add-tags.ts, and 285 more",
+    "closes only through a barrel, the cheap fix:",
+    "  packages/pieces/community/shopify/src/lib/actions/adjust-inventory-level.ts imports packages/pieces/community/shopify/src/index.ts: import packages/pieces/community/shopify/src/lib/common/auth.ts directly",
+    "  packages/pieces/community/shopify/src/lib/actions/ai/activate-inventory-at-location.ts imports packages/pieces/community/shopify/src/index.ts: import packages/pieces/community/shopify/src/lib/common/auth.ts directly",
+    "  packages/pieces/community/shopify/src/lib/actions/ai/add-discount-redeem-codes.ts imports packages/pieces/community/shopify/src/index.ts: import packages/pieces/community/shopify/src/lib/common/auth.ts directly",
+    "  packages/pieces/community/shopify/src/lib/actions/ai/add-product-media.ts imports packages/pieces/community/shopify/src/index.ts: import packages/pieces/community/shopify/src/lib/common/auth.ts directly",
+    "  packages/pieces/community/shopify/src/lib/actions/ai/add-products-to-collection.ts imports packages/pieces/community/shopify/src/index.ts: import packages/pieces/community/shopify/src/lib/common/auth.ts directly",
+    "  packages/pieces/community/shopify/src/lib/actions/ai/add-tags.ts imports packages/pieces/community/shopify/src/index.ts: import packages/pieces/community/shopify/src/lib/common/auth.ts directly",
+    "  packages/pieces/community/shopify/src/lib/actions/ai/adjust-inventory-quantities.ts imports packages/pieces/community/shopify/src/index.ts: import packages/pieces/community/shopify/src/lib/common/auth.ts directly",
+    "  packages/pieces/community/shopify/src/lib/actions/ai/approve-comment.ts imports packages/pieces/community/shopify/src/index.ts: import packages/pieces/community/shopify/src/lib/common/auth.ts directly",
+    "  and 283 more"
    ],
    "status": "new"
   },
@@ -1448,7 +2070,12 @@
     "packages/pieces/community/tl-dv/src/lib/actions/list-meetings.ts imports packages/pieces/community/tl-dv/src/index.ts"
    ],
    "body": [
-    "in the cycle: packages/pieces/community/tl-dv/src/index.ts, packages/pieces/community/tl-dv/src/lib/actions/get-highlights.ts, packages/pieces/community/tl-dv/src/lib/actions/get-meeting.ts, packages/pieces/community/tl-dv/src/lib/actions/get-transcript.ts, packages/pieces/community/tl-dv/src/lib/actions/list-meetings.ts"
+    "in the cycle: packages/pieces/community/tl-dv/src/index.ts, packages/pieces/community/tl-dv/src/lib/actions/get-highlights.ts, packages/pieces/community/tl-dv/src/lib/actions/get-meeting.ts, packages/pieces/community/tl-dv/src/lib/actions/get-transcript.ts, packages/pieces/community/tl-dv/src/lib/actions/list-meetings.ts",
+    "closes only through a barrel, the cheap fix:",
+    "  packages/pieces/community/tl-dv/src/lib/actions/get-highlights.ts imports packages/pieces/community/tl-dv/src/index.ts: import packages/pieces/community/tl-dv/src/lib/common/auth.ts directly",
+    "  packages/pieces/community/tl-dv/src/lib/actions/get-meeting.ts imports packages/pieces/community/tl-dv/src/index.ts: import packages/pieces/community/tl-dv/src/lib/common/auth.ts directly",
+    "  packages/pieces/community/tl-dv/src/lib/actions/get-transcript.ts imports packages/pieces/community/tl-dv/src/index.ts: import packages/pieces/community/tl-dv/src/lib/common/auth.ts directly",
+    "  packages/pieces/community/tl-dv/src/lib/actions/list-meetings.ts imports packages/pieces/community/tl-dv/src/index.ts: import packages/pieces/community/tl-dv/src/lib/common/auth.ts directly"
    ],
    "status": "new"
   },
@@ -1735,7 +2362,10 @@
     "packages/pieces/core/sftp/src/index.ts imports packages/pieces/core/sftp/src/lib/actions/create-folder.ts",
     "packages/pieces/core/sftp/src/lib/actions/create-folder.ts imports packages/pieces/core/sftp/src/index.ts"
    ],
-   "body": [],
+   "body": [
+    "closes only through a barrel, the cheap fix:",
+    "  packages/pieces/core/sftp/src/lib/actions/create-folder.ts imports packages/pieces/core/sftp/src/index.ts: import packages/pieces/core/sftp/src/lib/common.ts directly"
+   ],
    "status": "new"
   },
   {
@@ -1916,7 +2546,10 @@
     "packages/web/src/features/templates/index.ts imports packages/web/src/features/templates/components/explore-template-card.tsx"
    ],
    "body": [
-    "in the cycle: packages/web/src/features/templates/components/explore-template-card.tsx, packages/web/src/features/templates/components/templates-browse-dialog.tsx, packages/web/src/features/templates/components/use-template-dialog.tsx, packages/web/src/features/templates/index.ts"
+    "in the cycle: packages/web/src/features/templates/components/explore-template-card.tsx, packages/web/src/features/templates/components/templates-browse-dialog.tsx, packages/web/src/features/templates/components/use-template-dialog.tsx, packages/web/src/features/templates/index.ts",
+    "closes only through a barrel, the cheap fix:",
+    "  packages/web/src/features/templates/components/explore-template-card.tsx imports packages/web/src/features/templates/index.ts: import packages/web/src/features/templates/hooks/use-gradient-from-pieces.ts directly",
+    "  packages/web/src/features/templates/components/use-template-dialog.tsx imports packages/web/src/features/templates/index.ts: import packages/web/src/features/templates/api/templates-telemetry-api.ts directly"
    ],
    "status": "new"
   },

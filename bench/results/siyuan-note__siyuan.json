@@ -5,10 +5,10 @@
  "created": "2020-08-30",
  "pushed": "2026-11-26",
  "desc": "An open-source, privacy-first, self-hosted knowledge workspace where humans and AI agents work together 开源、隐私优先、自托管的知识工作空间，让人与智能体在此协作",
- "measuredAt": "2026-11-27T12:04:51.287Z",
+ "measuredAt": "2026-11-28T12:39:12.941Z",
  "commit": "c901a60323f3ad22867145f16ace0cface627b5a",
- "seconds": 11.4,
- "files": 1425,
+ "seconds": 8.8,
+ "files": 1424,
  "findings": [
   {
    "rule": "field-leak",
@@ -978,6 +978,22 @@
    "body": [
     "layers, lowest first: app/src/util ◀ app/src/protyle/util ◀ app/src/dialog ◀ app/src/asset/pdf ◀ app/src/colorPicker ◀ app/src/protyle/render ◀ app/src/layout ◀ app/src/menus ◀ app/src/datePicker ◀ app/src/plugin ◀ app/src/editor ◀ app/src/ai/skills ◀ app/src/config/util ◀ app/src/emoji ◀ app/src/protyle/ui ◀ app/src/protyle/wysiwyg ◀ app/src/search ◀ app/src/protyle/toolbar ◀ app/src/config/render ◀ app/src/protyle/upload ◀ app/src/protyle/render/av ◀ app/src/protyle/export ◀ app/src/protyle/preview ◀ app/src/protyle/scroll ◀ app/src/layout/dock ◀ app/src/config/tabs ◀ app/src/asset ◀ app/src/block ◀ app/src/business ◀ app/src/protyle/lite ◀ app/src/config/entryVisibility ◀ app/src/boot ◀ app/src/protyle ◀ app/src/ai ◀ app/src/command ◀ app/src/config ◀ app/src/protyle/undo ◀ app/src/sync ◀ app/src/config/setting ◀ app/src/config/bazaar ◀ app/src/config/search ◀ app/src/mobile/util ◀ app/src/card ◀ app/src/history ◀ app/src/layout/dock/docTree ◀ app/src/mobile ◀ app/src/template ◀ app/src/protyle/hint ◀ app/src/boot/globalEvent ◀ app/src/mobile/dock ◀ app/src/mobile/menu ◀ app/src/protyle/render/listMindmap ◀ app/src/protyle/gutter ◀ app/src/ai/memory ◀ app/src/config/tabs/ai ◀ app/src/protyle/header ◀ app/src/window ◀ app/src/protyle/render/av/gallery ◀ app/src/protyle/render/av/kanban ◀ app/src/boot/globalEvent/command ◀ app/src/protyle/breadcrumb ◀ app/src/layout/dock/agent ◀ app/src/onboarding ◀ app/src/mobile/tabs ◀ app/src/markdown ◀ app/src/protyle/render/av/calendar"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "app/src/protyle/render/av/locateState.ts#locateRequests",
+   "title": "`locateRequests` is module state that 6 other files change",
+   "at": "app/src/protyle/render/av/locateState.ts:17",
+   "notes": [
+    "app/src/protyle/render/av/action.ts:1654: writes to locateRequests",
+    "app/src/protyle/render/av/locate.ts:156: writes to locateRequests",
+    "app/src/protyle/render/av/panels/switcher.ts:66: writes to locateRequests",
+    "app/src/protyle/render/av/render.ts:993: writes to locateRequests",
+    "app/src/protyle/render/av/subItemsNavigation.ts:18: writes to locateRequests",
+    "app/src/protyle/render/av/view.ts:363: writes to locateRequests"
+   ],
+   "body": [],
    "status": "new"
   },
   {

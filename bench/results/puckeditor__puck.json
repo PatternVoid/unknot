@@ -5,20 +5,31 @@
  "created": "2023-06-02",
  "pushed": "2026-11-25",
  "desc": "The visual editor for React.",
- "measuredAt": "2026-11-27T12:18:39.718Z",
+ "measuredAt": "2026-11-28T12:50:34.111Z",
  "commit": "aea29a71a228f1b9ddf828d7659733f6872c2548",
- "seconds": 4.2,
- "files": 440,
+ "seconds": 3.6,
+ "files": 381,
  "findings": [
   {
-   "rule": "import-cycle",
-   "key": "apps/demo/config/blocks/Template/client.tsx <-> apps/demo/config/blocks/Template/index.tsx <-> apps/demo/config/index.tsx",
-   "title": "3 files import each other",
-   "at": "apps/demo/config/blocks/Template/client.tsx",
+   "rule": "duplicate-type",
+   "key": "packages/core/components/RichTextMenu/controls/AlignSelect/loaded.tsx#AlignDirection <-> packages/core/components/RichTextMenu/controls/AlignSelect/use-options.ts#AlignDirection",
+   "title": "`AlignDirection` is declared 2 times with the same 4 members",
+   "at": "packages/core/components/RichTextMenu/controls/AlignSelect/loaded.tsx:7",
    "notes": [
-    "apps/demo/config/blocks/Template/client.tsx imports apps/demo/config/index.tsx",
-    "apps/demo/config/index.tsx imports apps/demo/config/blocks/Template/index.tsx",
-    "apps/demo/config/blocks/Template/index.tsx imports apps/demo/config/blocks/Template/client.tsx"
+    "packages/core/components/RichTextMenu/controls/AlignSelect/loaded.tsx:7: a copy of AlignDirection",
+    "packages/core/components/RichTextMenu/controls/AlignSelect/use-options.ts:13: a copy of AlignDirection"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/core/types/Config.tsx#ConfigParams <-> packages/core/types/Internal.tsx#ConfigParams",
+   "title": "`ConfigParams` is declared 2 times with the same 4 members",
+   "at": "packages/core/types/Config.tsx:249",
+   "notes": [
+    "packages/core/types/Config.tsx:249: a copy of ConfigParams",
+    "packages/core/types/Internal.tsx:63: a copy of ConfigParams"
    ],
    "body": [],
    "status": "new"
@@ -111,6 +122,15 @@
    "body": [
     "layers, lowest first: packages/core/components/LayerTree/components/layer ◀ packages/core/components/LayerTree/components/layer-tree-items ◀ packages/core/components/LayerTree/components/layer-tree-zone"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/core/components/DraggableComponent/index.tsx#DraggableComponent",
+   "title": "`DraggableComponent` holds 9 pieces of state and 13 effects, more than 15 together",
+   "at": "packages/core/components/DraggableComponent/index.tsx:101",
+   "notes": [],
+   "body": [],
    "status": "new"
   },
   {

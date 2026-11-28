@@ -5,11 +5,59 @@
  "created": "2024-04-08",
  "pushed": "2026-11-23",
  "desc": "🧡 Folo is the AI RSS Reader",
- "measuredAt": "2026-11-27T12:06:09.781Z",
+ "measuredAt": "2026-11-28T12:40:07.040Z",
  "commit": "292d15d94f9e7680899e1e2567c1c0d48a423f48",
- "seconds": 5.7,
- "files": 2492,
+ "seconds": 5.5,
+ "files": 2491,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "apps/desktop/layer/renderer/src/components/ui/markdown/components/Toc.tsx#ITocItem <-> apps/desktop/layer/renderer/src/components/ui/markdown/components/TocItem.tsx#ITocItem",
+   "title": "`ITocItem` is declared 2 times with the same 5 members",
+   "at": "apps/desktop/layer/renderer/src/components/ui/markdown/components/Toc.tsx:21",
+   "notes": [
+    "apps/desktop/layer/renderer/src/components/ui/markdown/components/Toc.tsx:21: a copy of ITocItem",
+    "apps/desktop/layer/renderer/src/components/ui/markdown/components/TocItem.tsx:6: a copy of ITocItem"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/desktop/layer/renderer/src/modules/discover/DiscoveryContent.tsx#Language <-> apps/desktop/layer/renderer/src/modules/trending/index.tsx#Language",
+   "title": "`Language` is declared 2 times with the same 4 members",
+   "at": "apps/desktop/layer/renderer/src/modules/discover/DiscoveryContent.tsx:31",
+   "notes": [
+    "apps/desktop/layer/renderer/src/modules/discover/DiscoveryContent.tsx:31: a copy of Language",
+    "apps/desktop/layer/renderer/src/modules/trending/index.tsx:36: a copy of Language"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "apps/landing/src/components/ui/accordion/Accordion.tsx#CollapseContentProps <-> apps/landing/src/components/ui/collapse/CollapseCss.tsx#CollapseContentProps",
+   "title": "`CollapseContentProps` is declared 2 times with the same 4 members",
+   "at": "apps/landing/src/components/ui/accordion/Accordion.tsx:139",
+   "notes": [
+    "apps/landing/src/components/ui/accordion/Accordion.tsx:139: a copy of CollapseContentProps",
+    "apps/landing/src/components/ui/collapse/CollapseCss.tsx:147: a copy of CollapseContentProps"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/internal/tracker/src/adapters/base.ts#IdentifyPayload <-> packages/internal/tracker/src/types.ts#IdentifyPayload",
+   "title": "`IdentifyPayload` is declared 2 times with the same 5 members",
+   "at": "packages/internal/tracker/src/adapters/base.ts:1",
+   "notes": [
+    "packages/internal/tracker/src/adapters/base.ts:1: a copy of IdentifyPayload",
+    "packages/internal/tracker/src/types.ts:3: a copy of IdentifyPayload"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "import-cycle",
    "key": "apps/desktop/layer/main/src/ipc/index.ts <-> apps/desktop/layer/main/src/ipc/services/app.ts <-> apps/desktop/layer/main/src/manager/app.ts",

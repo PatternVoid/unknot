@@ -5,11 +5,35 @@
  "created": "2026-01-22",
  "pushed": "2026-09-21",
  "desc": "首家工业级全流程 AI 影视生产平台。Industry-first professional AI Agent platform for controllable film & video production. From shorts to live-action with H",
- "measuredAt": "2026-11-27T12:18:18.606Z",
+ "measuredAt": "2026-11-28T12:50:17.447Z",
  "commit": "dfec20e32298ed675050329e4a41477024148399",
- "seconds": 3.2,
+ "seconds": 2.4,
  "files": 917,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/[locale]/profile/components/api-config/types.ts#ApiConfigCatalogModel <-> src/lib/ai-registry/api-config-catalog.ts#ApiConfigCatalogModel",
+   "title": "`ApiConfigCatalogModel` is declared 2 times with the same 5 members",
+   "at": "src/app/[locale]/profile/components/api-config/types.ts:22",
+   "notes": [
+    "src/app/[locale]/profile/components/api-config/types.ts:22: a copy of ApiConfigCatalogModel",
+    "src/lib/ai-registry/api-config-catalog.ts:21: a copy of ApiConfigCatalogModel"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/app/[locale]/profile/components/api-config/types.ts#ApiConfigCatalogProvider <-> src/lib/ai-registry/api-config-catalog.ts#ApiConfigCatalogProvider",
+   "title": "`ApiConfigCatalogProvider` is declared 2 times with the same 6 members",
+   "at": "src/app/[locale]/profile/components/api-config/types.ts:13",
+   "notes": [
+    "src/app/[locale]/profile/components/api-config/types.ts:13: a copy of ApiConfigCatalogProvider",
+    "src/lib/ai-registry/api-config-catalog.ts:12: a copy of ApiConfigCatalogProvider"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "import-cycle",
    "key": "src/lib/operations/domains/voice/voice-ops.ts <-> src/lib/operations/domains/workspace-resource/generation-ops.ts <-> src/lib/operations/planning.ts <-> src/lib/operations/project-agent.ts <-> src/lib/operations/registry.ts",
@@ -120,6 +144,24 @@
    "body": [
     "each one adds a name to learn and hides nothing"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/app/[locale]/workspace/page.tsx#WorkspacePage",
+   "title": "`WorkspacePage` holds 18 pieces of state and 2 effects, more than 15 together",
+   "at": "src/app/[locale]/workspace/page.tsx:64",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/features/project-workspace/canvas/ProjectWorkspaceCanvas.tsx#ProjectWorkspaceFolderCanvas",
+   "title": "`ProjectWorkspaceFolderCanvas` holds 10 pieces of state and 9 effects, more than 15 together",
+   "at": "src/features/project-workspace/canvas/ProjectWorkspaceCanvas.tsx:193",
+   "notes": [],
+   "body": [],
    "status": "new"
   },
   {

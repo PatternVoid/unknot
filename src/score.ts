@@ -5,10 +5,13 @@ export const WEIGHTS: Record<string, number> = {
   'import-cycle': 3,
   tangle: 3,
   'field-leak': 3,
+  'shared-state': 0,
   'forward-ref': 3,
   'wide-injection': 2,
   'shallow-module': 2,
   'prop-drilling': 2,
+  'wide-component': 0,
+  'duplicate-type': 0,
   'long-file': 1,
   'wide-directory': 1,
 };

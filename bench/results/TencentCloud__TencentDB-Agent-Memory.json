@@ -5,11 +5,135 @@
  "created": "2026-04-07",
  "pushed": "2026-11-26",
  "desc": "TencentDB Agent Memory is a team-level memory hub for AI Agents — turning conversations, docs, and code into four reusable memory assets (Ch",
- "measuredAt": "2026-11-27T12:07:12.731Z",
+ "measuredAt": "2026-11-28T12:41:16.017Z",
  "commit": "3eb5b04fcf6a19d9690467cbce0dbd515b239040",
- "seconds": 3.7,
- "files": 678,
+ "seconds": 3,
+ "files": 677,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "MemoryCore/openclaw-plugin/src/hooks/capture.ts#Logger <-> MemoryCore/openclaw-plugin/src/hooks/recall.ts#Logger",
+   "title": "`Logger` is declared 2 times with the same 4 members",
+   "at": "MemoryCore/openclaw-plugin/src/hooks/capture.ts:19",
+   "notes": [
+    "MemoryCore/openclaw-plugin/src/hooks/capture.ts:19: a copy of Logger",
+    "MemoryCore/openclaw-plugin/src/hooks/recall.ts:10: a copy of Logger"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "MemoryPanel/web/src/lib/api/knowledge-api.ts#GraphNode <-> MemoryPanel/web/src/pages/WikiPage/components/KnowledgeGraph.tsx#GraphNode",
+   "title": "`GraphNode` is declared 2 times with the same 6 members",
+   "at": "MemoryPanel/web/src/lib/api/knowledge-api.ts:280",
+   "notes": [
+    "MemoryPanel/web/src/lib/api/knowledge-api.ts:280: a copy of GraphNode",
+    "MemoryPanel/web/src/pages/WikiPage/components/KnowledgeGraph.tsx:10: a copy of GraphNode"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "MemoryPanel/web/src/lib/api/skill-api.ts#SkillDetail <-> MemoryPanel/web/src/lib/api/skills.ts#SkillDetail",
+   "title": "`SkillDetail` is declared 2 times with the same 4 members",
+   "at": "MemoryPanel/web/src/lib/api/skill-api.ts:58",
+   "notes": [
+    "MemoryPanel/web/src/lib/api/skill-api.ts:58: a copy of SkillDetail",
+    "MemoryPanel/web/src/lib/api/skills.ts:43: a copy of SkillDetail"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "MemoryPanel/web/src/lib/api/skill-api.ts#SkillManifestEntry <-> MemoryPanel/web/src/lib/api/skills.ts#SkillManifestEntry",
+   "title": "`SkillManifestEntry` is declared 2 times with the same 4 members",
+   "at": "MemoryPanel/web/src/lib/api/skill-api.ts:65",
+   "notes": [
+    "MemoryPanel/web/src/lib/api/skill-api.ts:65: a copy of SkillManifestEntry",
+    "MemoryPanel/web/src/lib/api/skills.ts:36: a copy of SkillManifestEntry"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "MemoryPanel/web/src/lib/api/skill-api.ts#SkillResourcePayload <-> MemoryPanel/web/src/lib/api/skills.ts#SkillResourcePayload",
+   "title": "`SkillResourcePayload` is declared 2 times with the same 5 members",
+   "at": "MemoryPanel/web/src/lib/api/skill-api.ts:73",
+   "notes": [
+    "MemoryPanel/web/src/lib/api/skill-api.ts:73: a copy of SkillResourcePayload",
+    "MemoryPanel/web/src/lib/api/skills.ts:50: a copy of SkillResourcePayload"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "MemoryPanel/web/src/lib/api/skill-api.ts#SkillSummary <-> MemoryPanel/web/src/lib/api/skills.ts#SkillSummary",
+   "title": "`SkillSummary` is declared 2 times with the same 13 members",
+   "at": "MemoryPanel/web/src/lib/api/skill-api.ts:41",
+   "notes": [
+    "MemoryPanel/web/src/lib/api/skill-api.ts:41: a copy of SkillSummary",
+    "MemoryPanel/web/src/lib/api/skills.ts:20: a copy of SkillSummary"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "MemoryProxy/src/injection/agents/codebuddy/parser.ts#PromptModule <-> MemoryProxy/src/injection/agents/workbuddy/parser.ts#PromptModule",
+   "title": "`PromptModule` is declared 2 times with the same 7 members",
+   "at": "MemoryProxy/src/injection/agents/codebuddy/parser.ts:22",
+   "notes": [
+    "MemoryProxy/src/injection/agents/codebuddy/parser.ts:22: a copy of PromptModule",
+    "MemoryProxy/src/injection/agents/workbuddy/parser.ts:23: a copy of PromptModule"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "MemoryProxy/src/session/claude-code/form.ts#CCAskQuestion <-> MemoryProxy/src/session/form.ts#CCAskQuestion",
+   "title": "`CCAskQuestion` is declared 2 times with the same 4 members",
+   "at": "MemoryProxy/src/session/claude-code/form.ts:125",
+   "notes": [
+    "MemoryProxy/src/session/claude-code/form.ts:125: a copy of CCAskQuestion",
+    "MemoryProxy/src/session/form.ts:269: a copy of CCAskQuestion"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "MemoryProxy/src/session/claude-code/form.ts#FormStage <-> MemoryProxy/src/session/codebuddy/form.ts#FormStage <-> MemoryProxy/src/session/codex/form.ts#FormStage <-> MemoryProxy/src/session/dsh/form.ts#FormStage <-> MemoryProxy/src/session/opencode/form.ts#FormStage <-> MemoryProxy/src/session/workbuddy/form.ts#FormStage",
+   "title": "`FormStage` is declared 6 times with the same 5 members",
+   "at": "MemoryProxy/src/session/claude-code/form.ts:103",
+   "notes": [
+    "MemoryProxy/src/session/claude-code/form.ts:103: a copy of FormStage",
+    "MemoryProxy/src/session/codebuddy/form.ts:71: a copy of FormStage",
+    "MemoryProxy/src/session/codex/form.ts:105: a copy of FormStage",
+    "MemoryProxy/src/session/dsh/form.ts:133: a copy of FormStage",
+    "MemoryProxy/src/session/opencode/form.ts:112: a copy of FormStage",
+    "MemoryProxy/src/session/workbuddy/form.ts:63: a copy of FormStage"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "MemoryProxy/src/session/opencode/form.ts#FormData <-> MemoryProxy/src/session/workbuddy/form.ts#FormData",
+   "title": "`FormData` is declared 2 times with the same 9 members",
+   "at": "MemoryProxy/src/session/opencode/form.ts:114",
+   "notes": [
+    "MemoryProxy/src/session/opencode/form.ts:114: a copy of FormData",
+    "MemoryProxy/src/session/workbuddy/form.ts:65: a copy of FormData"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "import-cycle",
    "key": "MemoryProxy/src/pipeline/runners/openai-chat.ts <-> MemoryProxy/src/pipeline/stages/system-user.ts <-> MemoryProxy/src/systemUserPassthrough.ts",
@@ -159,6 +283,96 @@
    "body": [
     "each one adds a name to learn and hides nothing"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "MemoryPanel/web/src/components/LoginGate.tsx#LoginGate",
+   "title": "`LoginGate` holds 18 pieces of state and 2 effects, more than 15 together",
+   "at": "MemoryPanel/web/src/components/LoginGate.tsx:148",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "MemoryPanel/web/src/components/team/AgentEditDialog.tsx#AgentEditDialog",
+   "title": "`AgentEditDialog` holds 22 pieces of state and 1 effect, more than 15 together",
+   "at": "MemoryPanel/web/src/components/team/AgentEditDialog.tsx:27",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "MemoryPanel/web/src/components/team/CreateAgentDialog.tsx#CreateAgentDialog",
+   "title": "`CreateAgentDialog` holds 20 pieces of state and 0 effects, more than 15 together",
+   "at": "MemoryPanel/web/src/components/team/CreateAgentDialog.tsx:29",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "MemoryPanel/web/src/components/team/SessionDefaultDialog.tsx#SessionDefaultDialog",
+   "title": "`SessionDefaultDialog` holds 12 pieces of state and 6 effects, more than 15 together",
+   "at": "MemoryPanel/web/src/components/team/SessionDefaultDialog.tsx:43",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "MemoryPanel/web/src/pages/ChatMemoryPage/hooks/useChatMemory.ts#useChatMemory",
+   "title": "`useChatMemory` holds 16 pieces of state and 7 effects, more than 15 together",
+   "at": "MemoryPanel/web/src/pages/ChatMemoryPage/hooks/useChatMemory.ts:23",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "MemoryPanel/web/src/pages/CodePage/hooks/useCodeSources.ts#useCodeSources",
+   "title": "`useCodeSources` holds 28 pieces of state and 4 effects, more than 15 together",
+   "at": "MemoryPanel/web/src/pages/CodePage/hooks/useCodeSources.ts:25",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "MemoryPanel/web/src/pages/SkillsPage/components/SkillDetailPane.tsx#SkillDetailPane",
+   "title": "`SkillDetailPane` holds 22 pieces of state and 1 effect, more than 15 together",
+   "at": "MemoryPanel/web/src/pages/SkillsPage/components/SkillDetailPane.tsx:103",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "MemoryPanel/web/src/pages/SkillsPage/hooks/useSkillsPanel.ts#useSkillsPanel",
+   "title": "`useSkillsPanel` holds 13 pieces of state and 5 effects, more than 15 together",
+   "at": "MemoryPanel/web/src/pages/SkillsPage/hooks/useSkillsPanel.ts:27",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "MemoryPanel/web/src/pages/WikiPage/hooks/useWikiSources.ts#useWikiSources",
+   "title": "`useWikiSources` holds 49 pieces of state and 6 effects, more than 15 together",
+   "at": "MemoryPanel/web/src/pages/WikiPage/hooks/useWikiSources.ts:37",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "MemoryPanel/web/src/pages/WorkbenchPage/components/TaskImportDialog.tsx#TaskImportDialog",
+   "title": "`TaskImportDialog` holds 15 pieces of state and 1 effect, more than 15 together",
+   "at": "MemoryPanel/web/src/pages/WorkbenchPage/components/TaskImportDialog.tsx:228",
+   "notes": [],
+   "body": [],
    "status": "new"
   },
   {

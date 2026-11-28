@@ -5,11 +5,59 @@
  "created": "2025-08-07",
  "pushed": "2026-11-05",
  "desc": "Open-source 24/7 Cowork app for OpenClaw, Hermes, Claude Code, Codex, OpenCode and 20+ more CLI Agent | Customize your assistants | Team the",
- "measuredAt": "2026-11-27T12:07:03.582Z",
+ "measuredAt": "2026-11-28T12:40:55.226Z",
  "commit": "e108b6b56b1a6eb99a00904878d0582f657b2908",
- "seconds": 3.1,
+ "seconds": 2.9,
  "files": 918,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "mobile/app/file-preview.tsx#ContentType <-> mobile/src/components/files/FileContentView.tsx#ContentType",
+   "title": "`ContentType` is declared 2 times with the same 6 members",
+   "at": "mobile/app/file-preview.tsx:20",
+   "notes": [
+    "mobile/app/file-preview.tsx:20: a copy of ContentType",
+    "mobile/src/components/files/FileContentView.tsx:18: a copy of ContentType"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "mobile/src/components/chat/FilePickerSheet.tsx#FlatItem <-> mobile/src/components/files/WorkspaceFilesSidebar.tsx#FlatItem",
+   "title": "`FlatItem` is declared 2 times with the same 7 members",
+   "at": "mobile/src/components/chat/FilePickerSheet.tsx:25",
+   "notes": [
+    "mobile/src/components/chat/FilePickerSheet.tsx:25: a copy of FlatItem",
+    "mobile/src/components/files/WorkspaceFilesSidebar.tsx:21: a copy of FlatItem"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "mobile/src/components/chat/FilePickerSheet.tsx#IDirOrFile <-> mobile/src/components/files/WorkspaceFilesSidebar.tsx#IDirOrFile",
+   "title": "`IDirOrFile` is declared 2 times with the same 6 members",
+   "at": "mobile/src/components/chat/FilePickerSheet.tsx:16",
+   "notes": [
+    "mobile/src/components/chat/FilePickerSheet.tsx:16: a copy of IDirOrFile",
+    "mobile/src/components/files/WorkspaceFilesSidebar.tsx:12: a copy of IDirOrFile"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/desktop/src/common/api/OpenAI2AnthropicConverter.ts#OpenAIChatCompletionResponse <-> packages/desktop/src/common/api/OpenAI2GeminiConverter.ts#OpenAIChatCompletionResponse",
+   "title": "`OpenAIChatCompletionResponse` is declared 2 times with the same 6 members",
+   "at": "packages/desktop/src/common/api/OpenAI2AnthropicConverter.ts:39",
+   "notes": [
+    "packages/desktop/src/common/api/OpenAI2AnthropicConverter.ts:39: a copy of OpenAIChatCompletionResponse",
+    "packages/desktop/src/common/api/OpenAI2GeminiConverter.ts:32: a copy of OpenAIChatCompletionResponse"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "import-cycle",
    "key": "packages/desktop/src/common/adapter/httpBridge.ts <-> packages/desktop/src/common/adapter/sessionRefresh.ts",
@@ -36,7 +84,10 @@
     "packages/desktop/src/renderer/pages/conversation/Preview/components/viewers/MarkdownViewer.tsx imports packages/desktop/src/renderer/components/Markdown/CodeBlock.tsx"
    ],
    "body": [
-    "in the cycle: packages/desktop/src/renderer/components/Markdown/CodeBlock.tsx, packages/desktop/src/renderer/components/Markdown/MermaidBlock.tsx, packages/desktop/src/renderer/components/Markdown/WavedromBlock.tsx, packages/desktop/src/renderer/pages/conversation/Preview/components/PreviewPanel/PreviewPanel.tsx, packages/desktop/src/renderer/pages/conversation/Preview/components/index.ts, packages/desktop/src/renderer/pages/conversation/Preview/components/viewers/MarkdownViewer.tsx, packages/desktop/src/renderer/pages/conversation/Preview/components/viewers/index.ts, and 1 more"
+    "in the cycle: packages/desktop/src/renderer/components/Markdown/CodeBlock.tsx, packages/desktop/src/renderer/components/Markdown/MermaidBlock.tsx, packages/desktop/src/renderer/components/Markdown/WavedromBlock.tsx, packages/desktop/src/renderer/pages/conversation/Preview/components/PreviewPanel/PreviewPanel.tsx, packages/desktop/src/renderer/pages/conversation/Preview/components/index.ts, packages/desktop/src/renderer/pages/conversation/Preview/components/viewers/MarkdownViewer.tsx, packages/desktop/src/renderer/pages/conversation/Preview/components/viewers/index.ts, and 1 more",
+    "closes only through a barrel, the cheap fix:",
+    "  packages/desktop/src/renderer/components/Markdown/MermaidBlock.tsx imports packages/desktop/src/renderer/pages/conversation/Preview/index.ts: import packages/desktop/src/renderer/pages/conversation/Preview/context/PreviewContext.tsx directly",
+    "  packages/desktop/src/renderer/components/Markdown/WavedromBlock.tsx imports packages/desktop/src/renderer/pages/conversation/Preview/index.ts: import packages/desktop/src/renderer/pages/conversation/Preview/context/PreviewContext.tsx directly"
    ],
    "status": "new"
   },
@@ -128,6 +179,87 @@
    "body": [
     "layers, lowest first: packages/desktop/src/renderer/components/base ◀ packages/desktop/src/renderer/hooks/context ◀ packages/desktop/src/renderer/hooks/agent ◀ packages/desktop/src/renderer/services ◀ packages/desktop/src/renderer/hooks/chat ◀ packages/desktop/src/renderer/hooks/mcp ◀ packages/desktop/src/renderer/pages/conversation/GroupedHistory/hooks ◀ packages/desktop/src/renderer/hooks/system/notification ◀ packages/desktop/src/renderer/hooks/ui ◀ packages/desktop/src/renderer/pages/conversation/runtime ◀ packages/desktop/src/renderer/components/agent ◀ packages/desktop/src/renderer/utils/file ◀ packages/desktop/src/renderer/pages/conversation/Preview ◀ packages/desktop/src/renderer/hooks/system ◀ packages/desktop/src/renderer/components/chat ◀ packages/desktop/src/renderer/pages/settings/components ◀ packages/desktop/src/renderer/components/settings/SettingsModal ◀ packages/desktop/src/renderer/pages/conversation/explorer ◀ packages/desktop/src/renderer/hooks/file ◀ packages/desktop/src/renderer/components/media ◀ packages/desktop/src/renderer/pages/conversation/Preview/browser ◀ packages/desktop/src/renderer/pages/conversation/Preview/context ◀ packages/desktop/src/renderer/pages/conversation/Preview/hooks ◀ packages/desktop/src/renderer/pages/conversation/Preview/components/editors ◀ packages/desktop/src/renderer/pages/conversation/Preview/components/renderers ◀ packages/desktop/src/renderer/pages/conversation/SourceControl ◀ packages/desktop/src/renderer/pages/settings/AssistantSettings ◀ packages/desktop/src/renderer/components/Markdown ◀ packages/desktop/src/renderer/pages/conversation/Preview/components/viewers ◀ packages/desktop/src/renderer/hooks/assistant ◀ packages/desktop/src/renderer/pages/settings/SkillsSettings ◀ packages/desktop/src/renderer/utils/theme ◀ packages/desktop/src/renderer/hooks/ui/font ◀ packages/desktop/src/renderer/components/settings/SettingsModal/contents ◀ packages/desktop/src/renderer/pages/settings/AgentSettings ◀ packages/desktop/src/renderer/pages/settings/ToolsSettings ◀ packages/desktop/src/renderer/components/settings/SettingsModal/contents/AppearanceModalContent ◀ packages/desktop/src/renderer/pages/settings/AppearanceSettings ◀ packages/desktop/src/renderer/theme ◀ packages/desktop/src/renderer/pages/conversation/hooks ◀ packages/desktop/src/renderer/components/settings ◀ packages/desktop/src/renderer/components/layout ◀ packages/desktop/src/renderer/pages/conversation/components/ChatLayout"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/desktop/src/renderer/components/chat/SendBox/index.tsx#SendBox",
+   "title": "`SendBox` holds 13 pieces of state and 17 effects, more than 15 together",
+   "at": "packages/desktop/src/renderer/components/chat/SendBox/index.tsx:300",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/desktop/src/renderer/components/settings/SettingsModal/contents/channels/ChannelModalContent.tsx#ChannelModalContent",
+   "title": "`ChannelModalContent` holds 19 pieces of state and 3 effects, more than 15 together",
+   "at": "packages/desktop/src/renderer/components/settings/SettingsModal/contents/channels/ChannelModalContent.tsx:142",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/desktop/src/renderer/components/settings/SettingsModal/contents/channels/DingTalkConfigForm.tsx#DingTalkConfigForm",
+   "title": "`DingTalkConfigForm` holds 12 pieces of state and 4 effects, more than 15 together",
+   "at": "packages/desktop/src/renderer/components/settings/SettingsModal/contents/channels/DingTalkConfigForm.tsx:69",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/desktop/src/renderer/components/settings/SettingsModal/contents/channels/LarkConfigForm.tsx#LarkConfigForm",
+   "title": "`LarkConfigForm` holds 15 pieces of state and 4 effects, more than 15 together",
+   "at": "packages/desktop/src/renderer/components/settings/SettingsModal/contents/channels/LarkConfigForm.tsx:69",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/desktop/src/renderer/components/settings/SettingsModal/contents/channels/SlackConfigForm.tsx#SlackConfigForm",
+   "title": "`SlackConfigForm` holds 12 pieces of state and 4 effects, more than 15 together",
+   "at": "packages/desktop/src/renderer/components/settings/SettingsModal/contents/channels/SlackConfigForm.tsx:63",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/desktop/src/renderer/components/settings/SettingsModal/contents/WebuiModalContent.tsx#WebuiModalContent",
+   "title": "`WebuiModalContent` holds 16 pieces of state and 5 effects, more than 15 together",
+   "at": "packages/desktop/src/renderer/components/settings/SettingsModal/contents/WebuiModalContent.tsx:74",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/desktop/src/renderer/hooks/assistant/useAssistantEditor.ts#useAssistantEditor",
+   "title": "`useAssistantEditor` holds 29 pieces of state and 1 effect, more than 15 together",
+   "at": "packages/desktop/src/renderer/hooks/assistant/useAssistantEditor.ts:68",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/desktop/src/renderer/pages/conversation/components/ConversationTitleMinimap/useMinimapPanel.ts#useMinimapPanel",
+   "title": "`useMinimapPanel` holds 9 pieces of state and 11 effects, more than 15 together",
+   "at": "packages/desktop/src/renderer/pages/conversation/components/ConversationTitleMinimap/useMinimapPanel.ts:56",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/desktop/src/renderer/pages/cron/ScheduledTasksPage/CreateTaskDialog.tsx#CreateTaskDialog",
+   "title": "`CreateTaskDialog` holds 13 pieces of state and 4 effects, more than 15 together",
+   "at": "packages/desktop/src/renderer/pages/cron/ScheduledTasksPage/CreateTaskDialog.tsx:234",
+   "notes": [],
+   "body": [],
    "status": "new"
   }
  ]

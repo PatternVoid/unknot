@@ -5,11 +5,37 @@
  "created": "2026-05-11",
  "pushed": "2026-11-26",
  "desc": "The open-source Claude Motion & CapCut alternative. Turn a reference video into editable motion graphics with your brand kit. Export MP4s fo",
- "measuredAt": "2026-11-27T12:15:58.575Z",
+ "measuredAt": "2026-11-28T12:48:22.421Z",
  "commit": "40617226cb55546755fa6892ad9d87ca6330b777",
- "seconds": 8.5,
- "files": 1758,
+ "seconds": 7.3,
+ "files": 1755,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "packages/edit-core/source-patcher.ts#PatchTarget <-> studio/src/hooks/useGroupCommits.ts#PatchTarget",
+   "title": "`PatchTarget` is declared 2 times with the same 4 members",
+   "at": "packages/edit-core/source-patcher.ts:125",
+   "notes": [
+    "packages/edit-core/source-patcher.ts:125: a copy of PatchTarget",
+    "studio/src/hooks/useGroupCommits.ts:35: a copy of PatchTarget"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "studio/src/components/editor/DomEditCropHandles.tsx#Rect <-> studio/src/components/editor/snapEngine.ts#Rect <-> studio/src/components/editor/useMotionPathData.ts#Rect <-> studio/src/utils/marqueeGeometry.ts#Rect",
+   "title": "`Rect` is declared 4 times with the same 4 members",
+   "at": "studio/src/components/editor/DomEditCropHandles.tsx:54",
+   "notes": [
+    "studio/src/components/editor/DomEditCropHandles.tsx:54: a copy of Rect",
+    "studio/src/components/editor/snapEngine.ts:78: a copy of Rect",
+    "studio/src/components/editor/useMotionPathData.ts:15: a copy of Rect",
+    "studio/src/utils/marqueeGeometry.ts:1: a copy of Rect"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "import-cycle",
    "key": "shared/integration.ts <-> shared/transcript-workflow.ts",
@@ -341,6 +367,204 @@
    "body": [
     "TimelineTrackHeader ━▶ LayerDisclosureRow ━▶ LaneToggleButton ━▶ IconButton"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "studio/src/design/DesignProjectEditor.tsx#DesignProjectEditor",
+   "title": "`DesignProjectEditor` holds 38 pieces of state and 7 effects, more than 15 together",
+   "at": "studio/src/design/DesignProjectEditor.tsx:150",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "studio/src/design/scenes/DesignScenePage.tsx#DesignScenePage",
+   "title": "`DesignScenePage` holds 20 pieces of state and 4 effects, more than 15 together",
+   "at": "studio/src/design/scenes/DesignScenePage.tsx:34",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "studio/src/motion/AssetsPage.tsx#AssetsPage",
+   "title": "`AssetsPage` holds 24 pieces of state and 9 effects, more than 15 together",
+   "at": "studio/src/motion/AssetsPage.tsx:68",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "studio/src/motion/BrandStories.tsx#BrandStoriesDialog",
+   "title": "`BrandStoriesDialog` holds 9 pieces of state and 9 effects, more than 15 together",
+   "at": "studio/src/motion/BrandStories.tsx:82",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "studio/src/motion/CaptionsPanel.tsx#CaptionControls",
+   "title": "`CaptionControls` holds 8 pieces of state and 11 effects, more than 15 together",
+   "at": "studio/src/motion/CaptionsPanel.tsx:29",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "studio/src/motion/ExploreBlackFridayHero.tsx#ExploreBlackFridayHero",
+   "title": "`ExploreBlackFridayHero` holds 8 pieces of state and 11 effects, more than 15 together",
+   "at": "studio/src/motion/ExploreBlackFridayHero.tsx:372",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "studio/src/motion/game/GameStudio.tsx#GameStudio",
+   "title": "`GameStudio` holds 20 pieces of state and 3 effects, more than 15 together",
+   "at": "studio/src/motion/game/GameStudio.tsx:29",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "studio/src/motion/MediaGenerator.tsx#MediaGenerator",
+   "title": "`MediaGenerator` holds 17 pieces of state and 4 effects, more than 15 together",
+   "at": "studio/src/motion/MediaGenerator.tsx:38",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "studio/src/motion/ModelHub.tsx#ModelHub",
+   "title": "`ModelHub` holds 11 pieces of state and 8 effects, more than 15 together",
+   "at": "studio/src/motion/ModelHub.tsx:129",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "studio/src/motion/ReviewCommentsPanel.tsx#ProjectReviewComments",
+   "title": "`ProjectReviewComments` holds 8 pieces of state and 11 effects, more than 15 together",
+   "at": "studio/src/motion/ReviewCommentsPanel.tsx:35",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "studio/src/motion/SkillsPage.tsx#SkillsPage",
+   "title": "`SkillsPage` holds 9 pieces of state and 9 effects, more than 15 together",
+   "at": "studio/src/motion/SkillsPage.tsx:49",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "studio/src/motion/SoundPlayerDock.tsx#useSoundPlayer",
+   "title": "`useSoundPlayer` holds 11 pieces of state and 5 effects, more than 15 together",
+   "at": "studio/src/motion/SoundPlayerDock.tsx:40",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "studio/src/motion/TemplateLibraryDialog.tsx#TemplateLibraryDialog",
+   "title": "`TemplateLibraryDialog` holds 37 pieces of state and 16 effects, more than 15 together",
+   "at": "studio/src/motion/TemplateLibraryDialog.tsx:94",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "studio/src/motion/TranscriptEditor.tsx#TranscriptEditor",
+   "title": "`TranscriptEditor` holds 17 pieces of state and 9 effects, more than 15 together",
+   "at": "studio/src/motion/TranscriptEditor.tsx:26",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "studio/src/motion/TranscriptPanel.tsx#TranscriptContent",
+   "title": "`TranscriptContent` holds 18 pieces of state and 6 effects, more than 15 together",
+   "at": "studio/src/motion/TranscriptPanel.tsx:32",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "studio/src/motion/useWorkspace.ts#useWorkspace",
+   "title": "`useWorkspace` holds 13 pieces of state and 5 effects, more than 15 together",
+   "at": "studio/src/motion/useWorkspace.ts:81",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "studio/src/motion/WorkspaceFrame.tsx#WorkspaceFrameInner",
+   "title": "`WorkspaceFrameInner` holds 11 pieces of state and 19 effects, more than 15 together",
+   "at": "studio/src/motion/WorkspaceFrame.tsx:98",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "studio/src/player/components/Player.tsx#SameOriginPlayer",
+   "title": "`SameOriginPlayer` holds 13 pieces of state and 10 effects, more than 15 together",
+   "at": "studio/src/player/components/Player.tsx:190",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "studio/src/scenario/AssetPoolPanel.tsx#AssetPoolPanel",
+   "title": "`AssetPoolPanel` holds 24 pieces of state and 6 effects, more than 15 together",
+   "at": "studio/src/scenario/AssetPoolPanel.tsx:136",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "studio/src/scenario/ScenarioWorkspace.tsx#ScenarioWorkspace",
+   "title": "`ScenarioWorkspace` holds 23 pieces of state and 7 effects, more than 15 together",
+   "at": "studio/src/scenario/ScenarioWorkspace.tsx:187",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "studio/src/scenario/steps/MediaStep.tsx#MediaStep",
+   "title": "`MediaStep` holds 13 pieces of state and 8 effects, more than 15 together",
+   "at": "studio/src/scenario/steps/MediaStep.tsx:101",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "studio/src/scenario/steps/WebPageStep.tsx#WebPageStep",
+   "title": "`WebPageStep` holds 18 pieces of state and 3 effects, more than 15 together",
+   "at": "studio/src/scenario/steps/WebPageStep.tsx:129",
+   "notes": [],
+   "body": [],
    "status": "new"
   },
   {

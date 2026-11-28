@@ -5,11 +5,23 @@
  "created": "2024-06-25",
  "pushed": "2026-11-26",
  "desc": "The Developer Tool for Designers • An Open-Source AI-First Design tool • Visually build, style, and edit your code with AI • World's best, t",
- "measuredAt": "2026-11-27T12:10:53.720Z",
+ "measuredAt": "2026-11-28T12:44:08.500Z",
  "commit": "1648c3a307911af76a7e3013941399424080a159",
- "seconds": 7.6,
- "files": 1365,
+ "seconds": 5.4,
+ "files": 1361,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "apps/studio/src/main/canvas/clip.ts#Rect <-> apps/studio/src/main/window/bounds.ts#Rect",
+   "title": "`Rect` is declared 2 times with the same 4 members",
+   "at": "apps/studio/src/main/canvas/clip.ts:9",
+   "notes": [
+    "apps/studio/src/main/canvas/clip.ts:9: a copy of Rect",
+    "apps/studio/src/main/window/bounds.ts:4: a copy of Rect"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "long-file",
    "key": "apps/studio/src/main/agent-host/index.ts",
@@ -179,6 +191,15 @@
    "status": "new"
   },
   {
+   "rule": "wide-component",
+   "key": "apps/studio/src/renderer/src/chat/ChatRegion.tsx#ChatRegion",
+   "title": "`ChatRegion` holds 8 pieces of state and 27 effects, more than 15 together",
+   "at": "apps/studio/src/renderer/src/chat/ChatRegion.tsx:147",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
    "rule": "wide-directory",
    "key": "apps/studio/src/main",
    "title": "`apps/studio/src/main/` is wide: it holds 54 files and directories, more than 40",
@@ -199,7 +220,7 @@
   {
    "rule": "wide-directory",
    "key": "apps/studio/src/main/tabs",
-   "title": "`apps/studio/src/main/tabs/` is wide: it holds 66 files and directories, more than 40",
+   "title": "`apps/studio/src/main/tabs/` is wide: it holds 65 files and directories, more than 40",
    "at": "apps/studio/src/main/tabs/activation.ts",
    "notes": [],
    "body": [],

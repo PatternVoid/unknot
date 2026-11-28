@@ -5,23 +5,21 @@
  "created": "2016-09-22",
  "pushed": "2026-11-25",
  "desc": "Streaming music player that finds free music for you",
- "measuredAt": "2026-11-27T12:14:42.711Z",
+ "measuredAt": "2026-11-28T12:47:25.629Z",
  "commit": "7462fa4057fa0a0bf175208501dcb33d30d2651d",
- "seconds": 2.4,
- "files": 1036,
+ "seconds": 1.6,
+ "files": 999,
  "findings": [
   {
-   "rule": "field-leak",
-   "key": "packages/hifi/src/fmp4/mse-test-mocks.ts#MockSourceBuffer.buffered",
-   "title": "`MockSourceBuffer.buffered` is changed outside `MockSourceBuffer`: 1 file in 1 module",
-   "at": "packages/hifi/src/fmp4/mse-test-mocks.ts:21",
+   "rule": "duplicate-type",
+   "key": "packages/player/src/hooks/useLogStream.ts#LogLevel <-> packages/player/src/services/logger.ts#LogLevel",
+   "title": "`LogLevel` is declared 2 times with the same 5 members",
+   "at": "packages/player/src/hooks/useLogStream.ts:13",
    "notes": [
-    "packages/hifi/src/fmp4/MseController.test-fixture.ts:85"
+    "packages/player/src/hooks/useLogStream.ts:13: a copy of LogLevel",
+    "packages/player/src/services/logger.ts:7: a copy of LogLevel"
    ],
-   "body": [
-    "MockSourceBuffer.buffered ◀━ packages/hifi/src/fmp4",
-    "kept: updating, appendBuffer, remove, abort, addEventListener, removeEventListener"
-   ],
+   "body": [],
    "status": "new"
   },
   {
@@ -36,7 +34,12 @@
     "packages/ui/src/components/PlayerBar/index.ts imports packages/ui/src/components/PlayerBar/PlayerBar.tsx"
    ],
    "body": [
-    "in the cycle: packages/ui/src/components/PlayerBar/PlayerBar.tsx, packages/ui/src/components/PlayerBar/PlayerBarControls.tsx, packages/ui/src/components/PlayerBar/PlayerBarRoot.tsx, packages/ui/src/components/PlayerBar/PlayerBarVolume.tsx, packages/ui/src/components/PlayerBar/index.ts, packages/ui/src/components/TrackTable/Headers/TextHeader.tsx, packages/ui/src/components/TrackTable/TrackTable.tsx, and 4 more"
+    "in the cycle: packages/ui/src/components/PlayerBar/PlayerBar.tsx, packages/ui/src/components/PlayerBar/PlayerBarControls.tsx, packages/ui/src/components/PlayerBar/PlayerBarRoot.tsx, packages/ui/src/components/PlayerBar/PlayerBarVolume.tsx, packages/ui/src/components/PlayerBar/index.ts, packages/ui/src/components/TrackTable/Headers/TextHeader.tsx, packages/ui/src/components/TrackTable/TrackTable.tsx, and 4 more",
+    "closes only through a barrel, the cheap fix:",
+    "  packages/ui/src/components/PlayerBar/PlayerBarControls.tsx imports packages/ui/src/components/index.ts: import packages/ui/src/components/Button/Button.tsx directly",
+    "  packages/ui/src/components/PlayerBar/PlayerBarRoot.tsx imports packages/ui/src/components/index.ts: import packages/ui/src/components/BottomBar.tsx directly",
+    "  packages/ui/src/components/PlayerBar/PlayerBarVolume.tsx imports packages/ui/src/components/index.ts: import packages/ui/src/components/Button/Button.tsx, packages/ui/src/components/Slider/Slider.tsx directly",
+    "  packages/ui/src/components/TrackTable/Headers/TextHeader.tsx imports packages/ui/src/index.ts: import packages/ui/src/utils.ts directly"
    ],
    "status": "new"
   },

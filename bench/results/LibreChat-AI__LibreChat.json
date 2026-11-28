@@ -5,11 +5,71 @@
  "created": "2023-02-12",
  "pushed": "2026-11-25",
  "desc": "Enhanced ChatGPT Clone: Features Agents, MCP, Skills, DeepSeek, Anthropic, AWS, OpenAI, Responses API, Azure, Groq, o1, GPT-5, Mistral, Open",
- "measuredAt": "2026-11-27T12:04:44.877Z",
+ "measuredAt": "2026-11-28T12:39:11.524Z",
  "commit": "4700c44eb77c142b4f9f8b87476924f22890eb39",
- "seconds": 20.8,
- "files": 3719,
+ "seconds": 17.4,
+ "files": 3703,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "client/src/components/SidePanel/Agents/ActionsTable/Columns.tsx#Spec <-> client/src/components/SidePanel/Builder/ActionsTable/Columns.tsx#Spec",
+   "title": "`Spec` is declared 2 times with the same 4 members",
+   "at": "client/src/components/SidePanel/Agents/ActionsTable/Columns.tsx:7",
+   "notes": [
+    "client/src/components/SidePanel/Agents/ActionsTable/Columns.tsx:7: a copy of Spec",
+    "client/src/components/SidePanel/Builder/ActionsTable/Columns.tsx:3: a copy of Spec"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "client/src/hooks/Audio/useTTSBrowser.ts#TUseTextToSpeech <-> client/src/hooks/Audio/useTTSExternal.ts#TUseTextToSpeech",
+   "title": "`TUseTextToSpeech` is declared 2 times with the same 4 members",
+   "at": "client/src/hooks/Audio/useTTSBrowser.ts:12",
+   "notes": [
+    "client/src/hooks/Audio/useTTSBrowser.ts:12: a copy of TUseTextToSpeech",
+    "client/src/hooks/Audio/useTTSExternal.ts:12: a copy of TUseTextToSpeech"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/chat/src/core/types.ts#ChatStatus <-> packages/chat/src/react/chat/types.ts#ChatStatus",
+   "title": "`ChatStatus` is declared 2 times with the same 4 members",
+   "at": "packages/chat/src/core/types.ts:41",
+   "notes": [
+    "packages/chat/src/core/types.ts:41: a copy of ChatStatus",
+    "packages/chat/src/react/chat/types.ts:5: a copy of ChatStatus"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/data-schemas/src/schema/agentApiKey.ts#IAgentApiKey <-> packages/data-schemas/src/types/agentApiKey.ts#IAgentApiKey",
+   "title": "`IAgentApiKey` is declared 2 times with the same 11 members",
+   "at": "packages/data-schemas/src/schema/agentApiKey.ts:4",
+   "notes": [
+    "packages/data-schemas/src/schema/agentApiKey.ts:4: a copy of IAgentApiKey",
+    "packages/data-schemas/src/types/agentApiKey.ts:9: a copy of IAgentApiKey"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/data-schemas/src/schema/banner.ts#IBanner <-> packages/data-schemas/src/types/banner.ts#IBanner",
+   "title": "`IBanner` is declared 2 times with the same 8 members",
+   "at": "packages/data-schemas/src/schema/banner.ts:3",
+   "notes": [
+    "packages/data-schemas/src/schema/banner.ts:3: a copy of IBanner",
+    "packages/data-schemas/src/types/banner.ts:3: a copy of IBanner"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "field-leak",
    "key": "client/src/components/Lia/engine/engine.ts#LiaEngine.caret",
@@ -803,6 +863,60 @@
    "status": "new"
   },
   {
+   "rule": "wide-component",
+   "key": "client/src/components/Agents/VirtualizedAgentGrid.tsx#VirtualizedAgentGrid",
+   "title": "`VirtualizedAgentGrid` holds 7 pieces of state and 10 effects, more than 15 together",
+   "at": "client/src/components/Agents/VirtualizedAgentGrid.tsx:69",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "client/src/components/Artifacts/Artifacts.tsx#Artifacts",
+   "title": "`Artifacts` holds 12 pieces of state and 5 effects, more than 15 together",
+   "at": "client/src/components/Artifacts/Artifacts.tsx:45",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/chat/src/components/composer/Palette.tsx#Palette",
+   "title": "`Palette` holds 12 pieces of state and 10 effects, more than 15 together",
+   "at": "packages/chat/src/components/composer/Palette.tsx:208",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/chat/src/components/messages/MessageNav.tsx#MessageNav",
+   "title": "`MessageNav` holds 8 pieces of state and 11 effects, more than 15 together",
+   "at": "packages/chat/src/components/messages/MessageNav.tsx:428",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/chat/src/components/subagents/panel.tsx#SubagentThreadPanel",
+   "title": "`SubagentThreadPanel` holds 18 pieces of state and 17 effects, more than 15 together",
+   "at": "packages/chat/src/components/subagents/panel.tsx:133",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "packages/client/src/components/DataTable/DataTable.tsx#DataTable",
+   "title": "`DataTable` holds 5 pieces of state and 13 effects, more than 15 together",
+   "at": "packages/client/src/components/DataTable/DataTable.tsx:36",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
    "rule": "wide-directory",
    "key": "client/src/components/Chat/Messages/Content",
    "title": "`client/src/components/Chat/Messages/Content/` is wide: it holds 47 files and directories, more than 40",
@@ -868,7 +982,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/api/src/auth",
-   "title": "`packages/api/src/auth/` is wide: it holds 44 files and directories, more than 40",
+   "title": "`packages/api/src/auth/` is wide: it holds 43 files and directories, more than 40",
    "at": "packages/api/src/auth/agent.ts",
    "notes": [],
    "body": [],
@@ -931,7 +1045,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/data-schemas/src/methods",
-   "title": "`packages/data-schemas/src/methods/` is wide: it holds 88 files and directories, more than 40",
+   "title": "`packages/data-schemas/src/methods/` is wide: it holds 87 files and directories, more than 40",
    "at": "packages/data-schemas/src/methods/accessRole.ts",
    "notes": [],
    "body": [],

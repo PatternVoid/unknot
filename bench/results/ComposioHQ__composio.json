@@ -5,11 +5,47 @@
  "created": "2024-02-23",
  "pushed": "2026-11-26",
  "desc": "Composio powers 1000+ toolkits, tool search, context management, authentication, and a sandboxed workbench to help you build AI agents that ",
- "measuredAt": "2026-11-27T12:07:10.281Z",
+ "measuredAt": "2026-11-28T12:41:15.419Z",
  "commit": "915440f3acce9831d13a5a712161df5a3ea8d84a",
- "seconds": 9.3,
- "files": 1085,
+ "seconds": 7.8,
+ "files": 1081,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "docs/app/llms-full.txt/route.ts#FolderNode <-> docs/app/llms-index.txt/route.ts#FolderNode",
+   "title": "`FolderNode` is declared 2 times with the same 4 members",
+   "at": "docs/app/llms-full.txt/route.ts:33",
+   "notes": [
+    "docs/app/llms-full.txt/route.ts:33: a copy of FolderNode",
+    "docs/app/llms-index.txt/route.ts:31: a copy of FolderNode"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "docs/scripts/generate-toolkits.ts#AuthConfigField <-> docs/types/toolkit.ts#AuthConfigField",
+   "title": "`AuthConfigField` is declared 2 times with the same 6 members",
+   "at": "docs/scripts/generate-toolkits.ts:46",
+   "notes": [
+    "docs/scripts/generate-toolkits.ts:46: a copy of AuthConfigField",
+    "docs/types/toolkit.ts:46: a copy of AuthConfigField"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "ts/packages/core/src/types/pusher.types.ts#TChunkedTriggerData <-> ts/packages/core/src/utils/pusher.ts#TChunkedTriggerData",
+   "title": "`TChunkedTriggerData` is declared 2 times with the same 4 members",
+   "at": "ts/packages/core/src/types/pusher.types.ts:15",
+   "notes": [
+    "ts/packages/core/src/types/pusher.types.ts:15: a copy of TChunkedTriggerData",
+    "ts/packages/core/src/utils/pusher.ts:25: a copy of TChunkedTriggerData"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "import-cycle",
    "key": "ts/packages/json-schema-to-zod/src/parsers/parse-all-of.ts <-> ts/packages/json-schema-to-zod/src/parsers/parse-any-of.ts <-> ts/packages/json-schema-to-zod/src/parsers/parse-array.ts <-> ts/packages/json-schema-to-zod/src/parsers/parse-const.ts <-> ts/packages/json-schema-to-zod/src/parsers/parse-enum.ts <-> ts/packages/json-schema-to-zod/src/parsers/parse-if-then-else.ts <-> ts/packages/json-schema-to-zod/src/parsers/parse-multiple-type.ts <-> ts/packages/json-schema-to-zod/src/parsers/parse-not.ts <-> ts/packages/json-schema-to-zod/src/parsers/parse-nullable.ts <-> ts/packages/json-schema-to-zod/src/parsers/parse-object.ts <-> ts/packages/json-schema-to-zod/src/parsers/parse-one-of.ts <-> ts/packages/json-schema-to-zod/src/parsers/parse-schema.ts",

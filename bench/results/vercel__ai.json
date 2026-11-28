@@ -5,11 +5,23 @@
  "created": "2023-05-23",
  "pushed": "2026-11-26",
  "desc": "The AI Toolkit for TypeScript. From the creators of Next.js, the AI SDK is a free open-source library for building AI-powered applications a",
- "measuredAt": "2026-11-27T12:10:26.253Z",
+ "measuredAt": "2026-11-28T12:43:46.561Z",
  "commit": "0411a13df36b20bf6c67c82c1056e99d0e48257b",
- "seconds": 18.1,
- "files": 2665,
+ "seconds": 14.3,
+ "files": 2654,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "packages/devtools/src/db.ts#Step <-> packages/devtools/src/viewer/client/types.ts#Step",
+   "title": "`Step` is declared 2 times with the same 16 members",
+   "at": "packages/devtools/src/db.ts:49",
+   "notes": [
+    "packages/devtools/src/db.ts:49: a copy of Step",
+    "packages/devtools/src/viewer/client/types.ts:12: a copy of Step"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "field-leak",
    "key": "packages/ai/src/realtime/realtime-attempt.ts#RealtimeAttempt.cause",

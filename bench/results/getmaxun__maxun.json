@@ -5,11 +5,120 @@
  "created": "2023-10-23",
  "pushed": "2026-11-26",
  "desc": "Turn any website into a structured API. Extract, automate, search and monitor the web.",
- "measuredAt": "2026-11-27T12:15:06.453Z",
+ "measuredAt": "2026-11-28T12:47:36.351Z",
  "commit": "887c519d03dbdb068af735029bcb05ab7517e10f",
- "seconds": 2.4,
+ "seconds": 2.2,
  "files": 207,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "server/src/models/Robot.ts#WebhookConfig <-> server/src/routes/webhook.ts#WebhookConfig",
+   "title": "`WebhookConfig` is declared 2 times with the same 10 members",
+   "at": "server/src/models/Robot.ts:34",
+   "notes": [
+    "server/src/models/Robot.ts:34: a copy of WebhookConfig",
+    "server/src/routes/webhook.ts:14: a copy of WebhookConfig"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "server/src/sdk/browserAgent.ts#LLMConfig <-> server/src/workflow-management/classes/DocumentInterpreter.ts#LLMConfig",
+   "title": "`LLMConfig` is declared 2 times with the same 4 members",
+   "at": "server/src/sdk/browserAgent.ts:15",
+   "notes": [
+    "server/src/sdk/browserAgent.ts:15: a copy of LLMConfig",
+    "server/src/workflow-management/classes/DocumentInterpreter.ts:43: a copy of LLMConfig"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "server/src/workflow-management/integrations/airtable.ts#SerializableOutput <-> server/src/workflow-management/integrations/gsheet.ts#SerializableOutput",
+   "title": "`SerializableOutput` is declared 2 times with the same 6 members",
+   "at": "server/src/workflow-management/integrations/airtable.ts:14",
+   "notes": [
+    "server/src/workflow-management/integrations/airtable.ts:14: a copy of SerializableOutput",
+    "server/src/workflow-management/integrations/gsheet.ts:13: a copy of SerializableOutput"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/components/browser/BrowserWindow.tsx#ElementInfo <-> src/components/recorder/DOMBrowserRenderer.tsx#ElementInfo",
+   "title": "`ElementInfo` is declared 2 times with the same 11 members",
+   "at": "src/components/browser/BrowserWindow.tsx:20",
+   "notes": [
+    "src/components/browser/BrowserWindow.tsx:20: a copy of ElementInfo",
+    "src/components/recorder/DOMBrowserRenderer.tsx:19: a copy of ElementInfo"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/components/integration/IntegrationSettings.tsx#IntegrationSettings <-> src/components/robot/pages/RobotIntegrationPage.tsx#IntegrationSettings",
+   "title": "`IntegrationSettings` is declared 2 times with the same 9 members",
+   "at": "src/components/integration/IntegrationSettings.tsx:48",
+   "notes": [
+    "src/components/integration/IntegrationSettings.tsx:48: a copy of IntegrationSettings",
+    "src/components/robot/pages/RobotIntegrationPage.tsx:55: a copy of IntegrationSettings"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/components/robot/pages/RobotCreate.tsx#OpenAICompatiblePreset <-> src/components/robot/pages/RobotEditPage.tsx#OpenAICompatiblePreset",
+   "title": "`OpenAICompatiblePreset` is declared 2 times with the same 8 members",
+   "at": "src/components/robot/pages/RobotCreate.tsx:75",
+   "notes": [
+    "src/components/robot/pages/RobotCreate.tsx:75: a copy of OpenAICompatiblePreset",
+    "src/components/robot/pages/RobotEditPage.tsx:36: a copy of OpenAICompatiblePreset"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/components/robot/pages/RobotCreate.tsx#OpenAICompatiblePresetId <-> src/components/robot/pages/RobotEditPage.tsx#OpenAICompatiblePresetId",
+   "title": "`OpenAICompatiblePresetId` is declared 2 times with the same 5 members",
+   "at": "src/components/robot/pages/RobotCreate.tsx:73",
+   "notes": [
+    "src/components/robot/pages/RobotCreate.tsx:73: a copy of OpenAICompatiblePresetId",
+    "src/components/robot/pages/RobotEditPage.tsx:34: a copy of OpenAICompatiblePresetId"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/components/robot/pages/RobotEditPage.tsx#RobotSettings <-> src/components/robot/pages/RobotSettingsPage.tsx#RobotSettings <-> src/context/globalInfo.tsx#RobotSettings",
+   "title": "`RobotSettings` is declared 3 times with the same 10 members",
+   "at": "src/components/robot/pages/RobotEditPage.tsx:162",
+   "notes": [
+    "src/components/robot/pages/RobotEditPage.tsx:162: a copy of RobotSettings",
+    "src/components/robot/pages/RobotSettingsPage.tsx:50: a copy of RobotSettings",
+    "src/context/globalInfo.tsx:53: a copy of RobotSettings"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/components/robot/pages/RobotEditPage.tsx#ScheduleConfig <-> src/components/robot/pages/RobotSettingsPage.tsx#ScheduleConfig",
+   "title": "`ScheduleConfig` is declared 2 times with the same 9 members",
+   "at": "src/components/robot/pages/RobotEditPage.tsx:143",
+   "notes": [
+    "src/components/robot/pages/RobotEditPage.tsx:143: a copy of ScheduleConfig",
+    "src/components/robot/pages/RobotSettingsPage.tsx:31: a copy of ScheduleConfig"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "import-cycle",
    "key": "src/components/run/ColapsibleRow.tsx <-> src/components/run/RunsTable.tsx",
@@ -159,6 +268,60 @@
    "body": [
     "each one adds a name to learn and hides nothing"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/components/browser/BrowserWindow.tsx#BrowserWindow",
+   "title": "`BrowserWindow` holds 20 pieces of state and 15 effects, more than 15 together",
+   "at": "src/components/browser/BrowserWindow.tsx:65",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/components/robot/pages/RobotCreate.tsx#RobotCreate",
+   "title": "`RobotCreate` holds 45 pieces of state and 1 effect, more than 15 together",
+   "at": "src/components/robot/pages/RobotCreate.tsx:345",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/components/robot/pages/RobotEditPage.tsx#RobotEditPage",
+   "title": "`RobotEditPage` holds 20 pieces of state and 2 effects, more than 15 together",
+   "at": "src/components/robot/pages/RobotEditPage.tsx:225",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/components/run/InterpretationLog.tsx#InterpretationLog",
+   "title": "`InterpretationLog` holds 9 pieces of state and 7 effects, more than 15 together",
+   "at": "src/components/run/InterpretationLog.tsx:31",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/components/run/RunContent.tsx#RunContent",
+   "title": "`RunContent` holds 31 pieces of state and 4 effects, more than 15 together",
+   "at": "src/components/run/RunContent.tsx:323",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
+   "key": "src/context/globalInfo.tsx#GlobalInfoProvider",
+   "title": "`GlobalInfoProvider` holds 21 pieces of state and 0 effects, more than 15 together",
+   "at": "src/context/globalInfo.tsx:239",
+   "notes": [],
+   "body": [],
    "status": "new"
   }
  ]
