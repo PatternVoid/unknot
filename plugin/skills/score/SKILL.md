@@ -7,17 +7,17 @@ argument-hint: "[dir]"
 # Grade the codebase
 
 ```bash
-npx --yes unknot@0.1.2 $ARGUMENTS --score
+npx --yes unknot@0.1.3 $ARGUMENTS --score
 ```
 
 The line looks like `unknot score: B  24.6 knots per 1000 files (38 findings in 1808 files)`. Known debt counts too: the grade describes the whole codebase, not only what is new.
 
 Grades: A up to 18 knots per 1000 files, B up to 27, C up to 36, D up to 48, F above. The same scale ranks the most starred TypeScript repositories of the AI ecosystem: https://github.com/PatternVoid/unknot/blob/main/LEADERBOARD.md
 
-Tell the user the grade, the number, and what drives it. To see the drivers run `npx --yes unknot@0.1.2 $ARGUMENTS --all` and group the findings by rule: cycles and tangles weigh the most, long files and wide folders the least.
+Tell the user the grade, the number, and what drives it. To see the drivers run `npx --yes unknot@0.1.3 $ARGUMENTS --all` and group the findings by rule: cycles and tangles weigh the most, long files and wide folders the least.
 
 For a README badge:
 
 ```bash
-npx --yes unknot@0.1.2 $ARGUMENTS --badge
+npx --yes unknot@0.1.3 $ARGUMENTS --badge
 ```

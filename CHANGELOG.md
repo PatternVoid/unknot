@@ -1,5 +1,13 @@
 # Changelog
 
+## Claude Code plugin 1.0.2
+
+- Runs `unknot@0.1.3`.
+
+## 0.1.3
+
+- Released from GitHub Actions through npm trusted publishing, with provenance. No changes to the linter.
+
 ## Claude Code plugin 1.0.1
 
 - Runs `unknot@0.1.2`.
