@@ -406,6 +406,14 @@ test('a cycle that closes only through a barrel names the direct imports', () =>
     'src/cart/price.ts': 'export const price = () => 1;\n',
   });
   assert.deepEqual(bodyOf(barrel), [['closes only through a barrel, the cheap fix:', '  src/cart/total.ts imports src/cart/index.ts: import src/cart/price.ts directly']]);
+  const loading = project({
+    'tsconfig.json': TSCONFIG,
+    'src/cart/index.ts': "import './register';\nexport { total } from './total';\nexport { price } from './price';\n",
+    'src/cart/register.ts': 'console.log(1);\n',
+    'src/cart/total.ts': "import { price } from './index';\nexport const total = () => price() * 2;\n",
+    'src/cart/price.ts': 'export const price = () => 1;\n',
+  });
+  assert.deepEqual(bodyOf(loading)[0]!.slice(2), ['  src/cart/index.ts also loads ./register for side effects: keep those imports where they still run first']);
   const real = project({
     'tsconfig.json': TSCONFIG,
     'src/cart/index.ts': "export { total } from './total';\nexport { price } from './price';\n",

@@ -175,6 +175,7 @@ function importCycles(model: Model): Finding[] {
     if (stronglyConnected([...folders.keys()], folders).length) continue;
     const loop = shortestLoop(comp, model.imports);
     const detours = stillLooped && !comp.some((f) => stillLooped.has(f)) ? comp.flatMap((from) => [...(model.barrels.get(from) ?? [])].filter(([barrel]) => inside.has(barrel)).map(([barrel, homes]) => `${from} imports ${barrel}: import ${homes.join(', ')} directly`)) : [];
+    const effects = detours.length ? comp.filter((f) => model.barrelEffects.has(f)).map((f) => `  ${f} also loads ${model.barrelEffects.get(f)!.join(', ')} for side effects: keep those imports where they still run first`) : [];
     out.push({
       rule: 'import-cycle',
       key: comp.join(SEPARATOR),
@@ -183,7 +184,7 @@ function importCycles(model: Model): Finding[] {
       notes: loop.map((f, i) => `${f} imports ${loop[(i + 1) % loop.length]}`),
       body: [
         ...(comp.length > loop.length ? [`in the cycle: ${comp.slice(0, 7).join(', ')}${comp.length > 7 ? `, and ${comp.length - 7} more` : ''}`] : []),
-        ...(detours.length ? ['closes only through a barrel, the cheap fix:', ...detours.slice(0, 8).map((d) => `  ${d}`), ...(detours.length > 8 ? [`  and ${detours.length - 8} more`] : [])] : []),
+        ...(detours.length ? ['closes only through a barrel, the cheap fix:', ...detours.slice(0, 8).map((d) => `  ${d}`), ...(detours.length > 8 ? [`  and ${detours.length - 8} more`] : []), ...effects] : []),
       ],
     });
   }

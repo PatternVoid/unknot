@@ -1,5 +1,13 @@
 # Changelog
 
+## Claude Code plugin 1.0.3
+
+- Runs `unknot@0.1.4`.
+
+## 0.1.4
+
+- `import-cycle`: when the barrel of a cycle also has side-effect imports (`import './register'`, CSS), the finding names them next to the direct imports, so bypassing the barrel does not silently change what is loaded.
+
 ## Claude Code plugin 1.0.2
 
 - Runs `unknot@0.1.3` with the three new rules; `/unknot:untie` knows how to fix them.

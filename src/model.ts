@@ -17,6 +17,7 @@ export interface Model {
   files: Set<string>;
   imports: Map<string, Set<string>>;
   barrels: Map<string, Map<string, string[]>>;
+  barrelEffects: Map<string, string[]>;
   classes: Map<string, ClassInfo>;
   fieldUses: Map<string, Map<string, Map<string, number>>>;
   classRefs: Map<string, Map<string, { file: string; line: number }>>;
@@ -77,7 +78,7 @@ export interface ComponentInfo {
 }
 
 export function emptyModel(root: string): Model {
-  return { root, files: new Set(), imports: new Map(), barrels: new Map(), classes: new Map(), fieldUses: new Map(), classRefs: new Map(), forwards: new Map(), lines: new Map(), injections: [], forwardRefs: [], components: new Map(), types: [], states: new Map(), hooks: [] };
+  return { root, files: new Set(), imports: new Map(), barrels: new Map(), barrelEffects: new Map(), classes: new Map(), fieldUses: new Map(), classRefs: new Map(), forwards: new Map(), lines: new Map(), injections: [], forwardRefs: [], components: new Map(), types: [], states: new Map(), hooks: [] };
 }
 
 const hasModifier = (node: ts.Node, kind: ts.SyntaxKind) => !!ts.canHaveModifiers(node) && !!ts.getModifiers(node)?.some((m) => m.kind === kind);
@@ -391,6 +392,10 @@ export function collect(model: Model, program: ts.Program, accept: (file: string
       }
     }
 
+    if (BARREL.test(path.basename(realName(sf.fileName)))) {
+      const effects = sf.statements.filter((st): st is ts.ImportDeclaration => ts.isImportDeclaration(st) && !st.importClause && ts.isStringLiteral(st.moduleSpecifier)).map((st) => (st.moduleSpecifier as ts.StringLiteral).text);
+      if (effects.length) model.barrelEffects.set(file, effects);
+    }
     const lineAt = (pos: number) => sf.getLineAndCharacterOfPosition(pos).line;
     const starts = sf.getLineStarts();
     const blank = (line: number) => sf.text.slice(starts[line], starts[line + 1] ?? sf.text.length).trim() === '';
