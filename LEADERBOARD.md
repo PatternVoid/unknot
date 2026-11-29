@@ -1,6 +1,6 @@
 # The unknot leaderboard
 
-105 of the most starred TypeScript repositories of the AI ecosystem, read by `unknot` with zero configuration on 2026-11-29: 395,184 source files, 9,057 structural findings.
+105 of the most starred TypeScript repositories of the AI ecosystem, read by `unknot` with zero configuration on 2026-11-29: 395,184 source files, 9,057 structural findings. 125 repositories were scanned; the 105 with at least 200 source files are ranked.
 
 A knot is a place where the structure of the code works against the next change: folders that import each other, classes that reach into each other's state, wrappers that wrap nothing, props carried through components that never use them. The score is the knot index: findings weighted by how hard each kind is to undo, per 1000 source files. Lower is better.
 

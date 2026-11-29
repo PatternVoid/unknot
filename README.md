@@ -59,7 +59,7 @@ Requires Node 20.11 or newer. Nothing to install, nothing to configure.
 ## The leaderboard
 
 <!-- leaderboard:start -->
-We ran `unknot` with zero configuration over **105 of the most starred TypeScript repositories of the AI ecosystem**: 395,184 source files, 9,057 structural findings, every one published with its file and line.
+We ran `unknot` with zero configuration over **105 of the most starred TypeScript repositories of the AI ecosystem**: 395,184 source files, 9,057 structural findings, every one published with its file and line. 125 repositories were scanned; the 105 with at least 200 source files are ranked.
 
 | Grade | ![A](https://img.shields.io/badge/-A-2ea043?style=flat-square) | ![B](https://img.shields.io/badge/-B-56a64b?style=flat-square) | ![C](https://img.shields.io/badge/-C-bf8700?style=flat-square) | ![D](https://img.shields.io/badge/-D-bc4c00?style=flat-square) | ![F](https://img.shields.io/badge/-F-cf222e?style=flat-square) |
 |---|---|---|---|---|---|

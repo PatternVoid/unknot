@@ -26,7 +26,7 @@ const day = scanned.map((r) => r.measuredAt.slice(0, 10)).sort().at(-1);
 
 const text = `# The unknot leaderboard
 
-${ranked.length} of the most starred TypeScript repositories of the AI ecosystem, read by \`unknot\` with zero configuration on ${day}: ${rankedFiles.toLocaleString('en-US')} source files, ${rankedFindings.toLocaleString('en-US')} structural findings.
+${ranked.length} of the most starred TypeScript repositories of the AI ecosystem, read by \`unknot\` with zero configuration on ${day}: ${rankedFiles.toLocaleString('en-US')} source files, ${rankedFindings.toLocaleString('en-US')} structural findings. ${scanned.length} repositories were scanned; the ${ranked.length} with at least ${MIN_FILES} source files are ranked.
 
 A knot is a place where the structure of the code works against the next change: folders that import each other, classes that reach into each other's state, wrappers that wrap nothing, props carried through components that never use them. The score is the knot index: findings weighted by how hard each kind is to undo, per 1000 source files. Lower is better.
 
@@ -88,7 +88,7 @@ const count = (grade) => ranked.filter((r) => r.graded.grade === grade).length;
 const first = ranked[0];
 const last = ranked.at(-1);
 const block = `<!-- leaderboard:start -->
-We ran \`unknot\` with zero configuration over **${ranked.length} of the most starred TypeScript repositories of the AI ecosystem**: ${rankedFiles.toLocaleString('en-US')} source files, ${rankedFindings.toLocaleString('en-US')} structural findings, every one published with its file and line.
+We ran \`unknot\` with zero configuration over **${ranked.length} of the most starred TypeScript repositories of the AI ecosystem**: ${rankedFiles.toLocaleString('en-US')} source files, ${rankedFindings.toLocaleString('en-US')} structural findings, every one published with its file and line. ${scanned.length} repositories were scanned; the ${ranked.length} with at least ${MIN_FILES} source files are ranked.
 
 | Grade | ${badge('A')} | ${badge('B')} | ${badge('C')} | ${badge('D')} | ${badge('F')} |
 |---|---|---|---|---|---|
