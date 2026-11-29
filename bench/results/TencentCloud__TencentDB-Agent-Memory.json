@@ -5,10 +5,11 @@
  "created": "2026-04-07",
  "pushed": "2026-11-26",
  "desc": "TencentDB Agent Memory is a team-level memory hub for AI Agents — turning conversations, docs, and code into four reusable memory assets (Ch",
- "measuredAt": "2026-11-28T12:41:16.017Z",
+ "measuredAt": "2026-11-29T13:01:51.092Z",
  "commit": "3eb5b04fcf6a19d9690467cbce0dbd515b239040",
- "seconds": 3,
- "files": 677,
+ "seconds": 4.5,
+ "files": 1001,
+ "unresolved": 0,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -18,6 +19,108 @@
    "notes": [
     "MemoryCore/openclaw-plugin/src/hooks/capture.ts:19: a copy of Logger",
     "MemoryCore/openclaw-plugin/src/hooks/recall.ts:10: a copy of Logger"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "MemoryCore/src/core/instance-config-provider.ts#Logger <-> MemoryCore/src/core/store/mongodb/client-pool.ts#Logger <-> MemoryCore/src/core/store/mongodb/search-index.ts#Logger <-> MemoryCore/src/core/store/store-pool.ts#Logger <-> MemoryCore/src/core/types.ts#Logger <-> MemoryCore/src/services/pipeline-worker.ts#Logger <-> MemoryCore/src/services/timer-scanner.ts#Logger <-> MemoryCore/src/utils/stateful-pipeline-manager.ts#Logger",
+   "title": "`Logger` is declared 8 times with the same 4 members",
+   "at": "MemoryCore/src/core/instance-config-provider.ts:64",
+   "notes": [
+    "MemoryCore/src/core/instance-config-provider.ts:64: a copy of Logger",
+    "MemoryCore/src/core/store/mongodb/client-pool.ts:15: a copy of Logger",
+    "MemoryCore/src/core/store/mongodb/search-index.ts:18: a copy of Logger",
+    "MemoryCore/src/core/store/store-pool.ts:56: a copy of Logger",
+    "MemoryCore/src/core/types.ts:23: a copy of Logger",
+    "MemoryCore/src/services/pipeline-worker.ts:26: a copy of Logger",
+    "MemoryCore/src/services/timer-scanner.ts:23: a copy of Logger",
+    "MemoryCore/src/utils/stateful-pipeline-manager.ts:32: a copy of Logger"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "MemoryCore/src/core/state/types.ts#PipelineSessionState <-> MemoryCore/src/utils/checkpoint.ts#PipelineSessionState",
+   "title": "`PipelineSessionState` is declared 2 times with the same 7 members",
+   "at": "MemoryCore/src/core/state/types.ts:24",
+   "notes": [
+    "MemoryCore/src/core/state/types.ts:24: a copy of PipelineSessionState",
+    "MemoryCore/src/utils/checkpoint.ts:59: a copy of PipelineSessionState"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "MemoryCore/src/offload_server/compact/compaction-handler.ts#CompactionReport <-> MemoryCore/src/offload-client/types.ts#CompactionReport",
+   "title": "`CompactionReport` is declared 2 times with the same 9 members",
+   "at": "MemoryCore/src/offload_server/compact/compaction-handler.ts:28",
+   "notes": [
+    "MemoryCore/src/offload_server/compact/compaction-handler.ts:28: a copy of CompactionReport",
+    "MemoryCore/src/offload-client/types.ts:56: a copy of CompactionReport"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "MemoryCore/src/offload_server/parsers/l1-parser.ts#RawL1Entry <-> MemoryCore/src/offload/local-llm/parsers/l1-parser.ts#RawL1Entry",
+   "title": "`RawL1Entry` is declared 2 times with the same 5 members",
+   "at": "MemoryCore/src/offload_server/parsers/l1-parser.ts:7",
+   "notes": [
+    "MemoryCore/src/offload_server/parsers/l1-parser.ts:7: a copy of RawL1Entry",
+    "MemoryCore/src/offload/local-llm/parsers/l1-parser.ts:7: a copy of RawL1Entry"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "MemoryCore/src/offload_server/parsers/l15-parser.ts#RawL15Response <-> MemoryCore/src/offload/local-llm/parsers/l15-parser.ts#RawL15Response",
+   "title": "`RawL15Response` is declared 2 times with the same 5 members",
+   "at": "MemoryCore/src/offload_server/parsers/l15-parser.ts:7",
+   "notes": [
+    "MemoryCore/src/offload_server/parsers/l15-parser.ts:7: a copy of RawL15Response",
+    "MemoryCore/src/offload/local-llm/parsers/l15-parser.ts:7: a copy of RawL15Response"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "MemoryCore/src/offload_server/parsers/l2-parser.ts#RawL2Response <-> MemoryCore/src/offload/local-llm/parsers/l2-parser.ts#RawL2Response",
+   "title": "`RawL2Response` is declared 2 times with the same 4 members",
+   "at": "MemoryCore/src/offload_server/parsers/l2-parser.ts:7",
+   "notes": [
+    "MemoryCore/src/offload_server/parsers/l2-parser.ts:7: a copy of RawL2Response",
+    "MemoryCore/src/offload/local-llm/parsers/l2-parser.ts:17: a copy of RawL2Response"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "MemoryCore/src/offload_server/types.ts#L2ParsedResponse <-> MemoryCore/src/offload/local-llm/parsers/l2-parser.ts#L2ParsedResponse",
+   "title": "`L2ParsedResponse` is declared 2 times with the same 4 members",
+   "at": "MemoryCore/src/offload_server/types.ts:78",
+   "notes": [
+    "MemoryCore/src/offload_server/types.ts:78: a copy of L2ParsedResponse",
+    "MemoryCore/src/offload/local-llm/parsers/l2-parser.ts:6: a copy of L2ParsedResponse"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "MemoryCore/src/offload_server/types.ts#TaskJudgment <-> MemoryCore/src/offload/types.ts#TaskJudgment",
+   "title": "`TaskJudgment` is declared 2 times with the same 5 members",
+   "at": "MemoryCore/src/offload_server/types.ts:33",
+   "notes": [
+    "MemoryCore/src/offload_server/types.ts:33: a copy of TaskJudgment",
+    "MemoryCore/src/offload/types.ts:87: a copy of TaskJudgment"
    ],
    "body": [],
    "status": "new"
@@ -135,6 +238,362 @@
    "status": "new"
   },
   {
+   "rule": "field-leak",
+   "key": "MemoryCore/src/offload/state-manager.ts#OffloadStateManager._forceEmergencyNext",
+   "title": "`OffloadStateManager._forceEmergencyNext` is changed outside `OffloadStateManager`: 4 files in 2 modules",
+   "at": "MemoryCore/src/offload/state-manager.ts:84",
+   "notes": [
+    "MemoryCore/src/offload/hooks/llm-input-l3.ts:282",
+    "MemoryCore/src/offload/hooks/after-tool-call.ts:497",
+    "MemoryCore/src/offload/hooks/before-prompt-build.ts:197",
+    "MemoryCore/src/offload/index.ts:1886"
+   ],
+   "body": [
+    "OffloadStateManager._forceEmergencyNext ◀━ MemoryCore/src/offload/hooks, MemoryCore/src/offload",
+    "also changed outside: lastMmdInjectedTokens, cachedSystemPrompt, cachedUserPrompt, cachedLatestTurnMessages, cachedSystemPromptTokens, cachedUserPromptTokens, confirmedOffloadIds, deletedOffloadIds, processedToolCallIds, consecutiveQuickSkips, lastKnownTotalTokens, lastKnownMessageCount, _l1ChunkFailCounts, entryCounter, pendingToolPairs, l15Settled, cachedRecentHistory, lastL15PromptHash, _lastAggressiveBoundary",
+    "kept: _reconcileRetries, _cachedOffloadMap, _offloadMapVersion, _pendingParams, l15ConsecutiveNullCount, l15Boundaries"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "MemoryCore/src/offload/state-manager.ts#OffloadStateManager._l1ChunkFailCounts",
+   "title": "`OffloadStateManager._l1ChunkFailCounts` is changed outside `OffloadStateManager`: 1 file in 1 module",
+   "at": "MemoryCore/src/offload/state-manager.ts:109",
+   "notes": [
+    "MemoryCore/src/offload/index.ts:477"
+   ],
+   "body": [
+    "OffloadStateManager._l1ChunkFailCounts ◀━ MemoryCore/src/offload",
+    "also changed outside: lastMmdInjectedTokens, cachedSystemPrompt, cachedUserPrompt, cachedLatestTurnMessages, cachedSystemPromptTokens, cachedUserPromptTokens, confirmedOffloadIds, deletedOffloadIds, _forceEmergencyNext, processedToolCallIds, consecutiveQuickSkips, lastKnownTotalTokens, lastKnownMessageCount, entryCounter, pendingToolPairs, l15Settled, cachedRecentHistory, lastL15PromptHash, _lastAggressiveBoundary",
+    "kept: _reconcileRetries, _cachedOffloadMap, _offloadMapVersion, _pendingParams, l15ConsecutiveNullCount, l15Boundaries"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "MemoryCore/src/offload/state-manager.ts#OffloadStateManager._lastAggressiveBoundary",
+   "title": "`OffloadStateManager._lastAggressiveBoundary` is changed outside `OffloadStateManager`: 1 file in 1 module",
+   "at": "MemoryCore/src/offload/state-manager.ts:96",
+   "notes": [
+    "MemoryCore/src/offload/index.ts:1525"
+   ],
+   "body": [
+    "OffloadStateManager._lastAggressiveBoundary ◀━ MemoryCore/src/offload",
+    "also changed outside: lastMmdInjectedTokens, cachedSystemPrompt, cachedUserPrompt, cachedLatestTurnMessages, cachedSystemPromptTokens, cachedUserPromptTokens, confirmedOffloadIds, deletedOffloadIds, _forceEmergencyNext, processedToolCallIds, consecutiveQuickSkips, lastKnownTotalTokens, lastKnownMessageCount, _l1ChunkFailCounts, entryCounter, pendingToolPairs, l15Settled, cachedRecentHistory, lastL15PromptHash",
+    "kept: _reconcileRetries, _cachedOffloadMap, _offloadMapVersion, _pendingParams, l15ConsecutiveNullCount, l15Boundaries"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "MemoryCore/src/offload/state-manager.ts#OffloadStateManager.cachedLatestTurnMessages",
+   "title": "`OffloadStateManager.cachedLatestTurnMessages` is changed outside `OffloadStateManager`: 3 files in 2 modules",
+   "at": "MemoryCore/src/offload/state-manager.ts:76",
+   "notes": [
+    "MemoryCore/src/offload/hooks/llm-input-l3.ts:191",
+    "MemoryCore/src/offload/hooks/after-tool-call.ts:191",
+    "MemoryCore/src/offload/index.ts:1104"
+   ],
+   "body": [
+    "OffloadStateManager.cachedLatestTurnMessages ◀━ MemoryCore/src/offload/hooks, MemoryCore/src/offload",
+    "also changed outside: lastMmdInjectedTokens, cachedSystemPrompt, cachedUserPrompt, cachedSystemPromptTokens, cachedUserPromptTokens, confirmedOffloadIds, deletedOffloadIds, _forceEmergencyNext, processedToolCallIds, consecutiveQuickSkips, lastKnownTotalTokens, lastKnownMessageCount, _l1ChunkFailCounts, entryCounter, pendingToolPairs, l15Settled, cachedRecentHistory, lastL15PromptHash, _lastAggressiveBoundary",
+    "kept: _reconcileRetries, _cachedOffloadMap, _offloadMapVersion, _pendingParams, l15ConsecutiveNullCount, l15Boundaries"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "MemoryCore/src/offload/state-manager.ts#OffloadStateManager.cachedRecentHistory",
+   "title": "`OffloadStateManager.cachedRecentHistory` is changed outside `OffloadStateManager`: 1 file in 1 module",
+   "at": "MemoryCore/src/offload/state-manager.ts:78",
+   "notes": [
+    "MemoryCore/src/offload/index.ts:1105"
+   ],
+   "body": [
+    "OffloadStateManager.cachedRecentHistory ◀━ MemoryCore/src/offload",
+    "also changed outside: lastMmdInjectedTokens, cachedSystemPrompt, cachedUserPrompt, cachedLatestTurnMessages, cachedSystemPromptTokens, cachedUserPromptTokens, confirmedOffloadIds, deletedOffloadIds, _forceEmergencyNext, processedToolCallIds, consecutiveQuickSkips, lastKnownTotalTokens, lastKnownMessageCount, _l1ChunkFailCounts, entryCounter, pendingToolPairs, l15Settled, lastL15PromptHash, _lastAggressiveBoundary",
+    "kept: _reconcileRetries, _cachedOffloadMap, _offloadMapVersion, _pendingParams, l15ConsecutiveNullCount, l15Boundaries"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "MemoryCore/src/offload/state-manager.ts#OffloadStateManager.cachedSystemPrompt",
+   "title": "`OffloadStateManager.cachedSystemPrompt` is changed outside `OffloadStateManager`: 2 files in 2 modules",
+   "at": "MemoryCore/src/offload/state-manager.ts:72",
+   "notes": [
+    "MemoryCore/src/offload/hooks/llm-input-l3.ts:186",
+    "MemoryCore/src/offload/index.ts:1092"
+   ],
+   "body": [
+    "OffloadStateManager.cachedSystemPrompt ◀━ MemoryCore/src/offload/hooks, MemoryCore/src/offload",
+    "also changed outside: lastMmdInjectedTokens, cachedUserPrompt, cachedLatestTurnMessages, cachedSystemPromptTokens, cachedUserPromptTokens, confirmedOffloadIds, deletedOffloadIds, _forceEmergencyNext, processedToolCallIds, consecutiveQuickSkips, lastKnownTotalTokens, lastKnownMessageCount, _l1ChunkFailCounts, entryCounter, pendingToolPairs, l15Settled, cachedRecentHistory, lastL15PromptHash, _lastAggressiveBoundary",
+    "kept: _reconcileRetries, _cachedOffloadMap, _offloadMapVersion, _pendingParams, l15ConsecutiveNullCount, l15Boundaries"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "MemoryCore/src/offload/state-manager.ts#OffloadStateManager.cachedSystemPromptTokens",
+   "title": "`OffloadStateManager.cachedSystemPromptTokens` is changed outside `OffloadStateManager`: 2 files in 2 modules",
+   "at": "MemoryCore/src/offload/state-manager.ts:80",
+   "notes": [
+    "MemoryCore/src/offload/hooks/llm-input-l3.ts:205",
+    "MemoryCore/src/offload/index.ts:1096"
+   ],
+   "body": [
+    "OffloadStateManager.cachedSystemPromptTokens ◀━ MemoryCore/src/offload/hooks, MemoryCore/src/offload",
+    "also changed outside: lastMmdInjectedTokens, cachedSystemPrompt, cachedUserPrompt, cachedLatestTurnMessages, cachedUserPromptTokens, confirmedOffloadIds, deletedOffloadIds, _forceEmergencyNext, processedToolCallIds, consecutiveQuickSkips, lastKnownTotalTokens, lastKnownMessageCount, _l1ChunkFailCounts, entryCounter, pendingToolPairs, l15Settled, cachedRecentHistory, lastL15PromptHash, _lastAggressiveBoundary",
+    "kept: _reconcileRetries, _cachedOffloadMap, _offloadMapVersion, _pendingParams, l15ConsecutiveNullCount, l15Boundaries"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "MemoryCore/src/offload/state-manager.ts#OffloadStateManager.cachedUserPrompt",
+   "title": "`OffloadStateManager.cachedUserPrompt` is changed outside `OffloadStateManager`: 2 files in 2 modules",
+   "at": "MemoryCore/src/offload/state-manager.ts:74",
+   "notes": [
+    "MemoryCore/src/offload/hooks/llm-input-l3.ts:187",
+    "MemoryCore/src/offload/index.ts:1093"
+   ],
+   "body": [
+    "OffloadStateManager.cachedUserPrompt ◀━ MemoryCore/src/offload/hooks, MemoryCore/src/offload",
+    "also changed outside: lastMmdInjectedTokens, cachedSystemPrompt, cachedLatestTurnMessages, cachedSystemPromptTokens, cachedUserPromptTokens, confirmedOffloadIds, deletedOffloadIds, _forceEmergencyNext, processedToolCallIds, consecutiveQuickSkips, lastKnownTotalTokens, lastKnownMessageCount, _l1ChunkFailCounts, entryCounter, pendingToolPairs, l15Settled, cachedRecentHistory, lastL15PromptHash, _lastAggressiveBoundary",
+    "kept: _reconcileRetries, _cachedOffloadMap, _offloadMapVersion, _pendingParams, l15ConsecutiveNullCount, l15Boundaries"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "MemoryCore/src/offload/state-manager.ts#OffloadStateManager.cachedUserPromptTokens",
+   "title": "`OffloadStateManager.cachedUserPromptTokens` is changed outside `OffloadStateManager`: 2 files in 2 modules",
+   "at": "MemoryCore/src/offload/state-manager.ts:82",
+   "notes": [
+    "MemoryCore/src/offload/hooks/llm-input-l3.ts:206",
+    "MemoryCore/src/offload/index.ts:1097"
+   ],
+   "body": [
+    "OffloadStateManager.cachedUserPromptTokens ◀━ MemoryCore/src/offload/hooks, MemoryCore/src/offload",
+    "also changed outside: lastMmdInjectedTokens, cachedSystemPrompt, cachedUserPrompt, cachedLatestTurnMessages, cachedSystemPromptTokens, confirmedOffloadIds, deletedOffloadIds, _forceEmergencyNext, processedToolCallIds, consecutiveQuickSkips, lastKnownTotalTokens, lastKnownMessageCount, _l1ChunkFailCounts, entryCounter, pendingToolPairs, l15Settled, cachedRecentHistory, lastL15PromptHash, _lastAggressiveBoundary",
+    "kept: _reconcileRetries, _cachedOffloadMap, _offloadMapVersion, _pendingParams, l15ConsecutiveNullCount, l15Boundaries"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "MemoryCore/src/offload/state-manager.ts#OffloadStateManager.confirmedOffloadIds",
+   "title": "`OffloadStateManager.confirmedOffloadIds` is changed outside `OffloadStateManager`: 4 files in 2 modules",
+   "at": "MemoryCore/src/offload/state-manager.ts:60",
+   "notes": [
+    "MemoryCore/src/offload/hooks/llm-input-l3.ts:262",
+    "MemoryCore/src/offload/hooks/after-tool-call.ts:477",
+    "MemoryCore/src/offload/hooks/before-prompt-build.ts:177",
+    "MemoryCore/src/offload/index.ts:1767"
+   ],
+   "body": [
+    "OffloadStateManager.confirmedOffloadIds ◀━ MemoryCore/src/offload/hooks, MemoryCore/src/offload",
+    "also changed outside: lastMmdInjectedTokens, cachedSystemPrompt, cachedUserPrompt, cachedLatestTurnMessages, cachedSystemPromptTokens, cachedUserPromptTokens, deletedOffloadIds, _forceEmergencyNext, processedToolCallIds, consecutiveQuickSkips, lastKnownTotalTokens, lastKnownMessageCount, _l1ChunkFailCounts, entryCounter, pendingToolPairs, l15Settled, cachedRecentHistory, lastL15PromptHash, _lastAggressiveBoundary",
+    "kept: _reconcileRetries, _cachedOffloadMap, _offloadMapVersion, _pendingParams, l15ConsecutiveNullCount, l15Boundaries"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "MemoryCore/src/offload/state-manager.ts#OffloadStateManager.consecutiveQuickSkips",
+   "title": "`OffloadStateManager.consecutiveQuickSkips` is changed outside `OffloadStateManager`: 1 file in 1 module",
+   "at": "MemoryCore/src/offload/state-manager.ts:90",
+   "notes": [
+    "MemoryCore/src/offload/hooks/after-tool-call.ts:421"
+   ],
+   "body": [
+    "OffloadStateManager.consecutiveQuickSkips ◀━ MemoryCore/src/offload/hooks",
+    "also changed outside: lastMmdInjectedTokens, cachedSystemPrompt, cachedUserPrompt, cachedLatestTurnMessages, cachedSystemPromptTokens, cachedUserPromptTokens, confirmedOffloadIds, deletedOffloadIds, _forceEmergencyNext, processedToolCallIds, lastKnownTotalTokens, lastKnownMessageCount, _l1ChunkFailCounts, entryCounter, pendingToolPairs, l15Settled, cachedRecentHistory, lastL15PromptHash, _lastAggressiveBoundary",
+    "kept: _reconcileRetries, _cachedOffloadMap, _offloadMapVersion, _pendingParams, l15ConsecutiveNullCount, l15Boundaries"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "MemoryCore/src/offload/state-manager.ts#OffloadStateManager.deletedOffloadIds",
+   "title": "`OffloadStateManager.deletedOffloadIds` is changed outside `OffloadStateManager`: 4 files in 2 modules",
+   "at": "MemoryCore/src/offload/state-manager.ts:62",
+   "notes": [
+    "MemoryCore/src/offload/hooks/llm-input-l3.ts:263",
+    "MemoryCore/src/offload/hooks/after-tool-call.ts:478",
+    "MemoryCore/src/offload/hooks/before-prompt-build.ts:178",
+    "MemoryCore/src/offload/index.ts:1767"
+   ],
+   "body": [
+    "OffloadStateManager.deletedOffloadIds ◀━ MemoryCore/src/offload/hooks, MemoryCore/src/offload",
+    "also changed outside: lastMmdInjectedTokens, cachedSystemPrompt, cachedUserPrompt, cachedLatestTurnMessages, cachedSystemPromptTokens, cachedUserPromptTokens, confirmedOffloadIds, _forceEmergencyNext, processedToolCallIds, consecutiveQuickSkips, lastKnownTotalTokens, lastKnownMessageCount, _l1ChunkFailCounts, entryCounter, pendingToolPairs, l15Settled, cachedRecentHistory, lastL15PromptHash, _lastAggressiveBoundary",
+    "kept: _reconcileRetries, _cachedOffloadMap, _offloadMapVersion, _pendingParams, l15ConsecutiveNullCount, l15Boundaries"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "MemoryCore/src/offload/state-manager.ts#OffloadStateManager.entryCounter",
+   "title": "`OffloadStateManager.entryCounter` is changed outside `OffloadStateManager`: 1 file in 1 module",
+   "at": "MemoryCore/src/offload/state-manager.ts:115",
+   "notes": [
+    "MemoryCore/src/offload/index.ts:485"
+   ],
+   "body": [
+    "OffloadStateManager.entryCounter ◀━ MemoryCore/src/offload",
+    "also changed outside: lastMmdInjectedTokens, cachedSystemPrompt, cachedUserPrompt, cachedLatestTurnMessages, cachedSystemPromptTokens, cachedUserPromptTokens, confirmedOffloadIds, deletedOffloadIds, _forceEmergencyNext, processedToolCallIds, consecutiveQuickSkips, lastKnownTotalTokens, lastKnownMessageCount, _l1ChunkFailCounts, pendingToolPairs, l15Settled, cachedRecentHistory, lastL15PromptHash, _lastAggressiveBoundary",
+    "kept: _reconcileRetries, _cachedOffloadMap, _offloadMapVersion, _pendingParams, l15ConsecutiveNullCount, l15Boundaries"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "MemoryCore/src/offload/state-manager.ts#OffloadStateManager.l15Settled",
+   "title": "`OffloadStateManager.l15Settled` is changed outside `OffloadStateManager`: 1 file in 1 module",
+   "at": "MemoryCore/src/offload/state-manager.ts:54",
+   "notes": [
+    "MemoryCore/src/offload/index.ts:546"
+   ],
+   "body": [
+    "OffloadStateManager.l15Settled ◀━ MemoryCore/src/offload",
+    "also changed outside: lastMmdInjectedTokens, cachedSystemPrompt, cachedUserPrompt, cachedLatestTurnMessages, cachedSystemPromptTokens, cachedUserPromptTokens, confirmedOffloadIds, deletedOffloadIds, _forceEmergencyNext, processedToolCallIds, consecutiveQuickSkips, lastKnownTotalTokens, lastKnownMessageCount, _l1ChunkFailCounts, entryCounter, pendingToolPairs, cachedRecentHistory, lastL15PromptHash, _lastAggressiveBoundary",
+    "kept: _reconcileRetries, _cachedOffloadMap, _offloadMapVersion, _pendingParams, l15ConsecutiveNullCount, l15Boundaries"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "MemoryCore/src/offload/state-manager.ts#OffloadStateManager.lastKnownMessageCount",
+   "title": "`OffloadStateManager.lastKnownMessageCount` is changed outside `OffloadStateManager`: 1 file in 1 module",
+   "at": "MemoryCore/src/offload/state-manager.ts:88",
+   "notes": [
+    "MemoryCore/src/offload/hooks/after-tool-call.ts:429"
+   ],
+   "body": [
+    "OffloadStateManager.lastKnownMessageCount ◀━ MemoryCore/src/offload/hooks",
+    "also changed outside: lastMmdInjectedTokens, cachedSystemPrompt, cachedUserPrompt, cachedLatestTurnMessages, cachedSystemPromptTokens, cachedUserPromptTokens, confirmedOffloadIds, deletedOffloadIds, _forceEmergencyNext, processedToolCallIds, consecutiveQuickSkips, lastKnownTotalTokens, _l1ChunkFailCounts, entryCounter, pendingToolPairs, l15Settled, cachedRecentHistory, lastL15PromptHash, _lastAggressiveBoundary",
+    "kept: _reconcileRetries, _cachedOffloadMap, _offloadMapVersion, _pendingParams, l15ConsecutiveNullCount, l15Boundaries"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "MemoryCore/src/offload/state-manager.ts#OffloadStateManager.lastKnownTotalTokens",
+   "title": "`OffloadStateManager.lastKnownTotalTokens` is changed outside `OffloadStateManager`: 1 file in 1 module",
+   "at": "MemoryCore/src/offload/state-manager.ts:86",
+   "notes": [
+    "MemoryCore/src/offload/hooks/after-tool-call.ts:428"
+   ],
+   "body": [
+    "OffloadStateManager.lastKnownTotalTokens ◀━ MemoryCore/src/offload/hooks",
+    "also changed outside: lastMmdInjectedTokens, cachedSystemPrompt, cachedUserPrompt, cachedLatestTurnMessages, cachedSystemPromptTokens, cachedUserPromptTokens, confirmedOffloadIds, deletedOffloadIds, _forceEmergencyNext, processedToolCallIds, consecutiveQuickSkips, lastKnownMessageCount, _l1ChunkFailCounts, entryCounter, pendingToolPairs, l15Settled, cachedRecentHistory, lastL15PromptHash, _lastAggressiveBoundary",
+    "kept: _reconcileRetries, _cachedOffloadMap, _offloadMapVersion, _pendingParams, l15ConsecutiveNullCount, l15Boundaries"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "MemoryCore/src/offload/state-manager.ts#OffloadStateManager.lastL15PromptHash",
+   "title": "`OffloadStateManager.lastL15PromptHash` is changed outside `OffloadStateManager`: 1 file in 1 module",
+   "at": "MemoryCore/src/offload/state-manager.ts:105",
+   "notes": [
+    "MemoryCore/src/offload/index.ts:1172"
+   ],
+   "body": [
+    "OffloadStateManager.lastL15PromptHash ◀━ MemoryCore/src/offload",
+    "also changed outside: lastMmdInjectedTokens, cachedSystemPrompt, cachedUserPrompt, cachedLatestTurnMessages, cachedSystemPromptTokens, cachedUserPromptTokens, confirmedOffloadIds, deletedOffloadIds, _forceEmergencyNext, processedToolCallIds, consecutiveQuickSkips, lastKnownTotalTokens, lastKnownMessageCount, _l1ChunkFailCounts, entryCounter, pendingToolPairs, l15Settled, cachedRecentHistory, _lastAggressiveBoundary",
+    "kept: _reconcileRetries, _cachedOffloadMap, _offloadMapVersion, _pendingParams, l15ConsecutiveNullCount, l15Boundaries"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "MemoryCore/src/offload/state-manager.ts#OffloadStateManager.lastMmdInjectedTokens",
+   "title": "`OffloadStateManager.lastMmdInjectedTokens` is changed outside `OffloadStateManager`: 1 file in 1 module",
+   "at": "MemoryCore/src/offload/state-manager.ts:70",
+   "notes": [
+    "MemoryCore/src/offload/mmd-injector.ts:57"
+   ],
+   "body": [
+    "OffloadStateManager.lastMmdInjectedTokens ◀━ MemoryCore/src/offload",
+    "also changed outside: cachedSystemPrompt, cachedUserPrompt, cachedLatestTurnMessages, cachedSystemPromptTokens, cachedUserPromptTokens, confirmedOffloadIds, deletedOffloadIds, _forceEmergencyNext, processedToolCallIds, consecutiveQuickSkips, lastKnownTotalTokens, lastKnownMessageCount, _l1ChunkFailCounts, entryCounter, pendingToolPairs, l15Settled, cachedRecentHistory, lastL15PromptHash, _lastAggressiveBoundary",
+    "kept: _reconcileRetries, _cachedOffloadMap, _offloadMapVersion, _pendingParams, l15ConsecutiveNullCount, l15Boundaries"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "MemoryCore/src/offload/state-manager.ts#OffloadStateManager.pendingToolPairs",
+   "title": "`OffloadStateManager.pendingToolPairs` is changed outside `OffloadStateManager`: 1 file in 1 module",
+   "at": "MemoryCore/src/offload/state-manager.ts:38",
+   "notes": [
+    "MemoryCore/src/offload/index.ts:521"
+   ],
+   "body": [
+    "OffloadStateManager.pendingToolPairs ◀━ MemoryCore/src/offload",
+    "also changed outside: lastMmdInjectedTokens, cachedSystemPrompt, cachedUserPrompt, cachedLatestTurnMessages, cachedSystemPromptTokens, cachedUserPromptTokens, confirmedOffloadIds, deletedOffloadIds, _forceEmergencyNext, processedToolCallIds, consecutiveQuickSkips, lastKnownTotalTokens, lastKnownMessageCount, _l1ChunkFailCounts, entryCounter, l15Settled, cachedRecentHistory, lastL15PromptHash, _lastAggressiveBoundary",
+    "kept: _reconcileRetries, _cachedOffloadMap, _offloadMapVersion, _pendingParams, l15ConsecutiveNullCount, l15Boundaries"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "MemoryCore/src/offload/state-manager.ts#OffloadStateManager.processedToolCallIds",
+   "title": "`OffloadStateManager.processedToolCallIds` is changed outside `OffloadStateManager`: 2 files in 2 modules",
+   "at": "MemoryCore/src/offload/state-manager.ts:40",
+   "notes": [
+    "MemoryCore/src/offload/hooks/after-tool-call.ts:161",
+    "MemoryCore/src/offload/index.ts:520"
+   ],
+   "body": [
+    "OffloadStateManager.processedToolCallIds ◀━ MemoryCore/src/offload/hooks, MemoryCore/src/offload",
+    "also changed outside: lastMmdInjectedTokens, cachedSystemPrompt, cachedUserPrompt, cachedLatestTurnMessages, cachedSystemPromptTokens, cachedUserPromptTokens, confirmedOffloadIds, deletedOffloadIds, _forceEmergencyNext, consecutiveQuickSkips, lastKnownTotalTokens, lastKnownMessageCount, _l1ChunkFailCounts, entryCounter, pendingToolPairs, l15Settled, cachedRecentHistory, lastL15PromptHash, _lastAggressiveBoundary",
+    "kept: _reconcileRetries, _cachedOffloadMap, _offloadMapVersion, _pendingParams, l15ConsecutiveNullCount, l15Boundaries"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "MemoryCore/src/utils/pipeline-manager.ts#MemoryPipelineManager.instanceId",
+   "title": "`MemoryPipelineManager.instanceId` is changed outside `MemoryPipelineManager`: 1 file in 1 module",
+   "at": "MemoryCore/src/utils/pipeline-manager.ts:262",
+   "notes": [
+    "MemoryCore/src/core/tdai-core.ts:615"
+   ],
+   "body": [
+    "MemoryPipelineManager.instanceId ◀━ MemoryCore/src/core"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "MemoryCore/src/metadata/service/metadata-service.ts <-> MemoryCore/src/metadata/service/resolve-user-id.ts <-> MemoryCore/src/metadata/service/user-session-default-service.ts",
+   "title": "3 files import each other",
+   "at": "MemoryCore/src/metadata/service/metadata-service.ts",
+   "notes": [
+    "MemoryCore/src/metadata/service/metadata-service.ts imports MemoryCore/src/metadata/service/user-session-default-service.ts",
+    "MemoryCore/src/metadata/service/user-session-default-service.ts imports MemoryCore/src/metadata/service/metadata-service.ts"
+   ],
+   "body": [
+    "in the cycle: MemoryCore/src/metadata/service/metadata-service.ts, MemoryCore/src/metadata/service/resolve-user-id.ts, MemoryCore/src/metadata/service/user-session-default-service.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "MemoryPanel/web/src/services/index.ts <-> MemoryPanel/web/src/services/useCurrentRole.ts",
+   "title": "2 files import each other",
+   "at": "MemoryPanel/web/src/services/index.ts",
+   "notes": [
+    "MemoryPanel/web/src/services/index.ts imports MemoryPanel/web/src/services/useCurrentRole.ts",
+    "MemoryPanel/web/src/services/useCurrentRole.ts imports MemoryPanel/web/src/services/index.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
    "rule": "import-cycle",
    "key": "MemoryProxy/src/pipeline/runners/openai-chat.ts <-> MemoryProxy/src/pipeline/stages/system-user.ts <-> MemoryProxy/src/systemUserPassthrough.ts",
    "title": "3 files import each other",
@@ -144,6 +603,15 @@
     "MemoryProxy/src/pipeline/stages/system-user.ts imports MemoryProxy/src/systemUserPassthrough.ts",
     "MemoryProxy/src/systemUserPassthrough.ts imports MemoryProxy/src/pipeline/runners/openai-chat.ts"
    ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "agents/asset-import.ts",
+   "title": "`agents/asset-import.ts` is long: it has 2298 lines, more than 1500",
+   "at": "agents/asset-import.ts:1",
+   "notes": [],
    "body": [],
    "status": "new"
   },
@@ -161,6 +629,60 @@
    "key": "MemoryCore/src/core/store/tcvdb/memory-store.ts",
    "title": "`MemoryCore/src/core/store/tcvdb/memory-store.ts` is long: it has 2065 lines, more than 1500",
    "at": "MemoryCore/src/core/store/tcvdb/memory-store.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "MemoryCore/src/gateway/server.ts",
+   "title": "`MemoryCore/src/gateway/server.ts` is long: it has 2404 lines, more than 1500",
+   "at": "MemoryCore/src/gateway/server.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "MemoryCore/src/gateway/v2-router.ts",
+   "title": "`MemoryCore/src/gateway/v2-router.ts` is long: it has 1616 lines, more than 1500",
+   "at": "MemoryCore/src/gateway/v2-router.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "MemoryCore/src/metadata/service/metadata-service.ts",
+   "title": "`MemoryCore/src/metadata/service/metadata-service.ts` is long: it has 2039 lines, more than 1500",
+   "at": "MemoryCore/src/metadata/service/metadata-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "MemoryCore/src/metadata/store/mongodb-adapter.ts",
+   "title": "`MemoryCore/src/metadata/store/mongodb-adapter.ts` is long: it has 1741 lines, more than 1500",
+   "at": "MemoryCore/src/metadata/store/mongodb-adapter.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "MemoryCore/src/metadata/store/sqlite-adapter.ts",
+   "title": "`MemoryCore/src/metadata/store/sqlite-adapter.ts` is long: it has 2203 lines, more than 1500",
+   "at": "MemoryCore/src/metadata/store/sqlite-adapter.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "MemoryCore/src/offload/index.ts",
+   "title": "`MemoryCore/src/offload/index.ts` is long: it has 1824 lines, more than 1500",
+   "at": "MemoryCore/src/offload/index.ts:1",
    "notes": [],
    "body": [],
    "status": "new"
@@ -212,16 +734,55 @@
   },
   {
    "rule": "module-cycle",
-   "key": "MemoryCore/src/core/profile <-> MemoryCore/src/core/scene <-> MemoryCore/src/core/storage",
-   "title": "3 modules import each other; 3 imports go against the layers",
-   "at": "MemoryCore/src/core/profile/profile-sync.ts",
+   "key": "MemoryCore/src/core/conversation <-> MemoryCore/src/core/memory-generation-log <-> MemoryCore/src/core/persona <-> MemoryCore/src/core/profile <-> MemoryCore/src/core/record <-> MemoryCore/src/core/report <-> MemoryCore/src/core/scene <-> MemoryCore/src/core/storage <-> MemoryCore/src/core/store <-> MemoryCore/src/core/tools <-> MemoryCore/src/utils",
+   "title": "11 modules import each other; 15 imports go against the layers",
+   "at": "MemoryCore/src/core/scene/scene-derive.ts",
    "notes": [
-    "upward import: MemoryCore/src/core/profile/profile-sync.ts -> MemoryCore/src/core/storage/types.ts",
-    "upward import: MemoryCore/src/core/scene/scene-index.ts -> MemoryCore/src/core/storage/types.ts",
-    "upward import: MemoryCore/src/core/scene/scene-derive.ts -> MemoryCore/src/core/profile/profile-scope.ts"
+    "upward import: MemoryCore/src/core/scene/scene-derive.ts -> MemoryCore/src/core/profile/profile-scope.ts",
+    "upward import: MemoryCore/src/core/storage/profile-row-backend.ts -> MemoryCore/src/core/profile/profile-scope.ts",
+    "upward import: MemoryCore/src/core/store/factory.ts -> MemoryCore/src/utils/env-config.ts",
+    "upward import: MemoryCore/src/utils/pipeline-factory.ts -> MemoryCore/src/core/conversation/l0-recorder.ts",
+    "upward import: MemoryCore/src/core/storage/profile-row-backend.ts -> MemoryCore/src/core/scene/scene-derive.ts",
+    "upward import: MemoryCore/src/core/storage/profile-row-backend.ts -> MemoryCore/src/core/scene/scene-navigation.ts",
+    "upward import: MemoryCore/src/utils/pipeline-factory.ts -> MemoryCore/src/core/record/l1-extractor.ts",
+    "upward import: MemoryCore/src/utils/pipeline-factory.ts -> MemoryCore/src/core/record/l1-writer.ts",
+    "upward import: MemoryCore/src/core/scene/scene-extractor.ts -> MemoryCore/src/utils/clean-context-runner.ts",
+    "upward import: MemoryCore/src/core/scene/scene-extractor.ts -> MemoryCore/src/utils/checkpoint.ts",
+    "upward import: MemoryCore/src/core/scene/scene-extractor.ts -> MemoryCore/src/utils/backup.ts",
+    "upward import: MemoryCore/src/utils/pipeline-factory.ts -> MemoryCore/src/core/persona/persona-trigger.ts"
    ],
    "body": [
-    "layers, lowest first: MemoryCore/src/core/scene ◀ MemoryCore/src/core/profile ◀ MemoryCore/src/core/storage"
+    "layers, lowest first: MemoryCore/src/core/storage ◀ MemoryCore/src/core/memory-generation-log ◀ MemoryCore/src/core/report ◀ MemoryCore/src/core/store ◀ MemoryCore/src/core/tools ◀ MemoryCore/src/core/scene ◀ MemoryCore/src/core/profile ◀ MemoryCore/src/utils ◀ MemoryCore/src/core/conversation ◀ MemoryCore/src/core/persona ◀ MemoryCore/src/core/record"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "MemoryCore/src/core/skill <-> MemoryCore/src/core/store/sqlite",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "MemoryCore/src/core/skill/index.ts",
+   "notes": [
+    "upward import: MemoryCore/src/core/skill/index.ts -> MemoryCore/src/core/store/sqlite/skill-store.ts"
+   ],
+   "body": [
+    "layers, lowest first: MemoryCore/src/core/skill ◀ MemoryCore/src/core/store/sqlite"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "MemoryCore/src/gateway <-> MemoryCore/src/metadata/router <-> MemoryCore/src/offload_server",
+   "title": "3 modules import each other; 5 imports go against the layers",
+   "at": "MemoryCore/src/gateway/server.ts",
+   "notes": [
+    "upward import: MemoryCore/src/gateway/server.ts -> MemoryCore/src/offload_server/router.ts",
+    "upward import: MemoryCore/src/gateway/server.ts -> MemoryCore/src/offload_server/opik-tracer.ts",
+    "upward import: MemoryCore/src/gateway/server.ts -> MemoryCore/src/metadata/router/v3-meta-router.ts",
+    "upward import: MemoryCore/src/gateway/server.ts -> MemoryCore/src/metadata/router/v3-task-source-router.ts",
+    "upward import: MemoryCore/src/gateway/server.ts -> MemoryCore/src/metadata/router/internal-meta-router.ts"
+   ],
+   "body": [
+    "layers, lowest first: MemoryCore/src/gateway ◀ MemoryCore/src/metadata/router ◀ MemoryCore/src/offload_server"
    ],
    "status": "new"
   },
@@ -271,17 +832,16 @@
    "status": "new"
   },
   {
-   "rule": "shallow-module",
-   "key": "MemoryProxy/src/pipeline/runners/workbuddy.ts",
-   "title": "`MemoryProxy/src/pipeline/runners/workbuddy.ts` has 3 functions that only pass their arguments on",
-   "at": "MemoryProxy/src/pipeline/runners/workbuddy.ts:211",
+   "rule": "tangle",
+   "key": "MemoryCore/src/metadata/service/metadata-service.ts#MetadataService ~ MemoryCore/src/metadata/service/user-session-default-service.ts#UserSessionDefaultService",
+   "title": "`UserSessionDefaultService` and `MetadataService` know each other",
+   "at": "MemoryCore/src/metadata/service/user-session-default-service.ts:49",
    "notes": [
-    "MemoryProxy/src/pipeline/runners/workbuddy.ts:211: extractWorkbuddySessionId ━▶ extractSessionId (MemoryProxy/src/session/session-key.ts)",
-    "MemoryProxy/src/pipeline/runners/workbuddy.ts:340: createWorkbuddyTdaiClient ━▶ buildTdaiClientForRequest (MemoryProxy/src/tdai/client.ts)",
-    "MemoryProxy/src/pipeline/runners/workbuddy.ts:436: buildWorkbuddyLangfuseInput ━▶ buildSafeTraceRequestBody (MemoryProxy/src/requestLog.ts)"
+    "MemoryCore/src/metadata/service/user-session-default-service.ts:49: UserSessionDefaultService uses MetadataService",
+    "MemoryCore/src/metadata/service/metadata-service.ts:327: MetadataService uses UserSessionDefaultService"
    ],
    "body": [
-    "each one adds a name to learn and hides nothing"
+    "UserSessionDefaultService (MemoryCore/src/metadata/service/user-session-default-service.ts) ◀━━▶ MetadataService (MemoryCore/src/metadata/service/metadata-service.ts)"
    ],
    "status": "new"
   },

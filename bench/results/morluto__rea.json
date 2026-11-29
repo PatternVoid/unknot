@@ -5,10 +5,11 @@
  "created": "2026-04-14",
  "pushed": "2026-11-26",
  "desc": "Reverse engineer anything with agents, from app behavior down to native binaries.",
- "measuredAt": "2026-11-28T12:30:59.784Z",
+ "measuredAt": "2026-11-29T12:51:33.601Z",
  "commit": "e8b257866eb3fb4b14706cd994501df4f19f4ee7",
- "seconds": 15,
- "files": 3380,
+ "seconds": 14.7,
+ "files": 3293,
+ "unresolved": 0,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -443,7 +444,7 @@
   {
    "rule": "long-file",
    "key": "src/browser/WebSourceMapFetcher.ts",
-   "title": "`src/browser/WebSourceMapFetcher.ts` is long: it has 1762 lines, more than 1500",
+   "title": "`src/browser/WebSourceMapFetcher.ts` is long: it has 1757 lines, more than 1500",
    "at": "src/browser/WebSourceMapFetcher.ts:1",
    "notes": [],
    "body": [],
@@ -640,19 +641,6 @@
   },
   {
    "rule": "module-cycle",
-   "key": "src/artifacts/apple <-> src/native",
-   "title": "2 modules import each other; 1 import goes against the layers",
-   "at": "src/artifacts/apple/MachoSectionCarrier.fixture.ts",
-   "notes": [
-    "upward import: src/artifacts/apple/MachoSectionCarrier.fixture.ts -> src/native/BinaryInteger.fixture.ts"
-   ],
-   "body": [
-    "layers, lowest first: src/artifacts/apple ◀ src/native"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "module-cycle",
    "key": "src/domain/analysisView <-> src/domain/android <-> src/domain/apiContract <-> src/domain/javascript <-> src/domain/managed",
    "title": "5 modules import each other; 6 imports go against the layers",
    "at": "src/domain/android/androidJniQuery.ts",
@@ -744,7 +732,7 @@
   {
    "rule": "wide-directory",
    "key": "src/application",
-   "title": "`src/application/` is wide: it holds 206 files and directories, more than 40",
+   "title": "`src/application/` is wide: it holds 202 files and directories, more than 40",
    "at": "src/application/AnalysisContextQueries.ts",
    "notes": [],
    "body": [],
@@ -753,7 +741,7 @@
   {
    "rule": "wide-directory",
    "key": "src/application/desktop",
-   "title": "`src/application/desktop/` is wide: it holds 43 files and directories, more than 40",
+   "title": "`src/application/desktop/` is wide: it holds 42 files and directories, more than 40",
    "at": "src/application/desktop/DesktopApplicationCapture.ts",
    "notes": [],
    "body": [],
@@ -816,7 +804,7 @@
   {
    "rule": "wide-directory",
    "key": "src/contracts",
-   "title": "`src/contracts/` is wide: it holds 112 files and directories, more than 40",
+   "title": "`src/contracts/` is wide: it holds 110 files and directories, more than 40",
    "at": "src/contracts/advertisedDialect.ts",
    "notes": [],
    "body": [],
@@ -825,7 +813,7 @@
   {
    "rule": "wide-directory",
    "key": "src/domain",
-   "title": "`src/domain/` is wide: it holds 380 files and directories, more than 40",
+   "title": "`src/domain/` is wide: it holds 371 files and directories, more than 40",
    "at": "src/domain/agentBudgetOperations.ts",
    "notes": [],
    "body": [],
@@ -861,8 +849,8 @@
   {
    "rule": "wide-directory",
    "key": "src/domain/desktop",
-   "title": "`src/domain/desktop/` is wide: it holds 100 files and directories, more than 40",
-   "at": "src/domain/desktop/appBuild.fixture.ts",
+   "title": "`src/domain/desktop/` is wide: it holds 92 files and directories, more than 40",
+   "at": "src/domain/desktop/appBuild.ts",
    "notes": [],
    "body": [],
    "status": "new"
@@ -870,8 +858,8 @@
   {
    "rule": "wide-directory",
    "key": "src/domain/javascript",
-   "title": "`src/domain/javascript/` is wide: it holds 189 files and directories, more than 40",
-   "at": "src/domain/javascript/electronActiveObservation.fixture.ts",
+   "title": "`src/domain/javascript/` is wide: it holds 184 files and directories, more than 40",
+   "at": "src/domain/javascript/electronActiveObservation.ts",
    "notes": [],
    "body": [],
    "status": "new"
@@ -879,7 +867,7 @@
   {
    "rule": "wide-directory",
    "key": "src/domain/native",
-   "title": "`src/domain/native/` is wide: it holds 99 files and directories, more than 40",
+   "title": "`src/domain/native/` is wide: it holds 98 files and directories, more than 40",
    "at": "src/domain/native/addressCoordinate.ts",
    "notes": [],
    "body": [],
@@ -888,7 +876,7 @@
   {
    "rule": "wide-directory",
    "key": "src/ghidra",
-   "title": "`src/ghidra/` is wide: it holds 74 files and directories, more than 40",
+   "title": "`src/ghidra/` is wide: it holds 70 files and directories, more than 40",
    "at": "src/ghidra/GhidraAddressNameValues.ts",
    "notes": [],
    "body": [],
@@ -897,7 +885,7 @@
   {
    "rule": "wide-directory",
    "key": "src/native",
-   "title": "`src/native/` is wide: it holds 51 files and directories, more than 40",
+   "title": "`src/native/` is wide: it holds 45 files and directories, more than 40",
    "at": "src/native/AppleDispatchCoverage.ts",
    "notes": [],
    "body": [],
@@ -915,7 +903,7 @@
   {
    "rule": "wide-directory",
    "key": "src/process",
-   "title": "`src/process/` is wide: it holds 78 files and directories, more than 40",
+   "title": "`src/process/` is wide: it holds 76 files and directories, more than 40",
    "at": "src/process/AbortablePromise.ts",
    "notes": [],
    "body": [],

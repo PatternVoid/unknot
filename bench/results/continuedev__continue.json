@@ -5,10 +5,11 @@
  "created": "2023-05-24",
  "pushed": "2026-11-25",
  "desc": "open-source coding agent",
- "measuredAt": "2026-11-28T12:40:52.826Z",
+ "measuredAt": "2026-11-29T13:01:22.788Z",
  "commit": "5522c6f44ca0ac3528b37244818fbfa39b5af470",
- "seconds": 4.3,
- "files": 1239,
+ "seconds": 5.6,
+ "files": 1257,
+ "unresolved": 5,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -90,54 +91,6 @@
    "notes": [
     "manual-testing-sandbox/next-edit/next-edit-7-4-sol.ts:5: a copy of EventType",
     "manual-testing-sandbox/next-edit/next-edit-7-4.ts:4: a copy of EventType"
-   ],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "duplicate-type",
-   "key": "manual-testing-sandbox/next-edit/next-edit-8-4-sol.ts#LogLevel <-> manual-testing-sandbox/next-edit/next-edit-8-4.ts#LogLevel",
-   "title": "`LogLevel` is declared 2 times with the same 4 members",
-   "at": "manual-testing-sandbox/next-edit/next-edit-8-4-sol.ts:6",
-   "notes": [
-    "manual-testing-sandbox/next-edit/next-edit-8-4-sol.ts:6: a copy of LogLevel",
-    "manual-testing-sandbox/next-edit/next-edit-8-4.ts:5: a copy of LogLevel"
-   ],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "duplicate-type",
-   "key": "manual-testing-sandbox/next-edit/next-edit-8-4-sol.ts#UserStatus <-> manual-testing-sandbox/next-edit/next-edit-8-4.ts#UserStatus",
-   "title": "`UserStatus` is declared 2 times with the same 4 members",
-   "at": "manual-testing-sandbox/next-edit/next-edit-8-4-sol.ts:5",
-   "notes": [
-    "manual-testing-sandbox/next-edit/next-edit-8-4-sol.ts:5: a copy of UserStatus",
-    "manual-testing-sandbox/next-edit/next-edit-8-4.ts:4: a copy of UserStatus"
-   ],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "duplicate-type",
-   "key": "manual-testing-sandbox/next-edit/next-edit-9-5-sol.ts#ProductStatus <-> manual-testing-sandbox/next-edit/next-edit-9-5.ts#ProductStatus",
-   "title": "`ProductStatus` is declared 2 times with the same 5 members",
-   "at": "manual-testing-sandbox/next-edit/next-edit-9-5-sol.ts:5",
-   "notes": [
-    "manual-testing-sandbox/next-edit/next-edit-9-5-sol.ts:5: a copy of ProductStatus",
-    "manual-testing-sandbox/next-edit/next-edit-9-5.ts:4: a copy of ProductStatus"
-   ],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "duplicate-type",
-   "key": "manual-testing-sandbox/next-edit/next-edit-9-5-sol.ts#UserRole <-> manual-testing-sandbox/next-edit/next-edit-9-5.ts#UserRole",
-   "title": "`UserRole` is declared 2 times with the same 4 members",
-   "at": "manual-testing-sandbox/next-edit/next-edit-9-5-sol.ts:11",
-   "notes": [
-    "manual-testing-sandbox/next-edit/next-edit-9-5-sol.ts:11: a copy of UserRole",
-    "manual-testing-sandbox/next-edit/next-edit-9-5.ts:10: a copy of UserRole"
    ],
    "body": [],
    "status": "new"
@@ -258,6 +211,19 @@
   },
   {
    "rule": "import-cycle",
+   "key": "core/indexing/docs/DocsService.ts <-> core/indexing/docs/migrations.ts",
+   "title": "2 files import each other",
+   "at": "core/indexing/docs/DocsService.ts",
+   "notes": [
+    "core/indexing/docs/DocsService.ts imports core/indexing/docs/migrations.ts",
+    "core/indexing/docs/migrations.ts imports core/indexing/docs/DocsService.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
    "key": "core/nextEdit/NextEditPrefetchQueue.ts <-> core/nextEdit/NextEditProvider.ts <-> core/nextEdit/NextEditProviderFactory.ts <-> core/nextEdit/providers/BaseNextEditProvider.ts <-> core/nextEdit/providers/InstinctNextEditProvider.ts <-> core/nextEdit/providers/MercuryCoderNextEditProvider.ts",
    "title": "6 files import each other",
    "at": "core/nextEdit/NextEditPrefetchQueue.ts",
@@ -272,6 +238,34 @@
   },
   {
    "rule": "import-cycle",
+   "key": "extensions/cli/src/commands/serve.ts <-> extensions/cli/src/index.ts",
+   "title": "2 files import each other",
+   "at": "extensions/cli/src/commands/serve.ts",
+   "notes": [
+    "extensions/cli/src/commands/serve.ts imports extensions/cli/src/index.ts",
+    "extensions/cli/src/index.ts imports extensions/cli/src/commands/serve.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "extensions/cli/src/compaction.ts <-> extensions/cli/src/stream/streamChatResponse.autoCompaction.ts <-> extensions/cli/src/stream/streamChatResponse.compactionHelpers.ts <-> extensions/cli/src/stream/streamChatResponse.ts",
+   "title": "4 files import each other",
+   "at": "extensions/cli/src/compaction.ts",
+   "notes": [
+    "extensions/cli/src/compaction.ts imports extensions/cli/src/stream/streamChatResponse.ts",
+    "extensions/cli/src/stream/streamChatResponse.ts imports extensions/cli/src/compaction.ts"
+   ],
+   "body": [
+    "in the cycle: extensions/cli/src/compaction.ts, extensions/cli/src/stream/streamChatResponse.autoCompaction.ts, extensions/cli/src/stream/streamChatResponse.compactionHelpers.ts, extensions/cli/src/stream/streamChatResponse.ts"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
    "key": "extensions/vscode/src/activation/JumpManager.ts <-> extensions/vscode/src/activation/NextEditWindowManager.ts <-> extensions/vscode/src/activation/SelectionChangeManager.ts",
    "title": "3 files import each other",
    "at": "extensions/vscode/src/activation/JumpManager.ts",
@@ -282,6 +276,20 @@
    "body": [
     "in the cycle: extensions/vscode/src/activation/JumpManager.ts, extensions/vscode/src/activation/NextEditWindowManager.ts, extensions/vscode/src/activation/SelectionChangeManager.ts"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "gui/src/components/mainInput/TipTapEditor/TipTapEditor.tsx <-> gui/src/components/mainInput/TipTapEditor/utils/editorConfig.ts <-> gui/src/components/mainInput/TipTapEditor/utils/getSuggestion.ts",
+   "title": "3 files import each other",
+   "at": "gui/src/components/mainInput/TipTapEditor/TipTapEditor.tsx",
+   "notes": [
+    "gui/src/components/mainInput/TipTapEditor/TipTapEditor.tsx imports gui/src/components/mainInput/TipTapEditor/utils/editorConfig.ts",
+    "gui/src/components/mainInput/TipTapEditor/utils/editorConfig.ts imports gui/src/components/mainInput/TipTapEditor/utils/getSuggestion.ts",
+    "gui/src/components/mainInput/TipTapEditor/utils/getSuggestion.ts imports gui/src/components/mainInput/TipTapEditor/TipTapEditor.tsx"
+   ],
+   "body": [],
+   "part": "module-cycle",
    "status": "new"
   },
   {
@@ -313,6 +321,21 @@
    "body": [
     "in the cycle: gui/src/pages/config/features/indexing/IndexingProgress.tsx, gui/src/pages/config/features/indexing/IndexingProgressBar.tsx, gui/src/pages/config/features/indexing/IndexingProgressIndicator.tsx"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "gui/src/redux/thunks/callToolById.ts <-> gui/src/redux/thunks/streamNormalInput.ts <-> gui/src/redux/thunks/streamResponseAfterToolCall.ts",
+   "title": "3 files import each other",
+   "at": "gui/src/redux/thunks/streamNormalInput.ts",
+   "notes": [
+    "gui/src/redux/thunks/streamNormalInput.ts imports gui/src/redux/thunks/streamResponseAfterToolCall.ts",
+    "gui/src/redux/thunks/streamResponseAfterToolCall.ts imports gui/src/redux/thunks/streamNormalInput.ts"
+   ],
+   "body": [
+    "in the cycle: gui/src/redux/thunks/callToolById.ts, gui/src/redux/thunks/streamNormalInput.ts, gui/src/redux/thunks/streamResponseAfterToolCall.ts"
+   ],
+   "part": "module-cycle",
    "status": "new"
   },
   {
@@ -365,9 +388,9 @@
     "upward import: extensions/cli/src/util/exit.ts -> extensions/cli/src/telemetry/telemetryService.ts",
     "upward import: extensions/cli/src/services/ToolPermissionService.ts -> extensions/cli/src/tools/builtInToolNames.ts",
     "upward import: extensions/cli/src/services/index.ts -> extensions/cli/src/tools/toolsConfig.ts",
+    "upward import: extensions/cli/src/services/ToolPermissionService.ts -> extensions/cli/src/permissions/defaultPolicies.ts",
     "upward import: extensions/cli/src/services/ToolPermissionService.ts -> extensions/cli/src/permissions/permissionsYamlLoader.ts",
-    "upward import: extensions/cli/src/services/ToolPermissionService.ts -> extensions/cli/src/permissions/precedenceResolver.ts",
-    "upward import: extensions/cli/src/services/ToolPermissionService.ts -> extensions/cli/src/permissions/defaultPolicies.ts"
+    "upward import: extensions/cli/src/services/ToolPermissionService.ts -> extensions/cli/src/permissions/precedenceResolver.ts"
    ],
    "body": [
     "layers, lowest first: extensions/cli/src/util ◀ extensions/cli/src/auth ◀ extensions/cli/src/telemetry ◀ extensions/cli/src/services ◀ extensions/cli/src/hooks ◀ extensions/cli/src/subagent ◀ extensions/cli/src/tools ◀ extensions/cli/src/permissions ◀ extensions/cli/src/stream"
@@ -378,10 +401,10 @@
    "rule": "module-cycle",
    "key": "extensions/cli/src/commands <-> extensions/cli/src/ui",
    "title": "2 modules import each other; 2 imports go against the layers",
-   "at": "extensions/cli/src/commands/chat.ts",
+   "at": "extensions/cli/src/commands/ls.ts",
    "notes": [
-    "upward import: extensions/cli/src/commands/chat.ts -> extensions/cli/src/ui/index.ts",
-    "upward import: extensions/cli/src/commands/ls.ts -> extensions/cli/src/ui/SessionSelector.tsx"
+    "upward import: extensions/cli/src/commands/ls.ts -> extensions/cli/src/ui/SessionSelector.tsx",
+    "upward import: extensions/cli/src/commands/chat.ts -> extensions/cli/src/ui/index.ts"
    ],
    "body": [
     "layers, lowest first: extensions/cli/src/commands ◀ extensions/cli/src/ui"
@@ -427,10 +450,10 @@
     "upward import: gui/src/components/StyledMarkdownPreview/StepContainerPreToolbar/index.tsx -> gui/src/redux/selectors/selectToolCalls.ts",
     "upward import: gui/src/components/dialogs/AddDocsDialog.tsx -> gui/src/pages/config/sections/docs/DocsIndexingPeeks.tsx",
     "upward import: gui/src/components/gui/CopyIconButton.tsx -> gui/src/hooks/useCopy.tsx",
-    "upward import: gui/src/components/modelSelection/ModelCard.tsx -> gui/src/pages/AddNewModel/configs/providers.ts",
     "upward import: gui/src/components/modelSelection/ModelSelect.tsx -> gui/src/forms/AddModelForm.tsx",
-    "upward import: gui/src/context/SubmenuContextProviders.tsx -> gui/src/redux/selectors/index.ts",
+    "upward import: gui/src/components/modelSelection/ModelCard.tsx -> gui/src/pages/AddNewModel/configs/providers.ts",
     "upward import: gui/src/context/VscTheme.tsx -> gui/src/styles/utils.ts",
+    "upward import: gui/src/context/SubmenuContextProviders.tsx -> gui/src/redux/selectors/index.ts",
     "upward import: gui/src/hooks/ParallelListeners.tsx -> gui/src/styles/theme.ts",
     "upward import: gui/src/pages/gui/ToolCallDiv/FindAndReplace.tsx -> gui/src/redux/selectors/selectToolCalls.ts",
     "upward import: gui/src/redux/slices/uiSlice.ts -> gui/src/components/OnboardingCard/index.ts",
@@ -458,13 +481,13 @@
   },
   {
    "rule": "shallow-module",
-   "key": "extensions/cli/src/services/index.ts",
-   "title": "`extensions/cli/src/services/index.ts` has 3 functions that only pass their arguments on",
-   "at": "extensions/cli/src/services/index.ts:327",
+   "key": "extensions/vscode/src/extension/VsCodeExtension.ts",
+   "title": "`extensions/vscode/src/extension/VsCodeExtension.ts` has 3 functions that only pass their arguments on",
+   "at": "extensions/vscode/src/extension/VsCodeExtension.ts:638",
    "notes": [
-    "extensions/cli/src/services/index.ts:327: getService ━▶ serviceContainer.get (extensions/cli/src/services/ServiceContainer.ts)",
-    "extensions/cli/src/services/index.ts:334: getServiceSync ━▶ serviceContainer.getSync (extensions/cli/src/services/ServiceContainer.ts)",
-    "extensions/cli/src/services/index.ts:341: reloadService ━▶ serviceContainer.reload (extensions/cli/src/services/ServiceContainer.ts)"
+    "extensions/vscode/src/extension/VsCodeExtension.ts:638: VsCodeExtension.registerCustomContextProvider ━▶ this.configHandler.registerCustomContextProvider (core/config/ConfigHandler.ts)",
+    "extensions/vscode/src/extension/VsCodeExtension.ts:642: VsCodeExtension.activateNextEdit ━▶ this.completionProvider.activateNextEdit (extensions/vscode/src/autocomplete/completionProvider.ts)",
+    "extensions/vscode/src/extension/VsCodeExtension.ts:646: VsCodeExtension.deactivateNextEdit ━▶ this.completionProvider.deactivateNextEdit (extensions/vscode/src/autocomplete/completionProvider.ts)"
    ],
    "body": [
     "each one adds a name to learn and hides nothing"

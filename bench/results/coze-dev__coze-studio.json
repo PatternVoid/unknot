@@ -5,10 +5,11 @@
  "created": "2025-06-26",
  "pushed": "2026-07-29",
  "desc": "An AI agent development platform with all-in-one visual tools, simplifying agent creation, debugging, and deployment like never before. Coze",
- "measuredAt": "2026-11-28T12:46:12.186Z",
+ "measuredAt": "2026-11-29T13:07:30.285Z",
  "commit": "fefb05ff27be1da939612fbf9faf5db62583b8ae",
- "seconds": 67.8,
- "files": 7509,
+ "seconds": 198.1,
+ "files": 7522,
+ "unresolved": 11,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -567,6 +568,21 @@
   },
   {
    "rule": "field-leak",
+   "key": "frontend/packages/project-ide/view/src/shell/application-shell.ts#ApplicationShell.bottomSplitLayout",
+   "title": "`ApplicationShell.bottomSplitLayout` is changed outside `ApplicationShell`: 1 file in 1 module",
+   "at": "frontend/packages/project-ide/view/src/shell/application-shell.ts:104",
+   "notes": [
+    "frontend/packages/project-ide/framework/src/utils/custom-layout.ts:34"
+   ],
+   "body": [
+    "ApplicationShell.bottomSplitLayout ◀━ frontend/packages/project-ide/framework/src/utils",
+    "also changed outside: closeWidgetUriStack",
+    "kept: disableFullScreen, leftPanelHandler, mainPanel, bottomPanel, leftRightSplitLayout, statusBar, rightToolbar, activityBar, topPanel, primarySidebar, secondarySidebar, activityBarWidget, statusBarWidget"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
    "key": "frontend/packages/project-ide/view/src/shell/application-shell.ts#ApplicationShell.closeWidgetUriStack",
    "title": "`ApplicationShell.closeWidgetUriStack` is changed outside `ApplicationShell`: 1 file in 1 module",
    "at": "frontend/packages/project-ide/view/src/shell/application-shell.ts:124",
@@ -575,7 +591,8 @@
    ],
    "body": [
     "ApplicationShell.closeWidgetUriStack ◀━ frontend/packages/project-ide/view/src/contributions",
-    "kept: disableFullScreen, leftPanelHandler, mainPanel, bottomPanel, bottomSplitLayout, leftRightSplitLayout, statusBar, rightToolbar, activityBar, topPanel, primarySidebar, secondarySidebar, activityBarWidget, statusBarWidget"
+    "also changed outside: bottomSplitLayout",
+    "kept: disableFullScreen, leftPanelHandler, mainPanel, bottomPanel, leftRightSplitLayout, statusBar, rightToolbar, activityBar, topPanel, primarySidebar, secondarySidebar, activityBarWidget, statusBarWidget"
    ],
    "status": "new"
   },
@@ -603,7 +620,7 @@
    ],
    "body": [
     "TabBarToolbar.tabBar ◀━ frontend/packages/project-ide/view/src/widget/tab-bar",
-    "kept: shell, shortcutsService, hoverService, commandRegistry, widgetManager, currentURI"
+    "kept: currentURI"
    ],
    "status": "new"
   },
@@ -618,6 +635,30 @@
    "body": [
     "AutosaveObserver.lock ◀━ frontend/packages/studio/autosave/src/core",
     "kept: debouncedSaveFunc, nextState, prevState, config"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "frontend/packages/common/chat-area/chat-uikit/src/components/chat/chat-input/components/clear-context-button/index.tsx <-> frontend/packages/common/chat-area/chat-uikit/src/components/chat/chat-input/components/clear-history-button/index.tsx <-> frontend/packages/common/chat-area/chat-uikit/src/components/chat/chat-input/index.tsx <-> frontend/packages/common/chat-area/chat-uikit/src/components/chat/index.ts <-> frontend/packages/common/chat-area/chat-uikit/src/components/common/content-box/index.tsx <-> frontend/packages/common/chat-area/chat-uikit/src/components/common/index.ts <-> frontend/packages/common/chat-area/chat-uikit/src/components/common/message-box/index.tsx <-> frontend/packages/common/chat-area/chat-uikit/src/components/contents/multimodal-content/index.tsx <-> frontend/packages/common/chat-area/chat-uikit/src/components/contents/multimodal-content/text-item-list.tsx <-> frontend/packages/common/chat-area/chat-uikit/src/components/contents/plain-text-content/index.tsx",
+   "title": "10 files import each other",
+   "at": "frontend/packages/common/chat-area/chat-uikit/src/components/chat/chat-input/index.tsx",
+   "notes": [
+    "frontend/packages/common/chat-area/chat-uikit/src/components/chat/chat-input/index.tsx imports frontend/packages/common/chat-area/chat-uikit/src/components/common/index.ts",
+    "frontend/packages/common/chat-area/chat-uikit/src/components/common/index.ts imports frontend/packages/common/chat-area/chat-uikit/src/components/common/content-box/index.tsx",
+    "frontend/packages/common/chat-area/chat-uikit/src/components/common/content-box/index.tsx imports frontend/packages/common/chat-area/chat-uikit/src/components/contents/plain-text-content/index.tsx",
+    "frontend/packages/common/chat-area/chat-uikit/src/components/contents/plain-text-content/index.tsx imports frontend/packages/common/chat-area/chat-uikit/src/components/chat/index.ts",
+    "frontend/packages/common/chat-area/chat-uikit/src/components/chat/index.ts imports frontend/packages/common/chat-area/chat-uikit/src/components/chat/chat-input/index.tsx"
+   ],
+   "body": [
+    "in the cycle: frontend/packages/common/chat-area/chat-uikit/src/components/chat/chat-input/components/clear-context-button/index.tsx, frontend/packages/common/chat-area/chat-uikit/src/components/chat/chat-input/components/clear-history-button/index.tsx, frontend/packages/common/chat-area/chat-uikit/src/components/chat/chat-input/index.tsx, frontend/packages/common/chat-area/chat-uikit/src/components/chat/index.ts, frontend/packages/common/chat-area/chat-uikit/src/components/common/content-box/index.tsx, frontend/packages/common/chat-area/chat-uikit/src/components/common/index.ts, frontend/packages/common/chat-area/chat-uikit/src/components/common/message-box/index.tsx, and 3 more",
+    "closes only through a barrel, the cheap fix:",
+    "  frontend/packages/common/chat-area/chat-uikit/src/components/chat/chat-input/components/clear-context-button/index.tsx imports frontend/packages/common/chat-area/chat-uikit/src/components/common/index.ts: import frontend/packages/common/chat-area/chat-uikit/src/components/common/button/index.tsx directly",
+    "  frontend/packages/common/chat-area/chat-uikit/src/components/chat/chat-input/components/clear-history-button/index.tsx imports frontend/packages/common/chat-area/chat-uikit/src/components/common/index.ts: import frontend/packages/common/chat-area/chat-uikit/src/components/common/button/index.tsx directly",
+    "  frontend/packages/common/chat-area/chat-uikit/src/components/chat/chat-input/index.tsx imports frontend/packages/common/chat-area/chat-uikit/src/components/common/index.ts: import frontend/packages/common/chat-area/chat-uikit/src/components/common/tooltips/index.tsx directly",
+    "  frontend/packages/common/chat-area/chat-uikit/src/components/contents/plain-text-content/index.tsx imports frontend/packages/common/chat-area/chat-uikit/src/components/chat/index.ts: import frontend/packages/common/chat-area/chat-uikit/src/components/chat/thinking-placeholder/index.tsx directly",
+    "  frontend/packages/common/chat-area/chat-uikit/src/components/contents/multimodal-content/index.tsx also loads ./index.less for side effects: keep those imports where they still run first",
+    "  frontend/packages/common/chat-area/chat-uikit/src/components/contents/plain-text-content/index.tsx also loads ./index.less for side effects: keep those imports where they still run first"
    ],
    "status": "new"
   },
@@ -681,6 +722,20 @@
   },
   {
    "rule": "import-cycle",
+   "key": "frontend/packages/workflow/playground/src/components/node-render/node-render-new/fields/database-condition/database-condition.tsx <-> frontend/packages/workflow/playground/src/components/node-render/node-render-new/fields/database-condition/index.ts <-> frontend/packages/workflow/playground/src/components/node-render/node-render-new/fields/index.ts",
+   "title": "3 files import each other",
+   "at": "frontend/packages/workflow/playground/src/components/node-render/node-render-new/fields/database-condition/database-condition.tsx",
+   "notes": [
+    "frontend/packages/workflow/playground/src/components/node-render/node-render-new/fields/database-condition/database-condition.tsx imports frontend/packages/workflow/playground/src/components/node-render/node-render-new/fields/index.ts",
+    "frontend/packages/workflow/playground/src/components/node-render/node-render-new/fields/index.ts imports frontend/packages/workflow/playground/src/components/node-render/node-render-new/fields/database-condition/index.ts",
+    "frontend/packages/workflow/playground/src/components/node-render/node-render-new/fields/database-condition/index.ts imports frontend/packages/workflow/playground/src/components/node-render/node-render-new/fields/database-condition/database-condition.tsx"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
    "key": "frontend/packages/workflow/playground/src/components/template-panel/index.tsx <-> frontend/packages/workflow/playground/src/components/template-panel/template-preview-inner.tsx <-> frontend/packages/workflow/playground/src/components/template-panel/template-preview.tsx <-> frontend/packages/workflow/playground/src/components/workflow-container/index.tsx <-> frontend/packages/workflow/playground/src/components/workflow-header/components/index.ts <-> frontend/packages/workflow/playground/src/components/workflow-header/components/reference-button/index.tsx <-> frontend/packages/workflow/playground/src/components/workflow-header/components/reference-modal/index.tsx <-> frontend/packages/workflow/playground/src/components/workflow-header/components/reference-modal/link-node.tsx <-> frontend/packages/workflow/playground/src/components/workflow-header/index.tsx <-> frontend/packages/workflow/playground/src/index.tsx <-> frontend/packages/workflow/playground/src/use-workflow-playground.tsx <-> frontend/packages/workflow/playground/src/workflow-playground.tsx",
    "title": "12 files import each other",
    "at": "frontend/packages/workflow/playground/src/components/workflow-header/components/index.ts",
@@ -695,9 +750,51 @@
    "status": "new"
   },
   {
+   "rule": "import-cycle",
+   "key": "frontend/packages/workflow/playground/src/form/fields/checkbox-field.tsx <-> frontend/packages/workflow/playground/src/form/fields/index.ts <-> frontend/packages/workflow/playground/src/form/index.ts",
+   "title": "3 files import each other",
+   "at": "frontend/packages/workflow/playground/src/form/fields/checkbox-field.tsx",
+   "notes": [
+    "frontend/packages/workflow/playground/src/form/fields/checkbox-field.tsx imports frontend/packages/workflow/playground/src/form/index.ts",
+    "frontend/packages/workflow/playground/src/form/index.ts imports frontend/packages/workflow/playground/src/form/fields/index.ts",
+    "frontend/packages/workflow/playground/src/form/fields/index.ts imports frontend/packages/workflow/playground/src/form/fields/checkbox-field.tsx"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "frontend/packages/workflow/playground/src/hooks/index.ts <-> frontend/packages/workflow/playground/src/hooks/use-add-node-modal/index.tsx <-> frontend/packages/workflow/playground/src/hooks/use-add-node.ts",
+   "title": "3 files import each other",
+   "at": "frontend/packages/workflow/playground/src/hooks/index.ts",
+   "notes": [
+    "frontend/packages/workflow/playground/src/hooks/index.ts imports frontend/packages/workflow/playground/src/hooks/use-add-node.ts",
+    "frontend/packages/workflow/playground/src/hooks/use-add-node.ts imports frontend/packages/workflow/playground/src/hooks/index.ts"
+   ],
+   "body": [
+    "in the cycle: frontend/packages/workflow/playground/src/hooks/index.ts, frontend/packages/workflow/playground/src/hooks/use-add-node-modal/index.tsx, frontend/packages/workflow/playground/src/hooks/use-add-node.ts"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "frontend/packages/workflow/playground/src/node-registries/common/fields/index.ts <-> frontend/packages/workflow/playground/src/node-registries/common/fields/inputs-kv-field/index.tsx",
+   "title": "2 files import each other",
+   "at": "frontend/packages/workflow/playground/src/node-registries/common/fields/index.ts",
+   "notes": [
+    "frontend/packages/workflow/playground/src/node-registries/common/fields/index.ts imports frontend/packages/workflow/playground/src/node-registries/common/fields/inputs-kv-field/index.tsx",
+    "frontend/packages/workflow/playground/src/node-registries/common/fields/inputs-kv-field/index.tsx imports frontend/packages/workflow/playground/src/node-registries/common/fields/index.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
    "rule": "long-file",
    "key": "frontend/packages/arch/tea-interface/src/events.ts",
-   "title": "`frontend/packages/arch/tea-interface/src/events.ts` is long: it has 1925 lines, more than 1500",
+   "title": "`frontend/packages/arch/tea-interface/src/events.ts` is long: it has 1552 lines, more than 1500",
    "at": "frontend/packages/arch/tea-interface/src/events.ts:1",
    "notes": [],
    "body": [],
@@ -942,23 +1039,22 @@
   },
   {
    "rule": "module-cycle",
-   "key": "frontend/packages/studio/stores/bot-detail/src/save-manager/manual-save <-> frontend/packages/studio/stores/bot-detail/src/save-manager/utils <-> frontend/packages/studio/stores/bot-detail/src/store <-> frontend/packages/studio/stores/bot-detail/src/utils",
-   "title": "4 modules import each other; 10 imports go against the layers",
-   "at": "frontend/packages/studio/stores/bot-detail/src/save-manager/manual-save/multi-agent.ts",
+   "key": "frontend/packages/studio/stores/bot-detail/src/save-manager/manual-save <-> frontend/packages/studio/stores/bot-detail/src/save-manager/utils <-> frontend/packages/studio/stores/bot-detail/src/store <-> frontend/packages/studio/stores/bot-detail/src/store/bot-skill <-> frontend/packages/studio/stores/bot-detail/src/store/multi-agent <-> frontend/packages/studio/stores/bot-detail/src/store/page-runtime <-> frontend/packages/studio/stores/bot-detail/src/utils",
+   "title": "7 modules import each other; 9 imports go against the layers",
+   "at": "frontend/packages/studio/stores/bot-detail/src/utils/get-read-only.ts",
    "notes": [
-    "upward import: frontend/packages/studio/stores/bot-detail/src/save-manager/manual-save/multi-agent.ts -> frontend/packages/studio/stores/bot-detail/src/utils/storage.ts",
-    "upward import: frontend/packages/studio/stores/bot-detail/src/save-manager/utils/save-fetcher.ts -> frontend/packages/studio/stores/bot-detail/src/utils/storage.ts",
-    "upward import: frontend/packages/studio/stores/bot-detail/src/store/collaboration.ts -> frontend/packages/studio/stores/bot-detail/src/utils/setter-factory.ts",
-    "upward import: frontend/packages/studio/stores/bot-detail/src/store/query-collect.ts -> frontend/packages/studio/stores/bot-detail/src/utils/setter-factory.ts",
-    "upward import: frontend/packages/studio/stores/bot-detail/src/store/persona.ts -> frontend/packages/studio/stores/bot-detail/src/utils/setter-factory.ts",
-    "upward import: frontend/packages/studio/stores/bot-detail/src/store/model.ts -> frontend/packages/studio/stores/bot-detail/src/utils/setter-factory.ts",
-    "upward import: frontend/packages/studio/stores/bot-detail/src/store/audit-info.ts -> frontend/packages/studio/stores/bot-detail/src/utils/setter-factory.ts",
-    "upward import: frontend/packages/studio/stores/bot-detail/src/store/diff-task.ts -> frontend/packages/studio/stores/bot-detail/src/utils/setter-factory.ts",
-    "upward import: frontend/packages/studio/stores/bot-detail/src/store/bot-info.ts -> frontend/packages/studio/stores/bot-detail/src/utils/setter-factory.ts",
-    "upward import: frontend/packages/studio/stores/bot-detail/src/store/collaborate-quota.ts -> frontend/packages/studio/stores/bot-detail/src/utils/get-read-only.ts"
+    "upward import: frontend/packages/studio/stores/bot-detail/src/utils/get-read-only.ts -> frontend/packages/studio/stores/bot-detail/src/store/page-runtime/index.ts",
+    "upward import: frontend/packages/studio/stores/bot-detail/src/utils/handle-agent.ts -> frontend/packages/studio/stores/bot-detail/src/store/multi-agent/index.ts",
+    "upward import: frontend/packages/studio/stores/bot-detail/src/utils/handle-agent.ts -> frontend/packages/studio/stores/bot-detail/src/save-manager/manual-save/multi-agent.ts",
+    "upward import: frontend/packages/studio/stores/bot-detail/src/utils/generate-image.ts -> frontend/packages/studio/stores/bot-detail/src/store/bot-skill/index.ts",
+    "upward import: frontend/packages/studio/stores/bot-detail/src/utils/get-read-only.ts -> frontend/packages/studio/stores/bot-detail/src/store/collaboration.ts",
+    "upward import: frontend/packages/studio/stores/bot-detail/src/utils/handle-status.ts -> frontend/packages/studio/stores/bot-detail/src/store/collaboration.ts",
+    "upward import: frontend/packages/studio/stores/bot-detail/src/utils/storage.ts -> frontend/packages/studio/stores/bot-detail/src/store/collaboration.ts",
+    "upward import: frontend/packages/studio/stores/bot-detail/src/utils/handle-agent.ts -> frontend/packages/studio/stores/bot-detail/src/store/manually-switch-agent-store.ts",
+    "upward import: frontend/packages/studio/stores/bot-detail/src/utils/save.ts -> frontend/packages/studio/stores/bot-detail/src/store/persona.ts"
    ],
    "body": [
-    "layers, lowest first: frontend/packages/studio/stores/bot-detail/src/store ◀ frontend/packages/studio/stores/bot-detail/src/save-manager/utils ◀ frontend/packages/studio/stores/bot-detail/src/save-manager/manual-save ◀ frontend/packages/studio/stores/bot-detail/src/utils"
+    "layers, lowest first: frontend/packages/studio/stores/bot-detail/src/utils ◀ frontend/packages/studio/stores/bot-detail/src/store ◀ frontend/packages/studio/stores/bot-detail/src/store/bot-skill ◀ frontend/packages/studio/stores/bot-detail/src/store/multi-agent ◀ frontend/packages/studio/stores/bot-detail/src/store/page-runtime ◀ frontend/packages/studio/stores/bot-detail/src/save-manager/utils ◀ frontend/packages/studio/stores/bot-detail/src/save-manager/manual-save"
    ],
    "status": "new"
   },
@@ -1121,6 +1217,19 @@
   },
   {
    "rule": "module-cycle",
+   "key": "frontend/packages/workflow/test-run/src/features/problem/components/problem-group <-> frontend/packages/workflow/test-run/src/features/problem/components/problem-panel",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "frontend/packages/workflow/test-run/src/features/problem/components/problem-group/problem-group.tsx",
+   "notes": [
+    "upward import: frontend/packages/workflow/test-run/src/features/problem/components/problem-group/problem-group.tsx -> frontend/packages/workflow/test-run/src/features/problem/components/problem-panel/empty.tsx"
+   ],
+   "body": [
+    "layers, lowest first: frontend/packages/workflow/test-run/src/features/problem/components/problem-group ◀ frontend/packages/workflow/test-run/src/features/problem/components/problem-panel"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
    "key": "frontend/packages/workflow/variable/src/core <-> frontend/packages/workflow/variable/src/legacy",
    "title": "2 modules import each other; 1 import goes against the layers",
    "at": "frontend/packages/workflow/variable/src/core/workflow-variable-facade.ts",
@@ -1163,16 +1272,183 @@
   },
   {
    "rule": "prop-drilling",
-   "key": "frontend/packages/workflow/playground/src/form-extensions/components/level-line/level-line.tsx#LevelLine.onCollapse",
-   "title": "`onCollapse` passes through 3 components that never use it",
-   "at": "frontend/packages/workflow/playground/src/form-extensions/components/level-line/level-line.tsx:321",
+   "key": "frontend/packages/agent-ide/space-bot/src/component/bot-diff-view/new-diff-view.tsx#NewBotDiffView.type",
+   "title": "`type` passes through 3 components that never use it",
+   "at": "frontend/packages/agent-ide/space-bot/src/component/bot-diff-view/new-diff-view.tsx:54",
    "notes": [
+    "frontend/packages/agent-ide/space-bot/src/component/bot-diff-view/new-diff-view.tsx:54: NewBotDiffView only hands `type` down",
+    "frontend/packages/agent-ide/space-bot/src/component/bot-diff-view/new-diff-view.tsx:89: BotSubNode only hands `type` down",
+    "frontend/packages/agent-ide/space-bot/src/component/bot-diff-view/new-diff-view.tsx:145: BotDiffBlockTable only hands `type` down"
+   ],
+   "body": [
+    "NewBotDiffView ━▶ BotSubNode ━▶ BotDiffBlockTable ━▶ DiffNodeRender"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/packages/common/chat-area/chat-area/src/components/fuction-call-message/index.tsx#FunctionCallMessageBoxImpl.isFakeInterruptAnswer",
+   "title": "`isFakeInterruptAnswer` passes through 3 components that never use it",
+   "at": "frontend/packages/common/chat-area/chat-area/src/components/fuction-call-message/index.tsx:119",
+   "notes": [
+    "frontend/packages/common/chat-area/chat-area/src/components/fuction-call-message/index.tsx:119: FunctionCallMessageBoxImpl only hands `isFakeInterruptAnswer` down",
+    "frontend/packages/common/chat-area/chat-area/src/components/fuction-call-message/function-call-content/index.tsx:185: FunctionCallMessagesCollapse only hands `isFakeInterruptAnswer` down",
+    "frontend/packages/common/chat-area/chat-area/src/components/fuction-call-message/function-call-content/collapse-panel-with-header.tsx:411: CollapsePanelWithHeaderImpl only hands `isFakeInterruptAnswer` down"
+   ],
+   "body": [
+    "FunctionCallMessageBoxImpl ━▶ FunctionCallMessagesCollapse ━▶ CollapsePanelWithHeaderImpl ━▶ CollapsePanelHeader"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/packages/common/chat-area/chat-area/src/components/message-group/body/index.tsx#MessageGroupBody.getBotInfo",
+   "title": "`getBotInfo` passes through 3 components that never use it",
+   "at": "frontend/packages/common/chat-area/chat-area/src/components/message-group/body/index.tsx:73",
+   "notes": [
+    "frontend/packages/common/chat-area/chat-area/src/components/message-group/body/index.tsx:73: MessageGroupBody only hands `getBotInfo` down",
+    "frontend/packages/common/chat-area/chat-area/src/components/fuction-call-message/index.tsx:153: FunctionCallMessageBox only hands `getBotInfo` down",
+    "frontend/packages/common/chat-area/chat-area/src/components/fuction-call-message/index.tsx:101: FunctionCallMessageBoxImpl only hands `getBotInfo` down"
+   ],
+   "body": [
+    "MessageGroupBody ━▶ FunctionCallMessageBox ━▶ FunctionCallMessageBoxImpl ━▶ MessageBox"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/packages/common/chat-area/chat-uikit/src/components/common/content-box/index.tsx#ContentBox.getBotInfo",
+   "title": "`getBotInfo` passes through 3 components that never use it",
+   "at": "frontend/packages/common/chat-area/chat-uikit/src/components/common/content-box/index.tsx:257",
+   "notes": [
+    "frontend/packages/common/chat-area/chat-uikit/src/components/common/content-box/index.tsx:257: ContentBox only hands `getBotInfo` down",
+    "frontend/packages/common/chat-area/chat-uikit/src/components/contents/multimodal-content/index.tsx:111: MultimodalContent only hands `getBotInfo` down",
+    "frontend/packages/common/chat-area/chat-uikit/src/components/contents/multimodal-content/text-item-list.tsx:74: TextItemList only hands `getBotInfo` down"
+   ],
+   "body": [
+    "ContentBox ━▶ MultimodalContent ━▶ TextItemList ━▶ PlainTextContent"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/packages/common/chat-area/chat-uikit/src/components/common/content-box/index.tsx#ContentBox.layout",
+   "title": "`layout` passes through 3 components that never use it",
+   "at": "frontend/packages/common/chat-area/chat-uikit/src/components/common/content-box/index.tsx:265",
+   "notes": [
+    "frontend/packages/common/chat-area/chat-uikit/src/components/common/content-box/index.tsx:265: ContentBox only hands `layout` down",
+    "frontend/packages/common/chat-area/chat-uikit/src/components/contents/multimodal-content/index.tsx:96: MultimodalContent only hands `layout` down",
+    "frontend/packages/common/chat-area/chat-uikit/src/components/contents/multimodal-content/file-item-list.tsx:94: FileItemList only hands `layout` down"
+   ],
+   "body": [
+    "ContentBox ━▶ MultimodalContent ━▶ FileItemList ━▶ FileCard"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/packages/data/memory/variables/src/components/variable-group/index.tsx#VariableGroup.validateExistKeyword",
+   "title": "`validateExistKeyword` passes through 3 components that never use it",
+   "at": "frontend/packages/data/memory/variables/src/components/variable-group/index.tsx:52",
+   "notes": [
+    "frontend/packages/data/memory/variables/src/components/variable-group/index.tsx:52: VariableGroup only hands `validateExistKeyword` down",
+    "frontend/packages/data/memory/variables/src/components/variable-tree/index.tsx:347: Index only hands `validateExistKeyword` down",
+    "frontend/packages/data/memory/variables/src/components/variable-tree/components/custom-tree-node/index.tsx:156: CustomTreeNode only hands `validateExistKeyword` down"
+   ],
+   "body": [
+    "VariableGroup ━▶ Index ━▶ CustomTreeNode ━▶ ParamName"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/packages/workflow/playground/src/form-extensions/components/input-tree/components/input-tree-node/index.tsx#InputTreeNode.onCollapse",
+   "title": "`onCollapse` passes through 4 components that never use it",
+   "at": "frontend/packages/workflow/playground/src/form-extensions/components/input-tree/components/input-tree-node/index.tsx:155",
+   "notes": [
+    "frontend/packages/workflow/playground/src/form-extensions/components/input-tree/components/input-tree-node/index.tsx:155: InputTreeNode only hands `onCollapse` down",
     "frontend/packages/workflow/playground/src/form-extensions/components/level-line/level-line.tsx:321: LevelLine only hands `onCollapse` down",
     "frontend/packages/workflow/playground/src/form-extensions/components/level-line/level-line.tsx:105: HalfTopRootWithChildren only hands `onCollapse` down",
     "frontend/packages/workflow/playground/src/form-extensions/components/level-line/level-line.tsx:88: HalfTopRoot only hands `onCollapse` down"
    ],
    "body": [
-    "LevelLine ━▶ HalfTopRootWithChildren ━▶ HalfTopRoot ━▶ Triangle"
+    "InputTreeNode ━▶ LevelLine ━▶ HalfTopRootWithChildren ━▶ HalfTopRoot ━▶ Triangle"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/packages/workflow/playground/src/form-extensions/components/input-tree/index.tsx#InputTree.isNamePureText",
+   "title": "`isNamePureText` passes through 3 components that never use it",
+   "at": "frontend/packages/workflow/playground/src/form-extensions/components/input-tree/index.tsx:447",
+   "notes": [
+    "frontend/packages/workflow/playground/src/form-extensions/components/input-tree/index.tsx:447: InputTree only hands `isNamePureText` down",
+    "frontend/packages/workflow/playground/src/form-extensions/components/input-tree/components/input-tree-node/index.tsx:116: InputTreeNode only hands `isNamePureText` down",
+    "frontend/packages/workflow/playground/src/form-extensions/components/input-tree/components/input-name/index.tsx:72: InputName only hands `isPureText` down"
+   ],
+   "body": [
+    "InputTree ━▶ InputTreeNode ━▶ InputName ━▶ NodeInputName"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/packages/workflow/playground/src/form-extensions/components/output-tree/components/custom-tree-node/index.tsx#CustomTreeNode.onCollapse",
+   "title": "`onCollapse` passes through 4 components that never use it",
+   "at": "frontend/packages/workflow/playground/src/form-extensions/components/output-tree/components/custom-tree-node/index.tsx:322",
+   "notes": [
+    "frontend/packages/workflow/playground/src/form-extensions/components/output-tree/components/custom-tree-node/index.tsx:322: CustomTreeNode only hands `onCollapse` down",
+    "frontend/packages/workflow/playground/src/form-extensions/components/level-line/level-line.tsx:321: LevelLine only hands `onCollapse` down",
+    "frontend/packages/workflow/playground/src/form-extensions/components/level-line/level-line.tsx:105: HalfTopRootWithChildren only hands `onCollapse` down",
+    "frontend/packages/workflow/playground/src/form-extensions/components/level-line/level-line.tsx:88: HalfTopRoot only hands `onCollapse` down"
+   ],
+   "body": [
+    "CustomTreeNode ━▶ LevelLine ━▶ HalfTopRootWithChildren ━▶ HalfTopRoot ━▶ Triangle"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/packages/workflow/playground/src/form-extensions/components/output-tree/index.tsx#OutputTree.disabledTypes",
+   "title": "`disabledTypes` passes through 3 components that never use it",
+   "at": "frontend/packages/workflow/playground/src/form-extensions/components/output-tree/index.tsx:630",
+   "notes": [
+    "frontend/packages/workflow/playground/src/form-extensions/components/output-tree/index.tsx:630: OutputTree only hands `disabledTypes` down",
+    "frontend/packages/workflow/playground/src/form-extensions/components/output-tree/components/custom-tree-node/index.tsx:254: CustomTreeNode only hands `disabledTypes` down",
+    "frontend/packages/workflow/playground/src/form-extensions/components/output-tree/components/custom-tree-node/components/param-type/index.tsx:89: ParamType only hands `disabledTypes` down"
+   ],
+   "body": [
+    "OutputTree ━▶ CustomTreeNode ━▶ ParamType ━▶ VariableTypeSelector"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/packages/workflow/playground/src/form-extensions/components/output-tree/index.tsx#OutputTree.hiddenTypes",
+   "title": "`hiddenTypes` passes through 3 components that never use it",
+   "at": "frontend/packages/workflow/playground/src/form-extensions/components/output-tree/index.tsx:631",
+   "notes": [
+    "frontend/packages/workflow/playground/src/form-extensions/components/output-tree/index.tsx:631: OutputTree only hands `hiddenTypes` down",
+    "frontend/packages/workflow/playground/src/form-extensions/components/output-tree/components/custom-tree-node/index.tsx:255: CustomTreeNode only hands `hiddenTypes` down",
+    "frontend/packages/workflow/playground/src/form-extensions/components/output-tree/components/custom-tree-node/components/param-type/index.tsx:90: ParamType only hands `hiddenTypes` down"
+   ],
+   "body": [
+    "OutputTree ━▶ CustomTreeNode ━▶ ParamType ━▶ VariableTypeSelector"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/packages/workflow/playground/src/form-extensions/setters/database-select/database-select.tsx#DatabaseSelect.libraryCardTestID",
+   "title": "`libraryCardTestID` passes through 3 components that never use it",
+   "at": "frontend/packages/workflow/playground/src/form-extensions/setters/database-select/database-select.tsx:130",
+   "notes": [
+    "frontend/packages/workflow/playground/src/form-extensions/setters/database-select/database-select.tsx:130: DatabaseSelect only hands `libraryCardTestID` down",
+    "frontend/packages/workflow/playground/src/form-extensions/components/library-select/library-select.tsx:89: LibrarySelect only hands `libraryCardTestID` down",
+    "frontend/packages/workflow/playground/src/form-extensions/components/library-select/library-card.tsx:49: LibraryCard only hands `testID` down"
+   ],
+   "body": [
+    "DatabaseSelect ━▶ LibrarySelect ━▶ LibraryCard ━▶ IconNameDescCard"
    ],
    "status": "new"
   },
@@ -1188,6 +1464,21 @@
    ],
    "body": [
     "SettingOnErrorWithValidation ━▶ SettingOnError ━▶ ErrorForm ━▶ ErrorFormCard"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/packages/workflow/playground/src/form-extensions/setters/speaker-message-set-array/speaker-message-set.tsx#SpeakerMessageSet.setterContext",
+   "title": "`setterContext` passes through 3 components that never use it",
+   "at": "frontend/packages/workflow/playground/src/form-extensions/setters/speaker-message-set-array/speaker-message-set.tsx:82",
+   "notes": [
+    "frontend/packages/workflow/playground/src/form-extensions/setters/speaker-message-set-array/speaker-message-set.tsx:82: SpeakerMessageSet only hands `setterContext` down",
+    "frontend/packages/workflow/playground/src/form-extensions/setters/speaker-message-set-array/message-set-form.tsx:195: MessageSetForm only hands `setterContext` down",
+    "frontend/packages/workflow/playground/src/form-extensions/setters/speaker-message-set-array/message-content.tsx:28: MessageContent only hands `context` down"
+   ],
+   "body": [
+    "SpeakerMessageSet ━▶ MessageSetForm ━▶ MessageContent ━▶ ExpressionEditorContainer"
    ],
    "status": "new"
   },
@@ -1268,6 +1559,53 @@
   },
   {
    "rule": "prop-drilling",
+   "key": "frontend/packages/workflow/playground/src/node-registries/common/fields/inputs-parameters-field/index.tsx#InputsParametersField.disabledTypes",
+   "title": "`disabledTypes` passes through 3 components that never use it",
+   "at": "frontend/packages/workflow/playground/src/node-registries/common/fields/inputs-parameters-field/index.tsx:74",
+   "notes": [
+    "frontend/packages/workflow/playground/src/node-registries/common/fields/inputs-parameters-field/index.tsx:74: InputsParametersField only hands `disabledTypes` down",
+    "frontend/packages/workflow/playground/src/node-registries/common/fields/inputs-parameters-field/inputs-field.tsx:149: InputsField only hands `disabledTypes` down",
+    "frontend/packages/workflow/playground/src/node-registries/common/fields/value-expression-input.tsx:80: ValueExpressionInput only hands `disabledTypes` down"
+   ],
+   "body": [
+    "InputsParametersField ━▶ InputsField ━▶ ValueExpressionInput ━▶ ValueExpressionInput"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/packages/workflow/playground/src/node-registries/common/fields/inputs-parameters-field/index.tsx#InputsParametersField.inputPlaceholder",
+   "title": "`inputPlaceholder` passes through 4 components that never use it",
+   "at": "frontend/packages/workflow/playground/src/node-registries/common/fields/inputs-parameters-field/index.tsx:76",
+   "notes": [
+    "frontend/packages/workflow/playground/src/node-registries/common/fields/inputs-parameters-field/index.tsx:76: InputsParametersField only hands `inputPlaceholder` down",
+    "frontend/packages/workflow/playground/src/node-registries/common/fields/inputs-parameters-field/inputs-field.tsx:150: InputsField only hands `inputPlaceholder` down",
+    "frontend/packages/workflow/playground/src/node-registries/common/fields/value-expression-input.tsx:84: ValueExpressionInput only hands `inputPlaceholder` down",
+    "frontend/packages/workflow/playground/src/nodes-v2/components/value-expression-input/index.tsx:198: ValueExpressionInput only hands `inputPlaceholder` down"
+   ],
+   "body": [
+    "InputsParametersField ━▶ InputsField ━▶ ValueExpressionInput ━▶ ValueExpressionInput ━▶ TypedValueExpressionInput"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/packages/workflow/playground/src/node-registries/common/fields/inputs-parameters-field/index.tsx#InputsParametersField.literalDisabled",
+   "title": "`literalDisabled` passes through 4 components that never use it",
+   "at": "frontend/packages/workflow/playground/src/node-registries/common/fields/inputs-parameters-field/index.tsx:77",
+   "notes": [
+    "frontend/packages/workflow/playground/src/node-registries/common/fields/inputs-parameters-field/index.tsx:77: InputsParametersField only hands `literalDisabled` down",
+    "frontend/packages/workflow/playground/src/node-registries/common/fields/inputs-parameters-field/inputs-field.tsx:151: InputsField only hands `literalDisabled` down",
+    "frontend/packages/workflow/playground/src/node-registries/common/fields/value-expression-input.tsx:85: ValueExpressionInput only hands `literalDisabled` down",
+    "frontend/packages/workflow/playground/src/nodes-v2/components/value-expression-input/index.tsx:193: ValueExpressionInput only hands `literalDisabled` down"
+   ],
+   "body": [
+    "InputsParametersField ━▶ InputsField ━▶ ValueExpressionInput ━▶ ValueExpressionInput ━▶ TypedValueExpressionInput"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
    "key": "frontend/packages/workflow/playground/src/node-registries/common/fields/inputs-parameters-field/index.tsx#InputsParametersField.title",
    "title": "`title` passes through 3 components that never use it",
    "at": "frontend/packages/workflow/playground/src/node-registries/common/fields/inputs-parameters-field/index.tsx:70",
@@ -1298,6 +1636,36 @@
   },
   {
    "rule": "prop-drilling",
+   "key": "frontend/packages/workflow/playground/src/node-registries/common/fields/parameters-input-group/index.tsx#ParametersInputGroup.disabledTypes",
+   "title": "`disabledTypes` passes through 3 components that never use it",
+   "at": "frontend/packages/workflow/playground/src/node-registries/common/fields/parameters-input-group/index.tsx:89",
+   "notes": [
+    "frontend/packages/workflow/playground/src/node-registries/common/fields/parameters-input-group/index.tsx:89: ParametersInputGroup only hands `disabledTypes` down",
+    "frontend/packages/workflow/playground/src/node-registries/common/fields/parameters-input-group/parameters-input-group-field.tsx:131: ParametersInputGroupField only hands `disabledTypes` down",
+    "frontend/packages/workflow/playground/src/node-registries/common/fields/value-expression-input.tsx:80: ValueExpressionInput only hands `disabledTypes` down"
+   ],
+   "body": [
+    "ParametersInputGroup ━▶ ParametersInputGroupField ━▶ ValueExpressionInput ━▶ ValueExpressionInput"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/packages/workflow/playground/src/node-registries/common/fields/parameters-input-group/index.tsx#ParametersInputGroup.inputType",
+   "title": "`inputType` passes through 3 components that never use it",
+   "at": "frontend/packages/workflow/playground/src/node-registries/common/fields/parameters-input-group/index.tsx:88",
+   "notes": [
+    "frontend/packages/workflow/playground/src/node-registries/common/fields/parameters-input-group/index.tsx:88: ParametersInputGroup only hands `inputType` down",
+    "frontend/packages/workflow/playground/src/node-registries/common/fields/parameters-input-group/parameters-input-group-field.tsx:129: ParametersInputGroupField only hands `inputType` down",
+    "frontend/packages/workflow/playground/src/node-registries/common/fields/value-expression-input.tsx:79: ValueExpressionInput only hands `inputType` down"
+   ],
+   "body": [
+    "ParametersInputGroup ━▶ ParametersInputGroupField ━▶ ValueExpressionInput ━▶ ValueExpressionInput"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
    "key": "frontend/packages/workflow/playground/src/node-registries/common/fields/setting-on-error/index.tsx#SettingOnError.noPadding",
    "title": "`noPadding` passes through 5 components that never use it",
    "at": "frontend/packages/workflow/playground/src/node-registries/common/fields/setting-on-error/index.tsx:29",
@@ -1310,6 +1678,66 @@
    ],
    "body": [
     "SettingOnError ━▶ SettingOnErrorField ━▶ SettingOnError ━▶ ErrorForm ━▶ ErrorFormCard ━▶ FormCard"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/packages/workflow/playground/src/node-registries/dataset/common/componets/dataset-params-field.tsx#DatasetParamsField.availableFileTypes",
+   "title": "`availableFileTypes` passes through 3 components that never use it",
+   "at": "frontend/packages/workflow/playground/src/node-registries/dataset/common/componets/dataset-params-field.tsx:110",
+   "notes": [
+    "frontend/packages/workflow/playground/src/node-registries/dataset/common/componets/dataset-params-field.tsx:110: DatasetParamsField only hands `availableFileTypes` down",
+    "frontend/packages/workflow/playground/src/node-registries/common/fields/value-expression-input.tsx:81: ValueExpressionInput only hands `availableFileTypes` down",
+    "frontend/packages/workflow/playground/src/nodes-v2/components/value-expression-input/index.tsx:192: ValueExpressionInput only hands `availableFileTypes` down"
+   ],
+   "body": [
+    "DatasetParamsField ━▶ ValueExpressionInput ━▶ ValueExpressionInput ━▶ TypedValueExpressionInput"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/packages/workflow/playground/src/node-registries/http/fields/json-import-editor/json-import-components/json-import.tsx#JsonImport.value",
+   "title": "`value` passes through 3 components that never use it",
+   "at": "frontend/packages/workflow/playground/src/node-registries/http/fields/json-import-editor/json-import-components/json-import.tsx:56",
+   "notes": [
+    "frontend/packages/workflow/playground/src/node-registries/http/fields/json-import-editor/json-import-components/json-import.tsx:56: JsonImport only hands `value` down",
+    "frontend/packages/workflow/playground/src/node-registries/http/fields/json-import-editor/json-import-components/json-expand-editor.tsx:87: JsonExpandEditor only hands `value` down",
+    "frontend/packages/workflow/playground/src/node-registries/http/fields/json-import-editor/inner-editor.tsx:152: InnerEditor only hands `value` down"
+   ],
+   "body": [
+    "JsonImport ━▶ JsonExpandEditor ━▶ InnerEditor ━▶ BaseJsonEditor"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/packages/workflow/playground/src/node-registries/json-stringify/components/inputs/index.tsx#InputsField.inputPlaceholder",
+   "title": "`inputPlaceholder` passes through 3 components that never use it",
+   "at": "frontend/packages/workflow/playground/src/node-registries/json-stringify/components/inputs/index.tsx:72",
+   "notes": [
+    "frontend/packages/workflow/playground/src/node-registries/json-stringify/components/inputs/index.tsx:72: InputsField only hands `inputPlaceholder` down",
+    "frontend/packages/workflow/playground/src/node-registries/common/fields/value-expression-input.tsx:84: ValueExpressionInput only hands `inputPlaceholder` down",
+    "frontend/packages/workflow/playground/src/nodes-v2/components/value-expression-input/index.tsx:198: ValueExpressionInput only hands `inputPlaceholder` down"
+   ],
+   "body": [
+    "InputsField ━▶ ValueExpressionInput ━▶ ValueExpressionInput ━▶ TypedValueExpressionInput"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/packages/workflow/playground/src/node-registries/json-stringify/components/inputs/index.tsx#InputsField.literalDisabled",
+   "title": "`literalDisabled` passes through 3 components that never use it",
+   "at": "frontend/packages/workflow/playground/src/node-registries/json-stringify/components/inputs/index.tsx:73",
+   "notes": [
+    "frontend/packages/workflow/playground/src/node-registries/json-stringify/components/inputs/index.tsx:73: InputsField only hands `literalDisabled` down",
+    "frontend/packages/workflow/playground/src/node-registries/common/fields/value-expression-input.tsx:85: ValueExpressionInput only hands `literalDisabled` down",
+    "frontend/packages/workflow/playground/src/nodes-v2/components/value-expression-input/index.tsx:193: ValueExpressionInput only hands `literalDisabled` down"
+   ],
+   "body": [
+    "InputsField ━▶ ValueExpressionInput ━▶ ValueExpressionInput ━▶ TypedValueExpressionInput"
    ],
    "status": "new"
   },
@@ -1359,19 +1787,50 @@
    "status": "new"
   },
   {
+   "rule": "prop-drilling",
+   "key": "frontend/packages/workflow/test-run/src/components/log-detail/log-detail.tsx#LogDetail.onOpenWorkflowLink",
+   "title": "`onOpenWorkflowLink` passes through 3 components that never use it",
+   "at": "frontend/packages/workflow/test-run/src/components/log-detail/log-detail.tsx:101",
+   "notes": [
+    "frontend/packages/workflow/test-run/src/components/log-detail/log-detail.tsx:101: LogDetail only hands `onOpenWorkflowLink` down",
+    "frontend/packages/workflow/test-run/src/components/log-detail/log-fields/index.tsx:56: LogFields only hands `onOpenWorkflowLink` down",
+    "frontend/packages/workflow/test-run/src/components/log-detail/log-fields/log-field.tsx:62: LogField only hands `onOpenWorkflowLink` down"
+   ],
+   "body": [
+    "LogDetail ━▶ LogFields ━▶ LogField ━▶ WorkflowLinkParser"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "frontend/packages/workflow/test-run/src/components/log-detail/log-fields/index.tsx#LogFields.onPreview",
+   "title": "`onPreview` passes through 4 components that never use it",
+   "at": "frontend/packages/workflow/test-run/src/components/log-detail/log-fields/index.tsx:55",
+   "notes": [
+    "frontend/packages/workflow/test-run/src/components/log-detail/log-fields/index.tsx:55: LogFields only hands `onPreview` down",
+    "frontend/packages/workflow/test-run/src/components/log-detail/log-fields/log-field.tsx:55: LogField only hands `onPreview` down",
+    "frontend/packages/workflow/test-run/src/features/log/components/log-parser/output-log-parser/output-log-parser.tsx:130: OutputLogParser only hands `onPreview` down",
+    "frontend/packages/workflow/test-run/src/features/log/components/data-viewer/data-viewer.tsx:73: DataViewer only hands `onPreview` down"
+   ],
+   "body": [
+    "LogFields ━▶ LogField ━▶ OutputLogParser ━▶ DataViewer ━▶ JsonField"
+   ],
+   "status": "new"
+  },
+  {
    "rule": "shallow-module",
    "key": "frontend/packages/common/chat-area/chat-core/src/chat-sdk/index.ts",
    "title": "`frontend/packages/common/chat-area/chat-core/src/chat-sdk/index.ts` has 13 functions that only pass their arguments on",
    "at": "frontend/packages/common/chat-area/chat-core/src/chat-sdk/index.ts:435",
    "notes": [
     "frontend/packages/common/chat-area/chat-core/src/chat-sdk/index.ts:435: ChatSDK.createImageMessage ━▶ this.createMessageService.createImageMessage (frontend/packages/common/chat-area/chat-core/src/chat-sdk/services/create-message-service.ts)",
-    "frontend/packages/common/chat-area/chat-core/src/chat-sdk/index.ts:442: ChatSDK.createFileMessage ━▶ this.createMessageService.createFileMessage (frontend/packages/common/chat-area/chat-core/src/chat-sdk/services/create-message-service.ts)",
     "frontend/packages/common/chat-area/chat-core/src/chat-sdk/index.ts:455: ChatSDK.createNormalizedPayloadMessage ━▶ this.createMessageService.createNormalizedPayloadMessage (frontend/packages/common/chat-area/chat-core/src/chat-sdk/services/create-message-service.ts)",
     "frontend/packages/common/chat-area/chat-core/src/chat-sdk/index.ts:465: ChatSDK.resumeMessage ━▶ this.sendMessageService.resumeMessage (frontend/packages/common/chat-area/chat-core/src/chat-sdk/services/send-message-service.ts)",
     "frontend/packages/common/chat-area/chat-core/src/chat-sdk/index.ts:469: ChatSDK.sendMessage ━▶ this.sendMessageService.sendMessage (frontend/packages/common/chat-area/chat-core/src/chat-sdk/services/send-message-service.ts)",
     "frontend/packages/common/chat-area/chat-core/src/chat-sdk/index.ts:476: ChatSDK.registerPlugin ━▶ this.pluginsService.registerPlugin (frontend/packages/common/chat-area/chat-core/src/chat-sdk/services/plugins-service.ts)",
     "frontend/packages/common/chat-area/chat-core/src/chat-sdk/index.ts:484: ChatSDK.checkPluginIsRegistered ━▶ this.pluginsService.checkPluginIsRegistered (frontend/packages/common/chat-area/chat-core/src/chat-sdk/services/plugins-service.ts)",
-    "frontend/packages/common/chat-area/chat-core/src/chat-sdk/index.ts:488: ChatSDK.getRegisteredPlugin ━▶ this.pluginsService.getRegisteredPlugin (frontend/packages/common/chat-area/chat-core/src/chat-sdk/services/plugins-service.ts)"
+    "frontend/packages/common/chat-area/chat-core/src/chat-sdk/index.ts:488: ChatSDK.getRegisteredPlugin ━▶ this.pluginsService.getRegisteredPlugin (frontend/packages/common/chat-area/chat-core/src/chat-sdk/services/plugins-service.ts)",
+    "frontend/packages/common/chat-area/chat-core/src/chat-sdk/index.ts:492: ChatSDK.getHistoryMessage ━▶ this.messageManagerService.getHistoryMessage (frontend/packages/common/chat-area/chat-core/src/chat-sdk/services/message-manager-service.ts)"
    ],
    "body": [
     "each one adds a name to learn and hides nothing"

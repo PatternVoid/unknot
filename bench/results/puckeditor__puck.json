@@ -5,10 +5,11 @@
  "created": "2023-06-02",
  "pushed": "2026-11-25",
  "desc": "The visual editor for React.",
- "measuredAt": "2026-11-28T12:50:34.111Z",
+ "measuredAt": "2026-11-29T13:12:59.288Z",
  "commit": "aea29a71a228f1b9ddf828d7659733f6872c2548",
- "seconds": 3.6,
- "files": 381,
+ "seconds": 2.5,
+ "files": 386,
+ "unresolved": 0,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -36,15 +37,16 @@
   },
   {
    "rule": "import-cycle",
-   "key": "packages/core/components/AutoField/fields/ArrayField/index.tsx <-> packages/core/components/AutoField/fields/CheckboxField/index.tsx <-> packages/core/components/AutoField/fields/DefaultField/index.tsx <-> packages/core/components/AutoField/fields/ExternalField/index.tsx <-> packages/core/components/AutoField/fields/ObjectField/index.tsx <-> packages/core/components/AutoField/fields/RadioField/index.tsx <-> packages/core/components/AutoField/fields/RichtextField/index.tsx <-> packages/core/components/AutoField/fields/SelectField/index.tsx <-> packages/core/components/AutoField/fields/TextareaField/index.tsx <-> packages/core/components/AutoField/fields/index.tsx <-> packages/core/components/AutoField/index.tsx <-> packages/core/components/AutoField/subfield.tsx <-> packages/core/components/ExternalInput/index.tsx",
-   "title": "13 files import each other",
+   "key": "packages/core/components/AutoField/fields/ArrayField/index.tsx <-> packages/core/components/AutoField/fields/ExternalField/index.tsx <-> packages/core/components/AutoField/fields/ObjectField/index.tsx <-> packages/core/components/AutoField/fields/index.tsx <-> packages/core/components/AutoField/index.tsx <-> packages/core/components/AutoField/subfield.tsx <-> packages/core/components/ExternalInput/index.tsx",
+   "title": "7 files import each other",
    "at": "packages/core/components/AutoField/fields/ObjectField/index.tsx",
    "notes": [
-    "packages/core/components/AutoField/fields/ObjectField/index.tsx imports packages/core/components/AutoField/index.tsx",
+    "packages/core/components/AutoField/fields/ObjectField/index.tsx imports packages/core/components/AutoField/subfield.tsx",
+    "packages/core/components/AutoField/subfield.tsx imports packages/core/components/AutoField/index.tsx",
     "packages/core/components/AutoField/index.tsx imports packages/core/components/AutoField/fields/ObjectField/index.tsx"
    ],
    "body": [
-    "in the cycle: packages/core/components/AutoField/fields/ArrayField/index.tsx, packages/core/components/AutoField/fields/CheckboxField/index.tsx, packages/core/components/AutoField/fields/DefaultField/index.tsx, packages/core/components/AutoField/fields/ExternalField/index.tsx, packages/core/components/AutoField/fields/ObjectField/index.tsx, packages/core/components/AutoField/fields/RadioField/index.tsx, packages/core/components/AutoField/fields/RichtextField/index.tsx, and 6 more"
+    "in the cycle: packages/core/components/AutoField/fields/ArrayField/index.tsx, packages/core/components/AutoField/fields/ExternalField/index.tsx, packages/core/components/AutoField/fields/ObjectField/index.tsx, packages/core/components/AutoField/fields/index.tsx, packages/core/components/AutoField/index.tsx, packages/core/components/AutoField/subfield.tsx, packages/core/components/ExternalInput/index.tsx"
    ],
    "status": "new"
   },
@@ -63,38 +65,26 @@
    "status": "new"
   },
   {
-   "rule": "import-cycle",
-   "key": "packages/core/components/RichTextMenu/index.tsx <-> packages/core/components/RichTextMenu/inner.tsx",
-   "title": "2 files import each other",
-   "at": "packages/core/components/RichTextMenu/index.tsx",
-   "notes": [
-    "packages/core/components/RichTextMenu/index.tsx imports packages/core/components/RichTextMenu/inner.tsx",
-    "packages/core/components/RichTextMenu/inner.tsx imports packages/core/components/RichTextMenu/index.tsx"
-   ],
-   "body": [],
-   "status": "new"
-  },
-  {
    "rule": "module-cycle",
-   "key": "packages/core/components/ActionBar <-> packages/core/components/ComponentList <-> packages/core/components/DragDropContext <-> packages/core/components/DragIcon <-> packages/core/components/DraggableComponent <-> packages/core/components/Drawer <-> packages/core/components/DropZone <-> packages/core/components/IconButton <-> packages/core/components/InlineTextField <-> packages/core/components/Loader <-> packages/core/components/MemoizeComponent <-> packages/core/components/Render <-> packages/core/components/RichTextEditor <-> packages/core/components/RichTextEditor/components <-> packages/core/components/RichTextEditor/lib <-> packages/core/components/RichTextMenu <-> packages/core/components/SlotRender <-> packages/core/components/ViewportControls <-> packages/core/lib <-> packages/core/lib/data <-> packages/core/lib/dnd <-> packages/core/lib/dnd/collision/dynamic <-> packages/core/lib/dnd/drag-handle <-> packages/core/lib/field-transforms <-> packages/core/lib/field-transforms/default-transforms <-> packages/core/lib/props/editor <-> packages/core/lib/props/render <-> packages/core/reducer <-> packages/core/reducer/actions <-> packages/core/store <-> packages/core/store/slices <-> packages/core/types <-> packages/core/types/API",
-   "title": "33 modules import each other; 43 imports go against the layers",
-   "at": "packages/core/components/DragDropContext/index.tsx",
+   "key": "packages/core/components/ActionBar <-> packages/core/components/ComponentList <-> packages/core/components/DragDropContext <-> packages/core/components/DragIcon <-> packages/core/components/DraggableComponent <-> packages/core/components/Drawer <-> packages/core/components/DropZone <-> packages/core/components/IconButton <-> packages/core/components/InlineTextField <-> packages/core/components/Loader <-> packages/core/components/MemoizeComponent <-> packages/core/components/Render <-> packages/core/components/RichTextEditor/components <-> packages/core/components/RichTextEditor/lib <-> packages/core/components/RichTextMenu <-> packages/core/components/SlotRender <-> packages/core/components/ViewportControls <-> packages/core/lib <-> packages/core/lib/dnd <-> packages/core/lib/dnd/drag-handle <-> packages/core/lib/field-transforms/default-transforms <-> packages/core/lib/props/editor <-> packages/core/lib/props/render <-> packages/core/reducer/actions <-> packages/core/store",
+   "title": "25 modules import each other; 21 imports go against the layers",
+   "at": "packages/core/components/DropZone/index.tsx",
    "notes": [
-    "upward import: packages/core/components/DragDropContext/index.tsx -> packages/core/components/DraggableComponent/index.tsx",
     "upward import: packages/core/components/DropZone/index.tsx -> packages/core/components/DraggableComponent/index.tsx",
     "upward import: packages/core/components/DropZone/index.tsx -> packages/core/components/Drawer/index.tsx",
     "upward import: packages/core/components/DropZone/index.tsx -> packages/core/components/Render/index.tsx",
-    "upward import: packages/core/components/DropZone/index.tsx -> packages/core/components/SlotRender/index.tsx",
     "upward import: packages/core/components/DropZone/index.tsx -> packages/core/lib/props/editor/use-editor-props.tsx",
-    "upward import: packages/core/components/DropZone/index.tsx -> packages/core/lib/props/render/use-render-props.tsx",
     "upward import: packages/core/components/RichTextEditor/components/Editor.tsx -> packages/core/components/RichTextEditor/lib/use-synced-editor.ts",
     "upward import: packages/core/lib/insert-component.ts -> packages/core/reducer/actions/insert.ts",
     "upward import: packages/core/lib/use-component-list.tsx -> packages/core/components/ComponentList/index.tsx",
     "upward import: packages/core/lib/plugin-debug.tsx -> packages/core/components/ActionBar/index.tsx",
-    "upward import: packages/core/lib/plugin-debug.tsx -> packages/core/components/IconButton/index.ts"
+    "upward import: packages/core/lib/plugin-debug.tsx -> packages/core/components/IconButton/index.ts",
+    "upward import: packages/core/store/default-app-state.ts -> packages/core/components/ViewportControls/default-viewports.ts",
+    "upward import: packages/core/store/index.ts -> packages/core/components/ViewportControls/default-viewports.ts",
+    "upward import: packages/core/lib/use-reset-auto-zoom.ts -> packages/core/store/index.ts"
    ],
    "body": [
-    "layers, lowest first: packages/core/types ◀ packages/core/components/RichTextEditor ◀ packages/core/lib/dnd/collision/dynamic ◀ packages/core/lib/data ◀ packages/core/lib ◀ packages/core/components/ActionBar ◀ packages/core/components/DragIcon ◀ packages/core/components/Loader ◀ packages/core/components/IconButton ◀ packages/core/components/MemoizeComponent ◀ packages/core/components/RichTextMenu ◀ packages/core/store/slices ◀ packages/core/store ◀ packages/core/components/InlineTextField ◀ packages/core/components/ViewportControls ◀ packages/core/lib/dnd/drag-handle ◀ packages/core/reducer ◀ packages/core/types/API ◀ packages/core/lib/field-transforms ◀ packages/core/lib/dnd ◀ packages/core/components/DropZone ◀ packages/core/components/DragDropContext ◀ packages/core/components/DraggableComponent ◀ packages/core/components/RichTextEditor/components ◀ packages/core/components/RichTextEditor/lib ◀ packages/core/lib/field-transforms/default-transforms ◀ packages/core/lib/props/render ◀ packages/core/components/SlotRender ◀ packages/core/lib/props/editor ◀ packages/core/components/Render ◀ packages/core/components/Drawer ◀ packages/core/reducer/actions ◀ packages/core/components/ComponentList"
+    "layers, lowest first: packages/core/lib ◀ packages/core/components/ActionBar ◀ packages/core/components/DragIcon ◀ packages/core/components/Loader ◀ packages/core/components/IconButton ◀ packages/core/components/MemoizeComponent ◀ packages/core/components/RichTextMenu ◀ packages/core/reducer/actions ◀ packages/core/store ◀ packages/core/components/InlineTextField ◀ packages/core/components/ViewportControls ◀ packages/core/lib/dnd ◀ packages/core/lib/dnd/drag-handle ◀ packages/core/components/RichTextEditor/components ◀ packages/core/components/RichTextEditor/lib ◀ packages/core/lib/field-transforms/default-transforms ◀ packages/core/lib/props/render ◀ packages/core/components/SlotRender ◀ packages/core/components/DropZone ◀ packages/core/components/DragDropContext ◀ packages/core/components/DraggableComponent ◀ packages/core/components/Drawer ◀ packages/core/components/Render ◀ packages/core/lib/props/editor ◀ packages/core/components/ComponentList"
    ],
    "status": "new"
   },

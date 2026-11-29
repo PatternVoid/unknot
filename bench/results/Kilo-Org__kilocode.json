@@ -5,10 +5,11 @@
  "created": "2025-03-10",
  "pushed": "2026-11-26",
  "desc": "Kilo is the all-in-one agentic engineering platform. Build, ship, and iterate faster with the most popular open source coding agent.",
- "measuredAt": "2026-11-28T12:43:56.936Z",
+ "measuredAt": "2026-11-29T13:04:23.669Z",
  "commit": "b12e612bd3ad9c4073ea57caaf0197fad7f98d63",
- "seconds": 12.5,
+ "seconds": 22.3,
  "files": 4062,
+ "unresolved": 3,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -340,6 +341,21 @@
   },
   {
    "rule": "import-cycle",
+   "key": "packages/core/src/plugin/agent.ts <-> packages/core/src/plugin/command.ts <-> packages/core/src/plugin/internal.ts <-> packages/core/src/plugin/models-dev.ts <-> packages/core/src/plugin/provider.ts <-> packages/core/src/plugin/provider/alibaba.ts <-> packages/core/src/plugin/provider/amazon-bedrock.ts <-> packages/core/src/plugin/provider/anthropic.ts <-> packages/core/src/plugin/provider/azure.ts <-> packages/core/src/plugin/provider/cerebras.ts <-> packages/core/src/plugin/provider/cloudflare-ai-gateway.ts <-> packages/core/src/plugin/provider/cloudflare-workers-ai.ts <-> packages/core/src/plugin/provider/cohere.ts <-> packages/core/src/plugin/provider/deepinfra.ts <-> packages/core/src/plugin/provider/dynamic.ts <-> packages/core/src/plugin/provider/gateway.ts <-> packages/core/src/plugin/provider/gitlab.ts <-> packages/core/src/plugin/provider/google-vertex.ts <-> packages/core/src/plugin/provider/google.ts <-> packages/core/src/plugin/provider/groq.ts <-> packages/core/src/plugin/provider/kilo.ts <-> packages/core/src/plugin/provider/llmgateway.ts <-> packages/core/src/plugin/provider/mistral.ts <-> packages/core/src/plugin/provider/nvidia.ts <-> packages/core/src/plugin/provider/openai-compatible.ts <-> packages/core/src/plugin/provider/openrouter.ts <-> packages/core/src/plugin/provider/perplexity.ts <-> packages/core/src/plugin/provider/sap-ai-core.ts <-> packages/core/src/plugin/provider/snowflake-cortex.ts <-> packages/core/src/plugin/provider/togetherai.ts <-> packages/core/src/plugin/provider/venice.ts <-> packages/core/src/plugin/provider/vercel.ts <-> packages/core/src/plugin/provider/xai.ts <-> packages/core/src/plugin/provider/zenmux.ts <-> packages/core/src/plugin/variant.ts",
+   "title": "35 files import each other",
+   "at": "packages/core/src/plugin/agent.ts",
+   "notes": [
+    "packages/core/src/plugin/agent.ts imports packages/core/src/plugin/internal.ts",
+    "packages/core/src/plugin/internal.ts imports packages/core/src/plugin/agent.ts"
+   ],
+   "body": [
+    "in the cycle: packages/core/src/plugin/agent.ts, packages/core/src/plugin/command.ts, packages/core/src/plugin/internal.ts, packages/core/src/plugin/models-dev.ts, packages/core/src/plugin/provider.ts, packages/core/src/plugin/provider/alibaba.ts, packages/core/src/plugin/provider/amazon-bedrock.ts, and 28 more"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
    "key": "packages/core/src/project/copy-strategies.ts <-> packages/core/src/project/copy.ts",
    "title": "2 files import each other",
    "at": "packages/core/src/project/copy-strategies.ts",
@@ -374,7 +390,7 @@
   {
    "rule": "long-file",
    "key": "packages/kilo-ui/src/components/message-part.tsx",
-   "title": "`packages/kilo-ui/src/components/message-part.tsx` is long: it has 3233 lines, more than 1500",
+   "title": "`packages/kilo-ui/src/components/message-part.tsx` is long: it has 3229 lines, more than 1500",
    "at": "packages/kilo-ui/src/components/message-part.tsx:1",
    "notes": [],
    "body": [],
@@ -473,7 +489,7 @@
   {
    "rule": "long-file",
    "key": "packages/opencode/src/session/prompt.ts",
-   "title": "`packages/opencode/src/session/prompt.ts` is long: it has 2244 lines, more than 1500",
+   "title": "`packages/opencode/src/session/prompt.ts` is long: it has 2218 lines, more than 1500",
    "at": "packages/opencode/src/session/prompt.ts:1",
    "notes": [],
    "body": [],
@@ -571,6 +587,19 @@
   },
   {
    "rule": "module-cycle",
+   "key": "packages/core/src/kilocode/pty <-> packages/core/src/pty",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/core/src/kilocode/pty/smoke.ts",
+   "notes": [
+    "upward import: packages/core/src/kilocode/pty/smoke.ts -> packages/core/src/pty/pty.bun.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/core/src/kilocode/pty ◀ packages/core/src/pty"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
    "key": "packages/kilo-gateway/src/api <-> packages/kilo-gateway/src/auth",
    "title": "2 modules import each other; 2 imports go against the layers",
    "at": "packages/kilo-gateway/src/api/url.ts",
@@ -611,14 +640,14 @@
     "upward import: packages/kilo-vscode/src/agent-manager/AgentManagerProvider.ts -> packages/kilo-vscode/src/diff/sources/catalog.ts",
     "upward import: packages/kilo-vscode/src/diff/shared/target.ts -> packages/kilo-vscode/src/agent-manager/local-diff.ts",
     "upward import: packages/kilo-vscode/webview-ui/agent-manager/AgentManagerApp.tsx -> packages/kilo-vscode/webview-ui/documents/state.ts",
-    "upward import: packages/kilo-vscode/webview-ui/diff-viewer/VirtualDiffView.tsx -> packages/kilo-vscode/webview-ui/agent-manager/edit-preview.ts",
     "upward import: packages/kilo-vscode/webview-ui/diff-viewer/review-annotation-speech.tsx -> packages/kilo-vscode/webview-ui/src/components/chat/prompt-input-utils.ts",
+    "upward import: packages/kilo-vscode/webview-ui/diff-viewer/VirtualDiffView.tsx -> packages/kilo-vscode/webview-ui/agent-manager/edit-preview.ts",
     "upward import: packages/kilo-vscode/webview-ui/src/components/chat/ErrorDisplay.tsx -> packages/kilo-vscode/webview-ui/src/components/settings/ProviderConnectDialog.tsx",
     "upward import: packages/kilo-vscode/webview-ui/src/hooks/usePasteCollapse.ts -> packages/kilo-vscode/webview-ui/src/components/chat/prompt-input-utils.ts",
     "upward import: packages/kilo-vscode/webview-ui/src/context/session-utils.ts -> packages/kilo-vscode/src/kilo-provider/task-session.ts",
     "upward import: packages/kilo-vscode/webview-ui/src/context/session.tsx -> packages/kilo-vscode/src/kilo-provider/command-completion.ts",
-    "upward import: packages/kilo-vscode/webview-ui/src/context/provider-base.tsx -> packages/kilo-vscode/webview-ui/src/components/speech-to-text/SpeechToTextPrewarm.tsx",
-    "upward import: packages/kilo-vscode/webview-ui/src/context/speech-to-text-models.tsx -> packages/kilo-vscode/webview-ui/src/components/speech-to-text/availability.ts"
+    "upward import: packages/kilo-vscode/webview-ui/src/context/speech-to-text-models.tsx -> packages/kilo-vscode/webview-ui/src/components/speech-to-text/availability.ts",
+    "upward import: packages/kilo-vscode/webview-ui/src/context/speech-to-text-models.tsx -> packages/kilo-vscode/webview-ui/src/components/speech-to-text/catalog-state.ts"
    ],
    "body": [
     "layers, lowest first: packages/kilo-vscode/webview-ui/src/context ◀ packages/kilo-vscode/webview-ui/src/components/speech-to-text ◀ packages/kilo-vscode/webview-ui/src/utils ◀ packages/kilo-vscode/webview-ui/src/components/chat/goal ◀ packages/kilo-vscode/webview-ui/src/components/shared ◀ packages/kilo-vscode/src/diff/shared ◀ packages/kilo-vscode/webview-ui/diff-viewer ◀ packages/kilo-vscode/webview-ui/agent-manager/pr ◀ packages/kilo-vscode/src/agent-manager/pr ◀ packages/kilo-vscode/webview-ui/src/hooks ◀ packages/kilo-vscode/webview-ui/src/components/chat ◀ packages/kilo-vscode/webview-ui/src/components/history ◀ packages/kilo-vscode/src/agent-manager ◀ packages/kilo-vscode/src/diff/sources ◀ packages/kilo-vscode/src/kilo-provider ◀ packages/kilo-vscode/src/diff ◀ packages/kilo-vscode/webview-ui/agent-manager ◀ packages/kilo-vscode/webview-ui/documents ◀ packages/kilo-vscode/webview-ui/src/components/settings"
@@ -656,40 +685,56 @@
   },
   {
    "rule": "module-cycle",
-   "key": "packages/opencode/src/agent <-> packages/opencode/src/cli/cmd <-> packages/opencode/src/cli/cmd/debug <-> packages/opencode/src/command <-> packages/opencode/src/kilocode <-> packages/opencode/src/mcp <-> packages/opencode/src/session <-> packages/opencode/src/skill",
-   "title": "8 modules import each other; 8 imports go against the layers",
-   "at": "packages/opencode/src/kilocode/commands.ts",
+   "key": "packages/opencode/src/account <-> packages/opencode/src/acp <-> packages/opencode/src/agent <-> packages/opencode/src/background <-> packages/opencode/src/bus <-> packages/opencode/src/cli <-> packages/opencode/src/cli/cmd <-> packages/opencode/src/cli/cmd/debug <-> packages/opencode/src/cli/tui <-> packages/opencode/src/command <-> packages/opencode/src/config <-> packages/opencode/src/control-plane <-> packages/opencode/src/control-plane/adapters <-> packages/opencode/src/effect <-> packages/opencode/src/env <-> packages/opencode/src/format <-> packages/opencode/src/image <-> packages/opencode/src/installation <-> packages/opencode/src/kilo-sessions <-> packages/opencode/src/kilocode <-> packages/opencode/src/kilocode/agent <-> packages/opencode/src/kilocode/agent-manager <-> packages/opencode/src/kilocode/anaconda-desktop <-> packages/opencode/src/kilocode/anaconda-desktop/tui <-> packages/opencode/src/kilocode/auto-routing <-> packages/opencode/src/kilocode/background-process <-> packages/opencode/src/kilocode/board <-> packages/opencode/src/kilocode/cli <-> packages/opencode/src/kilocode/cli/cmd <-> packages/opencode/src/kilocode/cli/cmd/tui <-> packages/opencode/src/kilocode/cli/cmd/tui/component <-> packages/opencode/src/kilocode/cli/cmd/tui/context <-> packages/opencode/src/kilocode/cloud <-> packages/opencode/src/kilocode/components <-> packages/opencode/src/kilocode/config <-> packages/opencode/src/kilocode/daemon <-> packages/opencode/src/kilocode/marketplace <-> packages/opencode/src/kilocode/mcp <-> packages/opencode/src/kilocode/memory <-> packages/opencode/src/kilocode/notebook <-> packages/opencode/src/kilocode/permission <-> packages/opencode/src/kilocode/plugin <-> packages/opencode/src/kilocode/provider <-> packages/opencode/src/kilocode/question <-> packages/opencode/src/kilocode/review <-> packages/opencode/src/kilocode/sandbox <-> packages/opencode/src/kilocode/server <-> packages/opencode/src/kilocode/session <-> packages/opencode/src/kilocode/session-export <-> packages/opencode/src/kilocode/session-portability <-> packages/opencode/src/kilocode/session-resume <-> packages/opencode/src/kilocode/session/goal <-> packages/opencode/src/kilocode/skills <-> packages/opencode/src/kilocode/snapshot <-> packages/opencode/src/kilocode/suggestion <-> packages/opencode/src/kilocode/suggestion/tui <-> packages/opencode/src/kilocode/tool <-> packages/opencode/src/kilocode/wakeup <-> packages/opencode/src/lsp <-> packages/opencode/src/mcp <-> packages/opencode/src/patch <-> packages/opencode/src/permission <-> packages/opencode/src/plugin <-> packages/opencode/src/project <-> packages/opencode/src/provider <-> packages/opencode/src/question <-> packages/opencode/src/server <-> packages/opencode/src/session <-> packages/opencode/src/share <-> packages/opencode/src/skill <-> packages/opencode/src/snapshot <-> packages/opencode/src/storage <-> packages/opencode/src/tool <-> packages/opencode/src/tool/shell <-> packages/opencode/src/util <-> packages/opencode/src/worktree <-> packages/tui/src <-> packages/tui/src/component <-> packages/tui/src/config <-> packages/tui/src/context <-> packages/tui/src/kilocode <-> packages/tui/src/prompt <-> packages/tui/src/ui <-> packages/tui/src/util",
+   "title": "84 modules import each other; 311 imports go against the layers",
+   "at": "packages/opencode/src/agent/agent.ts",
    "notes": [
-    "upward import: packages/opencode/src/kilocode/commands.ts -> packages/opencode/src/cli/cmd/debug/index.ts",
-    "upward import: packages/opencode/src/cli/cmd/mcp.ts -> packages/opencode/src/mcp/index.ts",
-    "upward import: packages/opencode/src/cli/cmd/mcp.ts -> packages/opencode/src/mcp/auth.ts",
-    "upward import: packages/opencode/src/cli/cmd/mcp.ts -> packages/opencode/src/mcp/oauth-provider.ts",
-    "upward import: packages/opencode/src/cli/cmd/export.ts -> packages/opencode/src/session/schema.ts",
-    "upward import: packages/opencode/src/cli/cmd/github.handler.ts -> packages/opencode/src/session/schema.ts",
-    "upward import: packages/opencode/src/cli/cmd/github.handler.ts -> packages/opencode/src/session/message-v2.ts",
-    "upward import: packages/opencode/src/cli/cmd/session.ts -> packages/opencode/src/session/schema.ts"
+    "upward import: packages/opencode/src/agent/agent.ts -> packages/opencode/src/tool/truncate.ts",
+    "upward import: packages/opencode/src/agent/agent.ts -> packages/opencode/src/plugin/index.ts",
+    "upward import: packages/opencode/src/agent/agent.ts -> packages/opencode/src/kilocode/agent/index.ts",
+    "upward import: packages/opencode/src/bus/index.ts -> packages/opencode/src/project/instance-context.ts",
+    "upward import: packages/opencode/src/cli/cmd/tui.ts -> packages/tui/src/terminal-win32.ts",
+    "upward import: packages/opencode/src/cli/cmd/tui.ts -> packages/opencode/src/kilocode/cli/cmd/tui.ts",
+    "upward import: packages/opencode/src/cli/cmd/acp.ts -> packages/opencode/src/acp/profile.ts",
+    "upward import: packages/opencode/src/cli/cmd/attach.ts -> packages/opencode/src/cli/tui/validate-session.ts",
+    "upward import: packages/opencode/src/cli/cmd/session.ts -> packages/opencode/src/kilocode/wakeup/index.ts",
+    "upward import: packages/opencode/src/config/plugin.ts -> packages/opencode/src/plugin/shared.ts",
+    "upward import: packages/opencode/src/config/tui.ts -> packages/opencode/src/cli/error.ts",
+    "upward import: packages/opencode/src/config/config.ts -> packages/opencode/src/bus/global.ts"
    ],
    "body": [
-    "layers, lowest first: packages/opencode/src/cli/cmd ◀ packages/opencode/src/kilocode ◀ packages/opencode/src/mcp ◀ packages/opencode/src/skill ◀ packages/opencode/src/agent ◀ packages/opencode/src/command ◀ packages/opencode/src/session ◀ packages/opencode/src/cli/cmd/debug"
+    "layers, lowest first: packages/opencode/src/util ◀ packages/opencode/src/account ◀ packages/opencode/src/installation ◀ packages/opencode/src/kilocode/plugin ◀ packages/opencode/src/patch ◀ packages/tui/src/context ◀ packages/opencode/src/effect ◀ packages/opencode/src/background ◀ packages/opencode/src/control-plane/adapters ◀ packages/opencode/src/env ◀ packages/opencode/src/storage ◀ packages/opencode/src/kilocode/session-portability ◀ packages/tui/src/ui ◀ packages/opencode/src/config ◀ packages/opencode/src/format ◀ packages/opencode/src/image ◀ packages/opencode/src/kilocode/session-export ◀ packages/opencode/src/kilocode/skills ◀ packages/opencode/src/kilocode/config ◀ packages/opencode/src/bus ◀ packages/opencode/src/kilocode/session ◀ packages/opencode/src/kilocode/question ◀ packages/opencode/src/question ◀ packages/tui/src/util ◀ packages/tui/src/prompt ◀ packages/opencode/src/provider ◀ packages/opencode/src/kilocode/provider ◀ packages/opencode/src/permission ◀ packages/opencode/src/session ◀ packages/opencode/src/kilocode/agent-manager ◀ packages/opencode/src/kilocode/memory ◀ packages/opencode/src/kilocode/notebook ◀ packages/opencode/src/kilocode/permission ◀ packages/opencode/src/kilocode/snapshot ◀ packages/opencode/src/share ◀ packages/opencode/src/snapshot ◀ packages/opencode/src/kilocode/review ◀ packages/opencode/src/cli/cmd ◀ packages/opencode/src/kilocode ◀ packages/opencode/src/skill ◀ packages/opencode/src/kilocode/mcp ◀ packages/opencode/src/project ◀ packages/opencode/src/control-plane ◀ packages/opencode/src/kilocode/server ◀ packages/opencode/src/kilocode/anaconda-desktop ◀ packages/opencode/src/lsp ◀ packages/opencode/src/kilocode/sandbox ◀ packages/tui/src ◀ packages/opencode/src/kilocode/anaconda-desktop/tui ◀ packages/opencode/src/agent ◀ packages/opencode/src/kilocode/board ◀ packages/opencode/src/kilocode/session-resume ◀ packages/opencode/src/kilocode/cli ◀ packages/opencode/src/cli ◀ packages/opencode/src/kilocode/background-process ◀ packages/opencode/src/kilocode/daemon ◀ packages/opencode/src/server ◀ packages/opencode/src/mcp ◀ packages/opencode/src/command ◀ packages/opencode/src/kilo-sessions ◀ packages/opencode/src/plugin ◀ packages/opencode/src/kilocode/marketplace ◀ packages/opencode/src/tool ◀ packages/opencode/src/kilocode/agent ◀ packages/opencode/src/kilocode/suggestion ◀ packages/opencode/src/kilocode/session/goal ◀ packages/opencode/src/kilocode/wakeup ◀ packages/opencode/src/kilocode/tool ◀ packages/tui/src/config ◀ packages/tui/src/kilocode ◀ packages/opencode/src/kilocode/cli/cmd/tui ◀ packages/opencode/src/kilocode/components ◀ packages/opencode/src/kilocode/cli/cmd/tui/component ◀ packages/tui/src/component ◀ packages/opencode/src/kilocode/cli/cmd/tui/context ◀ packages/opencode/src/cli/cmd/debug ◀ packages/opencode/src/kilocode/cloud ◀ packages/opencode/src/kilocode/auto-routing ◀ packages/opencode/src/kilocode/cli/cmd ◀ packages/opencode/src/cli/tui ◀ packages/opencode/src/acp ◀ packages/opencode/src/tool/shell ◀ packages/opencode/src/worktree ◀ packages/opencode/src/kilocode/suggestion/tui"
    ],
    "status": "new"
   },
   {
    "rule": "module-cycle",
-   "key": "packages/opencode/src/kilocode/agent <-> packages/opencode/src/kilocode/suggestion <-> packages/opencode/src/kilocode/tool <-> packages/opencode/src/tool",
-   "title": "4 modules import each other; 7 imports go against the layers",
-   "at": "packages/opencode/src/kilocode/suggestion/tool.ts",
+   "key": "packages/opencode/src/cli/cmd/run <-> packages/opencode/src/kilocode/cli/cmd/run",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/opencode/src/kilocode/cli/cmd/run/question.shared.ts",
    "notes": [
-    "upward import: packages/opencode/src/kilocode/suggestion/tool.ts -> packages/opencode/src/tool/tool.ts",
-    "upward import: packages/opencode/src/kilocode/tool/task.ts -> packages/opencode/src/kilocode/agent/index.ts",
-    "upward import: packages/opencode/src/kilocode/tool/chart.ts -> packages/opencode/src/tool/tool.ts",
-    "upward import: packages/opencode/src/kilocode/tool/generate-image.ts -> packages/opencode/src/tool/tool.ts",
-    "upward import: packages/opencode/src/kilocode/tool/generate-image.ts -> packages/opencode/src/tool/external-directory.ts",
-    "upward import: packages/opencode/src/kilocode/tool/registry.ts -> packages/opencode/src/tool/recall.ts",
-    "upward import: packages/opencode/src/kilocode/tool/registry.ts -> packages/opencode/src/tool/tool.ts"
+    "upward import: packages/opencode/src/kilocode/cli/cmd/run/question.shared.ts -> packages/opencode/src/cli/cmd/run/question.shared.ts"
    ],
    "body": [
-    "layers, lowest first: packages/opencode/src/kilocode/tool ◀ packages/opencode/src/kilocode/suggestion ◀ packages/opencode/src/tool ◀ packages/opencode/src/kilocode/agent"
+    "layers, lowest first: packages/opencode/src/kilocode/cli/cmd/run ◀ packages/opencode/src/cli/cmd/run"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/opencode/src/kilocode/server/httpapi/groups <-> packages/opencode/src/server/routes/instance/httpapi",
+   "title": "2 modules import each other; 6 imports go against the layers",
+   "at": "packages/opencode/src/kilocode/server/httpapi/groups/agent-usage.ts",
+   "notes": [
+    "upward import: packages/opencode/src/kilocode/server/httpapi/groups/agent-usage.ts -> packages/opencode/src/server/routes/instance/httpapi/errors.ts",
+    "upward import: packages/opencode/src/kilocode/server/httpapi/groups/cloud-agent.ts -> packages/opencode/src/server/routes/instance/httpapi/errors.ts",
+    "upward import: packages/opencode/src/kilocode/server/httpapi/groups/instance-reload.ts -> packages/opencode/src/server/routes/instance/httpapi/errors.ts",
+    "upward import: packages/opencode/src/kilocode/server/httpapi/groups/kilocode.ts -> packages/opencode/src/server/routes/instance/httpapi/errors.ts",
+    "upward import: packages/opencode/src/kilocode/server/httpapi/groups/sandbox.ts -> packages/opencode/src/server/routes/instance/httpapi/errors.ts",
+    "upward import: packages/opencode/src/kilocode/server/httpapi/groups/session-host.ts -> packages/opencode/src/server/routes/instance/httpapi/errors.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/opencode/src/kilocode/server/httpapi/groups ◀ packages/opencode/src/server/routes/instance/httpapi"
    ],
    "status": "new"
   },
@@ -705,24 +750,6 @@
    ],
    "body": [
     "layers, lowest first: packages/session-ui/src/pierre ◀ packages/session-ui/src/v2/components ◀ packages/session-ui/src/components"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "module-cycle",
-   "key": "packages/tui/src/component <-> packages/tui/src/context <-> packages/tui/src/kilocode <-> packages/tui/src/ui",
-   "title": "4 modules import each other; 6 imports go against the layers",
-   "at": "packages/tui/src/ui/dialog-prompt.tsx",
-   "notes": [
-    "upward import: packages/tui/src/ui/dialog-prompt.tsx -> packages/tui/src/component/spinner.tsx",
-    "upward import: packages/tui/src/context/local.tsx -> packages/tui/src/ui/toast.tsx",
-    "upward import: packages/tui/src/context/sync.tsx -> packages/tui/src/ui/toast.tsx",
-    "upward import: packages/tui/src/context/data.tsx -> packages/tui/src/kilocode/hydration.ts",
-    "upward import: packages/tui/src/context/sync.tsx -> packages/tui/src/kilocode/message-order.ts",
-    "upward import: packages/tui/src/context/sync.tsx -> packages/tui/src/kilocode/notices.ts"
-   ],
-   "body": [
-    "layers, lowest first: packages/tui/src/context ◀ packages/tui/src/ui ◀ packages/tui/src/kilocode ◀ packages/tui/src/component"
    ],
    "status": "new"
   },
@@ -757,6 +784,36 @@
    ],
    "body": [
     "layers, lowest first: script/upstream/utils ◀ script/upstream/transforms"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/kilo-vscode/webview-ui/diff-viewer/ReviewDiffItem.tsx#ReviewDiffItem.onGutterUtilityClick",
+   "title": "`onGutterUtilityClick` passes through 3 components that never use it",
+   "at": "packages/kilo-vscode/webview-ui/diff-viewer/ReviewDiffItem.tsx:246",
+   "notes": [
+    "packages/kilo-vscode/webview-ui/diff-viewer/ReviewDiffItem.tsx:246: ReviewDiffItem only hands `onGutterUtilityClick` down",
+    "packages/kilo-vscode/webview-ui/diff-viewer/MarkdownDiffView.tsx:88: MarkdownDiffView only hands `onGutterUtilityClick` down",
+    "packages/kilo-vscode/webview-ui/diff-viewer/MarkdownDiffView.tsx:61: MarkdownPane only hands `onGutterUtilityClick` down"
+   ],
+   "body": [
+    "ReviewDiffItem ━▶ MarkdownDiffView ━▶ MarkdownPane ━▶ MarkdownAnnotationLayer"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/kilo-vscode/webview-ui/diff-viewer/ReviewDiffItem.tsx#ReviewDiffItem.renderAnnotation",
+   "title": "`renderAnnotation` passes through 3 components that never use it",
+   "at": "packages/kilo-vscode/webview-ui/diff-viewer/ReviewDiffItem.tsx:244",
+   "notes": [
+    "packages/kilo-vscode/webview-ui/diff-viewer/ReviewDiffItem.tsx:244: ReviewDiffItem only hands `renderAnnotation` down",
+    "packages/kilo-vscode/webview-ui/diff-viewer/MarkdownDiffView.tsx:86: MarkdownDiffView only hands `renderAnnotation` down",
+    "packages/kilo-vscode/webview-ui/diff-viewer/MarkdownDiffView.tsx:59: MarkdownPane only hands `renderAnnotation` down"
+   ],
+   "body": [
+    "ReviewDiffItem ━▶ MarkdownDiffView ━▶ MarkdownPane ━▶ MarkdownAnnotationLayer"
    ],
    "status": "new"
   },
@@ -918,15 +975,6 @@
   },
   {
    "rule": "wide-directory",
-   "key": "packages/core/src/database/migration",
-   "title": "`packages/core/src/database/migration/` is wide: it holds 44 files and directories, more than 40",
-   "at": "packages/core/src/database/migration/20260127222353_familiar_lady_ursula.ts",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
    "key": "packages/kilo-ui/src/components",
    "title": "`packages/kilo-ui/src/components/` is wide: it holds 83 files and directories, more than 40",
    "at": "packages/kilo-ui/src/components/accordion.tsx",
@@ -1054,7 +1102,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/ui/src/components",
-   "title": "`packages/ui/src/components/` is wide: it holds 78 files and directories, more than 40",
+   "title": "`packages/ui/src/components/` is wide: it holds 75 files and directories, more than 40",
    "at": "packages/ui/src/components/accordion.tsx",
    "notes": [],
    "body": [],

@@ -5,10 +5,11 @@
  "created": "2016-09-22",
  "pushed": "2026-11-25",
  "desc": "Streaming music player that finds free music for you",
- "measuredAt": "2026-11-28T12:47:25.629Z",
+ "measuredAt": "2026-11-29T13:08:46.164Z",
  "commit": "7462fa4057fa0a0bf175208501dcb33d30d2651d",
- "seconds": 1.6,
+ "seconds": 2.1,
  "files": 999,
+ "unresolved": 3,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -39,7 +40,8 @@
     "  packages/ui/src/components/PlayerBar/PlayerBarControls.tsx imports packages/ui/src/components/index.ts: import packages/ui/src/components/Button/Button.tsx directly",
     "  packages/ui/src/components/PlayerBar/PlayerBarRoot.tsx imports packages/ui/src/components/index.ts: import packages/ui/src/components/BottomBar.tsx directly",
     "  packages/ui/src/components/PlayerBar/PlayerBarVolume.tsx imports packages/ui/src/components/index.ts: import packages/ui/src/components/Button/Button.tsx, packages/ui/src/components/Slider/Slider.tsx directly",
-    "  packages/ui/src/components/TrackTable/Headers/TextHeader.tsx imports packages/ui/src/index.ts: import packages/ui/src/utils.ts directly"
+    "  packages/ui/src/components/TrackTable/Headers/TextHeader.tsx imports packages/ui/src/index.ts: import packages/ui/src/utils.ts directly",
+    "  packages/ui/src/index.ts also loads @nuclearplayer/tailwind-config, @fontsource/dm-sans/400.css, @fontsource/dm-sans/700.css, @fontsource/bricolage-grotesque/800.css, @fontsource/space-mono/400.css for side effects: keep those imports where they still run first"
    ],
    "status": "new"
   },

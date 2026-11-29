@@ -5,10 +5,11 @@
  "created": "2016-11-16",
  "pushed": "2026-11-24",
  "desc": "The open-source hub to build & deploy GPT/LLM Agents ⚡️",
- "measuredAt": "2026-11-28T12:50:09.045Z",
+ "measuredAt": "2026-11-29T13:12:31.263Z",
  "commit": "5e29a779b495f6f6e134fbd8764d2b7edf38fdcc",
- "seconds": 5,
+ "seconds": 30.6,
  "files": 2520,
+ "unresolved": 0,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -191,6 +192,18 @@
   },
   {
    "rule": "import-cycle",
+   "key": "integrations/anthropic/src/actions/generate-content.ts <-> integrations/anthropic/src/index.ts",
+   "title": "2 files import each other",
+   "at": "integrations/anthropic/src/actions/generate-content.ts",
+   "notes": [
+    "integrations/anthropic/src/actions/generate-content.ts imports integrations/anthropic/src/index.ts",
+    "integrations/anthropic/src/index.ts imports integrations/anthropic/src/actions/generate-content.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
    "key": "integrations/bigcommerce-sync/src/actions/index.ts <-> integrations/bigcommerce-sync/src/actions/sync-products.ts <-> integrations/bigcommerce-sync/src/index.ts",
    "title": "3 files import each other",
    "at": "integrations/bigcommerce-sync/src/actions/sync-products.ts",
@@ -213,6 +226,22 @@
     "integrations/docusign/src/docusign-api/utils.ts imports integrations/docusign/src/docusign-api/index.ts"
    ],
    "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "integrations/gmail/src/actions/action-wrapper.ts <-> integrations/gmail/src/actions/change-message-labels.ts <-> integrations/gmail/src/actions/create-draft.ts <-> integrations/gmail/src/actions/create-label.ts <-> integrations/gmail/src/actions/delete-draft.ts <-> integrations/gmail/src/actions/delete-label.ts <-> integrations/gmail/src/actions/delete-message.ts <-> integrations/gmail/src/actions/get-draft.ts <-> integrations/gmail/src/actions/get-label.ts <-> integrations/gmail/src/actions/get-message-attachment-from-mail.ts <-> integrations/gmail/src/actions/get-message-attachment.ts <-> integrations/gmail/src/actions/get-thread.ts <-> integrations/gmail/src/actions/index.ts <-> integrations/gmail/src/actions/list-drafts.ts <-> integrations/gmail/src/actions/list-labels.ts <-> integrations/gmail/src/actions/list-threads.ts <-> integrations/gmail/src/actions/send-draft.ts <-> integrations/gmail/src/actions/trash-message.ts <-> integrations/gmail/src/actions/trash-thread.ts <-> integrations/gmail/src/actions/untrash-message.ts <-> integrations/gmail/src/actions/untrash-thread.ts <-> integrations/gmail/src/actions/update-draft.ts <-> integrations/gmail/src/actions/update-label.ts <-> integrations/gmail/src/index.ts",
+   "title": "24 files import each other",
+   "at": "integrations/gmail/src/actions/action-wrapper.ts",
+   "notes": [
+    "integrations/gmail/src/actions/action-wrapper.ts imports integrations/gmail/src/index.ts",
+    "integrations/gmail/src/index.ts imports integrations/gmail/src/actions/index.ts",
+    "integrations/gmail/src/actions/index.ts imports integrations/gmail/src/actions/change-message-labels.ts",
+    "integrations/gmail/src/actions/change-message-labels.ts imports integrations/gmail/src/actions/action-wrapper.ts"
+   ],
+   "body": [
+    "in the cycle: integrations/gmail/src/actions/action-wrapper.ts, integrations/gmail/src/actions/change-message-labels.ts, integrations/gmail/src/actions/create-draft.ts, integrations/gmail/src/actions/create-label.ts, integrations/gmail/src/actions/delete-draft.ts, integrations/gmail/src/actions/delete-label.ts, integrations/gmail/src/actions/delete-message.ts, and 17 more"
+   ],
    "status": "new"
   },
   {
@@ -241,8 +270,20 @@
   },
   {
    "rule": "import-cycle",
-   "key": "integrations/slack/src/setup.ts <-> integrations/slack/src/slack-api/index.ts <-> integrations/slack/src/slack-api/slack-client.ts <-> integrations/slack/src/slack-api/slack-manifest-client.ts",
-   "title": "4 files import each other",
+   "key": "integrations/mailchimp/src/client/index.ts <-> integrations/mailchimp/src/utils.ts",
+   "title": "2 files import each other",
+   "at": "integrations/mailchimp/src/client/index.ts",
+   "notes": [
+    "integrations/mailchimp/src/client/index.ts imports integrations/mailchimp/src/utils.ts",
+    "integrations/mailchimp/src/utils.ts imports integrations/mailchimp/src/client/index.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "integrations/slack/src/misc/utils.ts <-> integrations/slack/src/setup.ts <-> integrations/slack/src/slack-api/index.ts <-> integrations/slack/src/slack-api/slack-client.ts <-> integrations/slack/src/slack-api/slack-manifest-client.ts",
+   "title": "5 files import each other",
    "at": "integrations/slack/src/setup.ts",
    "notes": [
     "integrations/slack/src/setup.ts imports integrations/slack/src/slack-api/index.ts",
@@ -250,7 +291,7 @@
     "integrations/slack/src/slack-api/slack-manifest-client.ts imports integrations/slack/src/setup.ts"
    ],
    "body": [
-    "in the cycle: integrations/slack/src/setup.ts, integrations/slack/src/slack-api/index.ts, integrations/slack/src/slack-api/slack-client.ts, integrations/slack/src/slack-api/slack-manifest-client.ts"
+    "in the cycle: integrations/slack/src/misc/utils.ts, integrations/slack/src/setup.ts, integrations/slack/src/slack-api/index.ts, integrations/slack/src/slack-api/slack-client.ts, integrations/slack/src/slack-api/slack-manifest-client.ts"
    ],
    "status": "new"
   },
@@ -281,6 +322,51 @@
     "packages/common/src/speech-to-text/openai.ts imports packages/common/src/speech-to-text/index.ts"
    ],
    "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/zui/src/transforms/zui-from-json-schema-legacy/parsers/parseAllOf.ts <-> packages/zui/src/transforms/zui-from-json-schema-legacy/parsers/parseAnyOf.ts <-> packages/zui/src/transforms/zui-from-json-schema-legacy/parsers/parseArray.ts <-> packages/zui/src/transforms/zui-from-json-schema-legacy/parsers/parseDiscriminator.ts <-> packages/zui/src/transforms/zui-from-json-schema-legacy/parsers/parseIfThenElse.ts <-> packages/zui/src/transforms/zui-from-json-schema-legacy/parsers/parseMultipleType.ts <-> packages/zui/src/transforms/zui-from-json-schema-legacy/parsers/parseNot.ts <-> packages/zui/src/transforms/zui-from-json-schema-legacy/parsers/parseNullable.ts <-> packages/zui/src/transforms/zui-from-json-schema-legacy/parsers/parseObject.ts <-> packages/zui/src/transforms/zui-from-json-schema-legacy/parsers/parseOneOf.ts <-> packages/zui/src/transforms/zui-from-json-schema-legacy/parsers/parseSchema.ts",
+   "title": "11 files import each other",
+   "at": "packages/zui/src/transforms/zui-from-json-schema-legacy/parsers/parseAllOf.ts",
+   "notes": [
+    "packages/zui/src/transforms/zui-from-json-schema-legacy/parsers/parseAllOf.ts imports packages/zui/src/transforms/zui-from-json-schema-legacy/parsers/parseSchema.ts",
+    "packages/zui/src/transforms/zui-from-json-schema-legacy/parsers/parseSchema.ts imports packages/zui/src/transforms/zui-from-json-schema-legacy/parsers/parseAllOf.ts"
+   ],
+   "body": [
+    "in the cycle: packages/zui/src/transforms/zui-from-json-schema-legacy/parsers/parseAllOf.ts, packages/zui/src/transforms/zui-from-json-schema-legacy/parsers/parseAnyOf.ts, packages/zui/src/transforms/zui-from-json-schema-legacy/parsers/parseArray.ts, packages/zui/src/transforms/zui-from-json-schema-legacy/parsers/parseDiscriminator.ts, packages/zui/src/transforms/zui-from-json-schema-legacy/parsers/parseIfThenElse.ts, packages/zui/src/transforms/zui-from-json-schema-legacy/parsers/parseMultipleType.ts, packages/zui/src/transforms/zui-from-json-schema-legacy/parsers/parseNot.ts, and 4 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/zui/src/transforms/zui-to-json-schema-legacy/parseDef.ts <-> packages/zui/src/transforms/zui-to-json-schema-legacy/parsers/array.ts <-> packages/zui/src/transforms/zui-to-json-schema-legacy/parsers/branded.ts <-> packages/zui/src/transforms/zui-to-json-schema-legacy/parsers/catch.ts <-> packages/zui/src/transforms/zui-to-json-schema-legacy/parsers/default.ts <-> packages/zui/src/transforms/zui-to-json-schema-legacy/parsers/effects.ts <-> packages/zui/src/transforms/zui-to-json-schema-legacy/parsers/intersection.ts <-> packages/zui/src/transforms/zui-to-json-schema-legacy/parsers/map.ts <-> packages/zui/src/transforms/zui-to-json-schema-legacy/parsers/nullable.ts <-> packages/zui/src/transforms/zui-to-json-schema-legacy/parsers/object.ts <-> packages/zui/src/transforms/zui-to-json-schema-legacy/parsers/optional.ts <-> packages/zui/src/transforms/zui-to-json-schema-legacy/parsers/pipeline.ts <-> packages/zui/src/transforms/zui-to-json-schema-legacy/parsers/promise.ts <-> packages/zui/src/transforms/zui-to-json-schema-legacy/parsers/readonly.ts <-> packages/zui/src/transforms/zui-to-json-schema-legacy/parsers/record.ts <-> packages/zui/src/transforms/zui-to-json-schema-legacy/parsers/set.ts <-> packages/zui/src/transforms/zui-to-json-schema-legacy/parsers/tuple.ts <-> packages/zui/src/transforms/zui-to-json-schema-legacy/parsers/union.ts",
+   "title": "18 files import each other",
+   "at": "packages/zui/src/transforms/zui-to-json-schema-legacy/parseDef.ts",
+   "notes": [
+    "packages/zui/src/transforms/zui-to-json-schema-legacy/parseDef.ts imports packages/zui/src/transforms/zui-to-json-schema-legacy/parsers/array.ts",
+    "packages/zui/src/transforms/zui-to-json-schema-legacy/parsers/array.ts imports packages/zui/src/transforms/zui-to-json-schema-legacy/parseDef.ts"
+   ],
+   "body": [
+    "in the cycle: packages/zui/src/transforms/zui-to-json-schema-legacy/parseDef.ts, packages/zui/src/transforms/zui-to-json-schema-legacy/parsers/array.ts, packages/zui/src/transforms/zui-to-json-schema-legacy/parsers/branded.ts, packages/zui/src/transforms/zui-to-json-schema-legacy/parsers/catch.ts, packages/zui/src/transforms/zui-to-json-schema-legacy/parsers/default.ts, packages/zui/src/transforms/zui-to-json-schema-legacy/parsers/effects.ts, packages/zui/src/transforms/zui-to-json-schema-legacy/parsers/intersection.ts, and 11 more"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/zui/src/z/guards.ts <-> packages/zui/src/z/types/effects/index.ts <-> packages/zui/src/z/types/function/index.ts <-> packages/zui/src/z/types/index.ts <-> packages/zui/src/z/types/object/index.ts <-> packages/zui/src/z/types/union/index.ts",
+   "title": "6 files import each other",
+   "at": "packages/zui/src/z/guards.ts",
+   "notes": [
+    "packages/zui/src/z/guards.ts imports packages/zui/src/z/types/index.ts",
+    "packages/zui/src/z/types/index.ts imports packages/zui/src/z/types/function/index.ts",
+    "packages/zui/src/z/types/function/index.ts imports packages/zui/src/z/guards.ts"
+   ],
+   "body": [
+    "in the cycle: packages/zui/src/z/guards.ts, packages/zui/src/z/types/effects/index.ts, packages/zui/src/z/types/function/index.ts, packages/zui/src/z/types/index.ts, packages/zui/src/z/types/object/index.ts, packages/zui/src/z/types/union/index.ts",
+    "closes only through a barrel, the cheap fix:",
+    "  packages/zui/src/z/guards.ts imports packages/zui/src/z/types/index.ts: import packages/zui/src/z/types/basetype/index.ts directly"
+   ],
    "status": "new"
   },
   {

@@ -5,10 +5,11 @@
  "created": "2023-08-03",
  "pushed": "2026-11-25",
  "desc": "Docmost is an open-source collaborative wiki and documentation software. It is an open-source alternative to Confluence and Notion.",
- "measuredAt": "2026-11-28T12:46:05.909Z",
+ "measuredAt": "2026-11-29T13:07:24.248Z",
  "commit": "1f5e550518fcffa996ebc91939bc8639e171da2b",
- "seconds": 4,
+ "seconds": 4.3,
  "files": 1807,
+ "unresolved": 0,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -95,7 +96,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/server/src/core/group/services/group-user.service.ts#GroupUserService->GroupService",
-   "title": "`GroupUserService` reaches `GroupService` through forwardRef: a dependency cycle is silenced, not removed",
+   "title": "`GroupUserService` reaches `GroupService` through forwardRef: the reference is deferred because the two cannot be loaded in order",
    "at": "apps/server/src/core/group/services/group-user.service.ts:36",
    "notes": [],
    "body": [
@@ -106,7 +107,7 @@
   {
    "rule": "forward-ref",
    "key": "apps/server/src/core/group/services/group.service.ts#GroupService->GroupUserService",
-   "title": "`GroupService` reaches `GroupUserService` through forwardRef: a dependency cycle is silenced, not removed",
+   "title": "`GroupService` reaches `GroupUserService` through forwardRef: the reference is deferred because the two cannot be loaded in order",
    "at": "apps/server/src/core/group/services/group.service.ts:31",
    "notes": [],
    "body": [
@@ -155,6 +156,21 @@
    "body": [
     "in the cycle: apps/client/src/ee/base/components/row-detail-modal/fields/detail-field.tsx, apps/client/src/ee/base/components/row-detail-modal/fields/field-cell-adapter.tsx, apps/client/src/ee/base/components/row-detail-modal/fields/field-choice.tsx, apps/client/src/ee/base/components/row-detail-modal/fields/field-date.tsx, apps/client/src/ee/base/components/row-detail-modal/fields/field-long-text.tsx, apps/client/src/ee/base/components/row-detail-modal/fields/field-number.tsx, apps/client/src/ee/base/components/row-detail-modal/fields/field-text.tsx"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/client/src/ee/base/queries/base-row-query.ts <-> apps/client/src/ee/base/queries/row-update-chain.ts <-> apps/client/src/ee/base/queries/rows-refresh.ts",
+   "title": "3 files import each other",
+   "at": "apps/client/src/ee/base/queries/base-row-query.ts",
+   "notes": [
+    "apps/client/src/ee/base/queries/base-row-query.ts imports apps/client/src/ee/base/queries/rows-refresh.ts",
+    "apps/client/src/ee/base/queries/rows-refresh.ts imports apps/client/src/ee/base/queries/base-row-query.ts"
+   ],
+   "body": [
+    "in the cycle: apps/client/src/ee/base/queries/base-row-query.ts, apps/client/src/ee/base/queries/row-update-chain.ts, apps/client/src/ee/base/queries/rows-refresh.ts"
+   ],
+   "part": "module-cycle",
    "status": "new"
   },
   {
@@ -501,7 +517,7 @@
   {
    "rule": "shallow-module",
    "key": "apps/server/src/integrations/storage/storage.service.ts",
-   "title": "`apps/server/src/integrations/storage/storage.service.ts` has 7 functions that only pass their arguments on",
+   "title": "`apps/server/src/integrations/storage/storage.service.ts` has 8 functions that only pass their arguments on",
    "at": "apps/server/src/integrations/storage/storage.service.ts:28",
    "notes": [
     "apps/server/src/integrations/storage/storage.service.ts:28: StorageService.read ━▶ this.storageDriver.read (apps/server/src/integrations/storage/interfaces/storage-driver.interface.ts)",
@@ -510,7 +526,8 @@
     "apps/server/src/integrations/storage/storage.service.ts:43: StorageService.exists ━▶ this.storageDriver.exists (apps/server/src/integrations/storage/interfaces/storage-driver.interface.ts)",
     "apps/server/src/integrations/storage/storage.service.ts:47: StorageService.getSignedUrl ━▶ this.storageDriver.getSignedUrl (apps/server/src/integrations/storage/interfaces/storage-driver.interface.ts)",
     "apps/server/src/integrations/storage/storage.service.ts:51: StorageService.getUrl ━▶ this.storageDriver.getUrl (apps/server/src/integrations/storage/interfaces/storage-driver.interface.ts)",
-    "apps/server/src/integrations/storage/storage.service.ts:55: StorageService.delete ━▶ this.storageDriver.delete (apps/server/src/integrations/storage/interfaces/storage-driver.interface.ts)"
+    "apps/server/src/integrations/storage/storage.service.ts:55: StorageService.delete ━▶ this.storageDriver.delete (apps/server/src/integrations/storage/interfaces/storage-driver.interface.ts)",
+    "apps/server/src/integrations/storage/storage.service.ts:59: StorageService.getDriverName ━▶ this.storageDriver.getDriverName (apps/server/src/integrations/storage/interfaces/storage-driver.interface.ts)"
    ],
    "body": [
     "each one adds a name to learn and hides nothing"
@@ -543,44 +560,44 @@
   {
    "rule": "wide-injection",
    "key": "apps/server/src/core/attachment/attachment.controller.ts#AttachmentController",
-   "title": "`AttachmentController` depends on 13 collaborators, more than 9",
+   "title": "`AttachmentController` depends on 14 collaborators, more than 9",
    "at": "apps/server/src/core/attachment/attachment.controller.ts:88",
    "notes": [],
    "body": [
-    "AttachmentController ━▶ AttachmentService, StorageService, WorkspaceAbilityFactory, SpaceAbilityFactory, PageRepo, AttachmentRepo, EnvironmentService, TokenService, PageAccessService, DomainService, TemplateRepo, SpaceMemberRepo, ModuleRef"
+    "AttachmentController ━▶ AttachmentService, StorageService, WorkspaceAbilityFactory, SpaceAbilityFactory, PageRepo, AttachmentRepo, EnvironmentService, TokenService, PageAccessService, DomainService, IAuditService, TemplateRepo, SpaceMemberRepo, ModuleRef"
    ],
    "status": "new"
   },
   {
    "rule": "wide-injection",
    "key": "apps/server/src/core/auth/services/auth.service.ts#AuthService",
-   "title": "`AuthService` depends on 12 collaborators, more than 9",
+   "title": "`AuthService` depends on 13 collaborators, more than 9",
    "at": "apps/server/src/core/auth/services/auth.service.ts:52",
    "notes": [],
    "body": [
-    "AuthService ━▶ SignupService, TokenService, SessionService, UserSessionRepo, UserRepo, UserTokenRepo, MailService, DomainService, EnvironmentService, EventEmitter2, KyselyDB, WsService"
+    "AuthService ━▶ SignupService, TokenService, SessionService, UserSessionRepo, UserRepo, UserTokenRepo, MailService, DomainService, EnvironmentService, EventEmitter2, KyselyDB, IAuditService, WsService"
    ],
    "status": "new"
   },
   {
    "rule": "wide-injection",
    "key": "apps/server/src/core/group/services/group-user.service.ts#GroupUserService",
-   "title": "`GroupUserService` depends on 10 collaborators, more than 9",
+   "title": "`GroupUserService` depends on 11 collaborators, more than 9",
    "at": "apps/server/src/core/group/services/group-user.service.ts:32",
    "notes": [],
    "body": [
-    "GroupUserService ━▶ GroupUserRepo, SpaceMemberRepo, UserRepo, GroupService, WatcherRepo, FavoriteRepo, KyselyDB, WsService, PagePermissionRepo, CollabAccessService"
+    "GroupUserService ━▶ GroupUserRepo, SpaceMemberRepo, UserRepo, GroupService, WatcherRepo, FavoriteRepo, KyselyDB, IAuditService, WsService, PagePermissionRepo, CollabAccessService"
    ],
    "status": "new"
   },
   {
    "rule": "wide-injection",
    "key": "apps/server/src/core/integration/oauth/oauth.service.ts#OAuthService",
-   "title": "`OAuthService` depends on 11 collaborators, more than 9",
+   "title": "`OAuthService` depends on 12 collaborators, more than 9",
    "at": "apps/server/src/core/integration/oauth/oauth.service.ts:114",
    "notes": [],
    "body": [
-    "OAuthService ━▶ KyselyDB, EnvironmentService, DomainService, IntegrationRegistry, IntegrationRepo, IntegrationConnectionRepo, WorkspaceRepo, EncryptionService, UserRepo, WorkspaceAbilityFactory, RedisService"
+    "OAuthService ━▶ KyselyDB, EnvironmentService, DomainService, IntegrationRegistry, IntegrationRepo, IntegrationConnectionRepo, WorkspaceRepo, EncryptionService, UserRepo, WorkspaceAbilityFactory, IAuditService, RedisService"
    ],
    "status": "new"
   },
@@ -598,22 +615,33 @@
   {
    "rule": "wide-injection",
    "key": "apps/server/src/core/space/services/space.service.ts#SpaceService",
-   "title": "`SpaceService` depends on 10 collaborators, more than 9",
+   "title": "`SpaceService` depends on 11 collaborators, more than 9",
    "at": "apps/server/src/core/space/services/space.service.ts:39",
    "notes": [],
    "body": [
-    "SpaceService ━▶ SpaceRepo, SpaceMemberService, ShareRepo, WorkspaceRepo, LicenseCheckService, KyselyDB, Queue, WsService, PageRepo, PagePermissionRepo"
+    "SpaceService ━▶ SpaceRepo, SpaceMemberService, ShareRepo, WorkspaceRepo, LicenseCheckService, KyselyDB, Queue, IAuditService, WsService, PageRepo, PagePermissionRepo"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "wide-injection",
+   "key": "apps/server/src/core/workspace/services/workspace-invitation.service.ts#WorkspaceInvitationService",
+   "title": "`WorkspaceInvitationService` depends on 10 collaborators, more than 9",
+   "at": "apps/server/src/core/workspace/services/workspace-invitation.service.ts:56",
+   "notes": [],
+   "body": [
+    "WorkspaceInvitationService ━▶ UserRepo, GroupUserRepo, MailService, DomainService, TokenService, SessionService, KyselyDB, Queue, EnvironmentService, IAuditService"
    ],
    "status": "new"
   },
   {
    "rule": "wide-injection",
    "key": "apps/server/src/core/workspace/services/workspace.service.ts#WorkspaceService",
-   "title": "`WorkspaceService` depends on 21 collaborators, more than 9",
+   "title": "`WorkspaceService` depends on 22 collaborators, more than 9",
    "at": "apps/server/src/core/workspace/services/workspace.service.ts:69",
    "notes": [],
    "body": [
-    "WorkspaceService ━▶ WorkspaceRepo, SpaceService, SpaceMemberService, GroupRepo, GroupUserRepo, UserRepo, EnvironmentService, DomainService, LicenseCheckService, ShareRepo, PublicSpaceRepo, WatcherRepo, FavoriteRepo, KyselyDB, Queue, Queue, Queue, UserSessionRepo, IntegrationConnectionRepo, WsService, CollabAccessService"
+    "WorkspaceService ━▶ WorkspaceRepo, SpaceService, SpaceMemberService, GroupRepo, GroupUserRepo, UserRepo, EnvironmentService, DomainService, LicenseCheckService, ShareRepo, PublicSpaceRepo, WatcherRepo, FavoriteRepo, KyselyDB, Queue, Queue, Queue, IAuditService, UserSessionRepo, IntegrationConnectionRepo, WsService, CollabAccessService"
    ],
    "status": "new"
   }

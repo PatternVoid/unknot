@@ -5,10 +5,11 @@
  "created": "2020-03-25",
  "pushed": "2026-11-20",
  "desc": "A one-of-a-kind resume builder that keeps your privacy in mind. Completely secure, customizable, portable, open-source and free forever. Try",
- "measuredAt": "2026-11-28T12:39:34.841Z",
+ "measuredAt": "2026-11-29T12:59:28.976Z",
  "commit": "897bcf8e740a4ee918ac27d0dc17e1edd105446a",
- "seconds": 5.3,
- "files": 1488,
+ "seconds": 9.2,
+ "files": 1485,
+ "unresolved": 0,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -98,6 +99,43 @@
   },
   {
    "rule": "module-cycle",
+   "key": "apps/mobile/src/api <-> apps/mobile/src/auth <-> apps/mobile/src/data <-> apps/mobile/src/dev/storyboard <-> apps/mobile/src/features/auth <-> apps/mobile/src/features/settings <-> apps/mobile/src/render <-> apps/mobile/src/ui",
+   "title": "8 modules import each other; 21 imports go against the layers",
+   "at": "apps/mobile/src/features/auth/ConsentScreen.tsx",
+   "notes": [
+    "upward import: apps/mobile/src/features/auth/ConsentScreen.tsx -> apps/mobile/src/features/settings/storyboard-view.ts",
+    "upward import: apps/mobile/src/auth/session.ts -> apps/mobile/src/data/clock.ts",
+    "upward import: apps/mobile/src/auth/session.ts -> apps/mobile/src/data/fixtures.ts",
+    "upward import: apps/mobile/src/dev/storyboard/backdrop.tsx -> apps/mobile/src/features/settings/SignOutDialog.tsx",
+    "upward import: apps/mobile/src/dev/storyboard/backdrop.tsx -> apps/mobile/src/features/settings/storyboard.ts",
+    "upward import: apps/mobile/src/data/ats-sample.ts -> apps/mobile/src/render/page-renderer.ts",
+    "upward import: apps/mobile/src/data/platform.ts -> apps/mobile/src/render/page-renderer.ts",
+    "upward import: apps/mobile/src/data/download.ts -> apps/mobile/src/render/page-renderer.ts",
+    "upward import: apps/mobile/src/dev/storyboard/harness.tsx -> apps/mobile/src/ui/motion.tsx",
+    "upward import: apps/mobile/src/dev/storyboard/harness.tsx -> apps/mobile/src/ui/tokens.ts",
+    "upward import: apps/mobile/src/dev/storyboard/capture.tsx -> apps/mobile/src/ui/motion.tsx",
+    "upward import: apps/mobile/src/dev/storyboard/capture.tsx -> apps/mobile/src/ui/theme.tsx"
+   ],
+   "body": [
+    "layers, lowest first: apps/mobile/src/auth ◀ apps/mobile/src/dev/storyboard ◀ apps/mobile/src/ui ◀ apps/mobile/src/data ◀ apps/mobile/src/api ◀ apps/mobile/src/render ◀ apps/mobile/src/features/auth ◀ apps/mobile/src/features/settings"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/mobile/src/features/applications <-> apps/mobile/src/features/workspace",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/mobile/src/features/applications/DetailScreen.tsx",
+   "notes": [
+    "upward import: apps/mobile/src/features/applications/DetailScreen.tsx -> apps/mobile/src/features/workspace/shared.tsx"
+   ],
+   "body": [
+    "layers, lowest first: apps/mobile/src/features/applications ◀ apps/mobile/src/features/workspace"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
    "key": "apps/mobile/src/features/builder/download <-> apps/mobile/src/features/builder/share <-> apps/mobile/src/features/builder/shared",
    "title": "3 modules import each other; 2 imports go against the layers",
    "at": "apps/mobile/src/features/builder/download/download-screen.tsx",
@@ -122,6 +160,30 @@
    ],
    "body": [
     "layers, lowest first: apps/server/src/rpc ◀ apps/server/src/mcp ◀ apps/server/src/openapi ◀ apps/server/src/http"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/web/src/components/calm <-> apps/web/src/components/input <-> apps/web/src/components/layout <-> apps/web/src/components/ui <-> apps/web/src/dialogs <-> apps/web/src/features/ai <-> apps/web/src/features/applications <-> apps/web/src/features/applications/components <-> apps/web/src/features/assistant <-> apps/web/src/features/ats-checker <-> apps/web/src/features/ats-checker/report <-> apps/web/src/features/career <-> apps/web/src/features/career/knowledge <-> apps/web/src/features/command-palette <-> apps/web/src/features/documents <-> apps/web/src/features/keyboard-shortcuts <-> apps/web/src/features/letters <-> apps/web/src/features/locale <-> apps/web/src/features/resume/builder <-> apps/web/src/features/resume/editor <-> apps/web/src/features/resume/editor/check <-> apps/web/src/features/resume/editor/chrome <-> apps/web/src/features/resume/editor/design <-> apps/web/src/features/resume/editor/proposals <-> apps/web/src/features/resume/editor/write <-> apps/web/src/features/resume/preview <-> apps/web/src/features/resume/share <-> apps/web/src/features/settings <-> apps/web/src/features/settings/ai <-> apps/web/src/features/settings/integrations/components <-> apps/web/src/features/settings/integrations/hooks <-> apps/web/src/features/trash <-> apps/web/src/features/user <-> apps/web/src/hooks <-> apps/web/src/libs/auth <-> apps/web/src/libs/orpc",
+   "title": "36 modules import each other; 43 imports go against the layers",
+   "at": "apps/web/src/components/layout/phone-header-actions.tsx",
+   "notes": [
+    "upward import: apps/web/src/components/layout/phone-header-actions.tsx -> apps/web/src/features/command-palette/store.ts",
+    "upward import: apps/web/src/components/ui/date-field.tsx -> apps/web/src/features/career/shared.tsx",
+    "upward import: apps/web/src/features/applications/use-application-actions.ts -> apps/web/src/features/career/shared.tsx",
+    "upward import: apps/web/src/features/assistant/document.ts -> apps/web/src/features/letters/store.ts",
+    "upward import: apps/web/src/features/assistant/document.ts -> apps/web/src/features/resume/editor/write/model.ts",
+    "upward import: apps/web/src/features/assistant/accept-on-copy.ts -> apps/web/src/features/documents/new-documents.ts",
+    "upward import: apps/web/src/features/assistant/remember-message.tsx -> apps/web/src/features/career/knowledge/fact-categories.ts",
+    "upward import: apps/web/src/features/assistant/conversation.tsx -> apps/web/src/features/career/shared.tsx",
+    "upward import: apps/web/src/features/assistant/conversation.tsx -> apps/web/src/features/settings/ai/web-access.tsx",
+    "upward import: apps/web/src/features/assistant/assistant-panel.tsx -> apps/web/src/dialogs/store.ts",
+    "upward import: apps/web/src/features/assistant/assistant-panel.tsx -> apps/web/src/features/resume/share/format.ts",
+    "upward import: apps/web/src/features/career/offers.tsx -> apps/web/src/features/applications/components/list-view.tsx"
+   ],
+   "body": [
+    "layers, lowest first: apps/web/src/components/calm ◀ apps/web/src/libs/orpc ◀ apps/web/src/features/settings/integrations/hooks ◀ apps/web/src/features/resume/builder ◀ apps/web/src/features/resume/editor/proposals ◀ apps/web/src/features/resume/preview ◀ apps/web/src/features/applications ◀ apps/web/src/libs/auth ◀ apps/web/src/features/user ◀ apps/web/src/hooks ◀ apps/web/src/components/input ◀ apps/web/src/components/ui ◀ apps/web/src/features/ats-checker/report ◀ apps/web/src/features/locale ◀ apps/web/src/features/resume/editor/design ◀ apps/web/src/features/settings/integrations/components ◀ apps/web/src/features/resume/editor ◀ apps/web/src/features/assistant ◀ apps/web/src/components/layout ◀ apps/web/src/features/keyboard-shortcuts ◀ apps/web/src/features/career/knowledge ◀ apps/web/src/features/command-palette ◀ apps/web/src/features/resume/editor/chrome ◀ apps/web/src/features/documents ◀ apps/web/src/dialogs ◀ apps/web/src/features/ats-checker ◀ apps/web/src/features/settings/ai ◀ apps/web/src/features/ai ◀ apps/web/src/features/resume/editor/write ◀ apps/web/src/features/career ◀ apps/web/src/features/applications/components ◀ apps/web/src/features/trash ◀ apps/web/src/features/settings ◀ apps/web/src/features/letters ◀ apps/web/src/features/resume/editor/check ◀ apps/web/src/features/resume/share"
    ],
    "status": "new"
   },
@@ -174,6 +236,35 @@
    "status": "new"
   },
   {
+   "rule": "prop-drilling",
+   "key": "apps/web/src/features/assistant/conversation.tsx#MessageView.factText",
+   "title": "`factText` passes through 5 components that never use it",
+   "at": "apps/web/src/features/assistant/conversation.tsx:624",
+   "notes": [
+    "apps/web/src/features/assistant/conversation.tsx:624: MessageView only hands `factText` down",
+    "apps/web/src/features/assistant/conversation.tsx:948: ToolPartView only hands `factText` down",
+    "apps/web/src/features/resume/editor/proposals/proposal-list.tsx:257: ChangeSet only hands `factText` down",
+    "apps/web/src/features/resume/editor/proposals/proposal-list.tsx:492: ProposalItem only hands `factText` down",
+    "apps/web/src/features/resume/editor/proposals/proposal-list.tsx:633: ProposalReview only hands `factText` down"
+   ],
+   "body": [
+    "MessageView ━▶ ToolPartView ━▶ ChangeSet ━▶ ProposalItem ━▶ ProposalReview ━▶ Evidence"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "apps/web/src/features/career/pending-commits.ts#pendingCommits",
+   "title": "`pendingCommits` is module state that 2 other files change",
+   "at": "apps/web/src/features/career/pending-commits.ts:2",
+   "notes": [
+    "apps/web/src/features/career/hooks.ts:318: writes to pendingCommits",
+    "apps/web/src/features/career/shared.tsx:164: writes to pendingCommits"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
    "rule": "wide-component",
    "key": "apps/web/src/features/career/offer-entry.tsx#OfferForm",
    "title": "`OfferForm` holds 15 pieces of state and 1 effect, more than 15 together",
@@ -194,7 +285,7 @@
   {
    "rule": "wide-directory",
    "key": "apps/mobile/src/ui",
-   "title": "`apps/mobile/src/ui/` is wide: it holds 46 files and directories, more than 40",
+   "title": "`apps/mobile/src/ui/` is wide: it holds 45 files and directories, more than 40",
    "at": "apps/mobile/src/ui/BoardDrag.tsx",
    "notes": [],
    "body": [],

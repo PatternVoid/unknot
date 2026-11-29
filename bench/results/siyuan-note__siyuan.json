@@ -5,10 +5,11 @@
  "created": "2020-08-30",
  "pushed": "2026-11-26",
  "desc": "An open-source, privacy-first, self-hosted knowledge workspace where humans and AI agents work together 开源、隐私优先、自托管的知识工作空间，让人与智能体在此协作",
- "measuredAt": "2026-11-28T12:39:12.941Z",
+ "measuredAt": "2026-11-29T12:59:24.031Z",
  "commit": "c901a60323f3ad22867145f16ace0cface627b5a",
- "seconds": 8.8,
- "files": 1424,
+ "seconds": 9.3,
+ "files": 1443,
+ "unresolved": 0,
  "findings": [
   {
    "rule": "field-leak",
@@ -719,6 +720,204 @@
    "status": "new"
   },
   {
+   "rule": "import-cycle",
+   "key": "app/src/boot/globalEvent/commonHotkey.ts <-> app/src/boot/globalEvent/globalShortcut.ts",
+   "title": "2 files import each other",
+   "at": "app/src/boot/globalEvent/commonHotkey.ts",
+   "notes": [
+    "app/src/boot/globalEvent/commonHotkey.ts imports app/src/boot/globalEvent/globalShortcut.ts",
+    "app/src/boot/globalEvent/globalShortcut.ts imports app/src/boot/globalEvent/commonHotkey.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "app/src/config/assets.ts <-> app/src/config/setting/builder.ts <-> app/src/config/setting/mount.ts <-> app/src/config/setting/tabs.ts",
+   "title": "4 files import each other",
+   "at": "app/src/config/assets.ts",
+   "notes": [
+    "app/src/config/assets.ts imports app/src/config/setting/mount.ts",
+    "app/src/config/setting/mount.ts imports app/src/config/setting/tabs.ts",
+    "app/src/config/setting/tabs.ts imports app/src/config/assets.ts"
+   ],
+   "body": [
+    "in the cycle: app/src/config/assets.ts, app/src/config/setting/builder.ts, app/src/config/setting/mount.ts, app/src/config/setting/tabs.ts"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "app/src/config/tabs/accountUi.ts <-> app/src/config/tabs/syncRuntime.ts",
+   "title": "2 files import each other",
+   "at": "app/src/config/tabs/accountUi.ts",
+   "notes": [
+    "app/src/config/tabs/accountUi.ts imports app/src/config/tabs/syncRuntime.ts",
+    "app/src/config/tabs/syncRuntime.ts imports app/src/config/tabs/accountUi.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "app/src/config/tabs/ai/agentStreamingMarkdown.ts <-> app/src/config/tabs/ai/aiRuntime.ts",
+   "title": "2 files import each other",
+   "at": "app/src/config/tabs/ai/agentStreamingMarkdown.ts",
+   "notes": [
+    "app/src/config/tabs/ai/agentStreamingMarkdown.ts imports app/src/config/tabs/ai/aiRuntime.ts",
+    "app/src/config/tabs/ai/aiRuntime.ts imports app/src/config/tabs/ai/agentStreamingMarkdown.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "app/src/config/tabs/appearancePreferences.ts <-> app/src/config/tabs/appearanceRuntime.ts <-> app/src/config/tabs/bodyGradient.ts <-> app/src/config/tabs/compactMode.ts <-> app/src/config/tabs/lockScreenWallpaper.ts <-> app/src/config/tabs/menuMouseScroll.ts",
+   "title": "6 files import each other",
+   "at": "app/src/config/tabs/appearancePreferences.ts",
+   "notes": [
+    "app/src/config/tabs/appearancePreferences.ts imports app/src/config/tabs/appearanceRuntime.ts",
+    "app/src/config/tabs/appearanceRuntime.ts imports app/src/config/tabs/appearancePreferences.ts"
+   ],
+   "body": [
+    "in the cycle: app/src/config/tabs/appearancePreferences.ts, app/src/config/tabs/appearanceRuntime.ts, app/src/config/tabs/bodyGradient.ts, app/src/config/tabs/compactMode.ts, app/src/config/tabs/lockScreenWallpaper.ts, app/src/config/tabs/menuMouseScroll.ts"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "app/src/datePicker/binding.ts <-> app/src/datePicker/index.ts",
+   "title": "2 files import each other",
+   "at": "app/src/datePicker/binding.ts",
+   "notes": [
+    "app/src/datePicker/binding.ts imports app/src/datePicker/index.ts",
+    "app/src/datePicker/index.ts imports app/src/datePicker/binding.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "app/src/layout/Tab.ts <-> app/src/layout/Wnd.ts <-> app/src/layout/dock/Backlink.ts <-> app/src/layout/dock/BacklinkContent.ts <-> app/src/layout/dock/Bookmark.ts <-> app/src/layout/dock/Files.ts <-> app/src/layout/dock/Graph.ts <-> app/src/layout/dock/Inbox.ts <-> app/src/layout/dock/Outline.ts <-> app/src/layout/dock/Tag.ts <-> app/src/layout/dock/agent/AgentChat.ts <-> app/src/layout/dock/index.ts <-> app/src/layout/dock/util.ts <-> app/src/layout/getAll.ts <-> app/src/layout/index.ts <-> app/src/layout/status.ts <-> app/src/layout/tabUtil.ts <-> app/src/layout/util.ts",
+   "title": "18 files import each other",
+   "at": "app/src/layout/Tab.ts",
+   "notes": [
+    "app/src/layout/Tab.ts imports app/src/layout/util.ts",
+    "app/src/layout/util.ts imports app/src/layout/Tab.ts"
+   ],
+   "body": [
+    "in the cycle: app/src/layout/Tab.ts, app/src/layout/Wnd.ts, app/src/layout/dock/Backlink.ts, app/src/layout/dock/BacklinkContent.ts, app/src/layout/dock/Bookmark.ts, app/src/layout/dock/Files.ts, app/src/layout/dock/Graph.ts, and 11 more"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "app/src/mobile/editor.ts <-> app/src/mobile/util/closePanel.ts <-> app/src/mobile/util/keyboardToolbar.ts <-> app/src/mobile/util/openReference.ts",
+   "title": "4 files import each other",
+   "at": "app/src/mobile/editor.ts",
+   "notes": [
+    "app/src/mobile/editor.ts imports app/src/mobile/util/closePanel.ts",
+    "app/src/mobile/util/closePanel.ts imports app/src/mobile/util/keyboardToolbar.ts",
+    "app/src/mobile/util/keyboardToolbar.ts imports app/src/mobile/editor.ts"
+   ],
+   "body": [
+    "in the cycle: app/src/mobile/editor.ts, app/src/mobile/util/closePanel.ts, app/src/mobile/util/keyboardToolbar.ts, app/src/mobile/util/openReference.ts"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "app/src/plugin/API.ts <-> app/src/plugin/index.ts <-> app/src/plugin/loader.ts",
+   "title": "3 files import each other",
+   "at": "app/src/plugin/index.ts",
+   "notes": [
+    "app/src/plugin/index.ts imports app/src/plugin/loader.ts",
+    "app/src/plugin/loader.ts imports app/src/plugin/index.ts"
+   ],
+   "body": [
+    "in the cycle: app/src/plugin/API.ts, app/src/plugin/index.ts, app/src/plugin/loader.ts"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "app/src/protyle/index.ts <-> app/src/protyle/render/av/action.ts <-> app/src/protyle/render/av/asset.ts <-> app/src/protyle/render/av/automation.ts <-> app/src/protyle/render/av/automationTemplate.ts <-> app/src/protyle/render/av/batchEdit.ts <-> app/src/protyle/render/av/blockAttr.ts <-> app/src/protyle/render/av/calc.ts <-> app/src/protyle/render/av/calendar/render.ts <-> app/src/protyle/render/av/calendar/settings.ts <-> app/src/protyle/render/av/cardLayout.ts <-> app/src/protyle/render/av/cell.ts <-> app/src/protyle/render/av/cellTyping.ts <-> app/src/protyle/render/av/col.ts <-> app/src/protyle/render/av/conditionalColorMenu.ts <-> app/src/protyle/render/av/continuousInput.ts <-> app/src/protyle/render/av/databaseRowNavigation.ts <-> app/src/protyle/render/av/date.ts <-> app/src/protyle/render/av/fieldValueEditor.ts <-> app/src/protyle/render/av/filter.ts <-> app/src/protyle/render/av/filteredTip.ts <-> app/src/protyle/render/av/gallery/item.ts <-> app/src/protyle/render/av/gallery/render.ts <-> app/src/protyle/render/av/gallery/util.ts <-> app/src/protyle/render/av/groups.ts <-> app/src/protyle/render/av/kanban/groupMenu.ts <-> app/src/protyle/render/av/kanban/render.ts <-> app/src/protyle/render/av/layout.ts <-> app/src/protyle/render/av/locate.ts <-> app/src/protyle/render/av/lunarDate.ts <-> app/src/protyle/render/av/newItemTemplate.ts <-> app/src/protyle/render/av/openDatabaseRow.ts <-> app/src/protyle/render/av/openMenuPanel.ts <-> app/src/protyle/render/av/panels/asset.ts <-> app/src/protyle/render/av/panels/config.ts <-> app/src/protyle/render/av/panels/date.ts <-> app/src/protyle/render/av/panels/drag.ts <-> app/src/protyle/render/av/panels/edit.ts <-> app/src/protyle/render/av/panels/filters.ts <-> app/src/protyle/render/av/panels/inputs.ts <-> app/src/protyle/render/av/panels/properties.ts <-> app/src/protyle/render/av/panels/registry.ts <-> app/src/protyle/render/av/panels/relation.ts <-> app/src/protyle/render/av/panels/rollup.ts <-> app/src/protyle/render/av/panels/select.ts <-> app/src/protyle/render/av/panels/sorts.ts <-> app/src/protyle/render/av/panels/switcher.ts <-> app/src/protyle/render/av/primaryFocus.ts <-> app/src/protyle/render/av/rangeSelect.ts <-> app/src/protyle/render/av/readonlySort.ts <-> app/src/protyle/render/av/relatedView.ts <-> app/src/protyle/render/av/relatedViewColumnWidth.ts <-> app/src/protyle/render/av/relation.ts <-> app/src/protyle/render/av/relationLayout.ts <-> app/src/protyle/render/av/render.ts <-> app/src/protyle/render/av/richTextEditor.ts <-> app/src/protyle/render/av/rollup.ts <-> app/src/protyle/render/av/row.ts <-> app/src/protyle/render/av/select.ts <-> app/src/protyle/render/av/sort.ts <-> app/src/protyle/render/av/subItems.ts <-> app/src/protyle/render/av/subItemsNavigation.ts <-> app/src/protyle/render/av/subItemsRefresh.ts <-> app/src/protyle/render/av/view.ts <-> app/src/protyle/render/av/virtualScroll.ts <-> app/src/protyle/render/blockRender.ts <-> app/src/protyle/render/listMindmap/editor.ts <-> app/src/protyle/render/listMindmap/index.ts",
+   "title": "68 files import each other",
+   "at": "app/src/protyle/render/av/action.ts",
+   "notes": [
+    "app/src/protyle/render/av/action.ts imports app/src/protyle/render/av/cell.ts",
+    "app/src/protyle/render/av/cell.ts imports app/src/protyle/render/av/action.ts"
+   ],
+   "body": [
+    "in the cycle: app/src/protyle/index.ts, app/src/protyle/render/av/action.ts, app/src/protyle/render/av/asset.ts, app/src/protyle/render/av/automation.ts, app/src/protyle/render/av/automationTemplate.ts, app/src/protyle/render/av/batchEdit.ts, app/src/protyle/render/av/blockAttr.ts, and 61 more"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "app/src/protyle/util/onGet.ts <-> app/src/protyle/util/viewFold.ts",
+   "title": "2 files import each other",
+   "at": "app/src/protyle/util/onGet.ts",
+   "notes": [
+    "app/src/protyle/util/onGet.ts imports app/src/protyle/util/viewFold.ts",
+    "app/src/protyle/util/viewFold.ts imports app/src/protyle/util/onGet.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "app/src/protyle/wysiwyg/list.ts <-> app/src/protyle/wysiwyg/remove.ts",
+   "title": "2 files import each other",
+   "at": "app/src/protyle/wysiwyg/list.ts",
+   "notes": [
+    "app/src/protyle/wysiwyg/list.ts imports app/src/protyle/wysiwyg/remove.ts",
+    "app/src/protyle/wysiwyg/remove.ts imports app/src/protyle/wysiwyg/list.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "app/src/search/assets.ts <-> app/src/search/toggleHistory.ts <-> app/src/search/unRef.ts <-> app/src/search/util.ts",
+   "title": "4 files import each other",
+   "at": "app/src/search/assets.ts",
+   "notes": [
+    "app/src/search/assets.ts imports app/src/search/util.ts",
+    "app/src/search/util.ts imports app/src/search/assets.ts"
+   ],
+   "body": [
+    "in the cycle: app/src/search/assets.ts, app/src/search/toggleHistory.ts, app/src/search/unRef.ts, app/src/search/util.ts"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "app/src/util/fetch.ts <-> app/src/util/processMessage.ts",
+   "title": "2 files import each other",
+   "at": "app/src/util/fetch.ts",
+   "notes": [
+    "app/src/util/fetch.ts imports app/src/util/processMessage.ts",
+    "app/src/util/processMessage.ts imports app/src/util/fetch.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
    "rule": "long-file",
    "key": "app/src/boot/globalEvent/keydown.ts",
    "title": "`app/src/boot/globalEvent/keydown.ts` is long: it has 1714 lines, more than 1500",
@@ -977,6 +1176,26 @@
    ],
    "body": [
     "layers, lowest first: app/src/util ◀ app/src/protyle/util ◀ app/src/dialog ◀ app/src/asset/pdf ◀ app/src/colorPicker ◀ app/src/protyle/render ◀ app/src/layout ◀ app/src/menus ◀ app/src/datePicker ◀ app/src/plugin ◀ app/src/editor ◀ app/src/ai/skills ◀ app/src/config/util ◀ app/src/emoji ◀ app/src/protyle/ui ◀ app/src/protyle/wysiwyg ◀ app/src/search ◀ app/src/protyle/toolbar ◀ app/src/config/render ◀ app/src/protyle/upload ◀ app/src/protyle/render/av ◀ app/src/protyle/export ◀ app/src/protyle/preview ◀ app/src/protyle/scroll ◀ app/src/layout/dock ◀ app/src/config/tabs ◀ app/src/asset ◀ app/src/block ◀ app/src/business ◀ app/src/protyle/lite ◀ app/src/config/entryVisibility ◀ app/src/boot ◀ app/src/protyle ◀ app/src/ai ◀ app/src/command ◀ app/src/config ◀ app/src/protyle/undo ◀ app/src/sync ◀ app/src/config/setting ◀ app/src/config/bazaar ◀ app/src/config/search ◀ app/src/mobile/util ◀ app/src/card ◀ app/src/history ◀ app/src/layout/dock/docTree ◀ app/src/mobile ◀ app/src/template ◀ app/src/protyle/hint ◀ app/src/boot/globalEvent ◀ app/src/mobile/dock ◀ app/src/mobile/menu ◀ app/src/protyle/render/listMindmap ◀ app/src/protyle/gutter ◀ app/src/ai/memory ◀ app/src/config/tabs/ai ◀ app/src/protyle/header ◀ app/src/window ◀ app/src/protyle/render/av/gallery ◀ app/src/protyle/render/av/kanban ◀ app/src/boot/globalEvent/command ◀ app/src/protyle/breadcrumb ◀ app/src/layout/dock/agent ◀ app/src/onboarding ◀ app/src/mobile/tabs ◀ app/src/markdown ◀ app/src/protyle/render/av/calendar"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "app/electron/shared/runtime.ts#state",
+   "title": "`state` is module state that 12 other files change",
+   "at": "app/electron/shared/runtime.ts:26",
+   "notes": [
+    "app/electron/ipc/workspace.ts:28: writes to state",
+    "app/electron/remote/connectionRuntime.ts:44: writes to state",
+    "app/electron/startup/appLifecycle.ts:101: writes to state",
+    "app/electron/startup/bootstrap.ts:76: writes to state",
+    "app/electron/startup/markdownEditors.ts:30: writes to state",
+    "app/electron/startup/secondInstance.ts:59: writes to state",
+    "app/electron/startup/systemShutdown.ts:48: writes to state",
+    "app/electron/startup/updateCoordination.ts:31: writes to state"
+   ],
+   "body": [
+    "and 4 more writers"
    ],
    "status": "new"
   },
@@ -1614,7 +1833,7 @@
   {
    "rule": "wide-directory",
    "key": "app/src/protyle/render/av",
-   "title": "`app/src/protyle/render/av/` is wide: it holds 153 files and directories, more than 40",
+   "title": "`app/src/protyle/render/av/` is wide: it holds 152 files and directories, more than 40",
    "at": "app/src/protyle/render/av/action.ts",
    "notes": [],
    "body": [],

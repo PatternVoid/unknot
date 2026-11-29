@@ -5,10 +5,11 @@
  "created": "2022-11-30",
  "pushed": "2026-11-25",
  "desc": "Trigger.dev – build and deploy durable AI agents and workflows",
- "measuredAt": "2026-11-28T12:47:53.366Z",
+ "measuredAt": "2026-11-29T13:09:31.111Z",
  "commit": "e0e60ff6ca5e4214f91fef2b231dc14d937bdba3",
- "seconds": 19.5,
- "files": 3930,
+ "seconds": 18.5,
+ "files": 3947,
+ "unresolved": 0,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -121,6 +122,50 @@
    "status": "new"
   },
   {
+   "rule": "field-leak",
+   "key": "packages/core/src/v3/runMetadata/manager.ts#StandardMetadataManager.runId",
+   "title": "`StandardMetadataManager.runId` is changed outside `StandardMetadataManager`: 2 files in 1 module",
+   "at": "packages/core/src/v3/runMetadata/manager.ts:27",
+   "notes": [
+    "packages/cli-v3/src/entryPoints/dev-run-worker.ts:582",
+    "packages/cli-v3/src/entryPoints/managed-run-worker.ts:641"
+   ],
+   "body": [
+    "StandardMetadataManager.runId ◀━ packages/cli-v3/src/entryPoints",
+    "also changed outside: runIdIsRoot"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/core/src/v3/runMetadata/manager.ts#StandardMetadataManager.runIdIsRoot",
+   "title": "`StandardMetadataManager.runIdIsRoot` is changed outside `StandardMetadataManager`: 2 files in 1 module",
+   "at": "packages/core/src/v3/runMetadata/manager.ts:28",
+   "notes": [
+    "packages/cli-v3/src/entryPoints/dev-run-worker.ts:583",
+    "packages/cli-v3/src/entryPoints/managed-run-worker.ts:642"
+   ],
+   "body": [
+    "StandardMetadataManager.runIdIsRoot ◀━ packages/cli-v3/src/entryPoints",
+    "also changed outside: runId"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/core/src/v3/traceContext/manager.ts#StandardTraceContextManager.traceContext",
+   "title": "`StandardTraceContextManager.traceContext` is changed outside `StandardTraceContextManager`: 2 files in 1 module",
+   "at": "packages/core/src/v3/traceContext/manager.ts:7",
+   "notes": [
+    "packages/cli-v3/src/entryPoints/dev-run-worker.ts:427",
+    "packages/cli-v3/src/entryPoints/managed-run-worker.ts:471"
+   ],
+   "body": [
+    "StandardTraceContextManager.traceContext ◀━ packages/cli-v3/src/entryPoints"
+   ],
+   "status": "new"
+  },
+  {
    "rule": "import-cycle",
    "key": "apps/webapp/app/components/primitives/charts/ChartLegendCompound.tsx <-> apps/webapp/app/components/primitives/charts/ChartRoot.tsx",
    "title": "2 files import each other",
@@ -196,6 +241,19 @@
   },
   {
    "rule": "import-cycle",
+   "key": "apps/webapp/app/v3/batchTriggerWorker.server.ts <-> apps/webapp/app/v3/services/batchTriggerV3.server.ts",
+   "title": "2 files import each other",
+   "at": "apps/webapp/app/v3/batchTriggerWorker.server.ts",
+   "notes": [
+    "apps/webapp/app/v3/batchTriggerWorker.server.ts imports apps/webapp/app/v3/services/batchTriggerV3.server.ts",
+    "apps/webapp/app/v3/services/batchTriggerV3.server.ts imports apps/webapp/app/v3/batchTriggerWorker.server.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
    "key": "apps/webapp/app/v3/commonWorker.server.ts <-> apps/webapp/app/v3/services/bulk/BulkActionV2.server.ts <-> apps/webapp/app/v3/services/deployment.server.ts <-> apps/webapp/app/v3/services/failDeployment.server.ts <-> apps/webapp/app/v3/services/timeoutDeployment.server.ts",
    "title": "5 files import each other",
    "at": "apps/webapp/app/v3/commonWorker.server.ts",
@@ -266,17 +324,8 @@
   },
   {
    "rule": "long-file",
-   "key": "apps/webapp/app/env.server.ts",
-   "title": "`apps/webapp/app/env.server.ts` is long: it has 2327 lines, more than 1500",
-   "at": "apps/webapp/app/env.server.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "apps/webapp/app/models/vercelIntegration.server.ts",
-   "title": "`apps/webapp/app/models/vercelIntegration.server.ts` is long: it has 1805 lines, more than 1500",
+   "title": "`apps/webapp/app/models/vercelIntegration.server.ts` is long: it has 1795 lines, more than 1500",
    "at": "apps/webapp/app/models/vercelIntegration.server.ts:1",
    "notes": [],
    "body": [],
@@ -348,7 +397,7 @@
   {
    "rule": "long-file",
    "key": "apps/webapp/app/routes/storybook.detail-pages/route.tsx",
-   "title": "`apps/webapp/app/routes/storybook.detail-pages/route.tsx` is long: it has 1615 lines, more than 1500",
+   "title": "`apps/webapp/app/routes/storybook.detail-pages/route.tsx` is long: it has 1565 lines, more than 1500",
    "at": "apps/webapp/app/routes/storybook.detail-pages/route.tsx:1",
    "notes": [],
    "body": [],
@@ -485,24 +534,6 @@
    "key": "internal-packages/run-store/src/taskRunExecutionSnapshotStore.ts",
    "title": "`internal-packages/run-store/src/taskRunExecutionSnapshotStore.ts` is long: it has 1727 lines, more than 1500",
    "at": "internal-packages/run-store/src/taskRunExecutionSnapshotStore.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "internal-packages/tsql/src/grammar/TSQLLexer.ts",
-   "title": "`internal-packages/tsql/src/grammar/TSQLLexer.ts` is long: it has 1676 lines, more than 1500",
-   "at": "internal-packages/tsql/src/grammar/TSQLLexer.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "internal-packages/tsql/src/grammar/TSQLParser.ts",
-   "title": "`internal-packages/tsql/src/grammar/TSQLParser.ts` is long: it has 10961 lines, more than 1500",
-   "at": "internal-packages/tsql/src/grammar/TSQLParser.ts:1",
    "notes": [],
    "body": [],
    "status": "new"
@@ -915,21 +946,6 @@
   },
   {
    "rule": "prop-drilling",
-   "key": "apps/webapp/app/components/primitives/Table.tsx#TableHeaderCell.disableTooltipHoverableContent",
-   "title": "`disableTooltipHoverableContent` passes through 3 components that never use it",
-   "at": "apps/webapp/app/components/primitives/Table.tsx:252",
-   "notes": [
-    "apps/webapp/app/components/primitives/Table.tsx:252: TableHeaderCell only hands `disableTooltipHoverableContent` down",
-    "apps/webapp/app/components/primitives/Tooltip.tsx:144: InfoIconTooltip only hands `disableHoverableContent` down",
-    "apps/webapp/app/components/primitives/Tooltip.tsx:91: SimpleTooltip only hands `disableHoverableContent` down"
-   ],
-   "body": [
-    "TableHeaderCell ━▶ InfoIconTooltip ━▶ SimpleTooltip ━▶ TooltipProvider"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
    "key": "apps/webapp/app/components/query/QueryEditor.tsx#QueryEditor.maxPeriodDays",
    "title": "`maxPeriodDays` passes through 3 components that never use it",
    "at": "apps/webapp/app/components/query/QueryEditor.tsx:668",
@@ -1042,6 +1058,25 @@
     "apps/webapp/app/v3/alertEngineWorker.server.ts:191: enqueueAlertEvaluation ━▶ alertEvaluationJobs(alertEngineWorker).enqueue (apps/webapp/app/v3/services/alerts/engine/evaluateAlertJob.server.ts)",
     "apps/webapp/app/v3/alertEngineWorker.server.ts:196: enqueueAlertEvaluationOnce ━▶ alertEvaluationJobs(alertEngineWorker).enqueueOnce (apps/webapp/app/v3/services/alerts/engine/evaluateAlertJob.server.ts)",
     "apps/webapp/app/v3/alertEngineWorker.server.ts:200: ackAlertEvaluation ━▶ alertEvaluationJobs(alertEngineWorker).ack (apps/webapp/app/v3/services/alerts/engine/evaluateAlertJob.server.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "apps/webapp/app/v3/runQueue.server.ts",
+   "title": "`apps/webapp/app/v3/runQueue.server.ts` has 7 functions that only pass their arguments on",
+   "at": "apps/webapp/app/v3/runQueue.server.ts:35",
+   "notes": [
+    "apps/webapp/app/v3/runQueue.server.ts:35: updateQueueConcurrencyLimits ━▶ engine.runQueue.updateQueueConcurrencyLimits (internal-packages/run-engine/src/run-queue/index.ts)",
+    "apps/webapp/app/v3/runQueue.server.ts:44: updateQueueTotalConcurrencyLimits ━▶ engine.runQueue.updateQueueTotalConcurrencyLimits (internal-packages/run-engine/src/run-queue/index.ts)",
+    "apps/webapp/app/v3/runQueue.server.ts:53: removeQueueTotalConcurrencyLimits ━▶ engine.runQueue.removeQueueTotalConcurrencyLimits (internal-packages/run-engine/src/run-queue/index.ts)",
+    "apps/webapp/app/v3/runQueue.server.ts:61: removeQueueConcurrencyLimits ━▶ engine.runQueue.removeQueueConcurrencyLimits (internal-packages/run-engine/src/run-queue/index.ts)",
+    "apps/webapp/app/v3/runQueue.server.ts:69: updateQueueConcurrencyKeyLimit ━▶ engine.runQueue.updateQueueConcurrencyKeyLimit (internal-packages/run-engine/src/run-queue/index.ts)",
+    "apps/webapp/app/v3/runQueue.server.ts:86: removeQueueConcurrencyKeyLimit ━▶ engine.runQueue.removeQueueConcurrencyKeyLimit (internal-packages/run-engine/src/run-queue/index.ts)",
+    "apps/webapp/app/v3/runQueue.server.ts:95: getQueueConcurrencyKeyLimit ━▶ engine.runQueue.getQueueConcurrencyKeyLimit (internal-packages/run-engine/src/run-queue/index.ts)"
    ],
    "body": [
     "each one adds a name to learn and hides nothing"
@@ -1249,7 +1284,7 @@
   {
    "rule": "wide-directory",
    "key": "apps/webapp/app/routes",
-   "title": "`apps/webapp/app/routes/` is wide: it holds 647 files and directories, more than 40",
+   "title": "`apps/webapp/app/routes/` is wide: it holds 646 files and directories, more than 40",
    "at": "apps/webapp/app/routes/$organizationSlug.[.well-known].jwks[.]json.ts",
    "notes": [],
    "body": [],

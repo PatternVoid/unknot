@@ -1,24 +1,24 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { ALLOW_FILE, judge, readBaseline, writeBaseline } from './allow.ts';
+import { ALLOW_FILE, FORMAT, judge, readBaseline, writeBaseline } from './allow.ts';
 import { readConfig, SetupError } from './config.ts';
 import { stopHook } from './hook.ts';
 import { install } from './init.ts';
 import { collect, emptyModel } from './model.ts';
-import { createProgram, expandProject, findTsconfigs, globToRegExp, isSource, looseProject } from './projects.ts';
-import { realName } from './sfc.ts';
+import { workspace } from './packages.ts';
+import { createProgram, globToRegExp, isSource, plan, sameFile } from './projects.ts';
 import { FORMATS, render, type Format } from './report.ts';
 import { checkRules, RULES, runRules } from './rules/index.ts';
-import { describe } from './rules/types.ts';
+import { describe, plural } from './rules/types.ts';
 import { badge, score, scoreLine } from './score.ts';
 
 const HELP = `unknot [dir] [options]
 
-Structure linter for TypeScript: deep modules, narrow interfaces.
+Architecture linter for TypeScript and JavaScript: deep modules, narrow interfaces.
 Findings listed in ${ALLOW_FILE} are known debt and do not fail the run.
 
   --update-allow     write every current finding into ${ALLOW_FILE}
-  --adopt            record findings of rules added since the baseline, keep the rest
+  --adopt            record findings the baseline does not know yet (new rules, older unknot), keep the rest
   --all              show known debt too
   --score            grade the whole project from A to F, known debt included
   --badge            print a README badge with the grade
@@ -32,7 +32,7 @@ Findings listed in ${ALLOW_FILE} are known debt and do not fail the run.
 unknot init [dir] record today's debt, add the Claude Code Stop hook and the rules for agents
 unknot hook       Claude Code Stop hook: check the project the agent worked in
 
-Exit code: 0 clean, 1 new findings, 2 usage or setup error.`;
+Exit code: 0 clean, 1 new findings or a baseline that needs --adopt, 2 usage or setup error.`;
 
 interface Options {
   dir: string;
@@ -99,25 +99,23 @@ function version() {
 }
 
 function check(opts: Options) {
-  const root = path.resolve(opts.dir);
-  if (!fs.statSync(root, { throwIfNoEntry: false })?.isDirectory()) throw new UsageError(`${root}: no such directory`);
+  const given = path.resolve(opts.dir);
+  if (!fs.statSync(given, { throwIfNoEntry: false })?.isDirectory()) throw new UsageError(`${given}: no such directory`);
+  const root = fs.realpathSync.native(given);
   const config = readConfig(root);
   checkRules(config);
   const ignore = (config.ignore ?? []).map(globToRegExp);
-  const configs = config.projects?.length ? config.projects.map((p) => path.resolve(root, p)) : findTsconfigs(root);
-  const seen = new Set<string>();
-  const loose = configs.length ? null : looseProject(root);
-  const projects = loose ? [loose] : configs.flatMap((c) => expandProject(c, seen));
-  if (!projects.length) throw new UsageError(`no TypeScript or JavaScript sources under ${root}`);
+  const accept = (file: string) => isSource(file, root, ignore);
+  const { units, aliases } = plan(root, config.projects?.length ? config.projects.map((p) => path.resolve(root, p)) : undefined, accept);
+  if (!units.length) throw new UsageError(`no TypeScript or JavaScript sources under ${root}`);
   const model = emptyModel(root);
+  model.packages = workspace(root);
+  model.aliases = aliases;
   const started = Date.now();
-  const covered = new Set<string>();
-  for (const project of projects) {
-    const files = [...project.parsed.fileNames, ...project.components];
-    if (files.every((f) => covered.has(f))) continue;
-    const program = createProgram(project);
-    collect(model, program, (file) => isSource(file, root, ignore));
-    for (const sf of program.getSourceFiles()) covered.add(realName(sf.fileName));
+  const done = new Set<string>();
+  for (const unit of units) {
+    const program = createProgram(unit.project, model.packages, unit.others);
+    for (const file of collect(model, program, accept, (file) => !done.has(sameFile(file)) && unit.mine(file))) done.add(sameFile(file));
   }
   const active = RULES.map((r) => r.id).filter((id) => config.rules?.[id] !== false);
   const findings = runRules(model, config).filter((f) => !opts.rules.length || opts.rules.includes(f.rule));
@@ -128,18 +126,23 @@ function check(opts: Options) {
     if (opts.rules.length) throw new UsageError('--rule cannot be combined with writing the baseline');
     const kept = opts.update ? findings : [...verdict.known, ...verdict.unadopted];
     writeBaseline(allowPath, kept, active);
-    console.log(`unknot: ${kept.length} findings recorded in ${ALLOW_FILE}${opts.adopt && verdict.fresh.length ? `; ${verdict.fresh.length} new findings left to fix` : ''}`);
+    console.log(`unknot: ${plural(kept.length, 'finding', 'findings')} recorded in ${ALLOW_FILE}${opts.adopt && verdict.fresh.length ? `; ${plural(verdict.fresh.length, 'new finding', 'new findings')} left to fix` : ''}`);
     return opts.adopt && verdict.fresh.length ? 1 : 0;
   }
   if (opts.score || opts.badge) {
     if (opts.rules.length) throw new UsageError('--rule cannot be combined with the score');
     const graded = score(findings, model.files.size);
-    if (opts.format === 'json') console.log(JSON.stringify(graded, null, 2));
+    if (opts.format === 'json') console.log(JSON.stringify(opts.badge ? { ...graded, badge: badge(graded) } : graded, null, 2));
     else console.log(opts.badge ? badge(graded) : scoreLine(graded));
     return 0;
   }
-  console.log(render(opts.format, verdict, RULES, { files: model.files.size, seconds: (Date.now() - started) / 1000, showKnown: opts.all, tty: !!process.stdout.isTTY }));
-  return verdict.fresh.length ? 1 : 0;
+  const outdated = baseline.exists && baseline.format < FORMAT;
+  const notes = [
+    ...(outdated ? [`unknot: ${ALLOW_FILE} was written by an older unknot${verdict.unadopted.length ? `, and ${plural(verdict.unadopted.length, 'finding is', 'findings are')} not in it` : ''}; run \`unknot --adopt\` once to bring it up to date, after that only new findings fail`] : []),
+    ...(model.unresolved.size ? [`unknot: ${plural(model.unresolved.size, 'import', 'imports')} of this project's own code did not resolve (path aliases or workspace packages), so cycles through them are not seen; install dependencies or check "paths" in tsconfig`] : []),
+  ];
+  console.log(render(opts.format, verdict, RULES, { notes, outdated, unresolved: model.unresolved.size, files: model.files.size, seconds: (Date.now() - started) / 1000, showKnown: opts.all, tty: !!process.stdout.isTTY }));
+  return verdict.fresh.length || (outdated && verdict.unadopted.length) ? 1 : 0;
 }
 
 export function main(argv = process.argv.slice(2)) {

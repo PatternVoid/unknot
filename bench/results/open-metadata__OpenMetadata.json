@@ -5,10 +5,11 @@
  "created": "2021-08-01",
  "pushed": "2026-11-26",
  "desc": "The Open Context Layer for Data and AI ,  OpenMetadata is the open platform for building trusted data context and business semantics for hum",
- "measuredAt": "2026-11-28T12:48:38.921Z",
+ "measuredAt": "2026-11-29T13:10:50.359Z",
  "commit": "b1739c107bab492faa97c23b3bf00764d33e4ac0",
- "seconds": 13.7,
- "files": 5036,
+ "seconds": 15.7,
+ "files": 5020,
+ "unresolved": 0,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -522,7 +523,7 @@
   {
    "rule": "long-file",
    "key": "openmetadata-ui/src/main/resources/ui/src/pages/ColumnBulkOperations/ColumnGrid/ColumnGrid.component.tsx",
-   "title": "`openmetadata-ui/src/main/resources/ui/src/pages/ColumnBulkOperations/ColumnGrid/ColumnGrid.component.tsx` is long: it has 2414 lines, more than 1500",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/pages/ColumnBulkOperations/ColumnGrid/ColumnGrid.component.tsx` is long: it has 2413 lines, more than 1500",
    "at": "openmetadata-ui/src/main/resources/ui/src/pages/ColumnBulkOperations/ColumnGrid/ColumnGrid.component.tsx:1",
    "notes": [],
    "body": [],
@@ -567,7 +568,7 @@
   {
    "rule": "long-file",
    "key": "openmetadata-ui/src/main/resources/ui/src/utils/QueryBuilderPureUtils.ts",
-   "title": "`openmetadata-ui/src/main/resources/ui/src/utils/QueryBuilderPureUtils.ts` is long: it has 1725 lines, more than 1500",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/utils/QueryBuilderPureUtils.ts` is long: it has 1721 lines, more than 1500",
    "at": "openmetadata-ui/src/main/resources/ui/src/utils/QueryBuilderPureUtils.ts:1",
    "notes": [],
    "body": [],
@@ -767,6 +768,21 @@
   },
   {
    "rule": "prop-drilling",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components/common/CustomPropertyTable/CustomPropertyCard/renderers/TimeIntervalPropertyValue.tsx#TimeIntervalPropertyEdit.isSaving",
+   "title": "`isSaving` passes through 3 components that never use it",
+   "at": "openmetadata-ui/src/main/resources/ui/src/components/common/CustomPropertyTable/CustomPropertyCard/renderers/TimeIntervalPropertyValue.tsx:637",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/src/components/common/CustomPropertyTable/CustomPropertyCard/renderers/TimeIntervalPropertyValue.tsx:637: TimeIntervalPropertyEdit only hands `isSaving` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/common/CustomPropertyTable/CustomPropertyCard/renderers/TimeIntervalPropertyValue.tsx:471: IntervalCalendarPanel only hands `isDisabled` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/common/CustomPropertyTable/CustomPropertyCard/renderers/TimeIntervalPropertyValue.tsx:314: IntervalPresetList only hands `isDisabled` down"
+   ],
+   "body": [
+    "TimeIntervalPropertyEdit ━▶ IntervalCalendarPanel ━▶ IntervalPresetList ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
    "key": "openmetadata-ui/src/main/resources/ui/src/components/ContextCenter/CreateMemoryModal/CreateMemoryModal.component.tsx#MemoryMetadataSection.isViewOnly",
    "title": "`isViewOnly` passes through 3 components that never use it",
    "at": "openmetadata-ui/src/main/resources/ui/src/components/ContextCenter/CreateMemoryModal/CreateMemoryModal.component.tsx:914",
@@ -872,16 +888,47 @@
   },
   {
    "rule": "prop-drilling",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/DataAssetsVersionHeader/DataAssetsVersionHeader.tsx#DataAssetsVersionHeader.ownerDisplayName",
+   "title": "`ownerDisplayName` passes through 3 components that never use it",
+   "at": "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/DataAssetsVersionHeader/DataAssetsVersionHeader.tsx:121",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/src/components/DataAssets/DataAssetsVersionHeader/DataAssetsVersionHeader.tsx:121: DataAssetsVersionHeader only hands `ownerDisplayName` down",
+    "openmetadata-ui-core-components/src/main/resources/ui/src/components/application/owner/owner.tsx:190: Owner only hands `ownerDisplayName` down",
+    "openmetadata-ui-core-components/src/main/resources/ui/src/components/application/owner/owner-avatar-stack.tsx:39: OwnerAvatarStack only hands `ownerDisplayName` down"
+   ],
+   "body": [
+    "DataAssetsVersionHeader ━▶ Owner ━▶ OwnerAvatarStack ━▶ OwnerChip"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components/DataProducts/DataProductsDetailsPage/DataProductsDetailsPage.component.tsx#DataProductsDetailsPage.isFollowingLoading",
+   "title": "`isFollowingLoading` passes through 3 components that never use it",
+   "at": "openmetadata-ui/src/main/resources/ui/src/components/DataProducts/DataProductsDetailsPage/DataProductsDetailsPage.component.tsx:1033",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/src/components/DataProducts/DataProductsDetailsPage/DataProductsDetailsPage.component.tsx:1033: DataProductsDetailsPage only hands `isFollowingLoading` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityHeader/EntityHeader.component.tsx:92: EntityHeader only hands `isFollowingLoading` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityHeaderTitle/EntityHeaderTitle.component.tsx:191: EntityHeaderTitle only hands `isFollowingLoading` down"
+   ],
+   "body": [
+    "DataProductsDetailsPage ━▶ EntityHeader ━▶ EntityHeaderTitle ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
    "key": "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/MyData/MyData.tsx#MyDataPage.cardVariant",
-   "title": "`cardVariant` passes through 3 components that never use it",
+   "title": "`cardVariant` passes through 4 components that never use it",
    "at": "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/MyData/MyData.tsx:58",
    "notes": [
     "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/MyData/MyData.tsx:58: MyDataPage only hands `cardVariant` down",
     "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/UserAssets/UserAssetsView.tsx:71: UserAssetsView only hands `cardVariant` down",
-    "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/UserAssets/UserAssetStats.tsx:100: UserAssetStats only hands `cardVariant` down"
+    "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/UserAssets/UserAssetStats.tsx:100: UserAssetStats only hands `cardVariant` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/UserAssets/StatCard.tsx:69: StatCard only hands `cardVariant` down"
    ],
    "body": [
-    "MyDataPage ━▶ UserAssetsView ━▶ UserAssetStats ━▶ StatCard"
+    "MyDataPage ━▶ UserAssetsView ━▶ UserAssetStats ━▶ StatCard ━▶ CardBase"
    ],
    "status": "new"
   },
@@ -897,6 +944,36 @@
    ],
    "body": [
     "UserDetailTabContent ━▶ PermissionsTab ━▶ MembershipSection ━▶ TeamsRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components/Domain/DomainDetails/DomainDetails.component.tsx#DomainDetails.isFollowingLoading",
+   "title": "`isFollowingLoading` passes through 3 components that never use it",
+   "at": "openmetadata-ui/src/main/resources/ui/src/components/Domain/DomainDetails/DomainDetails.component.tsx:1056",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/src/components/Domain/DomainDetails/DomainDetails.component.tsx:1056: DomainDetails only hands `isFollowingLoading` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityHeader/EntityHeader.component.tsx:92: EntityHeader only hands `isFollowingLoading` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/Entity/EntityHeaderTitle/EntityHeaderTitle.component.tsx:191: EntityHeaderTitle only hands `isFollowingLoading` down"
+   ],
+   "body": [
+    "DomainDetails ━▶ EntityHeader ━▶ EntityHeaderTitle ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components/observability/Alerts/AlertAiDestinationConfigFields.component.tsx#AlertAiDestinationConfigFields.isViewOnly",
+   "title": "`isViewOnly` passes through 3 components that never use it",
+   "at": "openmetadata-ui/src/main/resources/ui/src/components/observability/Alerts/AlertAiDestinationConfigFields.component.tsx:866",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/src/components/observability/Alerts/AlertAiDestinationConfigFields.component.tsx:866: AlertAiDestinationConfigFields only hands `isViewOnly` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/observability/Alerts/AlertAiDestinationConfigFields.component.tsx:462: EmailDestinationFields only hands `isViewOnly` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/observability/Alerts/AlertAiDestinationConfigFields.component.tsx:136: EmailTagInput only hands `isDisabled` down"
+   ],
+   "body": [
+    "AlertAiDestinationConfigFields ━▶ EmailDestinationFields ━▶ EmailTagInput ━▶ Input"
    ],
    "status": "new"
   },
@@ -932,6 +1009,22 @@
   },
   {
    "rule": "prop-drilling",
+   "key": "openmetadata-ui/src/main/resources/ui/src/components/Settings/Services/AddIngestion/Steps/ScheduleIntervalStep.tsx#ScheduleIntervalStep.disabled",
+   "title": "`disabled` passes through 4 components that never use it",
+   "at": "openmetadata-ui/src/main/resources/ui/src/components/Settings/Services/AddIngestion/Steps/ScheduleIntervalStep.tsx:206",
+   "notes": [
+    "openmetadata-ui/src/main/resources/ui/src/components/Settings/Services/AddIngestion/Steps/ScheduleIntervalStep.tsx:206: ScheduleIntervalStep only hands `disabled` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/Settings/Services/AddIngestion/Steps/ScheduleInterval.tsx:644: ScheduleInterval only hands `disabled` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/Settings/Services/AddIngestion/Steps/ScheduleInterval.tsx:207: ScheduleFieldsGrid only hands `disabled` down",
+    "openmetadata-ui/src/main/resources/ui/src/components/Settings/Services/AddIngestion/Steps/ScheduleInterval.tsx:83: CronOptionSelect only hands `disabled` down"
+   ],
+   "body": [
+    "ScheduleIntervalStep ━▶ ScheduleInterval ━▶ ScheduleFieldsGrid ━▶ CronOptionSelect ━▶ Select"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
    "key": "openmetadata-ui/src/main/resources/ui/src/pages/TasksPage/shared/TagsTaskFromTask.tsx#TagsTaskFromTask.onChange",
    "title": "`onChange` passes through 3 components that never use it",
    "at": "openmetadata-ui/src/main/resources/ui/src/pages/TasksPage/shared/TagsTaskFromTask.tsx:171",
@@ -942,21 +1035,6 @@
    ],
    "body": [
     "TagsTaskFromTask ━▶ OpenTaskTags ━▶ TagsTabs ━▶ TagSuggestion"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "shallow-module",
-   "key": "openmetadata-ui/src/main/resources/ui/src/utils/FeedUtilsPure.ts",
-   "title": "`openmetadata-ui/src/main/resources/ui/src/utils/FeedUtilsPure.ts` has 3 functions that only pass their arguments on",
-   "at": "openmetadata-ui/src/main/resources/ui/src/utils/FeedUtilsPure.ts:49",
-   "notes": [
-    "openmetadata-ui/src/main/resources/ui/src/utils/FeedUtilsPure.ts:49: getEntityType ━▶ EntityLink.getEntityType (openmetadata-ui/src/main/resources/ui/src/utils/EntityLink.ts)",
-    "openmetadata-ui/src/main/resources/ui/src/utils/FeedUtilsPure.ts:53: getEntityFQN ━▶ EntityLink.getEntityFqn (openmetadata-ui/src/main/resources/ui/src/utils/EntityLink.ts)",
-    "openmetadata-ui/src/main/resources/ui/src/utils/FeedUtilsPure.ts:57: getEntityColumnFQN ━▶ EntityLink.getEntityColumnFqn (openmetadata-ui/src/main/resources/ui/src/utils/EntityLink.ts)"
-   ],
-   "body": [
-    "each one adds a name to learn and hides nothing"
    ],
    "status": "new"
   },
@@ -1337,7 +1415,7 @@
   {
    "rule": "wide-directory",
    "key": "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/platform-settings",
-   "title": "`openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/platform-settings/` is wide: it holds 50 files and directories, more than 40",
+   "title": "`openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/platform-settings/` is wide: it holds 49 files and directories, more than 40",
    "at": "openmetadata-ui/src/main/resources/ui/src/components/discovery/personal-space/Profile/tabs/platform-settings/AppModeSettings.tsx",
    "notes": [],
    "body": [],

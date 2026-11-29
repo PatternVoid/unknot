@@ -5,10 +5,11 @@
  "created": "2023-06-19",
  "pushed": "2026-11-26",
  "desc": "The Frontend Stack for Agents & Generative UI. React, Angular, Mobile, Slack, and more.  Makers of the AG-UI Protocol",
- "measuredAt": "2026-11-28T12:40:16.845Z",
+ "measuredAt": "2026-11-29T13:00:54.678Z",
  "commit": "9d0881d42199382889dad5a1d3362b1742d352c6",
- "seconds": 27.8,
- "files": 1470,
+ "seconds": 13.4,
+ "files": 1630,
+ "unresolved": 0,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -23,15 +24,28 @@
    "status": "new"
   },
   {
+   "rule": "duplicate-type",
+   "key": "scripts/doc-tests/extract.ts#ManifestEntry <-> scripts/doc-tests/run.ts#ManifestEntry",
+   "title": "`ManifestEntry` is declared 2 times with the same 5 members",
+   "at": "scripts/doc-tests/extract.ts:21",
+   "notes": [
+    "scripts/doc-tests/extract.ts:21: a copy of ManifestEntry",
+    "scripts/doc-tests/run.ts:14: a copy of ManifestEntry"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
    "rule": "field-leak",
    "key": "packages/core/src/agent.ts#ProxiedCopilotRuntimeAgent.credentials",
-   "title": "`ProxiedCopilotRuntimeAgent.credentials` is changed outside `ProxiedCopilotRuntimeAgent`: 1 file in 1 module",
+   "title": "`ProxiedCopilotRuntimeAgent.credentials` is changed outside `ProxiedCopilotRuntimeAgent`: 2 files in 2 modules",
    "at": "packages/core/src/agent.ts:131",
    "notes": [
-    "packages/core/src/core/agent-registry.ts:674"
+    "packages/core/src/core/agent-registry.ts:674",
+    "packages/react-core/src/v2/hooks/use-agent.tsx:445"
    ],
    "body": [
-    "ProxiedCopilotRuntimeAgent.credentials ◀━ packages/core/src/core",
+    "ProxiedCopilotRuntimeAgent.credentials ◀━ packages/core/src/core, packages/react-core/src/v2/hooks",
     "also changed outside: name",
     "kept: runtimeUrl"
    ],
@@ -49,6 +63,36 @@
     "ProxiedCopilotRuntimeAgent.name ◀━ packages/core/src/core",
     "also changed outside: credentials",
     "kept: runtimeUrl"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/web-components/src/threads-drawer/copilotkit-threads-drawer.ts#CopilotKitThreadsDrawer.collapsible",
+   "title": "`CopilotKitThreadsDrawer.collapsible` is changed outside `CopilotKitThreadsDrawer`: 3 files in 3 modules",
+   "at": "packages/web-components/src/threads-drawer/copilotkit-threads-drawer.ts:270",
+   "notes": [
+    "packages/angular/src/lib/components/chat/copilot-threads-drawer.ts:483",
+    "packages/react-core/src/v2/components/chat/CopilotThreadsDrawer.tsx:652",
+    "packages/vue/src/v2/components/chat/CopilotThreadsDrawer.vue:166"
+   ],
+   "body": [
+    "CopilotKitThreadsDrawer.collapsible ◀━ packages/angular/src/lib/components/chat, packages/react-core/src/v2/components/chat, packages/vue/src/v2/components/chat",
+    "kept: label, recentLabel, threads, loading, error, activeThreadId, licensed, licenseUrl, hasMore, fetchingMore, fetchMoreError, open, collapsed"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/web-inspector/src/index.ts#WebInspectorElement.notificationContext",
+   "title": "`WebInspectorElement.notificationContext` is changed outside `WebInspectorElement`: 1 file in 1 module",
+   "at": "packages/web-inspector/src/index.ts:6938",
+   "notes": [
+    "packages/web-inspector/dev/main.ts:514"
+   ],
+   "body": [
+    "WebInspectorElement.notificationContext ◀━ packages/web-inspector/dev",
+    "kept: autoAttachCore"
    ],
    "status": "new"
   },
@@ -174,7 +218,7 @@
   {
    "rule": "long-file",
    "key": "packages/runtime/src/v2/runtime/intelligence-platform/client.ts",
-   "title": "`packages/runtime/src/v2/runtime/intelligence-platform/client.ts` is long: it has 1874 lines, more than 1500",
+   "title": "`packages/runtime/src/v2/runtime/intelligence-platform/client.ts` is long: it has 1860 lines, more than 1500",
    "at": "packages/runtime/src/v2/runtime/intelligence-platform/client.ts:1",
    "notes": [],
    "body": [],
@@ -324,26 +368,6 @@
    ],
    "body": [
     "layers, lowest first: packages/vue/src/v2/hooks ◀ packages/vue/src/v2/components/chat"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "shallow-module",
-   "key": "packages/core/src/core/core.ts",
-   "title": "`packages/core/src/core/core.ts` has 36 functions that only pass their arguments on",
-   "at": "packages/core/src/core/core.ts:744",
-   "notes": [
-    "packages/core/src/core/core.ts:744: CopilotKitCore.setRuntimeUrl ━▶ this.agentRegistry.setRuntimeUrl (packages/core/src/core/agent-registry.ts)",
-    "packages/core/src/core/core.ts:765: CopilotKitCore.setRuntimeTransport ━▶ this.agentRegistry.setRuntimeTransport (packages/core/src/core/agent-registry.ts)",
-    "packages/core/src/core/core.ts:1086: CopilotKitCore.setAgents__unsafe_dev_only ━▶ this.agentRegistry.setAgents__unsafe_dev_only (packages/core/src/core/agent-registry.ts)",
-    "packages/core/src/core/core.ts:1090: CopilotKitCore.addAgent__unsafe_dev_only ━▶ this.agentRegistry.addAgent__unsafe_dev_only (packages/core/src/core/agent-registry.ts)",
-    "packages/core/src/core/core.ts:1094: CopilotKitCore.removeAgent__unsafe_dev_only ━▶ this.agentRegistry.removeAgent__unsafe_dev_only (packages/core/src/core/agent-registry.ts)",
-    "packages/core/src/core/core.ts:1117: CopilotKitCore.registerProxiedAgent ━▶ this.agentRegistry.registerProxiedAgent (packages/core/src/core/agent-registry.ts)",
-    "packages/core/src/core/core.ts:1123: CopilotKitCore.getAgent ━▶ this.agentRegistry.getAgent (packages/core/src/core/agent-registry.ts)",
-    "packages/core/src/core/core.ts:1243: CopilotKitCore.emitTrajectoryEvent ━▶ this.learningBridge.emit (packages/core/src/core/learning-bridge.ts)"
-   ],
-   "body": [
-    "each one adds a name to learn and hides nothing"
    ],
    "status": "new"
   },

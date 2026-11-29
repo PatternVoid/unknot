@@ -5,10 +5,11 @@
  "created": "2025-01-02",
  "pushed": "2026-11-25",
  "desc": "The Apify MCP server enables your AI agents to extract data from social media, search engines, maps, e-commerce sites, or any other website ",
- "measuredAt": "2026-11-28T12:47:47.144Z",
+ "measuredAt": "2026-11-29T13:09:24.497Z",
  "commit": "47407d586820b75fe04a7a8b94c186fa2460ebd4",
- "seconds": 1,
- "files": 181,
+ "seconds": 1.1,
+ "files": 180,
+ "unresolved": 0,
  "findings": [
   {
    "rule": "field-leak",
@@ -53,24 +54,24 @@
   {
    "rule": "module-cycle",
    "key": "src/mcp <-> src/prompts <-> src/resources <-> src/tools <-> src/tools/actors <-> src/tools/api <-> src/tools/dev <-> src/tools/runs <-> src/tools/storage <-> src/utils <-> src/utils/server-instructions",
-   "title": "11 modules import each other; 32 imports go against the layers",
+   "title": "11 modules import each other; 33 imports go against the layers",
    "at": "src/resources/api_resources.ts",
    "notes": [
     "upward import: src/resources/api_resources.ts -> src/tools/storage/storage_helpers.ts",
     "upward import: src/tools/actor_tool_naming.ts -> src/mcp/const.ts",
-    "upward import: src/tools/api/apify_api_request.ts -> src/resources/api_resources.ts",
-    "upward import: src/tools/api/apify_api_request.ts -> src/tools/actors/actor_run_response.ts",
+    "upward import: src/tools/actors/send_server_actor_request.ts -> src/tools/api/apify_api_request.ts",
     "upward import: src/tools/storage/get_dataset.ts -> src/tools/actors/actor_run_response.ts",
     "upward import: src/utils/tools_loader.ts -> src/tools/dev/report_problem.ts",
     "upward import: src/mcp/server.ts -> src/prompts/index.ts",
     "upward import: src/mcp/server.ts -> src/prompts/prompt_service.ts",
     "upward import: src/resources/api_resources.ts -> src/mcp/errors.ts",
     "upward import: src/resources/resource_service.ts -> src/mcp/errors.ts",
-    "upward import: src/tools/actors/call_actor.ts -> src/tools/runs/get_actor_run.ts",
-    "upward import: src/tools/actors/actor_executor.ts -> src/tools/runs/get_actor_run.ts"
+    "upward import: src/resources/api_resources.ts -> src/tools/api/apify_api_blocklist.ts",
+    "upward import: src/resources/api_resources.ts -> src/tools/api/apify_api_path.ts",
+    "upward import: src/tools/actors/call_actor.ts -> src/tools/runs/get_actor_run.ts"
    ],
    "body": [
-    "layers, lowest first: src/utils ◀ src/tools/dev ◀ src/tools/api ◀ src/resources ◀ src/tools ◀ src/utils/server-instructions ◀ src/mcp ◀ src/prompts ◀ src/tools/storage ◀ src/tools/actors ◀ src/tools/runs"
+    "layers, lowest first: src/utils ◀ src/tools/dev ◀ src/tools ◀ src/utils/server-instructions ◀ src/resources ◀ src/mcp ◀ src/prompts ◀ src/tools/storage ◀ src/tools/actors ◀ src/tools/api ◀ src/tools/runs"
    ],
    "status": "new"
   }

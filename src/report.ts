@@ -1,5 +1,5 @@
 import type { Verdict } from './allow.ts';
-import { describe, type Finding, type Rule } from './rules/types.ts';
+import { describe, plural, type Finding, type Rule } from './rules/types.ts';
 
 export type Format = 'text' | 'json' | 'sarif' | 'github';
 export const FORMATS: Format[] = ['text', 'json', 'sarif', 'github'];
@@ -20,12 +20,15 @@ export interface Summary {
   seconds: number;
   showKnown: boolean;
   tty: boolean;
+  notes: string[];
+  unresolved: number;
+  outdated: boolean;
 }
 
 export function render(format: Format, verdict: Verdict, rules: Rule[], summary: Summary): string {
   if (format === 'json') {
     const tag = (list: Finding[], status: string) => list.map((f) => ({ ...f, status }));
-    return JSON.stringify({ files: summary.files, findings: [...tag(verdict.fresh, 'new'), ...tag(verdict.unadopted, 'new-rule'), ...tag(verdict.known, 'allowed')], fixed: verdict.fixed }, null, 2);
+    return JSON.stringify({ files: summary.files, unresolved: summary.unresolved, ...(summary.outdated ? { baseline: 'outdated' } : {}), findings: [...tag(verdict.fresh, 'new'), ...tag(verdict.unadopted, summary.outdated ? 'not-in-baseline' : 'new-rule'), ...tag(verdict.known, 'allowed')], fixed: verdict.fixed }, null, 2);
   }
   if (format === 'sarif') {
     const result = (f: Finding, level: string) => ({
@@ -52,13 +55,14 @@ export function render(format: Format, verdict: Verdict, rules: Rule[], summary:
   }
   if (format === 'github') {
     const escape = (s: string) => s.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
-    const line = (f: Finding, level: string) => `::${level} file=${place(f.at).file},line=${place(f.at).line},title=unknot ${f.rule}::${escape([f.title, ...f.notes, ...f.body].join('\n'))}`;
+    const property = (s: string) => escape(s).replace(/:/g, '%3A').replace(/,/g, '%2C');
+    const line = (f: Finding, level: string) => `::${level} file=${property(place(f.at).file)},line=${place(f.at).line},title=unknot ${f.rule}::${escape([f.title, ...f.notes, ...f.body].join('\n'))}`;
     return [...verdict.fresh.map((f) => line(f, 'error')), ...verdict.unadopted.map((f) => line(f, 'warning')), tail(verdict, summary)].join('\n');
   }
   const color = paint(summary.tty);
   return [
     ...verdict.fresh.map((f) => block(f, 'error', 31, color)),
-    ...verdict.unadopted.map((f) => block(f, 'new-rule', 36, color)),
+    ...verdict.unadopted.map((f) => block(f, summary.outdated ? 'not-in-baseline' : 'new-rule', 36, color)),
     ...(summary.showKnown ? verdict.known.map((f) => block(f, 'allowed', 33, color)) : []),
     tail(verdict, summary),
   ].join('\n');
@@ -69,8 +73,9 @@ function tail(verdict: Verdict, summary: Summary) {
   for (const f of verdict.fresh) byRule.set(f.rule, (byRule.get(f.rule) ?? 0) + 1);
   const detail = [...byRule].map(([r, n]) => `${r} ${n}`).join(', ');
   return [
-    `unknot: ${summary.files} files in ${summary.seconds.toFixed(1)}s, ${verdict.fresh.length} new${detail ? ` (${detail})` : ''}, ${verdict.known.length} allowed`,
-    ...(verdict.unadopted.length ? [`unknot: ${verdict.unadopted.length} from rules added since the baseline was written; \`unknot --adopt\` records them as debt`] : []),
-    ...(verdict.fixed.length ? [`unknot: ${verdict.fixed.length} allowed entries are fixed; \`unknot --update-allow\` drops them`] : []),
+    `unknot: ${summary.files} files in ${summary.seconds.toFixed(1)}s, ${verdict.fresh.length} new${detail ? ` (${detail})` : ''}${summary.outdated && verdict.unadopted.length ? `, ${verdict.unadopted.length} not in the baseline` : ''}, ${verdict.known.length} allowed`,
+    ...(verdict.unadopted.length && !summary.outdated ? [`unknot: ${verdict.unadopted.length} from rules added since the baseline was written; \`unknot --adopt\` records them as debt`] : []),
+    ...(verdict.fixed.length ? [`unknot: ${plural(verdict.fixed.length, 'allowed entry is', 'allowed entries are')} fixed; \`unknot --update-allow\` drops ${verdict.fixed.length === 1 ? 'it' : 'them'}`] : []),
+    ...summary.notes,
   ].join('\n');
 }

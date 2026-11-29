@@ -33,14 +33,15 @@ function addHook(root: string): string {
   settings.hooks = { ...settings.hooks, Stop: [...stop, { hooks: [{ type: 'command', command: HOOK_COMMAND, timeout: 180 }] }] };
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, `${JSON.stringify(settings, null, 2)}\n`);
-  return `${shown}: Stop hook added, Claude Code cannot finish a turn that ties a new knot`;
+  return `${shown}: Stop hook added, a turn that ties a new knot is handed back to Claude with the report`;
 }
 
 function addAgentRules(root: string): string {
-  const name = ['AGENTS.md', 'CLAUDE.md'].find((candidate) => fs.existsSync(path.join(root, candidate))) ?? 'AGENTS.md';
+  const name = ['CLAUDE.md', 'AGENTS.md'].find((candidate) => fs.existsSync(path.join(root, candidate))) ?? 'AGENTS.md';
   const file = path.join(root, name);
   const current = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
-  if (current.includes('npx unknot')) return `${name}: rules already there`;
+  const holder = ['CLAUDE.md', 'AGENTS.md'].find((candidate) => fs.existsSync(path.join(root, candidate)) && fs.readFileSync(path.join(root, candidate), 'utf8').includes('npx unknot'));
+  if (holder) return `${holder}: rules already there`;
   const gap = current ? (current.endsWith('\n') ? '\n' : '\n\n') : '';
   fs.writeFileSync(file, `${current}${gap}${AGENT_RULES}`);
   return `${name}: rules for agents ${current ? 'added' : 'written'}`;

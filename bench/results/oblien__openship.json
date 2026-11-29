@@ -5,10 +5,11 @@
  "created": "2026-03-05",
  "pushed": "2026-11-26",
  "desc": "Self-hosted deployment platform",
- "measuredAt": "2026-11-28T12:49:33.372Z",
+ "measuredAt": "2026-11-29T13:11:46.382Z",
  "commit": "d27058efc043aa5e9beb7d55b11bd1cebed3886f",
- "seconds": 14.9,
- "files": 3873,
+ "seconds": 18.8,
+ "files": 3947,
+ "unresolved": 102,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -138,8 +139,8 @@
   },
   {
    "rule": "import-cycle",
-   "key": "packages/platform/src/engine/modules/backups/backup.orchestrator.ts <-> packages/platform/src/engine/modules/backups/backup.service.ts <-> packages/platform/src/engine/modules/backups/retention-prune.ts <-> packages/platform/src/engine/modules/backups/triggers/cron.ts <-> packages/platform/src/engine/modules/backups/triggers/webhook.ts",
-   "title": "5 files import each other",
+   "key": "packages/platform/src/engine/modules/backups/backup.orchestrator.ts <-> packages/platform/src/engine/modules/backups/backup.service.ts <-> packages/platform/src/engine/modules/backups/retention-prune.ts <-> packages/platform/src/engine/modules/backups/triggers/cron.ts",
+   "title": "4 files import each other",
    "at": "packages/platform/src/engine/modules/backups/backup.orchestrator.ts",
    "notes": [
     "packages/platform/src/engine/modules/backups/backup.orchestrator.ts imports packages/platform/src/engine/modules/backups/retention-prune.ts",
@@ -147,9 +148,7 @@
     "packages/platform/src/engine/modules/backups/backup.service.ts imports packages/platform/src/engine/modules/backups/triggers/cron.ts",
     "packages/platform/src/engine/modules/backups/triggers/cron.ts imports packages/platform/src/engine/modules/backups/backup.orchestrator.ts"
    ],
-   "body": [
-    "in the cycle: packages/platform/src/engine/modules/backups/backup.orchestrator.ts, packages/platform/src/engine/modules/backups/backup.service.ts, packages/platform/src/engine/modules/backups/retention-prune.ts, packages/platform/src/engine/modules/backups/triggers/cron.ts, packages/platform/src/engine/modules/backups/triggers/webhook.ts"
-   ],
+   "body": [],
    "status": "new"
   },
   {
@@ -288,6 +287,15 @@
    "status": "new"
   },
   {
+   "rule": "long-file",
+   "key": "scripts/smoke-catalog-apps.ts",
+   "title": "`scripts/smoke-catalog-apps.ts` is long: it has 1560 lines, more than 1500",
+   "at": "scripts/smoke-catalog-apps.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
    "rule": "module-cycle",
    "key": "apps/api/src/lib <-> apps/api/src/middleware <-> apps/api/src/modules/cloud-support <-> apps/api/src/modules/system/migration",
    "title": "4 modules import each other; 7 imports go against the layers",
@@ -414,7 +422,7 @@
   {
    "rule": "module-cycle",
    "key": "packages/platform/src/engine/config <-> packages/platform/src/engine/lib <-> packages/platform/src/engine/lib/cache-store <-> packages/platform/src/engine/lib/cloud <-> packages/platform/src/engine/lib/job-runner <-> packages/platform/src/engine/lib/startup <-> packages/platform/src/engine/modules/actions <-> packages/platform/src/engine/modules/analytics <-> packages/platform/src/engine/modules/apps <-> packages/platform/src/engine/modules/assistant <-> packages/platform/src/engine/modules/audit <-> packages/platform/src/engine/modules/backup-destinations <-> packages/platform/src/engine/modules/backups <-> packages/platform/src/engine/modules/backups/triggers <-> packages/platform/src/engine/modules/billing <-> packages/platform/src/engine/modules/cloud <-> packages/platform/src/engine/modules/cloud-workspaces <-> packages/platform/src/engine/modules/credentials <-> packages/platform/src/engine/modules/customer-email <-> packages/platform/src/engine/modules/deployments <-> packages/platform/src/engine/modules/deployments/compose <-> packages/platform/src/engine/modules/deployments/rollback <-> packages/platform/src/engine/modules/dns <-> packages/platform/src/engine/modules/dns/providers <-> packages/platform/src/engine/modules/domains <-> packages/platform/src/engine/modules/git <-> packages/platform/src/engine/modules/github <-> packages/platform/src/engine/modules/github/sources <-> packages/platform/src/engine/modules/gitlab <-> packages/platform/src/engine/modules/incoming-webhooks <-> packages/platform/src/engine/modules/ingress <-> packages/platform/src/engine/modules/issues <-> packages/platform/src/engine/modules/jobs <-> packages/platform/src/engine/modules/mail <-> packages/platform/src/engine/modules/mail/webmail <-> packages/platform/src/engine/modules/migration <-> packages/platform/src/engine/modules/monitoring <-> packages/platform/src/engine/modules/notifications <-> packages/platform/src/engine/modules/permissions <-> packages/platform/src/engine/modules/projects <-> packages/platform/src/engine/modules/projects/folder <-> packages/platform/src/engine/modules/referrals <-> packages/platform/src/engine/modules/route-rules <-> packages/platform/src/engine/modules/services <-> packages/platform/src/engine/modules/settings <-> packages/platform/src/engine/modules/system <-> packages/platform/src/engine/modules/tokens <-> packages/platform/src/engine/modules/updates <-> packages/platform/src/engine/native",
-   "title": "49 modules import each other; 181 imports go against the layers",
+   "title": "49 modules import each other; 180 imports go against the layers",
    "at": "packages/platform/src/engine/lib/notification-dispatcher.ts",
    "notes": [
     "upward import: packages/platform/src/engine/lib/notification-dispatcher.ts -> packages/platform/src/engine/modules/assistant/automation-events.ts",
@@ -831,7 +839,7 @@
   {
    "rule": "wide-directory",
    "key": "apps/api/src/lib",
-   "title": "`apps/api/src/lib/` is wide: it holds 42 files and directories, more than 40",
+   "title": "`apps/api/src/lib/` is wide: it holds 41 files and directories, more than 40",
    "at": "apps/api/src/lib/audit.ts",
    "notes": [],
    "body": [],
@@ -957,7 +965,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/adapters/src/system",
-   "title": "`packages/adapters/src/system/` is wide: it holds 52 files and directories, more than 40",
+   "title": "`packages/adapters/src/system/` is wide: it holds 50 files and directories, more than 40",
    "at": "packages/adapters/src/system/available-version.ts",
    "notes": [],
    "body": [],
@@ -975,7 +983,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/core/src",
-   "title": "`packages/core/src/` is wide: it holds 118 files and directories, more than 40",
+   "title": "`packages/core/src/` is wide: it holds 119 files and directories, more than 40",
    "at": "packages/core/src/access-capabilities.ts",
    "notes": [],
    "body": [],
@@ -1049,6 +1057,15 @@
    "key": "packages/sdk/src",
    "title": "`packages/sdk/src/` is wide: it holds 48 files and directories, more than 40",
    "at": "packages/sdk/src/action-client.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "scripts",
+   "title": "`scripts/` is wide: it holds 43 files and directories, more than 40",
+   "at": "scripts/audit-error-boundaries.mjs",
    "notes": [],
    "body": [],
    "status": "new"

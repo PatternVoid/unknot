@@ -5,10 +5,11 @@
  "created": "2024-02-23",
  "pushed": "2026-11-26",
  "desc": "Composio powers 1000+ toolkits, tool search, context management, authentication, and a sandboxed workbench to help you build AI agents that ",
- "measuredAt": "2026-11-28T12:41:15.419Z",
+ "measuredAt": "2026-11-29T13:01:41.762Z",
  "commit": "915440f3acce9831d13a5a712161df5a3ea8d84a",
- "seconds": 7.8,
- "files": 1081,
+ "seconds": 5,
+ "files": 1139,
+ "unresolved": 2,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -44,6 +45,19 @@
     "ts/packages/core/src/utils/pusher.ts:25: a copy of TChunkedTriggerData"
    ],
    "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "ts/e2e-tests/cli/fake-backend/src/world.ts#World.linkCompletesAfterPolls",
+   "title": "`World.linkCompletesAfterPolls` is changed outside `World`: 1 file in 1 module",
+   "at": "ts/e2e-tests/cli/fake-backend/src/world.ts:317",
+   "notes": [
+    "ts/e2e-tests/cli/agent-journeys/src/run-journey.ts:81"
+   ],
+   "body": [
+    "World.linkCompletesAfterPolls ◀━ ts/e2e-tests/cli/agent-journeys/src"
+   ],
    "status": "new"
   },
   {

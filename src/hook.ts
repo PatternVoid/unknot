@@ -65,7 +65,7 @@ export function stopHook(cli: string) {
   let note: string | undefined;
   if (checked.stdout.includes('unknot --adopt')) {
     const adopted = run('--adopt');
-    if (adopted.status === 0 || adopted.status === 1) note = `${adopted.stdout.trim()} (${path.basename(root)}: debt found by new unknot rules recorded)`;
+    if (adopted.status === 0 || adopted.status === 1) note = `${adopted.stdout.trim()} (${path.basename(root)}: ${ALLOW_FILE} brought up to date with this unknot version)`;
     checked = run();
   }
   if (checked.status === 0) {

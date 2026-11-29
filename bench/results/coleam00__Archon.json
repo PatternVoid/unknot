@@ -5,10 +5,11 @@
  "created": "2025-02-07",
  "pushed": "2026-11-26",
  "desc": "The first open-source harness builder for AI coding. Make AI coding deterministic and repeatable.",
- "measuredAt": "2026-11-28T12:45:19.032Z",
+ "measuredAt": "2026-11-29T13:06:37.942Z",
  "commit": "8b013fbaddc2b92cbbaae2a9c4a7f1407f5259c2",
- "seconds": 7.2,
- "files": 1598,
+ "seconds": 9.8,
+ "files": 1597,
+ "unresolved": 0,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -53,14 +54,16 @@
   {
    "rule": "field-leak",
    "key": "packages/provider-contract/src/plugin/rpc.ts#PluginRpc.plugin",
-   "title": "`PluginRpc.plugin` is changed outside `PluginRpc`: 2 files in 1 module",
+   "title": "`PluginRpc.plugin` is changed outside `PluginRpc`: 4 files in 2 modules",
    "at": "packages/provider-contract/src/plugin/rpc.ts:154",
    "notes": [
+    "packages/chat-contract/src/serve.ts:70",
+    "packages/chat-contract/src/connect.ts:63",
     "packages/provider-contract/src/plugin/serve.ts:54",
     "packages/provider-contract/src/plugin/connect.ts:137"
    ],
    "body": [
-    "PluginRpc.plugin ◀━ packages/provider-contract/src/plugin"
+    "PluginRpc.plugin ◀━ packages/chat-contract/src, packages/provider-contract/src/plugin"
    ],
    "status": "new"
   },
@@ -161,11 +164,10 @@
   {
    "rule": "module-cycle",
    "key": "packages/core/src/config <-> packages/core/src/credentials <-> packages/core/src/db <-> packages/core/src/github-auth <-> packages/core/src/handlers <-> packages/core/src/operations <-> packages/core/src/orchestrator/dispatch <-> packages/core/src/platforms <-> packages/core/src/services <-> packages/core/src/services/cleanup <-> packages/core/src/utils <-> packages/core/src/workflows",
-   "title": "12 modules import each other; 38 imports go against the layers",
+   "title": "12 modules import each other; 39 imports go against the layers",
    "at": "packages/core/src/db/isolation-environments.ts",
    "notes": [
     "upward import: packages/core/src/db/isolation-environments.ts -> packages/core/src/platforms/registry.ts",
-    "upward import: packages/core/src/db/item-waits.conformance.ts -> packages/core/src/workflows/source-plugins.ts",
     "upward import: packages/core/src/services/project-kind.ts -> packages/core/src/handlers/clone.ts",
     "upward import: packages/core/src/utils/error-formatter.ts -> packages/core/src/operations/workflow-adoption.ts",
     "upward import: packages/core/src/utils/error-formatter.ts -> packages/core/src/credentials/unavailable-error.ts",
@@ -174,8 +176,9 @@
     "upward import: packages/core/src/workflows/resource-start-host.ts -> packages/core/src/handlers/clone.ts",
     "upward import: packages/core/src/db/user-github-token-store.ts -> packages/core/src/github-auth/device-flow.ts",
     "upward import: packages/core/src/db/user-github-token-store.ts -> packages/core/src/github-auth/config.ts",
-    "upward import: packages/core/src/operations/workflow-start-admission.ts -> packages/core/src/orchestrator/dispatch/gates.ts",
-    "upward import: packages/core/src/operations/workflow-start-admission.ts -> packages/core/src/orchestrator/dispatch/request.ts"
+    "upward import: packages/core/src/db/item-waits.conformance.ts -> packages/core/src/workflows/source-plugins.ts",
+    "upward import: packages/core/src/db/workflow-store.conformance-harness.ts -> packages/core/src/workflows/store-adapter.ts",
+    "upward import: packages/core/src/operations/workflow-start-admission.ts -> packages/core/src/orchestrator/dispatch/gates.ts"
    ],
    "body": [
     "layers, lowest first: packages/core/src/db ◀ packages/core/src/utils ◀ packages/core/src/credentials ◀ packages/core/src/github-auth ◀ packages/core/src/platforms ◀ packages/core/src/config ◀ packages/core/src/services/cleanup ◀ packages/core/src/services ◀ packages/core/src/workflows ◀ packages/core/src/handlers ◀ packages/core/src/operations ◀ packages/core/src/orchestrator/dispatch"
@@ -282,7 +285,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/workflows/src",
-   "title": "`packages/workflows/src/` is wide: it holds 179 files and directories, more than 40",
+   "title": "`packages/workflows/src/` is wide: it holds 177 files and directories, more than 40",
    "at": "packages/workflows/src/artifact-pointer.ts",
    "notes": [],
    "body": [],

@@ -5,10 +5,11 @@
  "created": "2024-04-08",
  "pushed": "2026-11-23",
  "desc": "🧡 Folo is the AI RSS Reader",
- "measuredAt": "2026-11-28T12:40:07.040Z",
+ "measuredAt": "2026-11-29T13:00:46.085Z",
  "commit": "292d15d94f9e7680899e1e2567c1c0d48a423f48",
- "seconds": 5.5,
- "files": 2491,
+ "seconds": 6.3,
+ "files": 2493,
+ "unresolved": 0,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -137,6 +138,32 @@
   },
   {
    "rule": "import-cycle",
+   "key": "apps/mobile/src/modules/entry-list/EntryListContentArticle.tsx <-> apps/mobile/src/modules/entry-list/templates/EntryNormalItem.tsx",
+   "title": "2 files import each other",
+   "at": "apps/mobile/src/modules/entry-list/EntryListContentArticle.tsx",
+   "notes": [
+    "apps/mobile/src/modules/entry-list/EntryListContentArticle.tsx imports apps/mobile/src/modules/entry-list/templates/EntryNormalItem.tsx",
+    "apps/mobile/src/modules/entry-list/templates/EntryNormalItem.tsx imports apps/mobile/src/modules/entry-list/EntryListContentArticle.tsx"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/mobile/src/modules/entry-list/EntryListContentSocial.tsx <-> apps/mobile/src/modules/entry-list/templates/EntrySocialItem.tsx",
+   "title": "2 files import each other",
+   "at": "apps/mobile/src/modules/entry-list/EntryListContentSocial.tsx",
+   "notes": [
+    "apps/mobile/src/modules/entry-list/EntryListContentSocial.tsx imports apps/mobile/src/modules/entry-list/templates/EntrySocialItem.tsx",
+    "apps/mobile/src/modules/entry-list/templates/EntrySocialItem.tsx imports apps/mobile/src/modules/entry-list/EntryListContentSocial.tsx"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
    "key": "packages/internal/store/src/modules/action/constant.ts <-> packages/internal/store/src/modules/action/store.ts",
    "title": "2 files import each other",
    "at": "packages/internal/store/src/modules/action/constant.ts",
@@ -145,6 +172,32 @@
     "packages/internal/store/src/modules/action/store.ts imports packages/internal/store/src/modules/action/constant.ts"
    ],
    "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/internal/store/src/modules/entry/getter.ts <-> packages/internal/store/src/modules/entry/store.ts",
+   "title": "2 files import each other",
+   "at": "packages/internal/store/src/modules/entry/getter.ts",
+   "notes": [
+    "packages/internal/store/src/modules/entry/getter.ts imports packages/internal/store/src/modules/entry/store.ts",
+    "packages/internal/store/src/modules/entry/store.ts imports packages/internal/store/src/modules/entry/getter.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/internal/store/src/modules/subscription/getter.ts <-> packages/internal/store/src/modules/subscription/store.ts",
+   "title": "2 files import each other",
+   "at": "packages/internal/store/src/modules/subscription/getter.ts",
+   "notes": [
+    "packages/internal/store/src/modules/subscription/getter.ts imports packages/internal/store/src/modules/subscription/store.ts",
+    "packages/internal/store/src/modules/subscription/store.ts imports packages/internal/store/src/modules/subscription/getter.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
    "status": "new"
   },
   {
@@ -240,22 +293,6 @@
    ],
    "body": [
     "layers, lowest first: apps/mobile/src/lib ◀ apps/mobile/src/atoms ◀ apps/mobile/src/atoms/settings ◀ apps/mobile/src/components/layouts/utils ◀ apps/mobile/src/components/native ◀ apps/mobile/src/components/ui/context-menu ◀ apps/mobile/src/components/ui/image ◀ apps/mobile/src/components/ui/icon ◀ apps/mobile/src/components/ui/lightbox ◀ apps/mobile/src/components/ui/avatar ◀ apps/mobile/src/components/ui/typography ◀ apps/mobile/src/lib/native ◀ apps/mobile/src/modules/onboarding/hooks ◀ apps/mobile/src/lib/navigation ◀ apps/mobile/src/components/errors ◀ apps/mobile/src/modules/entry-content/pull-up-navigation ◀ apps/mobile/src/components/ui/grouped ◀ apps/mobile/src/components/ui/switch ◀ apps/mobile/src/components/common ◀ apps/mobile/src/components/ui/form ◀ apps/mobile/src/components/ui/loading ◀ apps/mobile/src/components/ui/pressable ◀ apps/mobile/src/components/ui/datetime ◀ apps/mobile/src/components/ui/tabview ◀ apps/mobile/src/components/ui/video ◀ apps/mobile/src/components/layouts/views ◀ apps/mobile/src/components/layouts/header ◀ apps/mobile/src/components/ui/modal/imperative-modal ◀ apps/mobile/src/modules/screen ◀ apps/mobile/src/lib/navigation/bottom-tab ◀ apps/mobile/src/modules/player ◀ apps/mobile/src/components/layouts/tabbar ◀ apps/mobile/src/modules/entry-content/entry-navigation ◀ apps/mobile/src/modules/entry-split ◀ apps/mobile/src/modules/feed ◀ apps/mobile/src/screens/(modal) ◀ apps/mobile/src/lib/navigation/biz ◀ apps/mobile/src/modules/login ◀ apps/mobile/src/modules/settings ◀ apps/mobile/src/initialize ◀ apps/mobile/src/providers ◀ apps/mobile/src/components/native/webview ◀ apps/mobile/src/modules/dialogs ◀ apps/mobile/src/components/ui/badge ◀ apps/mobile/src/modules/settings/components ◀ apps/mobile/src/modules/screen/hooks ◀ apps/mobile/src/modules/entry-list ◀ apps/mobile/src/screens/(stack)/feeds/[feedId] ◀ apps/mobile/src/modules/entry-content ◀ apps/mobile/src/components/ui/carousel ◀ apps/mobile/src/screens/(stack)/entries/[entryId] ◀ apps/mobile/src/modules/context-menu ◀ apps/mobile/src/modules/entry-list/templates ◀ apps/mobile/src/modules/settings/routes ◀ apps/mobile/src/screens/(modal)/onboarding ◀ apps/mobile/src/modules/onboarding ◀ apps/mobile/src/screens ◀ apps/mobile/src/hooks ◀ apps/mobile/src/modules/discover ◀ apps/mobile/src/screens/(stack)/recommendation ◀ apps/mobile/src/modules/review-prompt ◀ apps/mobile/src/modules/ai ◀ apps/mobile/src/modules/settings/hooks ◀ apps/mobile/src/modules/list ◀ apps/mobile/src/modules/subscription/items ◀ apps/mobile/src/components/ui/toast ◀ apps/mobile/src/components/ui/overlay"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "module-cycle",
-   "key": "apps/ssr/client/pages/(login)/login <-> apps/ssr/client/pages/(main)/share/feeds/[id] <-> apps/ssr/client/pages/(main)/share/lists/[id] <-> apps/ssr/client/pages/(main)/share/users/[id] <-> apps/ssr/src",
-   "title": "5 modules import each other; 4 imports go against the layers",
-   "at": "apps/ssr/client/pages/(login)/login/metadata.ts",
-   "notes": [
-    "upward import: apps/ssr/client/pages/(login)/login/metadata.ts -> apps/ssr/src/meta-handler.ts",
-    "upward import: apps/ssr/client/pages/(main)/share/feeds/[id]/metadata.ts -> apps/ssr/src/meta-handler.ts",
-    "upward import: apps/ssr/client/pages/(main)/share/lists/[id]/metadata.ts -> apps/ssr/src/meta-handler.ts",
-    "upward import: apps/ssr/client/pages/(main)/share/users/[id]/metadata.ts -> apps/ssr/src/meta-handler.ts"
-   ],
-   "body": [
-    "layers, lowest first: apps/ssr/client/pages/(login)/login ◀ apps/ssr/client/pages/(main)/share/feeds/[id] ◀ apps/ssr/client/pages/(main)/share/lists/[id] ◀ apps/ssr/client/pages/(main)/share/users/[id] ◀ apps/ssr/src"
    ],
    "status": "new"
   },

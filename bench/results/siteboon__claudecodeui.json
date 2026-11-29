@@ -5,10 +5,11 @@
  "created": "2025-06-25",
  "pushed": "2026-11-25",
  "desc": "Use Claude Code, OpenCode, Cursor CLI, and Codex on mobile and web with CloudCLI (aka Claude Code UI). CloudCLI is a free open source webui/",
- "measuredAt": "2026-11-28T12:50:21.027Z",
+ "measuredAt": "2026-11-29T13:12:42.018Z",
  "commit": "a2b485238f1dec58e82e339ce0b0f5eb2fbc169c",
  "seconds": 2.6,
  "files": 647,
+ "unresolved": 0,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -243,6 +244,55 @@
   },
   {
    "rule": "prop-drilling",
+   "key": "src/modules/chat/ChatInterface.tsx#ChatInterface.onShowAllTasks",
+   "title": "`onShowAllTasks` passes through 3 components that never use it",
+   "at": "src/modules/chat/ChatInterface.tsx:529",
+   "notes": [
+    "src/modules/chat/ChatInterface.tsx:529: ChatInterface only hands `onShowAllTasks` down",
+    "src/modules/chat/transcript/ChatMessagesPane.tsx:244: ChatMessagesPane only hands `onShowAllTasks` down",
+    "src/modules/chat/transcript/ProviderSelectionEmptyState.tsx:353: ProviderSelectionEmptyState only hands `onShowAllTasks` down"
+   ],
+   "body": [
+    "ChatInterface ━▶ ChatMessagesPane ━▶ ProviderSelectionEmptyState ━▶ NextTaskBanner"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/modules/chat/ChatInterface.tsx#ChatInterface.showRawParameters",
+   "title": "`showRawParameters` passes through 4 components that never use it",
+   "at": "src/modules/chat/ChatInterface.tsx:550",
+   "notes": [
+    "src/modules/chat/ChatInterface.tsx:550: ChatInterface only hands `showRawParameters` down",
+    "src/modules/chat/transcript/ChatMessagesPane.tsx:325: ChatMessagesPane only hands `showRawParameters` down",
+    "src/modules/chat/transcript/ToolGroupContainer.tsx:155: ToolGroupContainer only hands `showRawParameters` down",
+    "src/modules/chat/transcript/MessageComponent.tsx:382: MessageComponent only hands `showRawParameters` down"
+   ],
+   "body": [
+    "ChatInterface ━▶ ChatMessagesPane ━▶ ToolGroupContainer ━▶ MessageComponent ━▶ ToolRenderer"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/modules/chat/export/TranscriptExportDocument.tsx#TranscriptExportDocument.createDiff",
+   "title": "`createDiff` passes through 6 components that never use it",
+   "at": "src/modules/chat/export/TranscriptExportDocument.tsx:74",
+   "notes": [
+    "src/modules/chat/export/TranscriptExportDocument.tsx:74: TranscriptExportDocument only hands `createDiff` down",
+    "src/modules/chat/transcript/MessageComponent.tsx:339: MessageComponent only hands `createDiff` down",
+    "src/modules/chat/tools/WorkflowPanel.tsx:516: WorkflowPanel only hands `createDiff` down",
+    "src/modules/chat/tools/WorkflowPanel.tsx:360: WorkflowAgentRowView only hands `createDiff` down",
+    "src/modules/chat/tools/WorkflowPanel.tsx:276: WorkflowAgentTimeline only hands `createDiff` down",
+    "src/modules/chat/tools/SubagentTimeline.tsx:85: SubagentTimeline only hands `createDiff` down"
+   ],
+   "body": [
+    "TranscriptExportDocument ━▶ MessageComponent ━▶ WorkflowPanel ━▶ WorkflowAgentRowView ━▶ WorkflowAgentTimeline ━▶ SubagentTimeline ━▶ ToolRenderer"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
    "key": "src/modules/chat/tools/WorkflowPanel.tsx#WorkflowPanel.selectedProject",
    "title": "`selectedProject` passes through 4 components that never use it",
    "at": "src/modules/chat/tools/WorkflowPanel.tsx:517",
@@ -259,10 +309,11 @@
   },
   {
    "rule": "prop-drilling",
-   "key": "src/modules/chat/transcript/MessageComponent.tsx#MessageComponent.createDiff",
-   "title": "`createDiff` passes through 5 components that never use it",
-   "at": "src/modules/chat/transcript/MessageComponent.tsx:339",
+   "key": "src/modules/chat/transcript/ChatMessagesPane.tsx#ChatMessagesPane.createDiff",
+   "title": "`createDiff` passes through 6 components that never use it",
+   "at": "src/modules/chat/transcript/ChatMessagesPane.tsx:350",
    "notes": [
+    "src/modules/chat/transcript/ChatMessagesPane.tsx:350: ChatMessagesPane only hands `createDiff` down",
     "src/modules/chat/transcript/MessageComponent.tsx:339: MessageComponent only hands `createDiff` down",
     "src/modules/chat/tools/WorkflowPanel.tsx:516: WorkflowPanel only hands `createDiff` down",
     "src/modules/chat/tools/WorkflowPanel.tsx:360: WorkflowAgentRowView only hands `createDiff` down",
@@ -270,16 +321,17 @@
     "src/modules/chat/tools/SubagentTimeline.tsx:85: SubagentTimeline only hands `createDiff` down"
    ],
    "body": [
-    "MessageComponent ━▶ WorkflowPanel ━▶ WorkflowAgentRowView ━▶ WorkflowAgentTimeline ━▶ SubagentTimeline ━▶ ToolRenderer"
+    "ChatMessagesPane ━▶ MessageComponent ━▶ WorkflowPanel ━▶ WorkflowAgentRowView ━▶ WorkflowAgentTimeline ━▶ SubagentTimeline ━▶ ToolRenderer"
    ],
    "status": "new"
   },
   {
    "rule": "prop-drilling",
-   "key": "src/modules/chat/transcript/ToolGroupContainer.tsx#ToolGroupContainer.onFileOpen",
-   "title": "`onFileOpen` passes through 6 components that never use it",
-   "at": "src/modules/chat/transcript/ToolGroupContainer.tsx:152",
+   "key": "src/modules/chat/transcript/ChatMessagesPane.tsx#ChatMessagesPane.onFileOpen",
+   "title": "`onFileOpen` passes through 7 components that never use it",
+   "at": "src/modules/chat/transcript/ChatMessagesPane.tsx:322",
    "notes": [
+    "src/modules/chat/transcript/ChatMessagesPane.tsx:322: ChatMessagesPane only hands `onFileOpen` down",
     "src/modules/chat/transcript/ToolGroupContainer.tsx:152: ToolGroupContainer only hands `onFileOpen` down",
     "src/modules/chat/transcript/MessageComponent.tsx:338: MessageComponent only hands `onFileOpen` down",
     "src/modules/chat/tools/WorkflowPanel.tsx:515: WorkflowPanel only hands `onFileOpen` down",
@@ -288,7 +340,7 @@
     "src/modules/chat/tools/SubagentTimeline.tsx:84: SubagentTimeline only hands `onFileOpen` down"
    ],
    "body": [
-    "ToolGroupContainer ━▶ MessageComponent ━▶ WorkflowPanel ━▶ WorkflowAgentRowView ━▶ WorkflowAgentTimeline ━▶ SubagentTimeline ━▶ ToolRenderer"
+    "ChatMessagesPane ━▶ ToolGroupContainer ━▶ MessageComponent ━▶ WorkflowPanel ━▶ WorkflowAgentRowView ━▶ WorkflowAgentTimeline ━▶ SubagentTimeline ━▶ ToolRenderer"
    ],
    "status": "new"
   },
@@ -309,21 +361,6 @@
   },
   {
    "rule": "prop-drilling",
-   "key": "src/modules/file-tree/FileTreeBody.tsx#FileTreeBody.renameInputRef",
-   "title": "`renameInputRef` passes through 3 components that never use it",
-   "at": "src/modules/file-tree/FileTreeBody.tsx:117",
-   "notes": [
-    "src/modules/file-tree/FileTreeBody.tsx:117: FileTreeBody only hands `renameInputRef` down",
-    "src/modules/file-tree/FileTreeList.tsx:90: FileTreeList only hands `renameInputRef` down",
-    "src/modules/file-tree/FileTreeNode.tsx:139: FileTreeNode only hands `renameInputRef` down"
-   ],
-   "body": [
-    "FileTreeBody ━▶ FileTreeList ━▶ FileTreeNode ━▶ Input"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
    "key": "src/modules/file-tree/FileTreeBody.tsx#FileTreeBody.renderFileIcon",
    "title": "`renderFileIcon` passes through 3 components that never use it",
    "at": "src/modules/file-tree/FileTreeBody.tsx:99",
@@ -334,6 +371,186 @@
    ],
    "body": [
     "FileTreeBody ━▶ FileTreeList ━▶ FileTreeNode ━▶ TreeItemIcon"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/modules/project-workspace/ProjectWorkspaceShell.tsx#ProjectWorkspaceShell.sendMessage",
+   "title": "`sendMessage` passes through 3 components that never use it",
+   "at": "src/modules/project-workspace/ProjectWorkspaceShell.tsx:29",
+   "notes": [
+    "src/modules/project-workspace/ProjectWorkspaceShell.tsx:29: ProjectWorkspaceShell only hands `sendMessage` down",
+    "src/modules/project-workspace/ProjectMainRegion.tsx:59: ProjectMainRegion only hands `sendMessage` down",
+    "src/modules/project-workspace/WorkspaceMain.tsx:167: WorkspaceMain only hands `sendMessage` down"
+   ],
+   "body": [
+    "ProjectWorkspaceShell ━▶ ProjectMainRegion ━▶ WorkspaceMain ━▶ ChatInterface"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/modules/project-workspace/ProjectWorkspaceShell.tsx#ProjectWorkspaceShell.ws",
+   "title": "`ws` passes through 3 components that never use it",
+   "at": "src/modules/project-workspace/ProjectWorkspaceShell.tsx:28",
+   "notes": [
+    "src/modules/project-workspace/ProjectWorkspaceShell.tsx:28: ProjectWorkspaceShell only hands `ws` down",
+    "src/modules/project-workspace/ProjectMainRegion.tsx:58: ProjectMainRegion only hands `ws` down",
+    "src/modules/project-workspace/WorkspaceMain.tsx:166: WorkspaceMain only hands `ws` down"
+   ],
+   "body": [
+    "ProjectWorkspaceShell ━▶ ProjectMainRegion ━▶ WorkspaceMain ━▶ ChatInterface"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/modules/sidebar/SidebarProjectList.tsx#SidebarProjectList.currentTime",
+   "title": "`currentTime` passes through 3 components that never use it",
+   "at": "src/modules/sidebar/SidebarProjectList.tsx:112",
+   "notes": [
+    "src/modules/sidebar/SidebarProjectList.tsx:112: SidebarProjectList only hands `currentTime` down",
+    "src/modules/sidebar/SidebarProjectItem.tsx:458: SidebarProjectItem only hands `currentTime` down",
+    "src/modules/sidebar/SidebarProjectSessions.tsx:365: SidebarProjectSessions only hands `currentTime` down"
+   ],
+   "body": [
+    "SidebarProjectList ━▶ SidebarProjectItem ━▶ SidebarProjectSessions ━▶ SidebarSessionItem"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/modules/sidebar/SidebarProjectList.tsx#SidebarProjectList.onArchiveSession",
+   "title": "`onArchiveSession` passes through 3 components that never use it",
+   "at": "src/modules/sidebar/SidebarProjectList.tsx:126",
+   "notes": [
+    "src/modules/sidebar/SidebarProjectList.tsx:126: SidebarProjectList only hands `onArchiveSession` down",
+    "src/modules/sidebar/SidebarProjectItem.tsx:467: SidebarProjectItem only hands `onArchiveSession` down",
+    "src/modules/sidebar/SidebarProjectSessions.tsx:374: SidebarProjectSessions only hands `onArchiveSession` down"
+   ],
+   "body": [
+    "SidebarProjectList ━▶ SidebarProjectItem ━▶ SidebarProjectSessions ━▶ SidebarSessionItem"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/modules/sidebar/SidebarProjectList.tsx#SidebarProjectList.onCancelEditingSession",
+   "title": "`onCancelEditingSession` passes through 3 components that never use it",
+   "at": "src/modules/sidebar/SidebarProjectList.tsx:135",
+   "notes": [
+    "src/modules/sidebar/SidebarProjectList.tsx:135: SidebarProjectList only hands `onCancelEditingSession` down",
+    "src/modules/sidebar/SidebarProjectItem.tsx:463: SidebarProjectItem only hands `onCancelEditingSession` down",
+    "src/modules/sidebar/SidebarProjectSessions.tsx:370: SidebarProjectSessions only hands `onCancelEditingSession` down"
+   ],
+   "body": [
+    "SidebarProjectList ━▶ SidebarProjectItem ━▶ SidebarProjectSessions ━▶ SidebarSessionItem"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/modules/sidebar/SidebarProjectList.tsx#SidebarProjectList.onDeleteSession",
+   "title": "`onDeleteSession` passes through 3 components that never use it",
+   "at": "src/modules/sidebar/SidebarProjectList.tsx:127",
+   "notes": [
+    "src/modules/sidebar/SidebarProjectList.tsx:127: SidebarProjectList only hands `onDeleteSession` down",
+    "src/modules/sidebar/SidebarProjectItem.tsx:468: SidebarProjectItem only hands `onDeleteSession` down",
+    "src/modules/sidebar/SidebarProjectSessions.tsx:375: SidebarProjectSessions only hands `onDeleteSession` down"
+   ],
+   "body": [
+    "SidebarProjectList ━▶ SidebarProjectItem ━▶ SidebarProjectSessions ━▶ SidebarSessionItem"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/modules/sidebar/SidebarProjectList.tsx#SidebarProjectList.onForkSession",
+   "title": "`onForkSession` passes through 3 components that never use it",
+   "at": "src/modules/sidebar/SidebarProjectList.tsx:128",
+   "notes": [
+    "src/modules/sidebar/SidebarProjectList.tsx:128: SidebarProjectList only hands `onForkSession` down",
+    "src/modules/sidebar/SidebarProjectItem.tsx:469: SidebarProjectItem only hands `onForkSession` down",
+    "src/modules/sidebar/SidebarProjectSessions.tsx:376: SidebarProjectSessions only hands `onForkSession` down"
+   ],
+   "body": [
+    "SidebarProjectList ━▶ SidebarProjectItem ━▶ SidebarProjectSessions ━▶ SidebarSessionItem"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/modules/sidebar/SidebarProjectList.tsx#SidebarProjectList.onSaveEditingSession",
+   "title": "`onSaveEditingSession` passes through 3 components that never use it",
+   "at": "src/modules/sidebar/SidebarProjectList.tsx:136",
+   "notes": [
+    "src/modules/sidebar/SidebarProjectList.tsx:136: SidebarProjectList only hands `onSaveEditingSession` down",
+    "src/modules/sidebar/SidebarProjectItem.tsx:464: SidebarProjectItem only hands `onSaveEditingSession` down",
+    "src/modules/sidebar/SidebarProjectSessions.tsx:371: SidebarProjectSessions only hands `onSaveEditingSession` down"
+   ],
+   "body": [
+    "SidebarProjectList ━▶ SidebarProjectItem ━▶ SidebarProjectSessions ━▶ SidebarSessionItem"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/modules/sidebar/SidebarProjectList.tsx#SidebarProjectList.onSessionSelect",
+   "title": "`onSessionSelect` passes through 3 components that never use it",
+   "at": "src/modules/sidebar/SidebarProjectList.tsx:125",
+   "notes": [
+    "src/modules/sidebar/SidebarProjectList.tsx:125: SidebarProjectList only hands `onSessionSelect` down",
+    "src/modules/sidebar/SidebarProjectItem.tsx:466: SidebarProjectItem only hands `onSessionSelect` down",
+    "src/modules/sidebar/SidebarProjectSessions.tsx:373: SidebarProjectSessions only hands `onSessionSelect` down"
+   ],
+   "body": [
+    "SidebarProjectList ━▶ SidebarProjectItem ━▶ SidebarProjectSessions ━▶ SidebarSessionItem"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/modules/sidebar/SidebarProjectList.tsx#SidebarProjectList.onStartEditingSession",
+   "title": "`onStartEditingSession` passes through 3 components that never use it",
+   "at": "src/modules/sidebar/SidebarProjectList.tsx:134",
+   "notes": [
+    "src/modules/sidebar/SidebarProjectList.tsx:134: SidebarProjectList only hands `onStartEditingSession` down",
+    "src/modules/sidebar/SidebarProjectItem.tsx:462: SidebarProjectItem only hands `onStartEditingSession` down",
+    "src/modules/sidebar/SidebarProjectSessions.tsx:369: SidebarProjectSessions only hands `onStartEditingSession` down"
+   ],
+   "body": [
+    "SidebarProjectList ━▶ SidebarProjectItem ━▶ SidebarProjectSessions ━▶ SidebarSessionItem"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/modules/sidebar/SidebarProjectList.tsx#SidebarProjectList.onToggleSessionSelected",
+   "title": "`onToggleSessionSelected` passes through 3 components that never use it",
+   "at": "src/modules/sidebar/SidebarProjectList.tsx:139",
+   "notes": [
+    "src/modules/sidebar/SidebarProjectList.tsx:139: SidebarProjectList only hands `onToggleSessionSelected` down",
+    "src/modules/sidebar/SidebarProjectItem.tsx:474: SidebarProjectItem only hands `onToggleSessionSelected` down",
+    "src/modules/sidebar/SidebarProjectSessions.tsx:379: SidebarProjectSessions only hands `onToggleSessionSelected` down"
+   ],
+   "body": [
+    "SidebarProjectList ━▶ SidebarProjectItem ━▶ SidebarProjectSessions ━▶ SidebarSessionItem"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/modules/task-master/TaskBoard.tsx#TaskBoard.showParentTasks",
+   "title": "`showParentTasks` passes through 3 components that never use it",
+   "at": "src/modules/task-master/TaskBoard.tsx:175",
+   "notes": [
+    "src/modules/task-master/TaskBoard.tsx:175: TaskBoard only hands `showParentTasks` down",
+    "src/modules/task-master/TaskBoardContent.tsx:110: TaskBoardContent only hands `showParentTasks` down",
+    "src/modules/task-master/TaskBoardContent.tsx:74: KanbanColumns only hands `showParentTasks` down"
+   ],
+   "body": [
+    "TaskBoard ━▶ TaskBoardContent ━▶ KanbanColumns ━▶ TaskCard"
    ],
    "status": "new"
   },

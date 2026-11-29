@@ -5,10 +5,11 @@
  "created": "2026-03-02",
  "pushed": "2026-11-26",
  "desc": "The open-source app everyone uses to manage agents at work",
- "measuredAt": "2026-11-28T12:32:58.032Z",
+ "measuredAt": "2026-11-29T12:54:00.568Z",
  "commit": "85ad16b47eab2caed981d4b662ab44b0255f83be",
- "seconds": 182.2,
- "files": 6009,
+ "seconds": 50.2,
+ "files": 6280,
+ "unresolved": 0,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -787,6 +788,36 @@
   },
   {
    "rule": "import-cycle",
+   "key": "server/src/services/activity-log.ts <-> server/src/services/instance-settings.ts <-> server/src/services/tool-access/connections/content-deletion.ts <-> server/src/services/tool-access/connections/google-content-retention.ts <-> server/src/services/tool-access/connections/run-copies.ts <-> server/src/services/tool-connection-health-notifications.ts",
+   "title": "6 files import each other",
+   "at": "server/src/services/tool-access/connections/content-deletion.ts",
+   "notes": [
+    "server/src/services/tool-access/connections/content-deletion.ts imports server/src/services/tool-access/connections/run-copies.ts",
+    "server/src/services/tool-access/connections/run-copies.ts imports server/src/services/tool-access/connections/content-deletion.ts"
+   ],
+   "body": [
+    "in the cycle: server/src/services/activity-log.ts, server/src/services/instance-settings.ts, server/src/services/tool-access/connections/content-deletion.ts, server/src/services/tool-access/connections/google-content-retention.ts, server/src/services/tool-access/connections/run-copies.ts, server/src/services/tool-connection-health-notifications.ts"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "server/src/services/agent-configuration-transaction.ts <-> server/src/services/agent-configuration.ts <-> server/src/services/agent-deletion.ts <-> server/src/services/agent-file-checkpoints.ts <-> server/src/services/agent-file-durability.ts <-> server/src/services/agent-file-store.ts <-> server/src/services/agent-hiring.ts <-> server/src/services/agent-instructions.ts <-> server/src/services/agent-lifecycle.ts <-> server/src/services/agents.ts <-> server/src/services/case-handoff-authority.ts <-> server/src/services/chat-channels/github/acknowledgement-work.ts <-> server/src/services/chat-channels/github/response-execution.ts <-> server/src/services/chat-channels/github/terminal-response-work.ts <-> server/src/services/chat-github-response-comments.ts <-> server/src/services/chat-github-reviews.ts <-> server/src/services/chat-native-progress.ts <-> server/src/services/chat-run-publications.ts <-> server/src/services/company-skills.ts <-> server/src/services/connection-management.ts <-> server/src/services/connectors/slack-authority.ts <-> server/src/services/connectors/slack-catalog.ts <-> server/src/services/connectors/slack-retry.ts <-> server/src/services/connectors/slack-writes.ts <-> server/src/services/connectors/slack.ts <-> server/src/services/execution-blocker.ts <-> server/src/services/execution-continuation.ts <-> server/src/services/execution-projection.ts <-> server/src/services/execution-recovery-resolution.ts <-> server/src/services/execution-workspace-repositories.ts <-> server/src/services/execution-workspaces.ts <-> server/src/services/explicit-native-continuation.ts <-> server/src/services/external-bot-authority.ts <-> server/src/services/fresh-continuation-fallback.ts <-> server/src/services/fresh-continuation-retry-fold.ts <-> server/src/services/fresh-workspace-continuation.ts <-> server/src/services/git-credentials.ts <-> server/src/services/git-repository-excludes.ts <-> server/src/services/git-restore-point-storage.ts <-> server/src/services/git-workspace-contents.ts <-> server/src/services/git-workspace-expiration.ts <-> server/src/services/git-workspace-restoration.ts <-> server/src/services/github-commit-details.ts <-> server/src/services/github-external-object-provider.ts <-> server/src/services/github-operation-credentials.ts <-> server/src/services/github-pull-request-merge.ts <-> server/src/services/github-workspace-delivery.ts <-> server/src/services/heartbeat/case-handoff-lifecycle.ts <-> server/src/services/isolated-remote-workspace-source.ts <-> server/src/services/isolated-repository-rehome.ts <-> server/src/services/isolated-task-directory-retention.ts <-> server/src/services/issue-thread-interactions.ts <-> server/src/services/issues.ts <-> server/src/services/legacy-execution-recovery.ts <-> server/src/services/managed-repository-checkout.ts <-> server/src/services/native-interruption-continuation.ts <-> server/src/services/native-runtime/assigned-mcp-tools.ts <-> server/src/services/native-runtime/chat-attachment-reuse.ts <-> server/src/services/native-runtime/external-review-wait.ts <-> server/src/services/native-runtime/native-chat-review-presentation.ts <-> server/src/services/native-runtime/native-controller-host-recovery.ts <-> server/src/services/native-runtime/native-deliverable-feedback.ts <-> server/src/services/native-runtime/native-failed-run-owner-release.ts <-> server/src/services/native-runtime/native-failed-workspace-recovery.ts <-> server/src/services/native-runtime/native-inherited-runner-retry.ts <-> server/src/services/native-runtime/native-observed-workspace-preservation.ts <-> server/src/services/native-runtime/native-pending-effect-work.ts <-> server/src/services/native-runtime/native-provider-capacity-retry.ts <-> server/src/services/native-runtime/native-pull-request-completion.ts <-> server/src/services/native-runtime/native-restart-recovery.ts <-> server/src/services/native-runtime/native-retired-backup-source.ts <-> server/src/services/native-runtime/native-run-projection.ts <-> server/src/services/native-runtime/native-safe-replacement.ts <-> server/src/services/native-runtime/native-session-resumption-admission.ts <-> server/src/services/native-runtime/native-superseded-retry.ts <-> server/src/services/native-runtime/native-workspace-finalization-ownership.ts <-> server/src/services/native-runtime/native-workspace-finalization-state.ts <-> server/src/services/native-runtime/native-workspace-reconstruction.ts <-> server/src/services/native-runtime/status-decision-committer.ts <-> server/src/services/native-runtime/superseded-external-review-requests.ts <-> server/src/services/nested-clone-migration.ts <-> server/src/services/nested-repository-worktrees.ts <-> server/src/services/project-git-authorization.ts <-> server/src/services/project-repositories.ts <-> server/src/services/project-skill-source-bindings.ts <-> server/src/services/projects.ts <-> server/src/services/public-mcp/oauth.ts <-> server/src/services/remote-workspace-unchanged-proof.ts <-> server/src/services/remote-workspaces.ts <-> server/src/services/run-identity.ts <-> server/src/services/task-retry.ts <-> server/src/services/task-watchdogs.ts <-> server/src/services/tool-access.ts <-> server/src/services/tool-access/activity/service.ts <-> server/src/services/tool-access/connections/installs.ts <-> server/src/services/tool-access/profiles/service.ts <-> server/src/services/tool-access/token-broker/admission.ts <-> server/src/services/tool-access/token-broker/service.ts <-> server/src/services/tool-call-progress.ts <-> server/src/services/tool-gateway.ts <-> server/src/services/voice/speko-agent-tools.ts <-> server/src/services/work-products.ts",
+   "title": "102 files import each other",
+   "at": "server/src/services/agent-file-checkpoints.ts",
+   "notes": [
+    "server/src/services/agent-file-checkpoints.ts imports server/src/services/agent-file-store.ts",
+    "server/src/services/agent-file-store.ts imports server/src/services/agent-file-checkpoints.ts"
+   ],
+   "body": [
+    "in the cycle: server/src/services/agent-configuration-transaction.ts, server/src/services/agent-configuration.ts, server/src/services/agent-deletion.ts, server/src/services/agent-file-checkpoints.ts, server/src/services/agent-file-durability.ts, server/src/services/agent-file-store.ts, server/src/services/agent-hiring.ts, and 95 more"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
    "key": "server/src/services/approval-work-notifications.ts <-> server/src/services/issue-review-state-notifications.ts <-> server/src/services/native-status-reassessment-notifications.ts <-> server/src/services/retention-work-notifications.ts",
    "title": "4 files import each other",
    "at": "server/src/services/approval-work-notifications.ts",
@@ -855,6 +886,19 @@
   },
   {
    "rule": "import-cycle",
+   "key": "server/src/services/primary-agent.ts <-> server/src/services/resource-memberships.ts",
+   "title": "2 files import each other",
+   "at": "server/src/services/primary-agent.ts",
+   "notes": [
+    "server/src/services/primary-agent.ts imports server/src/services/resource-memberships.ts",
+    "server/src/services/resource-memberships.ts imports server/src/services/primary-agent.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
    "key": "server/src/services/recovery/ownership-registry.ts <-> server/src/services/recovery/wake-request-claimed-settlement.ts",
    "title": "2 files import each other",
    "at": "server/src/services/recovery/ownership-registry.ts",
@@ -877,6 +921,21 @@
    "body": [
     "in the cycle: server/src/services/skill-package-cache.ts, server/src/services/skill-package-store.ts, server/src/services/skill-version-cache.ts"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "ui/src/features/connections/ConnectionSetupFlow.tsx <-> ui/src/features/connections/remote-mcp/RemoteMcpConnectionSetup.tsx <-> ui/src/features/connections/remote-mcp/RemoteMcpProductionSetup.tsx",
+   "title": "3 files import each other",
+   "at": "ui/src/features/connections/ConnectionSetupFlow.tsx",
+   "notes": [
+    "ui/src/features/connections/ConnectionSetupFlow.tsx imports ui/src/features/connections/remote-mcp/RemoteMcpProductionSetup.tsx",
+    "ui/src/features/connections/remote-mcp/RemoteMcpProductionSetup.tsx imports ui/src/features/connections/ConnectionSetupFlow.tsx"
+   ],
+   "body": [
+    "in the cycle: ui/src/features/connections/ConnectionSetupFlow.tsx, ui/src/features/connections/remote-mcp/RemoteMcpConnectionSetup.tsx, ui/src/features/connections/remote-mcp/RemoteMcpProductionSetup.tsx"
+   ],
+   "part": "module-cycle",
    "status": "new"
   },
   {
@@ -1166,15 +1225,6 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/shared/src/validators/issue.ts",
-   "title": "`packages/shared/src/validators/issue.ts` is long: it has 1520 lines, more than 1500",
-   "at": "packages/shared/src/validators/issue.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "server/src/index.ts",
    "title": "`server/src/index.ts` is long: it has 2187 lines, more than 1500",
    "at": "server/src/index.ts:1",
@@ -1230,7 +1280,7 @@
   {
    "rule": "long-file",
    "key": "server/src/routes/issues.ts",
-   "title": "`server/src/routes/issues.ts` is long: it has 19436 lines, more than 1500",
+   "title": "`server/src/routes/issues.ts` is long: it has 19419 lines, more than 1500",
    "at": "server/src/routes/issues.ts:1",
    "notes": [],
    "body": [],
@@ -1239,7 +1289,7 @@
   {
    "rule": "long-file",
    "key": "server/src/routes/openapi.ts",
-   "title": "`server/src/routes/openapi.ts` is long: it has 12475 lines, more than 1500",
+   "title": "`server/src/routes/openapi.ts` is long: it has 1762 lines, more than 1500",
    "at": "server/src/routes/openapi.ts:1",
    "notes": [],
    "body": [],
@@ -1284,7 +1334,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/browser-use.ts",
-   "title": "`server/src/services/browser-use.ts` is long: it has 1605 lines, more than 1500",
+   "title": "`server/src/services/browser-use.ts` is long: it has 1597 lines, more than 1500",
    "at": "server/src/services/browser-use.ts:1",
    "notes": [],
    "body": [],
@@ -1338,7 +1388,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/chat-github-reviews.ts",
-   "title": "`server/src/services/chat-github-reviews.ts` is long: it has 1568 lines, more than 1500",
+   "title": "`server/src/services/chat-github-reviews.ts` is long: it has 1544 lines, more than 1500",
    "at": "server/src/services/chat-github-reviews.ts:1",
    "notes": [],
    "body": [],
@@ -1509,7 +1559,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/heartbeat/run-state.ts",
-   "title": "`server/src/services/heartbeat/run-state.ts` is long: it has 1586 lines, more than 1500",
+   "title": "`server/src/services/heartbeat/run-state.ts` is long: it has 1580 lines, more than 1500",
    "at": "server/src/services/heartbeat/run-state.ts:1",
    "notes": [],
    "body": [],
@@ -1644,7 +1694,7 @@
   {
    "rule": "long-file",
    "key": "server/src/services/responsibilities.ts",
-   "title": "`server/src/services/responsibilities.ts` is long: it has 1517 lines, more than 1500",
+   "title": "`server/src/services/responsibilities.ts` is long: it has 1514 lines, more than 1500",
    "at": "server/src/services/responsibilities.ts:1",
    "notes": [],
    "body": [],
@@ -2081,8 +2131,21 @@
   },
   {
    "rule": "module-cycle",
+   "key": "scripts <-> server/scripts",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "server/scripts/typecheck-layers.mjs",
+   "notes": [
+    "upward import: server/scripts/typecheck-layers.mjs -> scripts/run-tsc.mjs"
+   ],
+   "body": [
+    "layers, lowest first: server/scripts ◀ scripts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
    "key": "server/src/adapters <-> server/src/auth <-> server/src/http <-> server/src/lib <-> server/src/middleware <-> server/src/modules/external-agents <-> server/src/realtime <-> server/src/routes <-> server/src/services <-> server/src/services/chat-channels <-> server/src/services/chat-channels/discord <-> server/src/services/chat-channels/github <-> server/src/services/chat-channels/imessage-photon <-> server/src/services/chat-channels/inbound <-> server/src/services/chat-channels/microsoft-teams <-> server/src/services/chat-channels/runtime <-> server/src/services/chat-channels/slack <-> server/src/services/chat-channels/telegram <-> server/src/services/connectors <-> server/src/services/connectors/slack <-> server/src/services/grok-bot <-> server/src/services/heartbeat <-> server/src/services/native-runtime <-> server/src/services/photon <-> server/src/services/public-mcp <-> server/src/services/recovery <-> server/src/services/tool-access/catalog <-> server/src/services/tool-access/connections <-> server/src/services/tool-access/oauth <-> server/src/services/voice",
-   "title": "30 modules import each other; 301 imports go against the layers",
+   "title": "30 modules import each other; 297 imports go against the layers",
    "at": "server/src/middleware/error-handler.ts",
    "notes": [
     "upward import: server/src/middleware/error-handler.ts -> server/src/routes/company-import-paths.ts",
@@ -2094,12 +2157,12 @@
     "upward import: server/src/services/connectors/slack-authority.ts -> server/src/services/chat-channels/run-origin.ts",
     "upward import: server/src/services/native-runtime/runtime-context.ts -> server/src/services/connectors/rest-registry.ts",
     "upward import: server/src/services/native-runtime/external-chat-question-response.ts -> server/src/services/photon/interactions.ts",
-    "upward import: server/src/services/recovery/service.ts -> server/src/modules/external-agents/index.ts",
     "upward import: server/src/services/tool-access/connections/removal.ts -> server/src/services/voice/voice-recovery-notifications.ts",
-    "upward import: server/src/services/voice/voice-inbound-service.ts -> server/src/routes/environment-selection.ts"
+    "upward import: server/src/services/voice/voice-inbound-service.ts -> server/src/routes/environment-selection.ts",
+    "upward import: server/src/services/copilot-connection-probe.ts -> server/src/routes/environment-selection.ts"
    ],
    "body": [
-    "layers, lowest first: server/src/services ◀ server/src/lib ◀ server/src/middleware ◀ server/src/auth ◀ server/src/services/chat-channels/runtime ◀ server/src/services/chat-channels/discord ◀ server/src/services/connectors/slack ◀ server/src/services/native-runtime ◀ server/src/adapters ◀ server/src/realtime ◀ server/src/http ◀ server/src/services/photon ◀ server/src/services/chat-channels/imessage-photon ◀ server/src/services/recovery ◀ server/src/services/public-mcp ◀ server/src/services/grok-bot ◀ server/src/modules/external-agents ◀ server/src/services/connectors ◀ server/src/services/chat-channels/slack ◀ server/src/services/tool-access/connections ◀ server/src/services/voice ◀ server/src/services/chat-channels ◀ server/src/services/chat-channels/telegram ◀ server/src/services/chat-channels/github ◀ server/src/services/chat-channels/microsoft-teams ◀ server/src/services/chat-channels/inbound ◀ server/src/services/tool-access/catalog ◀ server/src/services/tool-access/oauth ◀ server/src/services/heartbeat ◀ server/src/routes"
+    "layers, lowest first: server/src/services ◀ server/src/lib ◀ server/src/middleware ◀ server/src/auth ◀ server/src/services/chat-channels/runtime ◀ server/src/services/chat-channels/discord ◀ server/src/services/connectors/slack ◀ server/src/services/native-runtime ◀ server/src/adapters ◀ server/src/realtime ◀ server/src/http ◀ server/src/services/photon ◀ server/src/services/chat-channels/imessage-photon ◀ server/src/services/public-mcp ◀ server/src/services/grok-bot ◀ server/src/modules/external-agents ◀ server/src/services/recovery ◀ server/src/services/connectors ◀ server/src/services/chat-channels/slack ◀ server/src/services/tool-access/connections ◀ server/src/services/voice ◀ server/src/services/chat-channels ◀ server/src/services/chat-channels/telegram ◀ server/src/services/chat-channels/github ◀ server/src/services/chat-channels/microsoft-teams ◀ server/src/services/chat-channels/inbound ◀ server/src/services/tool-access/catalog ◀ server/src/services/tool-access/oauth ◀ server/src/services/heartbeat ◀ server/src/routes"
    ],
    "status": "new"
   },
@@ -2166,7 +2229,7 @@
     "ui/src/components/CommentThread.tsx:401: CommentCard only hands `externalReferences` down"
    ],
    "body": [
-    "CommentThread ━▶ TimelineList ━▶ CommentCard ━▶ MarkdownBody"
+    "CommentThread ━▶ TimelineList ━▶ CommentCard ━▶ MarkdownBodyImpl"
    ],
    "status": "new"
   },
@@ -2218,6 +2281,36 @@
   },
   {
    "rule": "prop-drilling",
+   "key": "ui/src/components/IssueDocumentAnnotations.tsx#IssueDocumentAnnotations.agentMap",
+   "title": "`agentMap` passes through 3 components that never use it",
+   "at": "ui/src/components/IssueDocumentAnnotations.tsx:342",
+   "notes": [
+    "ui/src/components/IssueDocumentAnnotations.tsx:342: IssueDocumentAnnotations only hands `agentMap` down",
+    "ui/src/components/DocumentAnnotationPopover.tsx:136: DocumentAnnotationPopover only hands `agentMap` down",
+    "ui/src/components/DocumentAnnotationPanel.tsx:379: ThreadCard only hands `agentMap` down"
+   ],
+   "body": [
+    "IssueDocumentAnnotations ━▶ DocumentAnnotationPopover ━▶ ThreadCard ━▶ CommentRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "ui/src/components/IssueDocumentAnnotations.tsx#IssueDocumentAnnotations.userProfileMap",
+   "title": "`userProfileMap` passes through 3 components that never use it",
+   "at": "ui/src/components/IssueDocumentAnnotations.tsx:343",
+   "notes": [
+    "ui/src/components/IssueDocumentAnnotations.tsx:343: IssueDocumentAnnotations only hands `userProfileMap` down",
+    "ui/src/components/DocumentAnnotationPopover.tsx:137: DocumentAnnotationPopover only hands `userProfileMap` down",
+    "ui/src/components/DocumentAnnotationPanel.tsx:380: ThreadCard only hands `userProfileMap` down"
+   ],
+   "body": [
+    "IssueDocumentAnnotations ━▶ DocumentAnnotationPopover ━▶ ThreadCard ━▶ CommentRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
    "key": "ui/src/components/IssueThreadInteractionCard.tsx#IssueThreadInteractionCard.externalReferences",
    "title": "`externalReferences` passes through 3 components that never use it",
    "at": "ui/src/components/IssueThreadInteractionCard.tsx:4505",
@@ -2227,7 +2320,7 @@
     "ui/src/components/IssueThreadInteractionCard.tsx:274: DecisionPanelMarkdown only hands `externalReferences` down"
    ],
    "body": [
-    "IssueThreadInteractionCard ━▶ RequestToolActionCard ━▶ DecisionPanelMarkdown ━▶ MarkdownBody"
+    "IssueThreadInteractionCard ━▶ RequestToolActionCard ━▶ DecisionPanelMarkdown ━▶ MarkdownBodyImpl"
    ],
    "status": "new"
   },
@@ -2388,22 +2481,6 @@
   },
   {
    "rule": "prop-drilling",
-   "key": "ui/src/pages/apps/app-detail/PermissionsPanel.tsx#PermissionsPanel.connectionId",
-   "title": "`connectionId` passes through 4 components that never use it",
-   "at": "ui/src/pages/apps/app-detail/PermissionsPanel.tsx:91",
-   "notes": [
-    "ui/src/pages/apps/app-detail/PermissionsPanel.tsx:91: PermissionsPanel only hands `connectionId` down",
-    "ui/src/pages/apps/app-detail/PermissionsPanel.tsx:327: ActionsSection only hands `connectionId` down",
-    "ui/src/pages/apps/app-detail/PermissionsPanel.tsx:456: ActionGroup only hands `connectionId` down",
-    "ui/src/pages/apps/app-detail/PermissionsPanel.tsx:592: ActionRow only hands `connectionId` down"
-   ],
-   "body": [
-    "PermissionsPanel ━▶ ActionsSection ━▶ ActionGroup ━▶ ActionRow ━▶ ActionTestDialog"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
    "key": "ui/src/pages/DecisionQueuePage.tsx#QueueItemRow.agentMap",
    "title": "`agentMap` passes through 4 components that never use it",
    "at": "ui/src/pages/DecisionQueuePage.tsx:524",
@@ -2430,22 +2507,6 @@
    ],
    "body": [
     "StudioShell ━▶ StudioHeader ━▶ SkillSwitcher ━▶ SearchableSelect"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "shallow-module",
-   "key": "server/src/services/responsibilities.ts",
-   "title": "`server/src/services/responsibilities.ts` has 4 functions that only pass their arguments on",
-   "at": "server/src/services/responsibilities.ts:189",
-   "notes": [
-    "server/src/services/responsibilities.ts:189: computeAttainment ━▶ directionalAttainment (packages/shared/src/responsibility-bars.ts)",
-    "server/src/services/responsibilities.ts:198: healthFromAttainment ━▶ responsibilityHealthFromAttainment (packages/shared/src/responsibility-bars.ts)",
-    "server/src/services/responsibilities.ts:253: formatMetricValue ━▶ formatResponsibilityMetricValue (packages/shared/src/responsibility-bars.ts)",
-    "server/src/services/responsibilities.ts:542: missingForActive ━▶ responsibilityBarMissingForActive (packages/shared/src/responsibility-bars.ts)"
-   ],
-   "body": [
-    "each one adds a name to learn and hides nothing"
    ],
    "status": "new"
   },
@@ -2881,7 +2942,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/shared/src",
-   "title": "`packages/shared/src/` is wide: it holds 142 files and directories, more than 40",
+   "title": "`packages/shared/src/` is wide: it holds 140 files and directories, more than 40",
    "at": "packages/shared/src/account-handle.ts",
    "notes": [],
    "body": [],
@@ -2907,6 +2968,15 @@
   },
   {
    "rule": "wide-directory",
+   "key": "scripts",
+   "title": "`scripts/` is wide: it holds 224 files and directories, more than 40",
+   "at": "scripts/agent-build-cache.mjs",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
    "key": "server/src",
    "title": "`server/src/` is wide: it holds 75 files and directories, more than 40",
    "at": "server/src/agent-auth-jwt.ts",
@@ -2917,7 +2987,7 @@
   {
    "rule": "wide-directory",
    "key": "server/src/routes",
-   "title": "`server/src/routes/` is wide: it holds 125 files and directories, more than 40",
+   "title": "`server/src/routes/` is wide: it holds 124 files and directories, more than 40",
    "at": "server/src/routes/access.ts",
    "notes": [],
    "body": [],
@@ -2971,7 +3041,7 @@
   {
    "rule": "wide-directory",
    "key": "server/src/services/native-runtime",
-   "title": "`server/src/services/native-runtime/` is wide: it holds 306 files and directories, more than 40",
+   "title": "`server/src/services/native-runtime/` is wide: it holds 305 files and directories, more than 40",
    "at": "server/src/services/native-runtime/acpx-qualification.ts",
    "notes": [],
    "body": [],
@@ -3043,7 +3113,7 @@
   {
    "rule": "wide-directory",
    "key": "ui/src/pages",
-   "title": "`ui/src/pages/` is wide: it holds 100 files and directories, more than 40",
+   "title": "`ui/src/pages/` is wide: it holds 99 files and directories, more than 40",
    "at": "ui/src/pages/AdapterManager.tsx",
    "notes": [],
    "body": [],

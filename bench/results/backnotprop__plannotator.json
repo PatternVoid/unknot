@@ -5,10 +5,11 @@
  "created": "2025-12-28",
  "pushed": "2026-11-26",
  "desc": "The workspace to stay in the loop and on top of agents - shape, decide, plan, annotate, review code, share with team, and send all feedback ",
- "measuredAt": "2026-11-28T12:50:07.540Z",
+ "measuredAt": "2026-11-29T13:12:18.150Z",
  "commit": "791ad2485a566639325164978847091ffd3b0824",
- "seconds": 35.9,
- "files": 3295,
+ "seconds": 24.7,
+ "files": 3416,
+ "unresolved": 6,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -55,6 +56,18 @@
    "notes": [
     "packages/system/src/layout/types.ts:5: a copy of Rect",
     "packages/system/src/view/camera.ts:18: a copy of Rect"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "scripts/bitbucket-live-smoke.ts#Session <-> scripts/forgejo-live-smoke.ts#Session",
+   "title": "`Session` is declared 2 times with the same 4 members",
+   "at": "scripts/bitbucket-live-smoke.ts:82",
+   "notes": [
+    "scripts/bitbucket-live-smoke.ts:82: a copy of Session",
+    "scripts/forgejo-live-smoke.ts:121: a copy of Session"
    ],
    "body": [],
    "status": "new"
@@ -327,7 +340,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/question-block.ts",
-   "title": "`packages/core/question-block.ts` is long: it has 1568 lines, more than 1500",
+   "title": "`packages/core/question-block.ts` is long: it has 1565 lines, more than 1500",
    "at": "packages/core/question-block.ts:1",
    "notes": [],
    "body": [],
@@ -336,7 +349,7 @@
   {
    "rule": "long-file",
    "key": "packages/editor/App.tsx",
-   "title": "`packages/editor/App.tsx` is long: it has 6950 lines, more than 1500",
+   "title": "`packages/editor/App.tsx` is long: it has 6949 lines, more than 1500",
    "at": "packages/editor/App.tsx:1",
    "notes": [],
    "body": [],
@@ -390,7 +403,7 @@
   {
    "rule": "long-file",
    "key": "packages/review-editor/App.tsx",
-   "title": "`packages/review-editor/App.tsx` is long: it has 5435 lines, more than 1500",
+   "title": "`packages/review-editor/App.tsx` is long: it has 5434 lines, more than 1500",
    "at": "packages/review-editor/App.tsx:1",
    "notes": [],
    "body": [],
@@ -591,13 +604,13 @@
    "at": "packages/ui/config/settings.ts",
    "notes": [
     "upward import: packages/ui/config/settings.ts -> packages/ui/components/themeModes.tsx",
+    "upward import: packages/ui/hooks/useFenceTheme.ts -> packages/ui/components/ThemeProvider.tsx",
     "upward import: packages/ui/hooks/useMentionAutocomplete.ts -> packages/ui/components/MentionPicker.tsx",
     "upward import: packages/ui/hooks/useHostCommentDraft.ts -> packages/ui/components/CommentDraftHost.ts",
-    "upward import: packages/ui/hooks/useFenceTheme.ts -> packages/ui/components/ThemeProvider.tsx",
     "upward import: packages/ui/hooks/useThemePaletteHalves.ts -> packages/ui/components/ThemeProvider.tsx",
-    "upward import: packages/ui/hooks/useDocumentTextSize.ts -> packages/ui/config/index.ts",
     "upward import: packages/ui/hooks/useDocumentFont.ts -> packages/ui/config/index.ts",
     "upward import: packages/ui/hooks/useDocumentSourceLineNumbers.ts -> packages/ui/config/index.ts",
+    "upward import: packages/ui/hooks/useDocumentTextSize.ts -> packages/ui/config/index.ts",
     "upward import: packages/ui/hooks/usePlanLookDialog.ts -> packages/ui/config/index.ts",
     "upward import: packages/ui/utils/uiPreferences.ts -> packages/ui/config/index.ts",
     "upward import: packages/ui/utils/identity.ts -> packages/ui/config/index.ts",
@@ -622,6 +635,21 @@
    ],
    "body": [
     "AgentIconDialog ━▶ HostMark ━▶ FaceOfMark ━▶ ProjectFaceMark ━▶ ProjectTile ━▶ HostMark"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/inbox/board/BoardPage.tsx#BoardPage.home",
+   "title": "`home` passes through 3 components that never use it",
+   "at": "packages/inbox/board/BoardPage.tsx:654",
+   "notes": [
+    "packages/inbox/board/BoardPage.tsx:654: BoardPage only hands `home` down",
+    "packages/inbox/board/BoardPage.tsx:807: SendDialog only hands `home` down",
+    "packages/inbox/board/NewCardDialog.tsx:286: NewCardDialog only hands `home` down"
+   ],
+   "body": [
+    "BoardPage ━▶ SendDialog ━▶ NewCardDialog ━▶ ProjectPicker"
    ],
    "status": "new"
   },
@@ -691,6 +719,21 @@
   },
   {
    "rule": "prop-drilling",
+   "key": "packages/inbox/components/PriorityIntro.tsx#Row.drawn",
+   "title": "`drawn` passes through 3 components that never use it",
+   "at": "packages/inbox/components/PriorityIntro.tsx:84",
+   "notes": [
+    "packages/inbox/components/PriorityIntro.tsx:84: Row only hands `drawn` down",
+    "packages/inbox/components/InboxList.tsx:1266: ListRow only hands `drawn` down",
+    "packages/inbox/agentsView/LineRow.tsx:104: LineRow only hands `drawn` down"
+   ],
+   "body": [
+    "Row ━▶ ListRow ━▶ LineRow ━▶ RowWithAction"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
    "key": "packages/inbox/components/PriorityIntro.tsx#Row.project",
    "title": "`project` passes through 3 components that never use it",
    "at": "packages/inbox/components/PriorityIntro.tsx:82",
@@ -733,6 +776,22 @@
    ],
    "body": [
     "Row ━▶ ListRow ━▶ PhoneRow ━▶ LeadLine"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/inbox/parts/MessageBody/MessageBody.tsx#MessageBody.pictureBadge",
+   "title": "`pictureBadge` passes through 4 components that never use it",
+   "at": "packages/inbox/parts/MessageBody/MessageBody.tsx:218",
+   "notes": [
+    "packages/inbox/parts/MessageBody/MessageBody.tsx:218: MessageBody only hands `pictureBadge` down",
+    "packages/ui/components/Viewer.tsx:2267: Viewer only hands `questionPictureBadge` down",
+    "packages/ui/components/BlockRenderer.tsx:240: BlockRendererBody only hands `questionPictureBadge` down",
+    "packages/ui/components/blocks/QuestionBlock.tsx:1122: QuestionBlock only hands `pictureBadge` down"
+   ],
+   "body": [
+    "MessageBody ━▶ Viewer ━▶ BlockRendererBody ━▶ QuestionBlock ━▶ QuestionPictureTiles"
    ],
    "status": "new"
   },
@@ -857,6 +916,36 @@
    ],
    "body": [
     "FileCommentBanner ━▶ FileCommentCard ━▶ CommentActions ━▶ ExplainButton"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/review-editor/components/ReviewSidebar.tsx#ReviewSidebar.askSessionSetupHint",
+   "title": "`askSessionSetupHint` passes through 3 components that never use it",
+   "at": "packages/review-editor/components/ReviewSidebar.tsx:850",
+   "notes": [
+    "packages/review-editor/components/ReviewSidebar.tsx:850: ReviewSidebar only hands `askSessionSetupHint` down",
+    "packages/review-editor/components/AITab.tsx:201: AITab only hands `askSessionSetupHint` down",
+    "packages/review-editor/components/AIConfigBar.tsx:53: AIConfigBar only hands `setupHint` down"
+   ],
+   "body": [
+    "ReviewSidebar ━▶ AITab ━▶ AIConfigBar ━▶ AskSessionSetupHint"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/review-editor/dock/panels/ReviewPRArtifactsPanel.tsx#ArtifactStage.onAskAI",
+   "title": "`onAskAI` passes through 3 components that never use it",
+   "at": "packages/review-editor/dock/panels/ReviewPRArtifactsPanel.tsx:510",
+   "notes": [
+    "packages/review-editor/dock/panels/ReviewPRArtifactsPanel.tsx:510: ArtifactStage only hands `onAskAI` down",
+    "packages/review-editor/dock/panels/ReviewPRArtifactsPanel.tsx:406: MarkdownArtifactStage only hands `onAskAI` down",
+    "packages/review-editor/dock/panels/ReviewPRArtifactsPanel.tsx:355: AnnotatableMarkdownStage only hands `onAskAI` down"
+   ],
+   "body": [
+    "ArtifactStage ━▶ MarkdownArtifactStage ━▶ AnnotatableMarkdownStage ━▶ CommentPopover"
    ],
    "status": "new"
   },
@@ -1154,7 +1243,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/inbox",
-   "title": "`packages/inbox/` is wide: it holds 325 files and directories, more than 40",
+   "title": "`packages/inbox/` is wide: it holds 324 files and directories, more than 40",
    "at": "packages/inbox/App.tsx",
    "notes": [],
    "body": [],
@@ -1172,7 +1261,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/inbox/pulls",
-   "title": "`packages/inbox/pulls/` is wide: it holds 94 files and directories, more than 40",
+   "title": "`packages/inbox/pulls/` is wide: it holds 95 files and directories, more than 40",
    "at": "packages/inbox/pulls/Face.tsx",
    "notes": [],
    "body": [],
@@ -1217,7 +1306,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/shared",
-   "title": "`packages/shared/` is wide: it holds 169 files and directories, more than 40",
+   "title": "`packages/shared/` is wide: it holds 168 files and directories, more than 40",
    "at": "packages/shared/advertised-url.ts",
    "notes": [],
    "body": [],

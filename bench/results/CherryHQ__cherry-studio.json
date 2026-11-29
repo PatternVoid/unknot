@@ -5,10 +5,11 @@
  "created": "2024-05-24",
  "pushed": "2026-11-26",
  "desc": "Your AI workspace for models, agents, and productivity.",
- "measuredAt": "2026-11-28T12:38:34.939Z",
+ "measuredAt": "2026-11-29T12:58:37.919Z",
  "commit": "ed40bb22327298a2baf81238e771b79a82a11ffa",
- "seconds": 23.1,
- "files": 6584,
+ "seconds": 23.4,
+ "files": 6574,
+ "unresolved": 0,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -102,18 +103,6 @@
    "notes": [
     "src/renderer/pages/code/cliConfig/resolvers.ts:21: a copy of PiApi",
     "src/shared/ai/piModelCompatibility.ts:8: a copy of PiApi"
-   ],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "duplicate-type",
-   "key": "src/renderer/services/PyodideService.ts#PyodideOutput <-> src/renderer/workers/pyodide.worker.ts#PyodideOutput",
-   "title": "`PyodideOutput` is declared 2 times with the same 4 members",
-   "at": "src/renderer/services/PyodideService.ts:18",
-   "notes": [
-    "src/renderer/services/PyodideService.ts:18: a copy of PyodideOutput",
-    "src/renderer/workers/pyodide.worker.ts:10: a copy of PyodideOutput"
    ],
    "body": [],
    "status": "new"
@@ -626,9 +615,9 @@
     "upward import: src/renderer/data/hooks/useDataApi.ts -> src/renderer/utils/platform.ts",
     "upward import: src/renderer/services/ExportService.ts -> src/renderer/hooks/useTopic.ts",
     "upward import: src/renderer/services/knowledgeContent.ts -> src/renderer/hooks/useTopic.ts",
-    "upward import: src/renderer/data/DataApiService.ts -> src/renderer/services/LoggerService.ts",
     "upward import: src/renderer/data/PreferenceService.ts -> src/renderer/services/LoggerService.ts",
     "upward import: src/renderer/data/CacheService.ts -> src/renderer/services/LoggerService.ts",
+    "upward import: src/renderer/data/DataApiService.ts -> src/renderer/services/LoggerService.ts",
     "upward import: src/renderer/data/hooks/useDataApi.ts -> src/renderer/data/utils/dataApiPath.ts",
     "upward import: src/renderer/data/hooks/useReorder.ts -> src/renderer/data/utils/dataApiPath.ts",
     "upward import: src/renderer/data/hooks/useReorder.ts -> src/renderer/data/utils/reorder.ts",
@@ -704,21 +693,6 @@
    ],
    "body": [
     "ActionMenu ━▶ ActionConfirmDialog ━▶ ConfirmDialog ━▶ DialogContent"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
-   "key": "src/renderer/components/doctor/DoctorCheckAccordionItems.tsx#DoctorCheckAccordionItems.controller",
-   "title": "`controller` passes through 3 components that never use it",
-   "at": "src/renderer/components/doctor/DoctorCheckAccordionItems.tsx:67",
-   "notes": [
-    "src/renderer/components/doctor/DoctorCheckAccordionItems.tsx:67: DoctorCheckAccordionItems only hands `controller` down",
-    "src/renderer/components/doctor/DoctorCheckAccordionItems.tsx:103: DoctorCheckListItems only hands `controller` down",
-    "src/renderer/components/doctor/DoctorCheckAccordionItems.tsx:161: DoctorCheckListItem only hands `controller` down"
-   ],
-   "body": [
-    "DoctorCheckAccordionItems ━▶ DoctorCheckListItems ━▶ DoctorCheckListItem ━▶ DoctorCheckEvidence"
    ],
    "status": "new"
   },
@@ -1181,6 +1155,38 @@
   },
   {
    "rule": "prop-drilling",
+   "key": "src/renderer/pages/home/Chat.tsx#Chat.onCreateEmptyTopic",
+   "title": "`onCreateEmptyTopic` passes through 4 components that never use it",
+   "at": "src/renderer/pages/home/Chat.tsx:252",
+   "notes": [
+    "src/renderer/pages/home/Chat.tsx:252: Chat only hands `onCreateEmptyTopic` down",
+    "src/renderer/pages/home/ChatContent.tsx:98: ChatContent only hands `onCreateEmptyTopic` down",
+    "src/renderer/pages/home/ChatContent.tsx:347: ChatContentInner only hands `onCreateEmptyTopic` down",
+    "src/renderer/pages/home/ChatComposerSlot.tsx:73: ChatComposerSlot only hands `onCreateEmptyTopic` down"
+   ],
+   "body": [
+    "Chat ━▶ ChatContent ━▶ ChatContentInner ━▶ ChatComposerSlot ━▶ ChatPlacementComposer"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/pages/home/Chat.tsx#Chat.onNewTopic",
+   "title": "`onNewTopic` passes through 4 components that never use it",
+   "at": "src/renderer/pages/home/Chat.tsx:251",
+   "notes": [
+    "src/renderer/pages/home/Chat.tsx:251: Chat only hands `onNewTopic` down",
+    "src/renderer/pages/home/ChatContent.tsx:97: ChatContent only hands `onNewTopic` down",
+    "src/renderer/pages/home/ChatContent.tsx:332: ChatContentInner only hands `onNewTopic` down",
+    "src/renderer/pages/home/ChatComposerSlot.tsx:72: ChatComposerSlot only hands `onNewTopic` down"
+   ],
+   "body": [
+    "Chat ━▶ ChatContent ━▶ ChatContentInner ━▶ ChatComposerSlot ━▶ ChatPlacementComposer"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
    "key": "src/renderer/pages/home/Chat.tsx#Chat.onPaneCollapse",
    "title": "`onPaneCollapse` passes through 3 components that never use it",
    "at": "src/renderer/pages/home/Chat.tsx:277",
@@ -1191,6 +1197,21 @@
    ],
    "body": [
     "Chat ━▶ ConversationShell ━▶ ChatAppShell ━▶ PageSidebar"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/pages/home/ChatContent.tsx#ChatContent.providers",
+   "title": "`providers` passes through 3 components that never use it",
+   "at": "src/renderer/pages/home/ChatContent.tsx:104",
+   "notes": [
+    "src/renderer/pages/home/ChatContent.tsx:104: ChatContent only hands `providers` down",
+    "src/renderer/pages/home/ChatContent.tsx:335: ChatContentInner only hands `providers` down",
+    "src/renderer/pages/home/ChatComposerSlot.tsx:75: ChatComposerSlot only hands `providers` down"
+   ],
+   "body": [
+    "ChatContent ━▶ ChatContentInner ━▶ ChatComposerSlot ━▶ ChatPlacementComposer"
    ],
    "status": "new"
   },
@@ -1326,7 +1347,23 @@
     "src/renderer/pages/settings/ProviderSettings/ModelList/ModelListSections.tsx:172: ModelListSections only hands `scrollElement` down"
    ],
    "body": [
-    "ModelList ━▶ ModelListContent ━▶ ProviderModelList ━▶ ModelListSections ━▶ MemoizedDynamicVirtualList"
+    "ModelList ━▶ ModelListContent ━▶ ProviderModelList ━▶ ModelListSections ━▶ DynamicVirtualList"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/pages/settings/ProviderSettings/ModelList/ModelListSyncContent.tsx#ModelListSyncContent.provider",
+   "title": "`provider` passes through 4 components that never use it",
+   "at": "src/renderer/pages/settings/ProviderSettings/ModelList/ModelListSyncContent.tsx:110",
+   "notes": [
+    "src/renderer/pages/settings/ProviderSettings/ModelList/ModelListSyncContent.tsx:110: ModelListSyncContent only hands `provider` down",
+    "src/renderer/pages/settings/ProviderSettings/ModelList/ModelSyncPreviewPanel.tsx:397: ModelSyncPreviewPanel only hands `provider` down",
+    "src/renderer/pages/settings/ProviderSettings/ModelList/ModelSyncPreviewPanel.tsx:160: ManageModelRow only hands `provider` down",
+    "src/renderer/pages/settings/ProviderSettings/ModelList/ModelSyncPreviewPanel.tsx:124: ModelRowIdentity only hands `provider` down"
+   ],
+   "body": [
+    "ModelListSyncContent ━▶ ModelSyncPreviewPanel ━▶ ManageModelRow ━▶ ModelRowIdentity ━▶ ModelTagsWithLabel"
    ],
    "status": "new"
   },
@@ -1342,58 +1379,6 @@
    ],
    "body": [
     "ProviderModelAdd ━▶ ProviderModelAddDialog ━▶ AddModelDrawer ━▶ AddModelFormPanel"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "shallow-module",
-   "key": "src/main/features/knowledge/KnowledgeService.ts",
-   "title": "`src/main/features/knowledge/KnowledgeService.ts` has 18 functions that only pass their arguments on",
-   "at": "src/main/features/knowledge/KnowledgeService.ts:93",
-   "notes": [
-    "src/main/features/knowledge/KnowledgeService.ts:93: KnowledgeService.createBase ━▶ this.baseAdmin.createBase (src/main/features/knowledge/base/KnowledgeBaseAdminService.ts)",
-    "src/main/features/knowledge/KnowledgeService.ts:97: KnowledgeService.deleteBase ━▶ this.baseAdmin.deleteBase (src/main/features/knowledge/base/KnowledgeBaseAdminService.ts)",
-    "src/main/features/knowledge/KnowledgeService.ts:101: KnowledgeService.removeOrphanBaseArtifacts ━▶ this.baseAdmin.removeOrphanBaseArtifacts (src/main/features/knowledge/base/KnowledgeBaseAdminService.ts)",
-    "src/main/features/knowledge/KnowledgeService.ts:109: KnowledgeService.restoreBase ━▶ this.baseAdmin.restoreBase (src/main/features/knowledge/base/KnowledgeBaseAdminService.ts)",
-    "src/main/features/knowledge/KnowledgeService.ts:113: KnowledgeService.listBasesForDiscovery ━▶ this.queryService.listBasesForDiscovery (src/main/features/knowledge/query/KnowledgeQueryService.ts)",
-    "src/main/features/knowledge/KnowledgeService.ts:122: KnowledgeService.addItems ━▶ this.ingestionService.addItems (src/main/features/knowledge/ingestion/KnowledgeIngestionService.ts)",
-    "src/main/features/knowledge/KnowledgeService.ts:130: KnowledgeService.deleteItems ━▶ this.ingestionService.deleteItems (src/main/features/knowledge/ingestion/KnowledgeIngestionService.ts)",
-    "src/main/features/knowledge/KnowledgeService.ts:134: KnowledgeService.reindexItems ━▶ this.ingestionService.reindexItems (src/main/features/knowledge/ingestion/KnowledgeIngestionService.ts)"
-   ],
-   "body": [
-    "each one adds a name to learn and hides nothing"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "shallow-module",
-   "key": "src/renderer/utils/chat/sessionListHelpers.ts",
-   "title": "`src/renderer/utils/chat/sessionListHelpers.ts` has 4 functions that only pass their arguments on",
-   "at": "src/renderer/utils/chat/sessionListHelpers.ts:441",
-   "notes": [
-    "src/renderer/utils/chat/sessionListHelpers.ts:441: buildSessionDropAnchor ━▶ buildResourceListItemDropAnchor (src/renderer/utils/chat/resourceListBase.ts)",
-    "src/renderer/utils/chat/sessionListHelpers.ts:445: buildSessionWorkdirGroupDropAnchor ━▶ buildResourceListGroupDropAnchor (src/renderer/utils/chat/resourceListBase.ts)",
-    "src/renderer/utils/chat/sessionListHelpers.ts:452: buildSessionAgentGroupDropAnchor ━▶ buildResourceListGroupDropAnchor (src/renderer/utils/chat/resourceListBase.ts)",
-    "src/renderer/utils/chat/sessionListHelpers.ts:517: moveSessionAgentGroupAfterDrop ━▶ moveResourceListStringGroupAfterDrop (src/renderer/utils/chat/resourceListBase.ts)"
-   ],
-   "body": [
-    "each one adds a name to learn and hides nothing"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "shallow-module",
-   "key": "src/renderer/utils/chat/topicsHelpers.ts",
-   "title": "`src/renderer/utils/chat/topicsHelpers.ts` has 4 functions that only pass their arguments on",
-   "at": "src/renderer/utils/chat/topicsHelpers.ts:136",
-   "notes": [
-    "src/renderer/utils/chat/topicsHelpers.ts:136: buildTopicDropAnchor ━▶ buildResourceListItemDropAnchor (src/renderer/utils/chat/resourceListBase.ts)",
-    "src/renderer/utils/chat/topicsHelpers.ts:140: buildAssistantGroupDropAnchor ━▶ buildResourceListGroupDropAnchor (src/renderer/utils/chat/resourceListBase.ts)",
-    "src/renderer/utils/chat/topicsHelpers.ts:147: moveAssistantGroupAfterDrop ━▶ moveResourceListStringGroupAfterDrop (src/renderer/utils/chat/resourceListBase.ts)",
-    "src/renderer/utils/chat/topicsHelpers.ts:160: getTopicTimeBucket ━▶ getResourceTimeBucket (src/renderer/utils/chat/resourceListBase.ts)"
-   ],
-   "body": [
-    "each one adds a name to learn and hides nothing"
    ],
    "status": "new"
   },

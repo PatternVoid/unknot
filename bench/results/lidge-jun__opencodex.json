@@ -5,10 +5,11 @@
  "created": "2026-06-18",
  "pushed": "2026-11-26",
  "desc": "Universal provider proxy for OpenAI Codex & Claude Code — use any LLM (Claude, Gemini, Grok, DeepSeek, Ollama…) with Codex CLI, App, SDK, an",
- "measuredAt": "2026-11-28T12:47:25.683Z",
+ "measuredAt": "2026-11-29T13:08:52.033Z",
  "commit": "8ef15263e6a4318adc15db83dd054adde07d0ee0",
  "seconds": 13.6,
- "files": 3384,
+ "files": 3382,
+ "unresolved": 0,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -167,6 +168,34 @@
     "src/codex/journal.ts imports src/codex/inject/config-write-section.ts"
    ],
    "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/oauth/devin.ts <-> src/oauth/index.ts",
+   "title": "2 files import each other",
+   "at": "src/oauth/devin.ts",
+   "notes": [
+    "src/oauth/devin.ts imports src/oauth/index.ts",
+    "src/oauth/index.ts imports src/oauth/devin.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/providers/kiro-account-state-disk.ts <-> src/providers/kiro-usage.ts <-> src/providers/quota/account-cache.ts <-> src/providers/quota/vendor-probes-key.ts",
+   "title": "4 files import each other",
+   "at": "src/providers/kiro-account-state-disk.ts",
+   "notes": [
+    "src/providers/kiro-account-state-disk.ts imports src/providers/quota/account-cache.ts",
+    "src/providers/quota/account-cache.ts imports src/providers/kiro-account-state-disk.ts"
+   ],
+   "body": [
+    "in the cycle: src/providers/kiro-account-state-disk.ts, src/providers/kiro-usage.ts, src/providers/quota/account-cache.ts, src/providers/quota/vendor-probes-key.ts"
+   ],
+   "part": "module-cycle",
    "status": "new"
   },
   {
@@ -339,7 +368,7 @@
     "upward import: src/codex/account-label.ts -> src/usage/telemetry-contract.ts"
    ],
    "body": [
-    "layers, lowest first: src/lib ◀ src/oauth/devin ◀ src/responses/state ◀ src/tray ◀ src/providers ◀ src/codex ◀ src/storage ◀ src/config ◀ src/chatgpt/app-server-shim ◀ src/plugins ◀ src/quota ◀ src/remote-control ◀ src/link ◀ src/messaging ◀ src/responses ◀ src/adapters/cursor ◀ src/adapters/devin ◀ src/providers/registry ◀ src/oauth ◀ src/local-credentials ◀ src/usage ◀ src/companion ◀ src/routing/history ◀ src/claude ◀ src/combos ◀ src/grok ◀ src/adapters ◀ src/lab/conformance ◀ src/lab/events ◀ src/lab/artifacts ◀ src/lab/live ◀ src/service ◀ src/protocols ◀ src/codex/catalog ◀ src/adapters/openai-responses ◀ src/codex/internal ◀ src/server ◀ src/chat ◀ src/protocols/codecs ◀ src/client ◀ src/claude/intercept ◀ src/adapters/anthropic ◀ src/adapters/coding-agent ◀ src/adapters/codebuddy ◀ src/adapters/claude-cli ◀ src/adapters/qoder ◀ src/codex/inject ◀ src/integrations/gateway-clients ◀ src/routing ◀ src/codex/routing ◀ src/clients ◀ src/adapters/openai-chat ◀ src/adapters/devin/cloud-direct ◀ src/config/schema ◀ src/providers/quota ◀ src/oauth/account-import ◀ src/quota-pool ◀ src/integrations ◀ src/clients/config-export ◀ src/update ◀ src/sidecar ◀ src/vision ◀ src/web-search ◀ src/bridge ◀ src/protocols/encoders ◀ src/server/inference ◀ src/lab/query ◀ src/routing/compatibility ◀ src/lab/automation ◀ src/server/responses ◀ src/adapters/agy-acp ◀ src/advisor ◀ src/images ◀ src/telemetry ◀ src/codex/desktop-app ◀ src/codex/desktop-compatibility ◀ src/lab/ledger ◀ src/lab/fabric ◀ src/lab/projection ◀ src/lab/public ◀ src/server/management ◀ src/remote ◀ src/telemetry/profile ◀ src/cli ◀ src/desktop-update ◀ src/lab/observe ◀ src/adapters/m365-copilot"
+    "layers, lowest first: src/lib ◀ src/oauth/devin ◀ src/responses/state ◀ src/tray ◀ src/providers ◀ src/codex ◀ src/storage ◀ src/config ◀ src/chatgpt/app-server-shim ◀ src/plugins ◀ src/quota ◀ src/remote-control ◀ src/link ◀ src/messaging ◀ src/responses ◀ src/adapters/cursor ◀ src/adapters/devin ◀ src/providers/registry ◀ src/oauth ◀ src/local-credentials ◀ src/usage ◀ src/companion ◀ src/routing/history ◀ src/claude ◀ src/combos ◀ src/grok ◀ src/adapters ◀ src/lab/conformance ◀ src/lab/events ◀ src/lab/artifacts ◀ src/lab/live ◀ src/service ◀ src/protocols ◀ src/codex/catalog ◀ src/adapters/openai-responses ◀ src/codex/internal ◀ src/server ◀ src/chat ◀ src/protocols/codecs ◀ src/client ◀ src/claude/intercept ◀ src/adapters/anthropic ◀ src/adapters/coding-agent ◀ src/adapters/codebuddy ◀ src/adapters/claude-cli ◀ src/adapters/qoder ◀ src/codex/inject ◀ src/integrations/gateway-clients ◀ src/routing ◀ src/codex/routing ◀ src/clients ◀ src/adapters/openai-chat ◀ src/adapters/devin/cloud-direct ◀ src/config/schema ◀ src/providers/quota ◀ src/oauth/account-import ◀ src/quota-pool ◀ src/integrations ◀ src/clients/config-export ◀ src/update ◀ src/sidecar ◀ src/vision ◀ src/web-search ◀ src/bridge ◀ src/protocols/encoders ◀ src/server/inference ◀ src/lab/query ◀ src/routing/compatibility ◀ src/lab/automation ◀ src/server/responses ◀ src/adapters/agy-acp ◀ src/advisor ◀ src/images ◀ src/codex/desktop-app ◀ src/codex/desktop-compatibility ◀ src/telemetry ◀ src/lab/ledger ◀ src/lab/fabric ◀ src/lab/projection ◀ src/lab/public ◀ src/server/management ◀ src/remote ◀ src/telemetry/profile ◀ src/cli ◀ src/desktop-update ◀ src/lab/observe ◀ src/adapters/m365-copilot"
    ],
    "status": "new"
   },

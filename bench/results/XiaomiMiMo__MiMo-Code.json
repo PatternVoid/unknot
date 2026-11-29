@@ -5,10 +5,11 @@
  "created": "2026-06-10",
  "pushed": "2026-11-25",
  "desc": "MiMo Code: Where Models and Agents Co-Evolve",
- "measuredAt": "2026-11-28T12:50:32.301Z",
+ "measuredAt": "2026-11-29T13:12:57.745Z",
  "commit": "c538fab349373356623acea5bb80defa7fc279c0",
  "seconds": 4.3,
  "files": 747,
+ "unresolved": 0,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -86,6 +87,19 @@
    "status": "new"
   },
   {
+   "rule": "import-cycle",
+   "key": "packages/cli/src/session/run-state.ts <-> packages/cli/src/session/session.ts",
+   "title": "2 files import each other",
+   "at": "packages/cli/src/session/run-state.ts",
+   "notes": [
+    "packages/cli/src/session/run-state.ts imports packages/cli/src/session/session.ts",
+    "packages/cli/src/session/session.ts imports packages/cli/src/session/run-state.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
    "rule": "long-file",
    "key": "packages/cli/src/acp/agent.ts",
    "title": "`packages/cli/src/acp/agent.ts` is long: it has 1598 lines, more than 1500",
@@ -124,7 +138,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/provider/provider.ts",
-   "title": "`packages/cli/src/provider/provider.ts` is long: it has 1713 lines, more than 1500",
+   "title": "`packages/cli/src/provider/provider.ts` is long: it has 1673 lines, more than 1500",
    "at": "packages/cli/src/provider/provider.ts:1",
    "notes": [],
    "body": [],

@@ -5,10 +5,11 @@
  "created": "2025-10-21",
  "pushed": "2026-11-26",
  "desc": "Paradev is an open-source Codex App and Conductor alternative. Orchestrate an army coding agents in parallel with your own subscriptions.",
- "measuredAt": "2026-11-28T12:48:08.144Z",
+ "measuredAt": "2026-11-29T13:09:57.842Z",
  "commit": "09ce262b1cfb23a8db79f097bc8a9a2e5c7a0407",
- "seconds": 16.5,
- "files": 11125,
+ "seconds": 23.1,
+ "files": 11109,
+ "unresolved": 1,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -221,15 +222,6 @@
   },
   {
    "rule": "long-file",
-   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/hooks/useProjectIcons/icons.ts",
-   "title": "`apps/desktop/src/renderer/routes/_authenticated/_dashboard/hooks/useProjectIcons/icons.ts` is long: it has 1515 lines, more than 1500",
-   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/hooks/useProjectIcons/icons.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/chat-runtime/src/harness/acp/acpAdapter.ts",
    "title": "`packages/chat-runtime/src/harness/acp/acpAdapter.ts` is long: it has 2719 lines, more than 1500",
    "at": "packages/chat-runtime/src/harness/acp/acpAdapter.ts:1",
@@ -249,7 +241,7 @@
   {
    "rule": "long-file",
    "key": "packages/db/src/schema/schema.ts",
-   "title": "`packages/db/src/schema/schema.ts` is long: it has 2347 lines, more than 1500",
+   "title": "`packages/db/src/schema/schema.ts` is long: it has 2346 lines, more than 1500",
    "at": "packages/db/src/schema/schema.ts:1",
    "notes": [],
    "body": [],
@@ -301,15 +293,18 @@
   },
   {
    "rule": "module-cycle",
-   "key": "apps/desktop/src/main/lib/terminal <-> apps/desktop/src/main/lib/terminal-host",
-   "title": "2 modules import each other; 2 imports go against the layers",
-   "at": "apps/desktop/src/main/lib/terminal-host/client.ts",
+   "key": "apps/desktop/src/main/lib/terminal <-> apps/desktop/src/main/lib/terminal-host <-> apps/desktop/src/main/terminal-host",
+   "title": "3 modules import each other; 5 imports go against the layers",
+   "at": "apps/desktop/src/main/lib/terminal/session.ts",
    "notes": [
-    "upward import: apps/desktop/src/main/lib/terminal-host/client.ts -> apps/desktop/src/main/lib/terminal/abort.ts",
-    "upward import: apps/desktop/src/main/lib/terminal-host/client.ts -> apps/desktop/src/main/lib/terminal/errors.ts"
+    "upward import: apps/desktop/src/main/lib/terminal/session.ts -> apps/desktop/src/main/terminal-host/xterm-env-polyfill.ts",
+    "upward import: apps/desktop/src/main/lib/terminal-host/headless-emulator.ts -> apps/desktop/src/main/terminal-host/xterm-env-polyfill.ts",
+    "upward import: apps/desktop/src/main/lib/terminal/dev-reset.ts -> apps/desktop/src/main/lib/terminal-host/client.ts",
+    "upward import: apps/desktop/src/main/lib/terminal/dev-reset.ts -> apps/desktop/src/main/lib/terminal-host/socket-path.ts",
+    "upward import: apps/desktop/src/main/lib/terminal/index.ts -> apps/desktop/src/main/lib/terminal-host/client.ts"
    ],
    "body": [
-    "layers, lowest first: apps/desktop/src/main/lib/terminal-host ◀ apps/desktop/src/main/lib/terminal"
+    "layers, lowest first: apps/desktop/src/main/lib/terminal ◀ apps/desktop/src/main/lib/terminal-host ◀ apps/desktop/src/main/terminal-host"
    ],
    "status": "new"
   },
@@ -449,19 +444,6 @@
   },
   {
    "rule": "module-cycle",
-   "key": "packages/sdk/src/internal/qs <-> packages/sdk/src/internal/utils",
-   "title": "2 modules import each other; 1 import goes against the layers",
-   "at": "packages/sdk/src/internal/utils/query.ts",
-   "notes": [
-    "upward import: packages/sdk/src/internal/utils/query.ts -> packages/sdk/src/internal/qs/stringify.ts"
-   ],
-   "body": [
-    "layers, lowest first: packages/sdk/src/internal/utils ◀ packages/sdk/src/internal/qs"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "module-cycle",
    "key": "packages/trpc/src/lib/connectors <-> packages/trpc/src/lib/github-user <-> packages/trpc/src/lib/organization-plugins <-> packages/trpc/src/lib/sandbox <-> packages/trpc/src/lib/sandbox/environment-build <-> packages/trpc/src/router/agent-credential <-> packages/trpc/src/router/automation <-> packages/trpc/src/router/chat-move/utils/createWorkspaceMove <-> packages/trpc/src/router/chat-move/utils/queueChatMove <-> packages/trpc/src/router/chat-move/utils/runChatMove <-> packages/trpc/src/router/chat-move/utils/workspaceHost <-> packages/trpc/src/router/cloud-workspace <-> packages/trpc/src/router/environment <-> packages/trpc/src/router/host <-> packages/trpc/src/router/integration <-> packages/trpc/src/router/integration/github <-> packages/trpc/src/router/integration/slack <-> packages/trpc/src/router/plugins <-> packages/trpc/src/router/plugins/proxy <-> packages/trpc/src/router/utils",
    "title": "20 modules import each other; 18 imports go against the layers",
    "at": "packages/trpc/src/lib/organization-plugins/rules.ts",
@@ -524,6 +506,21 @@
    ],
    "body": [
     "AutomationRow ━▶ AutomationActionsMenuItems ━▶ AutomationGroupMenuItems ━▶ AutomationGroupPicker"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/channels/$channelId/components/ChannelDetailsDialog/components/MembersTab/components/PersonRow/PersonRow.tsx#PersonRow.image",
+   "title": "`image` passes through 3 components that never use it",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/channels/$channelId/components/ChannelDetailsDialog/components/MembersTab/components/PersonRow/PersonRow.tsx:27",
+   "notes": [
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/channels/$channelId/components/ChannelDetailsDialog/components/MembersTab/components/PersonRow/PersonRow.tsx:27: PersonRow only hands `image` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/channels/$channelId/components/PresenceAvatar/PresenceAvatar.tsx:24: PresenceAvatar only hands `image` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/channels/$channelId/components/PersonAvatar/PersonAvatar.tsx:22: PersonAvatar only hands `image` down"
+   ],
+   "body": [
+    "PersonRow ━▶ PresenceAvatar ━▶ PersonAvatar ━▶ Avatar"
    ],
    "status": "new"
   },
@@ -757,6 +754,21 @@
   },
   {
    "rule": "prop-drilling",
+   "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesTabContent/ChangesTabContent.tsx#ChangesTabContent.viewMode",
+   "title": "`viewMode` passes through 3 components that never use it",
+   "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesTabContent/ChangesTabContent.tsx:126",
+   "notes": [
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesTabContent/ChangesTabContent.tsx:126: ChangesTabContent only hands `viewMode` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/components/ChangesListHeader/ChangesListHeader.tsx:35: ChangesListHeader only hands `viewMode` down",
+    "apps/desktop/src/renderer/routes/_authenticated/_dashboard/components/ChangesListHeader/components/ChangesListOptionsMenu/ChangesListOptionsMenu.tsx:45: ChangesListOptionsMenu only hands `viewMode` down"
+   ],
+   "body": [
+    "ChangesTabContent ━▶ ChangesListHeader ━▶ ChangesListOptionsMenu ━▶ DropdownMenuRadioGroup"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
    "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesToolbar/ChangesToolbar.tsx#ChangesToolbar.branches",
    "title": "`branches` passes through 3 components that never use it",
    "at": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/components/WorkspaceSidebar/hooks/useChangesTab/components/ChangesToolbar/ChangesToolbar.tsx:81",
@@ -958,62 +970,6 @@
    "status": "new"
   },
   {
-   "rule": "tangle",
-   "key": "packages/sdk/src/client.ts#Superset ~ packages/sdk/src/resources/agents.ts#Agents",
-   "title": "`Agents` and `Superset` know each other",
-   "at": "packages/sdk/src/resources/agents.ts:20",
-   "notes": [
-    "packages/sdk/src/resources/agents.ts:20: Agents uses Superset",
-    "packages/sdk/src/client.ts:1212: Superset uses Agents"
-   ],
-   "body": [
-    "Agents (packages/sdk/src/resources/agents.ts) ◀━━▶ Superset (packages/sdk/src/client.ts)"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "tangle",
-   "key": "packages/sdk/src/client.ts#Superset ~ packages/sdk/src/resources/tasks.ts#Tasks",
-   "title": "`Tasks` and `Superset` know each other",
-   "at": "packages/sdk/src/resources/tasks.ts:50",
-   "notes": [
-    "packages/sdk/src/resources/tasks.ts:50: Tasks uses Superset",
-    "packages/sdk/src/client.ts:1208: Superset uses Tasks"
-   ],
-   "body": [
-    "Tasks (packages/sdk/src/resources/tasks.ts) ◀━━▶ Superset (packages/sdk/src/client.ts)"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "tangle",
-   "key": "packages/sdk/src/client.ts#Superset ~ packages/sdk/src/resources/terminals.ts#Terminals",
-   "title": "`Terminals` and `Superset` know each other",
-   "at": "packages/sdk/src/resources/terminals.ts:18",
-   "notes": [
-    "packages/sdk/src/resources/terminals.ts:18: Terminals uses Superset",
-    "packages/sdk/src/client.ts:1214: Superset uses Terminals"
-   ],
-   "body": [
-    "Terminals (packages/sdk/src/resources/terminals.ts) ◀━━▶ Superset (packages/sdk/src/client.ts)"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "tangle",
-   "key": "packages/sdk/src/client.ts#Superset ~ packages/sdk/src/resources/workspaces.ts#Workspaces",
-   "title": "`Workspaces` and `Superset` know each other",
-   "at": "packages/sdk/src/resources/workspaces.ts:39",
-   "notes": [
-    "packages/sdk/src/resources/workspaces.ts:39: Workspaces uses Superset",
-    "packages/sdk/src/client.ts:1210: Superset uses Workspaces"
-   ],
-   "body": [
-    "Workspaces (packages/sdk/src/resources/workspaces.ts) ◀━━▶ Superset (packages/sdk/src/client.ts)"
-   ],
-   "status": "new"
-  },
-  {
    "rule": "wide-component",
    "key": "apps/desktop/src/renderer/routes/_authenticated/_dashboard/channels/$channelId/components/ChannelScreen/ChannelScreen.tsx#ChannelScreen",
    "title": "`ChannelScreen` holds 11 pieces of state and 7 effects, more than 15 together",
@@ -1178,7 +1134,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/shared/src",
-   "title": "`packages/shared/src/` is wide: it holds 145 files and directories, more than 40",
+   "title": "`packages/shared/src/` is wide: it holds 144 files and directories, more than 40",
    "at": "packages/shared/src/account-labels.ts",
    "notes": [],
    "body": [],

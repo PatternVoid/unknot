@@ -5,10 +5,11 @@
  "created": "2025-06-26",
  "pushed": "2026-11-26",
  "desc": "An open-source AI coding agent that lives in your terminal.",
- "measuredAt": "2026-11-28T12:41:37.925Z",
+ "measuredAt": "2026-11-29T13:02:09.980Z",
  "commit": "e00cf68b5f237da6cfa5c0f541fac845a160b60b",
- "seconds": 71,
- "files": 6948,
+ "seconds": 59,
+ "files": 6950,
+ "unresolved": 5,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -1250,15 +1251,17 @@
   {
    "rule": "field-leak",
    "key": "packages/harness/core/src/skills/skillCallLifecycle.ts#SkillCallLifecycle.stage",
-   "title": "`SkillCallLifecycle.stage` is changed outside `SkillCallLifecycle`: 3 files in 3 modules",
+   "title": "`SkillCallLifecycle.stage` is changed outside `SkillCallLifecycle`: 5 files in 4 modules",
    "at": "packages/harness/core/src/skills/skillCallLifecycle.ts:29",
    "notes": [
+    "packages/harness/cli/src/services/SkillCommandLoader.ts:104",
+    "packages/harness/cli/src/services/WorkflowCommandLoader.ts:79",
     "packages/harness/core/src/skills/selectedSkillActivation.ts:116",
     "packages/harness/core/src/agents/run-agent.ts:695",
     "packages/harness/core/src/tools/activate-skill.ts:350"
    ],
    "body": [
-    "SkillCallLifecycle.stage ◀━ packages/harness/core/src/skills, packages/harness/core/src/agents, packages/harness/core/src/tools",
+    "SkillCallLifecycle.stage ◀━ packages/harness/cli/src/services, packages/harness/core/src/skills, packages/harness/core/src/agents, packages/harness/core/src/tools",
     "also changed outside: activated",
     "kept: input"
    ],
@@ -1330,6 +1333,61 @@
   },
   {
    "rule": "import-cycle",
+   "key": "packages/core/src/agents/arena/ArenaManager.ts <-> packages/core/src/agents/arena/index.ts <-> packages/core/src/agents/index.ts",
+   "title": "3 files import each other",
+   "at": "packages/core/src/agents/arena/ArenaManager.ts",
+   "notes": [
+    "packages/core/src/agents/arena/ArenaManager.ts imports packages/core/src/agents/index.ts",
+    "packages/core/src/agents/index.ts imports packages/core/src/agents/arena/index.ts",
+    "packages/core/src/agents/arena/index.ts imports packages/core/src/agents/arena/ArenaManager.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/src/agents/runtime/agent-core.ts <-> packages/core/src/agents/runtime/agent-headless.ts",
+   "title": "2 files import each other",
+   "at": "packages/core/src/agents/runtime/agent-core.ts",
+   "notes": [
+    "packages/core/src/agents/runtime/agent-core.ts imports packages/core/src/agents/runtime/agent-headless.ts",
+    "packages/core/src/agents/runtime/agent-headless.ts imports packages/core/src/agents/runtime/agent-core.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/src/core/llm-chat.ts <-> packages/core/src/core/turn.ts",
+   "title": "2 files import each other",
+   "at": "packages/core/src/core/llm-chat.ts",
+   "notes": [
+    "packages/core/src/core/llm-chat.ts imports packages/core/src/core/turn.ts",
+    "packages/core/src/core/turn.ts imports packages/core/src/core/llm-chat.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/src/extension/claude-converter.ts <-> packages/core/src/extension/extension-converter.ts <-> packages/core/src/extension/extensionManager.ts <-> packages/core/src/extension/github.ts <-> packages/core/src/extension/marketplace.ts <-> packages/core/src/extension/npm.ts <-> packages/core/src/extension/qoder-converter.ts <-> packages/core/src/extension/sourceRegistry.ts",
+   "title": "8 files import each other",
+   "at": "packages/core/src/extension/extensionManager.ts",
+   "notes": [
+    "packages/core/src/extension/extensionManager.ts imports packages/core/src/extension/github.ts",
+    "packages/core/src/extension/github.ts imports packages/core/src/extension/extensionManager.ts"
+   ],
+   "body": [
+    "in the cycle: packages/core/src/extension/claude-converter.ts, packages/core/src/extension/extension-converter.ts, packages/core/src/extension/extensionManager.ts, packages/core/src/extension/github.ts, packages/core/src/extension/marketplace.ts, packages/core/src/extension/npm.ts, packages/core/src/extension/qoder-converter.ts, and 1 more"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
    "key": "packages/core/src/omni/index.ts <-> packages/core/src/omni/tool-result-media.ts",
    "title": "2 files import each other",
    "at": "packages/core/src/omni/index.ts",
@@ -1366,6 +1424,21 @@
   },
   {
    "rule": "import-cycle",
+   "key": "packages/core/src/services/chatRecordingService.ts <-> packages/core/src/services/session-api-history.ts <-> packages/core/src/services/session-transcript-reader.ts <-> packages/core/src/services/session-turn-state.ts <-> packages/core/src/services/sessionService.ts <-> packages/core/src/services/sessionTitle.ts",
+   "title": "6 files import each other",
+   "at": "packages/core/src/services/chatRecordingService.ts",
+   "notes": [
+    "packages/core/src/services/chatRecordingService.ts imports packages/core/src/services/session-api-history.ts",
+    "packages/core/src/services/session-api-history.ts imports packages/core/src/services/chatRecordingService.ts"
+   ],
+   "body": [
+    "in the cycle: packages/core/src/services/chatRecordingService.ts, packages/core/src/services/session-api-history.ts, packages/core/src/services/session-transcript-reader.ts, packages/core/src/services/session-turn-state.ts, packages/core/src/services/sessionService.ts, packages/core/src/services/sessionTitle.ts"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
    "key": "packages/core/src/telemetry/config.ts <-> packages/core/src/telemetry/index.ts",
    "title": "2 files import each other",
    "at": "packages/core/src/telemetry/config.ts",
@@ -1386,6 +1459,19 @@
     "packages/core/src/telemetry/session-tracing.ts imports packages/core/src/telemetry/sdk.ts"
    ],
    "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/src/tools/mcp-client-manager.ts <-> packages/core/src/tools/mcp-pool-key.ts",
+   "title": "2 files import each other",
+   "at": "packages/core/src/tools/mcp-client-manager.ts",
+   "notes": [
+    "packages/core/src/tools/mcp-client-manager.ts imports packages/core/src/tools/mcp-pool-key.ts",
+    "packages/core/src/tools/mcp-pool-key.ts imports packages/core/src/tools/mcp-client-manager.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
    "status": "new"
   },
   {
@@ -1466,6 +1552,22 @@
   },
   {
    "rule": "import-cycle",
+   "key": "packages/harness/core/src/agents/agent-setup.ts <-> packages/harness/core/src/agents/local-agent-runner.ts <-> packages/harness/core/src/agents/run-agent.ts <-> packages/harness/core/src/agents/subagent-tool.ts <-> packages/harness/core/src/agents/teams/agent-message-delivery.ts <-> packages/harness/core/src/agents/teams/agent-team-tools.ts <-> packages/harness/core/src/agents/teams/agent-team-wakeup.ts",
+   "title": "7 files import each other",
+   "at": "packages/harness/core/src/agents/agent-setup.ts",
+   "notes": [
+    "packages/harness/core/src/agents/agent-setup.ts imports packages/harness/core/src/agents/subagent-tool.ts",
+    "packages/harness/core/src/agents/subagent-tool.ts imports packages/harness/core/src/agents/run-agent.ts",
+    "packages/harness/core/src/agents/run-agent.ts imports packages/harness/core/src/agents/agent-setup.ts"
+   ],
+   "body": [
+    "in the cycle: packages/harness/core/src/agents/agent-setup.ts, packages/harness/core/src/agents/local-agent-runner.ts, packages/harness/core/src/agents/run-agent.ts, packages/harness/core/src/agents/subagent-tool.ts, packages/harness/core/src/agents/teams/agent-message-delivery.ts, packages/harness/core/src/agents/teams/agent-team-tools.ts, packages/harness/core/src/agents/teams/agent-team-wakeup.ts"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
    "key": "packages/harness/core/src/compression-v2/config/autoCompactModelThresholdCaps.ts <-> packages/harness/core/src/config-service/features/agentsMdSizePolicy.ts <-> packages/harness/core/src/config-service/features/asyncUserInteraction.ts <-> packages/harness/core/src/config-service/features/autoDream.ts <-> packages/harness/core/src/config-service/features/autoMemory.ts <-> packages/harness/core/src/config-service/features/autoMemoryPolicy.ts <-> packages/harness/core/src/config-service/features/codeMode.ts <-> packages/harness/core/src/config-service/features/codebaseBackflow.ts <-> packages/harness/core/src/config-service/features/contextWindowSelection.ts <-> packages/harness/core/src/config-service/features/dynamicCommands.ts <-> packages/harness/core/src/config-service/features/dynamicTurnBudget.ts <-> packages/harness/core/src/config-service/features/echo.ts <-> packages/harness/core/src/config-service/features/index.ts <-> packages/harness/core/src/config-service/features/legacyInferDomainFailover.ts <-> packages/harness/core/src/config-service/features/modelRequestZstd.ts <-> packages/harness/core/src/config-service/features/modelStreamDiagnostics.ts <-> packages/harness/core/src/config-service/features/powerShellTool.ts <-> packages/harness/core/src/config-service/features/promptPolicy.ts <-> packages/harness/core/src/config-service/features/promptSuggestion.ts <-> packages/harness/core/src/config-service/index.ts",
    "title": "20 files import each other",
    "at": "packages/harness/core/src/compression-v2/config/autoCompactModelThresholdCaps.ts",
@@ -1513,6 +1615,32 @@
     "packages/vscode-ide-companion/src/extension.ts imports packages/vscode-ide-companion/src/diff-manager.ts"
    ],
    "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/web-shell/client/components/messages/FootnoteCard.tsx <-> packages/web-shell/client/components/messages/Markdown.tsx",
+   "title": "2 files import each other",
+   "at": "packages/web-shell/client/components/messages/FootnoteCard.tsx",
+   "notes": [
+    "packages/web-shell/client/components/messages/FootnoteCard.tsx imports packages/web-shell/client/components/messages/Markdown.tsx",
+    "packages/web-shell/client/components/messages/Markdown.tsx imports packages/web-shell/client/components/messages/FootnoteCard.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/web-shell/client/components/messages/ToolGroup.tsx <-> packages/web-shell/client/components/messages/tools/ParallelAgentsGroup.tsx <-> packages/web-shell/client/components/messages/tools/SubAgentPanel.tsx",
+   "title": "3 files import each other",
+   "at": "packages/web-shell/client/components/messages/ToolGroup.tsx",
+   "notes": [
+    "packages/web-shell/client/components/messages/ToolGroup.tsx imports packages/web-shell/client/components/messages/tools/SubAgentPanel.tsx",
+    "packages/web-shell/client/components/messages/tools/SubAgentPanel.tsx imports packages/web-shell/client/components/messages/ToolGroup.tsx"
+   ],
+   "body": [
+    "in the cycle: packages/web-shell/client/components/messages/ToolGroup.tsx, packages/web-shell/client/components/messages/tools/ParallelAgentsGroup.tsx, packages/web-shell/client/components/messages/tools/SubAgentPanel.tsx"
+   ],
    "status": "new"
   },
   {
@@ -1896,7 +2024,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/serve/hosted-team-session.ts",
-   "title": "`packages/cli/src/serve/hosted-team-session.ts` is long: it has 1879 lines, more than 1500",
+   "title": "`packages/cli/src/serve/hosted-team-session.ts` is long: it has 1878 lines, more than 1500",
    "at": "packages/cli/src/serve/hosted-team-session.ts:1",
    "notes": [],
    "body": [],
@@ -2085,7 +2213,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/ui/hooks/use-llm-stream.ts",
-   "title": "`packages/cli/src/ui/hooks/use-llm-stream.ts` is long: it has 7142 lines, more than 1500",
+   "title": "`packages/cli/src/ui/hooks/use-llm-stream.ts` is long: it has 7137 lines, more than 1500",
    "at": "packages/cli/src/ui/hooks/use-llm-stream.ts:1",
    "notes": [],
    "body": [],
@@ -2148,7 +2276,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/ui/utils/export/export-transcript-document.ts",
-   "title": "`packages/cli/src/ui/utils/export/export-transcript-document.ts` is long: it has 2173 lines, more than 1500",
+   "title": "`packages/cli/src/ui/utils/export/export-transcript-document.ts` is long: it has 2167 lines, more than 1500",
    "at": "packages/cli/src/ui/utils/export/export-transcript-document.ts:1",
    "notes": [],
    "body": [],
@@ -2193,7 +2321,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/agents/team/TeamManager.ts",
-   "title": "`packages/core/src/agents/team/TeamManager.ts` is long: it has 1555 lines, more than 1500",
+   "title": "`packages/core/src/agents/team/TeamManager.ts` is long: it has 1550 lines, more than 1500",
    "at": "packages/core/src/agents/team/TeamManager.ts:1",
    "notes": [],
    "body": [],
@@ -2220,7 +2348,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/core/client.ts",
-   "title": "`packages/core/src/core/client.ts` is long: it has 5322 lines, more than 1500",
+   "title": "`packages/core/src/core/client.ts` is long: it has 5311 lines, more than 1500",
    "at": "packages/core/src/core/client.ts:1",
    "notes": [],
    "body": [],
@@ -2238,7 +2366,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/core/llm-chat.ts",
-   "title": "`packages/core/src/core/llm-chat.ts` is long: it has 5549 lines, more than 1500",
+   "title": "`packages/core/src/core/llm-chat.ts` is long: it has 5543 lines, more than 1500",
    "at": "packages/core/src/core/llm-chat.ts:1",
    "notes": [],
    "body": [],
@@ -2274,7 +2402,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/extension/extensionManager.ts",
-   "title": "`packages/core/src/extension/extensionManager.ts` is long: it has 3287 lines, more than 1500",
+   "title": "`packages/core/src/extension/extensionManager.ts` is long: it has 3269 lines, more than 1500",
    "at": "packages/core/src/extension/extensionManager.ts:1",
    "notes": [],
    "body": [],
@@ -2319,7 +2447,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/managed-runtime/managed-session-authority.ts",
-   "title": "`packages/core/src/managed-runtime/managed-session-authority.ts` is long: it has 3907 lines, more than 1500",
+   "title": "`packages/core/src/managed-runtime/managed-session-authority.ts` is long: it has 3906 lines, more than 1500",
    "at": "packages/core/src/managed-runtime/managed-session-authority.ts:1",
    "notes": [],
    "body": [],
@@ -2445,7 +2573,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/telemetry/types.ts",
-   "title": "`packages/core/src/telemetry/types.ts` is long: it has 1764 lines, more than 1500",
+   "title": "`packages/core/src/telemetry/types.ts` is long: it has 1731 lines, more than 1500",
    "at": "packages/core/src/telemetry/types.ts:1",
    "notes": [],
    "body": [],
@@ -2472,7 +2600,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/tools/mcp-client.ts",
-   "title": "`packages/core/src/tools/mcp-client.ts` is long: it has 2064 lines, more than 1500",
+   "title": "`packages/core/src/tools/mcp-client.ts` is long: it has 2059 lines, more than 1500",
    "at": "packages/core/src/tools/mcp-client.ts:1",
    "notes": [],
    "body": [],
@@ -2697,7 +2825,7 @@
   {
    "rule": "long-file",
    "key": "packages/harness/resource/src/settings/settingsSchema.ts",
-   "title": "`packages/harness/resource/src/settings/settingsSchema.ts` is long: it has 4089 lines, more than 1500",
+   "title": "`packages/harness/resource/src/settings/settingsSchema.ts` is long: it has 4083 lines, more than 1500",
    "at": "packages/harness/resource/src/settings/settingsSchema.ts:1",
    "notes": [],
    "body": [],
@@ -2706,7 +2834,7 @@
   {
    "rule": "long-file",
    "key": "packages/live-host/src/main/index.ts",
-   "title": "`packages/live-host/src/main/index.ts` is long: it has 2570 lines, more than 1500",
+   "title": "`packages/live-host/src/main/index.ts` is long: it has 2568 lines, more than 1500",
    "at": "packages/live-host/src/main/index.ts:1",
    "notes": [],
    "body": [],
@@ -3039,7 +3167,7 @@
   {
    "rule": "long-file",
    "key": "scripts/run-managed-agent-server-e2e.ts",
-   "title": "`scripts/run-managed-agent-server-e2e.ts` is long: it has 6976 lines, more than 1500",
+   "title": "`scripts/run-managed-agent-server-e2e.ts` is long: it has 6969 lines, more than 1500",
    "at": "scripts/run-managed-agent-server-e2e.ts:1",
    "notes": [],
    "body": [],
@@ -3202,32 +3330,38 @@
   },
   {
    "rule": "module-cycle",
-   "key": "packages/web-shell/client/adapters <-> packages/web-shell/client/utils",
-   "title": "2 modules import each other; 1 import goes against the layers",
-   "at": "packages/web-shell/client/utils/todos.ts",
+   "key": "packages/web-shell/client/adapters <-> packages/web-shell/client/chat-core <-> packages/web-shell/client/completions <-> packages/web-shell/client/components <-> packages/web-shell/client/components/artifacts <-> packages/web-shell/client/components/autofixPr <-> packages/web-shell/client/components/dialogs <-> packages/web-shell/client/components/managed <-> packages/web-shell/client/components/mcp <-> packages/web-shell/client/components/messages <-> packages/web-shell/client/components/messages/tools <-> packages/web-shell/client/components/preview <-> packages/web-shell/client/components/sidebar <-> packages/web-shell/client/components/sources <-> packages/web-shell/client/components/terminal <-> packages/web-shell/client/components/workflow <-> packages/web-shell/client/components/workspaces <-> packages/web-shell/client/config <-> packages/web-shell/client/daemon <-> packages/web-shell/client/daemon/session <-> packages/web-shell/client/daemon/workspace <-> packages/web-shell/client/daemon/workspace/hooks <-> packages/web-shell/client/desktop-relay <-> packages/web-shell/client/extensions <-> packages/web-shell/client/generated-ui <-> packages/web-shell/client/hooks <-> packages/web-shell/client/live <-> packages/web-shell/client/local-files <-> packages/web-shell/client/session-catalog <-> packages/web-shell/client/trajectory <-> packages/web-shell/client/utils <-> packages/web-shell/client/voice",
+   "title": "32 modules import each other; 54 imports go against the layers",
+   "at": "packages/web-shell/client/components/artifacts/ArtifactPanel.tsx",
    "notes": [
-    "upward import: packages/web-shell/client/utils/todos.ts -> packages/web-shell/client/adapters/toolClassification.ts"
+    "upward import: packages/web-shell/client/components/artifacts/ArtifactPanel.tsx -> packages/web-shell/client/components/workflow/SessionWorkflowInspector.tsx",
+    "upward import: packages/web-shell/client/components/dialogs/AddWorkspaceDialog.tsx -> packages/web-shell/client/components/workspaces/WorkspaceExecutionSelect.tsx",
+    "upward import: packages/web-shell/client/components/messages/PlanExecutionView.tsx -> packages/web-shell/client/components/workflow/session-workflow-model.ts",
+    "upward import: packages/web-shell/client/components/messages/AssistantMessage.tsx -> packages/web-shell/client/components/sources/TurnSources.tsx",
+    "upward import: packages/web-shell/client/components/messages/ToolGroup.tsx -> packages/web-shell/client/components/managed/ManagedToolResultSummary.tsx",
+    "upward import: packages/web-shell/client/components/preview/SavedWebPreview.tsx -> packages/web-shell/client/components/artifacts/artifactUtils.ts",
+    "upward import: packages/web-shell/client/hooks/useApprovalModes.ts -> packages/web-shell/client/voice/voice-workspace-target.ts",
+    "upward import: packages/web-shell/client/hooks/useListboxKeyboard.ts -> packages/web-shell/client/components/dialogs/DialogShell.tsx",
+    "upward import: packages/web-shell/client/utils/taskActivity.ts -> packages/web-shell/client/components/messages/toolFormatting.ts",
+    "upward import: packages/web-shell/client/hooks/useBackgroundTasks.ts -> packages/web-shell/client/components/messages/TasksStatusMessage.tsx",
+    "upward import: packages/web-shell/client/hooks/useComposerCore.ts -> packages/web-shell/client/components/messages/Markdown.tsx",
+    "upward import: packages/web-shell/client/hooks/useQueuedPrompts.ts -> packages/web-shell/client/components/artifacts/artifactUtils.ts"
    ],
    "body": [
-    "layers, lowest first: packages/web-shell/client/utils ◀ packages/web-shell/client/adapters"
+    "layers, lowest first: packages/web-shell/client/utils ◀ packages/web-shell/client/adapters ◀ packages/web-shell/client/completions ◀ packages/web-shell/client/components/autofixPr ◀ packages/web-shell/client/extensions ◀ packages/web-shell/client/trajectory ◀ packages/web-shell/client/hooks ◀ packages/web-shell/client/components/messages/tools ◀ packages/web-shell/client/daemon ◀ packages/web-shell/client/config ◀ packages/web-shell/client/components/terminal ◀ packages/web-shell/client/desktop-relay ◀ packages/web-shell/client/local-files ◀ packages/web-shell/client/session-catalog ◀ packages/web-shell/client/daemon/workspace ◀ packages/web-shell/client/voice ◀ packages/web-shell/client/live ◀ packages/web-shell/client/components/messages ◀ packages/web-shell/client/components/sources ◀ packages/web-shell/client/daemon/session ◀ packages/web-shell/client/components ◀ packages/web-shell/client/chat-core ◀ packages/web-shell/client/components/mcp ◀ packages/web-shell/client/generated-ui ◀ packages/web-shell/client/components/dialogs ◀ packages/web-shell/client/components/sidebar ◀ packages/web-shell/client/components/workspaces ◀ packages/web-shell/client/components/preview ◀ packages/web-shell/client/components/artifacts ◀ packages/web-shell/client/components/workflow ◀ packages/web-shell/client/components/managed ◀ packages/web-shell/client/daemon/workspace/hooks"
    ],
    "status": "new"
   },
   {
    "rule": "module-cycle",
-   "key": "packages/web-shell/client/chat-core <-> packages/web-shell/client/components <-> packages/web-shell/client/components/messages <-> packages/web-shell/client/daemon <-> packages/web-shell/client/daemon/session <-> packages/web-shell/client/daemon/workspace <-> packages/web-shell/client/hooks <-> packages/web-shell/client/session-catalog",
-   "title": "8 modules import each other; 6 imports go against the layers",
-   "at": "packages/web-shell/client/daemon/workspace/DaemonWorkspaceProvider.tsx",
+   "key": "packages/web-shell/client/components/agents <-> packages/web-shell/client/components/workspace-agents",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/web-shell/client/components/workspace-agents/agents-route.tsx",
    "notes": [
-    "upward import: packages/web-shell/client/daemon/workspace/DaemonWorkspaceProvider.tsx -> packages/web-shell/client/hooks/useComposerWorkspace.tsx",
-    "upward import: packages/web-shell/client/daemon/useDaemonChatController.ts -> packages/web-shell/client/hooks/useMessages.ts",
-    "upward import: packages/web-shell/client/daemon/useDaemonChatController.ts -> packages/web-shell/client/hooks/useComposerCore.ts",
-    "upward import: packages/web-shell/client/daemon/chat-intents.ts -> packages/web-shell/client/chat-core/intent.ts",
-    "upward import: packages/web-shell/client/daemon/chat-controller.ts -> packages/web-shell/client/chat-core/intent.ts",
-    "upward import: packages/web-shell/client/daemon/useDaemonChatController.ts -> packages/web-shell/client/chat-core/capabilities.ts"
+    "upward import: packages/web-shell/client/components/workspace-agents/agents-route.tsx -> packages/web-shell/client/components/agents/AgentCreatePage.tsx"
    ],
    "body": [
-    "layers, lowest first: packages/web-shell/client/daemon ◀ packages/web-shell/client/components/messages ◀ packages/web-shell/client/session-catalog ◀ packages/web-shell/client/daemon/workspace ◀ packages/web-shell/client/daemon/session ◀ packages/web-shell/client/hooks ◀ packages/web-shell/client/components ◀ packages/web-shell/client/chat-core"
+    "layers, lowest first: packages/web-shell/client/components/workspace-agents ◀ packages/web-shell/client/components/agents"
    ],
    "status": "new"
   },
@@ -3242,7 +3376,7 @@
     "packages/cli/src/ui/components/messages/ConversationMessages.tsx:384: ThinkBody only hands `availableTerminalHeight` down"
    ],
    "body": [
-    "ClickableThinkMessage ━▶ ThinkMessage ━▶ ThinkBody ━▶ MarkdownDisplay"
+    "ClickableThinkMessage ━▶ ThinkMessage ━▶ ThinkBody ━▶ MarkdownDisplayInternal"
    ],
    "status": "new"
   },
@@ -3257,7 +3391,7 @@
     "packages/cli/src/ui/components/messages/ConversationMessages.tsx:382: ThinkBody only hands `text` down"
    ],
    "body": [
-    "ClickableThinkMessage ━▶ ThinkMessage ━▶ ThinkBody ━▶ MarkdownDisplay"
+    "ClickableThinkMessage ━▶ ThinkMessage ━▶ ThinkBody ━▶ MarkdownDisplayInternal"
    ],
    "status": "new"
   },
@@ -3272,7 +3406,7 @@
     "packages/cli/src/ui/components/messages/ConversationMessages.tsx:205: PrefixedMarkdownMessage only hands `sourceCopyIndexOffsets` down"
    ],
    "body": [
-    "HistoryItemDisplayComponent ━▶ AssistantMessage ━▶ PrefixedMarkdownMessage ━▶ MarkdownDisplay"
+    "HistoryItemDisplayComponent ━▶ AssistantMessage ━▶ PrefixedMarkdownMessage ━▶ MarkdownDisplayInternal"
    ],
    "status": "new"
   },
@@ -3323,6 +3457,23 @@
   },
   {
    "rule": "prop-drilling",
+   "key": "packages/harness/cli/src/ui/components/AgentTranscriptView.tsx#AgentTranscriptView.terminalWidth",
+   "title": "`terminalWidth` passes through 5 components that never use it",
+   "at": "packages/harness/cli/src/ui/components/AgentTranscriptView.tsx:59",
+   "notes": [
+    "packages/harness/cli/src/ui/components/AgentTranscriptView.tsx:59: AgentTranscriptView only hands `terminalWidth` down",
+    "packages/harness/cli/src/ui/components/TranscriptHistoryView.tsx:260: TranscriptHistoryView only hands `terminalWidth` down",
+    "packages/harness/cli/src/ui/components/HistoryItemDisplay.tsx:341: HistoryItemDisplay only hands `terminalWidth` down",
+    "packages/harness/cli/src/ui/components/HistoryItemDisplay.tsx:365: HistoryItemFrame only hands `terminalWidth` down",
+    "packages/harness/cli/src/ui/components/messages/MessageSlot.tsx:42: MessageSlot only hands `terminalWidth` down"
+   ],
+   "body": [
+    "AgentTranscriptView ━▶ TranscriptHistoryView ━▶ HistoryItemDisplay ━▶ HistoryItemFrame ━▶ MessageSlot ━▶ Box"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
    "key": "packages/harness/cli/src/ui/utils/exportRenderer.tsx#ExportMessages.terminalWidth",
    "title": "`terminalWidth` passes through 4 components that never use it",
    "at": "packages/harness/cli/src/ui/utils/exportRenderer.tsx:262",
@@ -3354,16 +3505,162 @@
   },
   {
    "rule": "prop-drilling",
-   "key": "packages/web-shell/client/components/workspaces/WorkspaceHostProjects.tsx#OtherHostProjects.onOpenHostSession",
-   "title": "`onOpenHostSession` passes through 3 components that never use it",
-   "at": "packages/web-shell/client/components/workspaces/WorkspaceHostProjects.tsx:144",
+   "key": "packages/web-shell/client/components/artifacts/ArtifactPanel.tsx#ArtifactPanel.mountUnavailableModelTooltip",
+   "title": "`mountUnavailableModelTooltip` passes through 7 components that never use it",
+   "at": "packages/web-shell/client/components/artifacts/ArtifactPanel.tsx:1865",
    "notes": [
+    "packages/web-shell/client/components/artifacts/ArtifactPanel.tsx:1865: ArtifactPanel only hands `mountUnavailableModelTooltip` down",
+    "packages/web-shell/client/components/artifacts/SideTaskPanel.tsx:127: SideTaskPanel only hands `mountUnavailableModelTooltip` down",
+    "packages/web-shell/client/components/artifacts/SideTaskPanel.tsx:434: SideTaskSession only hands `mountUnavailableModelTooltip` down",
+    "packages/web-shell/client/components/ChatPane.tsx:2376: ChatPane only hands `mountUnavailableModelTooltip` down",
+    "packages/web-shell/client/components/ChatEditor.tsx:4209: ChatEditor only hands `mountUnavailableModelTooltip` down",
+    "packages/web-shell/client/components/ChatEditor.tsx:1142: ToolbarPopover only hands `itemTooltipMount` down",
+    "packages/web-shell/client/components/ChatEditor.tsx:985: ToolbarDropdownRow only hands `itemTooltipMount` down"
+   ],
+   "body": [
+    "ArtifactPanel ━▶ SideTaskPanel ━▶ SideTaskSession ━▶ ChatPane ━▶ ChatEditor ━▶ ToolbarPopover ━▶ ToolbarDropdownRow ━▶ UnavailableModelTooltip"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/web-shell/client/components/artifacts/ArtifactPanel.tsx#ArtifactPanel.sessionWorkflowEnabled",
+   "title": "`sessionWorkflowEnabled` passes through 3 components that never use it",
+   "at": "packages/web-shell/client/components/artifacts/ArtifactPanel.tsx:1862",
+   "notes": [
+    "packages/web-shell/client/components/artifacts/ArtifactPanel.tsx:1862: ArtifactPanel only hands `sessionWorkflowEnabled` down",
+    "packages/web-shell/client/components/artifacts/SideTaskPanel.tsx:124: SideTaskPanel only hands `sessionWorkflowEnabled` down",
+    "packages/web-shell/client/components/artifacts/SideTaskPanel.tsx:431: SideTaskSession only hands `sessionWorkflowEnabled` down"
+   ],
+   "body": [
+    "ArtifactPanel ━▶ SideTaskPanel ━▶ SideTaskSession ━▶ ChatPane"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/web-shell/client/components/artifacts/ArtifactPanel.tsx#ArtifactPanel.unavailableModels",
+   "title": "`unavailableModels` passes through 4 components that never use it",
+   "at": "packages/web-shell/client/components/artifacts/ArtifactPanel.tsx:1864",
+   "notes": [
+    "packages/web-shell/client/components/artifacts/ArtifactPanel.tsx:1864: ArtifactPanel only hands `unavailableModels` down",
+    "packages/web-shell/client/components/artifacts/SideTaskPanel.tsx:126: SideTaskPanel only hands `unavailableModels` down",
+    "packages/web-shell/client/components/artifacts/SideTaskPanel.tsx:433: SideTaskSession only hands `unavailableModels` down",
+    "packages/web-shell/client/components/ChatPane.tsx:2375: ChatPane only hands `unavailableModels` down"
+   ],
+   "body": [
+    "ArtifactPanel ━▶ SideTaskPanel ━▶ SideTaskSession ━▶ ChatPane ━▶ ChatEditor"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/web-shell/client/components/MessageItem.tsx#MessageItem.generateContent",
+   "title": "`generateContent` passes through 3 components that never use it",
+   "at": "packages/web-shell/client/components/MessageItem.tsx:308",
+   "notes": [
+    "packages/web-shell/client/components/MessageItem.tsx:308: MessageItem only hands `generateContent` down",
+    "packages/web-shell/client/components/messages/ToolGroup.tsx:2219: ToolGroup only hands `generateContent` down",
+    "packages/web-shell/client/components/messages/ToolGroup.tsx:2046: ThoughtLine only hands `generateContent` down"
+   ],
+   "body": [
+    "MessageItem ━▶ ToolGroup ━▶ ThoughtLine ━▶ ThoughtLineHeader"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/web-shell/client/components/sidebar/WebShellSidebar.tsx#WebShellSidebar.onOpenHostSession",
+   "title": "`onOpenHostSession` passes through 4 components that never use it",
+   "at": "packages/web-shell/client/components/sidebar/WebShellSidebar.tsx:9306",
+   "notes": [
+    "packages/web-shell/client/components/sidebar/WebShellSidebar.tsx:9306: WebShellSidebar only hands `onOpenHostSession` down",
     "packages/web-shell/client/components/workspaces/WorkspaceHostProjects.tsx:144: OtherHostProjects only hands `onOpenHostSession` down",
     "packages/web-shell/client/components/workspaces/WorkspaceHostProjects.tsx:172: OtherHosts only hands `onOpenHostSession` down",
     "packages/web-shell/client/components/workspaces/WorkspaceHostProjects.tsx:270: FanoutHostGroup only hands `onOpenHostSession` down"
    ],
    "body": [
-    "OtherHostProjects ━▶ OtherHosts ━▶ FanoutHostGroup ━▶ LiveHostWorkspace"
+    "WebShellSidebar ━▶ OtherHostProjects ━▶ OtherHosts ━▶ FanoutHostGroup ━▶ LiveHostWorkspace"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/web-shell/client/components/SplitView.tsx#SplitView.mountUnavailableModelTooltip",
+   "title": "`mountUnavailableModelTooltip` passes through 5 components that never use it",
+   "at": "packages/web-shell/client/components/SplitView.tsx:1063",
+   "notes": [
+    "packages/web-shell/client/components/SplitView.tsx:1063: SplitView only hands `mountUnavailableModelTooltip` down",
+    "packages/web-shell/client/components/ChatPane.tsx:2376: ChatPane only hands `mountUnavailableModelTooltip` down",
+    "packages/web-shell/client/components/ChatEditor.tsx:4209: ChatEditor only hands `mountUnavailableModelTooltip` down",
+    "packages/web-shell/client/components/ChatEditor.tsx:1142: ToolbarPopover only hands `itemTooltipMount` down",
+    "packages/web-shell/client/components/ChatEditor.tsx:985: ToolbarDropdownRow only hands `itemTooltipMount` down"
+   ],
+   "body": [
+    "SplitView ━▶ ChatPane ━▶ ChatEditor ━▶ ToolbarPopover ━▶ ToolbarDropdownRow ━▶ UnavailableModelTooltip"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/web-shell/client/components/workflows/WorkflowRunsPage.tsx#WorkflowRunsPage.onOpenSubagent",
+   "title": "`onOpenSubagent` passes through 3 components that never use it",
+   "at": "packages/web-shell/client/components/workflows/WorkflowRunsPage.tsx:458",
+   "notes": [
+    "packages/web-shell/client/components/workflows/WorkflowRunsPage.tsx:458: WorkflowRunsPage only hands `onOpenSubagent` down",
+    "packages/web-shell/client/components/messages/TasksStatusMessage.tsx:1087: TasksStatusMessage only hands `onOpenSubagent` down",
+    "packages/web-shell/client/components/messages/TasksStatusMessage.tsx:2143: TaskDetail only hands `onOpenSubagent` down"
+   ],
+   "body": [
+    "WorkflowRunsPage ━▶ TasksStatusMessage ━▶ TaskDetail ━▶ WorkflowExecutionView"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/web-shell/client/components/WorkspaceSessionProvider.tsx#WorkspaceSessionProviderWorkspace.historyPageSize",
+   "title": "`historyPageSize` passes through 3 components that never use it",
+   "at": "packages/web-shell/client/components/WorkspaceSessionProvider.tsx:470",
+   "notes": [
+    "packages/web-shell/client/components/WorkspaceSessionProvider.tsx:470: WorkspaceSessionProviderWorkspace only hands `historyPageSize` down",
+    "packages/web-shell/client/App.tsx:26725: App only hands `historyPageSize` down",
+    "packages/web-shell/client/components/SplitView.tsx:1018: SplitView only hands `historyPageSize` down"
+   ],
+   "body": [
+    "WorkspaceSessionProviderWorkspace ━▶ App ━▶ SplitView ━▶ DaemonSessionProvider"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/web-shell/client/components/WorkspaceSessionProvider.tsx#WorkspaceSessionProviderWorkspace.restartSseOnPrompt",
+   "title": "`restartSseOnPrompt` passes through 3 components that never use it",
+   "at": "packages/web-shell/client/components/WorkspaceSessionProvider.tsx:471",
+   "notes": [
+    "packages/web-shell/client/components/WorkspaceSessionProvider.tsx:471: WorkspaceSessionProviderWorkspace only hands `restartSseOnPrompt` down",
+    "packages/web-shell/client/App.tsx:26724: App only hands `restartSseOnPrompt` down",
+    "packages/web-shell/client/components/SplitView.tsx:1022: SplitView only hands `restartSseOnPrompt` down"
+   ],
+   "body": [
+    "WorkspaceSessionProviderWorkspace ━▶ App ━▶ SplitView ━▶ DaemonSessionProvider"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "packages/cli/src/acp-integration/session/acp-mod-session.ts",
+   "title": "`packages/cli/src/acp-integration/session/acp-mod-session.ts` has 6 functions that only pass their arguments on",
+   "at": "packages/cli/src/acp-integration/session/acp-mod-session.ts:223",
+   "notes": [
+    "packages/cli/src/acp-integration/session/acp-mod-session.ts:223: AcpModSession.recordLiveTranslationCheckpoint ━▶ this.translationRows?.recordLiveCheckpoint (packages/cli/src/acp-integration/session/acp-display-translation-rows.ts)",
+    "packages/cli/src/acp-integration/session/acp-mod-session.ts:227: AcpModSession.rewindLiveTranslationRows ━▶ this.translationRows?.rewindLiveRows (packages/cli/src/acp-integration/session/acp-display-translation-rows.ts)",
+    "packages/cli/src/acp-integration/session/acp-mod-session.ts:238: AcpModSession.settleModelText ━▶ this.translationRows?.settleAttempt (packages/cli/src/acp-integration/session/acp-display-translation-rows.ts)",
+    "packages/cli/src/acp-integration/session/acp-mod-session.ts:242: AcpModSession.observeRootToolCall ━▶ this.translationRows?.observeRootToolCall (packages/cli/src/acp-integration/session/acp-display-translation-rows.ts)",
+    "packages/cli/src/acp-integration/session/acp-mod-session.ts:265: AcpModSession.invalidateTools ━▶ this.session.invalidateTools (packages/cli/src/services/mod-session.ts)",
+    "packages/cli/src/acp-integration/session/acp-mod-session.ts:274: AcpModSession.close ━▶ this.session.close (packages/cli/src/services/mod-session.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
    ],
    "status": "new"
   },
@@ -3389,45 +3686,17 @@
   },
   {
    "rule": "shallow-module",
-   "key": "packages/core/src/managed-runtime/managed-session-record-sink.ts",
-   "title": "`packages/core/src/managed-runtime/managed-session-record-sink.ts` has 3 functions that only pass their arguments on",
-   "at": "packages/core/src/managed-runtime/managed-session-record-sink.ts:516",
-   "notes": [
-    "packages/core/src/managed-runtime/managed-session-record-sink.ts:516: ManagedSessionRecordSink.project ━▶ this.projection.project (packages/core/src/managed-runtime/managed-session-message-projection.ts)",
-    "packages/core/src/managed-runtime/managed-session-record-sink.ts:521: ManagedSessionRecordSink.rememberMessageBody ━▶ this.projection.rememberBody (packages/core/src/managed-runtime/managed-session-message-projection.ts)",
-    "packages/core/src/managed-runtime/managed-session-record-sink.ts:525: ManagedSessionRecordSink.projectModelRecords ━▶ this.projection.projectModelRecords (packages/core/src/managed-runtime/managed-session-message-projection.ts)"
-   ],
-   "body": [
-    "each one adds a name to learn and hides nothing"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "shallow-module",
-   "key": "packages/harness/core/src/tools/filesystem-permissions/filesystem.ts",
-   "title": "`packages/harness/core/src/tools/filesystem-permissions/filesystem.ts` has 3 functions that only pass their arguments on",
-   "at": "packages/harness/core/src/tools/filesystem-permissions/filesystem.ts:318",
-   "notes": [
-    "packages/harness/core/src/tools/filesystem-permissions/filesystem.ts:318: hasSuspiciousWindowsPathPattern ━▶ isLocallySuspiciousPath (packages/harness/core/src/utils/pathShape.ts)",
-    "packages/harness/core/src/tools/filesystem-permissions/filesystem.ts:501: isInternalPath ━▶ isProjectInternalPath (packages/harness/core/src/tools/filesystem-permissions/internalPaths.ts)",
-    "packages/harness/core/src/tools/filesystem-permissions/filesystem.ts:515: isPlanFile ━▶ isSessionPlanFile (packages/harness/core/src/tools/filesystem-permissions/internalPaths.ts)"
-   ],
-   "body": [
-    "each one adds a name to learn and hides nothing"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "shallow-module",
    "key": "packages/vscode-ide-companion/src/webview/providers/MessageHandler.ts",
-   "title": "`packages/vscode-ide-companion/src/webview/providers/MessageHandler.ts` has 5 functions that only pass their arguments on",
+   "title": "`packages/vscode-ide-companion/src/webview/providers/MessageHandler.ts` has 7 functions that only pass their arguments on",
    "at": "packages/vscode-ide-companion/src/webview/providers/MessageHandler.ts:37",
    "notes": [
     "packages/vscode-ide-companion/src/webview/providers/MessageHandler.ts:37: MessageHandler.route ━▶ this.router.route (packages/vscode-ide-companion/src/webview/handlers/MessageRouter.ts)",
     "packages/vscode-ide-companion/src/webview/providers/MessageHandler.ts:44: MessageHandler.setCurrentConversationId ━▶ this.router.setCurrentConversationId (packages/vscode-ide-companion/src/webview/handlers/MessageRouter.ts)",
+    "packages/vscode-ide-companion/src/webview/providers/MessageHandler.ts:51: MessageHandler.getCurrentConversationId ━▶ this.router.getCurrentConversationId (packages/vscode-ide-companion/src/webview/handlers/MessageRouter.ts)",
     "packages/vscode-ide-companion/src/webview/providers/MessageHandler.ts:58: MessageHandler.setSubscriptionAuthHandler ━▶ this.router.setSubscriptionAuthHandler (packages/vscode-ide-companion/src/webview/handlers/MessageRouter.ts)",
     "packages/vscode-ide-companion/src/webview/providers/MessageHandler.ts:64: MessageHandler.setAuthInteractiveHandler ━▶ this.router.setAuthInteractiveHandler (packages/vscode-ide-companion/src/webview/handlers/MessageRouter.ts)",
-    "packages/vscode-ide-companion/src/webview/providers/MessageHandler.ts:76: MessageHandler.appendStreamContent ━▶ this.router.appendStreamContent (packages/vscode-ide-companion/src/webview/handlers/MessageRouter.ts)"
+    "packages/vscode-ide-companion/src/webview/providers/MessageHandler.ts:76: MessageHandler.appendStreamContent ━▶ this.router.appendStreamContent (packages/vscode-ide-companion/src/webview/handlers/MessageRouter.ts)",
+    "packages/vscode-ide-companion/src/webview/providers/MessageHandler.ts:80: MessageHandler.setupFileWatchers ━▶ this.router.setupFileWatchers (packages/vscode-ide-companion/src/webview/handlers/MessageRouter.ts)"
    ],
    "body": [
     "each one adds a name to learn and hides nothing"
@@ -3487,9 +3756,10 @@
   {
    "rule": "shared-state",
    "key": "packages/harness/core/src/mcp/oauthState.ts#mcpServerRequiresOAuth",
-   "title": "`mcpServerRequiresOAuth` is module state that 2 other files change",
+   "title": "`mcpServerRequiresOAuth` is module state that 3 other files change",
    "at": "packages/harness/core/src/mcp/oauthState.ts:13",
    "notes": [
+    "packages/harness/cli/src/commands/mcp/list.ts:140: writes to mcpServerRequiresOAuth",
     "packages/harness/core/src/mcp/client/mcpClient.ts:1331: writes to mcpServerRequiresOAuth",
     "packages/harness/core/src/mcp/connector/httpAuthentication.ts:81: writes to mcpServerRequiresOAuth"
    ],
@@ -4003,14 +4273,14 @@
   {
    "rule": "tangle",
    "key": "packages/harness/core/src/config/config.ts#Config ~ packages/harness/core/src/utils/ignorePatterns.ts#FileExclusions",
-   "title": "`FileExclusions` and `Config` know each other",
-   "at": "packages/harness/core/src/utils/ignorePatterns.ts:168",
+   "title": "`Config` and `FileExclusions` know each other",
+   "at": "packages/harness/core/src/config/config.ts:2025",
    "notes": [
-    "packages/harness/core/src/utils/ignorePatterns.ts:168: FileExclusions uses Config",
-    "packages/harness/core/src/config/config.ts:2025: Config uses FileExclusions"
+    "packages/harness/core/src/config/config.ts:2025: Config uses FileExclusions",
+    "packages/harness/core/src/utils/ignorePatterns.ts:168: FileExclusions uses Config"
    ],
    "body": [
-    "FileExclusions (packages/harness/core/src/utils/ignorePatterns.ts) ◀━━▶ Config (packages/harness/core/src/config/config.ts)"
+    "Config (packages/harness/core/src/config/config.ts) ◀━━▶ FileExclusions (packages/harness/core/src/utils/ignorePatterns.ts)"
    ],
    "status": "new"
   },
@@ -4700,7 +4970,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/core/src/services",
-   "title": "`packages/core/src/services/` is wide: it holds 81 files and directories, more than 40",
+   "title": "`packages/core/src/services/` is wide: it holds 80 files and directories, more than 40",
    "at": "packages/core/src/services/api-user-prompt.ts",
    "notes": [],
    "body": [],
@@ -4736,7 +5006,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/harness/cli/src/ink",
-   "title": "`packages/harness/cli/src/ink/` is wide: it holds 49 files and directories, more than 40",
+   "title": "`packages/harness/cli/src/ink/` is wide: it holds 50 files and directories, more than 40",
    "at": "packages/harness/cli/src/ink/bidi.ts",
    "notes": [],
    "body": [],
@@ -4754,7 +5024,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/harness/cli/src/ui/components",
-   "title": "`packages/harness/cli/src/ui/components/` is wide: it holds 118 files and directories, more than 40",
+   "title": "`packages/harness/cli/src/ui/components/` is wide: it holds 116 files and directories, more than 40",
    "at": "packages/harness/cli/src/ui/components/AboutBox.tsx",
    "notes": [],
    "body": [],

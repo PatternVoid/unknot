@@ -1,0 +1,20 @@
+import React from 'react';
+export const Ns = () => {
+  const [s0, set0] = React.useState(0);
+  const [s1, set1] = React.useState(1);
+  const [s2, set2] = React.useState(2);
+  const [s3, set3] = React.useState(3);
+  const [s4, set4] = React.useState(4);
+  const [s5, set5] = React.useState(5);
+  const [s6, set6] = React.useState(6);
+  const [s7, set7] = React.useState(7);
+  const [s8, set8] = React.useState(8);
+  const [s9, set9] = React.useState(9);
+  const [s10, set10] = React.useState(10);
+  const [s11, set11] = React.useState(11);
+  const [s12, set12] = React.useState(12);
+  const [s13, set13] = React.useState(13);
+  const [s14, set14] = React.useState(14);
+  const [s15, set15] = React.useState(15);
+  return <p>{s0}</p>;
+};

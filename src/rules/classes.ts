@@ -8,10 +8,14 @@ const fileOf = (key: string) => key.slice(0, key.indexOf('#'));
 function tangles(model: Model): Finding[] {
   const out: Finding[] = [];
   const seen = new Set<string>();
+  const inert = (key: string) => {
+    const info = model.classes.get(key);
+    return !!info && (info.data || info.methods === 0);
+  };
   for (const [a, refs] of model.classRefs) {
     for (const [b, at] of refs) {
       const back = model.classRefs.get(b)?.get(a);
-      if (!back) continue;
+      if (!back || (inert(a) && inert(b))) continue;
       const key = [a, b].sort().join(' ~ ');
       if (seen.has(key)) continue;
       seen.add(key);
@@ -81,7 +85,7 @@ function forwardRefs(model: Model): Finding[] {
     out.push({
       rule: 'forward-ref',
       key,
-      title: `\`${ref.owner}\` reaches \`${ref.target}\` through forwardRef: a dependency cycle is silenced, not removed`,
+      title: `\`${ref.owner}\` reaches \`${ref.target}\` through forwardRef: the reference is deferred because the two cannot be loaded in order`,
       at: `${ref.file}:${ref.line}`,
       notes: [],
       body: [`${ref.owner} ◀━━▶ ${ref.target}`],
@@ -110,7 +114,7 @@ function sharedStates(model: Model, config: Config): Finding[] {
 
 const sharedState: Rule = {
   id: 'shared-state',
-  scope: 'TypeScript',
+  scope: 'TypeScript, JavaScript',
   summary: 'A module-level object, array, Map or Set is changed from {minWriters} or more other files: a property is assigned, or the collection is mutated (push, set, delete). The module that declares the state no longer controls it.',
   fix: 'Keep the variable private to its module and export functions that say what the callers want to do with it.',
   options: { minWriters: 2 },
@@ -119,8 +123,8 @@ const sharedState: Rule = {
 
 const fieldLeak: Rule = {
   id: 'field-leak',
-  scope: 'TypeScript',
-  summary: 'Another file assigns to a public field of a class with behaviour, or mutates the collection it holds (push, set, delete). The class no longer controls its own state. Reading a field is fine, and so is assigning a handler slot such as onmessage.',
+  scope: 'TypeScript, JavaScript',
+  summary: 'Another file assigns to a public field of a class with behaviour, or mutates the collection it holds (push, set, delete). The class no longer controls its own state. Reading a field is fine, and so is assigning a handler slot such as onmessage or a framework-managed property (a decorated one, a Svelte $state field). A class with only fields, getters and static members is a record, not behaviour.',
   fix: 'Ask what the outsider is trying to do and give the class a method that says it. Fix all leaks of one class together.',
   options: { minUsers: 1 },
   run: fieldLeaks,
@@ -138,7 +142,7 @@ const wideInjection: Rule = {
 export const classRules: Rule[] = [
   {
     id: 'tangle',
-    scope: 'TypeScript',
+    scope: 'TypeScript, JavaScript',
     summary: 'Two classes in different files use each other. Neither can change, move or be tested without the other.',
     fix: 'Pick one owner that calls both, or let one side hand the other a callback or an event; the other side stops knowing about it.',
     run: tangles,
@@ -149,7 +153,7 @@ export const classRules: Rule[] = [
   {
     id: 'forward-ref',
     scope: 'NestJS, Angular',
-    summary: 'forwardRef() lets two providers or modules in different files depend on each other. It silences the cycle the framework reported instead of removing it.',
+    summary: 'forwardRef() defers a reference to a provider or module in another file because the two cannot be loaded in order. The dependency knot is still there, it just no longer fails at startup. A component that refers to itself is fine.',
     fix: 'Decide which side is lower. Move what both need into a third provider, or let the lower side emit an event the upper side handles.',
     run: forwardRefs,
   },

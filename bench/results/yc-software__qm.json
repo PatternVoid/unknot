@@ -5,10 +5,11 @@
  "created": "2026-07-29",
  "pushed": "2026-11-26",
  "desc": "Multiplayer agent harness for teams",
- "measuredAt": "2026-11-28T12:48:40.123Z",
+ "measuredAt": "2026-11-29T13:10:54.136Z",
  "commit": "739165cb975d454452d2e820a82d52d601a97d3e",
- "seconds": 6.8,
- "files": 1146,
+ "seconds": 6.6,
+ "files": 1147,
+ "unresolved": 0,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -398,6 +399,19 @@
    "status": "new"
   },
   {
+   "rule": "import-cycle",
+   "key": "src/tools/primitives.ts <-> src/tools/sign-off.ts",
+   "title": "2 files import each other",
+   "at": "src/tools/primitives.ts",
+   "notes": [
+    "src/tools/primitives.ts imports src/tools/sign-off.ts",
+    "src/tools/sign-off.ts imports src/tools/primitives.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
    "rule": "long-file",
    "key": "cli/src/backends/aws.ts",
    "title": "`cli/src/backends/aws.ts` is long: it has 4421 lines, more than 1500",
@@ -586,12 +600,14 @@
   {
    "rule": "shared-state",
    "key": "plugins/web-ui/src/shell-state.ts#appState",
-   "title": "`appState` is module state that 4 other files change",
+   "title": "`appState` is module state that 6 other files change",
    "at": "plugins/web-ui/src/shell-state.ts:50",
    "notes": [
     "plugins/web-ui/src/app-share-embed.ts:20: writes to appState",
     "plugins/web-ui/src/chat.ts:566: writes to appState",
+    "plugins/web-ui/src/model-connect.ts:168: writes to appState",
     "plugins/web-ui/src/sessions.ts:2194: writes to appState",
+    "plugins/web-ui/src/settings.ts:423: writes to appState",
     "plugins/web-ui/src/shell.ts:319: writes to appState"
    ],
    "body": [],

@@ -5,10 +5,11 @@
  "created": "2026-02-13",
  "pushed": "2026-11-26",
  "desc": "Plan, run and supervise fleets of agents from task to merged PR. Desktop (macOS, Windows, Linux) + iPhone & Android apps.  Supports Claude C",
- "measuredAt": "2026-11-28T12:50:04.314Z",
+ "measuredAt": "2026-11-29T13:12:15.005Z",
  "commit": "4ff60101970ff40f92f006687d4ffe64b6b792ef",
- "seconds": 9.8,
- "files": 1975,
+ "seconds": 9.9,
+ "files": 1988,
+ "unresolved": 1,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -110,7 +111,7 @@
   {
    "rule": "long-file",
    "key": "frontend/src/main.ts",
-   "title": "`frontend/src/main.ts` is long: it has 4039 lines, more than 1500",
+   "title": "`frontend/src/main.ts` is long: it has 4031 lines, more than 1500",
    "at": "frontend/src/main.ts:1",
    "notes": [],
    "body": [],
@@ -325,7 +326,7 @@
   {
    "rule": "module-cycle",
    "key": "frontend/src/renderer/components <-> frontend/src/renderer/components/chat <-> frontend/src/renderer/components/diffs <-> frontend/src/renderer/components/settings <-> frontend/src/renderer/components/share <-> frontend/src/renderer/components/teams <-> frontend/src/renderer/components/ui <-> frontend/src/renderer/hooks <-> frontend/src/renderer/lib <-> frontend/src/renderer/lib/cloud-cp <-> frontend/src/renderer/stores <-> frontend/src/renderer/types",
-   "title": "12 modules import each other; 133 imports go against the layers",
+   "title": "12 modules import each other; 132 imports go against the layers",
    "at": "frontend/src/renderer/components/settings/AgentModelCombobox.tsx",
    "notes": [
     "upward import: frontend/src/renderer/components/settings/AgentModelCombobox.tsx -> frontend/src/renderer/components/chat/AgentSwitchPicker.tsx",
@@ -334,12 +335,12 @@
     "upward import: frontend/src/renderer/hooks/useLinkThisComputerOnSignIn.ts -> frontend/src/renderer/components/settings/ConnectMobileContent.tsx",
     "upward import: frontend/src/renderer/hooks/useChatFind.tsx -> frontend/src/renderer/components/ui/button.tsx",
     "upward import: frontend/src/renderer/hooks/useSessionInterfaceSwitch.tsx -> frontend/src/renderer/components/ui/button.tsx",
+    "upward import: frontend/src/renderer/lib/command-palette-icons.ts -> frontend/src/renderer/components/icons.tsx",
+    "upward import: frontend/src/renderer/lib/pr-description.ts -> frontend/src/renderer/components/PRDescriptionImage.tsx",
     "upward import: frontend/src/renderer/stores/orchestrator-reply-store.ts -> frontend/src/renderer/components/chat/background-turns.ts",
     "upward import: frontend/src/renderer/stores/orchestrator-reply-store.ts -> frontend/src/renderer/components/chat/WorkerUpdates.tsx",
     "upward import: frontend/src/renderer/hooks/useFileAnnotation.ts -> frontend/src/renderer/components/WorkspaceDiffView.tsx",
-    "upward import: frontend/src/renderer/hooks/useSessionInterfaceSwitch.tsx -> frontend/src/renderer/components/ConfirmDialog.tsx",
-    "upward import: frontend/src/renderer/hooks/useSessionInterfaceSwitch.tsx -> frontend/src/renderer/components/SessionInterfaceSwitch.tsx",
-    "upward import: frontend/src/renderer/lib/command-palette-icons.ts -> frontend/src/renderer/components/icons.tsx"
+    "upward import: frontend/src/renderer/hooks/useSessionInterfaceSwitch.tsx -> frontend/src/renderer/components/ConfirmDialog.tsx"
    ],
    "body": [
     "layers, lowest first: frontend/src/renderer/lib ◀ frontend/src/renderer/types ◀ frontend/src/renderer/hooks ◀ frontend/src/renderer/components/ui ◀ frontend/src/renderer/stores ◀ frontend/src/renderer/lib/cloud-cp ◀ frontend/src/renderer/components/share ◀ frontend/src/renderer/components/teams ◀ frontend/src/renderer/components/settings ◀ frontend/src/renderer/components/diffs ◀ frontend/src/renderer/components/chat ◀ frontend/src/renderer/components"
@@ -353,17 +354,17 @@
    "at": "packages/mobile/lib/session/TerminalSessionScreen.tsx",
    "notes": [
     "upward import: packages/mobile/lib/session/TerminalSessionScreen.tsx -> packages/mobile/lib/files/navigation.ts",
-    "upward import: packages/mobile/lib/cloud/NewProjectForm.android.tsx -> packages/mobile/lib/localProject/PlacementPicker.tsx",
     "upward import: packages/mobile/lib/cloud/NewProjectForm.tsx -> packages/mobile/lib/localProject/PlacementPicker.tsx",
+    "upward import: packages/mobile/lib/cloud/NewProjectForm.android.tsx -> packages/mobile/lib/localProject/PlacementPicker.tsx",
     "upward import: packages/mobile/lib/files/cloudBackend.ts -> packages/mobile/lib/cloud/errors.ts",
     "upward import: packages/mobile/lib/files/useFilesBackend.ts -> packages/mobile/lib/cloud/CloudProvider.tsx",
     "upward import: packages/mobile/lib/files/useFilesBackend.ts -> packages/mobile/lib/cloud/mapping.ts",
-    "upward import: packages/mobile/lib/session/interfaceTransitionBackend.ts -> packages/mobile/lib/chat/api.ts",
     "upward import: packages/mobile/lib/session/Composer.tsx -> packages/mobile/lib/chat/composer-glass.tsx",
     "upward import: packages/mobile/lib/session/Composer.tsx -> packages/mobile/lib/chat/composerStyles.ts",
+    "upward import: packages/mobile/lib/session/interfaceTransitionBackend.ts -> packages/mobile/lib/chat/api.ts",
     "upward import: packages/mobile/lib/session/TerminalSessionScreen.tsx -> packages/mobile/lib/chat/api.ts",
-    "upward import: packages/mobile/lib/chat/AutomationMessage.tsx -> packages/mobile/lib/files/navigation.ts",
-    "upward import: packages/mobile/lib/chat/ChatComposer.tsx -> packages/mobile/lib/files/model.ts"
+    "upward import: packages/mobile/lib/chat/ChatMarkdown.tsx -> packages/mobile/lib/files/navigation.ts",
+    "upward import: packages/mobile/lib/chat/AutomationMessage.tsx -> packages/mobile/lib/files/navigation.ts"
    ],
    "body": [
     "layers, lowest first: packages/mobile/lib/session ◀ packages/mobile/lib/chat ◀ packages/mobile/lib/files ◀ packages/mobile/lib/cloud ◀ packages/mobile/lib/localProject"
@@ -1400,7 +1401,7 @@
   {
    "rule": "wide-directory",
    "key": "frontend/src/renderer/components",
-   "title": "`frontend/src/renderer/components/` is wide: it holds 225 files and directories, more than 40",
+   "title": "`frontend/src/renderer/components/` is wide: it holds 224 files and directories, more than 40",
    "at": "frontend/src/renderer/components/AOMascot.tsx",
    "notes": [],
    "body": [],
@@ -1454,7 +1455,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/mobile/lib",
-   "title": "`packages/mobile/lib/` is wide: it holds 377 files and directories, more than 40",
+   "title": "`packages/mobile/lib/` is wide: it holds 376 files and directories, more than 40",
    "at": "packages/mobile/lib/AccountAvatar.tsx",
    "notes": [],
    "body": [],

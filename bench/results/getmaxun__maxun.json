@@ -5,10 +5,11 @@
  "created": "2023-10-23",
  "pushed": "2026-11-26",
  "desc": "Turn any website into a structured API. Extract, automate, search and monitor the web.",
- "measuredAt": "2026-11-28T12:47:36.351Z",
+ "measuredAt": "2026-11-29T13:09:11.961Z",
  "commit": "887c519d03dbdb068af735029bcb05ab7517e10f",
- "seconds": 2.2,
- "files": 207,
+ "seconds": 2.1,
+ "files": 208,
+ "unresolved": 0,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -121,6 +122,21 @@
   },
   {
    "rule": "import-cycle",
+   "key": "server/src/browser-management/controller.ts <-> server/src/routes/index.ts <-> server/src/routes/storage.ts <-> server/src/routes/workflow.ts <-> server/src/schedule-worker.ts <-> server/src/server.ts <-> server/src/task-runner.ts <-> server/src/workflow-management/scheduler/index.ts",
+   "title": "8 files import each other",
+   "at": "server/src/routes/storage.ts",
+   "notes": [
+    "server/src/routes/storage.ts imports server/src/server.ts",
+    "server/src/server.ts imports server/src/routes/storage.ts"
+   ],
+   "body": [
+    "in the cycle: server/src/browser-management/controller.ts, server/src/routes/index.ts, server/src/routes/storage.ts, server/src/routes/workflow.ts, server/src/schedule-worker.ts, server/src/server.ts, server/src/task-runner.ts, and 1 more"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
    "key": "src/components/run/ColapsibleRow.tsx <-> src/components/run/RunsTable.tsx",
    "title": "2 files import each other",
    "at": "src/components/run/ColapsibleRow.tsx",
@@ -206,7 +222,7 @@
   {
    "rule": "long-file",
    "key": "src/helpers/clientSelectorGenerator.ts",
-   "title": "`src/helpers/clientSelectorGenerator.ts` is long: it has 3649 lines, more than 1500",
+   "title": "`src/helpers/clientSelectorGenerator.ts` is long: it has 3626 lines, more than 1500",
    "at": "src/helpers/clientSelectorGenerator.ts:1",
    "notes": [],
    "body": [],
@@ -252,21 +268,6 @@
    ],
    "body": [
     "layers, lowest first: server/src/workflow-management/classes ◀ server/src/utils/document ◀ server/src/routes"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "shallow-module",
-   "key": "server/src/browser-management/controller.ts",
-   "title": "`server/src/browser-management/controller.ts` has 3 functions that only pass their arguments on",
-   "at": "server/src/browser-management/controller.ts:241",
-   "notes": [
-    "server/src/browser-management/controller.ts:241: getActiveBrowserId ━▶ browserPool.getActiveBrowserId (server/src/browser-management/classes/BrowserPool.ts)",
-    "server/src/browser-management/controller.ts:252: getActiveBrowserIdByState ━▶ browserPool.getActiveBrowserId (server/src/browser-management/classes/BrowserPool.ts)",
-    "server/src/browser-management/controller.ts:265: canCreateBrowserInState ━▶ browserPool.hasAvailableBrowserSlots (server/src/browser-management/classes/BrowserPool.ts)"
-   ],
-   "body": [
-    "each one adds a name to learn and hides nothing"
    ],
    "status": "new"
   },

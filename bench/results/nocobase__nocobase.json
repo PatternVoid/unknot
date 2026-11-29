@@ -5,11 +5,36 @@
  "created": "2020-10-24",
  "pushed": "2026-11-26",
  "desc": "NocoBase is the open-source platform for building, running, and evolving business systems with AI. Agents write the code and do the work, No",
- "measuredAt": "2026-11-28T12:45:07.058Z",
+ "measuredAt": "2026-11-29T13:06:11.983Z",
  "commit": "1f0b4856b258bbc172a67a3ec89294fb62dd064b",
- "seconds": 18.9,
- "files": 4879,
+ "seconds": 28.2,
+ "files": 4980,
+ "unresolved": 136,
  "findings": [
+  {
+   "rule": "duplicate-type",
+   "key": "packages/app/app-skills/skills/nocobase-app-development/assets/customer-contacts-example/client/pages/customer-contacts/model.ts#Contact <-> packages/app/app-skills/skills/nocobase-app-development/assets/customer-contacts-example/server/providers/customer-contacts-authorization.ts#Contact",
+   "title": "`Contact` is declared 2 times with the same 6 members",
+   "at": "packages/app/app-skills/skills/nocobase-app-development/assets/customer-contacts-example/client/pages/customer-contacts/model.ts:12",
+   "notes": [
+    "packages/app/app-skills/skills/nocobase-app-development/assets/customer-contacts-example/client/pages/customer-contacts/model.ts:12: a copy of Contact",
+    "packages/app/app-skills/skills/nocobase-app-development/assets/customer-contacts-example/server/providers/customer-contacts-authorization.ts:24: a copy of Contact"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "packages/app/app-skills/skills/nocobase-app-development/assets/customer-contacts-example/client/pages/customer-contacts/model.ts#Customer <-> packages/app/app-skills/skills/nocobase-app-development/assets/customer-contacts-example/server/providers/customer-contacts-authorization.ts#Customer",
+   "title": "`Customer` is declared 2 times with the same 5 members",
+   "at": "packages/app/app-skills/skills/nocobase-app-development/assets/customer-contacts-example/client/pages/customer-contacts/model.ts:5",
+   "notes": [
+    "packages/app/app-skills/skills/nocobase-app-development/assets/customer-contacts-example/client/pages/customer-contacts/model.ts:5: a copy of Customer",
+    "packages/app/app-skills/skills/nocobase-app-development/assets/customer-contacts-example/server/providers/customer-contacts-authorization.ts:17: a copy of Customer"
+   ],
+   "body": [],
+   "status": "new"
+  },
   {
    "rule": "duplicate-type",
    "key": "packages/plugins/app-plugin-agents/client/api/client.ts#Method <-> packages/plugins/app-plugin-agents/client/api/runners.ts#Method",
@@ -118,6 +143,21 @@
    "body": [
     "ImapCommandMetrics.instrumented ◀━ packages/plugins/app-plugin-mail/server/adapters/imap-smtp"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/app/agent-runner/src/core/artifacts.ts <-> packages/app/agent-runner/src/core/checkout.ts <-> packages/app/agent-runner/src/core/run-temp.ts <-> packages/app/agent-runner/src/core/run-worktrees.ts <-> packages/app/agent-runner/src/core/supervisor.ts <-> packages/app/agent-runner/src/core/workspace-use.ts <-> packages/app/agent-runner/src/core/workspaces.ts",
+   "title": "7 files import each other",
+   "at": "packages/app/agent-runner/src/core/checkout.ts",
+   "notes": [
+    "packages/app/agent-runner/src/core/checkout.ts imports packages/app/agent-runner/src/core/run-worktrees.ts",
+    "packages/app/agent-runner/src/core/run-worktrees.ts imports packages/app/agent-runner/src/core/checkout.ts"
+   ],
+   "body": [
+    "in the cycle: packages/app/agent-runner/src/core/artifacts.ts, packages/app/agent-runner/src/core/checkout.ts, packages/app/agent-runner/src/core/run-temp.ts, packages/app/agent-runner/src/core/run-worktrees.ts, packages/app/agent-runner/src/core/supervisor.ts, packages/app/agent-runner/src/core/workspace-use.ts, packages/app/agent-runner/src/core/workspaces.ts"
+   ],
+   "part": "module-cycle",
    "status": "new"
   },
   {
@@ -676,37 +716,49 @@
   },
   {
    "rule": "module-cycle",
-   "key": "packages/templates/app-template-default/client/components <-> packages/templates/app-template-default/client/layouts <-> packages/templates/app-template-default/client/layouts/components <-> packages/templates/app-template-default/client/lib <-> packages/templates/app-template-default/client/pages/me <-> packages/templates/app-template-default/client/pages/settings <-> packages/templates/app-template-default/client/routing",
-   "title": "7 modules import each other; 6 imports go against the layers",
-   "at": "packages/templates/app-template-default/client/components/required-role-setup.tsx",
+   "key": "packages/templates/app-template-default/client/components <-> packages/templates/app-template-default/client/components/ui <-> packages/templates/app-template-default/client/hooks <-> packages/templates/app-template-default/client/layouts <-> packages/templates/app-template-default/client/layouts/components <-> packages/templates/app-template-default/client/lib <-> packages/templates/app-template-default/client/pages/me <-> packages/templates/app-template-default/client/pages/settings <-> packages/templates/app-template-default/client/routing <-> packages/templates/app-template-default/client/theme",
+   "title": "10 modules import each other; 17 imports go against the layers",
+   "at": "packages/templates/app-template-default/client/components/ui/sidebar.tsx",
    "notes": [
-    "upward import: packages/templates/app-template-default/client/components/required-role-setup.tsx -> packages/templates/app-template-default/client/lib/required-role-setup.ts",
-    "upward import: packages/templates/app-template-default/client/routing/app-router.tsx -> packages/templates/app-template-default/client/layouts/app-layout.tsx",
+    "upward import: packages/templates/app-template-default/client/components/ui/sidebar.tsx -> packages/templates/app-template-default/client/hooks/use-mobile.ts",
+    "upward import: packages/templates/app-template-default/client/lib/required-role-setup.ts -> packages/templates/app-template-default/client/components/setup-readiness-state.ts",
+    "upward import: packages/templates/app-template-default/client/routing/route-leave-boundary.tsx -> packages/templates/app-template-default/client/pages/settings/shared.tsx",
     "upward import: packages/templates/app-template-default/client/routing/personal-settings-dialog.tsx -> packages/templates/app-template-default/client/pages/me/personal-settings-home.tsx",
     "upward import: packages/templates/app-template-default/client/routing/personal-settings-dialog.tsx -> packages/templates/app-template-default/client/layouts/components/navigation-menu.tsx",
+    "upward import: packages/templates/app-template-default/client/routing/app-router.tsx -> packages/templates/app-template-default/client/layouts/app-layout.tsx",
     "upward import: packages/templates/app-template-default/client/routing/route-leave-boundary.tsx -> packages/templates/app-template-default/client/components/route-overlay.tsx",
-    "upward import: packages/templates/app-template-default/client/routing/route-leave-boundary.tsx -> packages/templates/app-template-default/client/pages/settings/shared.tsx"
+    "upward import: packages/templates/app-template-default/client/routing/client-route.tsx -> packages/templates/app-template-default/client/components/loading.tsx",
+    "upward import: packages/templates/app-template-default/client/routing/client-route.tsx -> packages/templates/app-template-default/client/components/route-child-page.tsx",
+    "upward import: packages/templates/app-template-default/client/routing/client-route.tsx -> packages/templates/app-template-default/client/components/route-overlay.tsx",
+    "upward import: packages/templates/app-template-default/client/routing/session-preparation.tsx -> packages/templates/app-template-default/client/components/loading.tsx",
+    "upward import: packages/templates/app-template-default/client/routing/route-navigation.ts -> packages/templates/app-template-default/client/lib/constants.ts"
    ],
    "body": [
-    "layers, lowest first: packages/templates/app-template-default/client/routing ◀ packages/templates/app-template-default/client/layouts ◀ packages/templates/app-template-default/client/layouts/components ◀ packages/templates/app-template-default/client/pages/me ◀ packages/templates/app-template-default/client/pages/settings ◀ packages/templates/app-template-default/client/components ◀ packages/templates/app-template-default/client/lib"
+    "layers, lowest first: packages/templates/app-template-default/client/components/ui ◀ packages/templates/app-template-default/client/theme ◀ packages/templates/app-template-default/client/routing ◀ packages/templates/app-template-default/client/hooks ◀ packages/templates/app-template-default/client/lib ◀ packages/templates/app-template-default/client/components ◀ packages/templates/app-template-default/client/pages/settings ◀ packages/templates/app-template-default/client/layouts/components ◀ packages/templates/app-template-default/client/pages/me ◀ packages/templates/app-template-default/client/layouts"
    ],
    "status": "new"
   },
   {
    "rule": "module-cycle",
-   "key": "packages/templates/app-template-examples/client/components <-> packages/templates/app-template-examples/client/layouts <-> packages/templates/app-template-examples/client/layouts/components <-> packages/templates/app-template-examples/client/lib <-> packages/templates/app-template-examples/client/pages/me <-> packages/templates/app-template-examples/client/pages/settings <-> packages/templates/app-template-examples/client/routing",
-   "title": "7 modules import each other; 6 imports go against the layers",
-   "at": "packages/templates/app-template-examples/client/components/required-role-setup.tsx",
+   "key": "packages/templates/app-template-examples/client/components <-> packages/templates/app-template-examples/client/components/ui <-> packages/templates/app-template-examples/client/hooks <-> packages/templates/app-template-examples/client/layouts <-> packages/templates/app-template-examples/client/layouts/components <-> packages/templates/app-template-examples/client/lib <-> packages/templates/app-template-examples/client/pages/me <-> packages/templates/app-template-examples/client/pages/settings <-> packages/templates/app-template-examples/client/routing <-> packages/templates/app-template-examples/client/theme",
+   "title": "10 modules import each other; 17 imports go against the layers",
+   "at": "packages/templates/app-template-examples/client/components/ui/sidebar.tsx",
    "notes": [
-    "upward import: packages/templates/app-template-examples/client/components/required-role-setup.tsx -> packages/templates/app-template-examples/client/lib/required-role-setup.ts",
-    "upward import: packages/templates/app-template-examples/client/routing/app-router.tsx -> packages/templates/app-template-examples/client/layouts/app-layout.tsx",
+    "upward import: packages/templates/app-template-examples/client/components/ui/sidebar.tsx -> packages/templates/app-template-examples/client/hooks/use-mobile.ts",
+    "upward import: packages/templates/app-template-examples/client/lib/required-role-setup.ts -> packages/templates/app-template-examples/client/components/setup-readiness-state.ts",
+    "upward import: packages/templates/app-template-examples/client/routing/route-leave-boundary.tsx -> packages/templates/app-template-examples/client/pages/settings/shared.tsx",
     "upward import: packages/templates/app-template-examples/client/routing/personal-settings-dialog.tsx -> packages/templates/app-template-examples/client/pages/me/personal-settings-home.tsx",
     "upward import: packages/templates/app-template-examples/client/routing/personal-settings-dialog.tsx -> packages/templates/app-template-examples/client/layouts/components/navigation-menu.tsx",
+    "upward import: packages/templates/app-template-examples/client/routing/app-router.tsx -> packages/templates/app-template-examples/client/layouts/app-layout.tsx",
     "upward import: packages/templates/app-template-examples/client/routing/route-leave-boundary.tsx -> packages/templates/app-template-examples/client/components/route-overlay.tsx",
-    "upward import: packages/templates/app-template-examples/client/routing/route-leave-boundary.tsx -> packages/templates/app-template-examples/client/pages/settings/shared.tsx"
+    "upward import: packages/templates/app-template-examples/client/routing/client-route.tsx -> packages/templates/app-template-examples/client/components/loading.tsx",
+    "upward import: packages/templates/app-template-examples/client/routing/client-route.tsx -> packages/templates/app-template-examples/client/components/route-child-page.tsx",
+    "upward import: packages/templates/app-template-examples/client/routing/client-route.tsx -> packages/templates/app-template-examples/client/components/route-overlay.tsx",
+    "upward import: packages/templates/app-template-examples/client/routing/session-preparation.tsx -> packages/templates/app-template-examples/client/components/loading.tsx",
+    "upward import: packages/templates/app-template-examples/client/routing/route-navigation.ts -> packages/templates/app-template-examples/client/lib/constants.ts"
    ],
    "body": [
-    "layers, lowest first: packages/templates/app-template-examples/client/routing ◀ packages/templates/app-template-examples/client/layouts ◀ packages/templates/app-template-examples/client/layouts/components ◀ packages/templates/app-template-examples/client/pages/me ◀ packages/templates/app-template-examples/client/pages/settings ◀ packages/templates/app-template-examples/client/components ◀ packages/templates/app-template-examples/client/lib"
+    "layers, lowest first: packages/templates/app-template-examples/client/components/ui ◀ packages/templates/app-template-examples/client/theme ◀ packages/templates/app-template-examples/client/routing ◀ packages/templates/app-template-examples/client/hooks ◀ packages/templates/app-template-examples/client/lib ◀ packages/templates/app-template-examples/client/components ◀ packages/templates/app-template-examples/client/pages/settings ◀ packages/templates/app-template-examples/client/layouts/components ◀ packages/templates/app-template-examples/client/pages/me ◀ packages/templates/app-template-examples/client/layouts"
    ],
    "status": "new"
   },
@@ -750,6 +802,51 @@
    ],
    "body": [
     "KnowledgeIndexingSettings ━▶ OpenedDialog ━▶ SettingsEditor ━▶ IndexingSettingsFrame"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/plugins/app-plugin-knowledge/client/extensions/file-preview/file-preview.tsx#FilePreview.onDownload",
+   "title": "`onDownload` passes through 3 components that never use it",
+   "at": "packages/plugins/app-plugin-knowledge/client/extensions/file-preview/file-preview.tsx:97",
+   "notes": [
+    "packages/plugins/app-plugin-knowledge/client/extensions/file-preview/file-preview.tsx:97: FilePreview only hands `onDownload` down",
+    "packages/plugins/app-plugin-knowledge/client/extensions/file-preview/components/previewers/file-preview-content.tsx:47: FilePreviewContent only hands `onDownload` down",
+    "packages/plugins/app-plugin-knowledge/client/extensions/file-preview/components/previewers/office-open-xml-preview.tsx:89: OfficeOpenXmlPreview only hands `onDownload` down"
+   ],
+   "body": [
+    "FilePreview ━▶ FilePreviewContent ━▶ OfficeOpenXmlPreview ━▶ OfficeOpenXmlDownloadFallback"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/templates/app-template-default/client/extensions/nocobase-file-component-ui/components/file-preview-dialog.tsx#PreviewBody.onDownload",
+   "title": "`onDownload` passes through 3 components that never use it",
+   "at": "packages/templates/app-template-default/client/extensions/nocobase-file-component-ui/components/file-preview-dialog.tsx:277",
+   "notes": [
+    "packages/templates/app-template-default/client/extensions/nocobase-file-component-ui/components/file-preview-dialog.tsx:277: PreviewBody only hands `onDownload` down",
+    "packages/templates/app-template-default/client/extensions/nocobase-file-component-ui/components/previewers/file-preview-content.tsx:46: FilePreviewContent only hands `onDownload` down",
+    "packages/templates/app-template-default/client/extensions/nocobase-file-component-ui/components/previewers/office-open-xml-preview.tsx:106: OfficeOpenXmlPreview only hands `onDownload` down"
+   ],
+   "body": [
+    "PreviewBody ━▶ FilePreviewContent ━▶ OfficeOpenXmlPreview ━▶ OfficeOpenXmlDownloadFallback"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "ui-library/registry/file/file-component-ui/components/file-preview-dialog.tsx#PreviewBody.onDownload",
+   "title": "`onDownload` passes through 3 components that never use it",
+   "at": "ui-library/registry/file/file-component-ui/components/file-preview-dialog.tsx:277",
+   "notes": [
+    "ui-library/registry/file/file-component-ui/components/file-preview-dialog.tsx:277: PreviewBody only hands `onDownload` down",
+    "ui-library/registry/file/file-component-ui/components/previewers/file-preview-content.tsx:46: FilePreviewContent only hands `onDownload` down",
+    "ui-library/registry/file/file-component-ui/components/previewers/office-open-xml-preview.tsx:106: OfficeOpenXmlPreview only hands `onDownload` down"
+   ],
+   "body": [
+    "PreviewBody ━▶ FilePreviewContent ━▶ OfficeOpenXmlPreview ━▶ OfficeOpenXmlDownloadFallback"
    ],
    "status": "new"
   },
@@ -817,6 +914,15 @@
    "key": "packages/templates/app-template-examples/client/components",
    "title": "`packages/templates/app-template-examples/client/components/` is wide: it holds 42 files and directories, more than 40",
    "at": "packages/templates/app-template-examples/client/components/attachment-list.tsx",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "scripts",
+   "title": "`scripts/` is wide: it holds 46 files and directories, more than 40",
+   "at": "scripts/build-default-reference.mjs",
    "notes": [],
    "body": [],
    "status": "new"

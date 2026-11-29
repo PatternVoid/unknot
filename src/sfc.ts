@@ -1,11 +1,21 @@
+import fs from 'node:fs';
+
 const SFC = /\.(vue|svelte|astro)$/;
-const VIRTUAL = /\.(vue|svelte|astro)\.tsx?$/;
+const VIRTUAL = /\.(vue|svelte|astro)(\.sfc)?\.tsx?$/;
 const SCRIPT = /<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi;
 const FRONTMATTER = /^(\s*---[^\n]*\n)([\s\S]*?)\n---/;
 
 export const isSfc = (file: string) => SFC.test(file);
-export const isVirtual = (file: string) => VIRTUAL.test(file);
-export const realName = (file: string) => (VIRTUAL.test(file) ? file.replace(/\.tsx?$/, '') : file);
+const onDisk = new Map<string, boolean>();
+const exists = (file: string) => {
+  let hit = onDisk.get(file);
+  if (hit === undefined) onDisk.set(file, (hit = fs.existsSync(file)));
+  return hit;
+};
+
+export const isVirtual = (file: string) => VIRTUAL.test(file) && !exists(file);
+export const realName = (file: string) => (isVirtual(file) ? file.replace(/(\.sfc)?\.tsx?$/, '') : file);
+export const virtualName = (real: string, tsx: boolean) => `${real}${['.ts', '.tsx', '.js', '.jsx'].some((end) => exists(real + end)) ? '.sfc' : ''}${tsx ? '.tsx' : '.ts'}`;
 
 const blank = (text: string) => text.replace(/[^\n]/g, ' ');
 

@@ -1,5 +1,5 @@
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -62,6 +62,7 @@ async function measure(entry) {
   } else {
     const head = await run('git', ['-C', dir, 'rev-parse', 'HEAD'], { cwd: workDir, timeoutMs: 30_000 });
     record.commit = head.stdout.trim();
+    for (const own of ['.unknot.json', '.unknot.allow']) if (existsSync(join(dir, own))) renameSync(join(dir, own), join(dir, `${own}.set-aside`));
     const started = Date.now();
     const scan = await run(process.execPath, ['--max-old-space-size=24576', cli, dir, '--all', '--format', 'json'], { cwd: here, timeoutMs: 30 * 60_000 });
     record.seconds = Math.round((Date.now() - started) / 100) / 10;
@@ -71,7 +72,8 @@ async function measure(entry) {
       try {
         const parsed = JSON.parse(scan.stdout);
         record.files = parsed.files;
-        record.findings = parsed.findings.map((f) => ({ ...f, file: typeof f.file === 'string' ? f.file.replace(`${dir}/`, '') : f.file }));
+        record.unresolved = parsed.unresolved ?? 0;
+        record.findings = parsed.findings;
       } catch (e) {
         record.error = `bad json: ${String(e).slice(0, 200)}`;
       }

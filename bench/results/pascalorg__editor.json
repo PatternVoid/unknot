@@ -5,10 +5,11 @@
  "created": "2025-10-16",
  "pushed": "2026-11-26",
  "desc": "Open-source 3D architecture software for AECO, scan-to-BIM. Agent-friendly, browser-first, MCP, CLI.",
- "measuredAt": "2026-11-28T12:44:45.614Z",
+ "measuredAt": "2026-11-29T13:05:21.903Z",
  "commit": "48df8b301c47e7e6424fae72fa110e0fdfc64feb",
- "seconds": 12.3,
- "files": 3110,
+ "seconds": 20.1,
+ "files": 3135,
+ "unresolved": 0,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -218,6 +219,32 @@
   },
   {
    "rule": "import-cycle",
+   "key": "packages/core/src/lib/floor-foundation-datum.ts <-> packages/core/src/lib/room-floor-feasibility.ts",
+   "title": "2 files import each other",
+   "at": "packages/core/src/lib/floor-foundation-datum.ts",
+   "notes": [
+    "packages/core/src/lib/floor-foundation-datum.ts imports packages/core/src/lib/room-floor-feasibility.ts",
+    "packages/core/src/lib/room-floor-feasibility.ts imports packages/core/src/lib/floor-foundation-datum.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/src/lib/floor-opening-footprints.ts <-> packages/core/src/lib/opening-floor-datum.ts",
+   "title": "2 files import each other",
+   "at": "packages/core/src/lib/floor-opening-footprints.ts",
+   "notes": [
+    "packages/core/src/lib/floor-opening-footprints.ts imports packages/core/src/lib/opening-floor-datum.ts",
+    "packages/core/src/lib/opening-floor-datum.ts imports packages/core/src/lib/floor-opening-footprints.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
    "key": "packages/core/src/schema/nodes/roof-glazing.ts <-> packages/core/src/schema/nodes/roof-segment-shape.ts <-> packages/core/src/schema/nodes/roof-segment.ts",
    "title": "3 files import each other",
    "at": "packages/core/src/schema/nodes/roof-glazing.ts",
@@ -228,6 +255,19 @@
    "body": [
     "in the cycle: packages/core/src/schema/nodes/roof-glazing.ts, packages/core/src/schema/nodes/roof-segment-shape.ts, packages/core/src/schema/nodes/roof-segment.ts"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/src/services/level-height.ts <-> packages/core/src/services/storey.ts",
+   "title": "2 files import each other",
+   "at": "packages/core/src/services/level-height.ts",
+   "notes": [
+    "packages/core/src/services/level-height.ts imports packages/core/src/services/storey.ts",
+    "packages/core/src/services/storey.ts imports packages/core/src/services/level-height.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
    "status": "new"
   },
   {
@@ -268,6 +308,35 @@
     "packages/core/src/systems/wall/wall-frame.ts imports packages/core/src/systems/wall/wall-curve.ts"
    ],
    "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/editor/src/components/editor/duplicate-node.ts <-> packages/editor/src/components/editor/floating-action-menu.tsx <-> packages/editor/src/components/editor/room-controls.tsx",
+   "title": "3 files import each other",
+   "at": "packages/editor/src/components/editor/floating-action-menu.tsx",
+   "notes": [
+    "packages/editor/src/components/editor/floating-action-menu.tsx imports packages/editor/src/components/editor/room-controls.tsx",
+    "packages/editor/src/components/editor/room-controls.tsx imports packages/editor/src/components/editor/floating-action-menu.tsx"
+   ],
+   "body": [
+    "in the cycle: packages/editor/src/components/editor/duplicate-node.ts, packages/editor/src/components/editor/floating-action-menu.tsx, packages/editor/src/components/editor/room-controls.tsx"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/editor/src/components/editor/floorplan-panel.tsx <-> packages/editor/src/components/editor/index.tsx <-> packages/editor/src/index.tsx",
+   "title": "3 files import each other",
+   "at": "packages/editor/src/components/editor/floorplan-panel.tsx",
+   "notes": [
+    "packages/editor/src/components/editor/floorplan-panel.tsx imports packages/editor/src/index.tsx",
+    "packages/editor/src/index.tsx imports packages/editor/src/components/editor/index.tsx",
+    "packages/editor/src/components/editor/index.tsx imports packages/editor/src/components/editor/floorplan-panel.tsx"
+   ],
+   "body": [],
+   "part": "module-cycle",
    "status": "new"
   },
   {
@@ -575,7 +644,7 @@
   {
    "rule": "long-file",
    "key": "packages/viewer/src/systems/roof/roof-system.tsx",
-   "title": "`packages/viewer/src/systems/roof/roof-system.tsx` is long: it has 4204 lines, more than 1500",
+   "title": "`packages/viewer/src/systems/roof/roof-system.tsx` is long: it has 4203 lines, more than 1500",
    "at": "packages/viewer/src/systems/roof/roof-system.tsx:1",
    "notes": [],
    "body": [],
@@ -584,7 +653,7 @@
   {
    "rule": "long-file",
    "key": "packages/viewer/src/systems/wall/wall-system.tsx",
-   "title": "`packages/viewer/src/systems/wall/wall-system.tsx` is long: it has 1872 lines, more than 1500",
+   "title": "`packages/viewer/src/systems/wall/wall-system.tsx` is long: it has 1871 lines, more than 1500",
    "at": "packages/viewer/src/systems/wall/wall-system.tsx:1",
    "notes": [],
    "body": [],
@@ -606,6 +675,19 @@
    "at": "packages/viewer/src/ui/components/rooms/room-labels.tsx:1",
    "notes": [],
    "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "i18n <-> scripts",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "i18n/pseudo-surfaces.ts",
+   "notes": [
+    "upward import: i18n/pseudo-surfaces.ts -> scripts/i18n.ts"
+   ],
+   "body": [
+    "layers, lowest first: i18n ◀ scripts"
+   ],
    "status": "new"
   },
   {
@@ -683,18 +765,16 @@
   {
    "rule": "module-cycle",
    "key": "packages/viewer/src/components/renderers <-> packages/viewer/src/components/viewer <-> packages/viewer/src/hooks <-> packages/viewer/src/lib <-> packages/viewer/src/lib/daylight <-> packages/viewer/src/store <-> packages/viewer/src/systems/construction-reveal <-> packages/viewer/src/systems/geometry <-> packages/viewer/src/systems/interactive <-> packages/viewer/src/systems/item-light <-> packages/viewer/src/systems/level <-> packages/viewer/src/systems/perf-action-settle <-> packages/viewer/src/systems/roof <-> packages/viewer/src/systems/wall <-> packages/viewer/src/systems/window",
-   "title": "15 modules import each other; 9 imports go against the layers",
+   "title": "15 modules import each other; 7 imports go against the layers",
    "at": "packages/viewer/src/components/viewer/glb-interactive.tsx",
    "notes": [
     "upward import: packages/viewer/src/components/viewer/glb-interactive.tsx -> packages/viewer/src/systems/item-light/pooled-lights.tsx",
+    "upward import: packages/viewer/src/lib/node-top-surface-height.ts -> packages/viewer/src/store/use-viewer.ts",
+    "upward import: packages/viewer/src/lib/snapshot-pipeline.ts -> packages/viewer/src/components/viewer/post-processing.tsx",
     "upward import: packages/viewer/src/systems/interactive/interactive-system.tsx -> packages/viewer/src/components/viewer/selection-callout.tsx",
     "upward import: packages/viewer/src/systems/wall/wall-system.tsx -> packages/viewer/src/systems/window/corner-frame.ts",
     "upward import: packages/viewer/src/components/renderers/scene-renderer.tsx -> packages/viewer/src/components/viewer/family-visibility.tsx",
-    "upward import: packages/viewer/src/components/renderers/scene-renderer.tsx -> packages/viewer/src/components/viewer/section-group.tsx",
-    "upward import: packages/viewer/src/lib/node-top-surface-height.ts -> packages/viewer/src/store/use-viewer.ts",
-    "upward import: packages/viewer/src/lib/pointer-events.ts -> packages/viewer/src/store/use-viewer.ts",
-    "upward import: packages/viewer/src/lib/pointer-events.ts -> packages/viewer/src/components/viewer/section-group.tsx",
-    "upward import: packages/viewer/src/lib/snapshot-pipeline.ts -> packages/viewer/src/components/viewer/post-processing.tsx"
+    "upward import: packages/viewer/src/components/renderers/scene-renderer.tsx -> packages/viewer/src/components/viewer/section-group.tsx"
    ],
    "body": [
     "layers, lowest first: packages/viewer/src/lib ◀ packages/viewer/src/store ◀ packages/viewer/src/hooks ◀ packages/viewer/src/systems/geometry ◀ packages/viewer/src/systems/level ◀ packages/viewer/src/lib/daylight ◀ packages/viewer/src/systems/interactive ◀ packages/viewer/src/systems/wall ◀ packages/viewer/src/systems/construction-reveal ◀ packages/viewer/src/systems/perf-action-settle ◀ packages/viewer/src/systems/roof ◀ packages/viewer/src/systems/window ◀ packages/viewer/src/components/renderers ◀ packages/viewer/src/components/viewer ◀ packages/viewer/src/systems/item-light"
@@ -711,6 +791,22 @@
    ],
    "body": [
     "layers, lowest first: packages/viewer/src/ui/components ◀ packages/viewer/src/ui/floorplan"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/editor/src/components/editor/index.tsx#EditorContent.disablePostFx",
+   "title": "`disablePostFx` passes through 4 components that never use it",
+   "at": "packages/editor/src/components/editor/index.tsx:1959",
+   "notes": [
+    "packages/editor/src/components/editor/index.tsx:1959: EditorContent only hands `disablePostFx` down",
+    "packages/editor/src/components/editor/index.tsx:1417: ViewerCanvas only hands `disablePostFx` down",
+    "packages/viewer/src/components/viewer/index.tsx:798: Viewer only hands `disablePostFx` down",
+    "packages/viewer/src/components/viewer/index.tsx:886: ViewerScene only hands `disablePostFx` down"
+   ],
+   "body": [
+    "EditorContent ━▶ ViewerCanvas ━▶ Viewer ━▶ ViewerScene ━▶ PostProcessingPasses"
    ],
    "status": "new"
   },
@@ -761,6 +857,21 @@
   },
   {
    "rule": "prop-drilling",
+   "key": "packages/editor/src/components/editor/index.tsx#EditorContent.projectName",
+   "title": "`projectName` passes through 3 components that never use it",
+   "at": "packages/editor/src/components/editor/index.tsx:2075",
+   "notes": [
+    "packages/editor/src/components/editor/index.tsx:2075: EditorContent only hands `projectName` down",
+    "packages/editor/src/components/editor/index.tsx:1546: PreviewStage only hands `projectName` down",
+    "packages/editor/src/components/viewer-overlay.tsx:33: ViewerOverlay only hands `projectName` down"
+   ],
+   "body": [
+    "EditorContent ━▶ PreviewStage ━▶ ViewerOverlay ━▶ ViewerSceneHeader"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
    "key": "packages/editor/src/components/editor/index.tsx#EditorContent.sideMenuFooter",
    "title": "`sideMenuFooter` passes through 3 components that never use it",
    "at": "packages/editor/src/components/editor/index.tsx:2132",
@@ -771,6 +882,21 @@
    ],
    "body": [
     "EditorContent ━▶ EditorLayoutV2 ━▶ MenuColumn ━▶ SideMenu"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/editor/src/components/editor/index.tsx#ViewerCanvas.sceneReadyKey",
+   "title": "`sceneReadyKey` passes through 3 components that never use it",
+   "at": "packages/editor/src/components/editor/index.tsx:1427",
+   "notes": [
+    "packages/editor/src/components/editor/index.tsx:1427: ViewerCanvas only hands `sceneReadyKey` down",
+    "packages/viewer/src/components/viewer/index.tsx:780: Viewer only hands `sceneReadyKey` down",
+    "packages/viewer/src/components/viewer/index.tsx:879: ViewerScene only hands `sceneReadyKey` down"
+   ],
+   "body": [
+    "ViewerCanvas ━▶ Viewer ━▶ ViewerScene ━▶ SceneReadyTracker"
    ],
    "status": "new"
   },
@@ -849,22 +975,6 @@
    ],
    "body": [
     "CapturePointCloudLayer ━▶ PlyPointCloud ━▶ PointCloudDataLayer ━▶ PointDiscCloud"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "shallow-module",
-   "key": "packages/editor/src/lib/point-ask/host-api.ts",
-   "title": "`packages/editor/src/lib/point-ask/host-api.ts` has 4 functions that only pass their arguments on",
-   "at": "packages/editor/src/lib/point-ask/host-api.ts:7",
-   "notes": [
-    "packages/editor/src/lib/point-ask/host-api.ts:7: sendPointAskBubble ━▶ sendBubble (packages/editor/src/lib/point-ask/session.ts)",
-    "packages/editor/src/lib/point-ask/host-api.ts:15: closePointAskBubble ━▶ closeBubble (packages/editor/src/lib/point-ask/session.ts)",
-    "packages/editor/src/lib/point-ask/host-api.ts:20: lookAtPointAsk ━▶ lookAtAsk (packages/editor/src/lib/point-ask/session.ts)",
-    "packages/editor/src/lib/point-ask/host-api.ts:48: retryPointAsk ━▶ retryAsk (packages/editor/src/lib/point-ask/session.ts)"
-   ],
-   "body": [
-    "each one adds a name to learn and hides nothing"
    ],
    "status": "new"
   },
@@ -1042,7 +1152,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/viewer/src/lib",
-   "title": "`packages/viewer/src/lib/` is wide: it holds 81 files and directories, more than 40",
+   "title": "`packages/viewer/src/lib/` is wide: it holds 80 files and directories, more than 40",
    "at": "packages/viewer/src/lib/asset-url.ts",
    "notes": [],
    "body": [],

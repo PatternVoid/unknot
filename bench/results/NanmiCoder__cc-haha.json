@@ -5,10 +5,11 @@
  "created": "2026-03-31",
  "pushed": "2026-11-26",
  "desc": "本地优先的跨平台 Claude Code / AI Agent 桌面工作台：多 Agent 协作、Git Worktree、代码 Diff、技能市场、多模型、Computer Use、桌面宠物；支持微信、飞书、钉钉及 H5 等远程访问。 | Local-first Claude ",
- "measuredAt": "2026-11-28T12:48:50.306Z",
+ "measuredAt": "2026-11-29T13:11:03.992Z",
  "commit": "caf7d65188b3723af016a3948edee8526d1b96e5",
- "seconds": 15,
+ "seconds": 17,
  "files": 3799,
+ "unresolved": 0,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -294,6 +295,22 @@
    "body": [
     "in the cycle: desktop/src/stores/chatStore.ts, desktop/src/stores/providerStore.ts, desktop/src/stores/teamStore.ts"
    ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/commands.ts <-> src/context.ts <-> src/query.ts <-> src/services/compact/autoCompact.ts <-> src/services/compact/postCompactCleanup.ts <-> src/services/compact/promptTooLongRecovery.ts <-> src/services/tools/StreamingToolExecutor.ts <-> src/services/tools/toolExecution.ts <-> src/services/tools/toolOrchestration.ts <-> src/tools.ts <-> src/tools/AgentTool/AgentTool.tsx <-> src/tools/AgentTool/UI.tsx <-> src/tools/AgentTool/runAgent.ts <-> src/tools/SkillTool/SkillTool.ts <-> src/tools/SkillTool/prompt.ts <-> src/utils/analyzeContext.ts <-> src/utils/api.ts <-> src/utils/attachments.ts <-> src/utils/claudemd.ts <-> src/utils/gracefulShutdown.ts <-> src/utils/hooks.ts <-> src/utils/hooks/execAgentHook.ts <-> src/utils/hooks/execPromptHook.ts <-> src/utils/hooks/hookHelpers.ts <-> src/utils/markdownConfigLoader.ts <-> src/utils/messageQueueManager.ts <-> src/utils/messages.ts <-> src/utils/pdf.ts <-> src/utils/permissions/PermissionUpdate.ts <-> src/utils/permissions/classifierDecision.ts <-> src/utils/permissions/filesystem.ts <-> src/utils/permissions/permissionSetup.ts <-> src/utils/permissions/permissions.ts <-> src/utils/permissions/yoloClassifier.ts <-> src/utils/plugins/cacheUtils.ts <-> src/utils/plugins/installedPluginsManager.ts <-> src/utils/plugins/loadPluginAgents.ts <-> src/utils/plugins/loadPluginCommands.ts <-> src/utils/plugins/loadPluginHooks.ts <-> src/utils/plugins/loadPluginOutputStyles.ts <-> src/utils/plugins/marketplaceHelpers.ts <-> src/utils/plugins/marketplaceManager.ts <-> src/utils/plugins/pluginInstallationHelpers.ts <-> src/utils/plugins/pluginLoader.ts <-> src/utils/promptShellExecution.ts <-> src/utils/sessionStorage.ts <-> src/utils/task/framework.ts <-> src/utils/tokens.ts <-> src/utils/toolResultStorage.ts <-> src/utils/toolSearch.ts",
+   "title": "50 files import each other",
+   "at": "src/tools.ts",
+   "notes": [
+    "src/tools.ts imports src/tools/AgentTool/AgentTool.tsx",
+    "src/tools/AgentTool/AgentTool.tsx imports src/tools.ts"
+   ],
+   "body": [
+    "in the cycle: src/commands.ts, src/context.ts, src/query.ts, src/services/compact/autoCompact.ts, src/services/compact/postCompactCleanup.ts, src/services/compact/promptTooLongRecovery.ts, src/services/tools/StreamingToolExecutor.ts, and 43 more"
+   ],
+   "part": "module-cycle",
    "status": "new"
   },
   {
@@ -320,6 +337,19 @@
    "body": [
     "in the cycle: src/dialogLaunchers.tsx, src/interactiveHelpers.tsx, src/main.tsx"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/memdir/memdir.ts <-> src/memdir/teamMemPrompts.ts",
+   "title": "2 files import each other",
+   "at": "src/memdir/memdir.ts",
+   "notes": [
+    "src/memdir/memdir.ts imports src/memdir/teamMemPrompts.ts",
+    "src/memdir/teamMemPrompts.ts imports src/memdir/memdir.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
    "status": "new"
   },
   {
@@ -355,6 +385,94 @@
   },
   {
    "rule": "import-cycle",
+   "key": "src/services/analytics/firstPartyEventLogger.ts <-> src/services/analytics/growthbook.ts <-> src/services/analytics/sinkKillswitch.ts",
+   "title": "3 files import each other",
+   "at": "src/services/analytics/firstPartyEventLogger.ts",
+   "notes": [
+    "src/services/analytics/firstPartyEventLogger.ts imports src/services/analytics/growthbook.ts",
+    "src/services/analytics/growthbook.ts imports src/services/analytics/firstPartyEventLogger.ts"
+   ],
+   "body": [
+    "in the cycle: src/services/analytics/firstPartyEventLogger.ts, src/services/analytics/growthbook.ts, src/services/analytics/sinkKillswitch.ts"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/services/api/claude.ts <-> src/services/api/errors.ts <-> src/services/api/logging.ts <-> src/services/api/streamResponseBoundary.ts <-> src/services/api/streamRetry.ts <-> src/services/api/withRetry.ts <-> src/services/claudeAiLimits.ts",
+   "title": "7 files import each other",
+   "at": "src/services/api/claude.ts",
+   "notes": [
+    "src/services/api/claude.ts imports src/services/claudeAiLimits.ts",
+    "src/services/claudeAiLimits.ts imports src/services/api/claude.ts"
+   ],
+   "body": [
+    "in the cycle: src/services/api/claude.ts, src/services/api/errors.ts, src/services/api/logging.ts, src/services/api/streamResponseBoundary.ts, src/services/api/streamRetry.ts, src/services/api/withRetry.ts, src/services/claudeAiLimits.ts"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/services/mcp/auth.ts <-> src/services/mcp/claudeai.ts <-> src/services/mcp/client.ts <-> src/services/mcp/config.ts <-> src/services/mcp/utils.ts",
+   "title": "5 files import each other",
+   "at": "src/services/mcp/claudeai.ts",
+   "notes": [
+    "src/services/mcp/claudeai.ts imports src/services/mcp/client.ts",
+    "src/services/mcp/client.ts imports src/services/mcp/claudeai.ts"
+   ],
+   "body": [
+    "in the cycle: src/services/mcp/auth.ts, src/services/mcp/claudeai.ts, src/services/mcp/client.ts, src/services/mcp/config.ts, src/services/mcp/utils.ts"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/services/PromptSuggestion/promptSuggestion.ts <-> src/services/PromptSuggestion/speculation.ts",
+   "title": "2 files import each other",
+   "at": "src/services/PromptSuggestion/promptSuggestion.ts",
+   "notes": [
+    "src/services/PromptSuggestion/promptSuggestion.ts imports src/services/PromptSuggestion/speculation.ts",
+    "src/services/PromptSuggestion/speculation.ts imports src/services/PromptSuggestion/promptSuggestion.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/tools/BashTool/BashTool.tsx <-> src/tools/BashTool/bashCommandHelpers.ts <-> src/tools/BashTool/bashPermissions.ts <-> src/tools/BashTool/pathValidation.ts <-> src/tools/BashTool/readOnlyValidation.ts <-> src/tools/BashTool/shouldUseSandbox.ts",
+   "title": "6 files import each other",
+   "at": "src/tools/BashTool/BashTool.tsx",
+   "notes": [
+    "src/tools/BashTool/BashTool.tsx imports src/tools/BashTool/bashPermissions.ts",
+    "src/tools/BashTool/bashPermissions.ts imports src/tools/BashTool/BashTool.tsx"
+   ],
+   "body": [
+    "in the cycle: src/tools/BashTool/BashTool.tsx, src/tools/BashTool/bashCommandHelpers.ts, src/tools/BashTool/bashPermissions.ts, src/tools/BashTool/pathValidation.ts, src/tools/BashTool/readOnlyValidation.ts, src/tools/BashTool/shouldUseSandbox.ts"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/utils/auth.ts <-> src/utils/betas.ts <-> src/utils/context.ts <-> src/utils/fastMode.ts <-> src/utils/model/bedrock.ts <-> src/utils/model/model.ts <-> src/utils/model/modelAllowlist.ts <-> src/utils/model/modelCapabilities.ts <-> src/utils/model/modelStrings.ts <-> src/utils/modelCost.ts",
+   "title": "10 files import each other",
+   "at": "src/utils/auth.ts",
+   "notes": [
+    "src/utils/auth.ts imports src/utils/betas.ts",
+    "src/utils/betas.ts imports src/utils/auth.ts"
+   ],
+   "body": [
+    "in the cycle: src/utils/auth.ts, src/utils/betas.ts, src/utils/context.ts, src/utils/fastMode.ts, src/utils/model/bedrock.ts, src/utils/model/model.ts, src/utils/model/modelAllowlist.ts, and 3 more"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
    "key": "src/utils/computerUse/cuHelperBridge.ts <-> src/utils/computerUse/cuHelperInstall.ts",
    "title": "2 files import each other",
    "at": "src/utils/computerUse/cuHelperBridge.ts",
@@ -381,6 +499,19 @@
   },
   {
    "rule": "import-cycle",
+   "key": "src/utils/file.ts <-> src/utils/fileReadCache.ts",
+   "title": "2 files import each other",
+   "at": "src/utils/file.ts",
+   "notes": [
+    "src/utils/file.ts imports src/utils/fileReadCache.ts",
+    "src/utils/fileReadCache.ts imports src/utils/file.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
    "key": "src/utils/git.ts <-> src/utils/git/gitFilesystem.ts",
    "title": "2 files import each other",
    "at": "src/utils/git.ts",
@@ -401,6 +532,46 @@
     "src/utils/hooks/sessionHooks.ts imports src/utils/hooks/hooksSettings.ts"
    ],
    "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/utils/nativeInstaller/download.ts <-> src/utils/nativeInstaller/installer.ts",
+   "title": "2 files import each other",
+   "at": "src/utils/nativeInstaller/download.ts",
+   "notes": [
+    "src/utils/nativeInstaller/download.ts imports src/utils/nativeInstaller/installer.ts",
+    "src/utils/nativeInstaller/installer.ts imports src/utils/nativeInstaller/download.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/utils/swarm/backends/PaneBackendExecutor.ts <-> src/utils/swarm/backends/registry.ts <-> src/utils/swarm/teammateLayoutManager.ts",
+   "title": "3 files import each other",
+   "at": "src/utils/swarm/backends/PaneBackendExecutor.ts",
+   "notes": [
+    "src/utils/swarm/backends/PaneBackendExecutor.ts imports src/utils/swarm/teammateLayoutManager.ts",
+    "src/utils/swarm/teammateLayoutManager.ts imports src/utils/swarm/backends/registry.ts",
+    "src/utils/swarm/backends/registry.ts imports src/utils/swarm/backends/PaneBackendExecutor.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/utils/workflows/discovery.ts <-> src/utils/workflows/pluginWorkflows.ts",
+   "title": "2 files import each other",
+   "at": "src/utils/workflows/discovery.ts",
+   "notes": [
+    "src/utils/workflows/discovery.ts imports src/utils/workflows/pluginWorkflows.ts",
+    "src/utils/workflows/pluginWorkflows.ts imports src/utils/workflows/discovery.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
    "status": "new"
   },
   {
@@ -586,7 +757,7 @@
   {
    "rule": "long-file",
    "key": "src/main.tsx",
-   "title": "`src/main.tsx` is long: it has 3618 lines, more than 1500",
+   "title": "`src/main.tsx` is long: it has 3616 lines, more than 1500",
    "at": "src/main.tsx:1",
    "notes": [],
    "body": [],
@@ -879,25 +1050,25 @@
   },
   {
    "rule": "module-cycle",
-   "key": "desktop/electron/ipc <-> desktop/src/api <-> desktop/src/components/activity <-> desktop/src/components/agentTeams <-> desktop/src/components/chat <-> desktop/src/components/controls <-> desktop/src/components/doctor <-> desktop/src/components/layout <-> desktop/src/components/markdown <-> desktop/src/components/market <-> desktop/src/components/mobile <-> desktop/src/components/plugins <-> desktop/src/components/search <-> desktop/src/components/settings <-> desktop/src/components/skills <-> desktop/src/components/tasks <-> desktop/src/components/trajectory <-> desktop/src/components/workbench <-> desktop/src/components/workspace <-> desktop/src/features/pets <-> desktop/src/features/tokenUsage <-> desktop/src/hooks <-> desktop/src/i18n <-> desktop/src/lib <-> desktop/src/lib/desktopHost <-> desktop/src/lib/trace <-> desktop/src/lib/workspace <-> desktop/src/pages <-> desktop/src/stores",
-   "title": "29 modules import each other; 117 imports go against the layers",
-   "at": "desktop/src/components/chat/ToolCallBlock.tsx",
+   "key": "desktop/electron/ipc <-> desktop/src/api <-> desktop/src/components/activity <-> desktop/src/components/agentTeams <-> desktop/src/components/chat <-> desktop/src/components/composite <-> desktop/src/components/computer-use <-> desktop/src/components/connectors <-> desktop/src/components/controls <-> desktop/src/components/doctor <-> desktop/src/components/layout <-> desktop/src/components/markdown <-> desktop/src/components/market <-> desktop/src/components/mobile <-> desktop/src/components/plugins <-> desktop/src/components/search <-> desktop/src/components/sessionDelegation <-> desktop/src/components/settings <-> desktop/src/components/sideChat <-> desktop/src/components/skills <-> desktop/src/components/tasks <-> desktop/src/components/trajectory <-> desktop/src/components/ui <-> desktop/src/components/workbench <-> desktop/src/components/workspace <-> desktop/src/components/workspace/surfaces <-> desktop/src/components/workspace/surfaces/document <-> desktop/src/features/pets <-> desktop/src/features/tokenUsage <-> desktop/src/features/voiceInput <-> desktop/src/hooks <-> desktop/src/i18n <-> desktop/src/lib <-> desktop/src/lib/desktopHost <-> desktop/src/lib/trace <-> desktop/src/lib/workspace <-> desktop/src/pages <-> desktop/src/stores",
+   "title": "38 modules import each other; 179 imports go against the layers",
+   "at": "desktop/src/components/chat/RepositoryLaunchControls.tsx",
    "notes": [
+    "upward import: desktop/src/components/chat/RepositoryLaunchControls.tsx -> desktop/src/components/layout/ProjectEditorModal.tsx",
     "upward import: desktop/src/components/chat/ToolCallBlock.tsx -> desktop/src/components/trajectory/TrajectoryLinkContext.tsx",
+    "upward import: desktop/src/components/layout/ContentRouter.tsx -> desktop/src/components/workbench/WorkspaceBrowserGuestLayer.tsx",
+    "upward import: desktop/src/components/workbench/WorkspaceTerminalTab.tsx -> desktop/src/pages/TerminalSettings.tsx",
+    "upward import: desktop/src/hooks/useComposerPromptHistory.ts -> desktop/src/components/chat/userMessageEdit.ts",
     "upward import: desktop/src/lib/teamRunning.ts -> desktop/src/components/agentTeams/agentTeamsModel.ts",
-    "upward import: desktop/src/pages/ActiveSession.tsx -> desktop/src/components/workbench/WorkspaceSurface.tsx",
+    "upward import: desktop/src/lib/workspace/browserHost.ts -> desktop/src/lib/desktopHost/index.ts",
+    "upward import: desktop/src/stores/workspaceReviewStore.ts -> desktop/src/components/workspace/workspaceDiffModel.ts",
     "upward import: desktop/src/stores/tabStore.ts -> desktop/src/components/chat/virtualHeightCache.ts",
+    "upward import: desktop/src/stores/sessionDelegationStore.ts -> desktop/src/components/sessionDelegation/sessionDelegationModel.ts",
     "upward import: desktop/src/api/client.ts -> desktop/src/lib/desktopHost/index.ts",
-    "upward import: desktop/src/api/terminal.ts -> desktop/src/lib/desktopHost/index.ts",
-    "upward import: desktop/src/components/markdown/MarkdownRenderer.tsx -> desktop/src/components/chat/CodeViewer.tsx",
-    "upward import: desktop/src/components/markdown/MarkdownRenderer.tsx -> desktop/src/components/chat/MermaidRenderer.tsx",
-    "upward import: desktop/src/lib/desktopHost/electronHost.ts -> desktop/electron/ipc/channels.ts",
-    "upward import: desktop/src/lib/desktopHost/electronHost.ts -> desktop/electron/ipc/capabilities.ts",
-    "upward import: desktop/src/pages/ActiveSession.tsx -> desktop/src/components/trajectory/TrajectoryViewSwitch.tsx",
-    "upward import: desktop/src/pages/ActiveSession.tsx -> desktop/src/components/trajectory/TrajectoryLinkContext.tsx"
+    "upward import: desktop/src/api/terminal.ts -> desktop/src/lib/desktopHost/index.ts"
    ],
    "body": [
-    "layers, lowest first: desktop/src/stores ◀ desktop/src/i18n ◀ desktop/src/components/plugins ◀ desktop/src/components/workspace ◀ desktop/src/lib ◀ desktop/src/components/doctor ◀ desktop/src/api ◀ desktop/src/components/activity ◀ desktop/src/components/search ◀ desktop/src/features/tokenUsage ◀ desktop/src/lib/trace ◀ desktop/src/hooks ◀ desktop/src/components/controls ◀ desktop/src/lib/desktopHost ◀ desktop/electron/ipc ◀ desktop/src/features/pets ◀ desktop/src/lib/workspace ◀ desktop/src/components/markdown ◀ desktop/src/components/agentTeams ◀ desktop/src/components/settings ◀ desktop/src/components/tasks ◀ desktop/src/components/chat ◀ desktop/src/components/market ◀ desktop/src/components/skills ◀ desktop/src/pages ◀ desktop/src/components/workbench ◀ desktop/src/components/layout ◀ desktop/src/components/mobile ◀ desktop/src/components/trajectory"
+    "layers, lowest first: desktop/src/components/ui ◀ desktop/src/components/connectors ◀ desktop/src/lib ◀ desktop/src/stores ◀ desktop/src/i18n ◀ desktop/src/components/computer-use ◀ desktop/src/components/doctor ◀ desktop/src/components/plugins ◀ desktop/src/api ◀ desktop/src/components/search ◀ desktop/src/lib/trace ◀ desktop/src/hooks ◀ desktop/src/lib/workspace ◀ desktop/src/features/voiceInput ◀ desktop/src/lib/desktopHost ◀ desktop/electron/ipc ◀ desktop/src/components/composite ◀ desktop/src/components/workspace ◀ desktop/src/components/workspace/surfaces/document ◀ desktop/src/components/chat ◀ desktop/src/components/controls ◀ desktop/src/components/markdown ◀ desktop/src/components/agentTeams ◀ desktop/src/components/market ◀ desktop/src/components/sessionDelegation ◀ desktop/src/components/activity ◀ desktop/src/components/settings ◀ desktop/src/components/sideChat ◀ desktop/src/components/skills ◀ desktop/src/components/tasks ◀ desktop/src/components/workspace/surfaces ◀ desktop/src/features/pets ◀ desktop/src/features/tokenUsage ◀ desktop/src/components/layout ◀ desktop/src/components/trajectory ◀ desktop/src/components/workbench ◀ desktop/src/pages ◀ desktop/src/components/mobile"
    ],
    "status": "new"
   },
@@ -908,8 +1079,8 @@
    "at": "mobile/src/core/sessionActivityModel.ts",
    "notes": [
     "upward import: mobile/src/core/sessionActivityModel.ts -> mobile/src/ui/chat/steps.ts",
-    "upward import: mobile/src/core/useComputerUse.ts -> mobile/src/ui/theme.tsx",
     "upward import: mobile/src/core/systemPermissions.ts -> mobile/src/ui/settings/deliveryModel.ts",
+    "upward import: mobile/src/core/useComputerUse.ts -> mobile/src/ui/theme.tsx",
     "upward import: mobile/src/core/notifications.ts -> mobile/src/state/preferences.ts",
     "upward import: mobile/src/core/systemPermissions.ts -> mobile/src/state/channelIds.ts",
     "upward import: mobile/src/core/sessionActivityModel.ts -> mobile/src/ui/activity/activityData.ts",
@@ -990,6 +1161,21 @@
    ],
    "body": [
     "ToolCallGroup ━▶ ToolCallGroupContent ━▶ AgentToolGroup ━▶ AgentCallCard"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "desktop/src/components/settings/OfficialLoginRiskDialog.tsx#OfficialLoginRiskDialog.open",
+   "title": "`open` passes through 3 components that never use it",
+   "at": "desktop/src/components/settings/OfficialLoginRiskDialog.tsx:58",
+   "notes": [
+    "desktop/src/components/settings/OfficialLoginRiskDialog.tsx:58: OfficialLoginRiskDialog only hands `open` down",
+    "desktop/src/components/ui/ConfirmDialog.tsx:29: ConfirmDialog only hands `open` down",
+    "desktop/src/components/ui/ActionDialog.tsx:38: ActionDialog only hands `open` down"
+   ],
+   "body": [
+    "OfficialLoginRiskDialog ━▶ ConfirmDialog ━▶ ActionDialog ━▶ Modal"
    ],
    "status": "new"
   },

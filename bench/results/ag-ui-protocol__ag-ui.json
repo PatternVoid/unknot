@@ -5,10 +5,11 @@
  "created": "2025-05-07",
  "pushed": "2026-11-26",
  "desc": "AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications.",
- "measuredAt": "2026-11-28T12:46:41.157Z",
+ "measuredAt": "2026-11-29T13:07:56.901Z",
  "commit": "ed94ca4a3240527d3ef20fd0f0cc63501f44e469",
- "seconds": 5.1,
- "files": 343,
+ "seconds": 7.1,
+ "files": 354,
+ "unresolved": 0,
  "findings": [
   {
    "rule": "field-leak",
@@ -26,16 +27,34 @@
   },
   {
    "rule": "field-leak",
-   "key": "sdks/typescript/packages/client/src/agent/agent.ts#AbstractAgent.messages",
-   "title": "`AbstractAgent.messages` is changed outside `AbstractAgent`: 1 file in 1 module",
-   "at": "sdks/typescript/packages/client/src/agent/agent.ts:121",
+   "key": "sdks/typescript/packages/client/src/agent/agent.ts#AbstractAgent.agentId",
+   "title": "`AbstractAgent.agentId` is changed outside `AbstractAgent`: 1 file in 1 module",
+   "at": "sdks/typescript/packages/client/src/agent/agent.ts:118",
    "notes": [
-    "middlewares/a2ui-middleware/src/index.ts:1404"
+    "integrations/mastra/typescript/src/mastra.ts:1087"
    ],
    "body": [
-    "AbstractAgent.messages ◀━ middlewares/a2ui-middleware/src",
-    "also changed outside: pendingInterrupts",
-    "kept: agentId, description, state, subscribers, isRunning"
+    "AbstractAgent.agentId ◀━ integrations/mastra/typescript/src",
+    "also changed outside: messages, pendingInterrupts",
+    "kept: description, state, subscribers, isRunning"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "sdks/typescript/packages/client/src/agent/agent.ts#AbstractAgent.messages",
+   "title": "`AbstractAgent.messages` is changed outside `AbstractAgent`: 4 files in 4 modules",
+   "at": "sdks/typescript/packages/client/src/agent/agent.ts:121",
+   "notes": [
+    "apps/client-cli-example/src/index.ts:24",
+    "middlewares/a2ui-middleware/src/index.ts:1404",
+    "middlewares/mcp-apps-middleware/src/index.ts:657",
+    "middlewares/mcp-middleware/src/index.ts:399"
+   ],
+   "body": [
+    "AbstractAgent.messages ◀━ apps/client-cli-example/src, middlewares/a2ui-middleware/src, middlewares/mcp-apps-middleware/src, middlewares/mcp-middleware/src",
+    "also changed outside: agentId, pendingInterrupts",
+    "kept: description, state, subscribers, isRunning"
    ],
    "status": "new"
   },
@@ -49,8 +68,8 @@
    ],
    "body": [
     "AbstractAgent.pendingInterrupts ◀━ sdks/typescript/packages/client/src/apply",
-    "also changed outside: messages",
-    "kept: agentId, description, state, subscribers, isRunning"
+    "also changed outside: messages, agentId",
+    "kept: description, state, subscribers, isRunning"
    ],
    "status": "new"
   },

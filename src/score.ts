@@ -1,4 +1,4 @@
-import type { Finding } from './rules/types.ts';
+import { plural, type Finding } from './rules/types.ts';
 
 export const WEIGHTS: Record<string, number> = {
   'module-cycle': 5,
@@ -16,7 +16,10 @@ export const WEIGHTS: Record<string, number> = {
   'wide-directory': 1,
 };
 
+const CYCLE_FOLDER = 0.5;
 const PRIOR_FILES = 300;
+const MIN_FILES = 50;
+const UNGRADED = 'n/a';
 const GRADES: [string, number, string][] = [
   ['A', 18, 'brightgreen'],
   ['B', 27, 'green'],
@@ -51,18 +54,21 @@ export function score(findings: Finding[], files: number): Score {
   const owner = (f: Finding) => f.key.slice(0, f.key.lastIndexOf('.'));
   const forwarded = new Set(findings.filter((f) => f.rule === 'forward-ref').map((f) => f.key.replace('->', ' ')));
   const tangled = findings.filter((f) => f.rule === 'tangle').map((f) => f.key.split(' ~ ') as [string, string]).filter(([a, b]) => !b || (!forwarded.has(`${a} ${classOf(b)}`) && !forwarded.has(`${b} ${classOf(a)}`)));
-  const counted = new Map(findings.filter((f) => f.rule !== 'tangle').map((f) => [f.rule === 'field-leak' || f.rule === 'prop-drilling' ? `${f.rule} ${owner(f)}` : `${f.rule} ${f.key}`, f.rule]));
-  const weight = [...counted.values()].reduce((sum, rule) => sum + (WEIGHTS[rule] ?? 1), 0) + hubs(tangled) * WEIGHTS.tangle!;
+  const cost = (f: Finding) => (WEIGHTS[f.rule] ?? 1) + (f.rule === 'module-cycle' ? (f.key.split(' <-> ').length - 2) * CYCLE_FOLDER : 0);
+  const counted = new Map(findings.filter((f) => f.rule !== 'tangle' && !f.part).map((f) => [f.rule === 'field-leak' || f.rule === 'prop-drilling' ? `${f.rule} ${owner(f)}` : `${f.rule} ${f.key}`, cost(f)]));
+  const weight = [...counted.values()].reduce((sum, points) => sum + points, 0) + hubs(tangled) * WEIGHTS.tangle!;
   const knots = Math.round((weight / (files + PRIOR_FILES)) * 10000) / 10;
-  const grade = GRADES.find(([, limit]) => knots <= limit)![0];
+  const grade = files < MIN_FILES ? UNGRADED : GRADES.find(([, limit]) => knots <= limit)![0];
   return { grade, knots, findings: findings.length, files };
 }
 
 export function scoreLine(s: Score): string {
-  return `unknot score: ${s.grade}  ${s.knots} knots per 1000 files (${s.findings} findings in ${s.files} files)`;
+  const counted = `${plural(s.findings, 'finding', 'findings')} in ${plural(s.files, 'file', 'files')}`;
+  if (s.grade === UNGRADED) return `unknot score: not graded, fewer than ${MIN_FILES} source files (${counted})`;
+  return `unknot score: ${s.grade}  knot index ${s.knots} (${counted})`;
 }
 
 export function badge(s: Score): string {
-  const color = GRADES.find(([grade]) => grade === s.grade)![2];
-  return `[![unknot: ${s.grade}](https://img.shields.io/badge/unknot-${s.grade}-${color})](https://github.com/PatternVoid/unknot)`;
+  const color = GRADES.find(([grade]) => grade === s.grade)?.[2] ?? 'lightgrey';
+  return `[![unknot: ${s.grade}](https://img.shields.io/badge/unknot-${encodeURIComponent(s.grade)}-${color})](https://github.com/PatternVoid/unknot)`;
 }

@@ -26,7 +26,7 @@ test('baseline allows listed findings, a shrunk cycle, and reports the rest as n
 
 test('a baseline without a rule list is read as the first four rules', () => {
   const file = path.join(temp(), '.unknot.allow');
-  fs.writeFileSync(file, 'tangle a ~ b\n');
+  fs.writeFileSync(file, '# format: 2\ntangle a ~ b\n');
   const verdict = judge([finding('tangle', 'c ~ d'), finding('import-cycle', 'a <-> b')], readBaseline(file), ['module-cycle', 'field-leak', 'long-file', 'tangle', 'import-cycle']);
   assert.equal(verdict.fresh.length, 1);
   assert.equal(verdict.unadopted.length, 1);
@@ -172,7 +172,7 @@ test('decorator metadata keeps class types at runtime, interfaces and const enum
     'a.ts': "import { Mark } from './mark';\nimport { B } from './b';\nexport class A {\n  @Mark() b!: B;\n}\n",
     'b.ts': "import { Mark } from './mark';\nimport { A } from './a';\nexport class B {\n  @Mark() a!: A;\n}\n",
   });
-  assert.deepEqual(rulesOf(kept), ['import-cycle a.ts <-> b.ts', 'tangle a.ts#A ~ b.ts#B']);
+  assert.deepEqual(rulesOf(kept), ['import-cycle a.ts <-> b.ts']);
   const erased = project({
     'tsconfig.json': META,
     'mark.ts': DECORATOR,
@@ -235,7 +235,7 @@ test('config mistakes and extra directories are reported', () => {
 
 test('the hook checks the project with the baseline and sees paths with spaces', () => {
   const dir = project({
-    'backend/.unknot.allow': '# rules: module-cycle\n',
+    'backend/.unknot.allow': '# format: 2\n# rules: module-cycle\n',
     'backend/a x/one.js': "import { two } from '../b x/two.js';\nexport const one = () => two();\n",
     'backend/b x/two.js': "import { one } from '../a x/one.js';\nexport const two = () => one();\n",
   });
@@ -279,7 +279,7 @@ test('the score grades a project and every rule has a weight', async () => {
   assert.match(badge(score([], 500)), /unknot-A-brightgreen/);
   const graded = unknot(sample, '--score');
   assert.equal(graded.status, 0, graded.stderr);
-  assert.match(graded.stdout, /^unknot score: [A-F] /);
+  assert.match(graded.stdout, /^unknot score: not graded, fewer than 50 source files \(\d+ findings in \d+ files\)/);
 });
 
 test('a handler slot assigned by the owner of a connection is not a field leak', () => {
@@ -459,4 +459,470 @@ test('a component with too many state hooks and effects is wide', () => {
     'src/Wide.tsx': `import { useState, useEffect } from 'react';\nexport function Wide() {\n${states}\n  useEffect(() => { const inner = () => useState(0); void inner; }, []);\n  useEffect(() => undefined, []);\n  return <div>{s0}</div>;\n}\nexport function Narrow() {\n  const [a] = useState(0);\n  return <div>{a}</div>;\n}\n`,
   });
   assert.deepEqual(findingsOf(dir, 'wide-component').map((f) => f.key), ['src/Wide.tsx#Wide']);
+});
+
+test('an awaited import() at the top level of a module is a load-time import, a lazy one is not', () => {
+  const awaited = project({
+    'tsconfig.json': TSCONFIG,
+    'src/a/host.ts': "const plugin = await import('../b/plugin');\nexport const host = () => plugin.name;\n",
+    'src/b/plugin.ts': "import { host } from '../a/host';\nexport const name = 'p';\nexport const run = () => host();\n",
+  });
+  assert.deepEqual(rulesOf(awaited), ['module-cycle src/a <-> src/b']);
+  const lazy = project({
+    'tsconfig.json': TSCONFIG,
+    'src/a/host.ts': "export const host = async () => (await import('../b/plugin')).name;\nvoid import('../b/plugin');\n",
+    'src/b/plugin.ts': "import { host } from '../a/host';\nexport const name = 'p';\nexport const run = () => host();\n",
+  });
+  assert.deepEqual(rulesOf(lazy), []);
+});
+
+test('a baselined folder cycle does not cover a new file loop inside one of its folders', async () => {
+  const files = {
+    'tsconfig.json': TSCONFIG,
+    'src/a/x.ts': "import { z } from '../b/z';\nexport const x = (): number => z();\n",
+    'src/b/z.ts': "import { x } from '../a/x';\nexport const z = (): number => x();\n",
+  };
+  const dir = project(files);
+  unknot(dir, '--update-allow');
+  assert.match(fs.readFileSync(path.join(dir, '.unknot.allow'), 'utf8'), /# format: 2/);
+  fs.mkdirSync(path.join(dir, 'src/a/deep'));
+  fs.writeFileSync(path.join(dir, 'src/a/deep/p.ts'), "import { q } from './q';\nexport const p = (): number => q();\n");
+  fs.writeFileSync(path.join(dir, 'src/a/deep/q.ts'), "import { p } from './p';\nexport const q = (): number => p();\n");
+  const run = unknot(dir);
+  assert.equal(run.status, 1);
+  assert.match(run.stdout, /import-cycle 1/);
+  const { score } = await import('../src/score.ts');
+  const inner = { ...finding('import-cycle', 'src/a/x.ts <-> src/a/y.ts'), part: 'module-cycle' };
+  assert.equal(score([finding('module-cycle', 'src/a <-> src/b'), inner], 700).knots, score([finding('module-cycle', 'src/a <-> src/b')], 700).knots);
+  assert.ok(score([finding('module-cycle', 'src/a <-> src/b'), finding('import-cycle', 'src/a/p.ts <-> src/a/q.ts')], 700).knots > score([finding('module-cycle', 'src/a <-> src/b')], 700).knots);
+  fs.writeFileSync(path.join(dir, 'src/a/deep/q.ts'), 'export const q = (): number => 1;\n');
+  fs.writeFileSync(path.join(dir, 'src/a/r.ts'), "import { p } from './deep/p';\nexport const r = (): number => p();\n");
+  fs.writeFileSync(path.join(dir, 'src/a/deep/p.ts'), "import { r } from '../r';\nexport const p = (): number => r();\n");
+  assert.match(unknot(dir).stdout, /import-cycle 1/);
+});
+
+test('a baseline written by an older unknot asks to be adopted instead of failing on loops it used to hide', () => {
+  const dir = project({
+    'tsconfig.json': TSCONFIG,
+    'src/a/x.ts': "import { y } from './y';\nimport { z } from '../b/z';\nexport const x = (): number => y() + z();\n",
+    'src/a/y.ts': "import { x } from './x';\nexport const y = (): number => x();\n",
+    'src/b/z.ts': "import { x } from '../a/x';\nexport const z = (): number => x();\n",
+    '.unknot.allow': '# rules: import-cycle module-cycle\nmodule-cycle src/a <-> src/b\n',
+  });
+  const old = unknot(dir);
+  assert.equal(old.status, 1);
+  assert.match(old.stdout, /1 finding is not in it; run `unknot --adopt` once/);
+  assert.equal(JSON.parse(unknot(dir, '--format', 'json').stdout).baseline, 'outdated');
+  assert.equal(unknot(dir, '--adopt').status, 0);
+  const text = fs.readFileSync(path.join(dir, '.unknot.allow'), 'utf8');
+  assert.match(text, /# format: 2/);
+  assert.match(text, /import-cycle src\/a\/x\.ts <-> src\/a\/y\.ts/);
+  assert.doesNotMatch(unknot(dir).stdout, /unknot --adopt/);
+});
+
+test('files are tests by suffix, not by name, and only an explicit header marks generated code', () => {
+  const dir = project({
+    'tsconfig.json': TSCONFIG,
+    'src/commands/eval.ts': "import { run } from '../runner/run';\nexport const evalCommand = () => run();\n",
+    'src/runner/run.ts': "import { evalCommand } from '../commands/eval';\nexport const run = (): unknown => evalCommand;\n",
+    'src/menu/order.ts': "// do not edit the order without updating docs\nimport { bill } from '../billing/bill';\nexport const order = () => bill();\n",
+    'src/billing/bill.ts': "import { order } from '../menu/order';\nexport const bill = (): unknown => order;\n",
+    'src/gen/a.ts': "// Code generated by tool. DO NOT EDIT.\nimport { b } from '../other/b';\nexport const a = () => b();\n",
+    'src/other/b.ts': "import { a } from '../gen/a';\nexport const b = (): unknown => a;\n",
+    'src/runner/run.eval.ts': "import { run } from './run';\nexport const check = () => run();\n",
+  });
+  assert.deepEqual(rulesOf(dir), ['module-cycle src/billing <-> src/menu', 'module-cycle src/commands <-> src/runner']);
+});
+
+test('a root jsconfig.json gives plain JavaScript its path aliases; imports of own code that do not resolve are counted', () => {
+  const cycle = { 'src/a/a.js': "import { b } from '@/b/b';\nexport const a = () => b();\n", 'src/b/b.js': "import { a } from '@/a/a';\nexport const b = () => a();\n" };
+  const js = project({ 'jsconfig.json': '{ "compilerOptions": { "baseUrl": ".", "paths": { "@/*": ["src/*"] } }, "include": ["src/**/*.js"] }', 'server/x/x.js': "import { y } from '../y/y';\nexport const x = () => y();\n", 'server/y/y.js': "import { x } from '../x/x';\nexport const y = () => x();\n", ...cycle });
+  assert.deepEqual(rulesOf(js), ['module-cycle server/x <-> server/y', 'module-cycle src/a <-> src/b']);
+  const lost = project({
+    'tsconfig.json': '{ "extends": "@acme/tsconfig/base.json", "compilerOptions": { "noEmit": true }, "include": ["**/*.ts"] }',
+    'package.json': '{ "name": "root" }',
+    'packages/ui/package.json': '{ "name": "@acme/ui" }',
+    'packages/ui/index.ts': 'export const ui = 1;\n',
+    'src/a/a.ts': "import { b } from '@/b/b';\nimport { ui } from '@acme/ui';\nimport '~/styles/globals.css';\nimport type { T } from '@/types';\nimport { z } from 'zod';\nexport const a = (t: T) => [b, ui, z, t];\n",
+    'src/b/b.ts': 'export const b = 1;\n',
+  });
+  assert.deepEqual(rulesOf(lost), []);
+  assert.match(unknot(lost).stdout, /1 import of this project's own code did not resolve/);
+  assert.equal(JSON.parse(unknot(lost, '--format', 'json').stdout).unresolved, 1);
+  const sibling = project({
+    'tsconfig.json': '{ "extends": "@acme/tsconfig/base.json", "compilerOptions": { "noEmit": true }, "include": ["**/*.ts"] }',
+    'src/api/index.ts': 'export const api = 1;\n',
+    'src/features/cart/cart.ts': "import { api } from '@/api';\nexport const cart = () => api;\n",
+    'src/features/cart/api.ts': "import { cart } from './cart';\nexport const local = () => cart();\n",
+  });
+  assert.deepEqual(rulesOf(sibling), []);
+});
+
+test('a Svelte 5 .svelte.ts module is a real file, not the script of a component', () => {
+  const dir = project({
+    'tsconfig.json': TSCONFIG,
+    'src/lib/toast.svelte.ts': "import { log } from '../log/log';\nexport const toast = () => log();\n",
+    'src/log/log.ts': "import { toast } from '../lib/toast.svelte';\nexport const log = (): unknown => toast;\n",
+  });
+  const found = findingsOf(dir, 'module-cycle');
+  assert.deepEqual(found.map((f) => f.key), ['src/lib <-> src/log']);
+  assert.ok(found[0]!.notes.some((n) => n.includes('src/lib/toast.svelte.ts')));
+});
+
+test('key and ref are consumed by React, a framework entry point and a wrapper with defaults are not shallow', () => {
+  const drill = (sidebar: string) => ({
+    'tsconfig.json': TSX_CONFIG,
+    'jsx.d.ts': 'declare namespace JSX { interface IntrinsicElements { [name: string]: unknown } interface IntrinsicAttributes { key?: string } }\n',
+    'src/Page.tsx': "import { Shell } from './Shell';\nexport function Page({ id }: { id: string }) {\n  return <Shell id={id} />;\n}\n",
+    'src/Shell.tsx': "import { Sidebar } from './Sidebar';\nexport function Shell({ id }: { id: string }) {\n  return <Sidebar id={id} />;\n}\n",
+    'src/Sidebar.tsx': `import { Editor } from './Editor';\nexport function Sidebar({ id }: { id: string }) {\n  return ${sidebar};\n}\n`,
+    'src/Editor.tsx': 'export function Editor(props: { id?: string }) {\n  return <div>{props.id}</div>;\n}\n',
+  });
+  assert.deepEqual(rulesOf(project(drill('<Editor id={id} />'))), ['prop-drilling src/Page.tsx#Page.id']);
+  const keyed = project(drill('<Editor key={id} />'));
+  assert.deepEqual(rulesOf(keyed), []);
+  const next = project({
+    'tsconfig.json': TSCONFIG,
+    'src/db.ts': 'export const create = (a: string) => a;\nexport const update = (a: string) => a;\nexport const remove = (a: string) => a;\nexport const fetchJson = <T>(url: string, retries: number): T => ({ url, retries }) as T;\n',
+    'src/app/actions.ts': "'use server';\nimport { create, update, remove } from '../db';\nexport async function createUser(a: string) {\n  return create(a);\n}\nexport async function updateUser(a: string) {\n  return update(a);\n}\nexport async function removeUser(a: string) {\n  return remove(a);\n}\n",
+    'src/app/api/route.ts': "import { create, update, remove } from '../../db';\nexport const GET = (a: string) => create(a);\nexport const POST = (a: string) => update(a);\nexport const DELETE = (a: string) => remove(a);\n",
+    'src/client.ts': "import { fetchJson } from './db';\nexport const user = (url: string, retries = 3) => fetchJson<{ id: string }>(url, retries);\nexport const team = (url: string, retries = 3) => fetchJson<{ id: string }>(url, retries);\nexport const plan = (url: string, retries = 3) => fetchJson<{ id: string }>(url, retries);\n",
+  });
+  assert.deepEqual(rulesOf(next), []);
+});
+
+test('an ORM entity is data: its fields may be assigned and two entities may name each other', () => {
+  const dir = project({
+    'tsconfig.json': TSCONFIG,
+    'orm.d.ts': 'declare function Entity(): ClassDecorator;\ndeclare function OneToMany(a: () => unknown): PropertyDecorator;\ndeclare function ManyToOne(a: () => unknown): PropertyDecorator;\ndeclare function BeforeInsert(): MethodDecorator;\n',
+    'src/user.entity.ts': "import { Post } from './post.entity';\n@Entity()\nexport class User {\n  name = '';\n  @OneToMany(() => Post)\n  posts: Post[] = [];\n  @BeforeInsert()\n  touch() {\n    this.name = this.name.trim();\n  }\n}\n",
+    'src/post.entity.ts': "import { User } from './user.entity';\n@Entity()\nexport class Post {\n  @ManyToOne(() => User)\n  author: User | null = null;\n}\n",
+    'src/users.service.ts': "import { User } from './user.entity';\nexport const rename = (user: User, name: string) => {\n  user.name = name;\n};\n",
+  });
+  assert.deepEqual(rulesOf(dir), ['import-cycle src/post.entity.ts <-> src/user.entity.ts']);
+});
+
+test('Angular erases the type of an @Input, inject() of a value token is not a collaborator', () => {
+  const dir = project({
+    'tsconfig.json': TSCONFIG,
+    'node_modules/@angular/core/index.d.ts': 'export declare function Component(o: unknown): ClassDecorator;\nexport declare function Input(): PropertyDecorator;\nexport declare function inject<T>(token: unknown): T;\nexport declare class InjectionToken<T> {\n  constructor(name: string);\n  readonly kind: T;\n}\n',
+    'node_modules/@angular/core/package.json': '{ "name": "@angular/core", "types": "index.d.ts" }',
+    'src/table/table.component.ts': "import { Component } from '@angular/core';\nimport { RowComponent } from '../row/row.component';\n@Component({ imports: [RowComponent] })\nexport class TableComponent {}\n",
+    'src/row/row.component.ts': "import { Component, Input } from '@angular/core';\nimport { TableComponent } from '../table/table.component';\n@Component({})\nexport class RowComponent {\n  @Input() table: TableComponent | undefined;\n}\n",
+    'src/tokens.ts': "import { InjectionToken } from '@angular/core';\n" + Array.from({ length: 11 }, (_, i) => `export const T${i} = new InjectionToken<string>('t${i}');`).join('\n') + '\n',
+    'src/values.component.ts': "import { Component, inject } from '@angular/core';\nimport * as t from './tokens';\n@Component({})\nexport class ValuesComponent {\n" + Array.from({ length: 11 }, (_, i) => `  v${i} = inject<string>(t.T${i});`).join('\n') + '\n}\n',
+  });
+  assert.deepEqual(rulesOf(dir), []);
+});
+
+test('shared state sees writes below the first field; plain page scripts and enums are left alone', () => {
+  const dir = project({
+    'tsconfig.json': TSCONFIG,
+    'src/store.ts': 'export const store = { items: [] as string[], user: { name: "" } };\n',
+    'src/a.ts': "import { store } from './store';\nexport const add = (x: string) => store.items.push(x);\n",
+    'src/b.ts': "import { store } from './store';\nexport const rename = (x: string) => {\n  store.user.name = x;\n};\n",
+    'src/c.ts': "import { store } from './store';\nexport const count = () => store.items.length + store.user.name.length;\n",
+  });
+  assert.deepEqual(rulesOf(dir), ['shared-state src/store.ts#store']);
+  const pages = project({ 'js/cart.js': 'const state = { n: 0 };\nstate.n = 1;\n', 'js/home.js': 'const state = { n: 0 };\nstate.n = 2;\n', 'js/checkout.js': 'const state = { n: 0 };\nstate.n = 3;\n' });
+  assert.deepEqual(rulesOf(pages), []);
+  const codes = project({ '.unknot.json': '{ "rules": { "long-file": { "max": 30 } } }', 'codes.ts': `export enum Code {\n${Array.from({ length: 60 }, (_, i) => `  C${i} = ${i},`).join('\n')}\n}\n` });
+  assert.deepEqual(rulesOf(codes), []);
+});
+
+test('an older baseline is not a pass: it asks for one adopt, and after that only new knots fail', () => {
+  const dir = project({
+    'tsconfig.json': TSCONFIG,
+    'src/store.ts': 'export const store = { items: [] as string[] };\n',
+    'src/a.ts': "import { store } from './store';\nexport const add = (x: string) => store.items.push(x);\n",
+    'src/b.ts': "import { store } from './store';\nexport const drop = () => store.items.pop();\n",
+    'src/commands/test.ts': "import { run } from '../runner/run';\nexport const testCommand = () => run();\n",
+    'src/runner/run.ts': "import { testCommand } from '../commands/test';\nexport const run = (): unknown => testCommand;\n",
+    '.unknot.allow': '# rules: duplicate-type field-leak forward-ref import-cycle long-file module-cycle prop-drilling shallow-module shared-state tangle wide-component wide-directory wide-injection\n',
+  });
+  const first = unknot(dir);
+  assert.equal(first.status, 1);
+  assert.match(first.stdout, /2 findings are not in it; run `unknot --adopt` once/);
+  assert.equal(unknot(dir, '--adopt').status, 0);
+  const after = unknot(dir);
+  assert.equal(after.status, 0);
+  assert.doesNotMatch(after.stdout, /unknot --adopt/);
+  fs.writeFileSync(path.join(dir, 'src/c.ts'), "import { store } from './store';\nexport const state = { n: 0 };\nexport const clear = () => store.items.splice(0);\n");
+  fs.writeFileSync(path.join(dir, 'src/d.ts'), "import { state } from './c';\nexport const one = () => {\n  state.n = 1;\n};\n");
+  fs.writeFileSync(path.join(dir, 'src/e.ts'), "import { state } from './c';\nexport const two = () => {\n  state.n = 2;\n};\n");
+  assert.equal(unknot(dir).status, 1);
+});
+
+test('prose that mentions generation does not hide a file, a generated header does', () => {
+  const pair = (header: string) => ({
+    'tsconfig.json': TSCONFIG,
+    'src/g1/a.ts': `${header}\nimport { b } from '../g2/b';\nexport const a = () => b();\n`,
+    'src/g2/b.ts': "import { a } from '../g1/a';\nexport const b = (): unknown => a;\n",
+  });
+  const prose = [
+    '/** Renders the invoice PDF generated from the order. */',
+    '// Thin wrapper around the client generated by openapi-ts.',
+    '/** Loads the generated file from disk and validates it against the schema. */',
+    '// Reads the manifest; the output file is generated lazily on first request.',
+    '// These defaults are load-bearing. Do not modify.',
+    '// The cache is automatically generated on startup.',
+    '/** Parser for auto-generated OpenAPI specs. */',
+    '// Handles the @generated marker of other tools.',
+    '// do not edit the order without updating docs',
+    '// Callers do not edit',
+    '// Order matters here, do not edit - see docs/ordering.md',
+  ];
+  for (const text of prose) assert.deepEqual(rulesOf(project(pair(text))), ['module-cycle src/g1 <-> src/g2'], text);
+  const headers = [
+    '// THIS FILE IS GENERATED. DO NOT EDIT IT.',
+    '// Code generated by protoc-gen-ts. DO NOT EDIT.',
+    '/* eslint-disable */\n// @generated',
+    '/**\n * @generated SignedSource<<abc>>\n */',
+    '// This file was automatically generated.',
+    '// DO NOT EDIT',
+    '// AUTO-GENERATED FILE - DO NOT MODIFY',
+    '// DO NOT EDIT THIS FILE DIRECTLY',
+    '// Do not edit this file manually',
+    '/* DO NOT EDIT THIS FILE BY HAND, run yarn codegen */',
+    '// Generated by orval v6',
+    '// Autogenerated from schema.graphql',
+  ];
+  for (const text of headers) assert.deepEqual(rulesOf(project(pair(text))), [], text);
+});
+
+test('a Svelte component and a module of the same name are both read', () => {
+  const dir = project({
+    'tsconfig.json': TSCONFIG,
+    'src/a/Counter.svelte': "<script lang=\"ts\">\n  import { log } from '../b/log';\n  log();\n</script>\n<p>count</p>\n",
+    'src/a/Counter.svelte.ts': 'export const count = { value: 0 };\n',
+    'src/b/log.ts': "import Counter from '../a/Counter.svelte';\nexport const log = (): unknown => Counter;\n",
+    'src/c/use.ts': "import { count } from '../a/Counter.svelte.ts';\nexport const use = () => count.value;\n",
+  });
+  const found = findingsOf(dir, 'module-cycle');
+  assert.deepEqual(found.map((f) => f.key), ['src/a <-> src/b']);
+  assert.ok(found[0]!.notes.some((n) => n.includes('src/a/Counter.svelte ->') || n.includes('-> src/a/Counter.svelte')));
+  assert.equal(JSON.parse(unknot(dir, '--all', '--format', 'json').stdout).files, 4);
+});
+
+test('Angular keeps only decorated constructor types; inject() through a namespace counts; state held by a class is a field leak only', () => {
+  const core = {
+    'node_modules/@angular/core/index.d.ts': 'export declare function Component(o: unknown): ClassDecorator;\nexport declare function Injectable(): ClassDecorator;\nexport declare function inject<T>(token: unknown): T;\nexport declare class InjectionToken<T> {\n  constructor(name: string);\n  readonly kind: T;\n}\n',
+    'node_modules/@angular/core/package.json': '{ "name": "@angular/core", "types": "index.d.ts" }',
+  };
+  const plain = project({
+    'tsconfig.json': TSCONFIG,
+    ...core,
+    'src/user/user.service.ts': "import { Injectable } from '@angular/core';\nimport { PageModel } from '../page/page.model';\n@Injectable()\nexport class UserService {\n  open() {\n    return new PageModel(this);\n  }\n}\n",
+    'src/page/page.model.ts': "import { InjectionToken } from '@angular/core';\nimport { UserService } from '../user/user.service';\nexport const TOKEN = new InjectionToken<string>('t');\nexport class PageModel {\n  constructor(public owner: UserService) {}\n}\n",
+  });
+  assert.deepEqual(rulesOf(plain), []);
+  const injected = project({
+    'tsconfig.json': TSCONFIG,
+    ...core,
+    'src/services.ts': Array.from({ length: 11 }, (_, i) => `export class S${i} {\n  run() {\n    return ${i};\n  }\n}`).join('\n') + '\n',
+    'src/ns.component.ts': "import { Component, inject } from '@angular/core';\nimport * as s from './services';\n@Component({})\nexport class NsComponent {\n" + Array.from({ length: 11 }, (_, i) => `  s${i} = inject<s.S${i}>(s.S${i});`).join('\n') + '\n}\n',
+  });
+  assert.deepEqual(rulesOf(injected), ['wide-injection src/ns.component.ts#NsComponent']);
+  const held = project({
+    'tsconfig.json': TSCONFIG,
+    'src/svc.ts': 'export class Service {\n  items: string[] = [];\n  count = 0;\n  size() {\n    return this.items.length;\n  }\n}\nexport const service = new Service();\n',
+    'src/a.ts': "import { service } from './svc';\nexport const add = (x: string) => service.items.push(x);\n",
+    'src/b.ts': "import { service } from './svc';\nexport const bump = () => {\n  service.count = 1;\n  service.items.push('b');\n};\n",
+  });
+  assert.deepEqual(rulesOf(held), ['field-leak src/svc.ts#Service.count', 'field-leak src/svc.ts#Service.items']);
+});
+
+test('value objects are not collaborators, a Function slot is a handler, an entity with behaviour still leaks', () => {
+  const values = Array.from({ length: 10 }, (_, i) => `readonly v${i}: V${i}`).join(', ');
+  const dir = project({
+    'tsconfig.json': TSCONFIG,
+    'src/values.ts': Array.from({ length: 10 }, (_, i) => `export class V${i} {\n  constructor(readonly amount: number) {}\n}`).join('\n') + '\n',
+    'src/order.ts': `import { ${Array.from({ length: 10 }, (_, i) => `V${i}`).join(', ')} } from './values';\nexport class Order {\n  constructor(${values}) {}\n  total() {\n    return this.v0.amount;\n  }\n}\n`,
+    'src/sock.ts': 'export class Sock {\n  onmessage: Function | null = null;\n  send() {\n    return this.onmessage;\n  }\n}\n',
+    'src/use.ts': "import { Sock } from './sock';\nexport const wire = (s: Sock) => {\n  s.onmessage = () => undefined;\n};\n",
+  });
+  assert.deepEqual(rulesOf(dir), []);
+  const entity = project({
+    'tsconfig.json': TSCONFIG,
+    'orm.d.ts': 'declare function Entity(): ClassDecorator;\ndeclare function BeforeInsert(): MethodDecorator;\n',
+    'src/order.ts': "@Entity()\nexport class Order {\n  status = 'new';\n  pay() {\n    if (this.status === 'new') this.status = 'paid';\n  }\n}\n",
+    'src/note.ts': "@Entity()\nexport class Note {\n  text = '';\n  @BeforeInsert()\n  trim() {\n    this.text = this.text.trim();\n  }\n}\n",
+    'src/admin.ts': "import { Order } from './order';\nimport { Note } from './note';\nexport const force = (o: Order, n: Note) => {\n  o.status = 'paid';\n  n.text = 'x';\n};\n",
+  });
+  assert.deepEqual(rulesOf(entity), ['field-leak src/order.ts#Order.status']);
+});
+
+test('a project under 50 files is not graded', async () => {
+  const { score, scoreLine, badge } = await import('../src/score.ts');
+  const tiny = score([finding('module-cycle', 'a <-> b')], 2);
+  assert.equal(tiny.grade, 'n/a');
+  assert.match(scoreLine(tiny), /not graded, fewer than 50 source files/);
+  assert.match(badge(tiny), /unknot-n%2Fa-lightgrey/);
+  assert.equal(score([], 50).grade, 'A');
+});
+
+test('second review: dotted alias names and overlapping projects are counted once, assets with a query are not', () => {
+  const dir = project({
+    'tsconfig.json': '{ "extends": "@acme/tsconfig/base.json", "compilerOptions": { "noEmit": true }, "include": ["src/**/*.ts"] }',
+    'tsconfig.app.json': '{ "extends": "@acme/tsconfig/base.json", "compilerOptions": { "noEmit": true }, "include": ["src/**/*.ts"] }',
+    'src/users/users.service.ts': "import { orders } from '@/orders/orders.service';\nimport { app } from '@/config/app.config';\nimport icon from '@/assets/icon.svg?url';\nimport helper from '#internal/helper';\nexport const users = () => [orders, app, icon, helper];\n",
+    'src/orders/orders.service.ts': 'export const orders = 1;\n',
+    'src/config/app.config.ts': 'export const app = 1;\n',
+  });
+  assert.equal(JSON.parse(unknot(dir, '--format', 'json').stdout).unresolved, 3);
+});
+
+test('second review: a class with inherited behaviour is a collaborator, a DOM handle is not module state, Promise.all of imports is awaited', () => {
+  const repos = Array.from({ length: 10 }, (_, i) => `readonly r${i}: R${i}`).join(', ');
+  const dir = project({
+    'tsconfig.json': '{ "compilerOptions": { "target": "ES2022", "module": "ESNext", "moduleResolution": "Bundler", "strict": true, "noEmit": true, "lib": ["ES2022", "DOM"] }, "include": ["**/*.ts"] }',
+    'src/repo/base.ts': 'export class Base<T> {\n  find(id: T) {\n    return id;\n  }\n}\n',
+    'src/repo/repos.ts': "import { Base } from './base';\n" + Array.from({ length: 10 }, (_, i) => `export class R${i} extends Base<string> {}`).join('\n') + '\n',
+    'src/repo/facade.ts': `import { ${Array.from({ length: 10 }, (_, i) => `R${i}`).join(', ')} } from './repos';\nexport class Facade {\n  constructor(${repos}) {}\n  all() {\n    return this.r0;\n  }\n}\n`,
+    'src/dom.ts': "export const panel = document.createElement('div');\nexport const settings = { mode: 'a' };\n",
+    'src/one.ts': "import { panel, settings } from './dom';\nexport const show = () => {\n  panel.style.display = 'block';\n  settings.mode = 'b';\n};\n",
+    'src/two.ts': "import { panel, settings } from './dom';\nexport const hide = () => {\n  panel.style.display = 'none';\n  settings.mode = 'c';\n};\n",
+    'src/v/host.ts': "const [w] = await Promise.all([import('../w/plugin')]);\nexport const host = () => w.name;\n",
+    'src/w/plugin.ts': "import { host } from '../v/host';\nexport const name = 'p';\nexport const run = () => host();\n",
+  });
+  assert.deepEqual(rulesOf(dir), ['module-cycle src/v <-> src/w', 'shared-state src/dom.ts#settings', 'wide-injection src/repo/facade.ts#Facade']);
+});
+
+test('second review: with a baselined folder cycle still present, a new loop across its folders is not excused by it', () => {
+  const dir = project({
+    'tsconfig.json': TSCONFIG,
+    'src/main.ts': "import { x } from './a/x';\nexport const main = (): number => x();\n",
+    'src/a/x.ts': "import { z } from '../b/z';\nexport const x = (): number => z();\n",
+    'src/b/z.ts': "import { x } from '../a/x';\nexport const z = (): number => x();\n",
+    'src/a/free.ts': 'export const free = (): number => 1;\n',
+    'src/b/alone.ts': 'export const alone = (): number => 2;\n',
+  });
+  unknot(dir, '--update-allow');
+  fs.writeFileSync(path.join(dir, 'src/a/free.ts'), "import { alone } from '../b/alone';\nexport const free = (): number => alone();\n");
+  fs.writeFileSync(path.join(dir, 'src/b/alone.ts'), "import { main } from '../main';\nexport const alone = (): number => main.length;\n");
+  fs.writeFileSync(path.join(dir, 'src/main.ts'), "import { x } from './a/x';\nimport { free } from './a/free';\nexport const main = (): number => x() + free();\n");
+  const run = unknot(dir, '--all', '--format', 'json');
+  const found = JSON.parse(run.stdout).findings as (Finding & { status: string })[];
+  assert.ok(found.filter((f) => f.rule === 'import-cycle').every((f) => f.status === 'new'), JSON.stringify(found.map((f) => [f.rule, f.key, f.status])));
+});
+
+test('workspace packages resolve to their source without node_modules, so cycles between packages are seen', () => {
+  const dir = project({
+    'package.json': '{ "name": "root", "workspaces": ["packages/*"] }',
+    'packages/a/package.json': '{ "name": "@acme/a", "main": "./dist/index.js", "types": "./dist/index.d.ts" }',
+    'packages/a/tsconfig.json': TSCONFIG,
+    'packages/a/src/index.ts': "export { a } from './a';\n",
+    'packages/a/src/a.ts': "import { b } from '@acme/b';\nexport const a = (): unknown => b;\n",
+    'packages/b/package.json': '{ "name": "@acme/b", "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }, "./tools/*": "./dist/tools/*.js" } }',
+    'packages/b/tsconfig.json': TSCONFIG,
+    'packages/b/src/index.ts': "import { a } from '@acme/a';\nimport { gone } from '@acme/b/missing';\nimport { tool } from '@acme/b/tools/hammer';\nexport const b = (): unknown => [a, gone, tool];\n",
+    'packages/b/src/tools/hammer.ts': 'export const tool = 1;\n',
+  });
+  const out = JSON.parse(unknot(dir, '--all', '--format', 'json').stdout);
+  assert.deepEqual((out.findings as Finding[]).map((f) => `${f.rule} ${f.key}`), ['module-cycle packages/a/src <-> packages/b/src']);
+  assert.equal(out.unresolved, 1);
+  assert.equal(out.files, 4);
+});
+
+test('a file is read under the tsconfig that lists it, even when another project imports it first', () => {
+  const dir = project({
+    'package.json': '{ "name": "root" }',
+    'apps/web/package.json': '{ "name": "web" }',
+    'apps/web/tsconfig.json': '{ "compilerOptions": { "target": "ES2022", "module": "ESNext", "moduleResolution": "Bundler", "strict": true, "noEmit": true, "verbatimModuleSyntax": true }, "include": ["**/*.ts"] }',
+    'apps/web/main.ts': "import { Service } from 'core';\nexport const main = (s: Service) => s;\n",
+    'packages/core/package.json': '{ "name": "core", "main": "src/index.ts" }',
+    'packages/core/tsconfig.json': TSCONFIG,
+    'packages/core/src/index.ts': "export { Service } from './service';\n",
+    'packages/core/src/service.ts': "import { Helper } from '../lib/helper';\nexport class Service {\n  run(h: Helper) {\n    return h;\n  }\n}\n",
+    'packages/core/lib/helper.ts': "import { Service } from '../src/service';\nexport class Helper {\n  of(s: Service) {\n    return s;\n  }\n}\n",
+  });
+  assert.deepEqual(rulesOf(dir), []);
+});
+
+test('prop drilling is followed through props unpacked in the body and through wrapped default exports', () => {
+  const dir = project({
+    'tsconfig.json': '{ "compilerOptions": { "target": "ES2022", "module": "ESNext", "moduleResolution": "Bundler", "strict": true, "noEmit": true, "jsx": "preserve" }, "include": ["src"] }',
+    'src/Shell.tsx': "import Layout from './Layout';\nexport function Shell(props: { user: string; theme: string }) {\n  const { user, theme } = props;\n  return <Layout user={user} theme={theme} />;\n}\n",
+    'src/Layout.tsx': "import Panel from './Panel';\ndeclare const memo: <T>(c: T) => T;\nfunction Layout(props: { user: string; theme: string }) {\n  const { user, theme: mode } = props;\n  return <div className={mode}><Panel user={user} /></div>;\n}\nexport default memo(Layout);\n",
+    'src/Panel.tsx': "import { Field } from './Field';\ndeclare const memo: <T>(c: T) => T;\nexport default memo(function ({ user }: { user: string }) {\n  return <Field user={user} />;\n});\n",
+    'src/Field.tsx': "export const Field = ({ user }: { user: string }) => <b>{user}</b>;\n",
+  });
+  const out = JSON.parse(unknot(dir, '--all', '--format', 'json').stdout);
+  assert.deepEqual(out.findings.map((f: { rule: string; key: string }) => `${f.rule} ${f.key}`), ['prop-drilling src/Shell.tsx#Shell.user']);
+  assert.equal(out.findings[0].body[0], 'Shell ━▶ Layout ━▶ Panel ━▶ Field');
+});
+
+test('props unpacked in the body with a rest element keep the component out of prop drilling', () => {
+  const dir = project({
+    'tsconfig.json': '{ "compilerOptions": { "target": "ES2022", "module": "ESNext", "moduleResolution": "Bundler", "strict": true, "noEmit": true, "jsx": "preserve" }, "include": ["src"] }',
+    'src/Shell.tsx': "import { Layout } from './Layout';\nexport function Shell(props: { user: string }) {\n  const { user } = props;\n  return <Layout user={user} />;\n}\n",
+    'src/Layout.tsx': "import { Panel } from './Panel';\nexport function Layout(props: { user: string }) {\n  const { user, ...rest } = props;\n  return <Panel user={user} {...rest} />;\n}\n",
+    'src/Panel.tsx': "import { Field } from './Field';\nexport function Panel(props: { user: string }) {\n  const { user } = props;\n  return <Field user={user} />;\n}\n",
+    'src/Field.tsx': "export const Field = ({ user }: { user: string }) => <b>{user}</b>;\n",
+  });
+  assert.deepEqual(rulesOf(dir), []);
+});
+
+test('a file under two tsconfigs is read with the nearest one, so its path aliases resolve', () => {
+  const dir = project({
+    'tsconfig.json': '{ "compilerOptions": { "target": "ES2022", "module": "ESNext", "moduleResolution": "Bundler", "strict": true, "noEmit": true } }',
+    'apps/web/tsconfig.json': '{ "compilerOptions": { "target": "ES2022", "module": "ESNext", "moduleResolution": "Bundler", "strict": true, "noEmit": true, "baseUrl": ".", "paths": { "@/*": ["./*"] } }, "include": ["**/*.ts"] }',
+    'apps/web/x/x.ts': "import { y } from '@/y/y';\nexport const x = (): unknown => y;\n",
+    'apps/web/y/y.ts': "import { x } from '@/x/x';\nexport const y = (): unknown => x;\n",
+    'tools/build.ts': 'export const build = 1;\n',
+  });
+  const out = JSON.parse(unknot(dir, '--all', '--format', 'json').stdout);
+  assert.equal(out.unresolved, 0);
+  assert.equal(out.files, 3);
+  assert.deepEqual(out.findings.map((f: { rule: string }) => f.rule), ['module-cycle']);
+});
+
+test('a root tsconfig that only references other projects does not hide their files', () => {
+  const base = '{ "compilerOptions": { "target": "ES2022", "module": "ESNext", "moduleResolution": "Bundler", "strict": true, "composite": true, "declaration": true, "outDir": "out" }, "include": ["src"] }';
+  const dir = project({
+    'tsconfig.json': '{ "references": [{ "path": "./packages/a" }, { "path": "./packages/b" }] }',
+    'packages/a/tsconfig.json': base,
+    'packages/a/src/x/x.ts': "import { y } from '../y/y';\nexport const x = (): unknown => y;\n",
+    'packages/a/src/y/y.ts': "import { x } from '../x/x';\nexport const y = (): unknown => x;\n",
+    'packages/b/tsconfig.json': base,
+    'packages/b/src/one.ts': 'export const one = 1;\n',
+    'tools/build.ts': 'export const build = 1;\n',
+  });
+  const out = JSON.parse(unknot(dir, '--all', '--format', 'json').stdout);
+  assert.equal(out.files, 4);
+  assert.deepEqual((out.findings as Finding[]).map((f) => `${f.rule} ${f.key}`), ['module-cycle packages/a/src/x <-> packages/a/src/y']);
+});
+
+test('a folder cycle costs more with every folder in it', async () => {
+  const { score } = await import('../src/score.ts');
+  const pair = score([finding('module-cycle', 'a <-> b')], 700).knots;
+  const four = score([finding('module-cycle', 'a <-> b <-> c <-> d')], 700).knots;
+  assert.equal(pair, 5);
+  assert.equal(four, 6);
+  const big = Array.from({ length: 1002 }, (_, i) => `f${i}`).join(' <-> ');
+  assert.equal(score([finding('module-cycle', big)], 9700).grade, 'F');
+});
+
+test('a workspace import lands on the source the package really exposes', () => {
+  const pair = (manifest: string, files: Record<string, string>, spec = 'k') => {
+    const dir = project({
+      'package.json': '{ "name": "root" }',
+      'packages/app/package.json': '{ "name": "app", "main": "main.ts" }',
+      'packages/app/tsconfig.json': TSCONFIG,
+      'packages/app/main.ts': `import { k } from '${spec}';\nexport const app = (): unknown => k;\n`,
+      'packages/k/package.json': manifest,
+      'packages/k/tsconfig.json': '{ "compilerOptions": { "target": "ES2022", "module": "ESNext", "moduleResolution": "Bundler", "strict": true, "noEmit": true, "allowJs": true }, "include": ["**/*.ts", "**/*.js"], "exclude": ["dist"] }',
+      ...Object.fromEntries(Object.entries(files).map(([name, text]) => [`packages/k/${name}`, text])),
+    });
+    return rulesOf(dir);
+  };
+  const back = "import { app } from 'app';\nexport const k = (): unknown => app;\n";
+  const plain = 'export const k = 1;\n';
+  assert.deepEqual(pair('{ "name": "k", "main": "lib/index.js" }', { 'lib/index.ts': back, 'index.ts': plain }), ['module-cycle packages/app <-> packages/k/lib']);
+  assert.deepEqual(pair('{ "name": "k", "main": "dist" }', { 'dist/index.js': plain, 'src/index.ts': back }), ['module-cycle packages/app <-> packages/k/src']);
+  assert.deepEqual(pair('{ "name": "k", "main": "index.js", "types": "./types.d.ts" }', { 'index.js': "module.exports = require('./dist');\n", 'types.d.ts': 'export declare const k: number;\n', 'src/index.ts': back }), ['module-cycle packages/app <-> packages/k/src']);
+  assert.deepEqual(pair('{ "name": "k" }', { 'types.ts': back, 'src/index.ts': plain }, 'k/types'), ['module-cycle packages/app <-> packages/k']);
+  assert.deepEqual(pair('{ "name": "k", "exports": { "./lib/*": "./lib/*.ts" } }', { 'lib/utils.ts': plain, 'src/utils.ts': back }, 'k/lib/utils'), []);
+  assert.deepEqual(pair('{ "name": "k", "exports": { "./internal/*": null, "./*": "./src/*.ts" } }', { 'src/internal/x.ts': back }, 'k/internal/x'), []);
+  assert.deepEqual(pair('{ "name": "k", "workspaces": ["plugins/*"], "main": "src/index.ts" }', { 'src/index.ts': back }), ['module-cycle packages/app <-> packages/k/src']);
 });

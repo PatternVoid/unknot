@@ -5,10 +5,11 @@
  "created": "2025-02-24",
  "pushed": "2026-11-26",
  "desc": "Let's use AI to Earn!",
- "measuredAt": "2026-11-28T12:43:42.788Z",
+ "measuredAt": "2026-11-29T13:04:11.344Z",
  "commit": "218833291ee3b39e5dd6e6a7af2d156893cc9fc6",
- "seconds": 5.5,
- "files": 1437,
+ "seconds": 4.9,
+ "files": 1445,
+ "unresolved": 0,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -70,6 +71,22 @@
     "project/aitoearn-web/src/components/PublishDialog/usePublishDialogStorageStore.tsx imports project/aitoearn-web/src/components/PublishDialog/usePublishDialog.ts"
    ],
    "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "project/aitoearn-web/src/store/account.ts <-> project/aitoearn-web/src/store/agent/handlers/action.handlers.ts <-> project/aitoearn-web/src/store/agent/handlers/index.ts <-> project/aitoearn-web/src/store/agent/index.ts <-> project/aitoearn-web/src/store/index.ts <-> project/aitoearn-web/src/store/plugin/hooks.ts <-> project/aitoearn-web/src/store/plugin/index.ts <-> project/aitoearn-web/src/store/plugin/store.ts <-> project/aitoearn-web/src/store/plugin/utils.ts <-> project/aitoearn-web/src/store/user/index.ts",
+   "title": "10 files import each other",
+   "at": "project/aitoearn-web/src/store/account.ts",
+   "notes": [
+    "project/aitoearn-web/src/store/account.ts imports project/aitoearn-web/src/store/plugin/index.ts",
+    "project/aitoearn-web/src/store/plugin/index.ts imports project/aitoearn-web/src/store/plugin/store.ts",
+    "project/aitoearn-web/src/store/plugin/store.ts imports project/aitoearn-web/src/store/account.ts"
+   ],
+   "body": [
+    "in the cycle: project/aitoearn-web/src/store/account.ts, project/aitoearn-web/src/store/agent/handlers/action.handlers.ts, project/aitoearn-web/src/store/agent/handlers/index.ts, project/aitoearn-web/src/store/agent/index.ts, project/aitoearn-web/src/store/index.ts, project/aitoearn-web/src/store/plugin/hooks.ts, project/aitoearn-web/src/store/plugin/index.ts, and 3 more"
+   ],
+   "part": "module-cycle",
    "status": "new"
   },
   {

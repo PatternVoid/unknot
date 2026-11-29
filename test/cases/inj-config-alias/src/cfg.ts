@@ -1,0 +1,10 @@
+export type C0 = { url: string };
+export type C1 = { url: string };
+export type C2 = { url: string };
+export type C3 = { url: string };
+export type C4 = { url: string };
+export type C5 = { url: string };
+export type C6 = { url: string };
+export type C7 = { url: string };
+export type C8 = { url: string };
+export type C9 = { url: string };

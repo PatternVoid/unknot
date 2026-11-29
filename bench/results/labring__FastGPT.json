@@ -5,10 +5,11 @@
  "created": "2023-02-23",
  "pushed": "2026-11-26",
  "desc": "FastGPT is a knowledge-based platform built on the LLMs, offers a comprehensive suite of out-of-the-box capabilities such as data processing",
- "measuredAt": "2026-11-28T12:43:04.322Z",
+ "measuredAt": "2026-11-29T13:03:27.573Z",
  "commit": "668e9668673f4de605847ab1dfd0ae9bd40f1df5",
- "seconds": 29.7,
- "files": 4055,
+ "seconds": 16.1,
+ "files": 4057,
+ "unresolved": 1,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -94,6 +95,19 @@
     "packages/service/core/dataset/apiDataset/index.ts imports packages/service/core/dataset/apiDataset/custom/api.ts"
    ],
    "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/service/core/dataset/collection/controller.ts <-> packages/service/core/dataset/collection/utils.ts",
+   "title": "2 files import each other",
+   "at": "packages/service/core/dataset/collection/controller.ts",
+   "notes": [
+    "packages/service/core/dataset/collection/controller.ts imports packages/service/core/dataset/collection/utils.ts",
+    "packages/service/core/dataset/collection/utils.ts imports packages/service/core/dataset/collection/controller.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
    "status": "new"
   },
   {
@@ -201,7 +215,7 @@
   {
    "rule": "long-file",
    "key": "cli/src/domain/workflow/workflow-local-service.ts",
-   "title": "`cli/src/domain/workflow/workflow-local-service.ts` is long: it has 1632 lines, more than 1500",
+   "title": "`cli/src/domain/workflow/workflow-local-service.ts` is long: it has 1621 lines, more than 1500",
    "at": "cli/src/domain/workflow/workflow-local-service.ts:1",
    "notes": [],
    "body": [],
@@ -311,6 +325,19 @@
   },
   {
    "rule": "module-cycle",
+   "key": "packages/service/core/ai/model <-> packages/service/core/ai/modelStatus",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/service/core/ai/model/cleanup.ts",
+   "notes": [
+    "upward import: packages/service/core/ai/model/cleanup.ts -> packages/service/core/ai/modelStatus/schema.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/service/core/ai/model ◀ packages/service/core/ai/modelStatus"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
    "key": "packages/web/components/common/Avatar <-> packages/web/components/common/Image <-> packages/web/components/common/MyMenu <-> packages/web/components/common/MyModal <-> packages/web/components/common/MyPopover <-> packages/web/components/common/MySelect <-> packages/web/components/common/TagFilter <-> packages/web/components/v2/common/MyModal <-> packages/web/hooks",
    "title": "9 modules import each other; 5 imports go against the layers",
    "at": "packages/web/hooks/useConfirm.tsx",
@@ -373,6 +400,51 @@
    ],
    "body": [
     "layers, lowest first: projects/app/src/web/core/chat/context ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/panels ◀ projects/app/src/web/common/system ◀ projects/app/src/components/ProTip ◀ projects/app/src/components/common/ComplianceTip ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/WorkflowBuilder/presentation ◀ projects/app/src/web/common/api ◀ projects/app/src/web/common/file ◀ projects/app/src/components/common/Modal ◀ projects/app/src/web/common/hooks ◀ projects/app/src/web/common/middle/tracks ◀ projects/app/src/web/core/ai ◀ projects/app/src/web/core/app/api ◀ projects/app/src/web/core/chat/feedback ◀ projects/app/src/web/core/chat/history ◀ projects/app/src/web/core/chat/inputGuide ◀ projects/app/src/web/core/chat/record ◀ projects/app/src/web/core/dataset ◀ projects/app/src/web/core/dataset/api ◀ projects/app/src/components/Markdown/components ◀ projects/app/src/web/core/dataset/hooks ◀ projects/app/src/web/core/dataset/context ◀ projects/app/src/pageComponents/dataset/detail/Form ◀ projects/app/src/pageComponents/dataset/detail/Import ◀ projects/app/src/web/core/plugin/team ◀ projects/app/src/web/core/plugin/toolTag ◀ projects/app/src/web/core/skill ◀ projects/app/src/web/support/outLink ◀ projects/app/src/web/support/user/team ◀ projects/app/src/web/support/user/team/group ◀ projects/app/src/web/support/user/team/org ◀ projects/app/src/web/support/wallet/bill ◀ projects/app/src/web/support/wallet/sub/discountCoupon ◀ projects/app/src/web/core/ai/model ◀ projects/app/src/pageComponents/dataset/detail/components/InputDataModal ◀ projects/app/src/web/core/chat ◀ projects/app/src/components/core/chat/ChatContainer/context ◀ projects/app/src/web/support/user ◀ projects/app/src/components/core/ai/ModelTable ◀ projects/app/src/components/support/wallet ◀ projects/app/src/pageComponents/app/detail/Publish ◀ projects/app/src/pageComponents/app/detail/hooks ◀ projects/app/src/pageComponents/chat/slider ◀ projects/app/src/web/common/file/hooks ◀ projects/app/src/components/core/app/FileSelector ◀ projects/app/src/components/core/app/InputGuideConfig ◀ projects/app/src/components/core/chat/components ◀ projects/app/src/web/core/workflow ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/nodes/components/ToolParamsEditModal ◀ projects/app/src/components/core/chat/ChatContainer/ChatBox/utils ◀ projects/app/src/web/core/chat/inputDraft ◀ projects/app/src/components/core/chat/ChatContainer/ChatBox/hooks ◀ projects/app/src/components/core/chat/ChatContainer/PluginRunBox ◀ projects/app/src/web/core/workflow/editor/session ◀ projects/app/src/web/core/app ◀ projects/app/src/web/common/utils ◀ projects/app/src/components/core/chat/ChatContainer/ChatBox ◀ projects/app/src/components/core/chat/ChatAgentHelper ◀ projects/app/src/components/common/folder ◀ projects/app/src/components/support/permission/MemberManager ◀ projects/app/src/components/core/ai ◀ projects/app/src/components/Select ◀ projects/app/src/components/common/PromptEditor/OptimizerPopover ◀ projects/app/src/components/core/app/formRender ◀ projects/app/src/components/core/chat/ChatContainer/components ◀ projects/app/src/pageComponents/account/team/OrgManage ◀ projects/app/src/pageComponents/app/detail ◀ projects/app/src/pageComponents/app/tool ◀ projects/app/src/pageComponents/price ◀ projects/app/src/components/support/wallet/NotSufficientModal ◀ projects/app/src/components/core/skill ◀ projects/app/src/web/core/dataset/components ◀ projects/app/src/components/core/app ◀ projects/app/src/pageComponents/app/detail/Edit/FormComponent/ToolSelector ◀ projects/app/src/pageComponents/app/detail/Edit/ChatAgent/hooks ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/WorkflowBuilder/hooks ◀ projects/app/src/components/core/dataset ◀ projects/app/src/components/core/chat/ChatContainer/ChatBox/components ◀ projects/app/src/pageComponents/chat ◀ projects/app/src/pageComponents/chat/ChatQuoteList ◀ projects/app/src/pageComponents/dataset/detail ◀ projects/app/src/pageComponents/app/detail/Edit/FormComponent ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/canvas ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/context ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/debug ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/nodes/render/Handle ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/utils ◀ projects/app/src/pageComponents/chat/SandboxEditor ◀ projects/app/src/pageComponents/app/detail/Logs ◀ projects/app/src/pageComponents/dashboard/skill/detail ◀ projects/app/src/components/core/ai/SettingLLMModel ◀ projects/app/src/components/core/ai/AISettingModal ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/hooks ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/nodes/render ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/components ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/nodes/render/RenderOutput ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/nodes/render/RenderToolInput ◀ projects/app/src/pageComponents/chat/ChatWindow ◀ projects/app/src/pages/dataset/detail ◀ projects/app/src/pageComponents/dataset/detail/CollectionCard ◀ projects/app/src/web/core/workflow/localDraft ◀ projects/app/src/web/support/user/loginRedirect ◀ projects/app/src/pageComponents/dataset/detail/Import/components ◀ projects/app/src/pageComponents/app/detail/components ◀ projects/app/src/pageComponents/app/detail/Edit/ChatAgent ◀ projects/app/src/pageComponents/app/detail/Edit/SimpleApp ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/nodes/components ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/nodes/render/RenderInput ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/nodes/NodeAgent ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/Flow/nodes/render/RenderInput/templates ◀ projects/app/src/pageComponents/dashboard/agent/utils ◀ projects/app/src/pageComponents/app/detail/WorkflowComponents/WorkflowBuilder ◀ projects/app/src/pageComponents/app/detail/Workflow/components ◀ projects/app/src/components/core/chat/ChatContainer/ChatBox/Input ◀ projects/app/src/components/core/chat/components/AIResponseBox/WorkflowBuilder ◀ projects/app/src/components/core/chat/components/Interactive ◀ projects/app/src/components/core/chat/components/AIResponseBox ◀ projects/app/src/components/core/chat/ChatContainer/ChatBox/components/AIChatBubble"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "projects/app/src/components/core/chat/ChatContainer/ChatBox/components/AIChatBubble/ProcessingGroup.tsx#ProcessingGroup.allowedCitationIds",
+   "title": "`allowedCitationIds` passes through 3 components that never use it",
+   "at": "projects/app/src/components/core/chat/ChatContainer/ChatBox/components/AIChatBubble/ProcessingGroup.tsx:63",
+   "notes": [
+    "projects/app/src/components/core/chat/ChatContainer/ChatBox/components/AIChatBubble/ProcessingGroup.tsx:63: ProcessingGroup only hands `allowedCitationIds` down",
+    "projects/app/src/components/core/chat/components/AIResponseBox/index.tsx:202: AIResponseBox only hands `allowedCitationIds` down",
+    "projects/app/src/components/core/chat/components/AIResponseBox/RenderText.tsx:62: RenderText only hands `allowedCitationIds` down"
+   ],
+   "body": [
+    "ProcessingGroup ━▶ AIResponseBox ━▶ RenderText ━▶ Markdown"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "projects/app/src/components/core/chat/ChatContainer/ChatBox/components/AIChatBubble/ProcessingGroup.tsx#ProcessingGroup.onOpenCiteModal",
+   "title": "`onOpenCiteModal` passes through 3 components that never use it",
+   "at": "projects/app/src/components/core/chat/ChatContainer/ChatBox/components/AIChatBubble/ProcessingGroup.tsx:62",
+   "notes": [
+    "projects/app/src/components/core/chat/ChatContainer/ChatBox/components/AIChatBubble/ProcessingGroup.tsx:62: ProcessingGroup only hands `onOpenCiteModal` down",
+    "projects/app/src/components/core/chat/components/AIResponseBox/index.tsx:201: AIResponseBox only hands `onOpenCiteModal` down",
+    "projects/app/src/components/core/chat/components/AIResponseBox/RenderText.tsx:63: RenderText only hands `onOpenCiteModal` down"
+   ],
+   "body": [
+    "ProcessingGroup ━▶ AIResponseBox ━▶ RenderText ━▶ Markdown"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "projects/app/src/components/core/chat/ChatContainer/ChatBox/components/AIChatBubble/ProcessingGroup.tsx#ProcessingGroup.responseData",
+   "title": "`responseData` passes through 3 components that never use it",
+   "at": "projects/app/src/components/core/chat/ChatContainer/ChatBox/components/AIChatBubble/ProcessingGroup.tsx:58",
+   "notes": [
+    "projects/app/src/components/core/chat/ChatContainer/ChatBox/components/AIChatBubble/ProcessingGroup.tsx:58: ProcessingGroup only hands `responseData` down",
+    "projects/app/src/components/core/chat/components/AIResponseBox/index.tsx:221: AIResponseBox only hands `responseData` down",
+    "projects/app/src/components/core/chat/components/AIResponseBox/RenderUserFormInteractive.tsx:142: RenderUserFormInteractive only hands `responseData` down"
+   ],
+   "body": [
+    "ProcessingGroup ━▶ AIResponseBox ━▶ RenderUserFormInteractive ━▶ RenderStandardUserFormInteractive"
    ],
    "status": "new"
   },

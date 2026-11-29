@@ -5,10 +5,11 @@
  "created": "2023-03-06",
  "pushed": "2026-11-18",
  "desc": "Powerful AI Client",
- "measuredAt": "2026-11-28T12:39:42.491Z",
+ "measuredAt": "2026-11-29T12:59:52.832Z",
  "commit": "446bcf43e7a89a0411218821de54d87d7f3cfe11",
- "seconds": 4.7,
- "files": 1476,
+ "seconds": 5.4,
+ "files": 1477,
+ "unresolved": 0,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -60,6 +61,22 @@
    "body": [
     "in the cycle: packages/chatbox-core/src/persistence/session-row-import-sql.ts, packages/chatbox-core/src/persistence/session-row-local-sql.ts, packages/chatbox-core/src/persistence/session-row-sql.ts, packages/chatbox-core/src/persistence/session-row-transfer-sql.ts"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/renderer/platform/desktop_platform.ts <-> src/renderer/platform/index.ts <-> src/renderer/platform/mobile_platform.ts <-> src/renderer/platform/storages.ts <-> src/renderer/platform/web_platform.ts <-> src/renderer/platform/web_platform_utils.ts",
+   "title": "6 files import each other",
+   "at": "src/renderer/platform/desktop_platform.ts",
+   "notes": [
+    "src/renderer/platform/desktop_platform.ts imports src/renderer/platform/web_platform_utils.ts",
+    "src/renderer/platform/web_platform_utils.ts imports src/renderer/platform/index.ts",
+    "src/renderer/platform/index.ts imports src/renderer/platform/desktop_platform.ts"
+   ],
+   "body": [
+    "in the cycle: src/renderer/platform/desktop_platform.ts, src/renderer/platform/index.ts, src/renderer/platform/mobile_platform.ts, src/renderer/platform/storages.ts, src/renderer/platform/web_platform.ts, src/renderer/platform/web_platform_utils.ts"
+   ],
+   "part": "module-cycle",
    "status": "new"
   },
   {
@@ -144,6 +161,23 @@
   },
   {
    "rule": "module-cycle",
+   "key": "packages/chatbox-core/src <-> packages/chatbox-core/src/domain/settings <-> packages/chatbox-core/src/types <-> src/shared <-> src/shared/mobile-work <-> src/shared/models <-> src/shared/models/utils <-> src/shared/oauth <-> src/shared/providers <-> src/shared/request <-> src/shared/services <-> src/shared/types <-> src/shared/utils",
+   "title": "13 modules import each other; 5 imports go against the layers",
+   "at": "src/shared/defaults.ts",
+   "notes": [
+    "upward import: src/shared/defaults.ts -> packages/chatbox-core/src/domain/settings/index.ts",
+    "upward import: src/shared/models/abstract-ai-sdk.ts -> src/shared/utils/reasoning-control.ts",
+    "upward import: src/shared/models/index.ts -> src/shared/providers/index.ts",
+    "upward import: src/shared/providers/reasoning-replay-source.ts -> src/shared/request/chatbox-api-origin.ts",
+    "upward import: src/shared/types/settings.ts -> packages/chatbox-core/src/domain/settings/settings-schema.ts"
+   ],
+   "body": [
+    "layers, lowest first: src/shared/types ◀ packages/chatbox-core/src/types ◀ src/shared/models/utils ◀ src/shared/oauth ◀ src/shared ◀ src/shared/models ◀ src/shared/providers ◀ src/shared/utils ◀ src/shared/request ◀ src/shared/services ◀ packages/chatbox-core/src ◀ src/shared/mobile-work ◀ packages/chatbox-core/src/domain/settings"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
    "key": "packages/chatbox-core/src/application/context <-> packages/chatbox-core/src/generation",
    "title": "2 modules import each other; 1 import goes against the layers",
    "at": "packages/chatbox-core/src/application/context/compaction-summary.ts",
@@ -180,17 +214,19 @@
    "status": "new"
   },
   {
-   "rule": "module-cycle",
-   "key": "src/shared/models <-> src/shared/providers <-> src/shared/request <-> src/shared/utils",
-   "title": "4 modules import each other; 3 imports go against the layers",
-   "at": "src/shared/models/abstract-ai-sdk.ts",
+   "rule": "shallow-module",
+   "key": "src/renderer/stores/copilotStore.ts",
+   "title": "`src/renderer/stores/copilotStore.ts` has 5 functions that only pass their arguments on",
+   "at": "src/renderer/stores/copilotStore.ts:25",
    "notes": [
-    "upward import: src/shared/models/abstract-ai-sdk.ts -> src/shared/utils/reasoning-control.ts",
-    "upward import: src/shared/models/index.ts -> src/shared/providers/index.ts",
-    "upward import: src/shared/providers/reasoning-replay-source.ts -> src/shared/request/chatbox-api-origin.ts"
+    "src/renderer/stores/copilotStore.ts:25: enableCopilotMemory ━▶ rendererMemoryService.livePreferences.enable (packages/chatbox-core/src/application/memory/MemoryPreferences.ts)",
+    "src/renderer/stores/copilotStore.ts:30: disableCopilotMemory ━▶ rendererMemoryService.livePreferences.disable (packages/chatbox-core/src/application/memory/MemoryPreferences.ts)",
+    "src/renderer/stores/copilotStore.ts:35: readCopilotMemoryEnabled ━▶ rendererMemoryService.livePreferences.isEnabled (packages/chatbox-core/src/application/memory/MemoryPreferences.ts)",
+    "src/renderer/stores/copilotStore.ts:40: getCopilotMemorySelection ━▶ rendererMemoryService.livePreferences.select (packages/chatbox-core/src/application/memory/MemoryPreferences.ts)",
+    "src/renderer/stores/copilotStore.ts:56: getPausedCallMemoryScope ━▶ rendererMemoryService.livePreferences.pausedScope (packages/chatbox-core/src/application/memory/MemoryPreferences.ts)"
    ],
    "body": [
-    "layers, lowest first: src/shared/models ◀ src/shared/providers ◀ src/shared/utils ◀ src/shared/request"
+    "each one adds a name to learn and hides nothing"
    ],
    "status": "new"
   },

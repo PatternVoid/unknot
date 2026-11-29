@@ -5,10 +5,11 @@
  "created": "2026-01-29",
  "pushed": "2026-11-20",
  "desc": "短剧、漫剧制作工具 Toonflow：开源 AI 视频创作平台，集成剧本创作、智能分镜、角色与场景资产管理、图像生成和视频生成。融合无限画布、AI Agent 与可视化工作流，支持本地部署、自选模型、跨平台客户端、MCP 与插件扩展。Open-source AI short dr",
- "measuredAt": "2026-11-28T12:45:43.906Z",
+ "measuredAt": "2026-11-29T13:07:00.078Z",
  "commit": "eecf51547af47eb504822186bd3f2dee369125ff",
- "seconds": 14.4,
- "files": 2031,
+ "seconds": 14.3,
+ "files": 2037,
+ "unresolved": 1,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -69,6 +70,32 @@
    "body": [
     "GB.up ◀━ packages/nodes/trumanMap/src/masterArchitecture"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/server/src/agent/mentionFiles.ts <-> apps/server/src/utils.ts",
+   "title": "2 files import each other",
+   "at": "apps/server/src/agent/mentionFiles.ts",
+   "notes": [
+    "apps/server/src/agent/mentionFiles.ts imports apps/server/src/utils.ts",
+    "apps/server/src/utils.ts imports apps/server/src/agent/mentionFiles.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/server/src/agent/runtime/delegation.ts <-> apps/server/src/agent/runtime/index.ts",
+   "title": "2 files import each other",
+   "at": "apps/server/src/agent/runtime/delegation.ts",
+   "notes": [
+    "apps/server/src/agent/runtime/delegation.ts imports apps/server/src/agent/runtime/index.ts",
+    "apps/server/src/agent/runtime/index.ts imports apps/server/src/agent/runtime/delegation.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
    "status": "new"
   },
   {
@@ -195,18 +222,6 @@
    "body": [
     "layers, lowest first: packages/nodes/trumanMap/src/masterObjects ◀ packages/nodes/trumanMap/src/masterTransport ◀ packages/nodes/trumanMap/src/masterArchitecture"
    ],
-   "status": "new"
-  },
-  {
-   "rule": "shared-state",
-   "key": "apps/web/src/stores/multiTenant.ts#currentUser",
-   "title": "`currentUser` is module state that 2 other files change",
-   "at": "apps/web/src/stores/multiTenant.ts:4",
-   "notes": [
-    "apps/web/src/bootstrap/multiTenant.ts:15: writes to currentUser",
-    "apps/web/src/pages/multiTenant/index.vue:33: writes to currentUser"
-   ],
-   "body": [],
    "status": "new"
   },
   {

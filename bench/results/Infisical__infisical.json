@@ -5,10 +5,11 @@
  "created": "2022-08-05",
  "pushed": "2026-11-26",
  "desc": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",
- "measuredAt": "2026-11-28T12:41:45.110Z",
+ "measuredAt": "2026-11-29T13:02:17.155Z",
  "commit": "264bafd356b58fd08571b925c7352192f5120947",
- "seconds": 21.7,
- "files": 8712,
+ "seconds": 22.8,
+ "files": 8732,
+ "unresolved": 0,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -267,6 +268,21 @@
   },
   {
    "rule": "import-cycle",
+   "key": "backend/src/services/secret-sync/1password/1password-sync-fns.ts <-> backend/src/services/secret-sync/1password/index.ts <-> backend/src/services/secret-sync/aws-parameter-store/aws-parameter-store-sync-fns.ts <-> backend/src/services/secret-sync/aws-parameter-store/index.ts <-> backend/src/services/secret-sync/aws-secrets-manager/aws-secrets-manager-sync-fns.ts <-> backend/src/services/secret-sync/aws-secrets-manager/index.ts <-> backend/src/services/secret-sync/azure-app-configuration/azure-app-configuration-sync-fns.ts <-> backend/src/services/secret-sync/azure-app-configuration/index.ts <-> backend/src/services/secret-sync/azure-key-vault/azure-key-vault-sync-fns.ts <-> backend/src/services/secret-sync/azure-key-vault/index.ts <-> backend/src/services/secret-sync/bitbucket/bitbucket-sync-fns.ts <-> backend/src/services/secret-sync/bitbucket/index.ts <-> backend/src/services/secret-sync/camunda/camunda-sync-fns.ts <-> backend/src/services/secret-sync/camunda/index.ts <-> backend/src/services/secret-sync/checkly/checkly-sync-fns.ts <-> backend/src/services/secret-sync/circleci/circleci-sync-fns.ts <-> backend/src/services/secret-sync/circleci/index.ts <-> backend/src/services/secret-sync/cloud66/cloud66-sync-fns.ts <-> backend/src/services/secret-sync/cloud66/index.ts <-> backend/src/services/secret-sync/cloudflare-pages/cloudflare-pages-fns.ts <-> backend/src/services/secret-sync/cloudflare-secrets-store/cloudflare-secrets-store-sync-fns.ts <-> backend/src/services/secret-sync/cloudflare-secrets-store/index.ts <-> backend/src/services/secret-sync/cloudflare-workers/cloudflare-workers-binding-fns.ts <-> backend/src/services/secret-sync/cloudflare-workers/cloudflare-workers-fns.ts <-> backend/src/services/secret-sync/cloudflare-workers/cloudflare-workers-preview-fns.ts <-> backend/src/services/secret-sync/cloudflare-workers/cloudflare-workers-version-fns.ts <-> backend/src/services/secret-sync/cloudflare-workers/index.ts <-> backend/src/services/secret-sync/convex/convex-sync-fns.ts <-> backend/src/services/secret-sync/convex/index.ts <-> backend/src/services/secret-sync/coolify/coolify-sync-fns.ts <-> backend/src/services/secret-sync/coolify/index.ts <-> backend/src/services/secret-sync/databricks/databricks-sync-fns.ts <-> backend/src/services/secret-sync/databricks/index.ts <-> backend/src/services/secret-sync/daytona/daytona-sync-fns.ts <-> backend/src/services/secret-sync/daytona/index.ts <-> backend/src/services/secret-sync/devin/devin-sync-fns.ts <-> backend/src/services/secret-sync/devin/index.ts <-> backend/src/services/secret-sync/digital-ocean-app-platform/digital-ocean-app-platform-sync-fns.ts <-> backend/src/services/secret-sync/digital-ocean-app-platform/index.ts <-> backend/src/services/secret-sync/external-infisical/external-infisical-sync-fns.ts <-> backend/src/services/secret-sync/external-infisical/index.ts <-> backend/src/services/secret-sync/flyio/flyio-sync-fns.ts <-> backend/src/services/secret-sync/flyio/index.ts <-> backend/src/services/secret-sync/gcp/gcp-sync-fns.ts <-> backend/src/services/secret-sync/github/github-sync-fns.ts <-> backend/src/services/secret-sync/github/index.ts <-> backend/src/services/secret-sync/gitlab/gitlab-sync-fns.ts <-> backend/src/services/secret-sync/gitlab/index.ts <-> backend/src/services/secret-sync/hasura-cloud/hasura-cloud-sync-fns.ts <-> backend/src/services/secret-sync/hc-vault/hc-vault-sync-fns.ts <-> backend/src/services/secret-sync/hc-vault/index.ts <-> backend/src/services/secret-sync/heroku/heroku-sync-fns.ts <-> backend/src/services/secret-sync/heroku/index.ts <-> backend/src/services/secret-sync/humanitec/humanitec-sync-fns.ts <-> backend/src/services/secret-sync/humanitec/index.ts <-> backend/src/services/secret-sync/jenkins/index.ts <-> backend/src/services/secret-sync/jenkins/jenkins-sync-fns.ts <-> backend/src/services/secret-sync/keeper/index.ts <-> backend/src/services/secret-sync/keeper/keeper-sync-fns.ts <-> backend/src/services/secret-sync/laravel-forge/index.ts <-> backend/src/services/secret-sync/laravel-forge/laravel-forge-sync-fns.ts <-> backend/src/services/secret-sync/netlify/index.ts <-> backend/src/services/secret-sync/netlify/netlify-sync-fns.ts <-> backend/src/services/secret-sync/northflank/index.ts <-> backend/src/services/secret-sync/northflank/northflank-sync-fns.ts <-> backend/src/services/secret-sync/octopus-deploy/index.ts <-> backend/src/services/secret-sync/octopus-deploy/octopus-deploy-sync-fns.ts <-> backend/src/services/secret-sync/ona/index.ts <-> backend/src/services/secret-sync/ona/ona-sync-fns.ts <-> backend/src/services/secret-sync/ovh/index.ts <-> backend/src/services/secret-sync/ovh/ovh-sync-fns.ts <-> backend/src/services/secret-sync/portainer/index.ts <-> backend/src/services/secret-sync/portainer/portainer-sync-fns.ts <-> backend/src/services/secret-sync/qovery/index.ts <-> backend/src/services/secret-sync/qovery/qovery-sync-fns.ts <-> backend/src/services/secret-sync/railway/railway-sync-fns.ts <-> backend/src/services/secret-sync/render/index.ts <-> backend/src/services/secret-sync/render/render-sync-fns.ts <-> backend/src/services/secret-sync/rundeck/index.ts <-> backend/src/services/secret-sync/rundeck/rundeck-sync-fns.ts <-> backend/src/services/secret-sync/secret-sync-fns.ts <-> backend/src/services/secret-sync/snowflake/index.ts <-> backend/src/services/secret-sync/snowflake/snowflake-sync-fns.ts <-> backend/src/services/secret-sync/spacelift/index.ts <-> backend/src/services/secret-sync/spacelift/spacelift-sync-fns.ts <-> backend/src/services/secret-sync/supabase/index.ts <-> backend/src/services/secret-sync/supabase/supabase-sync-fns.ts <-> backend/src/services/secret-sync/teamcity/index.ts <-> backend/src/services/secret-sync/teamcity/teamcity-sync-fns.ts <-> backend/src/services/secret-sync/terraform-cloud/index.ts <-> backend/src/services/secret-sync/terraform-cloud/terraform-cloud-sync-fns.ts <-> backend/src/services/secret-sync/travis-ci/index.ts <-> backend/src/services/secret-sync/travis-ci/travis-ci-sync-fns.ts <-> backend/src/services/secret-sync/trigger-dev/index.ts <-> backend/src/services/secret-sync/trigger-dev/trigger-dev-sync-fns.ts <-> backend/src/services/secret-sync/vercel/index.ts <-> backend/src/services/secret-sync/vercel/vercel-sync-fns.ts <-> backend/src/services/secret-sync/windmill/index.ts <-> backend/src/services/secret-sync/windmill/windmill-sync-fns.ts <-> backend/src/services/secret-sync/zabbix/index.ts <-> backend/src/services/secret-sync/zabbix/zabbix-sync-fns.ts",
+   "title": "101 files import each other",
+   "at": "backend/src/services/secret-sync/checkly/checkly-sync-fns.ts",
+   "notes": [
+    "backend/src/services/secret-sync/checkly/checkly-sync-fns.ts imports backend/src/services/secret-sync/secret-sync-fns.ts",
+    "backend/src/services/secret-sync/secret-sync-fns.ts imports backend/src/services/secret-sync/checkly/checkly-sync-fns.ts"
+   ],
+   "body": [
+    "in the cycle: backend/src/services/secret-sync/1password/1password-sync-fns.ts, backend/src/services/secret-sync/1password/index.ts, backend/src/services/secret-sync/aws-parameter-store/aws-parameter-store-sync-fns.ts, backend/src/services/secret-sync/aws-parameter-store/index.ts, backend/src/services/secret-sync/aws-secrets-manager/aws-secrets-manager-sync-fns.ts, backend/src/services/secret-sync/aws-secrets-manager/index.ts, backend/src/services/secret-sync/azure-app-configuration/azure-app-configuration-sync-fns.ts, and 94 more"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
    "key": "frontend/src/components/agent-vault/OAuthVariableFields.tsx <-> frontend/src/components/agent-vault/VariableFormSheet.tsx <-> frontend/src/components/agent-vault/service-sheet/CredentialFields.tsx <-> frontend/src/components/agent-vault/service-sheet/OAuthAuthorizeCard.tsx <-> frontend/src/components/agent-vault/service-sheet/OAuthVariableField.tsx <-> frontend/src/components/agent-vault/useOAuthVariableCreation.tsx",
    "title": "6 files import each other",
    "at": "frontend/src/components/agent-vault/service-sheet/CredentialFields.tsx",
@@ -296,6 +312,37 @@
     "closes only through a barrel, the cheap fix:",
     "  frontend/src/pages/organization/NetworkingPage/components/GatewayTab/components/PoolHealthBadge.tsx imports frontend/src/components/v3/index.ts: import frontend/src/components/v3/generic/Badge/Badge.tsx directly"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "frontend/src/hooks/api/identities/index.tsx <-> frontend/src/hooks/api/identities/mutations.tsx <-> frontend/src/hooks/api/index.tsx <-> frontend/src/hooks/api/orgIdentity/index.ts <-> frontend/src/hooks/api/orgIdentity/mutations.tsx <-> frontend/src/hooks/api/projectIdentity/index.tsx <-> frontend/src/hooks/api/projectIdentity/mutations.tsx <-> frontend/src/hooks/api/projectIdentityMembership/index.ts <-> frontend/src/hooks/api/projectIdentityMembership/mutations.tsx <-> frontend/src/hooks/api/projectIdentityMembership/queries.ts",
+   "title": "10 files import each other",
+   "at": "frontend/src/hooks/api/identities/index.tsx",
+   "notes": [
+    "frontend/src/hooks/api/identities/index.tsx imports frontend/src/hooks/api/identities/mutations.tsx",
+    "frontend/src/hooks/api/identities/mutations.tsx imports frontend/src/hooks/api/index.tsx",
+    "frontend/src/hooks/api/index.tsx imports frontend/src/hooks/api/identities/index.tsx"
+   ],
+   "body": [
+    "in the cycle: frontend/src/hooks/api/identities/index.tsx, frontend/src/hooks/api/identities/mutations.tsx, frontend/src/hooks/api/index.tsx, frontend/src/hooks/api/orgIdentity/index.ts, frontend/src/hooks/api/orgIdentity/mutations.tsx, frontend/src/hooks/api/projectIdentity/index.tsx, frontend/src/hooks/api/projectIdentity/mutations.tsx, and 3 more"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "frontend/src/hooks/api/secretSyncs/index.ts <-> frontend/src/hooks/api/secretSyncs/useDuplicateDestinationCheck.ts <-> frontend/src/hooks/api/secretSyncs/useRecursiveConflictsCheck.ts",
+   "title": "3 files import each other",
+   "at": "frontend/src/hooks/api/secretSyncs/index.ts",
+   "notes": [
+    "frontend/src/hooks/api/secretSyncs/index.ts imports frontend/src/hooks/api/secretSyncs/useDuplicateDestinationCheck.ts",
+    "frontend/src/hooks/api/secretSyncs/useDuplicateDestinationCheck.ts imports frontend/src/hooks/api/secretSyncs/index.ts"
+   ],
+   "body": [
+    "in the cycle: frontend/src/hooks/api/secretSyncs/index.ts, frontend/src/hooks/api/secretSyncs/useDuplicateDestinationCheck.ts, frontend/src/hooks/api/secretSyncs/useRecursiveConflictsCheck.ts"
+   ],
+   "part": "module-cycle",
    "status": "new"
   },
   {
@@ -356,7 +403,7 @@
   {
    "rule": "long-file",
    "key": "backend/src/ee/services/audit-log/audit-log-types.ts",
-   "title": "`backend/src/ee/services/audit-log/audit-log-types.ts` is long: it has 8742 lines, more than 1500",
+   "title": "`backend/src/ee/services/audit-log/audit-log-types.ts` is long: it has 7974 lines, more than 1500",
    "at": "backend/src/ee/services/audit-log/audit-log-types.ts:1",
    "notes": [],
    "body": [],
@@ -428,7 +475,7 @@
   {
    "rule": "long-file",
    "key": "backend/src/server/routes/v1/project-router.ts",
-   "title": "`backend/src/server/routes/v1/project-router.ts` is long: it has 1891 lines, more than 1500",
+   "title": "`backend/src/server/routes/v1/project-router.ts` is long: it has 1874 lines, more than 1500",
    "at": "backend/src/server/routes/v1/project-router.ts:1",
    "notes": [],
    "body": [],
@@ -518,7 +565,7 @@
   {
    "rule": "long-file",
    "key": "backend/src/services/folder-commit/folder-commit-service.ts",
-   "title": "`backend/src/services/folder-commit/folder-commit-service.ts` is long: it has 2148 lines, more than 1500",
+   "title": "`backend/src/services/folder-commit/folder-commit-service.ts` is long: it has 2134 lines, more than 1500",
    "at": "backend/src/services/folder-commit/folder-commit-service.ts:1",
    "notes": [],
    "body": [],
@@ -626,7 +673,7 @@
   {
    "rule": "long-file",
    "key": "backend/src/services/signer/signer-service.ts",
-   "title": "`backend/src/services/signer/signer-service.ts` is long: it has 2981 lines, more than 1500",
+   "title": "`backend/src/services/signer/signer-service.ts` is long: it has 2975 lines, more than 1500",
    "at": "backend/src/services/signer/signer-service.ts:1",
    "notes": [],
    "body": [],
@@ -635,7 +682,7 @@
   {
    "rule": "long-file",
    "key": "backend/src/services/telemetry/telemetry-types.ts",
-   "title": "`backend/src/services/telemetry/telemetry-types.ts` is long: it has 2663 lines, more than 1500",
+   "title": "`backend/src/services/telemetry/telemetry-types.ts` is long: it has 2369 lines, more than 1500",
    "at": "backend/src/services/telemetry/telemetry-types.ts:1",
    "notes": [],
    "body": [],
@@ -689,7 +736,7 @@
   {
    "rule": "long-file",
    "key": "frontend/src/pages/cert-manager/PoliciesPage/components/CertificatePoliciesTab/CreatePolicyModal.tsx",
-   "title": "`frontend/src/pages/cert-manager/PoliciesPage/components/CertificatePoliciesTab/CreatePolicyModal.tsx` is long: it has 1770 lines, more than 1500",
+   "title": "`frontend/src/pages/cert-manager/PoliciesPage/components/CertificatePoliciesTab/CreatePolicyModal.tsx` is long: it has 1769 lines, more than 1500",
    "at": "frontend/src/pages/cert-manager/PoliciesPage/components/CertificatePoliciesTab/CreatePolicyModal.tsx:1",
    "notes": [],
    "body": [],
@@ -707,7 +754,7 @@
   {
    "rule": "long-file",
    "key": "frontend/src/pages/secret-manager/OverviewPage/components/SelectionPanel/components/MoveSecretsDialog/MoveSecretsDialog.tsx",
-   "title": "`frontend/src/pages/secret-manager/OverviewPage/components/SelectionPanel/components/MoveSecretsDialog/MoveSecretsDialog.tsx` is long: it has 1686 lines, more than 1500",
+   "title": "`frontend/src/pages/secret-manager/OverviewPage/components/SelectionPanel/components/MoveSecretsDialog/MoveSecretsDialog.tsx` is long: it has 1681 lines, more than 1500",
    "at": "frontend/src/pages/secret-manager/OverviewPage/components/SelectionPanel/components/MoveSecretsDialog/MoveSecretsDialog.tsx:1",
    "notes": [],
    "body": [],
@@ -716,17 +763,8 @@
   {
    "rule": "long-file",
    "key": "frontend/src/pages/secret-manager/OverviewPage/OverviewPage.tsx",
-   "title": "`frontend/src/pages/secret-manager/OverviewPage/OverviewPage.tsx` is long: it has 5229 lines, more than 1500",
+   "title": "`frontend/src/pages/secret-manager/OverviewPage/OverviewPage.tsx` is long: it has 5215 lines, more than 1500",
    "at": "frontend/src/pages/secret-manager/OverviewPage/OverviewPage.tsx:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "frontend/src/routeTree.gen.ts",
-   "title": "`frontend/src/routeTree.gen.ts` is long: it has 6898 lines, more than 1500",
-   "at": "frontend/src/routeTree.gen.ts:1",
    "notes": [],
    "body": [],
    "status": "new"
@@ -1146,21 +1184,6 @@
    ],
    "body": [
     "AlertAction ━▶ AddAlertModal ━▶ AlertForm ━▶ ChannelsField"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "shallow-module",
-   "key": "backend/src/services/identity/identity-fns.ts",
-   "title": "`backend/src/services/identity/identity-fns.ts` has 3 functions that only pass their arguments on",
-   "at": "backend/src/services/identity/identity-fns.ts:9",
-   "notes": [
-    "backend/src/services/identity/identity-fns.ts:9: lockoutIndexKey ━▶ KeyStorePrefixes.IdentityLockoutIndex (backend/src/keystore/keystore.ts)",
-    "backend/src/services/identity/identity-fns.ts:10: lockoutMember ━▶ KeyStorePrefixes.IdentityLockoutMember (backend/src/keystore/keystore.ts)",
-    "backend/src/services/identity/identity-fns.ts:11: lockoutItemKey ━▶ KeyStorePrefixes.IdentityLockoutState (backend/src/keystore/keystore.ts)"
-   ],
-   "body": [
-    "each one adds a name to learn and hides nothing"
    ],
    "status": "new"
   },

@@ -1,6 +1,6 @@
 ---
 name: untie
-description: Fix structural findings reported by unknot (module-cycle, import-cycle, tangle, field-leak, shared-state, shallow-module, wide-injection, forward-ref, prop-drilling, wide-component, duplicate-type, wide-directory, long-file) from first principles. Use when the unknot Stop hook blocks the turn, when `npx --yes unknot@0.1.4` prints findings, or when asked to untie a knot, break an import cycle, or clean up the architecture of a TypeScript or JavaScript project.
+description: Fix structural findings reported by unknot (module-cycle, import-cycle, tangle, field-leak, shared-state, shallow-module, wide-injection, forward-ref, prop-drilling, wide-component, duplicate-type, wide-directory, long-file) from first principles. Use when the unknot Stop hook blocks the turn, when `npx --yes unknot@0.2.0` prints findings, or when asked to untie a knot, break an import cycle, or clean up the architecture of a TypeScript or JavaScript project.
 ---
 
 # Untie a knot
@@ -12,18 +12,18 @@ unknot reports places where the structure of the code works against the next cha
 - Never add entries to `.unknot.allow` and never run `--update-allow` to make a new finding go away. The allow file records debt that existed before; new knots are fixed.
 - Do not move code around until the finding disappears. Decide what the right structure is, then make the smallest change that gets there.
 - Fix all findings of one class or one cycle together. Half a fix leaves a new knot.
-- After the change run `npx --yes unknot@0.1.4` again and the project's own checks (types, tests).
+- After the change run `npx --yes unknot@0.2.0` again and the project's own checks (types, tests).
 
 ## How to read a finding
 
 ```text
-error[module-cycle]: 4 modules import each other; 2 imports go against the layers
-  --> src/payments/refunds.ts
-  = note: upward import: src/payments/refunds.ts -> src/orders/orders.service.ts
-    layers, lowest first: src/common ◀ src/payments ◀ src/shipping ◀ src/orders
+error[module-cycle]: 2 modules import each other; 1 import goes against the layers
+  --> src/orders/orders.service.ts
+  = note: upward import: src/orders/orders.service.ts -> src/payments/refunds.ts
+    layers, lowest first: src/orders ◀ src/payments
 ```
 
-The title says what is wrong, the notes name the exact files and lines, the last line shows the shape. `npx --yes unknot@0.1.4 --explain <rule>` prints what a rule means and how to fix it.
+The title says what is wrong, the notes name the exact files and lines, the last line shows the shape. `npx --yes unknot@0.2.0 --explain <rule>` prints what a rule means and how to fix it.
 
 ## The fix for each knot
 

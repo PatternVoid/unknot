@@ -5,10 +5,11 @@
  "created": "2024-04-15",
  "pushed": "2026-11-26",
  "desc": "Knowledge infrastructure to make your agents smarter. Search, scrape and access 550+ data providers through one API.",
- "measuredAt": "2026-11-28T12:32:26.424Z",
+ "measuredAt": "2026-11-29T12:53:32.104Z",
  "commit": "68291b7a8c27d60b848a58f26e271be808912735",
- "seconds": 2.4,
- "files": 271,
+ "seconds": 3,
+ "files": 274,
+ "unresolved": 13,
  "findings": [
   {
    "rule": "field-leak",
@@ -35,6 +36,19 @@
    "body": [
     "in the cycle: apps/api/src/lib/admin-auth.ts, apps/api/src/lib/auth-denied-log.ts, apps/api/src/lib/http-metrics.ts"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/api/src/scraper/WebScraper/crawler.ts <-> apps/api/src/scraper/WebScraper/sitemap.ts",
+   "title": "2 files import each other",
+   "at": "apps/api/src/scraper/WebScraper/crawler.ts",
+   "notes": [
+    "apps/api/src/scraper/WebScraper/crawler.ts imports apps/api/src/scraper/WebScraper/sitemap.ts",
+    "apps/api/src/scraper/WebScraper/sitemap.ts imports apps/api/src/scraper/WebScraper/crawler.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
    "status": "new"
   },
   {

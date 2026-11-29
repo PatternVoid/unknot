@@ -5,10 +5,11 @@
  "created": "2023-02-12",
  "pushed": "2026-11-25",
  "desc": "Enhanced ChatGPT Clone: Features Agents, MCP, Skills, DeepSeek, Anthropic, AWS, OpenAI, Responses API, Azure, Groq, o1, GPT-5, Mistral, Open",
- "measuredAt": "2026-11-28T12:39:11.524Z",
+ "measuredAt": "2026-11-29T12:58:59.431Z",
  "commit": "4700c44eb77c142b4f9f8b87476924f22890eb39",
- "seconds": 17.4,
- "files": 3703,
+ "seconds": 24,
+ "files": 4169,
+ "unresolved": 0,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -138,8 +139,23 @@
    ],
    "body": [
     "ResumableRun.editPrefixCleared ◀━ packages/chat/src/core/resumable",
-    "also changed outside: submission, reconnectTimeout, stream, reconnectAttempt, pendingActionRetry, replacementHandoff, identityConfirmed, subscribedEpoch, runEndPublished",
-    "kept: stopForegroundReattach, editPrefixFirstPartFolded, prefixStateGenerationId"
+    "also changed outside: editPrefixFirstPartFolded, runEndPublished, submission, reconnectTimeout, stream, reconnectAttempt, pendingActionRetry, replacementHandoff, identityConfirmed, subscribedEpoch",
+    "kept: stopForegroundReattach, prefixStateGenerationId"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/chat/src/core/resumable/run.ts#ResumableRun.editPrefixFirstPartFolded",
+   "title": "`ResumableRun.editPrefixFirstPartFolded` is changed outside `ResumableRun`: 1 file in 1 module",
+   "at": "packages/chat/src/core/resumable/run.ts:69",
+   "notes": [
+    "client/src/hooks/SSE/events.ts:95"
+   ],
+   "body": [
+    "ResumableRun.editPrefixFirstPartFolded ◀━ client/src/hooks/SSE",
+    "also changed outside: runEndPublished, submission, reconnectTimeout, stream, reconnectAttempt, pendingActionRetry, replacementHandoff, identityConfirmed, editPrefixCleared, subscribedEpoch",
+    "kept: stopForegroundReattach, prefixStateGenerationId"
    ],
    "status": "new"
   },
@@ -155,8 +171,8 @@
    ],
    "body": [
     "ResumableRun.identityConfirmed ◀━ packages/chat/src/core/resumable",
-    "also changed outside: submission, reconnectTimeout, stream, reconnectAttempt, pendingActionRetry, replacementHandoff, editPrefixCleared, subscribedEpoch, runEndPublished",
-    "kept: stopForegroundReattach, editPrefixFirstPartFolded, prefixStateGenerationId"
+    "also changed outside: editPrefixFirstPartFolded, runEndPublished, submission, reconnectTimeout, stream, reconnectAttempt, pendingActionRetry, replacementHandoff, editPrefixCleared, subscribedEpoch",
+    "kept: stopForegroundReattach, prefixStateGenerationId"
    ],
    "status": "new"
   },
@@ -170,8 +186,8 @@
    ],
    "body": [
     "ResumableRun.pendingActionRetry ◀━ packages/chat/src/core/resumable",
-    "also changed outside: submission, reconnectTimeout, stream, reconnectAttempt, replacementHandoff, identityConfirmed, editPrefixCleared, subscribedEpoch, runEndPublished",
-    "kept: stopForegroundReattach, editPrefixFirstPartFolded, prefixStateGenerationId"
+    "also changed outside: editPrefixFirstPartFolded, runEndPublished, submission, reconnectTimeout, stream, reconnectAttempt, replacementHandoff, identityConfirmed, editPrefixCleared, subscribedEpoch",
+    "kept: stopForegroundReattach, prefixStateGenerationId"
    ],
    "status": "new"
   },
@@ -192,8 +208,8 @@
    ],
    "body": [
     "ResumableRun.reconnectAttempt ◀━ packages/chat/src/core/resumable",
-    "also changed outside: submission, reconnectTimeout, stream, pendingActionRetry, replacementHandoff, identityConfirmed, editPrefixCleared, subscribedEpoch, runEndPublished",
-    "kept: stopForegroundReattach, editPrefixFirstPartFolded, prefixStateGenerationId"
+    "also changed outside: editPrefixFirstPartFolded, runEndPublished, submission, reconnectTimeout, stream, pendingActionRetry, replacementHandoff, identityConfirmed, editPrefixCleared, subscribedEpoch",
+    "kept: stopForegroundReattach, prefixStateGenerationId"
    ],
    "status": "new"
   },
@@ -207,8 +223,8 @@
    ],
    "body": [
     "ResumableRun.reconnectTimeout ◀━ packages/chat/src/core/resumable",
-    "also changed outside: submission, stream, reconnectAttempt, pendingActionRetry, replacementHandoff, identityConfirmed, editPrefixCleared, subscribedEpoch, runEndPublished",
-    "kept: stopForegroundReattach, editPrefixFirstPartFolded, prefixStateGenerationId"
+    "also changed outside: editPrefixFirstPartFolded, runEndPublished, submission, stream, reconnectAttempt, pendingActionRetry, replacementHandoff, identityConfirmed, editPrefixCleared, subscribedEpoch",
+    "kept: stopForegroundReattach, prefixStateGenerationId"
    ],
    "status": "new"
   },
@@ -224,23 +240,24 @@
    ],
    "body": [
     "ResumableRun.replacementHandoff ◀━ packages/chat/src/core/resumable",
-    "also changed outside: submission, reconnectTimeout, stream, reconnectAttempt, pendingActionRetry, identityConfirmed, editPrefixCleared, subscribedEpoch, runEndPublished",
-    "kept: stopForegroundReattach, editPrefixFirstPartFolded, prefixStateGenerationId"
+    "also changed outside: editPrefixFirstPartFolded, runEndPublished, submission, reconnectTimeout, stream, reconnectAttempt, pendingActionRetry, identityConfirmed, editPrefixCleared, subscribedEpoch",
+    "kept: stopForegroundReattach, prefixStateGenerationId"
    ],
    "status": "new"
   },
   {
    "rule": "field-leak",
    "key": "packages/chat/src/core/resumable/run.ts#ResumableRun.runEndPublished",
-   "title": "`ResumableRun.runEndPublished` is changed outside `ResumableRun`: 1 file in 1 module",
+   "title": "`ResumableRun.runEndPublished` is changed outside `ResumableRun`: 2 files in 2 modules",
    "at": "packages/chat/src/core/resumable/run.ts:78",
    "notes": [
+    "client/src/hooks/SSE/pane.ts:67",
     "packages/chat/src/core/resumable/mount.ts:214"
    ],
    "body": [
-    "ResumableRun.runEndPublished ◀━ packages/chat/src/core/resumable",
-    "also changed outside: submission, reconnectTimeout, stream, reconnectAttempt, pendingActionRetry, replacementHandoff, identityConfirmed, editPrefixCleared, subscribedEpoch",
-    "kept: stopForegroundReattach, editPrefixFirstPartFolded, prefixStateGenerationId"
+    "ResumableRun.runEndPublished ◀━ client/src/hooks/SSE, packages/chat/src/core/resumable",
+    "also changed outside: editPrefixFirstPartFolded, submission, reconnectTimeout, stream, reconnectAttempt, pendingActionRetry, replacementHandoff, identityConfirmed, editPrefixCleared, subscribedEpoch",
+    "kept: stopForegroundReattach, prefixStateGenerationId"
    ],
    "status": "new"
   },
@@ -255,8 +272,8 @@
    ],
    "body": [
     "ResumableRun.stream ◀━ packages/chat/src/core/resumable",
-    "also changed outside: submission, reconnectTimeout, reconnectAttempt, pendingActionRetry, replacementHandoff, identityConfirmed, editPrefixCleared, subscribedEpoch, runEndPublished",
-    "kept: stopForegroundReattach, editPrefixFirstPartFolded, prefixStateGenerationId"
+    "also changed outside: editPrefixFirstPartFolded, runEndPublished, submission, reconnectTimeout, reconnectAttempt, pendingActionRetry, replacementHandoff, identityConfirmed, editPrefixCleared, subscribedEpoch",
+    "kept: stopForegroundReattach, prefixStateGenerationId"
    ],
    "status": "new"
   },
@@ -273,8 +290,8 @@
    ],
    "body": [
     "ResumableRun.submission ◀━ packages/chat/src/core/resumable",
-    "also changed outside: reconnectTimeout, stream, reconnectAttempt, pendingActionRetry, replacementHandoff, identityConfirmed, editPrefixCleared, subscribedEpoch, runEndPublished",
-    "kept: stopForegroundReattach, editPrefixFirstPartFolded, prefixStateGenerationId"
+    "also changed outside: editPrefixFirstPartFolded, runEndPublished, reconnectTimeout, stream, reconnectAttempt, pendingActionRetry, replacementHandoff, identityConfirmed, editPrefixCleared, subscribedEpoch",
+    "kept: stopForegroundReattach, prefixStateGenerationId"
    ],
    "status": "new"
   },
@@ -289,8 +306,8 @@
    ],
    "body": [
     "ResumableRun.subscribedEpoch ◀━ packages/chat/src/core/resumable",
-    "also changed outside: submission, reconnectTimeout, stream, reconnectAttempt, pendingActionRetry, replacementHandoff, identityConfirmed, editPrefixCleared, runEndPublished",
-    "kept: stopForegroundReattach, editPrefixFirstPartFolded, prefixStateGenerationId"
+    "also changed outside: editPrefixFirstPartFolded, runEndPublished, submission, reconnectTimeout, stream, reconnectAttempt, pendingActionRetry, replacementHandoff, identityConfirmed, editPrefixCleared",
+    "kept: stopForegroundReattach, prefixStateGenerationId"
    ],
    "status": "new"
   },
@@ -374,6 +391,20 @@
   },
   {
    "rule": "import-cycle",
+   "key": "client/src/components/Prompts/index.ts <-> client/src/components/Prompts/sidebar/PromptsAccordion.tsx <-> client/src/components/Prompts/sidebar/index.ts",
+   "title": "3 files import each other",
+   "at": "client/src/components/Prompts/index.ts",
+   "notes": [
+    "client/src/components/Prompts/index.ts imports client/src/components/Prompts/sidebar/index.ts",
+    "client/src/components/Prompts/sidebar/index.ts imports client/src/components/Prompts/sidebar/PromptsAccordion.tsx",
+    "client/src/components/Prompts/sidebar/PromptsAccordion.tsx imports client/src/components/Prompts/index.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
    "key": "client/src/components/Share/Message.tsx <-> client/src/components/Share/MultiMessage.tsx",
    "title": "2 files import each other",
    "at": "client/src/components/Share/Message.tsx",
@@ -381,6 +412,84 @@
     "client/src/components/Share/Message.tsx imports client/src/components/Share/MultiMessage.tsx",
     "client/src/components/Share/MultiMessage.tsx imports client/src/components/Share/Message.tsx"
    ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "client/src/hooks/Agents/index.ts <-> client/src/hooks/Agents/useSelectAgent.ts <-> client/src/hooks/Config/index.ts <-> client/src/hooks/Config/useAppStartup.ts <-> client/src/hooks/Conversations/index.ts <-> client/src/hooks/Conversations/useExportConversation.ts <-> client/src/hooks/Conversations/useMultiConvo.ts <-> client/src/hooks/Conversations/useNewChat.ts <-> client/src/hooks/Conversations/usePresets.ts <-> client/src/hooks/Conversations/useReplyAlerts.ts <-> client/src/hooks/Endpoint/index.ts <-> client/src/hooks/Endpoint/useEndpoints.ts <-> client/src/hooks/Files/index.ts <-> client/src/hooks/Files/useDelayedUploadToast.ts <-> client/src/hooks/Files/useDeleteFilesFromTable.tsx <-> client/src/hooks/Files/useDragHelpers.ts <-> client/src/hooks/Files/useFileDeletion.ts <-> client/src/hooks/Files/useFileHandling.ts <-> client/src/hooks/Files/useFileUploadRouter.ts <-> client/src/hooks/Files/usePastedTextEdit.ts <-> client/src/hooks/Files/useSharePointFileHandling.ts <-> client/src/hooks/Files/useSharePointPicker.ts <-> client/src/hooks/Input/index.ts <-> client/src/hooks/Input/useComposerBindings.ts <-> client/src/hooks/Input/useQueryParams.ts <-> client/src/hooks/Input/useSpeechToText.ts <-> client/src/hooks/Input/useSpeechToTextBrowser.ts <-> client/src/hooks/Input/useTextarea.ts <-> client/src/hooks/MCP/index.ts <-> client/src/hooks/MCP/useMCPServerManager.ts <-> client/src/hooks/MCP/useRemoveMCPTool.ts <-> client/src/hooks/Nav/index.ts <-> client/src/hooks/Nav/useShowMarketplace.ts <-> client/src/hooks/Prompts/index.ts <-> client/src/hooks/Prompts/useCategories.tsx <-> client/src/hooks/Sharing/index.ts <-> client/src/hooks/Sharing/useCanSharePublic.ts <-> client/src/hooks/Sharing/usePeoplePickerPermissions.ts <-> client/src/hooks/Skills/index.ts <-> client/src/hooks/Skills/useSkillActiveState.ts <-> client/src/hooks/index.ts <-> client/src/hooks/useFavorites.ts <-> client/src/hooks/useKeyboardShortcuts.ts <-> client/src/hooks/useNewConvo.ts",
+   "title": "44 files import each other",
+   "at": "client/src/hooks/index.ts",
+   "notes": [
+    "client/src/hooks/index.ts imports client/src/hooks/useNewConvo.ts",
+    "client/src/hooks/useNewConvo.ts imports client/src/hooks/index.ts"
+   ],
+   "body": [
+    "in the cycle: client/src/hooks/Agents/index.ts, client/src/hooks/Agents/useSelectAgent.ts, client/src/hooks/Config/index.ts, client/src/hooks/Config/useAppStartup.ts, client/src/hooks/Conversations/index.ts, client/src/hooks/Conversations/useExportConversation.ts, client/src/hooks/Conversations/useMultiConvo.ts, and 37 more"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "api/app/clients/BaseClient.js",
+   "title": "`api/app/clients/BaseClient.js` is long: it has 1544 lines, more than 1500",
+   "at": "api/app/clients/BaseClient.js:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "api/server/controllers/agents/client.js",
+   "title": "`api/server/controllers/agents/client.js` is long: it has 4727 lines, more than 1500",
+   "at": "api/server/controllers/agents/client.js:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "api/server/controllers/agents/request.js",
+   "title": "`api/server/controllers/agents/request.js` is long: it has 3053 lines, more than 1500",
+   "at": "api/server/controllers/agents/request.js:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "api/server/controllers/agents/resume.js",
+   "title": "`api/server/controllers/agents/resume.js` is long: it has 1847 lines, more than 1500",
+   "at": "api/server/controllers/agents/resume.js:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "api/server/controllers/agents/v1.js",
+   "title": "`api/server/controllers/agents/v1.js` is long: it has 1743 lines, more than 1500",
+   "at": "api/server/controllers/agents/v1.js:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "api/server/services/Endpoints/agents/initialize.js",
+   "title": "`api/server/services/Endpoints/agents/initialize.js` is long: it has 1761 lines, more than 1500",
+   "at": "api/server/services/Endpoints/agents/initialize.js:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "api/server/services/ToolService.js",
+   "title": "`api/server/services/ToolService.js` is long: it has 2071 lines, more than 1500",
+   "at": "api/server/services/ToolService.js:1",
+   "notes": [],
    "body": [],
    "status": "new"
   },
@@ -584,15 +693,6 @@
   },
   {
    "rule": "long-file",
-   "key": "packages/data-provider/src/config.ts",
-   "title": "`packages/data-provider/src/config.ts` is long: it has 2182 lines, more than 1500",
-   "at": "packages/data-provider/src/config.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "packages/data-provider/src/data-service.ts",
    "title": "`packages/data-provider/src/data-service.ts` is long: it has 1854 lines, more than 1500",
    "at": "packages/data-provider/src/data-service.ts:1",
@@ -688,6 +788,56 @@
    "at": "packages/data-schemas/src/methods/triggerDelivery.ts:1",
    "notes": [],
    "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "api/app/clients <-> api/app/clients/tools/util <-> api/server/controllers <-> api/server/controllers/agents <-> api/server/controllers/assistants <-> api/server/middleware <-> api/server/services <-> api/server/services/Endpoints/agents <-> api/server/services/Files <-> api/server/services/Runs <-> api/server/services/Schedules <-> api/server/services/Skills <-> api/server/services/Threads <-> api/strategies",
+   "title": "14 modules import each other; 15 imports go against the layers",
+   "at": "api/server/controllers/UserController.js",
+   "notes": [
+    "upward import: api/server/controllers/UserController.js -> api/server/services/Schedules/index.js",
+    "upward import: api/server/services/AssistantService.js -> api/app/clients/index.js",
+    "upward import: api/server/services/Endpoints/agents/skillDeps.js -> api/server/services/Skills/deletion.js",
+    "upward import: api/server/services/Endpoints/agents/initialize.js -> api/server/controllers/ModelController.js",
+    "upward import: api/server/services/ToolService.js -> api/app/clients/tools/util/fileSearch.js",
+    "upward import: api/server/services/ToolService.js -> api/app/clients/tools/util/index.js",
+    "upward import: api/server/services/Endpoints/agents/initialize.js -> api/server/controllers/agents/callbacks.js",
+    "upward import: api/server/services/Endpoints/agents/initialize.js -> api/server/controllers/agents/client.js",
+    "upward import: api/server/services/Files/process.js -> api/server/controllers/assistants/v2.js",
+    "upward import: api/server/services/Files/process.js -> api/server/controllers/assistants/helpers.js",
+    "upward import: api/server/services/OboTokenService.js -> api/strategies/openidStrategy.js",
+    "upward import: api/server/services/OpenIDSessionRefresh.js -> api/strategies/openidStrategy.js"
+   ],
+   "body": [
+    "layers, lowest first: api/server/services ◀ api/server/services/Files ◀ api/app/clients ◀ api/app/clients/tools/util ◀ api/server/services/Threads ◀ api/server/services/Runs ◀ api/server/services/Endpoints/agents ◀ api/server/services/Skills ◀ api/server/controllers ◀ api/server/services/Schedules ◀ api/server/controllers/agents ◀ api/server/middleware ◀ api/server/controllers/assistants ◀ api/strategies"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "api/cache <-> api/models",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "api/cache/banViolation.js",
+   "notes": [
+    "upward import: api/cache/banViolation.js -> api/models/index.js"
+   ],
+   "body": [
+    "layers, lowest first: api/cache ◀ api/models"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "api/server/routes/agents <-> api/server/routes/files",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "api/server/routes/files/index.js",
+   "notes": [
+    "upward import: api/server/routes/files/index.js -> api/server/routes/agents/v1.js"
+   ],
+   "body": [
+    "layers, lowest first: api/server/routes/files ◀ api/server/routes/agents"
+   ],
    "status": "new"
   },
   {
@@ -812,6 +962,67 @@
   },
   {
    "rule": "prop-drilling",
+   "key": "client/src/components/Chat/Input/Composer/Bar.tsx#Bar.disabled",
+   "title": "`disabled` passes through 3 components that never use it",
+   "at": "client/src/components/Chat/Input/Composer/Bar.tsx:470",
+   "notes": [
+    "client/src/components/Chat/Input/Composer/Bar.tsx:470: Bar only hands `disabled` down",
+    "client/src/components/Chat/Input/Composer/Thinking.tsx:102: Thinking only hands `disabled` down",
+    "packages/chat/src/components/composer/bar/Reasoning.tsx:113: ReasoningControl only hands `disabled` down"
+   ],
+   "body": [
+    "Bar ━▶ Thinking ━▶ ReasoningControl ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "client/src/components/Chat/Input/TokenUsage/index.tsx#TokenUsageIndicator.currency",
+   "title": "`currency` passes through 3 components that never use it",
+   "at": "client/src/components/Chat/Input/TokenUsage/index.tsx:168",
+   "notes": [
+    "client/src/components/Chat/Input/TokenUsage/index.tsx:168: TokenUsageIndicator only hands `currency` down",
+    "client/src/components/Chat/Input/TokenUsage/index.tsx:70: ContextCard only hands `currency` down",
+    "packages/chat/src/components/composer/usage/Breakdown.tsx:671: Breakdown only hands `currency` down"
+   ],
+   "body": [
+    "TokenUsageIndicator ━▶ ContextCard ━▶ Breakdown ━▶ Usage"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "client/src/components/Chat/Messages/Content/ParallelContent.tsx#ParallelContentRenderer.createdAt",
+   "title": "`createdAt` passes through 3 components that never use it",
+   "at": "client/src/components/Chat/Messages/Content/ParallelContent.tsx:357",
+   "notes": [
+    "client/src/components/Chat/Messages/Content/ParallelContent.tsx:357: ParallelContentRenderer only hands `createdAt` down",
+    "client/src/components/Chat/Messages/Content/ParallelContent.tsx:227: ParallelColumns only hands `createdAt` down",
+    "client/src/components/Chat/Messages/Content/SiblingHeader.tsx:124: SiblingHeader only hands `createdAt` down"
+   ],
+   "body": [
+    "ParallelContentRenderer ━▶ ParallelColumns ━▶ SiblingHeader ━▶ MessageTimestamp"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "client/src/components/Chat/Trace/Inspector.tsx#Inspector.mcpIconMap",
+   "title": "`mcpIconMap` passes through 4 components that never use it",
+   "at": "client/src/components/Chat/Trace/Inspector.tsx:357",
+   "notes": [
+    "client/src/components/Chat/Trace/Inspector.tsx:357: Inspector only hands `mcpIconMap` down",
+    "client/src/components/Chat/Trace/Inspector.tsx:141: RecordContent only hands `mcpIconMap` down",
+    "client/src/components/Chat/Trace/Conversation.tsx:115: Conversation only hands `mcpIconMap` down",
+    "client/src/components/Chat/Trace/Conversation.tsx:50: Message only hands `mcpIconMap` down"
+   ],
+   "body": [
+    "Inspector ━▶ RecordContent ━▶ Conversation ━▶ Message ━▶ StackedToolIcons"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
    "key": "client/src/components/Prompts/dialogs/PreviewPrompt.tsx#PreviewPrompt.chatIndex",
    "title": "`chatIndex` passes through 3 components that never use it",
    "at": "client/src/components/Prompts/dialogs/PreviewPrompt.tsx:32",
@@ -839,6 +1050,36 @@
    ],
    "body": [
     "SkillsDialog ━▶ ItemDialog ━▶ ItemDialogBody ━▶ BuiltinSection ━▶ OrchestrationHub ━▶ AgentSubagents"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "client/src/components/UnifiedSidebar/UnifiedSidebar.tsx#UnifiedSidebar.switchToHistory",
+   "title": "`switchToHistory` passes through 3 components that never use it",
+   "at": "client/src/components/UnifiedSidebar/UnifiedSidebar.tsx:315",
+   "notes": [
+    "client/src/components/UnifiedSidebar/UnifiedSidebar.tsx:315: UnifiedSidebar only hands `switchToHistory` down",
+    "client/src/components/UnifiedSidebar/Sidebar.tsx:42: Sidebar only hands `switchToHistory` down",
+    "client/src/components/UnifiedSidebar/ExpandedPanel.tsx:174: ExpandedPanel only hands `switchToHistory` down"
+   ],
+   "body": [
+    "UnifiedSidebar ━▶ Sidebar ━▶ ExpandedPanel ━▶ NewChatButton"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/chat/src/components/messages/thread/Thread.tsx#Thread.setCurrentEditId",
+   "title": "`setCurrentEditId` passes through 3 components that never use it",
+   "at": "packages/chat/src/components/messages/thread/Thread.tsx:35",
+   "notes": [
+    "packages/chat/src/components/messages/thread/Thread.tsx:35: Thread only hands `setCurrentEditId` down",
+    "packages/chat/src/components/messages/thread/List.tsx:23: List only hands `setCurrentEditId` down",
+    "packages/chat/src/components/messages/thread/Row.tsx:36: Row only hands `setCurrentEditId` down"
+   ],
+   "body": [
+    "Thread ━▶ List ━▶ Row ━▶ ThreadMessage"
    ],
    "status": "new"
   },
@@ -912,6 +1153,24 @@
    "key": "packages/client/src/components/DataTable/DataTable.tsx#DataTable",
    "title": "`DataTable` holds 5 pieces of state and 13 effects, more than 15 together",
    "at": "packages/client/src/components/DataTable/DataTable.tsx:36",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "api/server/routes",
+   "title": "`api/server/routes/` is wide: it holds 45 files and directories, more than 40",
+   "at": "api/server/routes/accessPermissions.js",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "api/server/services",
+   "title": "`api/server/services/` is wide: it holds 42 files and directories, more than 40",
+   "at": "api/server/services/ActionService.js",
    "notes": [],
    "body": [],
    "status": "new"

@@ -5,10 +5,11 @@
  "created": "2024-08-06",
  "pushed": "2026-11-26",
  "desc": "Mastra is the modern TypeScript framework for AI-powered applications and agents.",
- "measuredAt": "2026-11-28T12:43:08.252Z",
+ "measuredAt": "2026-11-29T13:03:46.717Z",
  "commit": "da7f47fc46c2e1e81a830133b5c2f3c4d80b82f6",
- "seconds": 58.2,
- "files": 10512,
+ "seconds": 156.3,
+ "files": 10658,
+ "unresolved": 19,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -253,15 +254,30 @@
   },
   {
    "rule": "field-leak",
-   "key": "observability/mastra/src/spans/base.ts#BaseSpan.requestContext",
-   "title": "`BaseSpan.requestContext` is changed outside `BaseSpan`: 1 file in 1 module",
-   "at": "observability/mastra/src/spans/base.ts:262",
+   "key": "packages/_internal-core/src/base/MastraBase.ts#MastraBase.name",
+   "title": "`MastraBase.name` is changed outside `MastraBase`: 1 file in 1 module",
+   "at": "packages/_internal-core/src/base/MastraBase.ts:7",
    "notes": [
-    "observability/mastra/src/instances/base.ts:398"
+    "templates/template-agent-workflow-billing/src/mastra/workflows/image-kit.ts:72"
    ],
    "body": [
-    "BaseSpan.requestContext ◀━ observability/mastra/src/instances",
-    "kept: id, traceId, name, type, attributes, parent, startTime, endTime, isEvent, isInternal, tracingPolicy, observabilityInstance, input, output, outcome, stopReason, stopReasonContext, errorInfo, metadata, tags, links, traceState, entityType, entityId, entityName, externalParentSpanId, resumedFromSpanId, isExcluded, ownEntityVersionId"
+    "MastraBase.name ◀━ templates/template-agent-workflow-billing/src/mastra/workflows",
+    "kept: component"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/core/src/a2a/error.ts#MastraA2AError.taskId",
+   "title": "`MastraA2AError.taskId` is changed outside `MastraA2AError`: 2 files in 2 modules",
+   "at": "packages/core/src/a2a/error.ts:25",
+   "notes": [
+    "packages/server/src/server/a2a/protocol.ts:26",
+    "packages/server/src/server/handlers/a2a.ts:2405"
+   ],
+   "body": [
+    "MastraA2AError.taskId ◀━ packages/server/src/server/a2a, packages/server/src/server/handlers",
+    "kept: code, data"
    ],
    "status": "new"
   },
@@ -283,14 +299,15 @@
   {
    "rule": "field-leak",
    "key": "packages/core/src/agent/agent.ts#Agent.source",
-   "title": "`Agent.source` is changed outside `Agent`: 2 files in 2 modules",
+   "title": "`Agent.source` is changed outside `Agent`: 3 files in 3 modules",
    "at": "packages/core/src/agent/agent.ts:1109",
    "notes": [
     "packages/core/src/agent/durable/durable-agent.ts:739",
-    "packages/core/src/mastra/index.ts:3126"
+    "packages/core/src/mastra/index.ts:3126",
+    "packages/editor/src/namespaces/agent.ts:1274"
    ],
    "body": [
-    "Agent.source ◀━ packages/core/src/agent/durable, packages/core/src/mastra",
+    "Agent.source ◀━ packages/core/src/agent/durable, packages/core/src/mastra, packages/editor/src/namespaces",
     "also changed outside: maxRetries",
     "kept: model"
    ],
@@ -500,8 +517,8 @@
    ],
    "body": [
     "ObservationTurn.actorModelContext ◀━ packages/memory/src/processors/observational-memory",
-    "also changed outside: drainedPartKeys, writer, sendStateSignal, agent, requestContext, observabilityContext, responseMessageId",
-    "kept: memory, sendSignal"
+    "also changed outside: drainedPartKeys, writer, agent, requestContext, observabilityContext, responseMessageId",
+    "kept: memory, sendSignal, sendStateSignal"
    ],
    "status": "new"
   },
@@ -515,8 +532,8 @@
    ],
    "body": [
     "ObservationTurn.agent ◀━ packages/memory/src/processors/observational-memory",
-    "also changed outside: drainedPartKeys, writer, sendStateSignal, requestContext, observabilityContext, actorModelContext, responseMessageId",
-    "kept: memory, sendSignal"
+    "also changed outside: drainedPartKeys, writer, requestContext, observabilityContext, actorModelContext, responseMessageId",
+    "kept: memory, sendSignal, sendStateSignal"
    ],
    "status": "new"
   },
@@ -531,8 +548,8 @@
    ],
    "body": [
     "ObservationTurn.drainedPartKeys ◀━ packages/memory/src/processors/observational-memory/observation-turn, packages/memory/src/processors/observational-memory",
-    "also changed outside: writer, sendStateSignal, agent, requestContext, observabilityContext, actorModelContext, responseMessageId",
-    "kept: memory, sendSignal"
+    "also changed outside: writer, agent, requestContext, observabilityContext, actorModelContext, responseMessageId",
+    "kept: memory, sendSignal, sendStateSignal"
    ],
    "status": "new"
   },
@@ -546,8 +563,8 @@
    ],
    "body": [
     "ObservationTurn.observabilityContext ◀━ packages/memory/src/processors/observational-memory",
-    "also changed outside: drainedPartKeys, writer, sendStateSignal, agent, requestContext, actorModelContext, responseMessageId",
-    "kept: memory, sendSignal"
+    "also changed outside: drainedPartKeys, writer, agent, requestContext, actorModelContext, responseMessageId",
+    "kept: memory, sendSignal, sendStateSignal"
    ],
    "status": "new"
   },
@@ -561,8 +578,8 @@
    ],
    "body": [
     "ObservationTurn.requestContext ◀━ packages/memory/src/processors/observational-memory",
-    "also changed outside: drainedPartKeys, writer, sendStateSignal, agent, observabilityContext, actorModelContext, responseMessageId",
-    "kept: memory, sendSignal"
+    "also changed outside: drainedPartKeys, writer, agent, observabilityContext, actorModelContext, responseMessageId",
+    "kept: memory, sendSignal, sendStateSignal"
    ],
    "status": "new"
   },
@@ -576,23 +593,8 @@
    ],
    "body": [
     "ObservationTurn.responseMessageId ◀━ packages/memory/src/processors/observational-memory",
-    "also changed outside: drainedPartKeys, writer, sendStateSignal, agent, requestContext, observabilityContext, actorModelContext",
-    "kept: memory, sendSignal"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
-   "key": "packages/memory/src/processors/observational-memory/observation-turn/turn.ts#ObservationTurn.sendStateSignal",
-   "title": "`ObservationTurn.sendStateSignal` is changed outside `ObservationTurn`: 1 file in 1 module",
-   "at": "packages/memory/src/processors/observational-memory/observation-turn/turn.ts:82",
-   "notes": [
-    "packages/memory/src/processors/observational-memory/processor.ts:397"
-   ],
-   "body": [
-    "ObservationTurn.sendStateSignal ◀━ packages/memory/src/processors/observational-memory",
-    "also changed outside: drainedPartKeys, writer, agent, requestContext, observabilityContext, actorModelContext, responseMessageId",
-    "kept: memory, sendSignal"
+    "also changed outside: drainedPartKeys, writer, agent, requestContext, observabilityContext, actorModelContext",
+    "kept: memory, sendSignal, sendStateSignal"
    ],
    "status": "new"
   },
@@ -606,8 +608,8 @@
    ],
    "body": [
     "ObservationTurn.writer ◀━ packages/memory/src/processors/observational-memory",
-    "also changed outside: drainedPartKeys, sendStateSignal, agent, requestContext, observabilityContext, actorModelContext, responseMessageId",
-    "kept: memory, sendSignal"
+    "also changed outside: drainedPartKeys, agent, requestContext, observabilityContext, actorModelContext, responseMessageId",
+    "kept: memory, sendSignal, sendStateSignal"
    ],
    "status": "new"
   },
@@ -621,7 +623,7 @@
    ],
    "body": [
     "BaseNode.metadata ◀━ packages/rag/src/document/extractors",
-    "kept: id_, relationships, hash"
+    "kept: id_, relationships"
    ],
    "status": "new"
   },
@@ -749,6 +751,21 @@
     "packages/core/src/agent-controller/session.ts imports packages/core/src/agent-controller/session-run-engine.ts"
    ],
    "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/src/agent/durable/evented-execution.ts <-> packages/core/src/agent/durable/execution-fence.ts <-> packages/core/src/agent/durable/execution-ownership-guard.ts <-> packages/core/src/agent/durable/execution-stream-publisher.ts <-> packages/core/src/agent/durable/run-registry.ts <-> packages/core/src/agent/durable/segment-spans.ts <-> packages/core/src/agent/durable/stream-adapter.ts",
+   "title": "7 files import each other",
+   "at": "packages/core/src/agent/durable/evented-execution.ts",
+   "notes": [
+    "packages/core/src/agent/durable/evented-execution.ts imports packages/core/src/agent/durable/run-registry.ts",
+    "packages/core/src/agent/durable/run-registry.ts imports packages/core/src/agent/durable/evented-execution.ts"
+   ],
+   "body": [
+    "in the cycle: packages/core/src/agent/durable/evented-execution.ts, packages/core/src/agent/durable/execution-fence.ts, packages/core/src/agent/durable/execution-ownership-guard.ts, packages/core/src/agent/durable/execution-stream-publisher.ts, packages/core/src/agent/durable/run-registry.ts, packages/core/src/agent/durable/segment-spans.ts, packages/core/src/agent/durable/stream-adapter.ts"
+   ],
+   "part": "module-cycle",
    "status": "new"
   },
   {
@@ -1470,7 +1487,7 @@
   {
    "rule": "long-file",
    "key": "packages/server/src/server/handlers/agent-controller.ts",
-   "title": "`packages/server/src/server/handlers/agent-controller.ts` is long: it has 1635 lines, more than 1500",
+   "title": "`packages/server/src/server/handlers/agent-controller.ts` is long: it has 1601 lines, more than 1500",
    "at": "packages/server/src/server/handlers/agent-controller.ts:1",
    "notes": [],
    "body": [],
@@ -1506,7 +1523,7 @@
   {
    "rule": "long-file",
    "key": "packages/server/src/server/handlers/observability-new-endpoints.ts",
-   "title": "`packages/server/src/server/handlers/observability-new-endpoints.ts` is long: it has 1850 lines, more than 1500",
+   "title": "`packages/server/src/server/handlers/observability-new-endpoints.ts` is long: it has 1771 lines, more than 1500",
    "at": "packages/server/src/server/handlers/observability-new-endpoints.ts:1",
    "notes": [],
    "body": [],
@@ -1526,6 +1543,60 @@
    "key": "signals/github/src/index.ts",
    "title": "`signals/github/src/index.ts` is long: it has 2532 lines, more than 1500",
    "at": "signals/github/src/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "stores/_test-utils/src/domains/datasets/index.ts",
+   "title": "`stores/_test-utils/src/domains/datasets/index.ts` is long: it has 1601 lines, more than 1500",
+   "at": "stores/_test-utils/src/domains/datasets/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "stores/_test-utils/src/domains/knowledge/importer-host.ts",
+   "title": "`stores/_test-utils/src/domains/knowledge/importer-host.ts` is long: it has 1533 lines, more than 1500",
+   "at": "stores/_test-utils/src/domains/knowledge/importer-host.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "stores/_test-utils/src/domains/knowledge/pages.ts",
+   "title": "`stores/_test-utils/src/domains/knowledge/pages.ts` is long: it has 1795 lines, more than 1500",
+   "at": "stores/_test-utils/src/domains/knowledge/pages.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "stores/_test-utils/src/domains/memory/observational-memory.ts",
+   "title": "`stores/_test-utils/src/domains/memory/observational-memory.ts` is long: it has 2135 lines, more than 1500",
+   "at": "stores/_test-utils/src/domains/memory/observational-memory.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "stores/_test-utils/src/domains/observability-vnext/index.ts",
+   "title": "`stores/_test-utils/src/domains/observability-vnext/index.ts` is long: it has 5369 lines, more than 1500",
+   "at": "stores/_test-utils/src/domains/observability-vnext/index.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "stores/_test-utils/src/domains/workflows/run-journal.ts",
+   "title": "`stores/_test-utils/src/domains/workflows/run-journal.ts` is long: it has 1836 lines, more than 1500",
+   "at": "stores/_test-utils/src/domains/workflows/run-journal.ts:1",
    "notes": [],
    "body": [],
    "status": "new"
@@ -1717,13 +1788,13 @@
     "upward import: mastracode/factory-ui/src/ui/domains/chat/hooks/usePendingPlanFeedback.ts -> mastracode/factory-ui/src/ui/domains/chat/components/submit-plan-source.ts",
     "upward import: mastracode/factory-ui/src/ui/domains/chat/hooks/useDraftModelGuards.ts -> mastracode/factory-ui/src/ui/domains/settings/components/provider-credential.ts",
     "upward import: mastracode/factory-ui/src/ui/domains/factory/hooks/useThreadFrame.tsx -> mastracode/factory-ui/src/ui/domains/workspaces/components/UserSessionSharing.tsx",
+    "upward import: mastracode/factory-ui/src/ui/domains/settings/components/SettingsHeader.tsx -> mastracode/factory-ui/src/ui/domains/chat/components/MobilePageTitle.tsx",
     "upward import: mastracode/factory-ui/src/ui/domains/settings/components/ModelCombobox.tsx -> mastracode/factory-ui/src/ui/domains/workspaces/components/ProviderBrandIcon.tsx",
     "upward import: mastracode/factory-ui/src/ui/domains/settings/components/NotRoutedStep.tsx -> mastracode/factory-ui/src/ui/domains/intake/IntakeTesterDialog.tsx",
-    "upward import: mastracode/factory-ui/src/ui/domains/settings/components/SettingsHeader.tsx -> mastracode/factory-ui/src/ui/domains/chat/components/MobilePageTitle.tsx",
     "upward import: mastracode/factory-ui/src/ui/domains/workspace-viewer/useRefreshWorkspaceFilesOnToolCalls.ts -> mastracode/factory-ui/src/ui/domains/chat/components/transcript-parts.ts",
     "upward import: mastracode/factory-ui/src/ui/domains/workspaces/hooks/useProviderConnection.ts -> mastracode/factory-ui/src/ui/domains/settings/components/provider-credential.ts",
-    "upward import: mastracode/factory-ui/src/ui/domains/chat/context/ChatSessionProvider.tsx -> mastracode/factory-ui/src/ui/domains/chat/components/TranscriptLoading.tsx",
-    "upward import: mastracode/factory-ui/src/ui/domains/chat/context/ChatTranscriptProvider.tsx -> mastracode/factory-ui/src/ui/domains/chat/components/SessionFavicon.tsx"
+    "upward import: mastracode/factory-ui/src/ui/domains/chat/context/ChatTranscriptProvider.tsx -> mastracode/factory-ui/src/ui/domains/chat/components/SessionFavicon.tsx",
+    "upward import: mastracode/factory-ui/src/ui/domains/chat/context/ChatSessionProvider.tsx -> mastracode/factory-ui/src/ui/domains/chat/components/TranscriptLoading.tsx"
    ],
    "body": [
     "layers, lowest first: mastracode/factory-ui/src/hooks ◀ mastracode/factory-ui/src/ui/domains/factory ◀ mastracode/factory-ui/src/ui/domains/settings/components/environment ◀ mastracode/factory-ui/src/ui/domains/settings/hooks ◀ mastracode/factory-ui/src/ui/domains/telemetry ◀ mastracode/factory-ui/src/ui/domains/workspaces ◀ mastracode/factory-ui/src/ui/domains/workspaces/services ◀ mastracode/factory-ui/src/ui/domains/auth/components ◀ mastracode/factory-ui/src/ui/domains/search/services ◀ mastracode/factory-ui/src/ui/domains/search/hooks ◀ mastracode/factory-ui/src/ui/domains/search/components ◀ mastracode/factory-ui/src/ui/domains/workspace-viewer/hooks ◀ mastracode/factory-ui/src/ui/domains/chat/context ◀ mastracode/factory-ui/src/ui/domains/workspace-viewer/context ◀ mastracode/factory-ui/src/ui/domains/workspaces/hooks ◀ mastracode/factory-ui/src/ui/domains/workspace-viewer/components ◀ mastracode/factory-ui/src/ui/domains/workspaces/components/onboarding/preview ◀ mastracode/factory-ui/src/ui/domains/factory/hooks ◀ mastracode/factory-ui/src/ui/domains/boardConfig ◀ mastracode/factory-ui/src/ui/domains/chat/hooks ◀ mastracode/factory-ui/src/ui/domains/settings/components ◀ mastracode/factory-ui/src/ui/domains/intake ◀ mastracode/factory-ui/src/ui/domains/workspace-viewer ◀ mastracode/factory-ui/src/ui/domains/factory/components ◀ mastracode/factory-ui/src/ui/domains/boardConfig/components ◀ mastracode/factory-ui/src/ui/domains/workspaces/components ◀ mastracode/factory-ui/src/ui/domains/settings/components/models/packs ◀ mastracode/factory-ui/src/ui/domains/settings/components/models/providers ◀ mastracode/factory-ui/src/ui/domains/settings/components/models/routing ◀ mastracode/factory-ui/src/ui/domains/chat/components"
@@ -2284,6 +2355,52 @@
   },
   {
    "rule": "prop-drilling",
+   "key": "mastracode/factory-ui/src/ui/domains/boardConfig/components/PhaseConfig.tsx#PhaseConfig.disabled",
+   "title": "`disabled` passes through 3 components that never use it",
+   "at": "mastracode/factory-ui/src/ui/domains/boardConfig/components/PhaseConfig.tsx:159",
+   "notes": [
+    "mastracode/factory-ui/src/ui/domains/boardConfig/components/PhaseConfig.tsx:159: PhaseConfig only hands `disabled` down",
+    "packages/playground-ui/src/domains/factory/board/phase-run-fields.tsx:132: PhaseRunFields only hands `disabled` down",
+    "packages/playground-ui/src/domains/factory/board/phase-run-fields.tsx:63: PhaseField only hands `disabled` down"
+   ],
+   "body": [
+    "PhaseConfig ━▶ PhaseRunFields ━▶ PhaseField ━▶ Field"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "mastracode/factory-ui/src/ui/domains/settings/components/environment/SandboxBlock.tsx#SandboxBlock.disabled",
+   "title": "`disabled` passes through 4 components that never use it",
+   "at": "mastracode/factory-ui/src/ui/domains/settings/components/environment/SandboxBlock.tsx:34",
+   "notes": [
+    "mastracode/factory-ui/src/ui/domains/settings/components/environment/SandboxBlock.tsx:34: SandboxBlock only hands `disabled` down",
+    "packages/playground-ui/src/ds/components/SandboxSettings/sandbox-settings.tsx:70: SandboxSettings only hands `disabled` down",
+    "packages/playground-ui/src/ds/components/SandboxSettings/sandbox-settings.tsx:199: SettingRow only hands `disabled` down",
+    "packages/playground-ui/src/ds/components/CommittedInput/committed-input.tsx:70: CommittedInput only hands `disabled` down"
+   ],
+   "body": [
+    "SandboxBlock ━▶ SandboxSettings ━▶ SettingRow ━▶ CommittedInput ━▶ Input"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "mastracode/factory-ui/src/ui/domains/settings/components/environment/WorkspaceSetupBlock.tsx#WorkspaceSetupBlock.disabled",
+   "title": "`disabled` passes through 3 components that never use it",
+   "at": "mastracode/factory-ui/src/ui/domains/settings/components/environment/WorkspaceSetupBlock.tsx:30",
+   "notes": [
+    "mastracode/factory-ui/src/ui/domains/settings/components/environment/WorkspaceSetupBlock.tsx:30: WorkspaceSetupBlock only hands `disabled` down",
+    "packages/playground-ui/src/ds/components/SandboxSettings/sandbox-settings.tsx:109: WorkspaceSetupSettings only hands `disabled` down",
+    "packages/playground-ui/src/ds/components/CommittedInput/committed-input.tsx:70: CommittedInput only hands `disabled` down"
+   ],
+   "body": [
+    "WorkspaceSetupBlock ━▶ WorkspaceSetupSettings ━▶ CommittedInput ━▶ Input"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
    "key": "mastracode/factory-ui/src/ui/domains/settings/components/models/packs/ModelPackList.tsx#ModelPackList.models",
    "title": "`models` passes through 3 components that never use it",
    "at": "mastracode/factory-ui/src/ui/domains/settings/components/models/packs/ModelPackList.tsx:152",
@@ -2294,6 +2411,21 @@
    ],
    "body": [
     "ModelPackList ━▶ ModelPackEditor ━▶ ModelPackTimeline ━▶ ModelPackModelPicker"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "mastracode/factory-ui/src/ui/domains/workspaces/components/onboarding/OnboardingGitlabHostRow.tsx#OnboardingGitlabHostRow.retrying",
+   "title": "`retrying` passes through 3 components that never use it",
+   "at": "mastracode/factory-ui/src/ui/domains/workspaces/components/onboarding/OnboardingGitlabHostRow.tsx:34",
+   "notes": [
+    "mastracode/factory-ui/src/ui/domains/workspaces/components/onboarding/OnboardingGitlabHostRow.tsx:34: OnboardingGitlabHostRow only hands `retrying` down",
+    "mastracode/factory-ui/src/ui/domains/workspaces/components/onboarding/OnboardingGitlabHostRow.tsx:56: GitLabAction only hands `retrying` down",
+    "mastracode/factory-ui/src/ui/domains/workspaces/components/onboarding/OnboardingHostRecoveryAction.tsx:30: OnboardingHostRecoveryAction only hands `retrying` down"
+   ],
+   "body": [
+    "OnboardingGitlabHostRow ━▶ GitLabAction ━▶ OnboardingHostRecoveryAction ━▶ Button"
    ],
    "status": "new"
   },
@@ -2375,6 +2507,21 @@
   },
   {
    "rule": "prop-drilling",
+   "key": "packages/playground-ui/src/domains/traces/components/traces-explorer/traces-explorer-panel.tsx#TracesExplorerPanel.navigation",
+   "title": "`navigation` passes through 3 components that never use it",
+   "at": "packages/playground-ui/src/domains/traces/components/traces-explorer/traces-explorer-panel.tsx:150",
+   "notes": [
+    "packages/playground-ui/src/domains/traces/components/traces-explorer/traces-explorer-panel.tsx:150: TracesExplorerPanel only hands `navigation` down",
+    "packages/playground-ui/src/domains/traces/components/trace-span-panel-view.tsx:175: TraceSpanPanelView only hands `navigation` down",
+    "packages/playground-ui/src/domains/traces/components/trace-panel/trace-panel-root.tsx:137: TracePanelRoot only hands `navigation` down"
+   ],
+   "body": [
+    "TracesExplorerPanel ━▶ TraceSpanPanelView ━▶ TracePanelRoot ━▶ TraceNavigationScope"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
    "key": "packages/playground-ui/src/domains/workflows/workflow/workflow-graph-node.tsx#WorkflowGraphNode.requestContext",
    "title": "`requestContext` passes through 3 components that never use it",
    "at": "packages/playground-ui/src/domains/workflows/workflow/workflow-graph-node.tsx:161",
@@ -2451,21 +2598,6 @@
   },
   {
    "rule": "prop-drilling",
-   "key": "packages/playground-ui/src/ds/components/SandboxSettings/sandbox-settings.tsx#SandboxSettings.disabled",
-   "title": "`disabled` passes through 3 components that never use it",
-   "at": "packages/playground-ui/src/ds/components/SandboxSettings/sandbox-settings.tsx:70",
-   "notes": [
-    "packages/playground-ui/src/ds/components/SandboxSettings/sandbox-settings.tsx:70: SandboxSettings only hands `disabled` down",
-    "packages/playground-ui/src/ds/components/SandboxSettings/sandbox-settings.tsx:199: SettingRow only hands `disabled` down",
-    "packages/playground-ui/src/ds/components/CommittedInput/committed-input.tsx:70: CommittedInput only hands `disabled` down"
-   ],
-   "body": [
-    "SandboxSettings ━▶ SettingRow ━▶ CommittedInput ━▶ Input"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
    "key": "packages/playground/src/domains/agents/components/agent-cms-form-shell.tsx#AgentCmsFormShell.versionId",
    "title": "`versionId` passes through 3 components that never use it",
    "at": "packages/playground/src/domains/agents/components/agent-cms-form-shell.tsx:62",
@@ -2512,37 +2644,17 @@
   {
    "rule": "shallow-module",
    "key": "packages/core/src/agent/durable/durable-agent.ts",
-   "title": "`packages/core/src/agent/durable/durable-agent.ts` has 38 functions that only pass their arguments on",
-   "at": "packages/core/src/agent/durable/durable-agent.ts:330",
+   "title": "`packages/core/src/agent/durable/durable-agent.ts` has 64 functions that only pass their arguments on",
+   "at": "packages/core/src/agent/durable/durable-agent.ts:322",
    "notes": [
+    "packages/core/src/agent/durable/durable-agent.ts:322: DurableAgent.getDeclaredSchedules ━▶ this.#wrappedAgent.getDeclaredSchedules (packages/core/src/agent/agent.ts)",
     "packages/core/src/agent/durable/durable-agent.ts:330: DurableAgent.__setDeclaredSchedules ━▶ this.#wrappedAgent.__setDeclaredSchedules (packages/core/src/agent/agent.ts)",
     "packages/core/src/agent/durable/durable-agent.ts:371: DurableAgent.getModel ━▶ this.#wrappedAgent.getModel (packages/core/src/agent/agent.ts)",
     "packages/core/src/agent/durable/durable-agent.ts:375: DurableAgent.getLLM ━▶ this.#wrappedAgent.getLLM (packages/core/src/agent/agent.ts)",
     "packages/core/src/agent/durable/durable-agent.ts:379: DurableAgent.getModelList ━▶ this.#wrappedAgent.getModelList (packages/core/src/agent/agent.ts)",
     "packages/core/src/agent/durable/durable-agent.ts:382: DurableAgent.__getModelAndModelList ━▶ this.#wrappedAgent.__getModelAndModelList (packages/core/src/agent/agent.ts)",
     "packages/core/src/agent/durable/durable-agent.ts:386: DurableAgent.reorderModels ━▶ this.#wrappedAgent.reorderModels (packages/core/src/agent/agent.ts)",
-    "packages/core/src/agent/durable/durable-agent.ts:390: DurableAgent.updateModelInModelList ━▶ this.#wrappedAgent.updateModelInModelList (packages/core/src/agent/agent.ts)",
-    "packages/core/src/agent/durable/durable-agent.ts:407: DurableAgent.getInstructions ━▶ this.#wrappedAgent.getInstructions (packages/core/src/agent/agent.ts)"
-   ],
-   "body": [
-    "each one adds a name to learn and hides nothing"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "shallow-module",
-   "key": "packages/core/src/storage/domains/knowledge/inmemory.ts",
-   "title": "`packages/core/src/storage/domains/knowledge/inmemory.ts` has 34 functions that only pass their arguments on",
-   "at": "packages/core/src/storage/domains/knowledge/inmemory.ts:16",
-   "notes": [
-    "packages/core/src/storage/domains/knowledge/inmemory.ts:16: InMemoryKnowledgeStorage.materializeScope ━▶ this.#pageStore.materializeScope (packages/core/src/storage/domains/knowledge/pages-inmemory.ts)",
-    "packages/core/src/storage/domains/knowledge/inmemory.ts:21: InMemoryKnowledgeStorage.getScopesByAddress ━▶ this.#pageStore.getScopesByAddress (packages/core/src/storage/domains/knowledge/pages-inmemory.ts)",
-    "packages/core/src/storage/domains/knowledge/inmemory.ts:26: InMemoryKnowledgeStorage.listChildScopes ━▶ this.#pageStore.listChildScopes (packages/core/src/storage/domains/knowledge/pages-inmemory.ts)",
-    "packages/core/src/storage/domains/knowledge/inmemory.ts:31: InMemoryKnowledgeStorage.countChildScopes ━▶ this.#pageStore.countChildScopes (packages/core/src/storage/domains/knowledge/pages-inmemory.ts)",
-    "packages/core/src/storage/domains/knowledge/inmemory.ts:36: InMemoryKnowledgeStorage.getPage ━▶ this.#pageStore.getPage (packages/core/src/storage/domains/knowledge/pages-inmemory.ts)",
-    "packages/core/src/storage/domains/knowledge/inmemory.ts:43: InMemoryKnowledgeStorage.renameScopeDeclaration ━▶ this.#pageStore.renameScopeDeclaration (packages/core/src/storage/domains/knowledge/pages-inmemory.ts)",
-    "packages/core/src/storage/domains/knowledge/inmemory.ts:49: InMemoryKnowledgeStorage.getPages ━▶ this.#pageStore.getPages (packages/core/src/storage/domains/knowledge/pages-inmemory.ts)",
-    "packages/core/src/storage/domains/knowledge/inmemory.ts:53: InMemoryKnowledgeStorage.getPageByPath ━▶ this.#pageStore.getPageByPath (packages/core/src/storage/domains/knowledge/pages-inmemory.ts)"
+    "packages/core/src/agent/durable/durable-agent.ts:390: DurableAgent.updateModelInModelList ━▶ this.#wrappedAgent.updateModelInModelList (packages/core/src/agent/agent.ts)"
    ],
    "body": [
     "each one adds a name to learn and hides nothing"
@@ -2568,14 +2680,32 @@
   },
   {
    "rule": "shallow-module",
-   "key": "templates/template-agent-workflow-billing/src/billing/mastra.ts",
-   "title": "`templates/template-agent-workflow-billing/src/billing/mastra.ts` has 4 functions that only pass their arguments on",
-   "at": "templates/template-agent-workflow-billing/src/billing/mastra.ts:147",
+   "key": "workflows/inngest/src/durable-agent/create-inngest-agent.ts",
+   "title": "`workflows/inngest/src/durable-agent/create-inngest-agent.ts` has 5 functions that only pass their arguments on",
+   "at": "workflows/inngest/src/durable-agent/create-inngest-agent.ts:167",
    "notes": [
-    "templates/template-agent-workflow-billing/src/billing/mastra.ts:147: MastraBilling.agent ━▶ this.agentExecution.agent (templates/template-agent-workflow-billing/src/billing/runtime/agent-execution.ts)",
-    "templates/template-agent-workflow-billing/src/billing/mastra.ts:150: MastraBilling.nestedAgent ━▶ this.agentExecution.nestedAgent (templates/template-agent-workflow-billing/src/billing/runtime/agent-execution.ts)",
-    "templates/template-agent-workflow-billing/src/billing/mastra.ts:153: MastraBilling.workflow ━▶ this.workflowExecution.workflow (templates/template-agent-workflow-billing/src/billing/runtime/workflow-execution.ts)",
-    "templates/template-agent-workflow-billing/src/billing/mastra.ts:156: MastraBilling.expireSuspensions ━▶ this.workflowExecution.expireSuspensions (templates/template-agent-workflow-billing/src/billing/runtime/workflow-execution.ts)"
+    "workflows/inngest/src/durable-agent/create-inngest-agent.ts:167: InngestAgentPubSubRouter.clearTopic ━▶ this.resolve(topic).clearTopic (packages/core/src/events/pubsub.ts)",
+    "workflows/inngest/src/durable-agent/create-inngest-agent.ts:184: InngestAgentPubSubRouter.__replaysTopic ━▶ this.resolve(topic).__replaysTopic (packages/core/src/events/pubsub.ts)",
+    "workflows/inngest/src/durable-agent/create-inngest-agent.ts:188: InngestAgentPubSubRouter.getHistory ━▶ this.resolve(topic).getHistory (packages/core/src/events/pubsub.ts)",
+    "workflows/inngest/src/durable-agent/create-inngest-agent.ts:192: InngestAgentPubSubRouter.subscribeWithReplay ━▶ this.resolve(topic).subscribeWithReplay (packages/core/src/events/pubsub.ts)",
+    "workflows/inngest/src/durable-agent/create-inngest-agent.ts:196: InngestAgentPubSubRouter.subscribeFromOffset ━▶ this.resolve(topic).subscribeFromOffset (packages/core/src/events/pubsub.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "workflows/inngest/src/workflow.ts",
+   "title": "`workflows/inngest/src/workflow.ts` has 5 functions that only pass their arguments on",
+   "at": "workflows/inngest/src/workflow.ts:127",
+   "notes": [
+    "workflows/inngest/src/workflow.ts:127: WorkflowEventPolicyPubSub.clearTopic ━▶ this.pubsub.clearTopic (packages/core/src/events/pubsub.ts)",
+    "workflows/inngest/src/workflow.ts:143: WorkflowEventPolicyPubSub.__replaysTopic ━▶ this.pubsub.__replaysTopic (packages/core/src/events/pubsub.ts)",
+    "workflows/inngest/src/workflow.ts:147: WorkflowEventPolicyPubSub.getHistory ━▶ this.pubsub.getHistory (packages/core/src/events/pubsub.ts)",
+    "workflows/inngest/src/workflow.ts:151: WorkflowEventPolicyPubSub.subscribeWithReplay ━▶ this.pubsub.subscribeWithReplay (packages/core/src/events/pubsub.ts)",
+    "workflows/inngest/src/workflow.ts:155: WorkflowEventPolicyPubSub.subscribeFromOffset ━▶ this.pubsub.subscribeFromOffset (packages/core/src/events/pubsub.ts)"
    ],
    "body": [
     "each one adds a name to learn and hides nothing"
@@ -3144,6 +3274,34 @@
   },
   {
    "rule": "tangle",
+   "key": "workspaces/blaxel/src/sandbox/index.ts#BlaxelSandbox ~ workspaces/blaxel/src/sandbox/process-manager.ts#BlaxelProcessManager",
+   "title": "`BlaxelProcessManager` and `BlaxelSandbox` know each other",
+   "at": "workspaces/blaxel/src/sandbox/process-manager.ts:151",
+   "notes": [
+    "workspaces/blaxel/src/sandbox/process-manager.ts:151: BlaxelProcessManager uses BlaxelSandbox",
+    "workspaces/blaxel/src/sandbox/index.ts:181: BlaxelSandbox uses BlaxelProcessManager"
+   ],
+   "body": [
+    "BlaxelProcessManager (workspaces/blaxel/src/sandbox/process-manager.ts) ◀━━▶ BlaxelSandbox (workspaces/blaxel/src/sandbox/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "workspaces/daytona/src/sandbox/index.ts#DaytonaSandbox ~ workspaces/daytona/src/sandbox/process-manager.ts#DaytonaProcessManager",
+   "title": "`DaytonaProcessManager` and `DaytonaSandbox` know each other",
+   "at": "workspaces/daytona/src/sandbox/process-manager.ts:200",
+   "notes": [
+    "workspaces/daytona/src/sandbox/process-manager.ts:200: DaytonaProcessManager uses DaytonaSandbox",
+    "workspaces/daytona/src/sandbox/index.ts:349: DaytonaSandbox uses DaytonaProcessManager"
+   ],
+   "body": [
+    "DaytonaProcessManager (workspaces/daytona/src/sandbox/process-manager.ts) ◀━━▶ DaytonaSandbox (workspaces/daytona/src/sandbox/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
    "key": "workspaces/docker/src/sandbox/index.ts#DockerSandbox ~ workspaces/docker/src/template/template.ts#DockerTemplate",
    "title": "`DockerTemplate` and `DockerSandbox` know each other",
    "at": "workspaces/docker/src/template/template.ts:630",
@@ -3167,6 +3325,76 @@
    ],
    "body": [
     "E2BSandboxFilesystem (workspaces/e2b/src/sandbox/filesystem.ts) ◀━━▶ E2BSandbox (workspaces/e2b/src/sandbox/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "workspaces/e2b/src/sandbox/index.ts#E2BSandbox ~ workspaces/e2b/src/sandbox/process-manager.ts#E2BProcessManager",
+   "title": "`E2BProcessManager` and `E2BSandbox` know each other",
+   "at": "workspaces/e2b/src/sandbox/process-manager.ts:32",
+   "notes": [
+    "workspaces/e2b/src/sandbox/process-manager.ts:32: E2BProcessManager uses E2BSandbox",
+    "workspaces/e2b/src/sandbox/index.ts:286: E2BSandbox uses E2BProcessManager"
+   ],
+   "body": [
+    "E2BProcessManager (workspaces/e2b/src/sandbox/process-manager.ts) ◀━━▶ E2BSandbox (workspaces/e2b/src/sandbox/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "workspaces/modal/src/sandbox/index.ts#ModalSandbox ~ workspaces/modal/src/sandbox/process-manager.ts#ModalProcessManager",
+   "title": "`ModalProcessManager` and `ModalSandbox` know each other",
+   "at": "workspaces/modal/src/sandbox/process-manager.ts:178",
+   "notes": [
+    "workspaces/modal/src/sandbox/process-manager.ts:178: ModalProcessManager uses ModalSandbox",
+    "workspaces/modal/src/sandbox/index.ts:122: ModalSandbox uses ModalProcessManager"
+   ],
+   "body": [
+    "ModalProcessManager (workspaces/modal/src/sandbox/process-manager.ts) ◀━━▶ ModalSandbox (workspaces/modal/src/sandbox/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "workspaces/railway/src/sandbox/index.ts#RailwaySandbox ~ workspaces/railway/src/sandbox/process-manager.ts#RailwayProcessManager",
+   "title": "`RailwayProcessManager` and `RailwaySandbox` know each other",
+   "at": "workspaces/railway/src/sandbox/process-manager.ts:141",
+   "notes": [
+    "workspaces/railway/src/sandbox/process-manager.ts:141: RailwayProcessManager uses RailwaySandbox",
+    "workspaces/railway/src/sandbox/index.ts:210: RailwaySandbox uses RailwayProcessManager"
+   ],
+   "body": [
+    "RailwayProcessManager (workspaces/railway/src/sandbox/process-manager.ts) ◀━━▶ RailwaySandbox (workspaces/railway/src/sandbox/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "workspaces/sprites/src/sandbox/index.ts#SpritesSandbox ~ workspaces/sprites/src/sandbox/process-manager.ts#SpritesProcessManager",
+   "title": "`SpritesProcessManager` and `SpritesSandbox` know each other",
+   "at": "workspaces/sprites/src/sandbox/process-manager.ts:118",
+   "notes": [
+    "workspaces/sprites/src/sandbox/process-manager.ts:118: SpritesProcessManager uses SpritesSandbox",
+    "workspaces/sprites/src/sandbox/index.ts:61: SpritesSandbox uses SpritesProcessManager"
+   ],
+   "body": [
+    "SpritesProcessManager (workspaces/sprites/src/sandbox/process-manager.ts) ◀━━▶ SpritesSandbox (workspaces/sprites/src/sandbox/index.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "workspaces/vercel/src/microvm/index.ts#VercelSandbox ~ workspaces/vercel/src/microvm/process-manager.ts#VercelSandboxProcessManager",
+   "title": "`VercelSandboxProcessManager` and `VercelSandbox` know each other",
+   "at": "workspaces/vercel/src/microvm/process-manager.ts:162",
+   "notes": [
+    "workspaces/vercel/src/microvm/process-manager.ts:162: VercelSandboxProcessManager uses VercelSandbox",
+    "workspaces/vercel/src/microvm/index.ts:151: VercelSandbox uses VercelSandboxProcessManager"
+   ],
+   "body": [
+    "VercelSandboxProcessManager (workspaces/vercel/src/microvm/process-manager.ts) ◀━━▶ VercelSandbox (workspaces/vercel/src/microvm/index.ts)"
    ],
    "status": "new"
   },

@@ -5,10 +5,11 @@
  "created": "2024-12-02",
  "pushed": "2026-11-26",
  "desc": "The Open Standard for Generative UI",
- "measuredAt": "2026-11-28T12:49:32.725Z",
+ "measuredAt": "2026-11-29T13:11:38.592Z",
  "commit": "7ce17a1181ebf3a8ba53191ec570e1949e20ae7c",
- "seconds": 4.1,
+ "seconds": 9,
  "files": 2634,
+ "unresolved": 4,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -20,6 +21,65 @@
     "packages/react-ui/src/components/DatePicker/helpers/utils/styles.tsx:3: a copy of BotType"
    ],
    "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "docs/components/overview-components/index.ts <-> docs/components/overview-components/overview-page.tsx",
+   "title": "2 files import each other",
+   "at": "docs/components/overview-components/index.ts",
+   "notes": [
+    "docs/components/overview-components/index.ts imports docs/components/overview-components/overview-page.tsx",
+    "docs/components/overview-components/overview-page.tsx imports docs/components/overview-components/index.ts"
+   ],
+   "body": [
+    "closes only through a barrel, the cheap fix:",
+    "  docs/components/overview-components/overview-page.tsx imports docs/components/overview-components/index.ts: import docs/components/overview-components/code-block.tsx, docs/components/overview-components/feature-card.tsx, docs/components/overview-components/separator.tsx, docs/components/overview-components/simple-card.tsx, docs/components/overview-components/tabs.tsx directly"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/devtools/src/debug/DebugUI.tsx <-> packages/devtools/src/debug/ui/LangEditor.tsx <-> packages/devtools/src/debug/ui/index.ts <-> packages/devtools/src/lib/index.ts <-> packages/devtools/src/lib/useDevtoolsConfig.ts",
+   "title": "5 files import each other",
+   "at": "packages/devtools/src/debug/DebugUI.tsx",
+   "notes": [
+    "packages/devtools/src/debug/DebugUI.tsx imports packages/devtools/src/debug/ui/index.ts",
+    "packages/devtools/src/debug/ui/index.ts imports packages/devtools/src/debug/ui/LangEditor.tsx",
+    "packages/devtools/src/debug/ui/LangEditor.tsx imports packages/devtools/src/lib/index.ts",
+    "packages/devtools/src/lib/index.ts imports packages/devtools/src/lib/useDevtoolsConfig.ts",
+    "packages/devtools/src/lib/useDevtoolsConfig.ts imports packages/devtools/src/debug/DebugUI.tsx"
+   ],
+   "body": [
+    "closes only through a barrel, the cheap fix:",
+    "  packages/devtools/src/debug/DebugUI.tsx imports packages/devtools/src/debug/ui/index.ts: import packages/devtools/src/debug/ui/HelpDialog.tsx, packages/devtools/src/debug/ui/LangEditor.tsx, packages/devtools/src/debug/ui/StreamToolbar.tsx directly",
+    "  packages/devtools/src/debug/ui/LangEditor.tsx imports packages/devtools/src/lib/index.ts: import packages/devtools/src/lib/highlight.ts directly"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/lang-core/src/runtime/evaluate-prop.ts <-> packages/lang-core/src/runtime/evaluator.ts",
+   "title": "2 files import each other",
+   "at": "packages/lang-core/src/runtime/evaluate-prop.ts",
+   "notes": [
+    "packages/lang-core/src/runtime/evaluate-prop.ts imports packages/lang-core/src/runtime/evaluator.ts",
+    "packages/lang-core/src/runtime/evaluator.ts imports packages/lang-core/src/runtime/evaluate-prop.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "docs/app/(home)/components/GitHubButton <-> docs/components",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "docs/app/(home)/components/GitHubButton/GitHubButton.tsx",
+   "notes": [
+    "upward import: docs/app/(home)/components/GitHubButton/GitHubButton.tsx -> docs/components/brand-logo.tsx"
+   ],
+   "body": [
+    "layers, lowest first: docs/app/(home)/components/GitHubButton ◀ docs/components"
+   ],
    "status": "new"
   },
   {
@@ -37,6 +97,45 @@
   },
   {
    "rule": "module-cycle",
+   "key": "packages/devtools/src/debug <-> packages/devtools/src/lib <-> packages/devtools/src/ui",
+   "title": "3 modules import each other; 1 import goes against the layers",
+   "at": "packages/devtools/src/lib/useDevtoolsConfig.ts",
+   "notes": [
+    "upward import: packages/devtools/src/lib/useDevtoolsConfig.ts -> packages/devtools/src/debug/DebugUI.tsx"
+   ],
+   "body": [
+    "layers, lowest first: packages/devtools/src/lib ◀ packages/devtools/src/ui ◀ packages/devtools/src/debug"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/lang-core/src/parser <-> packages/lang-core/src/runtime",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/lang-core/src/parser/parser.ts",
+   "notes": [
+    "upward import: packages/lang-core/src/parser/parser.ts -> packages/lang-core/src/runtime/evaluator.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/lang-core/src/parser ◀ packages/lang-core/src/runtime"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/libraries/intelligent-ui/src/components/ThemeProvider <-> packages/libraries/intelligent-ui/src/shared",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/libraries/intelligent-ui/src/components/ThemeProvider/ThemeProvider.tsx",
+   "notes": [
+    "upward import: packages/libraries/intelligent-ui/src/components/ThemeProvider/ThemeProvider.tsx -> packages/libraries/intelligent-ui/src/shared/tokens.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/libraries/intelligent-ui/src/components/ThemeProvider ◀ packages/libraries/intelligent-ui/src/shared"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
    "key": "packages/openui-cli/src/commands/create/lib <-> packages/openui-cli/src/lib/scaffold",
    "title": "2 modules import each other; 1 import goes against the layers",
    "at": "packages/openui-cli/src/commands/create/lib/create-example.ts",
@@ -45,6 +144,73 @@
    ],
    "body": [
     "layers, lowest first: packages/openui-cli/src/commands/create/lib ◀ packages/openui-cli/src/lib/scaffold"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/react-components/src/components/Charts/BarChart/parts <-> packages/react-components/src/components/Charts/hooks/cartesian",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/react-components/src/components/Charts/BarChart/parts/HorizontalBarChartImpl.tsx",
+   "notes": [
+    "upward import: packages/react-components/src/components/Charts/BarChart/parts/HorizontalBarChartImpl.tsx -> packages/react-components/src/components/Charts/hooks/cartesian/useHorizontalBarChartOrchestrator.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/react-components/src/components/Charts/BarChart/parts ◀ packages/react-components/src/components/Charts/hooks/cartesian"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/react-components/src/components/ThemeProvider <-> packages/react-components/src/styles",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/react-components/src/components/ThemeProvider/ThemeProvider.tsx",
+   "notes": [
+    "upward import: packages/react-components/src/components/ThemeProvider/ThemeProvider.tsx -> packages/react-components/src/styles/styleTag.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/react-components/src/components/ThemeProvider ◀ packages/react-components/src/styles"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/react-ui/src/components/Charts/BarChart/parts <-> packages/react-ui/src/components/Charts/hooks/cartesian",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/react-ui/src/components/Charts/BarChart/parts/HorizontalBarChartImpl.tsx",
+   "notes": [
+    "upward import: packages/react-ui/src/components/Charts/BarChart/parts/HorizontalBarChartImpl.tsx -> packages/react-ui/src/components/Charts/hooks/cartesian/useHorizontalBarChartOrchestrator.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/react-ui/src/components/Charts/BarChart/parts ◀ packages/react-ui/src/components/Charts/hooks/cartesian"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/react-ui/src/components/ToolCall <-> packages/react-ui/src/components/_shared/tool-renderer",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/react-ui/src/components/ToolCall/ToolCallTimeline.tsx",
+   "notes": [
+    "upward import: packages/react-ui/src/components/ToolCall/ToolCallTimeline.tsx -> packages/react-ui/src/components/_shared/tool-renderer/TimelineEntry.tsx"
+   ],
+   "body": [
+    "layers, lowest first: packages/react-ui/src/components/ToolCall ◀ packages/react-ui/src/components/_shared/tool-renderer"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/server/src/client <-> packages/server/src/tools",
+   "title": "2 modules import each other; 3 imports go against the layers",
+   "at": "packages/server/src/tools/execute.ts",
+   "notes": [
+    "upward import: packages/server/src/tools/execute.ts -> packages/server/src/client/api.ts",
+    "upward import: packages/server/src/tools/execute.ts -> packages/server/src/client/types.ts",
+    "upward import: packages/server/src/tools/tool-round.ts -> packages/server/src/client/api.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/server/src/tools ◀ packages/server/src/client"
    ],
    "status": "new"
   },
@@ -108,6 +274,66 @@
    ],
    "body": [
     "HeroSection ━▶ MobileHero ━▶ GitHubBanner ━▶ GitHubButton ━▶ DesktopPillVariant ━▶ PillLink"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/react-ui/src/components/AgentInterface/AgentInterface.tsx#AgentInterfaceBody.resolvedAssistantMessage",
+   "title": "`resolvedAssistantMessage` passes through 3 components that never use it",
+   "at": "packages/react-ui/src/components/AgentInterface/AgentInterface.tsx:487",
+   "notes": [
+    "packages/react-ui/src/components/AgentInterface/AgentInterface.tsx:487: AgentInterfaceBody only hands `resolvedAssistantMessage` down",
+    "packages/react-ui/src/components/AgentInterface/Thread.tsx:679: Messages only hands `assistantMessage` down",
+    "packages/react-ui/src/components/AgentInterface/Thread.tsx:525: RenderGroup only hands `assistantMessage` down"
+   ],
+   "body": [
+    "AgentInterfaceBody ━▶ Messages ━▶ RenderGroup ━▶ InterleavedTurn"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/react-ui/src/components/AgentInterface/AgentInterface.tsx#AgentInterfaceBody.resolvedUserMessage",
+   "title": "`resolvedUserMessage` passes through 3 components that never use it",
+   "at": "packages/react-ui/src/components/AgentInterface/AgentInterface.tsx:488",
+   "notes": [
+    "packages/react-ui/src/components/AgentInterface/AgentInterface.tsx:488: AgentInterfaceBody only hands `resolvedUserMessage` down",
+    "packages/react-ui/src/components/AgentInterface/Thread.tsx:680: Messages only hands `userMessage` down",
+    "packages/react-ui/src/components/AgentInterface/Thread.tsx:537: RenderGroup only hands `userMessage` down"
+   ],
+   "body": [
+    "AgentInterfaceBody ━▶ Messages ━▶ RenderGroup ━▶ RenderMessage"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/react-ui/src/components/AgentInterface/AgentInterface.tsx#AgentInterfaceBody.toolCallTimeline",
+   "title": "`toolCallTimeline` passes through 3 components that never use it",
+   "at": "packages/react-ui/src/components/AgentInterface/AgentInterface.tsx:489",
+   "notes": [
+    "packages/react-ui/src/components/AgentInterface/AgentInterface.tsx:489: AgentInterfaceBody only hands `toolCallTimeline` down",
+    "packages/react-ui/src/components/AgentInterface/Thread.tsx:681: Messages only hands `toolCallTimeline` down",
+    "packages/react-ui/src/components/AgentInterface/Thread.tsx:526: RenderGroup only hands `toolCallTimeline` down"
+   ],
+   "body": [
+    "AgentInterfaceBody ━▶ Messages ━▶ RenderGroup ━▶ InterleavedTurn"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/react-ui/src/components/ToolCall/ToolCallTimeline.tsx#ToolCallTimeline.detailedViewPanel",
+   "title": "`detailedViewPanel` passes through 3 components that never use it",
+   "at": "packages/react-ui/src/components/ToolCall/ToolCallTimeline.tsx:516",
+   "notes": [
+    "packages/react-ui/src/components/ToolCall/ToolCallTimeline.tsx:516: ToolCallTimeline only hands `detailedViewPanel` down",
+    "packages/react-ui/src/components/ToolCall/ToolCallTimeline.tsx:113: TimelineStepRow only hands `detailedViewPanel` down",
+    "packages/react-ui/src/components/_shared/tool-renderer/TimelineEntry.tsx:82: TimelineEntry only hands `detailedViewPanel` down"
+   ],
+   "body": [
+    "ToolCallTimeline ━▶ TimelineStepRow ━▶ TimelineEntry ━▶ ToolActivityRenderer"
    ],
    "status": "new"
   },

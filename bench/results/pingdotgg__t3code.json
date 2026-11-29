@@ -5,10 +5,11 @@
  "created": "2026-02-08",
  "pushed": "2026-11-26",
  "desc": "The best way to control Claude Code, Codex and more from any computer or phone",
- "measuredAt": "2026-11-28T12:37:16.028Z",
+ "measuredAt": "2026-11-29T12:57:45.476Z",
  "commit": "852d86ee56a4ccf033d399775990972ac97265e0",
- "seconds": 48.5,
- "files": 4912,
+ "seconds": 36.4,
+ "files": 4903,
+ "unresolved": 0,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -125,6 +126,19 @@
     "apps/server/src/orchestration-v2/ThreadFind.ts imports apps/server/src/orchestration-v2/ProjectionStore.ts"
    ],
    "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/server/src/vcs/GitVcsDriver.ts <-> apps/server/src/vcs/GitVcsDriverCore.ts",
+   "title": "2 files import each other",
+   "at": "apps/server/src/vcs/GitVcsDriver.ts",
+   "notes": [
+    "apps/server/src/vcs/GitVcsDriver.ts imports apps/server/src/vcs/GitVcsDriverCore.ts",
+    "apps/server/src/vcs/GitVcsDriverCore.ts imports apps/server/src/vcs/GitVcsDriver.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
    "status": "new"
   },
   {
@@ -308,7 +322,7 @@
   {
    "rule": "long-file",
    "key": "apps/mobile/src/state/use-composer-drafts.ts",
-   "title": "`apps/mobile/src/state/use-composer-drafts.ts` is long: it has 1975 lines, more than 1500",
+   "title": "`apps/mobile/src/state/use-composer-drafts.ts` is long: it has 1960 lines, more than 1500",
    "at": "apps/mobile/src/state/use-composer-drafts.ts:1",
    "notes": [],
    "body": [],
@@ -317,7 +331,7 @@
   {
    "rule": "long-file",
    "key": "apps/server/scripts/acp-mock-agent.ts",
-   "title": "`apps/server/scripts/acp-mock-agent.ts` is long: it has 2174 lines, more than 1500",
+   "title": "`apps/server/scripts/acp-mock-agent.ts` is long: it has 2167 lines, more than 1500",
    "at": "apps/server/scripts/acp-mock-agent.ts:1",
    "notes": [],
    "body": [],
@@ -371,7 +385,7 @@
   {
    "rule": "long-file",
    "key": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts",
-   "title": "`apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts` is long: it has 14491 lines, more than 1500",
+   "title": "`apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts` is long: it has 14487 lines, more than 1500",
    "at": "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts:1",
    "notes": [],
    "body": [],
@@ -569,7 +583,7 @@
   {
    "rule": "long-file",
    "key": "apps/web/src/components/ChatMarkdown.tsx",
-   "title": "`apps/web/src/components/ChatMarkdown.tsx` is long: it has 1990 lines, more than 1500",
+   "title": "`apps/web/src/components/ChatMarkdown.tsx` is long: it has 1983 lines, more than 1500",
    "at": "apps/web/src/components/ChatMarkdown.tsx:1",
    "notes": [],
    "body": [],
@@ -839,7 +853,7 @@
   {
    "rule": "long-file",
    "key": "evals/mcp-tool-use/run.ts",
-   "title": "`evals/mcp-tool-use/run.ts` is long: it has 2800 lines, more than 1500",
+   "title": "`evals/mcp-tool-use/run.ts` is long: it has 2780 lines, more than 1500",
    "at": "evals/mcp-tool-use/run.ts:1",
    "notes": [],
    "body": [],
@@ -895,24 +909,6 @@
    "key": "packages/contracts/src/rpc.ts",
    "title": "`packages/contracts/src/rpc.ts` is long: it has 2170 lines, more than 1500",
    "at": "packages/contracts/src/rpc.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "packages/effect-acp/src/_generated/schema-v1.gen.ts",
-   "title": "`packages/effect-acp/src/_generated/schema-v1.gen.ts` is long: it has 1615 lines, more than 1500",
-   "at": "packages/effect-acp/src/_generated/schema-v1.gen.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "packages/effect-codex-app-server/src/_generated/schema.gen.ts",
-   "title": "`packages/effect-codex-app-server/src/_generated/schema.gen.ts` is long: it has 15440 lines, more than 1500",
-   "at": "packages/effect-codex-app-server/src/_generated/schema.gen.ts:1",
    "notes": [],
    "body": [],
    "status": "new"
@@ -1028,7 +1024,7 @@
   {
    "rule": "long-file",
    "key": "scripts/build-desktop-artifact.ts",
-   "title": "`scripts/build-desktop-artifact.ts` is long: it has 3617 lines, more than 1500",
+   "title": "`scripts/build-desktop-artifact.ts` is long: it has 3553 lines, more than 1500",
    "at": "scripts/build-desktop-artifact.ts:1",
    "notes": [],
    "body": [],
@@ -1037,7 +1033,7 @@
   {
    "rule": "long-file",
    "key": "scripts/metrics/server/server-metrics.ts",
-   "title": "`scripts/metrics/server/server-metrics.ts` is long: it has 1957 lines, more than 1500",
+   "title": "`scripts/metrics/server/server-metrics.ts` is long: it has 1953 lines, more than 1500",
    "at": "scripts/metrics/server/server-metrics.ts:1",
    "notes": [],
    "body": [],
@@ -1080,11 +1076,11 @@
    "rule": "module-cycle",
    "key": "apps/mobile/src/components <-> apps/mobile/src/components/ui <-> apps/mobile/src/connection <-> apps/mobile/src/features/agent-awareness <-> apps/mobile/src/features/archive <-> apps/mobile/src/features/browser <-> apps/mobile/src/features/cloud <-> apps/mobile/src/features/connection <-> apps/mobile/src/features/development <-> apps/mobile/src/features/devices <-> apps/mobile/src/features/diffs <-> apps/mobile/src/features/files <-> apps/mobile/src/features/home <-> apps/mobile/src/features/issues <-> apps/mobile/src/features/keyboard <-> apps/mobile/src/features/layout <-> apps/mobile/src/features/layout/workspace <-> apps/mobile/src/features/observability <-> apps/mobile/src/features/projects <-> apps/mobile/src/features/prompt-links <-> apps/mobile/src/features/pull-requests <-> apps/mobile/src/features/review <-> apps/mobile/src/features/settings <-> apps/mobile/src/features/settings/appearance <-> apps/mobile/src/features/settings/components <-> apps/mobile/src/features/sharing <-> apps/mobile/src/features/showcase <-> apps/mobile/src/features/terminal <-> apps/mobile/src/features/threads <-> apps/mobile/src/features/triage <-> apps/mobile/src/features/updates <-> apps/mobile/src/features/usage <-> apps/mobile/src/features/voice-input <-> apps/mobile/src/features/workflows <-> apps/mobile/src/i18n <-> apps/mobile/src/lib <-> apps/mobile/src/native <-> apps/mobile/src/persistence <-> apps/mobile/src/state <-> apps/mobile/src/widgets",
    "title": "40 modules import each other; 394 imports go against the layers",
-   "at": "apps/mobile/src/components/ComposerContextSheet.tsx",
+   "at": "apps/mobile/src/components/ComposerSurface.tsx",
    "notes": [
-    "upward import: apps/mobile/src/components/ComposerContextSheet.tsx -> apps/mobile/src/features/terminal/terminalTheme.ts",
     "upward import: apps/mobile/src/components/ComposerSurface.tsx -> apps/mobile/src/features/layout/AdaptiveWorkspaceLayout.tsx",
     "upward import: apps/mobile/src/components/ComposerSurface.tsx -> apps/mobile/src/features/layout/workspace/useSystemWorkspaceTabBar.ts",
+    "upward import: apps/mobile/src/components/ComposerContextSheet.tsx -> apps/mobile/src/features/terminal/terminalTheme.ts",
     "upward import: apps/mobile/src/features/browser/useOpenLocalPreview.ts -> apps/mobile/src/features/threads/thread-inspector-navigation.ts",
     "upward import: apps/mobile/src/features/cloud/cloudAccountService.ts -> apps/mobile/src/features/agent-awareness/remoteRegistration.ts",
     "upward import: apps/mobile/src/features/cloud/ConnectOnboardingRouteScreen.tsx -> apps/mobile/src/features/observability/ConnectionTracesSwitch.tsx",
@@ -1187,6 +1183,25 @@
   },
   {
    "rule": "prop-drilling",
+   "key": "apps/mobile/src/features/threads/thread-handoff-row.tsx#ThreadHandoffDivider.iconColor",
+   "title": "`iconColor` passes through 7 components that never use it",
+   "at": "apps/mobile/src/features/threads/thread-handoff-row.tsx:140",
+   "notes": [
+    "apps/mobile/src/features/threads/thread-handoff-row.tsx:140: ThreadHandoffDivider only hands `iconColor` down",
+    "apps/mobile/src/features/threads/thread-context-divider.tsx:30: ThreadContextDivider only hands `iconColor` down",
+    "apps/mobile/src/features/threads/thread-work-log.tsx:325: ShimmeringWorkContent only hands `iconSubtleColor` down",
+    "apps/mobile/src/features/threads/thread-work-log.tsx:238: ShimmerWorkContent only hands `iconSubtleColor` down",
+    "apps/mobile/src/features/threads/thread-work-log.tsx:1610: ToolActivityIconView only hands `fallbackColor` down",
+    "apps/mobile/src/features/threads/thread-work-log.tsx:1632: NativeAppToolActivityIcon only hands `color` down",
+    "apps/mobile/src/features/threads/thread-work-log.tsx:1650: ToolActivityImage only hands `color` down"
+   ],
+   "body": [
+    "ThreadHandoffDivider ━▶ ThreadContextDivider ━▶ ShimmeringWorkContent ━▶ ShimmerWorkContent ━▶ ToolActivityIconView ━▶ NativeAppToolActivityIcon ━▶ ToolActivityImage ━▶ WorkLogIcon"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
    "key": "apps/mobile/src/features/threads/thread-handoff-row.tsx#ThreadModelSwitchDivider.iconColor",
    "title": "`iconColor` passes through 7 components that never use it",
    "at": "apps/mobile/src/features/threads/thread-handoff-row.tsx:77",
@@ -1254,6 +1269,85 @@
    ],
    "body": [
     "ThreadWorkGroupToggle ━▶ ShimmeringWorkContent ━▶ ShimmerWorkContent ━▶ ToolActivityIconView ━▶ NativeAppToolActivityIcon ━▶ ToolActivityImage ━▶ WorkLogIcon"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/mobile/src/features/threads/thread-work-log.tsx#ThreadWorkLogRow.iconSubtleColor",
+   "title": "`iconSubtleColor` passes through 6 components that never use it",
+   "at": "apps/mobile/src/features/threads/thread-work-log.tsx:1164",
+   "notes": [
+    "apps/mobile/src/features/threads/thread-work-log.tsx:1164: ThreadWorkLogRow only hands `iconSubtleColor` down",
+    "apps/mobile/src/features/threads/thread-work-log.tsx:325: ShimmeringWorkContent only hands `iconSubtleColor` down",
+    "apps/mobile/src/features/threads/thread-work-log.tsx:238: ShimmerWorkContent only hands `iconSubtleColor` down",
+    "apps/mobile/src/features/threads/thread-work-log.tsx:1610: ToolActivityIconView only hands `fallbackColor` down",
+    "apps/mobile/src/features/threads/thread-work-log.tsx:1632: NativeAppToolActivityIcon only hands `color` down",
+    "apps/mobile/src/features/threads/thread-work-log.tsx:1650: ToolActivityImage only hands `color` down"
+   ],
+   "body": [
+    "ThreadWorkLogRow ━▶ ShimmeringWorkContent ━▶ ShimmerWorkContent ━▶ ToolActivityIconView ━▶ NativeAppToolActivityIcon ━▶ ToolActivityImage ━▶ WorkLogIcon"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/mobile/src/features/threads/ThreadFeed.tsx#MessageAttachmentList.onPlaybackStart",
+   "title": "`onPlaybackStart` passes through 3 components that never use it",
+   "at": "apps/mobile/src/features/threads/ThreadFeed.tsx:1170",
+   "notes": [
+    "apps/mobile/src/features/threads/ThreadFeed.tsx:1170: MessageAttachmentList only hands `onPlaybackStart` down",
+    "apps/mobile/src/features/threads/ThreadFeed.tsx:851: MessageAttachmentFile only hands `onPlaybackStart` down",
+    "apps/mobile/src/features/threads/ThreadMarkdownVideo.tsx:50: ThreadMarkdownVideo only hands `onPlaybackStart` down"
+   ],
+   "body": [
+    "MessageAttachmentList ━▶ MessageAttachmentFile ━▶ ThreadMarkdownVideo ━▶ MediaVideoPlayer"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/mobile/src/features/threads/ThreadFeed.tsx#UserMessageMedia.onPlaybackStart",
+   "title": "`onPlaybackStart` passes through 3 components that never use it",
+   "at": "apps/mobile/src/features/threads/ThreadFeed.tsx:966",
+   "notes": [
+    "apps/mobile/src/features/threads/ThreadFeed.tsx:966: UserMessageMedia only hands `onPlaybackStart` down",
+    "apps/mobile/src/features/threads/ThreadFeed.tsx:1140: UserMessageVideo only hands `onPlaybackStart` down",
+    "apps/mobile/src/features/threads/ThreadMarkdownVideo.tsx:50: ThreadMarkdownVideo only hands `onPlaybackStart` down"
+   ],
+   "body": [
+    "UserMessageMedia ━▶ UserMessageVideo ━▶ ThreadMarkdownVideo ━▶ MediaVideoPlayer"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/web/src/components/chat/ChatComposer.tsx#ChatComposer.resolvedTheme",
+   "title": "`resolvedTheme` passes through 3 components that never use it",
+   "at": "apps/web/src/components/chat/ChatComposer.tsx:3902",
+   "notes": [
+    "apps/web/src/components/chat/ChatComposer.tsx:3902: ChatComposer only hands `resolvedTheme` down",
+    "apps/web/src/components/chat/ComposerCommandMenu.tsx:164: ComposerCommandMenu only hands `resolvedTheme` down",
+    "apps/web/src/components/chat/ComposerCommandMenu.tsx:242: ComposerCommandMenuItem only hands `resolvedTheme` down"
+   ],
+   "body": [
+    "ChatComposer ━▶ ComposerCommandMenu ━▶ ComposerCommandMenuItem ━▶ PierreEntryIcon"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/web/src/components/chat/ChatTerminalDrawers.tsx#ChatTerminalDrawers.keybindings",
+   "title": "`keybindings` passes through 4 components that never use it",
+   "at": "apps/web/src/components/chat/ChatTerminalDrawers.tsx:103",
+   "notes": [
+    "apps/web/src/components/chat/ChatTerminalDrawers.tsx:103: ChatTerminalDrawers only hands `keybindings` down",
+    "apps/web/src/components/PersistentThreadTerminals.tsx:233: PersistentThreadTerminalDrawer only hands `keybindings` down",
+    "apps/web/src/components/ThreadTerminalDrawer.tsx:2011: ThreadTerminalDrawer only hands `keybindings` down",
+    "apps/web/src/components/ThreadTerminalDrawer.tsx:1456: TerminalSplitPanes only hands `keybindings` down"
+   ],
+   "body": [
+    "ChatTerminalDrawers ━▶ PersistentThreadTerminalDrawer ━▶ ThreadTerminalDrawer ━▶ TerminalSplitPanes ━▶ TerminalViewport"
    ],
    "status": "new"
   },
@@ -1380,6 +1474,21 @@
   },
   {
    "rule": "prop-drilling",
+   "key": "apps/web/src/components/files/FilePreviewPanel.tsx#RenderedMarkdownSurface.workspaceMutationId",
+   "title": "`workspaceMutationId` passes through 3 components that never use it",
+   "at": "apps/web/src/components/files/FilePreviewPanel.tsx:1233",
+   "notes": [
+    "apps/web/src/components/files/FilePreviewPanel.tsx:1233: RenderedMarkdownSurface only hands `workspaceMutationId` down",
+    "apps/web/src/components/files/ChunkedMarkdown.tsx:124: ChunkedMarkdown only hands `workspaceMutationId` down",
+    "apps/web/src/components/files/FileMarkdownPreview.tsx:33: FileMarkdownPreview only hands `workspaceMutationId` down"
+   ],
+   "body": [
+    "RenderedMarkdownSurface ━▶ ChunkedMarkdown ━▶ FileMarkdownPreview ━▶ ChatMarkdown"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
    "key": "apps/web/src/components/files/FilePreviewPanel.tsx#WorkspaceBrowserPreview.title",
    "title": "`title` passes through 3 components that never use it",
    "at": "apps/web/src/components/files/FilePreviewPanel.tsx:355",
@@ -1395,16 +1504,16 @@
   },
   {
    "rule": "prop-drilling",
-   "key": "apps/web/src/components/PersistentThreadTerminals.tsx#PersistentThreadTerminalDrawer.keybindings",
-   "title": "`keybindings` passes through 3 components that never use it",
-   "at": "apps/web/src/components/PersistentThreadTerminals.tsx:233",
+   "key": "apps/web/src/components/files/LargeFilePreview.tsx#MarkdownText.workspaceMutationId",
+   "title": "`workspaceMutationId` passes through 3 components that never use it",
+   "at": "apps/web/src/components/files/LargeFilePreview.tsx:88",
    "notes": [
-    "apps/web/src/components/PersistentThreadTerminals.tsx:233: PersistentThreadTerminalDrawer only hands `keybindings` down",
-    "apps/web/src/components/ThreadTerminalDrawer.tsx:2011: ThreadTerminalDrawer only hands `keybindings` down",
-    "apps/web/src/components/ThreadTerminalDrawer.tsx:1456: TerminalSplitPanes only hands `keybindings` down"
+    "apps/web/src/components/files/LargeFilePreview.tsx:88: MarkdownText only hands `workspaceMutationId` down",
+    "apps/web/src/components/files/ChunkedMarkdown.tsx:124: ChunkedMarkdown only hands `workspaceMutationId` down",
+    "apps/web/src/components/files/FileMarkdownPreview.tsx:33: FileMarkdownPreview only hands `workspaceMutationId` down"
    ],
    "body": [
-    "PersistentThreadTerminalDrawer ━▶ ThreadTerminalDrawer ━▶ TerminalSplitPanes ━▶ TerminalViewport"
+    "MarkdownText ━▶ ChunkedMarkdown ━▶ FileMarkdownPreview ━▶ ChatMarkdown"
    ],
    "status": "new"
   },
@@ -1471,94 +1580,115 @@
   {
    "rule": "prop-drilling",
    "key": "apps/web/src/components/pullRequest/PullRequestReviewAnnotation.tsx#ReviewThreadCard.workspaceRoot",
-   "title": "`workspaceRoot` passes through 3 components that never use it",
+   "title": "`workspaceRoot` passes through 4 components that never use it",
    "at": "apps/web/src/components/pullRequest/PullRequestReviewAnnotation.tsx:398",
    "notes": [
     "apps/web/src/components/pullRequest/PullRequestReviewAnnotation.tsx:398: ReviewThreadCard only hands `workspaceRoot` down",
     "apps/web/src/components/pullRequest/PullRequestMarkdownEditor.tsx:112: PullRequestMarkdownEditor only hands `cwd` down",
-    "apps/web/src/components/pullRequest/PullRequestMarkdown.tsx:226: PullRequestMarkdown only hands `cwd` down"
+    "apps/web/src/components/pullRequest/PullRequestMarkdown.tsx:226: PullRequestMarkdown only hands `cwd` down",
+    "apps/web/src/components/pullRequest/PullRequestMarkdown.tsx:110: PullRequestBodySegmentView only hands `cwd` down"
    ],
    "body": [
-    "ReviewThreadCard ━▶ PullRequestMarkdownEditor ━▶ PullRequestMarkdown ━▶ PullRequestBodySegmentView"
+    "ReviewThreadCard ━▶ PullRequestMarkdownEditor ━▶ PullRequestMarkdown ━▶ PullRequestBodySegmentView ━▶ PullRequestBodySegmentView"
    ],
    "status": "new"
   },
   {
    "rule": "prop-drilling",
    "key": "apps/web/src/components/pullRequest/PullRequestTimelineTab.tsx#ConversationGroup.cwd",
-   "title": "`cwd` passes through 4 components that never use it",
+   "title": "`cwd` passes through 5 components that never use it",
    "at": "apps/web/src/components/pullRequest/PullRequestTimelineTab.tsx:471",
    "notes": [
     "apps/web/src/components/pullRequest/PullRequestTimelineTab.tsx:471: ConversationGroup only hands `cwd` down",
     "apps/web/src/components/pullRequest/PullRequestTimelineTab.tsx:364: ConversationCard only hands `cwd` down",
     "apps/web/src/components/pullRequest/PullRequestMarkdownEditor.tsx:112: PullRequestMarkdownEditor only hands `cwd` down",
-    "apps/web/src/components/pullRequest/PullRequestMarkdown.tsx:226: PullRequestMarkdown only hands `cwd` down"
+    "apps/web/src/components/pullRequest/PullRequestMarkdown.tsx:226: PullRequestMarkdown only hands `cwd` down",
+    "apps/web/src/components/pullRequest/PullRequestMarkdown.tsx:110: PullRequestBodySegmentView only hands `cwd` down"
    ],
    "body": [
-    "ConversationGroup ━▶ ConversationCard ━▶ PullRequestMarkdownEditor ━▶ PullRequestMarkdown ━▶ PullRequestBodySegmentView"
+    "ConversationGroup ━▶ ConversationCard ━▶ PullRequestMarkdownEditor ━▶ PullRequestMarkdown ━▶ PullRequestBodySegmentView ━▶ PullRequestBodySegmentView"
    ],
    "status": "new"
   },
   {
    "rule": "prop-drilling",
    "key": "apps/web/src/components/pullRequest/PullRequestTimelineTab.tsx#ReviewThreadEvent.cwd",
-   "title": "`cwd` passes through 4 components that never use it",
+   "title": "`cwd` passes through 5 components that never use it",
    "at": "apps/web/src/components/pullRequest/PullRequestTimelineTab.tsx:583",
    "notes": [
     "apps/web/src/components/pullRequest/PullRequestTimelineTab.tsx:583: ReviewThreadEvent only hands `cwd` down",
     "apps/web/src/components/pullRequest/PullRequestTimelineTab.tsx:364: ConversationCard only hands `cwd` down",
     "apps/web/src/components/pullRequest/PullRequestMarkdownEditor.tsx:112: PullRequestMarkdownEditor only hands `cwd` down",
-    "apps/web/src/components/pullRequest/PullRequestMarkdown.tsx:226: PullRequestMarkdown only hands `cwd` down"
+    "apps/web/src/components/pullRequest/PullRequestMarkdown.tsx:226: PullRequestMarkdown only hands `cwd` down",
+    "apps/web/src/components/pullRequest/PullRequestMarkdown.tsx:110: PullRequestBodySegmentView only hands `cwd` down"
    ],
    "body": [
-    "ReviewThreadEvent ━▶ ConversationCard ━▶ PullRequestMarkdownEditor ━▶ PullRequestMarkdown ━▶ PullRequestBodySegmentView"
+    "ReviewThreadEvent ━▶ ConversationCard ━▶ PullRequestMarkdownEditor ━▶ PullRequestMarkdown ━▶ PullRequestBodySegmentView ━▶ PullRequestBodySegmentView"
    ],
    "status": "new"
   },
   {
    "rule": "prop-drilling",
    "key": "apps/web/src/components/pullRequest/PullRequestTimelineTab.tsx#ReviewVerdictEvent.cwd",
-   "title": "`cwd` passes through 3 components that never use it",
+   "title": "`cwd` passes through 4 components that never use it",
    "at": "apps/web/src/components/pullRequest/PullRequestTimelineTab.tsx:817",
    "notes": [
     "apps/web/src/components/pullRequest/PullRequestTimelineTab.tsx:817: ReviewVerdictEvent only hands `cwd` down",
     "apps/web/src/components/pullRequest/PullRequestTimelineTab.tsx:109: TimelineBody only hands `cwd` down",
-    "apps/web/src/components/pullRequest/PullRequestMarkdown.tsx:226: PullRequestMarkdown only hands `cwd` down"
+    "apps/web/src/components/pullRequest/PullRequestMarkdown.tsx:226: PullRequestMarkdown only hands `cwd` down",
+    "apps/web/src/components/pullRequest/PullRequestMarkdown.tsx:110: PullRequestBodySegmentView only hands `cwd` down"
    ],
    "body": [
-    "ReviewVerdictEvent ━▶ TimelineBody ━▶ PullRequestMarkdown ━▶ PullRequestBodySegmentView"
+    "ReviewVerdictEvent ━▶ TimelineBody ━▶ PullRequestMarkdown ━▶ PullRequestBodySegmentView ━▶ PullRequestBodySegmentView"
    ],
    "status": "new"
   },
   {
    "rule": "prop-drilling",
-   "key": "apps/web/src/components/settings/KeybindingsSettings.tsx#KeybindingRowWhen.variables",
-   "title": "`variables` passes through 4 components that never use it",
-   "at": "apps/web/src/components/settings/KeybindingsSettings.tsx:1100",
+   "key": "apps/web/src/components/pullRequest/PullRequestTimelineTab.tsx#TimelineBody.environmentId",
+   "title": "`environmentId` passes through 3 components that never use it",
+   "at": "apps/web/src/components/pullRequest/PullRequestTimelineTab.tsx:110",
    "notes": [
+    "apps/web/src/components/pullRequest/PullRequestTimelineTab.tsx:110: TimelineBody only hands `environmentId` down",
+    "apps/web/src/components/pullRequest/PullRequestMarkdown.tsx:227: PullRequestMarkdown only hands `environmentId` down",
+    "apps/web/src/components/pullRequest/PullRequestMarkdown.tsx:111: PullRequestBodySegmentView only hands `environmentId` down"
+   ],
+   "body": [
+    "TimelineBody ━▶ PullRequestMarkdown ━▶ PullRequestBodySegmentView ━▶ PullRequestBodySegmentView"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/web/src/components/settings/KeybindingsSettings.tsx#KeybindingSettingsRow.variables",
+   "title": "`variables` passes through 5 components that never use it",
+   "at": "apps/web/src/components/settings/KeybindingsSettings.tsx:1136",
+   "notes": [
+    "apps/web/src/components/settings/KeybindingsSettings.tsx:1136: KeybindingSettingsRow only hands `variables` down",
     "apps/web/src/components/settings/KeybindingsSettings.tsx:1100: KeybindingRowWhen only hands `variables` down",
     "apps/web/src/components/settings/KeybindingsSettings.tsx:993: WhenClauseControl only hands `variables` down",
     "apps/web/src/components/settings/KeybindingsSettings.tsx:701: WhenExpressionBuilder only hands `variables` down",
     "apps/web/src/components/settings/KeybindingsSettings.tsx:416: WhenExpressionNodeEditor only hands `variables` down"
    ],
    "body": [
-    "KeybindingRowWhen ━▶ WhenClauseControl ━▶ WhenExpressionBuilder ━▶ WhenExpressionNodeEditor ━▶ WhenVariableSelect"
+    "KeybindingSettingsRow ━▶ KeybindingRowWhen ━▶ WhenClauseControl ━▶ WhenExpressionBuilder ━▶ WhenExpressionNodeEditor ━▶ WhenVariableSelect"
    ],
    "status": "new"
   },
   {
    "rule": "prop-drilling",
-   "key": "apps/web/src/components/settings/KeybindingsSettings.tsx#NewKeybindingWhen.variables",
-   "title": "`variables` passes through 4 components that never use it",
-   "at": "apps/web/src/components/settings/KeybindingsSettings.tsx:1369",
+   "key": "apps/web/src/components/settings/KeybindingsSettings.tsx#NewKeybindingSettingsRow.variables",
+   "title": "`variables` passes through 5 components that never use it",
+   "at": "apps/web/src/components/settings/KeybindingsSettings.tsx:1421",
    "notes": [
+    "apps/web/src/components/settings/KeybindingsSettings.tsx:1421: NewKeybindingSettingsRow only hands `variables` down",
     "apps/web/src/components/settings/KeybindingsSettings.tsx:1369: NewKeybindingWhen only hands `variables` down",
     "apps/web/src/components/settings/KeybindingsSettings.tsx:993: WhenClauseControl only hands `variables` down",
     "apps/web/src/components/settings/KeybindingsSettings.tsx:701: WhenExpressionBuilder only hands `variables` down",
     "apps/web/src/components/settings/KeybindingsSettings.tsx:416: WhenExpressionNodeEditor only hands `variables` down"
    ],
    "body": [
-    "NewKeybindingWhen ━▶ WhenClauseControl ━▶ WhenExpressionBuilder ━▶ WhenExpressionNodeEditor ━▶ WhenVariableSelect"
+    "NewKeybindingSettingsRow ━▶ NewKeybindingWhen ━▶ WhenClauseControl ━▶ WhenExpressionBuilder ━▶ WhenExpressionNodeEditor ━▶ WhenVariableSelect"
    ],
    "status": "new"
   },
@@ -1751,7 +1881,7 @@
   {
    "rule": "wide-directory",
    "key": "apps/mobile/src/lib",
-   "title": "`apps/mobile/src/lib/` is wide: it holds 126 files and directories, more than 40",
+   "title": "`apps/mobile/src/lib/` is wide: it holds 123 files and directories, more than 40",
    "at": "apps/mobile/src/lib/android-workspace-navigation.ts",
    "notes": [],
    "body": [],
@@ -1814,7 +1944,7 @@
   {
    "rule": "wide-directory",
    "key": "apps/web/src",
-   "title": "`apps/web/src/` is wide: it holds 128 files and directories, more than 40",
+   "title": "`apps/web/src/` is wide: it holds 127 files and directories, more than 40",
    "at": "apps/web/src/AppRoot.tsx",
    "notes": [],
    "body": [],

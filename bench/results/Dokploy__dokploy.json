@@ -5,10 +5,11 @@
  "created": "2024-04-19",
  "pushed": "2026-11-26",
  "desc": "Open Source Alternative to Vercel, Netlify and Heroku.",
- "measuredAt": "2026-11-28T12:40:23.252Z",
+ "measuredAt": "2026-11-29T13:01:11.852Z",
  "commit": "6b02c8d541ec2f6d58994af01b556a8e9f4a8c55",
- "seconds": 4.8,
- "files": 1000,
+ "seconds": 5.6,
+ "files": 1001,
+ "unresolved": 0,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -118,6 +119,21 @@
   },
   {
    "rule": "import-cycle",
+   "key": "packages/server/src/services/application.ts <-> packages/server/src/services/compose.ts <-> packages/server/src/services/deployment.ts <-> packages/server/src/services/domain.ts <-> packages/server/src/services/github.ts <-> packages/server/src/services/patch.ts <-> packages/server/src/services/preview-deployment.ts <-> packages/server/src/services/rollbacks.ts <-> packages/server/src/services/volume-backups.ts",
+   "title": "9 files import each other",
+   "at": "packages/server/src/services/application.ts",
+   "notes": [
+    "packages/server/src/services/application.ts imports packages/server/src/services/deployment.ts",
+    "packages/server/src/services/deployment.ts imports packages/server/src/services/application.ts"
+   ],
+   "body": [
+    "in the cycle: packages/server/src/services/application.ts, packages/server/src/services/compose.ts, packages/server/src/services/deployment.ts, packages/server/src/services/domain.ts, packages/server/src/services/github.ts, packages/server/src/services/patch.ts, packages/server/src/services/preview-deployment.ts, and 2 more"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
    "key": "packages/server/src/utils/backups/compose.ts <-> packages/server/src/utils/backups/index.ts <-> packages/server/src/utils/backups/libsql.ts <-> packages/server/src/utils/backups/mariadb.ts <-> packages/server/src/utils/backups/mongo.ts <-> packages/server/src/utils/backups/mysql.ts <-> packages/server/src/utils/backups/postgres.ts <-> packages/server/src/utils/backups/utils.ts <-> packages/server/src/utils/backups/web-server.ts",
    "title": "9 files import each other",
    "at": "packages/server/src/utils/backups/compose.ts",
@@ -128,6 +144,19 @@
    "body": [
     "in the cycle: packages/server/src/utils/backups/compose.ts, packages/server/src/utils/backups/index.ts, packages/server/src/utils/backups/libsql.ts, packages/server/src/utils/backups/mariadb.ts, packages/server/src/utils/backups/mongo.ts, packages/server/src/utils/backups/mysql.ts, packages/server/src/utils/backups/postgres.ts, and 2 more"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/server/src/utils/docker/collision.ts <-> packages/server/src/utils/docker/domain.ts",
+   "title": "2 files import each other",
+   "at": "packages/server/src/utils/docker/collision.ts",
+   "notes": [
+    "packages/server/src/utils/docker/collision.ts imports packages/server/src/utils/docker/domain.ts",
+    "packages/server/src/utils/docker/domain.ts imports packages/server/src/utils/docker/collision.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
    "status": "new"
   },
   {

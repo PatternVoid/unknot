@@ -1,23 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="523" viewBox="0 0 880 523" role="img" aria-label="unknot terminal output: a module cycle, a field leak and prop drilling, then the project score B">
-<rect width="880" height="523" rx="10" fill="#0d1117"/>
-<rect x="0.5" y="0.5" width="879" height="522" rx="10" fill="none" stroke="#30363d"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="607" viewBox="0 0 880 607" role="img" aria-label="unknot terminal output: a field leak, a module cycle and prop drilling, then the project score B">
+<rect width="880" height="607" rx="10" fill="#0d1117"/>
+<rect x="0.5" y="0.5" width="879" height="606" rx="10" fill="none" stroke="#30363d"/>
 <circle cx="24" cy="22" r="6" fill="#30363d"/><circle cx="44" cy="22" r="6" fill="#30363d"/><circle cx="64" cy="22" r="6" fill="#30363d"/>
 <line x1="0" y1="42" x2="880" y2="42" stroke="#21262d"/>
 <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,Liberation Mono,monospace" font-size="13.5" xml:space="preserve">
 <text xml:space="preserve" style="white-space:pre" x="28" y="70"><tspan fill="#8b949e">$ </tspan><tspan fill="#e6edf3">npx unknot</tspan></text>
-<text xml:space="preserve" style="white-space:pre" x="28" y="112"><tspan fill="#ff7b72">error</tspan><tspan fill="#e6edf3">[</tspan><tspan fill="#d2a8ff">module-cycle</tspan><tspan fill="#e6edf3">]: 4 modules import each other; 2 imports go against the layers</tspan></text>
-<text xml:space="preserve" style="white-space:pre" x="28" y="133"><tspan fill="#79c0ff">  --&gt; </tspan><tspan fill="#e6edf3">src/payments/refunds.ts</tspan></text>
-<text xml:space="preserve" style="white-space:pre" x="28" y="154"><tspan fill="#79c0ff">  = </tspan><tspan fill="#8b949e">note: upward import: </tspan><tspan fill="#e6edf3">src/payments/refunds.ts</tspan><tspan fill="#8b949e"> -&gt; </tspan><tspan fill="#e6edf3">src/orders/orders.service.ts</tspan></text>
-<text xml:space="preserve" style="white-space:pre" x="28" y="175"><tspan fill="#79c0ff">  = </tspan><tspan fill="#8b949e">note: upward import: </tspan><tspan fill="#e6edf3">src/common/errors.ts</tspan><tspan fill="#8b949e"> -&gt; </tspan><tspan fill="#e6edf3">src/orders/order.dto.ts</tspan></text>
-<text xml:space="preserve" style="white-space:pre" x="28" y="196"><tspan fill="#8b949e">    layers, lowest first: </tspan><tspan fill="#d29922">src/common ◀ src/payments ◀ src/shipping ◀ src/orders</tspan></text>
-<text xml:space="preserve" style="white-space:pre" x="28" y="238"><tspan fill="#ff7b72">error</tspan><tspan fill="#e6edf3">[</tspan><tspan fill="#d2a8ff">field-leak</tspan><tspan fill="#e6edf3">]: `Mailer.paused` is changed outside `Mailer`: 2 files in 2 modules</tspan></text>
-<text xml:space="preserve" style="white-space:pre" x="28" y="259"><tspan fill="#79c0ff">  --&gt; </tspan><tspan fill="#e6edf3">src/mail/mailer.service.ts:31</tspan></text>
-<text xml:space="preserve" style="white-space:pre" x="28" y="280"><tspan fill="#79c0ff">  = </tspan><tspan fill="#8b949e">note: </tspan><tspan fill="#e6edf3">src/worker/worker.service.ts:58</tspan></text>
-<text xml:space="preserve" style="white-space:pre" x="28" y="301"><tspan fill="#d29922">    Mailer.paused ◀━ src/worker, src/cli</tspan></text>
-<text xml:space="preserve" style="white-space:pre" x="28" y="343"><tspan fill="#ff7b72">error</tspan><tspan fill="#e6edf3">[</tspan><tspan fill="#d2a8ff">prop-drilling</tspan><tspan fill="#e6edf3">]: `locale` passes through 3 components that never use it</tspan></text>
-<text xml:space="preserve" style="white-space:pre" x="28" y="364"><tspan fill="#79c0ff">  --&gt; </tspan><tspan fill="#e6edf3">src/ui/Shell.tsx:4</tspan></text>
-<text xml:space="preserve" style="white-space:pre" x="28" y="385"><tspan fill="#d29922">    Shell ━▶ Layout ━▶ Panel ━▶ Field</tspan></text>
-<text xml:space="preserve" style="white-space:pre" x="28" y="427"><tspan fill="#e6edf3">unknot: 549 files in 8.0s, </tspan><tspan fill="#ff7b72">3 new</tspan><tspan fill="#8b949e"> (module-cycle 1, field-leak 1, prop-drilling 1), 0 allowed</tspan></text>
-<text xml:space="preserve" style="white-space:pre" x="28" y="469"><tspan fill="#8b949e">$ </tspan><tspan fill="#e6edf3">npx unknot --score</tspan></text>
-<text xml:space="preserve" style="white-space:pre" x="28" y="490"><tspan fill="#e6edf3">unknot score: </tspan><tspan fill="#3fb950">B</tspan><tspan fill="#e6edf3">  24.6 knots per 1000 files</tspan><tspan fill="#8b949e"> (38 findings in 1808 files)</tspan></text>
+<text xml:space="preserve" style="white-space:pre" x="28" y="112"><tspan fill="#ff7b72">error</tspan><tspan fill="#e6edf3">[</tspan><tspan fill="#d2a8ff">field-leak</tspan><tspan fill="#e6edf3">]: `Mailer.paused` is changed outside `Mailer`: 2 files in 2 modules</tspan></text>
+<text xml:space="preserve" style="white-space:pre" x="28" y="133"><tspan fill="#79c0ff">  --&gt; </tspan><tspan fill="#e6edf3">src/mail/mailer.service.ts:31</tspan></text>
+<text xml:space="preserve" style="white-space:pre" x="28" y="154"><tspan fill="#79c0ff">  = </tspan><tspan fill="#8b949e">note: </tspan><tspan fill="#e6edf3">src/worker/worker.service.ts:58</tspan></text>
+<text xml:space="preserve" style="white-space:pre" x="28" y="175"><tspan fill="#79c0ff">  = </tspan><tspan fill="#8b949e">note: </tspan><tspan fill="#e6edf3">src/cli/pause.ts:12</tspan></text>
+<text xml:space="preserve" style="white-space:pre" x="28" y="196"><tspan fill="#d29922">    Mailer.paused ◀━ src/worker, src/cli</tspan></text>
+<text xml:space="preserve" style="white-space:pre" x="28" y="238"><tspan fill="#ff7b72">error</tspan><tspan fill="#e6edf3">[</tspan><tspan fill="#d2a8ff">module-cycle</tspan><tspan fill="#e6edf3">]: 4 modules import each other; 2 imports go against the layers</tspan></text>
+<text xml:space="preserve" style="white-space:pre" x="28" y="259"><tspan fill="#79c0ff">  --&gt; </tspan><tspan fill="#e6edf3">src/payments/refunds.ts</tspan></text>
+<text xml:space="preserve" style="white-space:pre" x="28" y="280"><tspan fill="#79c0ff">  = </tspan><tspan fill="#8b949e">note: upward import: </tspan><tspan fill="#e6edf3">src/payments/refunds.ts</tspan><tspan fill="#8b949e"> -&gt; </tspan><tspan fill="#e6edf3">src/orders/orders.service.ts</tspan></text>
+<text xml:space="preserve" style="white-space:pre" x="28" y="301"><tspan fill="#79c0ff">  = </tspan><tspan fill="#8b949e">note: upward import: </tspan><tspan fill="#e6edf3">src/common/errors.ts</tspan><tspan fill="#8b949e"> -&gt; </tspan><tspan fill="#e6edf3">src/orders/order.dto.ts</tspan></text>
+<text xml:space="preserve" style="white-space:pre" x="28" y="322"><tspan fill="#8b949e">    layers, lowest first: </tspan><tspan fill="#d29922">src/common ◀ src/payments ◀ src/shipping ◀ src/orders</tspan></text>
+<text xml:space="preserve" style="white-space:pre" x="28" y="364"><tspan fill="#ff7b72">error</tspan><tspan fill="#e6edf3">[</tspan><tspan fill="#d2a8ff">prop-drilling</tspan><tspan fill="#e6edf3">]: `locale` passes through 3 components that never use it</tspan></text>
+<text xml:space="preserve" style="white-space:pre" x="28" y="385"><tspan fill="#79c0ff">  --&gt; </tspan><tspan fill="#e6edf3">src/ui/Shell.tsx:4</tspan></text>
+<text xml:space="preserve" style="white-space:pre" x="28" y="406"><tspan fill="#79c0ff">  = </tspan><tspan fill="#8b949e">note: </tspan><tspan fill="#e6edf3">src/ui/Shell.tsx:4</tspan><tspan fill="#8b949e">: Shell only hands `locale` down</tspan></text>
+<text xml:space="preserve" style="white-space:pre" x="28" y="427"><tspan fill="#79c0ff">  = </tspan><tspan fill="#8b949e">note: </tspan><tspan fill="#e6edf3">src/ui/Layout.tsx:9</tspan><tspan fill="#8b949e">: Layout only hands `locale` down</tspan></text>
+<text xml:space="preserve" style="white-space:pre" x="28" y="448"><tspan fill="#79c0ff">  = </tspan><tspan fill="#8b949e">note: </tspan><tspan fill="#e6edf3">src/ui/Panel.tsx:6</tspan><tspan fill="#8b949e">: Panel only hands `locale` down</tspan></text>
+<text xml:space="preserve" style="white-space:pre" x="28" y="469"><tspan fill="#d29922">    Shell ━▶ Layout ━▶ Panel ━▶ Field</tspan></text>
+<text xml:space="preserve" style="white-space:pre" x="28" y="511"><tspan fill="#e6edf3">unknot: 1808 files in 8.0s, </tspan><tspan fill="#ff7b72">3 new</tspan><tspan fill="#8b949e"> (field-leak 1, module-cycle 1, prop-drilling 1), 35 allowed</tspan></text>
+<text xml:space="preserve" style="white-space:pre" x="28" y="553"><tspan fill="#8b949e">$ </tspan><tspan fill="#e6edf3">npx unknot --score</tspan></text>
+<text xml:space="preserve" style="white-space:pre" x="28" y="574"><tspan fill="#e6edf3">unknot score: </tspan><tspan fill="#3fb950">B</tspan><tspan fill="#e6edf3">  knot index 24.7</tspan><tspan fill="#8b949e"> (38 findings in 1808 files)</tspan></text>
 </g></svg>

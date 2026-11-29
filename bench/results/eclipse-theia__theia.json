@@ -5,10 +5,11 @@
  "created": "2017-02-24",
  "pushed": "2026-11-26",
  "desc": "Eclipse Theia is an open-source platform for building custom IDEs and tools for browser and desktop. It includes Theia AI, the vendor-neutra",
- "measuredAt": "2026-11-28T12:46:21.000Z",
+ "measuredAt": "2026-11-29T13:07:30.939Z",
  "commit": "4f8c4094892dabc1530d23ea94eb7b525acfa28a",
- "seconds": 16.8,
- "files": 2744,
+ "seconds": 23.7,
+ "files": 2804,
+ "unresolved": 126,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -60,6 +61,19 @@
   },
   {
    "rule": "field-leak",
+   "key": "dev-packages/ovsx-client/src/ovsx-api-filter.ts#OVSXApiFilterImpl.client",
+   "title": "`OVSXApiFilterImpl.client` is changed outside `OVSXApiFilterImpl`: 1 file in 1 module",
+   "at": "dev-packages/ovsx-client/src/ovsx-api-filter.ts:46",
+   "notes": [
+    "packages/vsx-registry/src/common/vsx-registry-common-module.ts:71"
+   ],
+   "body": [
+    "OVSXApiFilterImpl.client ◀━ packages/vsx-registry/src/common"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
    "key": "packages/ai-chat-ui/src/browser/chat-find/chat-find-widget.tsx#ChatFindWidget.fallbackFocusTarget",
    "title": "`ChatFindWidget.fallbackFocusTarget` is changed outside `ChatFindWidget`: 1 file in 1 module",
    "at": "packages/ai-chat-ui/src/browser/chat-find/chat-find-widget.tsx:57",
@@ -82,20 +96,6 @@
    ],
    "body": [
     "ParsedChatRequestVariablePart.resolution ◀━ packages/ai-chat/src/common"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
-   "key": "packages/ai-ollama/src/node/ollama-language-model.ts#OllamaModel.status",
-   "title": "`OllamaModel.status` is changed outside `OllamaModel`: 1 file in 1 module",
-   "at": "packages/ai-ollama/src/node/ollama-language-model.ts:77",
-   "notes": [
-    "packages/ai-ollama/src/node/ollama-language-models-manager-impl.ts:103"
-   ],
-   "body": [
-    "OllamaModel.status ◀━ packages/ai-ollama/src/node",
-    "kept: id, proxy, reasoningSupport"
    ],
    "status": "new"
   },
@@ -156,21 +156,6 @@
   },
   {
    "rule": "field-leak",
-   "key": "packages/dev-container/src/electron-node/remote-docker-container-connection.ts#RemoteDockerContainerConnection.localPort",
-   "title": "`RemoteDockerContainerConnection.localPort` is changed outside `RemoteDockerContainerConnection`: 1 file in 1 module",
-   "at": "packages/dev-container/src/electron-node/remote-docker-container-connection.ts:44",
-   "notes": [
-    "packages/dev-container/src/electron-node/remote-container-connection-provider.ts:430"
-   ],
-   "body": [
-    "RemoteDockerContainerConnection.localPort ◀━ packages/dev-container/src/electron-node",
-    "also changed outside: remoteSetupResult",
-    "kept: id, name, type, remotePort, docker, container, onDidDisconnect"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
    "key": "packages/dev-container/src/electron-node/remote-docker-container-connection.ts#RemoteDockerContainerConnection.remoteSetupResult",
    "title": "`RemoteDockerContainerConnection.remoteSetupResult` is changed outside `RemoteDockerContainerConnection`: 1 file in 1 module",
    "at": "packages/dev-container/src/electron-node/remote-docker-container-connection.ts:50",
@@ -179,22 +164,48 @@
    ],
    "body": [
     "RemoteDockerContainerConnection.remoteSetupResult ◀━ packages/dev-container/src/electron-node",
-    "also changed outside: localPort",
-    "kept: id, name, type, remotePort, docker, container, onDidDisconnect"
+    "kept: docker, container"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/editor/src/browser/editor-widget.ts#EditorWidget.navigationHistorySupport",
+   "title": "`EditorWidget.navigationHistorySupport` is changed outside `EditorWidget`: 1 file in 1 module",
+   "at": "packages/editor/src/browser/editor-widget.ts:57",
+   "notes": [
+    "packages/scm/src/browser/merge-editor/merge-editor-module.ts:75"
+   ],
+   "body": [
+    "EditorWidget.navigationHistorySupport ◀━ packages/scm/src/browser/merge-editor"
    ],
    "status": "new"
   },
   {
    "rule": "field-leak",
    "key": "packages/monaco/src/browser/monaco-editor-model.ts#MonacoEditorModel.suppressOpenEditorWhenDirty",
-   "title": "`MonacoEditorModel.suppressOpenEditorWhenDirty` is changed outside `MonacoEditorModel`: 1 file in 1 module",
+   "title": "`MonacoEditorModel.suppressOpenEditorWhenDirty` is changed outside `MonacoEditorModel`: 2 files in 2 modules",
    "at": "packages/monaco/src/browser/monaco-editor-model.ts:64",
    "notes": [
+    "packages/plugin-ext/src/main/browser/custom-editors/custom-editors-main.ts:463",
     "packages/monaco/src/browser/monaco-editor-provider.ts:366"
    ],
    "body": [
-    "MonacoEditorModel.suppressOpenEditorWhenDirty ◀━ packages/monaco/src/browser",
+    "MonacoEditorModel.suppressOpenEditorWhenDirty ◀━ packages/plugin-ext/src/main/browser/custom-editors, packages/monaco/src/browser",
     "kept: lineNumbersMinChars"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/monaco/src/browser/monaco-editor.ts#MonacoEditor.detachModelOnHide",
+   "title": "`MonacoEditor.detachModelOnHide` is changed outside `MonacoEditor`: 1 file in 1 module",
+   "at": "packages/monaco/src/browser/monaco-editor.ts:111",
+   "notes": [
+    "packages/scm/src/browser/multi-diff-editor/multi-diff-editor-widget-factory.ts:73"
+   ],
+   "body": [
+    "MonacoEditor.detachModelOnHide ◀━ packages/scm/src/browser/multi-diff-editor"
    ],
    "status": "new"
   },
@@ -208,6 +219,19 @@
    ],
    "body": [
     "NotebookViewModel.selectedCell ◀━ packages/notebook/src/browser"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/plugin-ext/src/main/browser/custom-editors/custom-editor-widget.ts#CustomEditorWidget.resource",
+   "title": "`CustomEditorWidget.resource` is changed outside `CustomEditorWidget`: 1 file in 1 module",
+   "at": "packages/plugin-ext/src/main/browser/custom-editors/custom-editor-widget.ts:34",
+   "notes": [
+    "packages/plugin-ext/src/main/browser/custom-editors/custom-editor-opener.tsx:125"
+   ],
+   "body": [
+    "CustomEditorWidget.resource ◀━ packages/plugin-ext/src/main/browser/custom-editors"
    ],
    "status": "new"
   },
@@ -227,16 +251,16 @@
   {
    "rule": "field-leak",
    "key": "packages/plugin-ext/src/main/browser/webview/webview.ts#WebviewWidget.options",
-   "title": "`WebviewWidget.options` is changed outside `WebviewWidget`: 2 files in 2 modules",
+   "title": "`WebviewWidget.options` is changed outside `WebviewWidget`: 3 files in 3 modules",
    "at": "packages/plugin-ext/src/main/browser/webview/webview.ts:193",
    "notes": [
+    "packages/plugin-ext/src/main/browser/webviews-main.ts:71",
     "packages/plugin-ext/src/main/browser/webview-views/webview-views-main.ts:86",
     "packages/plugin-ext/src/main/browser/custom-editors/custom-editors-main.ts:115"
    ],
    "body": [
-    "WebviewWidget.options ◀━ packages/plugin-ext/src/main/browser/webview-views, packages/plugin-ext/src/main/browser/custom-editors",
-    "also changed outside: viewState",
-    "kept: viewType, isExtractable"
+    "WebviewWidget.options ◀━ packages/plugin-ext/src/main/browser, packages/plugin-ext/src/main/browser/webview-views, packages/plugin-ext/src/main/browser/custom-editors",
+    "also changed outside: viewType, viewState"
    ],
    "status": "new"
   },
@@ -250,98 +274,63 @@
    ],
    "body": [
     "WebviewWidget.viewState ◀━ packages/plugin-ext/src/main/browser",
-    "also changed outside: options",
-    "kept: viewType, isExtractable"
+    "also changed outside: viewType, options"
    ],
    "status": "new"
   },
   {
    "rule": "field-leak",
-   "key": "packages/plugin-ext/src/plugin/types-impl.ts#CallHierarchyItem._itemId",
-   "title": "`CallHierarchyItem._itemId` is changed outside `CallHierarchyItem`: 1 file in 1 module",
-   "at": "packages/plugin-ext/src/plugin/types-impl.ts:3238",
+   "key": "packages/plugin-ext/src/main/browser/webview/webview.ts#WebviewWidget.viewType",
+   "title": "`WebviewWidget.viewType` is changed outside `WebviewWidget`: 2 files in 2 modules",
+   "at": "packages/plugin-ext/src/main/browser/webview/webview.ts:192",
    "notes": [
-    "packages/plugin-ext/src/plugin/type-converters.ts:874"
+    "packages/plugin-ext/src/main/browser/custom-editors/custom-editor-opener.tsx:124",
+    "packages/plugin-ext/src/main/browser/webviews-main.ts:68"
    ],
    "body": [
-    "CallHierarchyItem._itemId ◀━ packages/plugin-ext/src/plugin",
-    "also changed outside: tags, _sessionId",
-    "kept: kind, name, detail, uri, range, selectionRange"
+    "WebviewWidget.viewType ◀━ packages/plugin-ext/src/main/browser/custom-editors, packages/plugin-ext/src/main/browser",
+    "also changed outside: options, viewState"
    ],
    "status": "new"
   },
   {
    "rule": "field-leak",
-   "key": "packages/plugin-ext/src/plugin/types-impl.ts#CallHierarchyItem._sessionId",
-   "title": "`CallHierarchyItem._sessionId` is changed outside `CallHierarchyItem`: 1 file in 1 module",
-   "at": "packages/plugin-ext/src/plugin/types-impl.ts:3237",
+   "key": "packages/process/src/node/task-terminal-process.ts#TaskTerminalProcess.attachmentAttempted",
+   "title": "`TaskTerminalProcess.attachmentAttempted` is changed outside `TaskTerminalProcess`: 1 file in 1 module",
+   "at": "packages/process/src/node/task-terminal-process.ts:29",
    "notes": [
-    "packages/plugin-ext/src/plugin/type-converters.ts:875"
+    "packages/terminal/src/node/base-terminal-server.ts:64"
    ],
    "body": [
-    "CallHierarchyItem._sessionId ◀━ packages/plugin-ext/src/plugin",
-    "also changed outside: tags, _itemId",
-    "kept: kind, name, detail, uri, range, selectionRange"
+    "TaskTerminalProcess.attachmentAttempted ◀━ packages/terminal/src/node",
+    "kept: exited"
    ],
    "status": "new"
   },
   {
    "rule": "field-leak",
-   "key": "packages/plugin-ext/src/plugin/types-impl.ts#CallHierarchyItem.tags",
-   "title": "`CallHierarchyItem.tags` is changed outside `CallHierarchyItem`: 1 file in 1 module",
-   "at": "packages/plugin-ext/src/plugin/types-impl.ts:3246",
+   "key": "packages/remote/src/electron-browser/port-forwarding/port-forwarding-service.ts#PortForwardingService.forwardedPorts",
+   "title": "`PortForwardingService.forwardedPorts` is changed outside `PortForwardingService`: 1 file in 1 module",
+   "at": "packages/remote/src/electron-browser/port-forwarding/port-forwarding-service.ts:39",
    "notes": [
-    "packages/plugin-ext/src/plugin/type-converters.ts:873"
+    "packages/dev-container/src/electron-browser/container-info-contribution.ts:52"
    ],
    "body": [
-    "CallHierarchyItem.tags ◀━ packages/plugin-ext/src/plugin",
-    "also changed outside: _itemId, _sessionId",
-    "kept: kind, name, detail, uri, range, selectionRange"
+    "PortForwardingService.forwardedPorts ◀━ packages/dev-container/src/electron-browser"
    ],
    "status": "new"
   },
   {
    "rule": "field-leak",
-   "key": "packages/plugin-ext/src/plugin/types-impl.ts#TypeHierarchyItem._itemId",
-   "title": "`TypeHierarchyItem._itemId` is changed outside `TypeHierarchyItem`: 1 file in 1 module",
-   "at": "packages/plugin-ext/src/plugin/types-impl.ts:3299",
+   "key": "packages/terminal/src/browser/base/terminal-widget.ts#TerminalWidget.lastCwd",
+   "title": "`TerminalWidget.lastCwd` is changed outside `TerminalWidget`: 1 file in 1 module",
+   "at": "packages/terminal/src/browser/base/terminal-widget.ts:97",
    "notes": [
-    "packages/plugin-ext/src/plugin/type-converters.ts:914"
+    "packages/task/src/browser/task-terminal-widget-manager.ts:202"
    ],
    "body": [
-    "TypeHierarchyItem._itemId ◀━ packages/plugin-ext/src/plugin",
-    "also changed outside: tags, _sessionId",
-    "kept: kind, name, detail, uri, range, selectionRange"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
-   "key": "packages/plugin-ext/src/plugin/types-impl.ts#TypeHierarchyItem._sessionId",
-   "title": "`TypeHierarchyItem._sessionId` is changed outside `TypeHierarchyItem`: 1 file in 1 module",
-   "at": "packages/plugin-ext/src/plugin/types-impl.ts:3298",
-   "notes": [
-    "packages/plugin-ext/src/plugin/type-converters.ts:915"
-   ],
-   "body": [
-    "TypeHierarchyItem._sessionId ◀━ packages/plugin-ext/src/plugin",
-    "also changed outside: tags, _itemId",
-    "kept: kind, name, detail, uri, range, selectionRange"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
-   "key": "packages/plugin-ext/src/plugin/types-impl.ts#TypeHierarchyItem.tags",
-   "title": "`TypeHierarchyItem.tags` is changed outside `TypeHierarchyItem`: 1 file in 1 module",
-   "at": "packages/plugin-ext/src/plugin/types-impl.ts:3302",
-   "notes": [
-    "packages/plugin-ext/src/plugin/type-converters.ts:913"
-   ],
-   "body": [
-    "TypeHierarchyItem.tags ◀━ packages/plugin-ext/src/plugin",
-    "also changed outside: _itemId, _sessionId",
-    "kept: kind, name, detail, uri, range, selectionRange"
+    "TerminalWidget.lastCwd ◀━ packages/task/src/browser",
+    "kept: processId, processInfo, envVarCollectionDescriptionsByExtension, onDidOpen, onDidOpenFailure, onSizeChanged, onKey, onData, onShellTypeChanged, onOutput, buffer, onTerminalDidClose"
    ],
    "status": "new"
   },
@@ -403,8 +392,8 @@
   },
   {
    "rule": "import-cycle",
-   "key": "packages/core/src/browser/browser.ts <-> packages/core/src/browser/dialogs.ts <-> packages/core/src/browser/hover-service.ts <-> packages/core/src/browser/keybinding.ts <-> packages/core/src/browser/label-parser.ts <-> packages/core/src/browser/markdown-rendering/markdown-link-handler.ts <-> packages/core/src/browser/markdown-rendering/markdown-renderer.ts <-> packages/core/src/browser/menu/action-menu-node.ts <-> packages/core/src/browser/opener-service.ts <-> packages/core/src/browser/saveable.ts <-> packages/core/src/browser/status-bar/status-bar-view-model.ts <-> packages/core/src/browser/status-bar/status-bar.tsx <-> packages/core/src/browser/widgets/extractable-widget.ts <-> packages/core/src/browser/widgets/index.ts <-> packages/core/src/browser/widgets/react-renderer.tsx <-> packages/core/src/browser/widgets/react-widget.tsx <-> packages/core/src/browser/widgets/split-widget.ts <-> packages/core/src/browser/widgets/tab-bar-tracker.ts <-> packages/core/src/browser/widgets/widget.ts <-> packages/core/src/common/index.ts <-> packages/core/src/common/menu/index.ts",
-   "title": "21 files import each other",
+   "key": "packages/core/src/browser/menu/action-menu-node.ts <-> packages/core/src/common/index.ts <-> packages/core/src/common/menu/index.ts",
+   "title": "3 files import each other",
    "at": "packages/core/src/browser/menu/action-menu-node.ts",
    "notes": [
     "packages/core/src/browser/menu/action-menu-node.ts imports packages/core/src/common/index.ts",
@@ -412,7 +401,8 @@
     "packages/core/src/common/menu/index.ts imports packages/core/src/browser/menu/action-menu-node.ts"
    ],
    "body": [
-    "in the cycle: packages/core/src/browser/browser.ts, packages/core/src/browser/dialogs.ts, packages/core/src/browser/hover-service.ts, packages/core/src/browser/keybinding.ts, packages/core/src/browser/label-parser.ts, packages/core/src/browser/markdown-rendering/markdown-link-handler.ts, packages/core/src/browser/markdown-rendering/markdown-renderer.ts, and 14 more"
+    "closes only through a barrel, the cheap fix:",
+    "  packages/core/src/browser/menu/action-menu-node.ts imports packages/core/src/common/index.ts: import packages/core/src/common/disposable.ts, packages/core/src/common/event.ts, packages/core/src/common/types.ts directly"
    ],
    "status": "new"
   },
@@ -546,6 +536,21 @@
   },
   {
    "rule": "import-cycle",
+   "key": "packages/notebook/src/browser/contributions/notebook-cell-actions-contribution.ts <-> packages/notebook/src/browser/notebook-editor-widget.tsx <-> packages/notebook/src/browser/service/notebook-editor-widget-service.ts",
+   "title": "3 files import each other",
+   "at": "packages/notebook/src/browser/contributions/notebook-cell-actions-contribution.ts",
+   "notes": [
+    "packages/notebook/src/browser/contributions/notebook-cell-actions-contribution.ts imports packages/notebook/src/browser/notebook-editor-widget.tsx",
+    "packages/notebook/src/browser/notebook-editor-widget.tsx imports packages/notebook/src/browser/contributions/notebook-cell-actions-contribution.ts"
+   ],
+   "body": [
+    "in the cycle: packages/notebook/src/browser/contributions/notebook-cell-actions-contribution.ts, packages/notebook/src/browser/notebook-editor-widget.tsx, packages/notebook/src/browser/service/notebook-editor-widget-service.ts"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
    "key": "packages/plugin-ext/src/plugin/file-system-ext-impl.ts <-> packages/plugin-ext/src/plugin/plugin-context.ts <-> packages/plugin-ext/src/plugin/scm.ts",
    "title": "3 files import each other",
    "at": "packages/plugin-ext/src/plugin/file-system-ext-impl.ts",
@@ -621,7 +626,7 @@
   {
    "rule": "long-file",
    "key": "packages/plugin-ext/src/common/plugin-api-rpc.ts",
-   "title": "`packages/plugin-ext/src/common/plugin-api-rpc.ts` is long: it has 2115 lines, more than 1500",
+   "title": "`packages/plugin-ext/src/common/plugin-api-rpc.ts` is long: it has 2035 lines, more than 1500",
    "at": "packages/plugin-ext/src/common/plugin-api-rpc.ts:1",
    "notes": [],
    "body": [],
@@ -648,7 +653,7 @@
   {
    "rule": "long-file",
    "key": "packages/plugin-ext/src/plugin/types-impl.ts",
-   "title": "`packages/plugin-ext/src/plugin/types-impl.ts` is long: it has 3222 lines, more than 1500",
+   "title": "`packages/plugin-ext/src/plugin/types-impl.ts` is long: it has 2793 lines, more than 1500",
    "at": "packages/plugin-ext/src/plugin/types-impl.ts:1",
    "notes": [],
    "body": [],
@@ -840,6 +845,21 @@
   },
   {
    "rule": "prop-drilling",
+   "key": "packages/ai-chat-ui/src/browser/chat-input-widget.tsx#ChatInput.hoverService",
+   "title": "`hoverService` passes through 3 components that never use it",
+   "at": "packages/ai-chat-ui/src/browser/chat-input-widget.tsx:2507",
+   "notes": [
+    "packages/ai-chat-ui/src/browser/chat-input-widget.tsx:2507: ChatInput only hands `hoverService` down",
+    "packages/ai-chat-ui/src/browser/chat-input-widget.tsx:2806: CapabilitiesBar only hands `hoverService` down",
+    "packages/ai-chat-ui/src/browser/chat-capabilities-panel.tsx:101: CapabilityChipsRow only hands `hoverService` down"
+   ],
+   "body": [
+    "ChatInput ━▶ CapabilitiesBar ━▶ CapabilityChipsRow ━▶ CapabilityChip"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
    "key": "packages/ai-chat-ui/src/browser/chat-response-renderer/toolcall-part-renderer.tsx#ToolCallContent.openerService",
    "title": "`openerService` passes through 3 components that never use it",
    "at": "packages/ai-chat-ui/src/browser/chat-response-renderer/toolcall-part-renderer.tsx:296",
@@ -851,6 +871,80 @@
    "body": [
     "ToolCallContent ━▶ ToolConfirmation ━▶ ToolArgsDisplay ━▶ MarkdownRender"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/ai-ide/src/browser/user-interaction-tool-renderer.tsx#UserInteractionComponent.editorProvider",
+   "title": "`editorProvider` passes through 3 components that never use it",
+   "at": "packages/ai-ide/src/browser/user-interaction-tool-renderer.tsx:315",
+   "notes": [
+    "packages/ai-ide/src/browser/user-interaction-tool-renderer.tsx:315: UserInteractionComponent only hands `editorProvider` down",
+    "packages/ai-chat-ui/src/browser/chat-response-renderer/mermaid-rendering.tsx:481: MarkdownWithMermaid only hands `editorProvider` down",
+    "packages/ai-chat-ui/src/browser/chat-response-renderer/mermaid-rendering.tsx:439: MermaidViewer only hands `editorProvider` down"
+   ],
+   "body": [
+    "UserInteractionComponent ━▶ MarkdownWithMermaid ━▶ MermaidViewer ━▶ CodeWrapper"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/ai-ide/src/browser/user-interaction-tool-renderer.tsx#UserInteractionComponent.untitledResourceResolver",
+   "title": "`untitledResourceResolver` passes through 3 components that never use it",
+   "at": "packages/ai-ide/src/browser/user-interaction-tool-renderer.tsx:316",
+   "notes": [
+    "packages/ai-ide/src/browser/user-interaction-tool-renderer.tsx:316: UserInteractionComponent only hands `untitledResourceResolver` down",
+    "packages/ai-chat-ui/src/browser/chat-response-renderer/mermaid-rendering.tsx:482: MarkdownWithMermaid only hands `untitledResourceResolver` down",
+    "packages/ai-chat-ui/src/browser/chat-response-renderer/mermaid-rendering.tsx:440: MermaidViewer only hands `untitledResourceResolver` down"
+   ],
+   "body": [
+    "UserInteractionComponent ━▶ MarkdownWithMermaid ━▶ MermaidViewer ━▶ CodeWrapper"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/ai-terminal/src/browser/shell-execution-tool-renderer.tsx#ShellExecutionToolComponent.clipboardService",
+   "title": "`clipboardService` passes through 3 components that never use it",
+   "at": "packages/ai-terminal/src/browser/shell-execution-tool-renderer.tsx:342",
+   "notes": [
+    "packages/ai-terminal/src/browser/shell-execution-tool-renderer.tsx:342: ShellExecutionToolComponent only hands `clipboardService` down",
+    "packages/ai-terminal/src/browser/shell-execution-tool-renderer.tsx:861: DeniedUI only hands `clipboardService` down",
+    "packages/ai-terminal/src/browser/shell-execution-tool-renderer.tsx:1012: CommandDisplay only hands `clipboardService` down"
+   ],
+   "body": [
+    "ShellExecutionToolComponent ━▶ DeniedUI ━▶ CommandDisplay ━▶ CopyButton"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "packages/task/src/browser/task-context-key-service.ts",
+   "title": "`packages/task/src/browser/task-context-key-service.ts` has 5 functions that only pass their arguments on",
+   "at": "packages/task/src/browser/task-context-key-service.ts:54",
+   "notes": [
+    "packages/task/src/browser/task-context-key-service.ts:54: TaskContextKeyService.setCustomExecutionSupported ━▶ this.customExecutionSupported.set (packages/core/src/browser/context-key-service.ts)",
+    "packages/task/src/browser/task-context-key-service.ts:58: TaskContextKeyService.setShellExecutionSupported ━▶ this.shellExecutionSupported.set (packages/core/src/browser/context-key-service.ts)",
+    "packages/task/src/browser/task-context-key-service.ts:62: TaskContextKeyService.setProcessExecutionSupported ━▶ this.processExecutionSupported.set (packages/core/src/browser/context-key-service.ts)",
+    "packages/task/src/browser/task-context-key-service.ts:66: TaskContextKeyService.setServerlessWebContext ━▶ this.serverlessWebContext.set (packages/core/src/browser/context-key-service.ts)",
+    "packages/task/src/browser/task-context-key-service.ts:70: TaskContextKeyService.setTaskCommandsRegistered ━▶ this.taskCommandsRegistered.set (packages/core/src/browser/context-key-service.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "scripts/performance/common-performance.js#githubReporting",
+   "title": "`githubReporting` is module state that 2 other files change",
+   "at": "scripts/performance/common-performance.js:126",
+   "notes": [
+    "scripts/performance/browser-performance.js:88: writes to githubReporting",
+    "scripts/performance/electron-performance.js:87: writes to githubReporting"
+   ],
+   "body": [],
    "status": "new"
   },
   {
@@ -1220,7 +1314,7 @@
   {
    "rule": "wide-directory",
    "key": "packages",
-   "title": "`packages/` is wide: it holds 77 files and directories, more than 40",
+   "title": "`packages/` is wide: it holds 78 files and directories, more than 40",
    "at": "packages",
    "notes": [],
    "body": [],

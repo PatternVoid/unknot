@@ -5,10 +5,11 @@
  "created": "2026-03-10",
  "pushed": "2026-11-26",
  "desc": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTM",
- "measuredAt": "2026-11-28T12:36:11.557Z",
+ "measuredAt": "2026-11-29T12:56:16.340Z",
  "commit": "a3c190dffe2a7361fcbebfe3ad6e75fc182b2c14",
- "seconds": 16.3,
- "files": 2550,
+ "seconds": 58.1,
+ "files": 2733,
+ "unresolved": 13,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -60,6 +61,15 @@
    "body": [
     "in the cycle: packages/producer/src/services/render/stages/captureStage.ts, packages/producer/src/services/render/stages/extractVideosStage.ts, packages/producer/src/services/renderOrchestrator.ts"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "docs/snippets/catalog-detail.jsx",
+   "title": "`docs/snippets/catalog-detail.jsx` is long: it has 1890 lines, more than 1500",
+   "at": "docs/snippets/catalog-detail.jsx:1",
+   "notes": [],
+   "body": [],
    "status": "new"
   },
   {
@@ -252,6 +262,24 @@
    "status": "new"
   },
   {
+   "rule": "long-file",
+   "key": "registry/blocks/frost-sequence-camera-orbit/source/src/powder/Powder.ts",
+   "title": "`registry/blocks/frost-sequence-camera-orbit/source/src/powder/Powder.ts` is long: it has 1634 lines, more than 1500",
+   "at": "registry/blocks/frost-sequence-camera-orbit/source/src/powder/Powder.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "registry/blocks/glass-shard-title/assets/glass-main.js",
+   "title": "`registry/blocks/glass-shard-title/assets/glass-main.js` is long: it has 3845 lines, more than 1500",
+   "at": "registry/blocks/glass-shard-title/assets/glass-main.js:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
    "rule": "module-cycle",
    "key": "packages/cli/src/api <-> packages/cli/src/audio <-> packages/cli/src/audio/analysis <-> packages/cli/src/audio/analysis/providers <-> packages/cli/src/audio/read <-> packages/cli/src/auth <-> packages/cli/src/background-removal <-> packages/cli/src/browser <-> packages/cli/src/capture <-> packages/cli/src/cloud <-> packages/cli/src/commands <-> packages/cli/src/heygen <-> packages/cli/src/measure <-> packages/cli/src/registry <-> packages/cli/src/server <-> packages/cli/src/share <-> packages/cli/src/telemetry <-> packages/cli/src/templates <-> packages/cli/src/timeline <-> packages/cli/src/tts <-> packages/cli/src/ui <-> packages/cli/src/utils <-> packages/cli/src/whisper",
    "title": "23 modules import each other; 52 imports go against the layers",
@@ -354,6 +382,21 @@
    "status": "new"
   },
   {
+   "rule": "module-cycle",
+   "key": "registry/blocks/frost-sequence-camera-orbit/source/src/core <-> registry/blocks/frost-sequence-camera-orbit/source/src/dials <-> registry/blocks/frost-sequence-camera-orbit/source/src/erosion <-> registry/blocks/frost-sequence-camera-orbit/source/src/ice <-> registry/blocks/frost-sequence-camera-orbit/source/src/scene <-> registry/blocks/frost-sequence-camera-orbit/source/src/shape",
+   "title": "6 modules import each other; 3 imports go against the layers",
+   "at": "registry/blocks/frost-sequence-camera-orbit/source/src/core/interaction.ts",
+   "notes": [
+    "upward import: registry/blocks/frost-sequence-camera-orbit/source/src/core/interaction.ts -> registry/blocks/frost-sequence-camera-orbit/source/src/shape/sdf.ts",
+    "upward import: registry/blocks/frost-sequence-camera-orbit/source/src/core/interaction.ts -> registry/blocks/frost-sequence-camera-orbit/source/src/erosion/ErosionField.ts",
+    "upward import: registry/blocks/frost-sequence-camera-orbit/source/src/dials/store.ts -> registry/blocks/frost-sequence-camera-orbit/source/src/ice/features.ts"
+   ],
+   "body": [
+    "layers, lowest first: registry/blocks/frost-sequence-camera-orbit/source/src/dials ◀ registry/blocks/frost-sequence-camera-orbit/source/src/core ◀ registry/blocks/frost-sequence-camera-orbit/source/src/erosion ◀ registry/blocks/frost-sequence-camera-orbit/source/src/shape ◀ registry/blocks/frost-sequence-camera-orbit/source/src/scene ◀ registry/blocks/frost-sequence-camera-orbit/source/src/ice"
+   ],
+   "status": "new"
+  },
+  {
    "rule": "prop-drilling",
    "key": "packages/studio/src/components/editor/propertyPanelFxNodeRow.tsx#FxNodeRow.onPreview",
    "title": "`onPreview` passes through 3 components that never use it",
@@ -451,7 +494,7 @@
     "packages/studio/src/components/nle/TimelinePane.tsx:126: TimelinePane only hands `canPasteClip` down"
    ],
    "body": [
-    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ Timeline"
+    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ TimelineComposed"
    ],
    "status": "new"
   },
@@ -466,7 +509,7 @@
     "packages/studio/src/components/nle/TimelinePane.tsx:127: TimelinePane only hands `clipMenuItems` down"
    ],
    "body": [
-    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ Timeline"
+    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ TimelineComposed"
    ],
    "status": "new"
   },
@@ -481,7 +524,7 @@
     "packages/studio/src/components/nle/TimelinePane.tsx:123: TimelinePane only hands `onCopyClip` down"
    ],
    "body": [
-    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ Timeline"
+    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ TimelineComposed"
    ],
    "status": "new"
   },
@@ -496,7 +539,7 @@
     "packages/studio/src/components/nle/TimelinePane.tsx:125: TimelinePane only hands `onDuplicateClip` down"
    ],
    "body": [
-    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ Timeline"
+    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ TimelineComposed"
    ],
    "status": "new"
   },
@@ -511,7 +554,7 @@
     "packages/studio/src/components/nle/TimelinePane.tsx:124: TimelinePane only hands `onPasteClip` down"
    ],
    "body": [
-    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ Timeline"
+    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ TimelineComposed"
    ],
    "status": "new"
   },
@@ -526,7 +569,7 @@
     "packages/studio/src/components/nle/TimelinePane.tsx:109: TimelinePane only hands `renderClipContent` down"
    ],
    "body": [
-    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ Timeline"
+    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ TimelineComposed"
    ],
    "status": "new"
   },
@@ -541,7 +584,7 @@
     "packages/studio/src/components/nle/TimelinePane.tsx:128: TimelinePane only hands `splitShortcut` down"
    ],
    "body": [
-    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ Timeline"
+    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ TimelineComposed"
    ],
    "status": "new"
   },
@@ -562,6 +605,15 @@
   },
   {
    "rule": "wide-component",
+   "key": "docs/snippets/docs-video.jsx#DocsVideo",
+   "title": "`DocsVideo` holds 15 pieces of state and 6 effects, more than 15 together",
+   "at": "docs/snippets/docs-video.jsx:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-component",
    "key": "packages/studio/src/player/components/Player.tsx#Player",
    "title": "`Player` holds 10 pieces of state and 8 effects, more than 15 together",
    "at": "packages/studio/src/player/components/Player.tsx:118",
@@ -572,7 +624,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/cli/src/capture",
-   "title": "`packages/cli/src/capture/` is wide: it holds 47 files and directories, more than 40",
+   "title": "`packages/cli/src/capture/` is wide: it holds 46 files and directories, more than 40",
    "at": "packages/cli/src/capture/agentPromptGenerator.ts",
    "notes": [],
    "body": [],
@@ -590,7 +642,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/cli/src/utils",
-   "title": "`packages/cli/src/utils/` is wide: it holds 156 files and directories, more than 40",
+   "title": "`packages/cli/src/utils/` is wide: it holds 151 files and directories, more than 40",
    "at": "packages/cli/src/utils/appHistory.ts",
    "notes": [],
    "body": [],
@@ -635,7 +687,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/producer/src/services/render",
-   "title": "`packages/producer/src/services/render/` is wide: it holds 51 files and directories, more than 40",
+   "title": "`packages/producer/src/services/render/` is wide: it holds 50 files and directories, more than 40",
    "at": "packages/producer/src/services/render/artifactTransaction.ts",
    "notes": [],
    "body": [],
@@ -700,6 +752,15 @@
    "key": "packages/studio/src/utils",
    "title": "`packages/studio/src/utils/` is wide: it holds 95 files and directories, more than 40",
    "at": "packages/studio/src/utils/assetClickBehavior.ts",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
+   "key": "registry/blocks",
+   "title": "`registry/blocks/` is wide: it holds 45 files and directories, more than 40",
+   "at": "registry/blocks",
    "notes": [],
    "body": [],
    "status": "new"

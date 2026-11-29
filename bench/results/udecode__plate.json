@@ -5,10 +5,11 @@
  "created": "2019-12-02",
  "pushed": "2026-11-26",
  "desc": "Rich-text editor with AI and shadcn/ui",
- "measuredAt": "2026-11-28T12:47:58.025Z",
+ "measuredAt": "2026-11-29T13:09:40.784Z",
  "commit": "01f2e4360db75f776ae475bb4999b32fc9ea4f39",
- "seconds": 23.9,
- "files": 2406,
+ "seconds": 52.7,
+ "files": 2404,
+ "unresolved": 1,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -162,6 +163,32 @@
   },
   {
    "rule": "import-cycle",
+   "key": "packages/platejs/src/markdown/lib/internal/markdownLine.ts <-> packages/platejs/src/markdown/lib/internal/markdownMappings.ts",
+   "title": "2 files import each other",
+   "at": "packages/platejs/src/markdown/lib/internal/markdownLine.ts",
+   "notes": [
+    "packages/platejs/src/markdown/lib/internal/markdownLine.ts imports packages/platejs/src/markdown/lib/internal/markdownMappings.ts",
+    "packages/platejs/src/markdown/lib/internal/markdownMappings.ts imports packages/platejs/src/markdown/lib/internal/markdownLine.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/platejs/src/markdown/lib/serializer/convertNodesSerialize.ts <-> packages/platejs/src/markdown/lib/serializer/listToMdastTree.ts",
+   "title": "2 files import each other",
+   "at": "packages/platejs/src/markdown/lib/serializer/convertNodesSerialize.ts",
+   "notes": [
+    "packages/platejs/src/markdown/lib/serializer/convertNodesSerialize.ts imports packages/platejs/src/markdown/lib/serializer/listToMdastTree.ts",
+    "packages/platejs/src/markdown/lib/serializer/listToMdastTree.ts imports packages/platejs/src/markdown/lib/serializer/convertNodesSerialize.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
    "key": "packages/platejs/src/react/core.tsx <-> packages/platejs/src/react/editor/getPlateCorePlugins.internal.ts <-> packages/platejs/src/react/editor/useCreateEditor.ts <-> packages/platejs/src/react/editor/withPlate.ts <-> packages/platejs/src/react/plugins/index.ts <-> packages/platejs/src/react/plugins/paragraph/ParagraphPlugin.tsx <-> packages/platejs/src/react/plugins/paragraph/index.ts",
    "title": "7 files import each other",
    "at": "packages/platejs/src/react/core.tsx",
@@ -215,6 +242,21 @@
     "packages/platejs/src/tabbable/react/TabbablePlugin.tsx imports packages/platejs/src/tabbable/react/TabbableEffects.internal.tsx"
    ],
    "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/plitejs/src/core/anchor.ts <-> packages/plitejs/src/core/change-events.ts <-> packages/plitejs/src/core/command-frame.ts <-> packages/plitejs/src/core/command-registry.ts <-> packages/plitejs/src/core/commit.ts <-> packages/plitejs/src/core/composition-stamp.ts <-> packages/plitejs/src/core/content-landing.ts <-> packages/plitejs/src/core/default-storage.ts <-> packages/plitejs/src/core/document-admission.ts <-> packages/plitejs/src/core/editor-commands.ts <-> packages/plitejs/src/core/editor-lifecycle-api.ts <-> packages/plitejs/src/core/editor-read-execution.ts <-> packages/plitejs/src/core/editor-schema.ts <-> packages/plitejs/src/core/element-id.ts <-> packages/plitejs/src/core/get-content-slice.ts <-> packages/plitejs/src/core/get-fragment.ts <-> packages/plitejs/src/core/insert-limit.ts <-> packages/plitejs/src/core/landed-names.ts <-> packages/plitejs/src/core/node-selection.ts <-> packages/plitejs/src/core/plugin-dispatch.ts <-> packages/plitejs/src/core/plugin-slot.ts <-> packages/plitejs/src/core/plugin.ts <-> packages/plitejs/src/core/prefix-occupant-join.ts <-> packages/plitejs/src/core/public-state.ts <-> packages/plitejs/src/core/read-registry.ts <-> packages/plitejs/src/core/representation.ts <-> packages/plitejs/src/core/root-entries.ts <-> packages/plitejs/src/core/root-target.ts <-> packages/plitejs/src/core/slice-fit/compiled-slice-fitter.ts <-> packages/plitejs/src/core/slice-identities.ts <-> packages/plitejs/src/core/slice-landing.ts <-> packages/plitejs/src/core/survival.ts <-> packages/plitejs/src/core/unique-values.ts <-> packages/plitejs/src/core/view-carets.ts <-> packages/plitejs/src/core/writable-text.ts <-> packages/plitejs/src/editor-runtime-view.ts",
+   "title": "36 files import each other",
+   "at": "packages/plitejs/src/core/anchor.ts",
+   "notes": [
+    "packages/plitejs/src/core/anchor.ts imports packages/plitejs/src/core/public-state.ts",
+    "packages/plitejs/src/core/public-state.ts imports packages/plitejs/src/core/anchor.ts"
+   ],
+   "body": [
+    "in the cycle: packages/plitejs/src/core/anchor.ts, packages/plitejs/src/core/change-events.ts, packages/plitejs/src/core/command-frame.ts, packages/plitejs/src/core/command-registry.ts, packages/plitejs/src/core/commit.ts, packages/plitejs/src/core/composition-stamp.ts, packages/plitejs/src/core/content-landing.ts, and 29 more"
+   ],
+   "part": "module-cycle",
    "status": "new"
   },
   {
@@ -287,6 +329,19 @@
   },
   {
    "rule": "import-cycle",
+   "key": "packages/plitejs/src/interfaces/element.ts <-> packages/plitejs/src/interfaces/node.ts",
+   "title": "2 files import each other",
+   "at": "packages/plitejs/src/interfaces/element.ts",
+   "notes": [
+    "packages/plitejs/src/interfaces/element.ts imports packages/plitejs/src/interfaces/node.ts",
+    "packages/plitejs/src/interfaces/node.ts imports packages/plitejs/src/interfaces/element.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
    "key": "packages/plitejs/src/interfaces/location.ts <-> packages/plitejs/src/interfaces/range.ts",
    "title": "2 files import each other",
    "at": "packages/plitejs/src/interfaces/location.ts",
@@ -295,6 +350,34 @@
     "packages/plitejs/src/interfaces/range.ts imports packages/plitejs/src/interfaces/location.ts"
    ],
    "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/plitejs/src/react/editable/android-composition.ts <-> packages/plitejs/src/react/editable/caret-engine.ts <-> packages/plitejs/src/react/editable/composition-state.ts <-> packages/plitejs/src/react/editable/content-root-navigation.ts <-> packages/plitejs/src/react/editable/content-root-vertical-geometry.ts <-> packages/plitejs/src/react/editable/dom-coverage-selection.ts <-> packages/plitejs/src/react/editable/editable-dom-runtime.ts <-> packages/plitejs/src/react/editable/editing-kernel.ts <-> packages/plitejs/src/react/editable/external-text-runtime.ts <-> packages/plitejs/src/react/editable/input-controller.ts <-> packages/plitejs/src/react/editable/interaction-owner.ts <-> packages/plitejs/src/react/editable/keyboard-input-strategy.ts <-> packages/plitejs/src/react/editable/model-selection-dom-preference.ts <-> packages/plitejs/src/react/editable/mutation-controller.ts <-> packages/plitejs/src/react/editable/mutation-history.ts <-> packages/plitejs/src/react/editable/runtime-selection-engine.ts <-> packages/plitejs/src/react/editable/selection-controller.ts <-> packages/plitejs/src/react/editable/selection-projected-dom.ts <-> packages/plitejs/src/react/editable/selection-void-target.ts <-> packages/plitejs/src/react/editable/typed-text.ts <-> packages/plitejs/src/react/editable/view-caret-restore.ts <-> packages/plitejs/src/react/editable/view-lines.ts",
+   "title": "22 files import each other",
+   "at": "packages/plitejs/src/react/editable/android-composition.ts",
+   "notes": [
+    "packages/plitejs/src/react/editable/android-composition.ts imports packages/plitejs/src/react/editable/editable-dom-runtime.ts",
+    "packages/plitejs/src/react/editable/editable-dom-runtime.ts imports packages/plitejs/src/react/editable/android-composition.ts"
+   ],
+   "body": [
+    "in the cycle: packages/plitejs/src/react/editable/android-composition.ts, packages/plitejs/src/react/editable/caret-engine.ts, packages/plitejs/src/react/editable/composition-state.ts, packages/plitejs/src/react/editable/content-root-navigation.ts, packages/plitejs/src/react/editable/content-root-vertical-geometry.ts, packages/plitejs/src/react/editable/dom-coverage-selection.ts, packages/plitejs/src/react/editable/editable-dom-runtime.ts, and 15 more"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/plitejs/src/transforms-node/insert-nodes.ts <-> packages/plitejs/src/transforms-node/split-nodes.ts",
+   "title": "2 files import each other",
+   "at": "packages/plitejs/src/transforms-node/insert-nodes.ts",
+   "notes": [
+    "packages/plitejs/src/transforms-node/insert-nodes.ts imports packages/plitejs/src/transforms-node/split-nodes.ts",
+    "packages/plitejs/src/transforms-node/split-nodes.ts imports packages/plitejs/src/transforms-node/insert-nodes.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
    "status": "new"
   },
   {
@@ -309,6 +392,18 @@
    "body": [
     "in the cycle: packages/plitejs/src/yjs/core/addresses.ts, packages/plitejs/src/yjs/core/document.ts, packages/plitejs/src/yjs/core/text-runs.ts"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "templates/plate-playground-template/src/components/editor/plugins/ai-kit.tsx <-> templates/plate-playground-template/src/components/editor/use-chat.ts",
+   "title": "2 files import each other",
+   "at": "templates/plate-playground-template/src/components/editor/plugins/ai-kit.tsx",
+   "notes": [
+    "templates/plate-playground-template/src/components/editor/plugins/ai-kit.tsx imports templates/plate-playground-template/src/components/editor/use-chat.ts",
+    "templates/plate-playground-template/src/components/editor/use-chat.ts imports templates/plate-playground-template/src/components/editor/plugins/ai-kit.tsx"
+   ],
+   "body": [],
    "status": "new"
   },
   {
@@ -334,15 +429,6 @@
    "key": "apps/www/src/app/dev/editor-perf/page.tsx",
    "title": "`apps/www/src/app/dev/editor-perf/page.tsx` is long: it has 4730 lines, more than 1500",
    "at": "apps/www/src/app/dev/editor-perf/page.tsx:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "apps/www/src/registry/registry-examples.ts",
-   "title": "`apps/www/src/registry/registry-examples.ts` is long: it has 1588 lines, more than 1500",
-   "at": "apps/www/src/registry/registry-examples.ts:1",
    "notes": [],
    "body": [],
    "status": "new"
@@ -638,7 +724,7 @@
   {
    "rule": "long-file",
    "key": "packages/plitejs/src/diff/lib/comparison-matcher.ts",
-   "title": "`packages/plitejs/src/diff/lib/comparison-matcher.ts` is long: it has 2266 lines, more than 1500",
+   "title": "`packages/plitejs/src/diff/lib/comparison-matcher.ts` is long: it has 2262 lines, more than 1500",
    "at": "packages/plitejs/src/diff/lib/comparison-matcher.ts:1",
    "notes": [],
    "body": [],
@@ -907,6 +993,37 @@
   },
   {
    "rule": "module-cycle",
+   "key": "apps/www/src/components/site-registry <-> apps/www/src/registry/bases/base <-> apps/www/src/registry/bases/radix <-> apps/www/src/registry/components/editor",
+   "title": "4 modules import each other; 6 imports go against the layers",
+   "at": "apps/www/src/components/site-registry/floating-popover.tsx",
+   "notes": [
+    "upward import: apps/www/src/components/site-registry/floating-popover.tsx -> apps/www/src/registry/bases/base/floating-popover.tsx",
+    "upward import: apps/www/src/components/site-registry/toolbar.tsx -> apps/www/src/registry/bases/base/toolbar.tsx",
+    "upward import: apps/www/src/components/site-registry/dropdown-menu.tsx -> apps/www/src/registry/bases/radix/dropdown-menu.tsx",
+    "upward import: apps/www/src/components/site-registry/floating-popover.tsx -> apps/www/src/registry/bases/radix/floating-popover.tsx",
+    "upward import: apps/www/src/components/site-registry/context-menu.tsx -> apps/www/src/registry/bases/radix/context-menu.tsx",
+    "upward import: apps/www/src/components/site-registry/toolbar.tsx -> apps/www/src/registry/bases/radix/toolbar.tsx"
+   ],
+   "body": [
+    "layers, lowest first: apps/www/src/components/site-registry ◀ apps/www/src/registry/components/editor ◀ apps/www/src/registry/bases/base ◀ apps/www/src/registry/bases/radix"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/www/src/lib <-> apps/www/src/registry",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/www/src/registry/registry.ts",
+   "notes": [
+    "upward import: apps/www/src/registry/registry.ts -> apps/www/src/lib/plate-registry-styles.ts"
+   ],
+   "body": [
+    "layers, lowest first: apps/www/src/registry ◀ apps/www/src/lib"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
    "key": "packages/platejs/src/internal <-> packages/platejs/src/internal/plugin <-> packages/platejs/src/lib/editor <-> packages/platejs/src/lib/plugin <-> packages/platejs/src/lib/plugins <-> packages/platejs/src/lib/plugins/debug <-> packages/platejs/src/lib/plugins/html <-> packages/platejs/src/lib/utils",
    "title": "8 modules import each other; 8 imports go against the layers",
    "at": "packages/platejs/src/internal/index.ts",
@@ -1057,6 +1174,30 @@
   },
   {
    "rule": "module-cycle",
+   "key": "templates/plate-playground-template/src/components/editor <-> templates/plate-playground-template/src/components/editor/plugins <-> templates/plate-playground-template/src/components/ui <-> templates/plate-playground-template/src/lib",
+   "title": "4 modules import each other; 16 imports go against the layers",
+   "at": "templates/plate-playground-template/src/lib/block-discussion-index.ts",
+   "notes": [
+    "upward import: templates/plate-playground-template/src/lib/block-discussion-index.ts -> templates/plate-playground-template/src/components/editor/plugins/discussion-kit.tsx",
+    "upward import: templates/plate-playground-template/src/components/ui/ai-chat-editor.tsx -> templates/plate-playground-template/src/components/editor/editor-base-kit.tsx",
+    "upward import: templates/plate-playground-template/src/components/ui/block-context-menu.tsx -> templates/plate-playground-template/src/components/editor/transforms.ts",
+    "upward import: templates/plate-playground-template/src/components/ui/export-toolbar-button.tsx -> templates/plate-playground-template/src/components/editor/editor-base-kit.tsx",
+    "upward import: templates/plate-playground-template/src/components/ui/insert-toolbar-button.tsx -> templates/plate-playground-template/src/components/editor/transforms.ts",
+    "upward import: templates/plate-playground-template/src/components/ui/turn-into-toolbar-button.tsx -> templates/plate-playground-template/src/components/editor/transforms.ts",
+    "upward import: templates/plate-playground-template/src/components/ui/slash-node.tsx -> templates/plate-playground-template/src/components/editor/transforms.ts",
+    "upward import: templates/plate-playground-template/src/components/ui/comment-node.tsx -> templates/plate-playground-template/src/components/editor/plugins/comment-kit.tsx",
+    "upward import: templates/plate-playground-template/src/components/ui/comment.tsx -> templates/plate-playground-template/src/components/editor/plugins/basic-marks-kit.tsx",
+    "upward import: templates/plate-playground-template/src/components/ui/comment.tsx -> templates/plate-playground-template/src/components/editor/plugins/discussion-kit.tsx",
+    "upward import: templates/plate-playground-template/src/components/ui/block-suggestion.tsx -> templates/plate-playground-template/src/components/editor/plugins/discussion-kit.tsx",
+    "upward import: templates/plate-playground-template/src/components/ui/block-discussion.tsx -> templates/plate-playground-template/src/components/editor/plugins/comment-kit.tsx"
+   ],
+   "body": [
+    "layers, lowest first: templates/plate-playground-template/src/lib ◀ templates/plate-playground-template/src/components/ui ◀ templates/plate-playground-template/src/components/editor ◀ templates/plate-playground-template/src/components/editor/plugins"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
    "key": "tooling/config <-> tooling/entrypoints <-> tooling/scripts",
    "title": "3 modules import each other; 3 imports go against the layers",
    "at": "tooling/config/direct-package.config.mts",
@@ -1082,21 +1223,6 @@
    ],
    "body": [
     "PliteExamplesShell ━▶ PliteExamplesSidebar ━▶ PliteExamplesSidebarNav ━▶ PliteExamplesNavLinks"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "shallow-module",
-   "key": "packages/plitejs/src/react/editable/editing-epoch-adapter.ts",
-   "title": "`packages/plitejs/src/react/editable/editing-epoch-adapter.ts` has 3 functions that only pass their arguments on",
-   "at": "packages/plitejs/src/react/editable/editing-epoch-adapter.ts:62",
-   "notes": [
-    "packages/plitejs/src/react/editable/editing-epoch-adapter.ts:62: isDestructiveEditableCommand ━▶ DOMRootRuntime.isDestructiveInputCommand (packages/plitejs/src/dom/plugin/dom-root-runtime.ts)",
-    "packages/plitejs/src/react/editable/editing-epoch-adapter.ts:67: isEditableEditingEpochCommand ━▶ DOMRootRuntime.isInputEditingEpochCommand (packages/plitejs/src/dom/plugin/dom-root-runtime.ts)",
-    "packages/plitejs/src/react/editable/editing-epoch-adapter.ts:72: getInputRuntime ━▶ DOMRootRuntime.resolveInputRuntime (packages/plitejs/src/dom/plugin/dom-root-runtime.ts)"
-   ],
-   "body": [
-    "each one adds a name to learn and hides nothing"
    ],
    "status": "new"
   },

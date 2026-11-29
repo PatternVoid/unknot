@@ -5,10 +5,11 @@
  "created": "2026-03-15",
  "pushed": "2026-11-26",
  "desc": "Run agents like Hermes, LangChain Deep Agents, and OpenClaw more securely inside NVIDIA OpenShell with managed inference",
- "measuredAt": "2026-11-28T12:45:39.147Z",
+ "measuredAt": "2026-11-29T13:06:57.036Z",
  "commit": "9e197055938fde927ed5d57ba5e00f200d74b626",
- "seconds": 11,
- "files": 1967,
+ "seconds": 11.6,
+ "files": 1993,
+ "unresolved": 0,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -204,15 +205,6 @@
   },
   {
    "rule": "long-file",
-   "key": "src/lib/inference/vllm-station-cluster.ts",
-   "title": "`src/lib/inference/vllm-station-cluster.ts` is long: it has 1566 lines, more than 1500",
-   "at": "src/lib/inference/vllm-station-cluster.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "src/lib/inference/vllm.ts",
    "title": "`src/lib/inference/vllm.ts` is long: it has 2507 lines, more than 1500",
    "at": "src/lib/inference/vllm.ts:1",
@@ -232,7 +224,7 @@
   {
    "rule": "long-file",
    "key": "src/lib/onboard.ts",
-   "title": "`src/lib/onboard.ts` is long: it has 2378 lines, more than 1500",
+   "title": "`src/lib/onboard.ts` is long: it has 2246 lines, more than 1500",
    "at": "src/lib/onboard.ts:1",
    "notes": [],
    "body": [],
@@ -412,17 +404,8 @@
   {
    "rule": "long-file",
    "key": "src/lib/state/sandbox.ts",
-   "title": "`src/lib/state/sandbox.ts` is long: it has 3648 lines, more than 1500",
+   "title": "`src/lib/state/sandbox.ts` is long: it has 3601 lines, more than 1500",
    "at": "src/lib/state/sandbox.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "src/lib/tunnel/services.ts",
-   "title": "`src/lib/tunnel/services.ts` is long: it has 1503 lines, more than 1500",
-   "at": "src/lib/tunnel/services.ts:1",
    "notes": [],
    "body": [],
    "status": "new"
@@ -465,64 +448,9 @@
    "status": "new"
   },
   {
-   "rule": "shallow-module",
-   "key": "src/lib/actions/sandbox/mcp-bridge.ts",
-   "title": "`src/lib/actions/sandbox/mcp-bridge.ts` has 10 functions that only pass their arguments on",
-   "at": "src/lib/actions/sandbox/mcp-bridge.ts:127",
-   "notes": [
-    "src/lib/actions/sandbox/mcp-bridge.ts:127: addMcpBridge ━▶ addMcpBridgeLifecycle (src/lib/actions/sandbox/mcp-bridge-add-restart.ts)",
-    "src/lib/actions/sandbox/mcp-bridge.ts:134: restartMcpBridge ━▶ restartMcpBridgeLifecycle (src/lib/actions/sandbox/mcp-bridge-restart.ts)",
-    "src/lib/actions/sandbox/mcp-bridge.ts:138: updateMcpBridgeDenyTools ━▶ updateMcpBridgeDenyToolsLifecycle (src/lib/actions/sandbox/mcp-bridge-add-restart.ts)",
-    "src/lib/actions/sandbox/mcp-bridge.ts:146: removeMcpBridge ━▶ removeMcpBridgeLifecycle (src/lib/actions/sandbox/mcp-bridge-remove.ts)",
-    "src/lib/actions/sandbox/mcp-bridge.ts:154: prepareMcpBridgesForAbsentSandboxDestroy ━▶ prepareMcpBridgesForAbsentSandboxDestroyLifecycle (src/lib/actions/sandbox/mcp-bridge-destroy-preflight.ts)",
-    "src/lib/actions/sandbox/mcp-bridge.ts:164: prepareMcpBridgesForDestroy ━▶ prepareMcpBridgesForDestroyLifecycle (src/lib/actions/sandbox/mcp-bridge-destroy.ts)",
-    "src/lib/actions/sandbox/mcp-bridge.ts:175: restoreMcpBridgesAfterDestroyAbort ━▶ restoreMcpBridgesAfterDestroyAbortLifecycle (src/lib/actions/sandbox/mcp-bridge-destroy.ts)",
-    "src/lib/actions/sandbox/mcp-bridge.ts:182: finalizeMcpBridgesAfterSandboxDelete ━▶ finalizeMcpBridgesAfterSandboxDeleteLifecycle (src/lib/actions/sandbox/mcp-bridge-destroy.ts)"
-   ],
-   "body": [
-    "each one adds a name to learn and hides nothing"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "shallow-module",
-   "key": "src/lib/adapters/docker/run.ts",
-   "title": "`src/lib/adapters/docker/run.ts` has 3 functions that only pass their arguments on",
-   "at": "src/lib/adapters/docker/run.ts:16",
-   "notes": [
-    "src/lib/adapters/docker/run.ts:16: dockerArgv ━▶ commandDockerArgv (src/lib/adapters/docker/command.ts)",
-    "src/lib/adapters/docker/run.ts:20: dockerRun ━▶ commandDockerRun (src/lib/adapters/docker/command.ts)",
-    "src/lib/adapters/docker/run.ts:24: dockerCapture ━▶ commandDockerCapture (src/lib/adapters/docker/command.ts)"
-   ],
-   "body": [
-    "each one adds a name to learn and hides nothing"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "shallow-module",
-   "key": "src/lib/agent/onboard.ts",
-   "title": "`src/lib/agent/onboard.ts` has 10 functions that only pass their arguments on",
-   "at": "src/lib/agent/onboard.ts:72",
-   "notes": [
-    "src/lib/agent/onboard.ts:72: getAgentSandboxBaseImageEnvVar ━▶ baseImage.getAgentSandboxBaseImageEnvVar (src/lib/agent/base-image-env.ts)",
-    "src/lib/agent/onboard.ts:76: pinAgentSandboxBaseImageRef ━▶ baseImage.pinAgentSandboxBaseImageRef (src/lib/agent/base-image.ts)",
-    "src/lib/agent/onboard.ts:84: bindLocalAgentBaseImageToPinnedProvenance ━▶ baseImage.bindLocalAgentBaseImageToPinnedProvenance (src/lib/agent/base-image.ts)",
-    "src/lib/agent/onboard.ts:91: bindLocalAgentBaseImageHandoffToResolution ━▶ baseImage.bindLocalAgentBaseImageHandoffToResolution (src/lib/agent/base-image.ts)",
-    "src/lib/agent/onboard.ts:107: pinTrustedAgentBaseImageOverrideForOperation ━▶ baseImage.pinTrustedAgentBaseImageOverrideForOperation (src/lib/agent/base-image.ts)",
-    "src/lib/agent/onboard.ts:114: pinTrustedAgentRemoteBaseImageOverrideForOperation ━▶ baseImage.pinTrustedAgentRemoteBaseImageOverrideForOperation (src/lib/agent/base-image.ts)",
-    "src/lib/agent/onboard.ts:121: hermesBaseImageSupportsRuntime ━▶ baseImage.hermesBaseImageSupportsRuntime (src/lib/agent/base-image.ts)",
-    "src/lib/agent/onboard.ts:125: ensureAgentBaseImage ━▶ baseImage.ensureAgentBaseImage (src/lib/agent/base-image.ts)"
-   ],
-   "body": [
-    "each one adds a name to learn and hides nothing"
-   ],
-   "status": "new"
-  },
-  {
    "rule": "wide-directory",
    "key": "scripts",
-   "title": "`scripts/` is wide: it holds 47 files and directories, more than 40",
+   "title": "`scripts/` is wide: it holds 48 files and directories, more than 40",
    "at": "scripts/advisory-early-warning-scan.mts",
    "notes": [],
    "body": [],
@@ -531,7 +459,7 @@
   {
    "rule": "wide-directory",
    "key": "scripts/checks",
-   "title": "`scripts/checks/` is wide: it holds 55 files and directories, more than 40",
+   "title": "`scripts/checks/` is wide: it holds 56 files and directories, more than 40",
    "at": "scripts/checks/audit-admitted-npm-graph.mts",
    "notes": [],
    "body": [],

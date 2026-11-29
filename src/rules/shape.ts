@@ -19,7 +19,7 @@ function shallowModules(model: Model, config: Config): Finding[] {
   return out;
 }
 
-const FLAT_BY_CONVENTION = /(^|\/)(migrations|components\/ui)$/;
+const FLAT_BY_CONVENTION = /(^|\/)(migrations?(\/.*)?|components\/ui|registry(\/[^/]+)*\/ui)$/;
 
 function wideDirectories(model: Model, config: Config): Finding[] {
   const max = limit(config, wideDirectory, 'max');
@@ -51,8 +51,8 @@ function longFiles(model: Model, config: Config): Finding[] {
 
 const shallowModule: Rule = {
   id: 'shallow-module',
-  scope: 'TypeScript',
-  summary: 'A file has {minForwards} or more functions or methods that only pass their own arguments to a function of another module. Decorated methods (controllers, resolvers) and methods an implemented interface or an abstract base class requires do not count. A class counts only when at least half of its public methods pass through.',
+  scope: 'TypeScript, JavaScript',
+  summary: 'A file has {minForwards} or more functions or methods that only pass their own arguments to a function of another module. Decorated methods (controllers, resolvers) and methods an implemented interface or an abstract base class requires do not count. Framework entry points in route files (route handlers, loader, action) do not count either. A file or a class counts only when at least half of its functions or public methods pass through; a class that creates the collaborator itself, only when all of them do.',
   fix: 'Call the target directly, or give the wrapper real work: one call that says what the caller wants.',
   options: { minForwards: 3 },
   run: shallowModules,
@@ -61,7 +61,7 @@ const shallowModule: Rule = {
 const wideDirectory: Rule = {
   id: 'wide-directory',
   scope: 'layout',
-  summary: 'A directory holds more than {max} source files and subdirectories. Nobody can hold its contents in mind, so it has stopped being a module. Migrations and generated components/ui folders are flat by convention and do not count.',
+  summary: 'A directory holds more than {max} source files and subdirectories. Nobody can hold its contents in mind, so it has stopped being a module. Migrations and ui kit folders (components/ui, registry/**/ui) are flat by convention and do not count.',
   fix: 'Find the two or three things the directory is about and give each its own folder with a narrow entry point.',
   options: { max: 40 },
   run: wideDirectories,
@@ -70,7 +70,7 @@ const wideDirectory: Rule = {
 const longFile: Rule = {
   id: 'long-file',
   scope: 'layout',
-  summary: 'A source file has more than {max} lines of code. Blank lines, comments, data tables and dictionaries are not counted.',
+  summary: 'A source file has more than {max} lines of code. Blank lines, comments, enums, data tables, dictionaries and template text are not counted.',
   fix: 'Find the separate concepts living in the file and move each behind its own small interface; do not cut the file at arbitrary lines.',
   options: { max: 1500 },
   run: longFiles,

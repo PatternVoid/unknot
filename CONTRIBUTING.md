@@ -18,7 +18,7 @@ A rule earns its place when what it reports is a real structural problem every t
 3. Add a fixture under `test/sample/src/` that the rule reports, and one it must leave alone.
 4. Add the rule to the table in `README.md` and to `CHANGELOG.md`.
 
-Thresholds are options with a default (`option(config, rule, name, fallback)`), never constants buried in the rule.
+Thresholds live in the rule's `options` with their defaults and are read with `limit(config, rule, name)` from `src/rules/types.ts`, never constants buried in the rule.
 
 ## A new framework
 

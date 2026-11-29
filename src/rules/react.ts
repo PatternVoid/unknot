@@ -43,7 +43,7 @@ function propDrilling(model: Model, config: Config): Finding[] {
       const chain = longest(key, prop, new Set());
       if (chain.length < min) continue;
       const end = chain[chain.length - 1]!.to;
-      const names = [...chain.map((h) => model.components.get(h.component)!.name), end.slice(end.indexOf('#') + 1)];
+      const names = [...chain.map((h) => model.components.get(h.component)!.name), model.components.get(end)?.name ?? end.slice(end.indexOf('#') + 1)];
       out.push({
         rule: 'prop-drilling',
         key: `${key}.${prop}`,
@@ -89,7 +89,7 @@ function wideComponents(model: Model, config: Config): Finding[] {
 const wideComponent: Rule = {
   id: 'wide-component',
   scope: 'React, Preact, Solid',
-  summary: 'A component or a custom hook declares more than {max} state hooks and effects (useState, useReducer, useEffect and the like). It is several features sharing one function, and every render runs all of them.',
+  summary: 'A component or a custom hook declares more than {max} state hooks and effects (useState, useReducer, useEffect and the like). It is several features sharing one function: none of them can be read, tested or reused without the rest.',
   fix: 'Group the state by the feature it serves and move each group with its effects into its own hook or child component.',
   options: { max: 15 },
   run: wideComponents,

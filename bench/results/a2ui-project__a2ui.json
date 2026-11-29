@@ -5,10 +5,11 @@
  "created": "2025-09-24",
  "pushed": "2026-11-26",
  "desc": "Open-source generative UI framework: agents stream layout data, and apps render it with native components in React, Angular, Lit, Flutter, S",
- "measuredAt": "2026-11-28T12:47:31.534Z",
+ "measuredAt": "2026-11-29T13:08:59.711Z",
  "commit": "36725eee042da90c526f469f94246f96e16fdc35",
- "seconds": 4.6,
- "files": 554,
+ "seconds": 4.4,
+ "files": 571,
+ "unresolved": 0,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -85,7 +86,11 @@
     "typescript/renderers/lit/src/0.8/ui/image.ts imports typescript/renderers/lit/src/0.8/index.ts"
    ],
    "body": [
-    "in the cycle: typescript/renderers/lit/src/0.8/index.ts, typescript/renderers/lit/src/0.8/ui/image.ts, typescript/renderers/lit/src/0.8/ui/tabs.ts, typescript/renderers/lit/src/0.8/ui/text.ts, typescript/renderers/lit/src/0.8/ui/ui.ts"
+    "in the cycle: typescript/renderers/lit/src/0.8/index.ts, typescript/renderers/lit/src/0.8/ui/image.ts, typescript/renderers/lit/src/0.8/ui/tabs.ts, typescript/renderers/lit/src/0.8/ui/text.ts, typescript/renderers/lit/src/0.8/ui/ui.ts",
+    "closes only through a barrel, the cheap fix:",
+    "  typescript/renderers/lit/src/0.8/ui/image.ts imports typescript/renderers/lit/src/0.8/index.ts: import typescript/core/web_core/src/v0_8/styles/index.ts directly",
+    "  typescript/renderers/lit/src/0.8/ui/tabs.ts imports typescript/renderers/lit/src/0.8/index.ts: import typescript/core/web_core/src/v0_8/styles/index.ts directly",
+    "  typescript/renderers/lit/src/0.8/ui/text.ts imports typescript/renderers/lit/src/0.8/index.ts: import typescript/core/web_core/src/v0_8/styles/index.ts directly"
    ],
    "status": "new"
   },

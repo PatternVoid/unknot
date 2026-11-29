@@ -5,35 +5,12 @@
  "created": "2025-12-31",
  "pushed": "2026-11-26",
  "desc": "⌥ Coding agent with the IDE wired in. Built by Stencil Labs.",
- "measuredAt": "2026-11-28T12:40:03.914Z",
+ "measuredAt": "2026-11-29T13:00:11.563Z",
  "commit": "e951857c66a407a163d1eb8b09aa57f12c5b8564",
- "seconds": 33.6,
- "files": 3715,
+ "seconds": 45.4,
+ "files": 3720,
+ "unresolved": 0,
  "findings": [
-  {
-   "rule": "duplicate-type",
-   "key": "packages/ai/src/providers/openai-chat-wire.ts#ChatModel <-> packages/ai/src/providers/openai-responses-wire.ts#ChatModel",
-   "title": "`ChatModel` is declared 2 times with the same 78 members",
-   "at": "packages/ai/src/providers/openai-chat-wire.ts:17",
-   "notes": [
-    "packages/ai/src/providers/openai-chat-wire.ts:17: a copy of ChatModel",
-    "packages/ai/src/providers/openai-responses-wire.ts:6098: a copy of ChatModel"
-   ],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "duplicate-type",
-   "key": "packages/ai/src/providers/openai-chat-wire.ts#ReasoningEffort <-> packages/ai/src/providers/openai-responses-wire.ts#ReasoningEffort",
-   "title": "`ReasoningEffort` is declared 2 times with the same 8 members",
-   "at": "packages/ai/src/providers/openai-chat-wire.ts:119",
-   "notes": [
-    "packages/ai/src/providers/openai-chat-wire.ts:119: a copy of ReasoningEffort",
-    "packages/ai/src/providers/openai-responses-wire.ts:6340: a copy of ReasoningEffort"
-   ],
-   "body": [],
-   "status": "new"
-  },
   {
    "rule": "duplicate-type",
    "key": "packages/coding-agent/src/cli/ttsr-cli.ts#TtsrMatchContext <-> packages/coding-agent/src/export/ttsr.ts#TtsrMatchContext",
@@ -176,6 +153,36 @@
     "packages/stats/src/client/types.ts:67: a copy of TimeRange"
    ],
    "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/agent/src/agent.ts#Agent.logContext",
+   "title": "`Agent.logContext` is changed outside `Agent`: 1 file in 1 module",
+   "at": "packages/agent/src/agent.ts:691",
+   "notes": [
+    "packages/coding-agent/src/session/agent-session.ts:2990"
+   ],
+   "body": [
+    "Agent.logContext ◀━ packages/coding-agent/src/session",
+    "also changed outside: queuedMessageGate",
+    "kept: streamFn, getApiKey, prepareQueuedMessages, beforeToolCall, afterToolCall, transformAssistantMessage, transformAssistantMessagePreservesToolCalls, hasIrcInterrupts, hasBackgroundCompletions, hasQueuedAsides"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "packages/agent/src/agent.ts#Agent.queuedMessageGate",
+   "title": "`Agent.queuedMessageGate` is changed outside `Agent`: 1 file in 1 module",
+   "at": "packages/agent/src/agent.ts:549",
+   "notes": [
+    "packages/coding-agent/src/thread/session-publisher.ts:252"
+   ],
+   "body": [
+    "Agent.queuedMessageGate ◀━ packages/coding-agent/src/thread",
+    "also changed outside: logContext",
+    "kept: streamFn, getApiKey, prepareQueuedMessages, beforeToolCall, afterToolCall, transformAssistantMessage, transformAssistantMessagePreservesToolCalls, hasIrcInterrupts, hasBackgroundCompletions, hasQueuedAsides"
+   ],
    "status": "new"
   },
   {
@@ -676,6 +683,20 @@
   },
   {
    "rule": "field-leak",
+   "key": "packages/utils/src/marked/core.ts#Lexer.tokens",
+   "title": "`Lexer.tokens` is changed outside `Lexer`: 1 file in 1 module",
+   "at": "packages/utils/src/marked/core.ts:1326",
+   "notes": [
+    "packages/tui/src/text/markdown/lexer.ts:225"
+   ],
+   "body": [
+    "Lexer.tokens ◀━ packages/tui/src/text/markdown",
+    "kept: options, state, inlineQueue, tokenizer, tokenizerOverrides, extensions"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
    "key": "packages/utils/src/vterm/buffer.ts#BufferLine.cells",
    "title": "`BufferLine.cells` is changed outside `BufferLine`: 1 file in 1 module",
    "at": "packages/utils/src/vterm/buffer.ts:156",
@@ -764,6 +785,64 @@
     "packages/ai/src/usage/claude.ts imports packages/ai/src/usage/claude-reset.ts"
    ],
    "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/coding-agent/src/config/model-registry.ts <-> packages/coding-agent/src/config/model-resolver.ts",
+   "title": "2 files import each other",
+   "at": "packages/coding-agent/src/config/model-registry.ts",
+   "notes": [
+    "packages/coding-agent/src/config/model-registry.ts imports packages/coding-agent/src/config/model-resolver.ts",
+    "packages/coding-agent/src/config/model-resolver.ts imports packages/coding-agent/src/config/model-registry.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/coding-agent/src/mcp/config-writer.ts <-> packages/coding-agent/src/mcp/config.ts",
+   "title": "2 files import each other",
+   "at": "packages/coding-agent/src/mcp/config-writer.ts",
+   "notes": [
+    "packages/coding-agent/src/mcp/config-writer.ts imports packages/coding-agent/src/mcp/config.ts",
+    "packages/coding-agent/src/mcp/config.ts imports packages/coding-agent/src/mcp/config-writer.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/coding-agent/src/sdk.ts <-> packages/coding-agent/src/task/executor.ts <-> packages/coding-agent/src/task/index.ts <-> packages/coding-agent/src/task/isolation-runner.ts <-> packages/coding-agent/src/task/ovnfs.ts <-> packages/coding-agent/src/task/structured-subagent.ts",
+   "title": "6 files import each other",
+   "at": "packages/coding-agent/src/sdk.ts",
+   "notes": [
+    "packages/coding-agent/src/sdk.ts imports packages/coding-agent/src/task/index.ts",
+    "packages/coding-agent/src/task/index.ts imports packages/coding-agent/src/task/structured-subagent.ts",
+    "packages/coding-agent/src/task/structured-subagent.ts imports packages/coding-agent/src/task/executor.ts",
+    "packages/coding-agent/src/task/executor.ts imports packages/coding-agent/src/sdk.ts"
+   ],
+   "body": [
+    "in the cycle: packages/coding-agent/src/sdk.ts, packages/coding-agent/src/task/executor.ts, packages/coding-agent/src/task/index.ts, packages/coding-agent/src/task/isolation-runner.ts, packages/coding-agent/src/task/ovnfs.ts, packages/coding-agent/src/task/structured-subagent.ts"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/coding-agent/src/thread/executor-routing.ts <-> packages/coding-agent/src/thread/services/executor.ts <-> packages/coding-agent/src/thread/services/index.ts <-> packages/coding-agent/src/thread/subagent-worker.ts",
+   "title": "4 files import each other",
+   "at": "packages/coding-agent/src/thread/executor-routing.ts",
+   "notes": [
+    "packages/coding-agent/src/thread/executor-routing.ts imports packages/coding-agent/src/thread/subagent-worker.ts",
+    "packages/coding-agent/src/thread/subagent-worker.ts imports packages/coding-agent/src/thread/services/index.ts",
+    "packages/coding-agent/src/thread/services/index.ts imports packages/coding-agent/src/thread/services/executor.ts",
+    "packages/coding-agent/src/thread/services/executor.ts imports packages/coding-agent/src/thread/executor-routing.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
    "status": "new"
   },
   {
@@ -870,7 +949,7 @@
   {
    "rule": "long-file",
    "key": "packages/agent/src/telemetry.ts",
-   "title": "`packages/agent/src/telemetry.ts` is long: it has 1738 lines, more than 1500",
+   "title": "`packages/agent/src/telemetry.ts` is long: it has 1638 lines, more than 1500",
    "at": "packages/agent/src/telemetry.ts:1",
    "notes": [],
    "body": [],
@@ -906,7 +985,7 @@
   {
    "rule": "long-file",
    "key": "packages/ai/src/providers/gitlab-duo-workflow.ts",
-   "title": "`packages/ai/src/providers/gitlab-duo-workflow.ts` is long: it has 2448 lines, more than 1500",
+   "title": "`packages/ai/src/providers/gitlab-duo-workflow.ts` is long: it has 2447 lines, more than 1500",
    "at": "packages/ai/src/providers/gitlab-duo-workflow.ts:1",
    "notes": [],
    "body": [],
@@ -926,15 +1005,6 @@
    "key": "packages/ai/src/providers/openai-completions.ts",
    "title": "`packages/ai/src/providers/openai-completions.ts` is long: it has 2530 lines, more than 1500",
    "at": "packages/ai/src/providers/openai-completions.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "packages/ai/src/providers/openai-responses-wire.ts",
-   "title": "`packages/ai/src/providers/openai-responses-wire.ts` is long: it has 1992 lines, more than 1500",
-   "at": "packages/ai/src/providers/openai-responses-wire.ts:1",
    "notes": [],
    "body": [],
    "status": "new"
@@ -1005,7 +1075,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/auto-graph/chart-plan.ts",
-   "title": "`packages/coding-agent/src/auto-graph/chart-plan.ts` is long: it has 3530 lines, more than 1500",
+   "title": "`packages/coding-agent/src/auto-graph/chart-plan.ts` is long: it has 3520 lines, more than 1500",
    "at": "packages/coding-agent/src/auto-graph/chart-plan.ts:1",
    "notes": [],
    "body": [],
@@ -1311,7 +1381,7 @@
   {
    "rule": "long-file",
    "key": "packages/coding-agent/src/tools/browser/cmux/cmux-tab.ts",
-   "title": "`packages/coding-agent/src/tools/browser/cmux/cmux-tab.ts` is long: it has 2159 lines, more than 1500",
+   "title": "`packages/coding-agent/src/tools/browser/cmux/cmux-tab.ts` is long: it has 2064 lines, more than 1500",
    "at": "packages/coding-agent/src/tools/browser/cmux/cmux-tab.ts:1",
    "notes": [],
    "body": [],
@@ -1446,7 +1516,7 @@
   {
    "rule": "long-file",
    "key": "packages/snapcompact/src/snapcompact.ts",
-   "title": "`packages/snapcompact/src/snapcompact.ts` is long: it has 1570 lines, more than 1500",
+   "title": "`packages/snapcompact/src/snapcompact.ts` is long: it has 1567 lines, more than 1500",
    "at": "packages/snapcompact/src/snapcompact.ts:1",
    "notes": [],
    "body": [],
@@ -1545,7 +1615,7 @@
   {
    "rule": "module-cycle",
    "key": "packages/coding-agent/src/activity <-> packages/coding-agent/src/advisor <-> packages/coding-agent/src/async <-> packages/coding-agent/src/auto-parallel <-> packages/coding-agent/src/auto-prewalk <-> packages/coding-agent/src/auto-thinking <-> packages/coding-agent/src/autocomplete <-> packages/coding-agent/src/autolearn <-> packages/coding-agent/src/autoresearch <-> packages/coding-agent/src/binja <-> packages/coding-agent/src/blob-broker <-> packages/coding-agent/src/capability <-> packages/coding-agent/src/cleanse <-> packages/coding-agent/src/cli <-> packages/coding-agent/src/collab <-> packages/coding-agent/src/commands <-> packages/coding-agent/src/commit <-> packages/coding-agent/src/commit/conventional <-> packages/coding-agent/src/commit/selective <-> packages/coding-agent/src/compress <-> packages/coding-agent/src/config <-> packages/coding-agent/src/daemon <-> packages/coding-agent/src/daemon/modules <-> packages/coding-agent/src/dap <-> packages/coding-agent/src/debug <-> packages/coding-agent/src/disasm <-> packages/coding-agent/src/discovery <-> packages/coding-agent/src/downloads <-> packages/coding-agent/src/edit <-> packages/coding-agent/src/eval <-> packages/coding-agent/src/eval/js <-> packages/coding-agent/src/eval/js/shared <-> packages/coding-agent/src/eval/py <-> packages/coding-agent/src/eval/speculation <-> packages/coding-agent/src/exa <-> packages/coding-agent/src/exec <-> packages/coding-agent/src/export <-> packages/coding-agent/src/export/html <-> packages/coding-agent/src/extensibility <-> packages/coding-agent/src/extensibility/custom-commands/bundled/annotate <-> packages/coding-agent/src/extensibility/custom-commands/bundled/review <-> packages/coding-agent/src/extensibility/custom-tools <-> packages/coding-agent/src/extensibility/extensions <-> packages/coding-agent/src/extensibility/inventory <-> packages/coding-agent/src/extensibility/plugins <-> packages/coding-agent/src/extensibility/plugins/marketplace <-> packages/coding-agent/src/ghidra <-> packages/coding-agent/src/goals <-> packages/coding-agent/src/goals/tools <-> packages/coding-agent/src/hindsight <-> packages/coding-agent/src/ida <-> packages/coding-agent/src/if-bench <-> packages/coding-agent/src/internal-urls <-> packages/coding-agent/src/irc <-> packages/coding-agent/src/job-widgets <-> packages/coding-agent/src/judgment <-> packages/coding-agent/src/launch <-> packages/coding-agent/src/live <-> packages/coding-agent/src/lsp <-> packages/coding-agent/src/lsp/mux <-> packages/coding-agent/src/mcp <-> packages/coding-agent/src/mcp/host <-> packages/coding-agent/src/memories <-> packages/coding-agent/src/memory-backend <-> packages/coding-agent/src/mnemopi <-> packages/coding-agent/src/modes <-> packages/coding-agent/src/modes/acp <-> packages/coding-agent/src/modes/components/extensions <-> packages/coding-agent/src/modes/controllers <-> packages/coding-agent/src/modes/interactive <-> packages/coding-agent/src/modes/rpc <-> packages/coding-agent/src/modes/utils <-> packages/coding-agent/src/modes/view-model/chrome <-> packages/coding-agent/src/modes/view-model/overlays <-> packages/coding-agent/src/modes/view-model/prompt <-> packages/coding-agent/src/modes/view-model/status-line <-> packages/coding-agent/src/plan-mode <-> packages/coding-agent/src/predict <-> packages/coding-agent/src/registry <-> packages/coding-agent/src/secrets <-> packages/coding-agent/src/security <-> packages/coding-agent/src/session <-> packages/coding-agent/src/session/transcript <-> packages/coding-agent/src/sharpshooter <-> packages/coding-agent/src/skillshare <-> packages/coding-agent/src/slash-commands <-> packages/coding-agent/src/slash-commands/helpers <-> packages/coding-agent/src/spotlight <-> packages/coding-agent/src/ssh <-> packages/coding-agent/src/stats <-> packages/coding-agent/src/stencil <-> packages/coding-agent/src/stream <-> packages/coding-agent/src/stt <-> packages/coding-agent/src/subprocess <-> packages/coding-agent/src/task <-> packages/coding-agent/src/thread <-> packages/coding-agent/src/tiny <-> packages/coding-agent/src/tools <-> packages/coding-agent/src/tools/browser <-> packages/coding-agent/src/tools/browser/relay <-> packages/coding-agent/src/tools/browser/relay/chrome <-> packages/coding-agent/src/tools/browser/tern <-> packages/coding-agent/src/tools/computer <-> packages/coding-agent/src/tools/details <-> packages/coding-agent/src/tools/jfind <-> packages/coding-agent/src/tts <-> packages/coding-agent/src/ui/apps <-> packages/coding-agent/src/ui/apps/autoresearch <-> packages/coding-agent/src/ui/apps/git <-> packages/coding-agent/src/ui/apps/live-visualizer <-> packages/coding-agent/src/ui/apps/protocol-probe <-> packages/coding-agent/src/ui/apps/ps-top <-> packages/coding-agent/src/ui/apps/raw-sse <-> packages/coding-agent/src/ui/apps/shell-visualizer <-> packages/coding-agent/src/ui/composer <-> packages/coding-agent/src/ui/dock <-> packages/coding-agent/src/ui/forms <-> packages/coding-agent/src/ui/forms/html-form <-> packages/coding-agent/src/ui/overlays <-> packages/coding-agent/src/ui/overlays/advisor-config <-> packages/coding-agent/src/ui/overlays/panels <-> packages/coding-agent/src/ui/overlays/pickers <-> packages/coding-agent/src/ui/overlays/plugins <-> packages/coding-agent/src/ui/overlays/settings <-> packages/coding-agent/src/ui/setup <-> packages/coding-agent/src/ui/setup/scenes <-> packages/coding-agent/src/ui/status <-> packages/coding-agent/src/ui/styles/advisor-config <-> packages/coding-agent/src/ui/styles/apps/autoresearch <-> packages/coding-agent/src/ui/styles/apps/git <-> packages/coding-agent/src/ui/styles/apps/live-visualizer <-> packages/coding-agent/src/ui/styles/apps/ps-top <-> packages/coding-agent/src/ui/styles/apps/shell-visualizer <-> packages/coding-agent/src/ui/styles/composer <-> packages/coding-agent/src/ui/styles/dock <-> packages/coding-agent/src/ui/styles/figures <-> packages/coding-agent/src/ui/styles/forms <-> packages/coding-agent/src/ui/styles/messages <-> packages/coding-agent/src/ui/styles/overlays <-> packages/coding-agent/src/ui/styles/panels <-> packages/coding-agent/src/ui/styles/pickers <-> packages/coding-agent/src/ui/styles/settings <-> packages/coding-agent/src/ui/styles/setup <-> packages/coding-agent/src/ui/styles/status <-> packages/coding-agent/src/ui/styles/tools <-> packages/coding-agent/src/ui/styles/transcript <-> packages/coding-agent/src/ui/tools <-> packages/coding-agent/src/ui/tools/task <-> packages/coding-agent/src/ui/transcript <-> packages/coding-agent/src/ui/transcript/figures <-> packages/coding-agent/src/ui/transcript/messages <-> packages/coding-agent/src/utils <-> packages/coding-agent/src/vibe <-> packages/coding-agent/src/web <-> packages/coding-agent/src/web/scrapers <-> packages/coding-agent/src/web/search <-> packages/coding-agent/src/web/search/providers <-> packages/coding-agent/src/worktree",
-   "title": "158 modules import each other; 742 imports go against the layers",
+   "title": "158 modules import each other; 759 imports go against the layers",
    "at": "packages/coding-agent/src/advisor/runtime.ts",
    "notes": [
     "upward import: packages/coding-agent/src/advisor/runtime.ts -> packages/coding-agent/src/eval/state.ts",
@@ -1576,6 +1646,19 @@
    ],
    "body": [
     "layers, lowest first: packages/coding-agent/src/ui/welcome ◀ packages/coding-agent/src/ui/styles/welcome"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "packages/metaharness/adapters/edit <-> packages/metaharness/src",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/metaharness/adapters/edit/runner.ts",
+   "notes": [
+    "upward import: packages/metaharness/adapters/edit/runner.ts -> packages/metaharness/src/bench-settings.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/metaharness/adapters/edit ◀ packages/metaharness/src"
    ],
    "status": "new"
   },
@@ -1614,14 +1697,50 @@
    "status": "new"
   },
   {
-   "rule": "shallow-module",
-   "key": "packages/coding-agent/src/stt/asr-client.ts",
-   "title": "`packages/coding-agent/src/stt/asr-client.ts` has 3 functions that only pass their arguments on",
-   "at": "packages/coding-agent/src/stt/asr-client.ts:81",
+   "rule": "prop-drilling",
+   "key": "packages/collab-web/src/components/agents/AgentDrawer.tsx#AgentDrawer.host",
+   "title": "`host` passes through 5 components that never use it",
+   "at": "packages/collab-web/src/components/agents/AgentDrawer.tsx:210",
    "notes": [
-    "packages/coding-agent/src/stt/asr-client.ts:81: SttClient.onProgress ━▶ this.#host.onProgress (packages/coding-agent/src/subprocess/model-worker-host.ts)",
-    "packages/coding-agent/src/stt/asr-client.ts:155: SttClient.downloadModel ━▶ this.#host.downloadModel (packages/coding-agent/src/subprocess/model-worker-host.ts)",
-    "packages/coding-agent/src/stt/asr-client.ts:160: SttClient.ping ━▶ this.#host.ping (packages/coding-agent/src/subprocess/model-worker-host.ts)"
+    "packages/collab-web/src/components/agents/AgentDrawer.tsx:210: AgentDrawer only hands `host` down",
+    "packages/collab-web/src/components/transcript/Transcript.tsx:396: Transcript only hands `host` down",
+    "packages/collab-web/src/components/transcript/Transcript.tsx:201: EntryRow only hands `host` down",
+    "packages/collab-web/src/components/transcript/Transcript.tsx:140: AssistantBody only hands `host` down",
+    "packages/collab-web/src/components/transcript/ToolCard.tsx:31: ToolCard only hands `host` down"
+   ],
+   "body": [
+    "AgentDrawer ━▶ Transcript ━▶ EntryRow ━▶ AssistantBody ━▶ ToolCard ━▶ ToolView"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "packages/coding-agent/src/blob-broker/provider-files.ts",
+   "title": "`packages/coding-agent/src/blob-broker/provider-files.ts` has 3 functions that only pass their arguments on",
+   "at": "packages/coding-agent/src/blob-broker/provider-files.ts:219",
+   "notes": [
+    "packages/coding-agent/src/blob-broker/provider-files.ts:219: ProviderFileManager.status ━▶ this.#cache.status (packages/coding-agent/src/blob-broker/provider-file-types.ts)",
+    "packages/coding-agent/src/blob-broker/provider-files.ts:223: ProviderFileManager.deleteAll ━▶ this.#cache.deleteAll (packages/coding-agent/src/blob-broker/provider-file-types.ts)",
+    "packages/coding-agent/src/blob-broker/provider-files.ts:227: ProviderFileManager.save ━▶ this.#cache.save (packages/coding-agent/src/blob-broker/provider-file-types.ts)"
+   ],
+   "body": [
+    "each one adds a name to learn and hides nothing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "shallow-module",
+   "key": "packages/coding-agent/src/ui/transcript/tool-block.tsx",
+   "title": "`packages/coding-agent/src/ui/transcript/tool-block.tsx` has 7 functions that only pass their arguments on",
+   "at": "packages/coding-agent/src/ui/transcript/tool-block.tsx:243",
+   "notes": [
+    "packages/coding-agent/src/ui/transcript/tool-block.tsx:243: ToolCall.updateArgs ━▶ this.#args.set (packages/tui/src/reactive.ts)",
+    "packages/coding-agent/src/ui/transcript/tool-block.tsx:276: ToolCall.toggle ━▶ this.#fold.set (packages/tui/src/reactive.ts)",
+    "packages/coding-agent/src/ui/transcript/tool-block.tsx:289: ToolCall.setActivityVisible ━▶ this.#activityVisible.set (packages/tui/src/reactive.ts)",
+    "packages/coding-agent/src/ui/transcript/tool-block.tsx:294: ToolCall.setShowImages ━▶ this.#showImages.set (packages/tui/src/reactive.ts)",
+    "packages/coding-agent/src/ui/transcript/tool-block.tsx:299: ToolCall.setPresentation ━▶ this.#presentation.set (packages/tui/src/reactive.ts)",
+    "packages/coding-agent/src/ui/transcript/tool-block.tsx:304: ToolCall.updateStreamPreview ━▶ this.#streamPreview.set (packages/tui/src/reactive.ts)",
+    "packages/coding-agent/src/ui/transcript/tool-block.tsx:410: ToolCall.setRenderContext ━▶ this.#renderContext.set (packages/tui/src/reactive.ts)"
    ],
    "body": [
     "each one adds a name to learn and hides nothing"
@@ -1724,7 +1843,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/ai/src/providers",
-   "title": "`packages/ai/src/providers/` is wide: it holds 92 files and directories, more than 40",
+   "title": "`packages/ai/src/providers/` is wide: it holds 90 files and directories, more than 40",
    "at": "packages/ai/src/providers/amazon-bedrock.ts",
    "notes": [],
    "body": [],
@@ -1760,7 +1879,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/coding-agent/src/commands",
-   "title": "`packages/coding-agent/src/commands/` is wide: it holds 55 files and directories, more than 40",
+   "title": "`packages/coding-agent/src/commands/` is wide: it holds 56 files and directories, more than 40",
    "at": "packages/coding-agent/src/commands/acp.ts",
    "notes": [],
    "body": [],
@@ -1778,7 +1897,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/coding-agent/src/tools",
-   "title": "`packages/coding-agent/src/tools/` is wide: it holds 118 files and directories, more than 40",
+   "title": "`packages/coding-agent/src/tools/` is wide: it holds 119 files and directories, more than 40",
    "at": "packages/coding-agent/src/tools/acp-bridge.ts",
    "notes": [],
    "body": [],
@@ -1805,7 +1924,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/coding-agent/src/ui/styles/tools",
-   "title": "`packages/coding-agent/src/ui/styles/tools/` is wide: it holds 44 files and directories, more than 40",
+   "title": "`packages/coding-agent/src/ui/styles/tools/` is wide: it holds 45 files and directories, more than 40",
    "at": "packages/coding-agent/src/ui/styles/tools/agent-common.ts",
    "notes": [],
    "body": [],
@@ -1814,7 +1933,7 @@
   {
    "rule": "wide-directory",
    "key": "packages/coding-agent/src/ui/tools",
-   "title": "`packages/coding-agent/src/ui/tools/` is wide: it holds 45 files and directories, more than 40",
+   "title": "`packages/coding-agent/src/ui/tools/` is wide: it holds 46 files and directories, more than 40",
    "at": "packages/coding-agent/src/ui/tools/agent-common.tsx",
    "notes": [],
    "body": [],

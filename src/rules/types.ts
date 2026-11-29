@@ -8,6 +8,7 @@ export interface Finding {
   at: string;
   notes: string[];
   body: string[];
+  part?: string;
 }
 
 export interface Rule {

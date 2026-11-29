@@ -1,0 +1,10 @@
+export interface C0 { url: string }
+export interface C1 { url: string }
+export interface C2 { url: string }
+export interface C3 { url: string }
+export interface C4 { url: string }
+export interface C5 { url: string }
+export interface C6 { url: string }
+export interface C7 { url: string }
+export interface C8 { url: string }
+export interface C9 { url: string }

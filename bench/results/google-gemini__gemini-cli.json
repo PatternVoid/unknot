@@ -5,10 +5,11 @@
  "created": "2025-04-17",
  "pushed": "2026-11-26",
  "desc": "An open-source AI agent that brings the power of Gemini directly into your terminal.",
- "measuredAt": "2026-11-28T12:35:09.532Z",
+ "measuredAt": "2026-11-29T12:55:05.243Z",
  "commit": "60f8082b14ffa7f10b608270232f3f57b5abbec8",
- "seconds": 10.7,
+ "seconds": 7.4,
  "files": 1129,
+ "unresolved": 0,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -109,6 +110,82 @@
   },
   {
    "rule": "import-cycle",
+   "key": "packages/core/index.ts <-> packages/core/src/core/contentGenerator.ts <-> packages/core/src/index.ts <-> packages/core/src/scheduler/scheduler.ts <-> packages/core/src/scheduler/tool-executor.ts <-> packages/core/src/tools/shell.ts <-> packages/core/src/utils/tool-utils.ts",
+   "title": "7 files import each other",
+   "at": "packages/core/src/index.ts",
+   "notes": [
+    "packages/core/src/index.ts imports packages/core/src/scheduler/tool-executor.ts",
+    "packages/core/src/scheduler/tool-executor.ts imports packages/core/src/index.ts"
+   ],
+   "body": [
+    "in the cycle: packages/core/index.ts, packages/core/src/core/contentGenerator.ts, packages/core/src/index.ts, packages/core/src/scheduler/scheduler.ts, packages/core/src/scheduler/tool-executor.ts, packages/core/src/tools/shell.ts, packages/core/src/utils/tool-utils.ts"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/src/agents/agent-tool.ts <-> packages/core/src/agents/browser/browserAgentInvocation.ts <-> packages/core/src/agents/local-executor.ts <-> packages/core/src/agents/local-invocation.ts <-> packages/core/src/agents/local-session-invocation.ts <-> packages/core/src/agents/local-subagent-protocol.ts <-> packages/core/src/agents/registry.ts",
+   "title": "7 files import each other",
+   "at": "packages/core/src/agents/agent-tool.ts",
+   "notes": [
+    "packages/core/src/agents/agent-tool.ts imports packages/core/src/agents/local-invocation.ts",
+    "packages/core/src/agents/local-invocation.ts imports packages/core/src/agents/local-executor.ts",
+    "packages/core/src/agents/local-executor.ts imports packages/core/src/agents/registry.ts",
+    "packages/core/src/agents/registry.ts imports packages/core/src/agents/agent-tool.ts"
+   ],
+   "body": [
+    "in the cycle: packages/core/src/agents/agent-tool.ts, packages/core/src/agents/browser/browserAgentInvocation.ts, packages/core/src/agents/local-executor.ts, packages/core/src/agents/local-invocation.ts, packages/core/src/agents/local-session-invocation.ts, packages/core/src/agents/local-subagent-protocol.ts, packages/core/src/agents/registry.ts"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/src/code_assist/codeAssist.ts <-> packages/core/src/code_assist/server.ts <-> packages/core/src/code_assist/setup.ts <-> packages/core/src/code_assist/telemetry.ts",
+   "title": "4 files import each other",
+   "at": "packages/core/src/code_assist/codeAssist.ts",
+   "notes": [
+    "packages/core/src/code_assist/codeAssist.ts imports packages/core/src/code_assist/server.ts",
+    "packages/core/src/code_assist/server.ts imports packages/core/src/code_assist/telemetry.ts",
+    "packages/core/src/code_assist/telemetry.ts imports packages/core/src/code_assist/codeAssist.ts"
+   ],
+   "body": [
+    "in the cycle: packages/core/src/code_assist/codeAssist.ts, packages/core/src/code_assist/server.ts, packages/core/src/code_assist/setup.ts, packages/core/src/code_assist/telemetry.ts"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/src/services/sandboxManager.ts <-> packages/core/src/services/sandboxManagerFactory.ts",
+   "title": "2 files import each other",
+   "at": "packages/core/src/services/sandboxManager.ts",
+   "notes": [
+    "packages/core/src/services/sandboxManager.ts imports packages/core/src/services/sandboxManagerFactory.ts",
+    "packages/core/src/services/sandboxManagerFactory.ts imports packages/core/src/services/sandboxManager.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "packages/core/src/telemetry/config.ts <-> packages/core/src/telemetry/conseca-logger.ts <-> packages/core/src/telemetry/index.ts <-> packages/core/src/telemetry/loggers.ts <-> packages/core/src/telemetry/sdk.ts <-> packages/core/src/telemetry/startupProfiler.ts",
+   "title": "6 files import each other",
+   "at": "packages/core/src/telemetry/config.ts",
+   "notes": [
+    "packages/core/src/telemetry/config.ts imports packages/core/src/telemetry/index.ts",
+    "packages/core/src/telemetry/index.ts imports packages/core/src/telemetry/config.ts"
+   ],
+   "body": [
+    "in the cycle: packages/core/src/telemetry/config.ts, packages/core/src/telemetry/conseca-logger.ts, packages/core/src/telemetry/index.ts, packages/core/src/telemetry/loggers.ts, packages/core/src/telemetry/sdk.ts, packages/core/src/telemetry/startupProfiler.ts"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
    "key": "packages/vscode-ide-companion/src/diff-manager.ts <-> packages/vscode-ide-companion/src/extension.ts",
    "title": "2 files import each other",
    "at": "packages/vscode-ide-companion/src/diff-manager.ts",
@@ -122,7 +199,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/config/settings.ts",
-   "title": "`packages/cli/src/config/settings.ts` is long: it has 1840 lines, more than 1500",
+   "title": "`packages/cli/src/config/settings.ts` is long: it has 1833 lines, more than 1500",
    "at": "packages/cli/src/config/settings.ts:1",
    "notes": [],
    "body": [],
@@ -167,7 +244,7 @@
   {
    "rule": "long-file",
    "key": "packages/cli/src/ui/hooks/useGeminiStream.ts",
-   "title": "`packages/cli/src/ui/hooks/useGeminiStream.ts` is long: it has 2181 lines, more than 1500",
+   "title": "`packages/cli/src/ui/hooks/useGeminiStream.ts` is long: it has 2172 lines, more than 1500",
    "at": "packages/cli/src/ui/hooks/useGeminiStream.ts:1",
    "notes": [],
    "body": [],
@@ -176,7 +253,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/config/config.ts",
-   "title": "`packages/core/src/config/config.ts` is long: it has 3410 lines, more than 1500",
+   "title": "`packages/core/src/config/config.ts` is long: it has 3405 lines, more than 1500",
    "at": "packages/core/src/config/config.ts:1",
    "notes": [],
    "body": [],
@@ -185,7 +262,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/core/geminiChat.ts",
-   "title": "`packages/core/src/core/geminiChat.ts` is long: it has 1802 lines, more than 1500",
+   "title": "`packages/core/src/core/geminiChat.ts` is long: it has 1796 lines, more than 1500",
    "at": "packages/core/src/core/geminiChat.ts:1",
    "notes": [],
    "body": [],
@@ -212,7 +289,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/telemetry/clearcut-logger/clearcut-logger.ts",
-   "title": "`packages/core/src/telemetry/clearcut-logger/clearcut-logger.ts` is long: it has 1895 lines, more than 1500",
+   "title": "`packages/core/src/telemetry/clearcut-logger/clearcut-logger.ts` is long: it has 1834 lines, more than 1500",
    "at": "packages/core/src/telemetry/clearcut-logger/clearcut-logger.ts:1",
    "notes": [],
    "body": [],
@@ -221,7 +298,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/telemetry/types.ts",
-   "title": "`packages/core/src/telemetry/types.ts` is long: it has 2154 lines, more than 1500",
+   "title": "`packages/core/src/telemetry/types.ts` is long: it has 2139 lines, more than 1500",
    "at": "packages/core/src/telemetry/types.ts:1",
    "notes": [],
    "body": [],
@@ -230,7 +307,7 @@
   {
    "rule": "long-file",
    "key": "packages/core/src/tools/mcp-client.ts",
-   "title": "`packages/core/src/tools/mcp-client.ts` is long: it has 2047 lines, more than 1500",
+   "title": "`packages/core/src/tools/mcp-client.ts` is long: it has 2034 lines, more than 1500",
    "at": "packages/core/src/tools/mcp-client.ts:1",
    "notes": [],
    "body": [],
@@ -305,10 +382,10 @@
     "upward import: packages/core/src/config/config.ts -> packages/core/src/skills/skillManager.ts",
     "upward import: packages/core/src/config/config.ts -> packages/core/src/code_assist/admin/admin_controls.ts",
     "upward import: packages/core/src/config/config.ts -> packages/core/src/safety/conseca/conseca.ts",
-    "upward import: packages/core/src/core/geminiChat.ts -> packages/core/src/scheduler/types.ts",
     "upward import: packages/core/src/core/turn.ts -> packages/core/src/agent/tool-display-utils.ts",
-    "upward import: packages/core/src/core/coreToolHookTriggers.ts -> packages/core/src/hooks/types.ts",
-    "upward import: packages/core/src/core/apiKeyCredentialStorage.ts -> packages/core/src/mcp/token-storage/hybrid-token-storage.ts"
+    "upward import: packages/core/src/core/apiKeyCredentialStorage.ts -> packages/core/src/mcp/token-storage/hybrid-token-storage.ts",
+    "upward import: packages/core/src/core/geminiChat.ts -> packages/core/src/scheduler/types.ts",
+    "upward import: packages/core/src/core/coreToolHookTriggers.ts -> packages/core/src/hooks/types.ts"
    ],
    "body": [
     "layers, lowest first: packages/core/src/utils ◀ packages/core/src/code_assist/experiments ◀ packages/core/src/ide ◀ packages/core/src/output ◀ packages/core/src/sandbox/utils ◀ packages/core/src/telemetry ◀ packages/core/src/routing ◀ packages/core/src/tools ◀ packages/core/src/policy ◀ packages/core/src/confirmation-bus ◀ packages/core/src/safety ◀ packages/core/src/config ◀ packages/core/src/availability ◀ packages/core/src/billing ◀ packages/core/src/code_assist/admin ◀ packages/core/src/fallback ◀ packages/core/src/safety/conseca ◀ packages/core/src/skills ◀ packages/core/src/tools/definitions ◀ packages/core/src/core ◀ packages/core/src/services ◀ packages/core/src/hooks ◀ packages/core/src/context ◀ packages/core/src/mcp/token-storage ◀ packages/core/src/code_assist ◀ packages/core/src/sandbox/linux ◀ packages/core/src/sandbox/macos ◀ packages/core/src/sandbox/windows ◀ packages/core/src/agent ◀ packages/core/src/scheduler ◀ packages/core/src/prompts ◀ packages/core/src/agents ◀ packages/core/src/mcp"
@@ -326,6 +403,21 @@
    ],
    "body": [
     "layers, lowest first: packages/core/src/context/utils ◀ packages/core/src/context/graph ◀ packages/core/src/context/pipeline"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/cli/src/ui/components/HistoryItemDisplay.tsx#HistoryItemDisplay.isPending",
+   "title": "`isPending` passes through 3 components that never use it",
+   "at": "packages/cli/src/ui/components/HistoryItemDisplay.tsx:112",
+   "notes": [
+    "packages/cli/src/ui/components/HistoryItemDisplay.tsx:112: HistoryItemDisplay only hands `isPending` down",
+    "packages/cli/src/ui/components/messages/GeminiMessage.tsx:41: GeminiMessage only hands `isPending` down",
+    "packages/cli/src/ui/utils/MarkdownDisplay.tsx:103: MarkdownDisplayInternal only hands `isPending` down"
+   ],
+   "body": [
+    "HistoryItemDisplay ━▶ GeminiMessage ━▶ MarkdownDisplayInternal ━▶ RenderCodeBlockInternal"
    ],
    "status": "new"
   },
@@ -374,14 +466,14 @@
   {
    "rule": "tangle",
    "key": "packages/core/src/agents/agent-tool.ts#AgentTool ~ packages/core/src/agents/registry.ts#AgentRegistry",
-   "title": "`AgentTool` and `AgentRegistry` know each other",
-   "at": "packages/core/src/agents/agent-tool.ts:87",
+   "title": "`AgentRegistry` and `AgentTool` know each other",
+   "at": "packages/core/src/agents/registry.ts:428",
    "notes": [
-    "packages/core/src/agents/agent-tool.ts:87: AgentTool uses AgentRegistry",
-    "packages/core/src/agents/registry.ts:428: AgentRegistry uses AgentTool"
+    "packages/core/src/agents/registry.ts:428: AgentRegistry uses AgentTool",
+    "packages/core/src/agents/agent-tool.ts:87: AgentTool uses AgentRegistry"
    ],
    "body": [
-    "AgentTool (packages/core/src/agents/agent-tool.ts) ◀━━▶ AgentRegistry (packages/core/src/agents/registry.ts)"
+    "AgentRegistry (packages/core/src/agents/registry.ts) ◀━━▶ AgentTool (packages/core/src/agents/agent-tool.ts)"
    ],
    "status": "new"
   },
@@ -738,14 +830,14 @@
   {
    "rule": "tangle",
    "key": "packages/core/src/config/config.ts#Config ~ packages/core/src/utils/ignorePatterns.ts#FileExclusions",
-   "title": "`Config` and `FileExclusions` know each other",
-   "at": "packages/core/src/config/config.ts:1332",
+   "title": "`FileExclusions` and `Config` know each other",
+   "at": "packages/core/src/utils/ignorePatterns.ts:171",
    "notes": [
-    "packages/core/src/config/config.ts:1332: Config uses FileExclusions",
-    "packages/core/src/utils/ignorePatterns.ts:171: FileExclusions uses Config"
+    "packages/core/src/utils/ignorePatterns.ts:171: FileExclusions uses Config",
+    "packages/core/src/config/config.ts:1332: Config uses FileExclusions"
    ],
    "body": [
-    "Config (packages/core/src/config/config.ts) ◀━━▶ FileExclusions (packages/core/src/utils/ignorePatterns.ts)"
+    "FileExclusions (packages/core/src/utils/ignorePatterns.ts) ◀━━▶ Config (packages/core/src/config/config.ts)"
    ],
    "status": "new"
   },

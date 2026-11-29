@@ -1,10 +1,10 @@
 {
-  "description": "After a turn that changed source files, run unknot and keep Claude working until no new structural knot is left.",
+  "description": "At the end of a turn, when the working tree has uncommitted source changes or a commit from the last three hours touched source files, run unknot and hand the turn back to Claude with the report when the turn ties a new structural knot.",
   "hooks": {
     "Stop": [
       {
         "hooks": [
-          { "type": "command", "command": "npx --yes unknot@0.1.4 hook", "timeout": 180 }
+          { "type": "command", "command": "npx --yes unknot@0.2.0 hook", "timeout": 180 }
         ]
       }
     ]

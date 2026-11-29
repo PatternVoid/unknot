@@ -5,10 +5,11 @@
  "created": "2023-01-04",
  "pushed": "2026-11-25",
  "desc": "Composable, accessible components with thoughtful defaults. Build your own component library with code you can customize, extend, and make y",
- "measuredAt": "2026-11-28T12:32:30.768Z",
+ "measuredAt": "2026-11-29T12:53:37.104Z",
  "commit": "0e5b2e621a9ee4cf6a604bbe6c5c0d5b70561eb4",
- "seconds": 6.4,
- "files": 1664,
+ "seconds": 5.8,
+ "files": 1662,
+ "unresolved": 327,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -102,6 +103,20 @@
    "status": "new"
   },
   {
+   "rule": "import-cycle",
+   "key": "packages/registry/src/get-config.ts <-> packages/registry/src/get-project-info.ts <-> packages/registry/src/registry/address.ts <-> packages/registry/src/registry/api.ts <-> packages/registry/src/registry/builder.ts <-> packages/registry/src/registry/config.ts <-> packages/registry/src/registry/fetcher.ts <-> packages/registry/src/registry/github.ts <-> packages/registry/src/registry/resolver.ts <-> packages/registry/src/registry/source.ts <-> packages/registry/src/registry/utils.ts <-> packages/registry/src/registry/validator.ts",
+   "title": "12 files import each other",
+   "at": "packages/registry/src/get-config.ts",
+   "notes": [
+    "packages/registry/src/get-config.ts imports packages/registry/src/get-project-info.ts",
+    "packages/registry/src/get-project-info.ts imports packages/registry/src/get-config.ts"
+   ],
+   "body": [
+    "in the cycle: packages/registry/src/get-config.ts, packages/registry/src/get-project-info.ts, packages/registry/src/registry/address.ts, packages/registry/src/registry/api.ts, packages/registry/src/registry/builder.ts, packages/registry/src/registry/config.ts, packages/registry/src/registry/fetcher.ts, and 5 more"
+   ],
+   "status": "new"
+  },
+  {
    "rule": "module-cycle",
    "key": "apps/v4/app/(app)/(create)/components <-> apps/v4/components <-> apps/v4/registry/bases/base/ui <-> apps/v4/registry/bases/radix/ui",
    "title": "4 modules import each other; 5 imports go against the layers",
@@ -132,6 +147,19 @@
    "status": "new"
   },
   {
+   "rule": "module-cycle",
+   "key": "packages/shadcn/src/templates <-> packages/shadcn/src/utils",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "packages/shadcn/src/utils/create-project.ts",
+   "notes": [
+    "upward import: packages/shadcn/src/utils/create-project.ts -> packages/shadcn/src/templates/index.ts"
+   ],
+   "body": [
+    "layers, lowest first: packages/shadcn/src/utils ◀ packages/shadcn/src/templates"
+   ],
+   "status": "new"
+  },
+  {
    "rule": "wide-directory",
    "key": "apps/v4/components",
    "title": "`apps/v4/components/` is wide: it holds 63 files and directories, more than 40",
@@ -142,45 +170,9 @@
   },
   {
    "rule": "wide-directory",
-   "key": "apps/v4/registry/bases/aria/ui",
-   "title": "`apps/v4/registry/bases/aria/ui/` is wide: it holds 62 files and directories, more than 40",
-   "at": "apps/v4/registry/bases/aria/ui/_registry.ts",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "apps/v4/registry/bases/base/ui",
-   "title": "`apps/v4/registry/bases/base/ui/` is wide: it holds 65 files and directories, more than 40",
-   "at": "apps/v4/registry/bases/base/ui/_registry.ts",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "apps/v4/registry/bases/radix/ui",
-   "title": "`apps/v4/registry/bases/radix/ui/` is wide: it holds 64 files and directories, more than 40",
-   "at": "apps/v4/registry/bases/radix/ui/_registry.ts",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
    "key": "apps/v4/registry/new-york-v4/charts",
    "title": "`apps/v4/registry/new-york-v4/charts/` is wide: it holds 71 files and directories, more than 40",
    "at": "apps/v4/registry/new-york-v4/charts/_registry.ts",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "wide-directory",
-   "key": "apps/v4/registry/new-york-v4/ui",
-   "title": "`apps/v4/registry/new-york-v4/ui/` is wide: it holds 62 files and directories, more than 40",
-   "at": "apps/v4/registry/new-york-v4/ui/_registry.ts",
    "notes": [],
    "body": [],
    "status": "new"

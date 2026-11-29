@@ -5,10 +5,11 @@
  "created": "2026-08-13",
  "pushed": "2026-11-22",
  "desc": "DeepSeek Harness: Everything is a Plugin.",
- "measuredAt": "2026-11-28T12:30:59.789Z",
+ "measuredAt": "2026-11-29T12:51:33.605Z",
  "commit": "4b399c39a6d1479cd84ca591b4d7c88e24d38a96",
- "seconds": 82.3,
- "files": 3752,
+ "seconds": 114.4,
+ "files": 3753,
+ "unresolved": 43,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -62,44 +63,143 @@
   },
   {
    "rule": "field-leak",
-   "key": "packages/terminal/terminal-bash/src/session.ts#LocalPtySession.motd",
-   "title": "`LocalPtySession.motd` is changed outside `LocalPtySession`: 1 file in 1 module",
-   "at": "packages/terminal/terminal-bash/src/session.ts:238",
+   "key": "vendor/cordis/src/reflect.ts#ReflectService.store",
+   "title": "`ReflectService.store` is changed outside `ReflectService`: 1 file in 1 module",
+   "at": "vendor/cordis/src/reflect.ts:244",
    "notes": [
-    "packages/terminal/terminal-bash/src/index.ts:148"
+    "vendor/loader/src/config/isolate.ts:136"
    ],
    "body": [
-    "LocalPtySession.motd ◀━ packages/terminal/terminal-bash/src"
+    "ReflectService.store ◀━ vendor/loader/src/config",
+    "kept: props, ctx"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "vendor/loader/src/config/entry.ts#Entry.ctx",
+   "title": "`Entry.ctx` is changed outside `Entry`: 1 file in 1 module",
+   "at": "vendor/loader/src/config/entry.ts:46",
+   "notes": [
+    "vendor/loader/src/config/isolate.ts:92"
+   ],
+   "body": [
+    "Entry.ctx ◀━ vendor/loader/src/config",
+    "also changed outside: subtree, parent, subgroup, options, moduleNamespace, fiber",
+    "kept: _initTask, loader"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "vendor/loader/src/config/entry.ts#Entry.fiber",
+   "title": "`Entry.fiber` is changed outside `Entry`: 3 files in 3 modules",
+   "at": "vendor/loader/src/config/entry.ts:47",
+   "notes": [
+    "packages/boot/hmr/src/index.ts:696",
+    "vendor/hmr/src/index.ts:359",
+    "packages/client/modules/src/client/entry-lifecycle.ts:16"
+   ],
+   "body": [
+    "Entry.fiber ◀━ packages/boot/hmr/src, vendor/hmr/src, packages/client/modules/src/client",
+    "also changed outside: subtree, parent, subgroup, ctx, options, moduleNamespace",
+    "kept: _initTask, loader"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "vendor/loader/src/config/entry.ts#Entry.moduleNamespace",
+   "title": "`Entry.moduleNamespace` is changed outside `Entry`: 1 file in 1 module",
+   "at": "vendor/loader/src/config/entry.ts:49",
+   "notes": [
+    "packages/boot/hmr/src/index.ts:204"
+   ],
+   "body": [
+    "Entry.moduleNamespace ◀━ packages/boot/hmr/src",
+    "also changed outside: subtree, parent, subgroup, ctx, options, fiber",
+    "kept: _initTask, loader"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "vendor/loader/src/config/entry.ts#Entry.options",
+   "title": "`Entry.options` is changed outside `Entry`: 2 files in 2 modules",
+   "at": "vendor/loader/src/config/entry.ts:52",
+   "notes": [
+    "vendor/loader/src/index.ts:139",
+    "packages/boot/app-boot/src/index.ts:385"
+   ],
+   "body": [
+    "Entry.options ◀━ vendor/loader/src, packages/boot/app-boot/src",
+    "also changed outside: subtree, parent, subgroup, ctx, moduleNamespace, fiber",
+    "kept: _initTask, loader"
    ],
    "status": "new"
   },
   {
    "rule": "field-leak",
    "key": "vendor/loader/src/config/entry.ts#Entry.parent",
-   "title": "`Entry.parent` is changed outside `Entry`: 1 file in 1 module",
+   "title": "`Entry.parent` is changed outside `Entry`: 2 files in 1 module",
    "at": "vendor/loader/src/config/entry.ts:50",
    "notes": [
+    "vendor/loader/src/config/tree.ts:198",
     "vendor/loader/src/config/group.ts:33"
    ],
    "body": [
     "Entry.parent ◀━ vendor/loader/src/config",
-    "also changed outside: subgroup",
-    "kept: ctx, fiber, moduleNamespace, options, subtree, _initTask, loader"
+    "also changed outside: subtree, subgroup, ctx, options, moduleNamespace, fiber",
+    "kept: _initTask, loader"
    ],
    "status": "new"
   },
   {
    "rule": "field-leak",
    "key": "vendor/loader/src/config/entry.ts#Entry.subgroup",
-   "title": "`Entry.subgroup` is changed outside `Entry`: 1 file in 1 module",
+   "title": "`Entry.subgroup` is changed outside `Entry`: 3 files in 2 modules",
    "at": "vendor/loader/src/config/entry.ts:53",
    "notes": [
-    "vendor/loader/src/config/tree.ts:204"
+    "vendor/loader/src/config/tree.ts:204",
+    "vendor/loader/src/config/group.ts:15",
+    "packages/preset/agent-preset-registry/src/mount.ts:18"
    ],
    "body": [
-    "Entry.subgroup ◀━ vendor/loader/src/config",
-    "also changed outside: parent",
-    "kept: ctx, fiber, moduleNamespace, options, subtree, _initTask, loader"
+    "Entry.subgroup ◀━ vendor/loader/src/config, packages/preset/agent-preset-registry/src",
+    "also changed outside: subtree, parent, ctx, options, moduleNamespace, fiber",
+    "kept: _initTask, loader"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "vendor/loader/src/config/entry.ts#Entry.subtree",
+   "title": "`Entry.subtree` is changed outside `Entry`: 2 files in 2 modules",
+   "at": "vendor/loader/src/config/entry.ts:54",
+   "notes": [
+    "vendor/loader/src/config/tree.ts:93",
+    "packages/preset/agent-preset-registry/src/mount.ts:16"
+   ],
+   "body": [
+    "Entry.subtree ◀━ vendor/loader/src/config, packages/preset/agent-preset-registry/src",
+    "also changed outside: parent, subgroup, ctx, options, moduleNamespace, fiber",
+    "kept: _initTask, loader"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "vendor/loader/src/config/group.ts#EntryGroup.data",
+   "title": "`EntryGroup.data` is changed outside `EntryGroup`: 2 files in 2 modules",
+   "at": "vendor/loader/src/config/group.ts:11",
+   "notes": [
+    "vendor/loader/src/config/tree.ts:168",
+    "packages/boot/app-boot/src/index.ts:434"
+   ],
+   "body": [
+    "EntryGroup.data ◀━ vendor/loader/src/config, packages/boot/app-boot/src",
+    "also changed outside: tree",
+    "kept: ctx"
    ],
    "status": "new"
   },
@@ -113,7 +213,8 @@
    ],
    "body": [
     "EntryGroup.tree ◀━ vendor/loader/src/config",
-    "kept: data, ctx"
+    "also changed outside: data",
+    "kept: ctx"
    ],
    "status": "new"
   },
@@ -128,6 +229,36 @@
    "body": [
     "EntryTree.store ◀━ vendor/loader/src/config",
     "kept: ctx, enableLogs, root"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "vendor/loader/src/index.ts#Loader.builtins",
+   "title": "`Loader.builtins` is changed outside `Loader`: 1 file in 1 module",
+   "at": "vendor/loader/src/index.ts:87",
+   "notes": [
+    "packages/boot/app-boot/src/index.ts:767"
+   ],
+   "body": [
+    "Loader.builtins ◀━ packages/boot/app-boot/src",
+    "also changed outside: internal",
+    "kept: envData, name, config"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "vendor/loader/src/index.ts#Loader.internal",
+   "title": "`Loader.internal` is changed outside `Loader`: 1 file in 1 module",
+   "at": "vendor/loader/src/index.ts:85",
+   "notes": [
+    "packages/client/web/src/boot-client.ts:63"
+   ],
+   "body": [
+    "Loader.internal ◀━ packages/client/web/src",
+    "also changed outside: builtins",
+    "kept: envData, name, config"
    ],
    "status": "new"
   },
@@ -327,6 +458,36 @@
   },
   {
    "rule": "prop-drilling",
+   "key": "packages/client/ui-attachment/src/client/MessageImages.tsx#MessageImagesContent.fileDrag",
+   "title": "`fileDrag` passes through 3 components that never use it",
+   "at": "packages/client/ui-attachment/src/client/MessageImages.tsx:20",
+   "notes": [
+    "packages/client/ui-attachment/src/client/MessageImages.tsx:20: MessageImagesContent only hands `fileDrag` down",
+    "packages/client/ui-attachment/src/MessageImage.tsx:183: ImageGallery only hands `fileDrag` down",
+    "packages/client/ui-attachment/src/MessageImage.tsx:152: MessageImage only hands `fileDrag` down"
+   ],
+   "body": [
+    "MessageImagesContent ━▶ ImageGallery ━▶ MessageImage ━▶ DraggableImage"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/client/ui-plugin-manager/src/client/versions.tsx#VersionSection.busy",
+   "title": "`busy` passes through 3 components that never use it",
+   "at": "packages/client/ui-plugin-manager/src/client/versions.tsx:300",
+   "notes": [
+    "packages/client/ui-plugin-manager/src/client/versions.tsx:300: VersionSection only hands `busy` down",
+    "packages/client/ui-plugin-manager/src/client/versions.tsx:199: VersionList only hands `busy` down",
+    "packages/client/ui-plugin-manager/src/client/versions.tsx:152: VersionRow only hands `busy` down"
+   ],
+   "body": [
+    "VersionSection ━▶ VersionList ━▶ VersionRow ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
    "key": "packages/client/ui-subagent/src/client/SubagentHeaderLineage.tsx#SubagentHeaderLineage.openChild",
    "title": "`openChild` passes through 3 components that never use it",
    "at": "packages/client/ui-subagent/src/client/SubagentHeaderLineage.tsx:238",
@@ -352,6 +513,96 @@
    ],
    "body": [
     "SubagentHeaderLineage ━▶ Switcher ━▶ CatalogTree ━▶ CatalogRows"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/client/ui-trajectory/src/client/TrajectoryTable.tsx#MessageSource.stringWrapping",
+   "title": "`stringWrapping` passes through 3 components that never use it",
+   "at": "packages/client/ui-trajectory/src/client/TrajectoryTable.tsx:934",
+   "notes": [
+    "packages/client/ui-trajectory/src/client/TrajectoryTable.tsx:934: MessageSource only hands `stringWrapping` down",
+    "packages/client/ui-primitives/src/JsonTree.tsx:812: JsonTree only hands `stringWrapping` down",
+    "packages/client/ui-primitives/src/JsonTree.tsx:557: JsonTreeNode only hands `stringWrapping` down"
+   ],
+   "body": [
+    "MessageSource ━▶ JsonTree ━▶ JsonTreeNode ━▶ JsonString"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/client/ui-trajectory/src/client/TrajectoryTable.tsx#ProgramOutput.stringWrapping",
+   "title": "`stringWrapping` passes through 3 components that never use it",
+   "at": "packages/client/ui-trajectory/src/client/TrajectoryTable.tsx:2026",
+   "notes": [
+    "packages/client/ui-trajectory/src/client/TrajectoryTable.tsx:2026: ProgramOutput only hands `stringWrapping` down",
+    "packages/client/ui-primitives/src/JsonTree.tsx:812: JsonTree only hands `stringWrapping` down",
+    "packages/client/ui-primitives/src/JsonTree.tsx:557: JsonTreeNode only hands `stringWrapping` down"
+   ],
+   "body": [
+    "ProgramOutput ━▶ JsonTree ━▶ JsonTreeNode ━▶ JsonString"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/client/ui-trajectory/src/client/TrajectoryTable.tsx#RecordPayload.stringWrapping",
+   "title": "`stringWrapping` passes through 3 components that never use it",
+   "at": "packages/client/ui-trajectory/src/client/TrajectoryTable.tsx:1755",
+   "notes": [
+    "packages/client/ui-trajectory/src/client/TrajectoryTable.tsx:1755: RecordPayload only hands `stringWrapping` down",
+    "packages/client/ui-primitives/src/JsonTree.tsx:812: JsonTree only hands `stringWrapping` down",
+    "packages/client/ui-primitives/src/JsonTree.tsx:557: JsonTreeNode only hands `stringWrapping` down"
+   ],
+   "body": [
+    "RecordPayload ━▶ JsonTree ━▶ JsonTreeNode ━▶ JsonString"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/client/ui-trajectory/src/client/TrajectoryTable.tsx#RecordSchema.stringWrapping",
+   "title": "`stringWrapping` passes through 3 components that never use it",
+   "at": "packages/client/ui-trajectory/src/client/TrajectoryTable.tsx:1849",
+   "notes": [
+    "packages/client/ui-trajectory/src/client/TrajectoryTable.tsx:1849: RecordSchema only hands `stringWrapping` down",
+    "packages/client/ui-primitives/src/JsonTree.tsx:812: JsonTree only hands `stringWrapping` down",
+    "packages/client/ui-primitives/src/JsonTree.tsx:557: JsonTreeNode only hands `stringWrapping` down"
+   ],
+   "body": [
+    "RecordSchema ━▶ JsonTree ━▶ JsonTreeNode ━▶ JsonString"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/client/ui-trajectory/src/client/TrajectoryTable.tsx#RequestOptions.stringWrapping",
+   "title": "`stringWrapping` passes through 3 components that never use it",
+   "at": "packages/client/ui-trajectory/src/client/TrajectoryTable.tsx:895",
+   "notes": [
+    "packages/client/ui-trajectory/src/client/TrajectoryTable.tsx:895: RequestOptions only hands `stringWrapping` down",
+    "packages/client/ui-primitives/src/JsonTree.tsx:812: JsonTree only hands `stringWrapping` down",
+    "packages/client/ui-primitives/src/JsonTree.tsx:557: JsonTreeNode only hands `stringWrapping` down"
+   ],
+   "body": [
+    "RequestOptions ━▶ JsonTree ━▶ JsonTreeNode ━▶ JsonString"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/client/ui-trajectory/src/client/TrajectoryTable.tsx#ToolCatalog.stringWrapping",
+   "title": "`stringWrapping` passes through 3 components that never use it",
+   "at": "packages/client/ui-trajectory/src/client/TrajectoryTable.tsx:1404",
+   "notes": [
+    "packages/client/ui-trajectory/src/client/TrajectoryTable.tsx:1404: ToolCatalog only hands `stringWrapping` down",
+    "packages/client/ui-primitives/src/JsonTree.tsx:812: JsonTree only hands `stringWrapping` down",
+    "packages/client/ui-primitives/src/JsonTree.tsx:557: JsonTreeNode only hands `stringWrapping` down"
+   ],
+   "body": [
+    "ToolCatalog ━▶ JsonTree ━▶ JsonTreeNode ━▶ JsonString"
    ],
    "status": "new"
   },
@@ -416,19 +667,16 @@
    "status": "new"
   },
   {
-   "rule": "shallow-module",
-   "key": "packages/experimental/inspector/src/worker/cdp/domains/runtime/session.ts",
-   "title": "`packages/experimental/inspector/src/worker/cdp/domains/runtime/session.ts` has 5 functions that only pass their arguments on",
-   "at": "packages/experimental/inspector/src/worker/cdp/domains/runtime/session.ts:102",
+   "rule": "tangle",
+   "key": "packages/core/agent-loop/src/agent.ts#ReactLoopAgent ~ packages/core/agent-loop/src/index.ts#AgentLoop",
+   "title": "`ReactLoopAgent` and `AgentLoop` know each other",
+   "at": "packages/core/agent-loop/src/agent.ts:578",
    "notes": [
-    "packages/experimental/inspector/src/worker/cdp/domains/runtime/session.ts:102: RuntimeDomainSession.setObjectObserver ━▶ this.objects.setObserver (packages/experimental/inspector/src/worker/cdp/domains/runtime/object-table.ts)",
-    "packages/experimental/inspector/src/worker/cdp/domains/runtime/session.ts:111: RuntimeDomainSession.objectRoute ━▶ this.objects.resolve (packages/experimental/inspector/src/worker/cdp/domains/runtime/object-table.ts)",
-    "packages/experimental/inspector/src/worker/cdp/domains/runtime/session.ts:122: RuntimeDomainSession.projectCompletion ━▶ this.objects.completion (packages/experimental/inspector/src/worker/cdp/domains/runtime/object-table.ts)",
-    "packages/experimental/inspector/src/worker/cdp/domains/runtime/session.ts:137: RuntimeDomainSession.projectRemoteObject ━▶ this.objects.remote (packages/experimental/inspector/src/worker/cdp/domains/runtime/object-table.ts)",
-    "packages/experimental/inspector/src/worker/cdp/domains/runtime/session.ts:149: RuntimeDomainSession.releaseProjectedGroup ━▶ this.objects.releaseGroup (packages/experimental/inspector/src/worker/cdp/domains/runtime/object-table.ts)"
+    "packages/core/agent-loop/src/agent.ts:578: ReactLoopAgent uses AgentLoop",
+    "packages/core/agent-loop/src/index.ts:515: AgentLoop uses ReactLoopAgent"
    ],
    "body": [
-    "each one adds a name to learn and hides nothing"
+    "ReactLoopAgent (packages/core/agent-loop/src/agent.ts) ◀━━▶ AgentLoop (packages/core/agent-loop/src/index.ts)"
    ],
    "status": "new"
   },
@@ -520,9 +768,9 @@
    "rule": "tangle",
    "key": "vendor/loader/src/config/entry.ts#Entry ~ vendor/loader/src/config/group.ts#EntryGroup",
    "title": "`EntryGroup` and `Entry` know each other",
-   "at": "vendor/loader/src/config/group.ts:30",
+   "at": "vendor/loader/src/config/group.ts:15",
    "notes": [
-    "vendor/loader/src/config/group.ts:30: EntryGroup uses Entry",
+    "vendor/loader/src/config/group.ts:15: EntryGroup uses Entry",
     "vendor/loader/src/config/entry.ts:86: Entry uses EntryGroup"
    ],
    "body": [
@@ -534,9 +782,9 @@
    "rule": "tangle",
    "key": "vendor/loader/src/config/entry.ts#Entry ~ vendor/loader/src/config/tree.ts#EntryTree",
    "title": "`EntryTree` and `Entry` know each other",
-   "at": "vendor/loader/src/config/tree.ts:112",
+   "at": "vendor/loader/src/config/tree.ts:93",
    "notes": [
-    "vendor/loader/src/config/tree.ts:112: EntryTree uses Entry",
+    "vendor/loader/src/config/tree.ts:93: EntryTree uses Entry",
     "vendor/loader/src/config/entry.ts:59: Entry uses EntryTree"
    ],
    "body": [
@@ -551,7 +799,7 @@
    "at": "vendor/loader/src/config/entry.ts:271",
    "notes": [
     "vendor/loader/src/config/entry.ts:271: Entry uses Loader",
-    "vendor/loader/src/index.ts:151: Loader uses Entry"
+    "vendor/loader/src/index.ts:115: Loader uses Entry"
    ],
    "body": [
     "Entry (vendor/loader/src/config/entry.ts) ◀━━▶ Loader (vendor/loader/src/index.ts)"
@@ -569,6 +817,20 @@
    ],
    "body": [
     "EntryTree (vendor/loader/src/config/tree.ts) ◀━━▶ EntryGroup (vendor/loader/src/config/group.ts)"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "tangle",
+   "key": "vendor/loader/src/config/tree.ts#EntryTree ~ vendor/loader/src/index.ts#Loader",
+   "title": "`EntryTree` and `Loader` know each other",
+   "at": "vendor/loader/src/config/tree.ts:228",
+   "notes": [
+    "vendor/loader/src/config/tree.ts:228: EntryTree uses Loader",
+    "vendor/loader/src/index.ts:77: Loader uses EntryTree"
+   ],
+   "body": [
+    "EntryTree (vendor/loader/src/config/tree.ts) ◀━━▶ Loader (vendor/loader/src/index.ts)"
    ],
    "status": "new"
   },
@@ -710,7 +972,7 @@
   {
    "rule": "wide-directory",
    "key": "scripts",
-   "title": "`scripts/` is wide: it holds 200 files and directories, more than 40",
+   "title": "`scripts/` is wide: it holds 197 files and directories, more than 40",
    "at": "scripts/agent-note-tree.ts",
    "notes": [],
    "body": [],

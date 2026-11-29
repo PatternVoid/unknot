@@ -5,10 +5,11 @@
  "created": "2019-10-12",
  "pushed": "2026-11-26",
  "desc": "The Postgres development platform. Supabase gives you a dedicated Postgres database to build your web, mobile, and AI applications.",
- "measuredAt": "2026-11-28T12:34:07.897Z",
+ "measuredAt": "2026-11-29T12:55:02.231Z",
  "commit": "5d897958ec4895281fd2b482091ed45ed019ed40",
- "seconds": 13.7,
- "files": 6855,
+ "seconds": 18.6,
+ "files": 6867,
+ "unresolved": 135,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -126,18 +127,6 @@
    "notes": [
     "apps/ui-library/components/tanstack-db-generator/index.tsx:11: a copy of PackageManager",
     "apps/ui-library/lib/install-command.ts:1: a copy of PackageManager"
-   ],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "duplicate-type",
-   "key": "apps/ui-library/registry/default/blocks/password-based-auth-tanstack/routeTree.gen.ts#RootRouteChildren <-> apps/ui-library/registry/default/blocks/social-auth-tanstack/routeTree.gen.ts#RootRouteChildren",
-   "title": "`RootRouteChildren` is declared 2 times with the same 9 members",
-   "at": "apps/ui-library/registry/default/blocks/password-based-auth-tanstack/routeTree.gen.ts:250",
-   "notes": [
-    "apps/ui-library/registry/default/blocks/password-based-auth-tanstack/routeTree.gen.ts:250: a copy of RootRouteChildren",
-    "apps/ui-library/registry/default/blocks/social-auth-tanstack/routeTree.gen.ts:251: a copy of RootRouteChildren"
    ],
    "body": [],
    "status": "new"
@@ -427,18 +416,6 @@
   },
   {
    "rule": "duplicate-type",
-   "key": "apps/www/lib/contribute.types.ts#Json <-> apps/www/lib/database.types.ts#Json",
-   "title": "`Json` is declared 2 times with the same 6 members",
-   "at": "apps/www/lib/contribute.types.ts:1",
-   "notes": [
-    "apps/www/lib/contribute.types.ts:1: a copy of Json",
-    "apps/www/lib/database.types.ts:1: a copy of Json"
-   ],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "duplicate-type",
    "key": "apps/www/pages/events/[slug].tsx#CompanyType <-> apps/www/types/post.ts#CompanyType",
    "title": "`CompanyType` is declared 2 times with the same 4 members",
    "at": "apps/www/pages/events/[slug].tsx:52",
@@ -583,12 +560,39 @@
   },
   {
    "rule": "import-cycle",
-   "key": "apps/docs/components/Navigation/NavigationMenu/NavigationMenu.tsx <-> apps/docs/components/Navigation/NavigationMenu/NavigationMenuGuideList.tsx",
-   "title": "2 files import each other",
+   "key": "apps/docs/components/Navigation/NavigationMenu/NavigationMenu.tsx <-> apps/docs/components/Navigation/NavigationMenu/NavigationMenu.utils.ts <-> apps/docs/components/Navigation/NavigationMenu/NavigationMenuGuideList.tsx <-> apps/docs/components/Navigation/NavigationMenu/NavigationMenuRefList.tsx <-> apps/docs/components/Navigation/NavigationMenu/NavigationMenuRefListItems.tsx",
+   "title": "5 files import each other",
    "at": "apps/docs/components/Navigation/NavigationMenu/NavigationMenu.tsx",
    "notes": [
     "apps/docs/components/Navigation/NavigationMenu/NavigationMenu.tsx imports apps/docs/components/Navigation/NavigationMenu/NavigationMenuGuideList.tsx",
     "apps/docs/components/Navigation/NavigationMenu/NavigationMenuGuideList.tsx imports apps/docs/components/Navigation/NavigationMenu/NavigationMenu.tsx"
+   ],
+   "body": [
+    "in the cycle: apps/docs/components/Navigation/NavigationMenu/NavigationMenu.tsx, apps/docs/components/Navigation/NavigationMenu/NavigationMenu.utils.ts, apps/docs/components/Navigation/NavigationMenu/NavigationMenuGuideList.tsx, apps/docs/components/Navigation/NavigationMenu/NavigationMenuRefList.tsx, apps/docs/components/Navigation/NavigationMenu/NavigationMenuRefListItems.tsx"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/docs/features/docs/Reference.mdx.tsx <-> apps/docs/features/docs/Reference.ui.tsx",
+   "title": "2 files import each other",
+   "at": "apps/docs/features/docs/Reference.mdx.tsx",
+   "notes": [
+    "apps/docs/features/docs/Reference.mdx.tsx imports apps/docs/features/docs/Reference.ui.tsx",
+    "apps/docs/features/docs/Reference.ui.tsx imports apps/docs/features/docs/Reference.mdx.tsx"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "apps/studio/components/grid/context/TableIndexAdvisorContext.tsx <-> apps/studio/components/interfaces/QueryPerformance/QueryIndexes.tsx <-> apps/studio/components/interfaces/QueryPerformance/hooks/useIndexInvalidation.ts",
+   "title": "3 files import each other",
+   "at": "apps/studio/components/grid/context/TableIndexAdvisorContext.tsx",
+   "notes": [
+    "apps/studio/components/grid/context/TableIndexAdvisorContext.tsx imports apps/studio/components/interfaces/QueryPerformance/QueryIndexes.tsx",
+    "apps/studio/components/interfaces/QueryPerformance/QueryIndexes.tsx imports apps/studio/components/interfaces/QueryPerformance/hooks/useIndexInvalidation.ts",
+    "apps/studio/components/interfaces/QueryPerformance/hooks/useIndexInvalidation.ts imports apps/studio/components/grid/context/TableIndexAdvisorContext.tsx"
    ],
    "body": [],
    "status": "new"
@@ -615,6 +619,7 @@
     "apps/studio/components/interfaces/Integrations/Queues/Queues.utils.tsx imports apps/studio/components/interfaces/Integrations/Queues/QueueCells.tsx"
    ],
    "body": [],
+   "part": "module-cycle",
    "status": "new"
   },
   {
@@ -657,6 +662,20 @@
   },
   {
    "rule": "import-cycle",
+   "key": "apps/studio/data/organizations/organizations-query.ts <-> apps/studio/hooks/misc/useSelectedOrganization.ts <-> apps/studio/lib/profile.tsx <-> apps/studio/lib/telemetry/track.ts",
+   "title": "4 files import each other",
+   "at": "apps/studio/data/organizations/organizations-query.ts",
+   "notes": [
+    "apps/studio/data/organizations/organizations-query.ts imports apps/studio/lib/profile.tsx",
+    "apps/studio/lib/profile.tsx imports apps/studio/lib/telemetry/track.ts",
+    "apps/studio/lib/telemetry/track.ts imports apps/studio/hooks/misc/useSelectedOrganization.ts",
+    "apps/studio/hooks/misc/useSelectedOrganization.ts imports apps/studio/data/organizations/organizations-query.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
    "key": "apps/www/components/LaunchWeek/7/Releases/Day5.tsx <-> apps/www/components/LaunchWeek/7/Releases/index.tsx",
    "title": "2 files import each other",
    "at": "apps/www/components/LaunchWeek/7/Releases/Day5.tsx",
@@ -664,15 +683,6 @@
     "apps/www/components/LaunchWeek/7/Releases/Day5.tsx imports apps/www/components/LaunchWeek/7/Releases/index.tsx",
     "apps/www/components/LaunchWeek/7/Releases/index.tsx imports apps/www/components/LaunchWeek/7/Releases/Day5.tsx"
    ],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "apps/studio/routeTree.gen.ts",
-   "title": "`apps/studio/routeTree.gen.ts` is long: it has 6282 lines, more than 1500",
-   "at": "apps/studio/routeTree.gen.ts:1",
-   "notes": [],
    "body": [],
    "status": "new"
   },
@@ -705,79 +715,49 @@
   },
   {
    "rule": "module-cycle",
-   "key": "apps/docs/features/docs <-> apps/docs/features/ui",
-   "title": "2 modules import each other; 1 import goes against the layers",
-   "at": "apps/docs/features/ui/Tabs.tsx",
+   "key": "apps/docs/app/api <-> apps/docs/app/guides/getting-started/ai-prompts/[slug] <-> apps/docs/app/guides/getting-started/ai-skills <-> apps/docs/components <-> apps/docs/components/AuthSmsProviderConfig <-> apps/docs/components/ContentListings <-> apps/docs/components/Feedback <-> apps/docs/components/Navigation <-> apps/docs/components/Navigation/NavigationMenu <-> apps/docs/components/ProjectConfigVariables <-> apps/docs/components/reference/enrichments/cli <-> apps/docs/data/content-listings <-> apps/docs/features <-> apps/docs/features/DocsLayout <-> apps/docs/features/IaNav <-> apps/docs/features/SearchV2 <-> apps/docs/features/directives <-> apps/docs/features/docs <-> apps/docs/features/getting-started <-> apps/docs/features/seo <-> apps/docs/features/ui <-> apps/docs/features/ui/CodeBlock <-> apps/docs/layouts <-> apps/docs/layouts/ref <-> apps/docs/lib <-> apps/docs/resources/globalSearch <-> apps/docs/resources/guide <-> apps/docs/resources/reference <-> apps/docs/resources/troubleshooting <-> apps/docs/resources/utils <-> apps/docs/scripts",
+   "title": "31 modules import each other; 29 imports go against the layers",
+   "at": "apps/docs/components/GuidesSidebar.tsx",
    "notes": [
-    "upward import: apps/docs/features/ui/Tabs.tsx -> apps/docs/features/docs/GuidesMdx.state.ts"
-   ],
-   "body": [
-    "layers, lowest first: apps/docs/features/ui ◀ apps/docs/features/docs"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "module-cycle",
-   "key": "apps/docs/resources/globalSearch <-> apps/docs/resources/guide <-> apps/docs/resources/reference <-> apps/docs/resources/troubleshooting",
-   "title": "4 modules import each other; 5 imports go against the layers",
-   "at": "apps/docs/resources/globalSearch/globalSearchModel.ts",
-   "notes": [
+    "upward import: apps/docs/components/GuidesSidebar.tsx -> apps/docs/features/DocsLayout/useDocsLayoutV2.ts",
+    "upward import: apps/docs/features/helpers.fn.ts -> apps/docs/app/api/utils.ts",
+    "upward import: apps/docs/features/docs/GuidesMdx.utils.tsx -> apps/docs/resources/guide/guideModelLoader.ts",
+    "upward import: apps/docs/lib/content-listings.utils.ts -> apps/docs/data/content-listings/index.ts",
+    "upward import: apps/docs/lib/openAi.ts -> apps/docs/app/api/utils.ts",
+    "upward import: apps/docs/lib/breadcrumbs.ts -> apps/docs/components/Navigation/NavigationMenu/NavigationMenu.constants.ts",
+    "upward import: apps/docs/lib/breadcrumbs.ts -> apps/docs/features/IaNav/navTree.ts",
     "upward import: apps/docs/resources/globalSearch/globalSearchModel.ts -> apps/docs/resources/guide/guideModel.ts",
     "upward import: apps/docs/resources/globalSearch/globalSearchModel.ts -> apps/docs/resources/troubleshooting/troubleshootingModel.ts",
-    "upward import: apps/docs/resources/globalSearch/globalSearchModel.ts -> apps/docs/resources/reference/referenceCLIModel.ts",
-    "upward import: apps/docs/resources/globalSearch/globalSearchModel.ts -> apps/docs/resources/reference/referenceManagementApiModel.ts",
-    "upward import: apps/docs/resources/globalSearch/globalSearchModel.ts -> apps/docs/resources/reference/referenceSDKModel.ts"
+    "upward import: apps/docs/components/AiTools.tsx -> apps/docs/features/IaNav/index.ts",
+    "upward import: apps/docs/components/Breadcrumbs.tsx -> apps/docs/features/IaNav/index.ts",
+    "upward import: apps/docs/components/GuidesSidebar.tsx -> apps/docs/layouts/HeadingSlot.tsx"
    ],
    "body": [
-    "layers, lowest first: apps/docs/resources/globalSearch ◀ apps/docs/resources/guide ◀ apps/docs/resources/reference ◀ apps/docs/resources/troubleshooting"
+    "layers, lowest first: apps/docs/lib ◀ apps/docs/app/guides/getting-started/ai-prompts/[slug] ◀ apps/docs/app/guides/getting-started/ai-skills ◀ apps/docs/components/ContentListings ◀ apps/docs/components/Feedback ◀ apps/docs/components/ProjectConfigVariables ◀ apps/docs/features/seo ◀ apps/docs/features/ui/CodeBlock ◀ apps/docs/features/ui ◀ apps/docs/features/SearchV2 ◀ apps/docs/features/directives ◀ apps/docs/components ◀ apps/docs/features/getting-started ◀ apps/docs/features/IaNav ◀ apps/docs/components/Navigation/NavigationMenu ◀ apps/docs/components/AuthSmsProviderConfig ◀ apps/docs/features/DocsLayout ◀ apps/docs/layouts ◀ apps/docs/components/Navigation ◀ apps/docs/layouts/ref ◀ apps/docs/components/reference/enrichments/cli ◀ apps/docs/features ◀ apps/docs/app/api ◀ apps/docs/resources/utils ◀ apps/docs/features/docs ◀ apps/docs/scripts ◀ apps/docs/resources/globalSearch ◀ apps/docs/resources/guide ◀ apps/docs/resources/reference ◀ apps/docs/resources/troubleshooting ◀ apps/docs/data/content-listings"
    ],
    "status": "new"
   },
   {
    "rule": "module-cycle",
-   "key": "apps/studio/components/grid/components/formatter <-> apps/studio/components/grid/components/grid <-> apps/studio/components/grid/components/menu <-> apps/studio/components/grid/utils",
-   "title": "4 modules import each other; 9 imports go against the layers",
-   "at": "apps/studio/components/grid/components/menu/RowContextMenu.tsx",
+   "key": "apps/studio/components/grid <-> apps/studio/components/grid/components/common <-> apps/studio/components/grid/components/editor <-> apps/studio/components/grid/components/footer <-> apps/studio/components/grid/components/footer/operations <-> apps/studio/components/grid/components/footer/pagination <-> apps/studio/components/grid/components/formatter <-> apps/studio/components/grid/components/grid <-> apps/studio/components/grid/components/header <-> apps/studio/components/grid/components/header/filter <-> apps/studio/components/grid/components/menu <-> apps/studio/components/grid/context <-> apps/studio/components/grid/hooks <-> apps/studio/components/grid/utils <-> apps/studio/components/interfaces <-> apps/studio/components/interfaces/APIKeys <-> apps/studio/components/interfaces/Account/Preferences <-> apps/studio/components/interfaces/App <-> apps/studio/components/interfaces/App/CommandMenu <-> apps/studio/components/interfaces/App/FeaturePreview <-> apps/studio/components/interfaces/Auth/EmailTemplates <-> apps/studio/components/interfaces/Auth/Hooks <-> apps/studio/components/interfaces/Auth/Overview <-> apps/studio/components/interfaces/Auth/SmtpForm <-> apps/studio/components/interfaces/Auth/Users <-> apps/studio/components/interfaces/Billing <-> apps/studio/components/interfaces/Billing/Payment <-> apps/studio/components/interfaces/Billing/Payment/PaymentMethods <-> apps/studio/components/interfaces/BranchManagement <-> apps/studio/components/interfaces/ConfigDrift <-> apps/studio/components/interfaces/Connect <-> apps/studio/components/interfaces/ConnectButton <-> apps/studio/components/interfaces/ConnectSheet <-> apps/studio/components/interfaces/ConnectSheet/content/server/common <-> apps/studio/components/interfaces/Database <-> apps/studio/components/interfaces/Database/Extensions <-> apps/studio/components/interfaces/Database/Replication <-> apps/studio/components/interfaces/Database/Roles <-> apps/studio/components/interfaces/Database/Triggers/EventTriggersList <-> apps/studio/components/interfaces/Database/Triggers/TriggersList <-> apps/studio/components/interfaces/DiskManagement <-> apps/studio/components/interfaces/DiskManagement/ui <-> apps/studio/components/interfaces/EdgeFunctions <-> apps/studio/components/interfaces/ErrorHandling <-> apps/studio/components/interfaces/ExplainVisualizer <-> apps/studio/components/interfaces/Explorer <-> apps/studio/components/interfaces/Explorer/QueryCell <-> apps/studio/components/interfaces/Explorer/QueryEditor <-> apps/studio/components/interfaces/Home <-> apps/studio/components/interfaces/Home/ProjectList <-> apps/studio/components/interfaces/Integrations/Integration <-> apps/studio/components/interfaces/Integrations/Integration/IntegrationOverviewTabV2/InstallIntegrationSheet <-> apps/studio/components/interfaces/Integrations/Landing <-> apps/studio/components/interfaces/Integrations/Marketplace <-> apps/studio/components/interfaces/Integrations/Queues <-> apps/studio/components/interfaces/Integrations/Vercel <-> apps/studio/components/interfaces/Integrations/VercelGithub <-> apps/studio/components/interfaces/Integrations/Warehouse <-> apps/studio/components/interfaces/Integrations/Wrappers <-> apps/studio/components/interfaces/Integrations/templates/StripeSyncEngine <-> apps/studio/components/interfaces/Issues <-> apps/studio/components/interfaces/Linter <-> apps/studio/components/interfaces/LogDrains <-> apps/studio/components/interfaces/MCP/Secrets <-> apps/studio/components/interfaces/Observability <-> apps/studio/components/interfaces/Observability/Warehouse <-> apps/studio/components/interfaces/OnboardingSurvey <-> apps/studio/components/interfaces/Organization <-> apps/studio/components/interfaces/Organization/BillingSettings/BillingCustomerData <-> apps/studio/components/interfaces/Organization/BillingSettings/Subscription <-> apps/studio/components/interfaces/Organization/GeneralSettings <-> apps/studio/components/interfaces/Organization/IntegrationSettings <-> apps/studio/components/interfaces/Organization/OAuthApps <-> apps/studio/components/interfaces/Project <-> apps/studio/components/interfaces/ProjectAPIDocs <-> apps/studio/components/interfaces/ProjectCreation <-> apps/studio/components/interfaces/ProjectHome <-> apps/studio/components/interfaces/QueryInsights/QueryInsightsHealth <-> apps/studio/components/interfaces/QueryInsights/QueryInsightsTable <-> apps/studio/components/interfaces/QueryInsights/hooks <-> apps/studio/components/interfaces/QueryPerformance <-> apps/studio/components/interfaces/QueryPerformance/IndexAdvisor <-> apps/studio/components/interfaces/QueryPerformance/components <-> apps/studio/components/interfaces/QueryPerformance/hooks <-> apps/studio/components/interfaces/QuerySources <-> apps/studio/components/interfaces/Reports <-> apps/studio/components/interfaces/Reports/ReportBlock <-> apps/studio/components/interfaces/Reports/v2 <-> apps/studio/components/interfaces/RoleImpersonationSelector <-> apps/studio/components/interfaces/SQLEditor <-> apps/studio/components/interfaces/SQLEditor/UtilityPanel <-> apps/studio/components/interfaces/SQLEditor/UtilityPanel/QuerySourceMenu <-> apps/studio/components/interfaces/Settings/General/DeleteProjectPanel <-> apps/studio/components/interfaces/Settings/General/Infrastructure <-> apps/studio/components/interfaces/Settings/General/ServiceVersions <-> apps/studio/components/interfaces/Settings/Infrastructure <-> apps/studio/components/interfaces/Settings/Infrastructure/InfrastructureConfiguration <-> apps/studio/components/interfaces/Settings/Infrastructure/ReadReplicas <-> apps/studio/components/interfaces/Settings/Integrations <-> apps/studio/components/interfaces/Settings/Integrations/GithubIntegration <-> apps/studio/components/interfaces/Settings/Integrations/VercelIntegration <-> apps/studio/components/interfaces/Settings/Logs <-> apps/studio/components/interfaces/SignIn <-> apps/studio/components/interfaces/Storage <-> apps/studio/components/interfaces/Storage/AnalyticsBuckets/AnalyticsBucketDetails <-> apps/studio/components/interfaces/Storage/FilesBuckets <-> apps/studio/components/interfaces/Storage/FilesBuckets/BucketVersioningFields <-> apps/studio/components/interfaces/Storage/StorageExplorer <-> apps/studio/components/interfaces/Storage/StorageSettings <-> apps/studio/components/interfaces/Storage/VectorBuckets <-> apps/studio/components/interfaces/Support <-> apps/studio/components/interfaces/TableGridEditor <-> apps/studio/components/interfaces/TableGridEditor/SidePanelEditor <-> apps/studio/components/interfaces/TableGridEditor/SidePanelEditor/ColumnEditor <-> apps/studio/components/interfaces/TableGridEditor/SidePanelEditor/ForeignKeySelector <-> apps/studio/components/interfaces/TableGridEditor/SidePanelEditor/RowEditor <-> apps/studio/components/interfaces/TableGridEditor/SidePanelEditor/SpreadsheetImport <-> apps/studio/components/interfaces/TableGridEditor/SidePanelEditor/TableEditor/ForeignKeysManagement <-> apps/studio/components/interfaces/UnifiedLogs <-> apps/studio/components/interfaces/UnifiedLogs/Queries/ServiceFlowQueries <-> apps/studio/components/interfaces/UnifiedLogs/ServiceFlow <-> apps/studio/components/interfaces/UnifiedLogs/components <-> apps/studio/components/interfaces/UserJourneys <-> apps/studio/components/layouts <-> apps/studio/components/layouts/AccountLayout <-> apps/studio/components/layouts/AppLayout <-> apps/studio/components/layouts/AppLayout/EnableBranchingButton <-> apps/studio/components/layouts/ExplorerLayout <-> apps/studio/components/layouts/Navigation/FloatingMobileToolbar <-> apps/studio/components/layouts/Navigation/LayoutHeader <-> apps/studio/components/layouts/Navigation/NavigationBar <-> apps/studio/components/layouts/OrganizationLayout <-> apps/studio/components/layouts/ProjectLayout <-> apps/studio/components/layouts/ProjectLayout/LayoutHeader/MobileMenuContent <-> apps/studio/components/layouts/ProjectLayout/LayoutSidebar <-> apps/studio/components/layouts/ProjectLayout/PausedState <-> apps/studio/components/layouts/ProjectNeedsSecuring <-> apps/studio/components/layouts/SQLEditorLayout <-> apps/studio/components/layouts/TableEditorLayout <-> apps/studio/components/layouts/Tabs <-> apps/studio/components/layouts/editors <-> apps/studio/components/ui <-> apps/studio/components/ui/AIAssistantPanel <-> apps/studio/components/ui/AIEditor <-> apps/studio/components/ui/AdvisorPanel <-> apps/studio/components/ui/BannerStack/Banners <-> apps/studio/components/ui/Charts <-> apps/studio/components/ui/CodeEditor <-> apps/studio/components/ui/DataGridResults <-> apps/studio/components/ui/DataTable <-> apps/studio/components/ui/DataTable/DataTableFilters <-> apps/studio/components/ui/DatePicker <-> apps/studio/components/ui/EdgeFunctionBlock <-> apps/studio/components/ui/ErrorBoundary <-> apps/studio/components/ui/ErrorCodeTooltip <-> apps/studio/components/ui/HelpPanel <-> apps/studio/components/ui/HighAvailability <-> apps/studio/components/ui/Logs <-> apps/studio/components/ui/ProductMenu <-> apps/studio/components/ui/QueryBlock <-> apps/studio/components/ui/ResourceExhaustionWarningBanner <-> apps/studio/data <-> apps/studio/data/auth <-> apps/studio/data/banned-ips <-> apps/studio/data/branches <-> apps/studio/data/config <-> apps/studio/data/content <-> apps/studio/data/content/notebooks <-> apps/studio/data/custom-domains <-> apps/studio/data/database <-> apps/studio/data/database-columns <-> apps/studio/data/database-event-triggers <-> apps/studio/data/database-extensions <-> apps/studio/data/database-functions <-> apps/studio/data/database-indexes <-> apps/studio/data/database-integrations/stripe <-> apps/studio/data/database-policies <-> apps/studio/data/database-publications <-> apps/studio/data/database-queues <-> apps/studio/data/database-roles <-> apps/studio/data/database-triggers <-> apps/studio/data/edge-functions <-> apps/studio/data/entitlements <-> apps/studio/data/entity-types <-> apps/studio/data/enumerated-types <-> apps/studio/data/fdw <-> apps/studio/data/feedback <-> apps/studio/data/foreign-tables <-> apps/studio/data/integrations <-> apps/studio/data/issues <-> apps/studio/data/lint <-> apps/studio/data/logs <-> apps/studio/data/materialized-views <-> apps/studio/data/misc <-> apps/studio/data/organization-members <-> apps/studio/data/organizations <-> apps/studio/data/platform <-> apps/studio/data/prefetchers <-> apps/studio/data/privileges <-> apps/studio/data/profile <-> apps/studio/data/projects <-> apps/studio/data/query-sources <-> apps/studio/data/read-replicas <-> apps/studio/data/recovery-codes <-> apps/studio/data/replication <-> apps/studio/data/reports <-> apps/studio/data/sql <-> apps/studio/data/storage <-> apps/studio/data/storage/versioning <-> apps/studio/data/subscriptions <-> apps/studio/data/table-editor <-> apps/studio/data/table-rows <-> apps/studio/data/tables <-> apps/studio/data/usage <-> apps/studio/data/vault <-> apps/studio/data/views <-> apps/studio/data/warehouse <-> apps/studio/hooks <-> apps/studio/hooks/analytics <-> apps/studio/hooks/branches <-> apps/studio/hooks/forms <-> apps/studio/hooks/misc <-> apps/studio/hooks/ui <-> apps/studio/lib <-> apps/studio/lib/ai <-> apps/studio/lib/ai/tools <-> apps/studio/lib/api <-> apps/studio/lib/api/self-hosted <-> apps/studio/lib/errors <-> apps/studio/lib/telemetry <-> apps/studio/state <-> apps/studio/state/notebooks <-> apps/studio/state/shortcuts <-> apps/studio/state/sql-editor",
+   "title": "234 modules import each other; 343 imports go against the layers",
+   "at": "apps/studio/components/grid/components/header/Header.tsx",
    "notes": [
-    "upward import: apps/studio/components/grid/components/menu/RowContextMenu.tsx -> apps/studio/components/grid/utils/common.ts",
-    "upward import: apps/studio/components/grid/components/grid/ColumnOverlayItem.tsx -> apps/studio/components/grid/utils/gridColumns.tsx",
-    "upward import: apps/studio/components/grid/components/grid/Grid.utils.tsx -> apps/studio/components/grid/utils/queueOperationUtils.ts",
-    "upward import: apps/studio/components/grid/components/formatter/BinaryFormatter.tsx -> apps/studio/components/grid/utils/sensitive-data.ts",
-    "upward import: apps/studio/components/grid/components/formatter/BooleanFormatter.tsx -> apps/studio/components/grid/utils/sensitive-data.ts",
-    "upward import: apps/studio/components/grid/components/formatter/DefaultFormatter.tsx -> apps/studio/components/grid/utils/sensitive-data.ts",
-    "upward import: apps/studio/components/grid/components/formatter/CellContextMenuWrapper.tsx -> apps/studio/components/grid/utils/common.ts",
-    "upward import: apps/studio/components/grid/components/formatter/JsonFormatter.tsx -> apps/studio/components/grid/utils/sensitive-data.ts",
-    "upward import: apps/studio/components/grid/components/formatter/ForeignKeyFormatter.tsx -> apps/studio/components/grid/utils/sensitive-data.ts"
+    "upward import: apps/studio/components/grid/components/header/Header.tsx -> apps/studio/components/layouts/TableEditorLayout/ExportAllRows.tsx",
+    "upward import: apps/studio/components/grid/components/menu/RowContextMenu.tsx -> apps/studio/components/grid/components/header/filter/FilterPopoverNew.utils.ts",
+    "upward import: apps/studio/components/grid/context/TableIndexAdvisorContext.tsx -> apps/studio/components/interfaces/QueryPerformance/hooks/useIsIndexAdvisorStatus.ts",
+    "upward import: apps/studio/components/grid/hooks/useTableRowOperations.ts -> apps/studio/components/grid/utils/queueOperationUtils.ts",
+    "upward import: apps/studio/components/interfaces/Sidebar.tsx -> apps/studio/components/layouts/Navigation/NavigationBar/NavigationBar.utils.tsx",
+    "upward import: apps/studio/components/interfaces/Sidebar.tsx -> apps/studio/components/layouts/OrganizationLayout/OrganizationLayout.utils.ts",
+    "upward import: apps/studio/components/interfaces/Account/Preferences/AddPasswordRow.tsx -> apps/studio/components/interfaces/SignIn/PasswordConditionsHelper.tsx",
+    "upward import: apps/studio/components/interfaces/App/RouteValidationWrapper.tsx -> apps/studio/components/interfaces/MCP/Secrets/McpSecrets.constants.ts",
+    "upward import: apps/studio/components/interfaces/App/CommandMenu/CommandMenu.tsx -> apps/studio/components/interfaces/BranchManagement/Branch.Commands.tsx",
+    "upward import: apps/studio/components/interfaces/App/CommandMenu/CommandMenu.tsx -> apps/studio/components/interfaces/ConnectButton/Connect.Commands.tsx",
+    "upward import: apps/studio/components/interfaces/App/CommandMenu/CommandMenu.tsx -> apps/studio/components/layouts/SQLEditorLayout/SqlEditor.Commands.tsx",
+    "upward import: apps/studio/components/interfaces/App/CommandMenu/CommandMenu.tsx -> apps/studio/components/layouts/TableEditorLayout/TableEditor.Commands.tsx"
    ],
    "body": [
-    "layers, lowest first: apps/studio/components/grid/components/menu ◀ apps/studio/components/grid/components/formatter ◀ apps/studio/components/grid/components/grid ◀ apps/studio/components/grid/utils"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "module-cycle",
-   "key": "apps/studio/components/interfaces/Auth/EmailTemplates <-> apps/studio/components/interfaces/Auth/SmtpForm",
-   "title": "2 modules import each other; 1 import goes against the layers",
-   "at": "apps/studio/components/interfaces/Auth/EmailTemplates/EmailTemplates.utils.ts",
-   "notes": [
-    "upward import: apps/studio/components/interfaces/Auth/EmailTemplates/EmailTemplates.utils.ts -> apps/studio/components/interfaces/Auth/SmtpForm/SmtpForm.utils.ts"
-   ],
-   "body": [
-    "layers, lowest first: apps/studio/components/interfaces/Auth/EmailTemplates ◀ apps/studio/components/interfaces/Auth/SmtpForm"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "module-cycle",
-   "key": "apps/studio/components/interfaces/ConnectSheet <-> apps/studio/components/interfaces/Integrations/Warehouse",
-   "title": "2 modules import each other; 2 imports go against the layers",
-   "at": "apps/studio/components/interfaces/ConnectSheet/WarehouseTab.tsx",
-   "notes": [
-    "upward import: apps/studio/components/interfaces/ConnectSheet/WarehouseTab.tsx -> apps/studio/components/interfaces/Integrations/Warehouse/Warehouse.utils.ts",
-    "upward import: apps/studio/components/interfaces/ConnectSheet/WarehouseTab.tsx -> apps/studio/components/interfaces/Integrations/Warehouse/WarehouseConnectSection.tsx"
-   ],
-   "body": [
-    "layers, lowest first: apps/studio/components/interfaces/ConnectSheet ◀ apps/studio/components/interfaces/Integrations/Warehouse"
+    "layers, lowest first: apps/studio/hooks/misc ◀ apps/studio/components/ui/HighAvailability ◀ apps/studio/lib/telemetry ◀ apps/studio/components/interfaces/Home ◀ apps/studio/components/ui ◀ apps/studio/components/interfaces/ConnectSheet/content/server/common ◀ apps/studio/components/interfaces/Storage/FilesBuckets/BucketVersioningFields ◀ apps/studio/lib ◀ apps/studio/components/interfaces/Settings/Infrastructure ◀ apps/studio/data/lint ◀ apps/studio/data/recovery-codes ◀ apps/studio/data/usage ◀ apps/studio/state ◀ apps/studio/components/interfaces/TableGridEditor/SidePanelEditor/SpreadsheetImport ◀ apps/studio/components/layouts/AppLayout/EnableBranchingButton ◀ apps/studio/components/ui/Charts ◀ apps/studio/data/integrations ◀ apps/studio/hooks/ui ◀ apps/studio/data/sql ◀ apps/studio/data/database-event-triggers ◀ apps/studio/data/database-indexes ◀ apps/studio/data/database-policies ◀ apps/studio/data/database-publications ◀ apps/studio/data/database-roles ◀ apps/studio/data/database-triggers ◀ apps/studio/data/entity-types ◀ apps/studio/data/enumerated-types ◀ apps/studio/data/foreign-tables ◀ apps/studio/data/vault ◀ apps/studio/data/fdw ◀ apps/studio/state/shortcuts ◀ apps/studio/components/interfaces/APIKeys ◀ apps/studio/components/ui/ProductMenu ◀ apps/studio/data/projects ◀ apps/studio/components/interfaces/Billing ◀ apps/studio/components/interfaces/LogDrains ◀ apps/studio/data/banned-ips ◀ apps/studio/data/organizations ◀ apps/studio/components/interfaces/Billing/Payment ◀ apps/studio/components/interfaces/OnboardingSurvey ◀ apps/studio/components/interfaces/Organization/BillingSettings/BillingCustomerData ◀ apps/studio/data/entitlements ◀ apps/studio/data/profile ◀ apps/studio/hooks/forms ◀ apps/studio/components/interfaces/Organization/GeneralSettings ◀ apps/studio/data/database ◀ apps/studio/components/interfaces/Database/Roles ◀ apps/studio/data/branches ◀ apps/studio/data/database-functions ◀ apps/studio/data/database-integrations/stripe ◀ apps/studio/data/logs ◀ apps/studio/components/interfaces/UnifiedLogs/Queries/ServiceFlowQueries ◀ apps/studio/data/content ◀ apps/studio/data/config ◀ apps/studio/components/interfaces/App/FeaturePreview ◀ apps/studio/data/database-extensions ◀ apps/studio/components/interfaces/Database/Extensions ◀ apps/studio/data/subscriptions ◀ apps/studio/data/custom-domains ◀ apps/studio/data/read-replicas ◀ apps/studio/components/interfaces/DiskManagement/ui ◀ apps/studio/state/sql-editor ◀ apps/studio/data/auth ◀ apps/studio/data/table-editor ◀ apps/studio/components/grid/components/footer ◀ apps/studio/data/materialized-views ◀ apps/studio/data/views ◀ apps/studio/data/storage ◀ apps/studio/components/interfaces/Storage/StorageSettings ◀ apps/studio/data/content/notebooks ◀ apps/studio/data/query-sources ◀ apps/studio/state/notebooks ◀ apps/studio/lib/ai ◀ apps/studio/components/layouts/ProjectLayout/LayoutSidebar ◀ apps/studio/components/interfaces/EdgeFunctions ◀ apps/studio/components/interfaces/ExplainVisualizer ◀ apps/studio/data/edge-functions ◀ apps/studio/hooks/branches ◀ apps/studio/components/interfaces/Settings/Logs ◀ apps/studio/components/interfaces/QuerySources ◀ apps/studio/components/ui/DatePicker ◀ apps/studio/components/ui/Logs ◀ apps/studio/data/tables ◀ apps/studio/data/database-columns ◀ apps/studio/data/table-rows ◀ apps/studio/components/grid ◀ apps/studio/data/prefetchers ◀ apps/studio/data ◀ apps/studio/components/interfaces/UserJourneys ◀ apps/studio/lib/errors ◀ apps/studio/components/interfaces/ErrorHandling ◀ apps/studio/data/platform ◀ apps/studio/data/replication ◀ apps/studio/data/warehouse ◀ apps/studio/lib/api ◀ apps/studio/lib/api/self-hosted ◀ apps/studio/components/interfaces/Support ◀ apps/studio/components/interfaces/Billing/Payment/PaymentMethods ◀ apps/studio/components/ui/ErrorBoundary ◀ apps/studio/components/ui/HelpPanel ◀ apps/studio/data/feedback ◀ apps/studio/components/grid/hooks ◀ apps/studio/components/grid/components/common ◀ apps/studio/components/grid/components/footer/pagination ◀ apps/studio/components/ui/DataTable ◀ apps/studio/components/interfaces/UnifiedLogs/ServiceFlow ◀ apps/studio/hooks ◀ apps/studio/components/interfaces/Database ◀ apps/studio/data/privileges ◀ apps/studio/components/layouts/ProjectNeedsSecuring ◀ apps/studio/components/interfaces/Integrations/Landing ◀ apps/studio/components/interfaces/Integrations/Integration/IntegrationOverviewTabV2/InstallIntegrationSheet ◀ apps/studio/data/storage/versioning ◀ apps/studio/components/interfaces/Account/Preferences ◀ apps/studio/components/grid/components/footer/operations ◀ apps/studio/components/ui/CodeEditor ◀ apps/studio/components/ui/AIEditor ◀ apps/studio/components/interfaces/SQLEditor ◀ apps/studio/components/interfaces/Reports ◀ apps/studio/components/interfaces/Observability/Warehouse ◀ apps/studio/components/ui/ResourceExhaustionWarningBanner ◀ apps/studio/components/layouts/AppLayout ◀ apps/studio/components/interfaces ◀ apps/studio/components/ui/DataGridResults ◀ apps/studio/hooks/analytics ◀ apps/studio/components/interfaces/App/CommandMenu ◀ apps/studio/components/interfaces/ConnectButton ◀ apps/studio/components/interfaces/ProjectAPIDocs ◀ apps/studio/components/layouts/SQLEditorLayout ◀ apps/studio/lib/ai/tools ◀ apps/studio/components/interfaces/Integrations/Integration ◀ apps/studio/components/interfaces/TableGridEditor/SidePanelEditor/RowEditor ◀ apps/studio/components/grid/components/editor ◀ apps/studio/components/grid/utils ◀ apps/studio/components/grid/components/formatter ◀ apps/studio/components/interfaces/TableGridEditor/SidePanelEditor ◀ apps/studio/components/interfaces/UnifiedLogs ◀ apps/studio/components/interfaces/QueryPerformance ◀ apps/studio/components/ui/QueryBlock ◀ apps/studio/components/interfaces/Reports/ReportBlock ◀ apps/studio/components/ui/EdgeFunctionBlock ◀ apps/studio/components/grid/context ◀ apps/studio/components/interfaces/ConnectSheet ◀ apps/studio/components/interfaces/Integrations/Warehouse ◀ apps/studio/components/interfaces/Integrations/VercelGithub ◀ apps/studio/components/interfaces/Settings/Integrations/GithubIntegration ◀ apps/studio/components/interfaces/Settings/Integrations/VercelIntegration ◀ apps/studio/components/interfaces/Linter ◀ apps/studio/components/ui/AdvisorPanel ◀ apps/studio/data/issues ◀ apps/studio/components/layouts/Navigation/NavigationBar ◀ apps/studio/components/layouts/AccountLayout ◀ apps/studio/components/layouts/Navigation/FloatingMobileToolbar ◀ apps/studio/components/interfaces/Organization ◀ apps/studio/components/interfaces/Connect ◀ apps/studio/components/interfaces/Settings/Infrastructure/ReadReplicas ◀ apps/studio/components/interfaces/Settings/Infrastructure/InfrastructureConfiguration ◀ apps/studio/components/ui/BannerStack/Banners ◀ apps/studio/components/interfaces/App ◀ apps/studio/components/layouts ◀ apps/studio/components/interfaces/DiskManagement ◀ apps/studio/components/interfaces/Integrations/Vercel ◀ apps/studio/components/interfaces/Organization/IntegrationSettings ◀ apps/studio/components/interfaces/Settings/Integrations ◀ apps/studio/components/interfaces/BranchManagement ◀ apps/studio/data/reports ◀ apps/studio/components/interfaces/Reports/v2 ◀ apps/studio/components/interfaces/Database/Triggers/TriggersList ◀ apps/studio/components/interfaces/Database/Triggers/EventTriggersList ◀ apps/studio/components/interfaces/ProjectCreation ◀ apps/studio/components/interfaces/Settings/General/Infrastructure ◀ apps/studio/components/interfaces/Settings/General/ServiceVersions ◀ apps/studio/data/misc ◀ apps/studio/components/interfaces/Auth/EmailTemplates ◀ apps/studio/components/interfaces/Auth/SmtpForm ◀ apps/studio/components/interfaces/Organization/BillingSettings/Subscription ◀ apps/studio/components/interfaces/Project ◀ apps/studio/components/layouts/ProjectLayout/PausedState ◀ apps/studio/components/interfaces/Auth/Users ◀ apps/studio/components/interfaces/RoleImpersonationSelector ◀ apps/studio/components/interfaces/SQLEditor/UtilityPanel ◀ apps/studio/components/interfaces/SQLEditor/UtilityPanel/QuerySourceMenu ◀ apps/studio/components/interfaces/Explorer/QueryEditor ◀ apps/studio/components/interfaces/Explorer/QueryCell ◀ apps/studio/components/interfaces/Explorer ◀ apps/studio/components/interfaces/Issues ◀ apps/studio/components/interfaces/TableGridEditor ◀ apps/studio/components/interfaces/QueryPerformance/hooks ◀ apps/studio/components/interfaces/QueryPerformance/IndexAdvisor ◀ apps/studio/components/interfaces/QueryPerformance/components ◀ apps/studio/components/interfaces/TableGridEditor/SidePanelEditor/ForeignKeySelector ◀ apps/studio/components/interfaces/TableGridEditor/SidePanelEditor/TableEditor/ForeignKeysManagement ◀ apps/studio/components/interfaces/TableGridEditor/SidePanelEditor/ColumnEditor ◀ apps/studio/components/layouts/editors ◀ apps/studio/components/layouts/Tabs ◀ apps/studio/components/grid/components/header ◀ apps/studio/components/grid/components/menu ◀ apps/studio/components/grid/components/grid ◀ apps/studio/components/grid/components/header/filter ◀ apps/studio/components/interfaces/ProjectHome ◀ apps/studio/components/interfaces/Observability ◀ apps/studio/components/interfaces/QueryInsights/QueryInsightsTable ◀ apps/studio/components/interfaces/Settings/General/DeleteProjectPanel ◀ apps/studio/components/layouts/ProjectLayout ◀ apps/studio/components/interfaces/Storage/FilesBuckets ◀ apps/studio/components/interfaces/Storage/StorageExplorer ◀ apps/studio/components/interfaces/Integrations/Queues ◀ apps/studio/data/database-queues ◀ apps/studio/components/interfaces/QueryInsights/QueryInsightsHealth ◀ apps/studio/components/interfaces/QueryInsights/hooks ◀ apps/studio/components/interfaces/UnifiedLogs/components ◀ apps/studio/components/ui/DataTable/DataTableFilters ◀ apps/studio/components/layouts/OrganizationLayout ◀ apps/studio/components/layouts/ProjectLayout/LayoutHeader/MobileMenuContent ◀ apps/studio/components/layouts/ExplorerLayout ◀ apps/studio/components/layouts/TableEditorLayout ◀ apps/studio/components/ui/AIAssistantPanel ◀ apps/studio/components/interfaces/Integrations/Wrappers ◀ apps/studio/components/interfaces/Storage ◀ apps/studio/components/interfaces/Integrations/Marketplace ◀ apps/studio/components/interfaces/MCP/Secrets ◀ apps/studio/components/layouts/Navigation/LayoutHeader ◀ apps/studio/components/interfaces/Home/ProjectList ◀ apps/studio/components/interfaces/Organization/OAuthApps ◀ apps/studio/components/interfaces/Auth/Hooks ◀ apps/studio/components/interfaces/SignIn ◀ apps/studio/components/interfaces/Integrations/templates/StripeSyncEngine ◀ apps/studio/components/interfaces/Storage/VectorBuckets ◀ apps/studio/components/interfaces/Storage/AnalyticsBuckets/AnalyticsBucketDetails ◀ apps/studio/components/ui/ErrorCodeTooltip ◀ apps/studio/components/interfaces/Auth/Overview ◀ apps/studio/data/organization-members ◀ apps/studio/components/interfaces/Database/Replication ◀ apps/studio/components/interfaces/ConfigDrift"
    ],
    "status": "new"
   },
@@ -802,88 +782,42 @@
   },
   {
    "rule": "module-cycle",
-   "key": "apps/studio/components/interfaces/Integrations/Landing <-> apps/studio/components/interfaces/Integrations/Queues <-> apps/studio/components/interfaces/Integrations/Wrappers",
-   "title": "3 modules import each other; 3 imports go against the layers",
-   "at": "apps/studio/components/interfaces/Integrations/Landing/Integrations.constants.tsx",
-   "notes": [
-    "upward import: apps/studio/components/interfaces/Integrations/Landing/Integrations.constants.tsx -> apps/studio/components/interfaces/Integrations/Queues/UpgradeDatabaseAlert.tsx",
-    "upward import: apps/studio/components/interfaces/Integrations/Landing/Integrations.constants.tsx -> apps/studio/components/interfaces/Integrations/Wrappers/Wrappers.constants.ts",
-    "upward import: apps/studio/components/interfaces/Integrations/Landing/Landing.utils.ts -> apps/studio/components/interfaces/Integrations/Wrappers/Wrappers.utils.ts"
-   ],
-   "body": [
-    "layers, lowest first: apps/studio/components/interfaces/Integrations/Landing ◀ apps/studio/components/interfaces/Integrations/Queues ◀ apps/studio/components/interfaces/Integrations/Wrappers"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "module-cycle",
-   "key": "apps/studio/components/interfaces/QueryInsights/QueryInsightsHealth <-> apps/studio/components/interfaces/QueryInsights/QueryInsightsTable <-> apps/studio/components/interfaces/QueryInsights/hooks",
-   "title": "3 modules import each other; 5 imports go against the layers",
-   "at": "apps/studio/components/interfaces/QueryInsights/QueryInsightsTable/QueryInsightsTable.tsx",
-   "notes": [
-    "upward import: apps/studio/components/interfaces/QueryInsights/QueryInsightsTable/QueryInsightsTable.tsx -> apps/studio/components/interfaces/QueryInsights/hooks/useQueryInsightsIssues.ts",
-    "upward import: apps/studio/components/interfaces/QueryInsights/QueryInsightsTable/QueryInsightsTable.tsx -> apps/studio/components/interfaces/QueryInsights/hooks/useQueryInsightsTableColumns.tsx",
-    "upward import: apps/studio/components/interfaces/QueryInsights/QueryInsightsHealth/QueryInsightsHealth.tsx -> apps/studio/components/interfaces/QueryInsights/hooks/useQueryInsightsIssues.ts",
-    "upward import: apps/studio/components/interfaces/QueryInsights/QueryInsightsHealth/QueryInsightsHealth.tsx -> apps/studio/components/interfaces/QueryInsights/hooks/useQueryInsightsMetrics.ts",
-    "upward import: apps/studio/components/interfaces/QueryInsights/QueryInsightsHealth/QueryInsightsHealth.tsx -> apps/studio/components/interfaces/QueryInsights/hooks/useQueryInsightsScore.ts"
-   ],
-   "body": [
-    "layers, lowest first: apps/studio/components/interfaces/QueryInsights/QueryInsightsTable ◀ apps/studio/components/interfaces/QueryInsights/QueryInsightsHealth ◀ apps/studio/components/interfaces/QueryInsights/hooks"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "module-cycle",
-   "key": "apps/studio/components/interfaces/Storage/FilesBuckets <-> apps/studio/components/interfaces/Storage/StorageExplorer",
+   "key": "apps/studio/components/interfaces/Integrations/DataApi <-> apps/studio/components/interfaces/Settings/API",
    "title": "2 modules import each other; 1 import goes against the layers",
-   "at": "apps/studio/components/interfaces/Storage/FilesBuckets/index.tsx",
+   "at": "apps/studio/components/interfaces/Settings/API/DataApiProjectUrlCard.tsx",
    "notes": [
-    "upward import: apps/studio/components/interfaces/Storage/FilesBuckets/index.tsx -> apps/studio/components/interfaces/Storage/StorageExplorer/useStoragePreference.ts"
+    "upward import: apps/studio/components/interfaces/Settings/API/DataApiProjectUrlCard.tsx -> apps/studio/components/interfaces/Integrations/DataApi/DataApi.utils.ts"
    ],
    "body": [
-    "layers, lowest first: apps/studio/components/interfaces/Storage/FilesBuckets ◀ apps/studio/components/interfaces/Storage/StorageExplorer"
+    "layers, lowest first: apps/studio/components/interfaces/Settings/API ◀ apps/studio/components/interfaces/Integrations/DataApi"
    ],
    "status": "new"
   },
   {
    "rule": "module-cycle",
-   "key": "apps/studio/components/interfaces/TableGridEditor/SidePanelEditor/ColumnEditor <-> apps/studio/components/interfaces/TableGridEditor/SidePanelEditor/ForeignKeySelector <-> apps/studio/components/interfaces/TableGridEditor/SidePanelEditor/TableEditor/ForeignKeysManagement",
-   "title": "3 modules import each other; 2 imports go against the layers",
-   "at": "apps/studio/components/interfaces/TableGridEditor/SidePanelEditor/ForeignKeySelector/ForeignKeySelector.utils.tsx",
+   "key": "apps/studio/components/interfaces/Organization/BillingSettings/BillingBreakdown <-> apps/studio/components/interfaces/Organization/Usage",
+   "title": "2 modules import each other; 2 imports go against the layers",
+   "at": "apps/studio/components/interfaces/Organization/BillingSettings/BillingBreakdown/BillingMetric.tsx",
    "notes": [
-    "upward import: apps/studio/components/interfaces/TableGridEditor/SidePanelEditor/ForeignKeySelector/ForeignKeySelector.utils.tsx -> apps/studio/components/interfaces/TableGridEditor/SidePanelEditor/ColumnEditor/ColumnEditor.utils.ts",
-    "upward import: apps/studio/components/interfaces/TableGridEditor/SidePanelEditor/ForeignKeySelector/ForeignKeySelector.tsx -> apps/studio/components/interfaces/TableGridEditor/SidePanelEditor/ColumnEditor/ColumnEditor.utils.ts"
+    "upward import: apps/studio/components/interfaces/Organization/BillingSettings/BillingBreakdown/BillingMetric.tsx -> apps/studio/components/interfaces/Organization/Usage/UsageProjectName.tsx",
+    "upward import: apps/studio/components/interfaces/Organization/BillingSettings/BillingBreakdown/ComputeMetric.tsx -> apps/studio/components/interfaces/Organization/Usage/UsageProjectName.tsx"
    ],
    "body": [
-    "layers, lowest first: apps/studio/components/interfaces/TableGridEditor/SidePanelEditor/ForeignKeySelector ◀ apps/studio/components/interfaces/TableGridEditor/SidePanelEditor/TableEditor/ForeignKeysManagement ◀ apps/studio/components/interfaces/TableGridEditor/SidePanelEditor/ColumnEditor"
+    "layers, lowest first: apps/studio/components/interfaces/Organization/BillingSettings/BillingBreakdown ◀ apps/studio/components/interfaces/Organization/Usage"
    ],
    "status": "new"
   },
   {
    "rule": "module-cycle",
-   "key": "apps/studio/components/layouts/ProjectLayout <-> apps/studio/components/layouts/Tabs <-> apps/studio/components/layouts/editors",
-   "title": "3 modules import each other; 3 imports go against the layers",
-   "at": "apps/studio/components/layouts/editors/EditorBaseLayout.tsx",
+   "key": "apps/studio/components/interfaces/Platform/Webhooks <-> apps/studio/data/platform-webhooks",
+   "title": "2 modules import each other; 2 imports go against the layers",
+   "at": "apps/studio/data/platform-webhooks/platform-webhooks-mappers.ts",
    "notes": [
-    "upward import: apps/studio/components/layouts/editors/EditorBaseLayout.tsx -> apps/studio/components/layouts/ProjectLayout/index.tsx",
-    "upward import: apps/studio/components/layouts/editors/EditorBaseLayout.tsx -> apps/studio/components/layouts/Tabs/CollapseButton.tsx",
-    "upward import: apps/studio/components/layouts/editors/EditorBaseLayout.tsx -> apps/studio/components/layouts/Tabs/Tabs.tsx"
+    "upward import: apps/studio/data/platform-webhooks/platform-webhooks-mappers.ts -> apps/studio/components/interfaces/Platform/Webhooks/PlatformWebhooks.constants.ts",
+    "upward import: apps/studio/data/platform-webhooks/platform-webhook-deliveries-query.ts -> apps/studio/components/interfaces/Platform/Webhooks/PlatformWebhooksPage.utils.ts"
    ],
    "body": [
-    "layers, lowest first: apps/studio/components/layouts/editors ◀ apps/studio/components/layouts/ProjectLayout ◀ apps/studio/components/layouts/Tabs"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "module-cycle",
-   "key": "apps/studio/hooks/misc <-> apps/studio/hooks/ui",
-   "title": "2 modules import each other; 1 import goes against the layers",
-   "at": "apps/studio/hooks/misc/useDataApiRevokeOnCreateDefault.ts",
-   "notes": [
-    "upward import: apps/studio/hooks/misc/useDataApiRevokeOnCreateDefault.ts -> apps/studio/hooks/ui/useFlag.ts"
-   ],
-   "body": [
-    "layers, lowest first: apps/studio/hooks/misc ◀ apps/studio/hooks/ui"
+    "layers, lowest first: apps/studio/data/platform-webhooks ◀ apps/studio/components/interfaces/Platform/Webhooks"
    ],
    "status": "new"
   },
@@ -902,6 +836,67 @@
   },
   {
    "rule": "module-cycle",
+   "key": "apps/www/app/blog <-> apps/www/components/Blog <-> apps/www/lib/mdx",
+   "title": "3 modules import each other; 3 imports go against the layers",
+   "at": "apps/www/components/Blog/BlogViewToggle.tsx",
+   "notes": [
+    "upward import: apps/www/components/Blog/BlogViewToggle.tsx -> apps/www/app/blog/blog-view.ts",
+    "upward import: apps/www/components/Blog/BlogPostRenderer.tsx -> apps/www/lib/mdx/compileBlogMdx.ts",
+    "upward import: apps/www/components/Blog/BlogPostRenderer.tsx -> apps/www/lib/mdx/mdxComponents.tsx"
+   ],
+   "body": [
+    "layers, lowest first: apps/www/components/Blog ◀ apps/www/app/blog ◀ apps/www/lib/mdx"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/www/app/contribute <-> apps/www/components/Contribute",
+   "title": "2 modules import each other; 2 imports go against the layers",
+   "at": "apps/www/app/contribute/page.tsx",
+   "notes": [
+    "upward import: apps/www/app/contribute/page.tsx -> apps/www/components/Contribute/Hero.tsx",
+    "upward import: apps/www/app/contribute/page.tsx -> apps/www/components/Contribute/UnansweredThreads.tsx"
+   ],
+   "body": [
+    "layers, lowest first: apps/www/app/contribute ◀ apps/www/components/Contribute"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/www/app/events <-> apps/www/components/Events/new",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/www/app/events/page.tsx",
+   "notes": [
+    "upward import: apps/www/app/events/page.tsx -> apps/www/components/Events/new/EventClientRenderer.tsx"
+   ],
+   "body": [
+    "layers, lowest first: apps/www/app/events ◀ apps/www/components/Events/new"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/www/components <-> apps/www/components/Footer <-> apps/www/components/Forms <-> apps/www/components/Layouts <-> apps/www/components/Nav <-> apps/www/components/Supasquad <-> apps/www/data",
+   "title": "7 modules import each other; 7 imports go against the layers",
+   "at": "apps/www/components/Forms/ApplyToSupaSquadForm.tsx",
+   "notes": [
+    "upward import: apps/www/components/Forms/ApplyToSupaSquadForm.tsx -> apps/www/components/Supasquad/CountrySelector.tsx",
+    "upward import: apps/www/components/Layouts/Default.tsx -> apps/www/components/Footer/index.tsx",
+    "upward import: apps/www/data/features.tsx -> apps/www/components/svg-icons.tsx",
+    "upward import: apps/www/data/enterprise.tsx -> apps/www/components/Forms/RequestADemoForm.tsx",
+    "upward import: apps/www/data/nav.tsx -> apps/www/components/Nav/DevelopersDropdown.tsx",
+    "upward import: apps/www/data/nav.tsx -> apps/www/components/Nav/ProductDropdown.tsx",
+    "upward import: apps/www/data/nav.tsx -> apps/www/components/Nav/SolutionsDropdown.tsx"
+   ],
+   "body": [
+    "layers, lowest first: apps/www/data ◀ apps/www/components ◀ apps/www/components/Nav ◀ apps/www/components/Layouts ◀ apps/www/components/Footer ◀ apps/www/components/Forms ◀ apps/www/components/Supasquad"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
    "key": "apps/www/components/LaunchWeek/15/Ticketing <-> apps/www/components/LaunchWeek/15/hooks",
    "title": "2 modules import each other; 1 import goes against the layers",
    "at": "apps/www/components/LaunchWeek/15/hooks/use-registration.ts",
@@ -910,6 +905,19 @@
    ],
    "body": [
     "layers, lowest first: apps/www/components/LaunchWeek/15/hooks ◀ apps/www/components/LaunchWeek/15/Ticketing"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "module-cycle",
+   "key": "apps/www/hooks <-> apps/www/lib",
+   "title": "2 modules import each other; 1 import goes against the layers",
+   "at": "apps/www/lib/theme.utils.ts",
+   "notes": [
+    "upward import: apps/www/lib/theme.utils.ts -> apps/www/hooks/useDarkLaunchWeeks.tsx"
+   ],
+   "body": [
+    "layers, lowest first: apps/www/lib ◀ apps/www/hooks"
    ],
    "status": "new"
   },
@@ -931,6 +939,51 @@
   },
   {
    "rule": "prop-drilling",
+   "key": "apps/docs/components/Navigation/NavigationMenu/NavigationMenuRefList.tsx#NavigationMenuRefList.basePath",
+   "title": "`basePath` passes through 3 components that never use it",
+   "at": "apps/docs/components/Navigation/NavigationMenu/NavigationMenuRefList.tsx:40",
+   "notes": [
+    "apps/docs/components/Navigation/NavigationMenu/NavigationMenuRefList.tsx:40: NavigationMenuRefList only hands `basePath` down",
+    "apps/docs/components/Navigation/NavigationMenu/NavigationMenuRefListItems.tsx:210: NavigationMenuRefListItems only hands `basePath` down",
+    "apps/docs/components/Navigation/NavigationMenu/NavigationMenuRefListItems.tsx:116: RenderLink only hands `basePath` down"
+   ],
+   "body": [
+    "NavigationMenuRefList ━▶ NavigationMenuRefListItems ━▶ RenderLink ━▶ FunctionLink"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/docs/layouts/guides/index.tsx#Layout.additionalNavItems",
+   "title": "`additionalNavItems` passes through 3 components that never use it",
+   "at": "apps/docs/layouts/guides/index.tsx:19",
+   "notes": [
+    "apps/docs/layouts/guides/index.tsx:19: Layout only hands `additionalNavItems` down",
+    "apps/docs/layouts/MainSkeleton.tsx:366: SidebarSkeleton only hands `additionalNavItems` down",
+    "apps/docs/layouts/MainSkeleton.tsx:241: SkeletonSideNav only hands `additionalNavItems` down"
+   ],
+   "body": [
+    "Layout ━▶ SidebarSkeleton ━▶ SkeletonSideNav ━▶ DocsSidebarNavProvider"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/studio/components/grid/components/header/Header.tsx#Header.isRefetching",
+   "title": "`isRefetching` passes through 3 components that never use it",
+   "at": "apps/studio/components/grid/components/header/Header.tsx:123",
+   "notes": [
+    "apps/studio/components/grid/components/header/Header.tsx:123: Header only hands `isRefetching` down",
+    "apps/studio/components/interfaces/TableGridEditor/GridHeaderActions.tsx:432: GridHeaderActions only hands `isRefetching` down",
+    "apps/studio/components/grid/components/header/RefreshButton.tsx:36: RefreshButton only hands `isRefetching` down"
+   ],
+   "body": [
+    "Header ━▶ GridHeaderActions ━▶ RefreshButton ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
    "key": "apps/studio/components/interfaces/Account/AccessTokens/Scoped/TokenCapabilities/CapabilitiesSection.tsx#CapabilitiesSection.accessEntries",
    "title": "`accessEntries` passes through 3 components that never use it",
    "at": "apps/studio/components/interfaces/Account/AccessTokens/Scoped/TokenCapabilities/CapabilitiesSection.tsx:50",
@@ -946,31 +999,78 @@
   },
   {
    "rule": "prop-drilling",
-   "key": "apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components/PostgresFlowDetail.tsx#PostgresFlowDetail.filterFields",
+   "key": "apps/studio/components/interfaces/Integrations/DataApi/DocView.tsx#DocView.selectedLang",
+   "title": "`selectedLang` passes through 3 components that never use it",
+   "at": "apps/studio/components/interfaces/Integrations/DataApi/DocView.tsx:88",
+   "notes": [
+    "apps/studio/components/interfaces/Integrations/DataApi/DocView.tsx:88: DocView only hands `selectedLang` down",
+    "apps/studio/components/interfaces/Docs/GeneralContent.tsx:16: GeneralContent only hands `selectedLang` down",
+    "apps/studio/components/interfaces/Docs/Introduction.tsx:49: Introduction only hands `selectedLang` down"
+   ],
+   "body": [
+    "DocView ━▶ GeneralContent ━▶ Introduction ━▶ CodeSnippet"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components/GenericLogOverview.tsx#GenericLogOverview.filterFields",
    "title": "`filterFields` passes through 3 components that never use it",
+   "at": "apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components/GenericLogOverview.tsx:78",
+   "notes": [
+    "apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components/GenericLogOverview.tsx:78: GenericLogOverview only hands `filterFields` down",
+    "apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components/shared/DetailRow.tsx:42: DetailRow only hands `filterFields` down",
+    "apps/studio/components/interfaces/UnifiedLogs/components/LogFieldRow.tsx:88: LogFieldRow only hands `filterFields` down"
+   ],
+   "body": [
+    "GenericLogOverview ━▶ DetailRow ━▶ LogFieldRow ━▶ DataTableSheetRowAction"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components/GenericLogOverview.tsx#GenericLogOverview.table",
+   "title": "`table` passes through 3 components that never use it",
+   "at": "apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components/GenericLogOverview.tsx:79",
+   "notes": [
+    "apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components/GenericLogOverview.tsx:79: GenericLogOverview only hands `table` down",
+    "apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components/shared/DetailRow.tsx:43: DetailRow only hands `table` down",
+    "apps/studio/components/interfaces/UnifiedLogs/components/LogFieldRow.tsx:89: LogFieldRow only hands `table` down"
+   ],
+   "body": [
+    "GenericLogOverview ━▶ DetailRow ━▶ LogFieldRow ━▶ DataTableSheetRowAction"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components/PostgresFlowDetail.tsx#PostgresFlowDetail.filterFields",
+   "title": "`filterFields` passes through 4 components that never use it",
    "at": "apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components/PostgresFlowDetail.tsx:60",
    "notes": [
     "apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components/PostgresFlowDetail.tsx:60: PostgresFlowDetail only hands `filterFields` down",
     "apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components/shared/ConfiguredDetailRow.tsx:20: ConfiguredDetailRow only hands `filterFields` down",
-    "apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components/shared/DetailRow.tsx:42: DetailRow only hands `filterFields` down"
+    "apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components/shared/DetailRow.tsx:42: DetailRow only hands `filterFields` down",
+    "apps/studio/components/interfaces/UnifiedLogs/components/LogFieldRow.tsx:88: LogFieldRow only hands `filterFields` down"
    ],
    "body": [
-    "PostgresFlowDetail ━▶ ConfiguredDetailRow ━▶ DetailRow ━▶ LogFieldRow"
+    "PostgresFlowDetail ━▶ ConfiguredDetailRow ━▶ DetailRow ━▶ LogFieldRow ━▶ DataTableSheetRowAction"
    ],
    "status": "new"
   },
   {
    "rule": "prop-drilling",
    "key": "apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components/PostgresFlowDetail.tsx#PostgresFlowDetail.table",
-   "title": "`table` passes through 3 components that never use it",
+   "title": "`table` passes through 4 components that never use it",
    "at": "apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components/PostgresFlowDetail.tsx:61",
    "notes": [
     "apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components/PostgresFlowDetail.tsx:61: PostgresFlowDetail only hands `table` down",
     "apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components/shared/ConfiguredDetailRow.tsx:21: ConfiguredDetailRow only hands `table` down",
-    "apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components/shared/DetailRow.tsx:43: DetailRow only hands `table` down"
+    "apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components/shared/DetailRow.tsx:43: DetailRow only hands `table` down",
+    "apps/studio/components/interfaces/UnifiedLogs/components/LogFieldRow.tsx:89: LogFieldRow only hands `table` down"
    ],
    "body": [
-    "PostgresFlowDetail ━▶ ConfiguredDetailRow ━▶ DetailRow ━▶ LogFieldRow"
+    "PostgresFlowDetail ━▶ ConfiguredDetailRow ━▶ DetailRow ━▶ LogFieldRow ━▶ DataTableSheetRowAction"
    ],
    "status": "new"
   },
@@ -1006,6 +1106,21 @@
   },
   {
    "rule": "prop-drilling",
+   "key": "apps/studio/components/ui/AIAssistantPanel/NotebookProposalRenderer.tsx#NotebookProposalRenderer.onDeny",
+   "title": "`onDeny` passes through 3 components that never use it",
+   "at": "apps/studio/components/ui/AIAssistantPanel/NotebookProposalRenderer.tsx:131",
+   "notes": [
+    "apps/studio/components/ui/AIAssistantPanel/NotebookProposalRenderer.tsx:131: NotebookProposalRenderer only hands `onDeny` down",
+    "apps/studio/components/ui/AIAssistantPanel/NotebookProposalRenderer.tsx:285: CreateNotebookProposal only hands `onDeny` down",
+    "apps/studio/components/ui/AIAssistantPanel/NotebookProposalRenderer.tsx:251: NotebookParseFailure only hands `onDeny` down"
+   ],
+   "body": [
+    "NotebookProposalRenderer ━▶ CreateNotebookProposal ━▶ NotebookParseFailure ━▶ NotebookConfirm"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
    "key": "apps/studio/components/ui/AIAssistantPanel/NotebookProposalRenderer.tsx#UpdateNotebookProposal.footerAction",
    "title": "`footerAction` passes through 4 components that never use it",
    "at": "apps/studio/components/ui/AIAssistantPanel/NotebookProposalRenderer.tsx:497",
@@ -1022,6 +1137,21 @@
   },
   {
    "rule": "prop-drilling",
+   "key": "apps/studio/components/ui/UpgradeToPro.tsx#UpgradeToPro.variant",
+   "title": "`variant` passes through 3 components that never use it",
+   "at": "apps/studio/components/ui/UpgradeToPro.tsx:60",
+   "notes": [
+    "apps/studio/components/ui/UpgradeToPro.tsx:60: UpgradeToPro only hands `variant` down",
+    "apps/studio/components/ui/UpgradePlanButton.tsx:100: UpgradePlanButton only hands `variant` down",
+    "apps/studio/components/ui/RequestUpgradeToBillingOwners.tsx:167: RequestUpgradeToBillingOwners only hands `variant` down"
+   ],
+   "body": [
+    "UpgradeToPro ━▶ UpgradePlanButton ━▶ RequestUpgradeToBillingOwners ━▶ Button"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
    "key": "packages/marketing/src/go/templates/GoPageRenderer.tsx#GoPageRenderer.customRenderers",
    "title": "`customRenderers` passes through 3 components that never use it",
    "at": "packages/marketing/src/go/templates/GoPageRenderer.tsx:28",
@@ -1033,6 +1163,18 @@
    "body": [
     "GoPageRenderer ━▶ TemplateSwitch ━▶ LeadGenTemplate ━▶ SectionRenderer"
    ],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "apps/studio/components/interfaces/Billing/Billing.constants.ts#CANCELLATION_REASONS",
+   "title": "`CANCELLATION_REASONS` is module state that 2 other files change",
+   "at": "apps/studio/components/interfaces/Billing/Billing.constants.ts:3",
+   "notes": [
+    "apps/studio/components/interfaces/Organization/BillingSettings/Subscription/ExitSurveyModal.tsx:84: writes to CANCELLATION_REASONS",
+    "apps/studio/components/interfaces/Settings/General/DeleteProjectPanel/DeleteProjectModal.tsx:65: writes to CANCELLATION_REASONS"
+   ],
+   "body": [],
    "status": "new"
   },
   {
@@ -1191,8 +1333,8 @@
   {
    "rule": "wide-directory",
    "key": "apps/www/lib",
-   "title": "`apps/www/lib/` is wide: it holds 42 files and directories, more than 40",
-   "at": "apps/www/lib/addenda-utils.ts",
+   "title": "`apps/www/lib/` is wide: it holds 49 files and directories, more than 40",
+   "at": "apps/www/lib/Transition.js",
    "notes": [],
    "body": [],
    "status": "new"

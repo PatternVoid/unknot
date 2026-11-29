@@ -172,37 +172,46 @@ function importCycles(model: Model): Finding[] {
         folders.get(dirOf(from))!.add(dirOf(to));
       }
     }
-    if (stronglyConnected([...folders.keys()], folders).length) continue;
-    const loop = shortestLoop(comp, model.imports);
-    const detours = stillLooped && !comp.some((f) => stillLooped.has(f)) ? comp.flatMap((from) => [...(model.barrels.get(from) ?? [])].filter(([barrel]) => inside.has(barrel)).map(([barrel, homes]) => `${from} imports ${barrel}: import ${homes.join(', ')} directly`)) : [];
-    const effects = detours.length ? comp.filter((f) => model.barrelEffects.has(f)).map((f) => `  ${f} also loads ${model.barrelEffects.get(f)!.join(', ')} for side effects: keep those imports where they still run first`) : [];
-    out.push({
-      rule: 'import-cycle',
-      key: comp.join(SEPARATOR),
-      title: `${plural(comp.length, 'file', 'files')} import each other`,
-      at: loop[0]!,
-      notes: loop.map((f, i) => `${f} imports ${loop[(i + 1) % loop.length]}`),
-      body: [
-        ...(comp.length > loop.length ? [`in the cycle: ${comp.slice(0, 7).join(', ')}${comp.length > 7 ? `, and ${comp.length - 7} more` : ''}`] : []),
-        ...(detours.length ? ['closes only through a barrel, the cheap fix:', ...detours.slice(0, 8).map((d) => `  ${d}`), ...(detours.length > 8 ? [`  and ${detours.length - 8} more`] : []), ...effects] : []),
-      ],
-    });
+    if (stronglyConnected([...folders.keys()], folders).length) {
+      const near = new Map(comp.map((from) => [from, new Set([...(model.imports.get(from) ?? [])].filter((to) => inside.has(to) && nested(dirOf(from), dirOf(to))))]));
+      for (const inner of stronglyConnected(comp, near)) out.push({ ...fileLoop(inner, near, model, null), part: 'module-cycle' });
+      continue;
+    }
+    out.push(fileLoop(comp, model.imports, model, stillLooped));
   }
   return out;
+}
+
+function fileLoop(comp: string[], edges: Map<string, Set<string>>, model: Model, stillLooped: Set<string> | null): Finding {
+  const inside = new Set(comp);
+  const loop = shortestLoop(comp, edges);
+  const detours = stillLooped && !comp.some((f) => stillLooped.has(f)) ? comp.flatMap((from) => [...(model.barrels.get(from) ?? [])].filter(([barrel]) => inside.has(barrel)).map(([barrel, homes]) => `${from} imports ${barrel}: import ${homes.join(', ')} directly`)) : [];
+  const effects = detours.length ? comp.filter((f) => model.barrelEffects.has(f)).map((f) => `  ${f} also loads ${model.barrelEffects.get(f)!.join(', ')} for side effects: keep those imports where they still run first`) : [];
+  return {
+    rule: 'import-cycle',
+    key: comp.join(SEPARATOR),
+    title: `${plural(comp.length, 'file', 'files')} import each other`,
+    at: loop[0]!,
+    notes: loop.map((f, i) => `${f} imports ${loop[(i + 1) % loop.length]}`),
+    body: [
+      ...(comp.length > loop.length ? [`in the cycle: ${comp.slice(0, 7).join(', ')}${comp.length > 7 ? `, and ${comp.length - 7} more` : ''}`] : []),
+      ...(detours.length ? ['closes only through a barrel, the cheap fix:', ...detours.slice(0, 8).map((d) => `  ${d}`), ...(detours.length > 8 ? [`  and ${detours.length - 8} more`] : []), ...effects] : []),
+    ],
+  };
 }
 
 export const graphRules: Rule[] = [
   {
     id: 'module-cycle',
-    scope: 'TypeScript',
-    summary: 'Folders import each other at runtime. The finding orders them into layers and names the imports that go upward.',
+    scope: 'TypeScript, JavaScript',
+    summary: 'Folders import each other, directly or through a chain of folders: none of them is a layer the others can stand on. Imports the compiler erases do not count. The finding orders the folders into layers and names the imports that go upward.',
     fix: 'Decide which module is the lower layer, then remove the named upward imports: move the shared piece down or invert the call.',
     run: moduleCycles,
   },
   {
     id: 'import-cycle',
-    scope: 'TypeScript',
-    summary: 'Files import each other at runtime in a loop that no folder cycle explains: files of one module, or a loop through a parent folder. None of them can be loaded, read or tested alone.',
+    scope: 'TypeScript, JavaScript',
+    summary: 'Files import each other at runtime in a loop of their own: files of one module, or a loop through a parent folder. A loop that is only a folder cycle seen file by file is not repeated. None of the files can be loaded, read or tested alone.',
     fix: 'Find what both files need and give it one owner: a third file below both, or merge the two if they are one thing.',
     run: importCycles,
   },

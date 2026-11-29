@@ -5,10 +5,11 @@
  "created": "2023-04-28",
  "pushed": "2026-11-26",
  "desc": "Test your prompts, agents, and RAGs. Red teaming/pentesting/vulnerability scanning for AI. Compare performance of GPT, Claude, Gemini, DeepS",
- "measuredAt": "2026-11-28T12:44:16.785Z",
+ "measuredAt": "2026-11-29T13:04:53.424Z",
  "commit": "485074451bd3c77a0abf000bc9a960499a86f286",
- "seconds": 13.3,
- "files": 1542,
+ "seconds": 8.9,
+ "files": 1546,
+ "unresolved": 0,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -73,6 +74,84 @@
   },
   {
    "rule": "field-leak",
+   "key": "src/models/eval.ts#Eval.author",
+   "title": "`Eval.author` is changed outside `Eval`: 2 files in 2 modules",
+   "at": "src/models/eval.ts:363",
+   "notes": [
+    "src/share.ts:779",
+    "src/server/routes/eval.ts:283"
+   ],
+   "body": [
+    "Eval.author ◀━ src, src/server/routes",
+    "also changed outside: config, resultPersistenceFailed, shareableUrl",
+    "kept: id, createdAt, description, results, datasetId, prompts, oldResults, persisted, vars, _resultsLoaded, runtimeOptions, _shared, durationMs, generationDurationMs, evaluationDurationMs"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/models/eval.ts#Eval.config",
+   "title": "`Eval.config` is changed outside `Eval`: 3 files in 3 modules",
+   "at": "src/models/eval.ts:365",
+   "notes": [
+    "src/util/database.ts:132",
+    "src/commands/mcp/tools/shareEvaluation.ts:105",
+    "src/commands/share.ts:141"
+   ],
+   "body": [
+    "Eval.config ◀━ src/util, src/commands/mcp/tools, src/commands",
+    "also changed outside: author, resultPersistenceFailed, shareableUrl",
+    "kept: id, createdAt, description, results, datasetId, prompts, oldResults, persisted, vars, _resultsLoaded, runtimeOptions, _shared, durationMs, generationDurationMs, evaluationDurationMs"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/models/eval.ts#Eval.resultPersistenceFailed",
+   "title": "`Eval.resultPersistenceFailed` is changed outside `Eval`: 1 file in 1 module",
+   "at": "src/models/eval.ts:376",
+   "notes": [
+    "src/node/retry.ts:108"
+   ],
+   "body": [
+    "Eval.resultPersistenceFailed ◀━ src/node",
+    "also changed outside: config, author, shareableUrl",
+    "kept: id, createdAt, description, results, datasetId, prompts, oldResults, persisted, vars, _resultsLoaded, runtimeOptions, _shared, durationMs, generationDurationMs, evaluationDurationMs"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/models/eval.ts#Eval.shareableUrl",
+   "title": "`Eval.shareableUrl` is changed outside `Eval`: 1 file in 1 module",
+   "at": "src/models/eval.ts:403",
+   "notes": [
+    "src/evaluate.ts:310"
+   ],
+   "body": [
+    "Eval.shareableUrl ◀━ src",
+    "also changed outside: config, author, resultPersistenceFailed",
+    "kept: id, createdAt, description, results, datasetId, prompts, oldResults, persisted, vars, _resultsLoaded, runtimeOptions, _shared, durationMs, generationDurationMs, evaluationDurationMs"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/models/evalResult.ts#EvalResult.gradingResult",
+   "title": "`EvalResult.gradingResult` is changed outside `EvalResult`: 1 file in 1 module",
+   "at": "src/models/evalResult.ts:317",
+   "notes": [
+    "src/server/routes/eval.ts:750"
+   ],
+   "body": [
+    "EvalResult.gradingResult ◀━ src/server/routes",
+    "also changed outside: provider, metadata, prompt, success, score",
+    "kept: id, evalId, description, promptIdx, testIdx, testCase, promptId, error, response, namedScores, latencyMs, cost, traceId, evaluationId, repeatIndex, repeatGroupId, failureReason, persisted, pluginId"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
    "key": "src/models/evalResult.ts#EvalResult.metadata",
    "title": "`EvalResult.metadata` is changed outside `EvalResult`: 1 file in 1 module",
    "at": "src/models/evalResult.ts:323",
@@ -81,8 +160,8 @@
    ],
    "body": [
     "EvalResult.metadata ◀━ src",
-    "also changed outside: provider, prompt",
-    "kept: id, evalId, description, promptIdx, testIdx, testCase, promptId, error, success, score, response, gradingResult, namedScores, latencyMs, cost, traceId, evaluationId, repeatIndex, repeatGroupId, failureReason, persisted, pluginId"
+    "also changed outside: provider, prompt, gradingResult, success, score",
+    "kept: id, evalId, description, promptIdx, testIdx, testCase, promptId, error, response, namedScores, latencyMs, cost, traceId, evaluationId, repeatIndex, repeatGroupId, failureReason, persisted, pluginId"
    ],
    "status": "new"
   },
@@ -96,8 +175,8 @@
    ],
    "body": [
     "EvalResult.prompt ◀━ src",
-    "also changed outside: provider, metadata",
-    "kept: id, evalId, description, promptIdx, testIdx, testCase, promptId, error, success, score, response, gradingResult, namedScores, latencyMs, cost, traceId, evaluationId, repeatIndex, repeatGroupId, failureReason, persisted, pluginId"
+    "also changed outside: provider, metadata, gradingResult, success, score",
+    "kept: id, evalId, description, promptIdx, testIdx, testCase, promptId, error, response, namedScores, latencyMs, cost, traceId, evaluationId, repeatIndex, repeatGroupId, failureReason, persisted, pluginId"
    ],
    "status": "new"
   },
@@ -111,8 +190,38 @@
    ],
    "body": [
     "EvalResult.provider ◀━ src",
-    "also changed outside: metadata, prompt",
-    "kept: id, evalId, description, promptIdx, testIdx, testCase, promptId, error, success, score, response, gradingResult, namedScores, latencyMs, cost, traceId, evaluationId, repeatIndex, repeatGroupId, failureReason, persisted, pluginId"
+    "also changed outside: metadata, prompt, gradingResult, success, score",
+    "kept: id, evalId, description, promptIdx, testIdx, testCase, promptId, error, response, namedScores, latencyMs, cost, traceId, evaluationId, repeatIndex, repeatGroupId, failureReason, persisted, pluginId"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/models/evalResult.ts#EvalResult.score",
+   "title": "`EvalResult.score` is changed outside `EvalResult`: 1 file in 1 module",
+   "at": "src/models/evalResult.ts:315",
+   "notes": [
+    "src/server/routes/eval.ts:752"
+   ],
+   "body": [
+    "EvalResult.score ◀━ src/server/routes",
+    "also changed outside: provider, metadata, prompt, gradingResult, success",
+    "kept: id, evalId, description, promptIdx, testIdx, testCase, promptId, error, response, namedScores, latencyMs, cost, traceId, evaluationId, repeatIndex, repeatGroupId, failureReason, persisted, pluginId"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "field-leak",
+   "key": "src/models/evalResult.ts#EvalResult.success",
+   "title": "`EvalResult.success` is changed outside `EvalResult`: 1 file in 1 module",
+   "at": "src/models/evalResult.ts:314",
+   "notes": [
+    "src/server/routes/eval.ts:751"
+   ],
+   "body": [
+    "EvalResult.success ◀━ src/server/routes",
+    "also changed outside: provider, metadata, prompt, gradingResult, score",
+    "kept: id, evalId, description, promptIdx, testIdx, testCase, promptId, error, response, namedScores, latencyMs, cost, traceId, evaluationId, repeatIndex, repeatGroupId, failureReason, persisted, pluginId"
    ],
    "status": "new"
   },
@@ -380,7 +489,7 @@
   {
    "rule": "long-file",
    "key": "src/providers/claude-agent-sdk.ts",
-   "title": "`src/providers/claude-agent-sdk.ts` is long: it has 1675 lines, more than 1500",
+   "title": "`src/providers/claude-agent-sdk.ts` is long: it has 1674 lines, more than 1500",
    "at": "src/providers/claude-agent-sdk.ts:1",
    "notes": [],
    "body": [],
@@ -407,7 +516,7 @@
   {
    "rule": "long-file",
    "key": "src/providers/google/util.ts",
-   "title": "`src/providers/google/util.ts` is long: it has 2014 lines, more than 1500",
+   "title": "`src/providers/google/util.ts` is long: it has 2003 lines, more than 1500",
    "at": "src/providers/google/util.ts:1",
    "notes": [],
    "body": [],
@@ -425,7 +534,7 @@
   {
    "rule": "long-file",
    "key": "src/providers/openai/codex-app-server.ts",
-   "title": "`src/providers/openai/codex-app-server.ts` is long: it has 3411 lines, more than 1500",
+   "title": "`src/providers/openai/codex-app-server.ts` is long: it has 3348 lines, more than 1500",
    "at": "src/providers/openai/codex-app-server.ts:1",
    "notes": [],
    "body": [],
@@ -434,7 +543,7 @@
   {
    "rule": "long-file",
    "key": "src/providers/openai/codex-sdk.ts",
-   "title": "`src/providers/openai/codex-sdk.ts` is long: it has 1968 lines, more than 1500",
+   "title": "`src/providers/openai/codex-sdk.ts` is long: it has 1967 lines, more than 1500",
    "at": "src/providers/openai/codex-sdk.ts:1",
    "notes": [],
    "body": [],
@@ -479,7 +588,7 @@
   {
    "rule": "long-file",
    "key": "src/redteam/plugins/codingAgent/verifiers.ts",
-   "title": "`src/redteam/plugins/codingAgent/verifiers.ts` is long: it has 2659 lines, more than 1500",
+   "title": "`src/redteam/plugins/codingAgent/verifiers.ts` is long: it has 2658 lines, more than 1500",
    "at": "src/redteam/plugins/codingAgent/verifiers.ts:1",
    "notes": [],
    "body": [],
@@ -510,10 +619,9 @@
   {
    "rule": "module-cycle",
    "key": "src/assertions <-> src/blobs <-> src/database <-> src/evaluator <-> src/external/assertions <-> src/external/matchers <-> src/globalConfig <-> src/integrations <-> src/matchers <-> src/models <-> src/node <-> src/presentation <-> src/prompts <-> src/providers <-> src/providers/anthropic <-> src/providers/azure <-> src/providers/bedrock <-> src/providers/google <-> src/providers/mcp <-> src/providers/openai <-> src/providers/responses <-> src/providers/video <-> src/python <-> src/redteam <-> src/redteam/providers <-> src/redteam/shared <-> src/redteam/strategies <-> src/ruby <-> src/scheduler <-> src/storage <-> src/tracing <-> src/tracing/providers <-> src/types <-> src/util <-> src/util/config <-> src/util/eval <-> src/util/exportToFile <-> src/util/fetch <-> src/util/functions <-> src/validators",
-   "title": "40 modules import each other; 94 imports go against the layers",
-   "at": "src/blobs/filesystemProvider.ts",
+   "title": "40 modules import each other; 95 imports go against the layers",
+   "at": "src/database/index.ts",
    "notes": [
-    "upward import: src/blobs/filesystemProvider.ts -> src/util/config/manage.ts",
     "upward import: src/database/index.ts -> src/util/config/manage.ts",
     "upward import: src/evaluator/engine.ts -> src/providers/azure/warnings.ts",
     "upward import: src/evaluator/index.ts -> src/node/evaluateTestSuite.ts",
@@ -524,10 +632,11 @@
     "upward import: src/providers/mcp/transform.ts -> src/providers/google/util.ts",
     "upward import: src/providers/openai/billing.ts -> src/providers/bedrock/openaiGovCloudPricing.ts",
     "upward import: src/providers/openai/video.ts -> src/storage/index.ts",
-    "upward import: src/providers/openai/video.ts -> src/providers/video/index.ts"
+    "upward import: src/providers/openai/video.ts -> src/providers/video/index.ts",
+    "upward import: src/redteam/index.ts -> src/validators/redteam.ts"
    ],
    "body": [
-    "layers, lowest first: src/util ◀ src/redteam/shared ◀ src/ruby ◀ src/util/fetch ◀ src/scheduler ◀ src/tracing/providers ◀ src/tracing ◀ src/types ◀ src/util/eval ◀ src/providers ◀ src/python ◀ src/util/functions ◀ src/matchers ◀ src/external/matchers ◀ src/external/assertions ◀ src/globalConfig ◀ src/database ◀ src/providers/mcp ◀ src/providers/anthropic ◀ src/providers/openai ◀ src/providers/responses ◀ src/redteam/strategies ◀ src/blobs ◀ src/redteam/providers ◀ src/redteam ◀ src/assertions ◀ src/validators ◀ src/presentation ◀ src/prompts ◀ src/util/config ◀ src/storage ◀ src/providers/video ◀ src/util/exportToFile ◀ src/evaluator ◀ src/models ◀ src/node ◀ src/providers/azure ◀ src/providers/bedrock ◀ src/providers/google ◀ src/integrations"
+    "layers, lowest first: src/util ◀ src/redteam/shared ◀ src/ruby ◀ src/util/fetch ◀ src/scheduler ◀ src/tracing/providers ◀ src/tracing ◀ src/types ◀ src/providers ◀ src/python ◀ src/util/functions ◀ src/globalConfig ◀ src/matchers ◀ src/external/matchers ◀ src/external/assertions ◀ src/database ◀ src/providers/mcp ◀ src/providers/anthropic ◀ src/providers/openai ◀ src/providers/responses ◀ src/util/eval ◀ src/redteam ◀ src/validators ◀ src/presentation ◀ src/prompts ◀ src/util/exportToFile ◀ src/redteam/strategies ◀ src/assertions ◀ src/util/config ◀ src/blobs ◀ src/redteam/providers ◀ src/storage ◀ src/providers/video ◀ src/evaluator ◀ src/models ◀ src/node ◀ src/providers/azure ◀ src/providers/bedrock ◀ src/providers/google ◀ src/integrations"
    ],
    "status": "new"
   },
@@ -578,19 +687,21 @@
   {
    "rule": "shared-state",
    "key": "src/cliState.ts#state",
-   "title": "`state` is module state that 8 other files change",
+   "title": "`state` is module state that 9 other files change",
    "at": "src/cliState.ts:109",
    "notes": [
+    "src/commands/eval.ts:232: writes to state",
     "src/evaluator/engine.ts:4271: writes to state",
     "src/logger.ts:273: writes to state",
     "src/node/doEval.ts:550: writes to state",
     "src/node/retry.ts:347: writes to state",
     "src/redteam/commands/generate.ts:1180: writes to state",
     "src/redteam/commands/run.ts:112: writes to state",
-    "src/server/routes/redteam.ts:272: writes to state",
-    "src/util/config/load.ts:955: writes to state"
+    "src/server/routes/redteam.ts:272: writes to state"
    ],
-   "body": [],
+   "body": [
+    "and 1 more writers"
+   ],
    "status": "new"
   },
   {

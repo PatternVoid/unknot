@@ -5,10 +5,11 @@
  "created": "2025-11-24",
  "pushed": "2026-11-26",
  "desc": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 ",
- "measuredAt": "2026-11-28T12:30:59.788Z",
+ "measuredAt": "2026-11-29T12:51:33.604Z",
  "commit": "4934b24699c0e2a96226aa881038eeafa38a35c6",
- "seconds": 487.3,
- "files": 27408,
+ "seconds": 535.9,
+ "files": 27273,
+ "unresolved": 0,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -46,35 +47,6 @@
     "src/process/supervisor/service-child-windows-job-anchor.ts:14: a copy of AnchorState"
    ],
    "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
-   "key": "extensions/codex/src/app-server/event-projector-result.ts#CodexProjectionSettlement.terminalReceipt",
-   "title": "`CodexProjectionSettlement.terminalReceipt` is changed outside `CodexProjectionSettlement`: 2 files in 1 module",
-   "at": "extensions/codex/src/app-server/event-projector-result.ts:58",
-   "notes": [
-    "extensions/codex/src/app-server/run-attempt-notification-controller.ts:233",
-    "extensions/codex/src/app-server/run-attempt-active-turn.ts:643"
-   ],
-   "body": [
-    "CodexProjectionSettlement.terminalReceipt ◀━ extensions/codex/src/app-server",
-    "also changed outside: turnTainted"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "field-leak",
-   "key": "extensions/codex/src/app-server/event-projector-result.ts#CodexProjectionSettlement.turnTainted",
-   "title": "`CodexProjectionSettlement.turnTainted` is changed outside `CodexProjectionSettlement`: 1 file in 1 module",
-   "at": "extensions/codex/src/app-server/event-projector-result.ts:59",
-   "notes": [
-    "extensions/codex/src/app-server/run-attempt-notification-controller.ts:251"
-   ],
-   "body": [
-    "CodexProjectionSettlement.turnTainted ◀━ extensions/codex/src/app-server",
-    "also changed outside: terminalReceipt"
-   ],
    "status": "new"
   },
   {
@@ -2730,7 +2702,7 @@
    ],
    "body": [
     "SecretsPageState.bulkAutoDetect ◀━ ui/src/pages/secrets",
-    "also changed outside: store, bulkRaw, formError",
+    "also changed outside: bulkRaw, formError, store",
     "kept: readReceipt, presentationLifetime, dialogMode, draft, secretKindOverridden, bulkOpen, notice"
    ],
    "status": "new"
@@ -2745,7 +2717,7 @@
    ],
    "body": [
     "SecretsPageState.bulkRaw ◀━ ui/src/pages/secrets",
-    "also changed outside: store, formError, bulkAutoDetect",
+    "also changed outside: formError, bulkAutoDetect, store",
     "kept: readReceipt, presentationLifetime, dialogMode, draft, secretKindOverridden, bulkOpen, notice"
    ],
    "status": "new"
@@ -2760,7 +2732,7 @@
    ],
    "body": [
     "SecretsPageState.formError ◀━ ui/src/pages/secrets",
-    "also changed outside: store, bulkRaw, bulkAutoDetect",
+    "also changed outside: bulkRaw, bulkAutoDetect, store",
     "kept: readReceipt, presentationLifetime, dialogMode, draft, secretKindOverridden, bulkOpen, notice"
    ],
    "status": "new"
@@ -2845,7 +2817,7 @@
   {
    "rule": "long-file",
    "key": "scripts/bench-control-ui-engines.ts",
-   "title": "`scripts/bench-control-ui-engines.ts` is long: it has 2204 lines, more than 1500",
+   "title": "`scripts/bench-control-ui-engines.ts` is long: it has 2203 lines, more than 1500",
    "at": "scripts/bench-control-ui-engines.ts:1",
    "notes": [],
    "body": [],
@@ -2854,7 +2826,7 @@
   {
    "rule": "long-file",
    "key": "scripts/bench-control-ui-interactions.ts",
-   "title": "`scripts/bench-control-ui-interactions.ts` is long: it has 1585 lines, more than 1500",
+   "title": "`scripts/bench-control-ui-interactions.ts` is long: it has 1584 lines, more than 1500",
    "at": "scripts/bench-control-ui-interactions.ts:1",
    "notes": [],
    "body": [],
@@ -2863,7 +2835,7 @@
   {
    "rule": "long-file",
    "key": "scripts/bench-control-ui-route-leaks.ts",
-   "title": "`scripts/bench-control-ui-route-leaks.ts` is long: it has 3032 lines, more than 1500",
+   "title": "`scripts/bench-control-ui-route-leaks.ts` is long: it has 3030 lines, more than 1500",
    "at": "scripts/bench-control-ui-route-leaks.ts:1",
    "notes": [],
    "body": [],
@@ -2872,7 +2844,7 @@
   {
    "rule": "long-file",
    "key": "scripts/bench-control-ui-talk.ts",
-   "title": "`scripts/bench-control-ui-talk.ts` is long: it has 1950 lines, more than 1500",
+   "title": "`scripts/bench-control-ui-talk.ts` is long: it has 1949 lines, more than 1500",
    "at": "scripts/bench-control-ui-talk.ts:1",
    "notes": [],
    "body": [],
@@ -2908,7 +2880,7 @@
   {
    "rule": "long-file",
    "key": "scripts/bench-plugin-views.ts",
-   "title": "`scripts/bench-plugin-views.ts` is long: it has 1723 lines, more than 1500",
+   "title": "`scripts/bench-plugin-views.ts` is long: it has 1720 lines, more than 1500",
    "at": "scripts/bench-plugin-views.ts:1",
    "notes": [],
    "body": [],
@@ -2980,7 +2952,7 @@
   {
    "rule": "long-file",
    "key": "scripts/crabbox-wrapper.mts",
-   "title": "`scripts/crabbox-wrapper.mts` is long: it has 4087 lines, more than 1500",
+   "title": "`scripts/crabbox-wrapper.mts` is long: it has 4084 lines, more than 1500",
    "at": "scripts/crabbox-wrapper.mts:1",
    "notes": [],
    "body": [],
@@ -3009,15 +2981,6 @@
    "key": "scripts/lib/ci-node-test-plan.mts",
    "title": "`scripts/lib/ci-node-test-plan.mts` is long: it has 4791 lines, more than 1500",
    "at": "scripts/lib/ci-node-test-plan.mts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
-   "key": "scripts/lib/ci-proof-test-inventory.mts",
-   "title": "`scripts/lib/ci-proof-test-inventory.mts` is long: it has 3900 lines, more than 1500",
-   "at": "scripts/lib/ci-proof-test-inventory.mts:1",
    "notes": [],
    "body": [],
    "status": "new"
@@ -3106,7 +3069,7 @@
   {
    "rule": "long-file",
    "key": "scripts/perf/local-workspace-checkpoint-measure.ts",
-   "title": "`scripts/perf/local-workspace-checkpoint-measure.ts` is long: it has 3275 lines, more than 1500",
+   "title": "`scripts/perf/local-workspace-checkpoint-measure.ts` is long: it has 3271 lines, more than 1500",
    "at": "scripts/perf/local-workspace-checkpoint-measure.ts:1",
    "notes": [],
    "body": [],
@@ -3115,7 +3078,7 @@
   {
    "rule": "long-file",
    "key": "scripts/perf/post-restart-burst-measure.ts",
-   "title": "`scripts/perf/post-restart-burst-measure.ts` is long: it has 2499 lines, more than 1500",
+   "title": "`scripts/perf/post-restart-burst-measure.ts` is long: it has 2495 lines, more than 1500",
    "at": "scripts/perf/post-restart-burst-measure.ts:1",
    "notes": [],
    "body": [],
@@ -3124,7 +3087,7 @@
   {
    "rule": "long-file",
    "key": "scripts/perf/transcript-broadcast-measure.ts",
-   "title": "`scripts/perf/transcript-broadcast-measure.ts` is long: it has 8617 lines, more than 1500",
+   "title": "`scripts/perf/transcript-broadcast-measure.ts` is long: it has 8606 lines, more than 1500",
    "at": "scripts/perf/transcript-broadcast-measure.ts:1",
    "notes": [],
    "body": [],
@@ -3133,7 +3096,7 @@
   {
    "rule": "long-file",
    "key": "scripts/perf/warm-reload-proof.ts",
-   "title": "`scripts/perf/warm-reload-proof.ts` is long: it has 1516 lines, more than 1500",
+   "title": "`scripts/perf/warm-reload-proof.ts` is long: it has 1515 lines, more than 1500",
    "at": "scripts/perf/warm-reload-proof.ts:1",
    "notes": [],
    "body": [],
@@ -3160,7 +3123,7 @@
   {
    "rule": "long-file",
    "key": "scripts/release-ci-summary.mjs",
-   "title": "`scripts/release-ci-summary.mjs` is long: it has 4887 lines, more than 1500",
+   "title": "`scripts/release-ci-summary.mjs` is long: it has 4870 lines, more than 1500",
    "at": "scripts/release-ci-summary.mjs:1",
    "notes": [],
    "body": [],
@@ -3240,15 +3203,6 @@
   },
   {
    "rule": "long-file",
-   "key": "src/infra/update-managed-service-handoff.ts",
-   "title": "`src/infra/update-managed-service-handoff.ts` is long: it has 1698 lines, more than 1500",
-   "at": "src/infra/update-managed-service-handoff.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
-   "rule": "long-file",
    "key": "src/tui/tui.ts",
    "title": "`src/tui/tui.ts` is long: it has 1530 lines, more than 1500",
    "at": "src/tui/tui.ts:1",
@@ -3258,8 +3212,8 @@
   },
   {
    "rule": "module-cycle",
-   "key": "extensions/codex/src/app-server <-> extensions/crabbox <-> extensions/diffs/src <-> extensions/firecrawl <-> extensions/logbook/src <-> extensions/qa-lab <-> extensions/qa-lab/src <-> extensions/qa-lab/src/providers/mock-openai <-> extensions/qa-lab/src/providers/shared <-> extensions/team-reports/src <-> extensions/typesafe/src <-> extensions/workboard/browser/i18n <-> extensions/workboard/browser/lib/workboard <-> extensions/workboard/src <-> packages/memory-host-sdk/src/host <-> scripts <-> scripts/control-ui-parity <-> scripts/github <-> scripts/lib <-> scripts/pr-lib <-> scripts/pre-commit <-> src/acp <-> src/acp/control-plane <-> src/acp/runtime <-> src/agents <-> src/agents/agent-hooks <-> src/agents/auth-profiles <-> src/agents/cli-runner <-> src/agents/command <-> src/agents/embedded-agent-helpers <-> src/agents/embedded-agent-runner <-> src/agents/embedded-agent-runner/run <-> src/agents/failover <-> src/agents/harness <-> src/agents/harness/native-session <-> src/agents/modes/interactive/theme <-> src/agents/runtime <-> src/agents/runtime-plan <-> src/agents/sandbox <-> src/agents/schema <-> src/agents/session-maintenance <-> src/agents/sessions <-> src/agents/sessions/compaction <-> src/agents/sessions/tools <-> src/agents/subagents <-> src/agents/subagents/announce <-> src/agents/subagents/completion <-> src/agents/subagents/registry <-> src/agents/subagents/spawn <-> src/agents/subagents/swarm <-> src/agents/tools <-> src/agents/utils <-> src/agents/worktrees <-> src/audit <-> src/auto-reply <-> src/auto-reply/reply <-> src/auto-reply/reply/queue <-> src/auto-reply/usage-bar <-> src/boards <-> src/bootstrap <-> src/canvas <-> src/channels <-> src/channels/allowlists <-> src/channels/inbound-event <-> src/channels/join-intro <-> src/channels/message <-> src/channels/message-access <-> src/channels/plugins <-> src/channels/plugins/actions <-> src/channels/plugins/outbound <-> src/channels/status <-> src/channels/turn <-> src/chat <-> src/cli <-> src/cli/capability-cli <-> src/cli/cron-cli <-> src/cli/daemon-cli <-> src/cli/gateway-cli <-> src/cli/node-cli <-> src/cli/nodes-cli <-> src/cli/program <-> src/cli/update-cli <-> src/commands <-> src/commands/channel-setup <-> src/commands/channels <-> src/commands/doctor <-> src/commands/doctor/cron <-> src/commands/doctor/shared <-> src/commands/migrate <-> src/commands/models <-> src/commands/status-all <-> src/config <-> src/config/sessions <-> src/context-engine <-> src/cron <-> src/cron/isolated-agent <-> src/cron/service <-> src/cron/store <-> src/daemon <-> src/decisions <-> src/flows <-> src/gateway <-> src/gateway/agent-turn <-> src/gateway/desktop <-> src/gateway/health <-> src/gateway/methods <-> src/gateway/openclaw-id <-> src/gateway/openclaw-id/tunnel-child <-> src/gateway/portals <-> src/gateway/server <-> src/gateway/server-methods <-> src/gateway/server/plugins-http <-> src/gateway/talk <-> src/gateway/terminal <-> src/gateway/worker-environments <-> src/hooks <-> src/hooks/bundled/bootstrap-extra-files <-> src/hooks/bundled/session-memory <-> src/image-generation <-> src/infra <-> src/infra/command-analysis <-> src/infra/command-explainer <-> src/infra/database-engine <-> src/infra/format-time <-> src/infra/net <-> src/infra/outbound <-> src/infra/postgres-sync <-> src/infra/tls <-> src/llm <-> src/llm/providers/stream-wrappers <-> src/llm/utils <-> src/llm/utils/oauth <-> src/logging <-> src/mcp <-> src/media <-> src/media-generation <-> src/media-understanding <-> src/meeting-bot <-> src/memory <-> src/memory-host-sdk <-> src/memory-host-sdk/host <-> src/model-catalog <-> src/model-picker <-> src/music-generation <-> src/node-host <-> src/pairing <-> src/plugin-sdk <-> src/plugin-state <-> src/plugins <-> src/plugins/compat <-> src/plugins/contracts <-> src/plugins/runtime <-> src/process <-> src/process/spawn-broker <-> src/process/supervisor <-> src/process/supervisor/adapters <-> src/projects <-> src/provider-runtime <-> src/proxy-capture <-> src/realtime-transcription <-> src/routing <-> src/secrets <-> src/secrets/egress-proxy <-> src/secrets/store <-> src/security <-> src/session-cards <-> src/sessions <-> src/shared <-> src/skills/config <-> src/skills/discovery <-> src/skills/library <-> src/skills/lifecycle <-> src/skills/loading <-> src/skills/runtime <-> src/skills/security <-> src/skills/workshop-changes <-> src/snapshot <-> src/state <-> src/status <-> src/storage <-> src/system-agent <-> src/talk <-> src/templates <-> src/trajectory <-> src/transcripts <-> src/tts <-> src/tui <-> src/update <-> src/utils <-> src/video-generation <-> src/web <-> src/web-fetch <-> src/web-search <-> src/wizard <-> src/worker <-> ui <-> ui/config <-> ui/src/api <-> ui/src/app <-> ui/src/components <-> ui/src/components/board <-> ui/src/components/browser <-> ui/src/components/desktop <-> ui/src/components/openclaw-id <-> ui/src/components/solid <-> ui/src/components/terminal <-> ui/src/features/github-connections <-> ui/src/i18n/lib <-> ui/src/i18n/locales <-> ui/src/lib <-> ui/src/lib/agents <-> ui/src/lib/board <-> ui/src/lib/board/widgets <-> ui/src/lib/channels <-> ui/src/lib/chat <-> ui/src/lib/config <-> ui/src/lib/cron <-> ui/src/lib/media <-> ui/src/lib/motion <-> ui/src/lib/nodes <-> ui/src/lib/openclaw-id <-> ui/src/lib/plugins <-> ui/src/lib/reactive <-> ui/src/lib/sessions <-> ui/src/lib/skills <-> ui/src/pages/activity <-> ui/src/pages/agents <-> ui/src/pages/agents-home <-> ui/src/pages/agents/memory <-> ui/src/pages/chat <-> ui/src/pages/chat/components <-> ui/src/pages/chat/talk <-> ui/src/pages/config <-> ui/src/pages/custodian <-> ui/src/pages/debug <-> ui/src/pages/model-providers <-> ui/src/pages/model-setup <-> ui/src/pages/new-session <-> ui/src/pages/plugin <-> ui/src/pages/plugins <-> ui/src/pages/profile <-> ui/src/pages/skills <-> ui/src/pages/templates <-> ui/src/pages/usage <-> ui/src/plugins",
-   "title": "245 modules import each other; 7180 imports go against the layers",
+   "key": "extensions/codex/src/app-server <-> extensions/crabbox <-> extensions/diffs/src <-> extensions/firecrawl <-> extensions/logbook/src <-> extensions/qa-lab <-> extensions/qa-lab/src <-> extensions/qa-lab/src/providers/mock-openai <-> extensions/qa-lab/src/providers/shared <-> extensions/team-reports/src <-> extensions/typesafe/src <-> extensions/workboard/browser/i18n <-> extensions/workboard/browser/lib/workboard <-> extensions/workboard/src <-> packages/memory-host-sdk/src/host <-> scripts <-> scripts/control-ui-parity <-> scripts/lib <-> scripts/pr-lib <-> scripts/pre-commit <-> src/acp <-> src/acp/control-plane <-> src/acp/runtime <-> src/agents <-> src/agents/agent-hooks <-> src/agents/auth-profiles <-> src/agents/cli-runner <-> src/agents/command <-> src/agents/embedded-agent-helpers <-> src/agents/embedded-agent-runner <-> src/agents/embedded-agent-runner/run <-> src/agents/failover <-> src/agents/harness <-> src/agents/harness/native-session <-> src/agents/modes/interactive/theme <-> src/agents/runtime <-> src/agents/runtime-plan <-> src/agents/sandbox <-> src/agents/schema <-> src/agents/session-maintenance <-> src/agents/sessions <-> src/agents/sessions/compaction <-> src/agents/sessions/tools <-> src/agents/subagents <-> src/agents/subagents/announce <-> src/agents/subagents/completion <-> src/agents/subagents/registry <-> src/agents/subagents/spawn <-> src/agents/subagents/swarm <-> src/agents/tools <-> src/agents/utils <-> src/agents/worktrees <-> src/audit <-> src/auto-reply <-> src/auto-reply/reply <-> src/auto-reply/reply/queue <-> src/auto-reply/usage-bar <-> src/boards <-> src/bootstrap <-> src/canvas <-> src/channels <-> src/channels/allowlists <-> src/channels/inbound-event <-> src/channels/join-intro <-> src/channels/message <-> src/channels/message-access <-> src/channels/plugins <-> src/channels/plugins/actions <-> src/channels/plugins/outbound <-> src/channels/status <-> src/channels/turn <-> src/chat <-> src/cli <-> src/cli/capability-cli <-> src/cli/cron-cli <-> src/cli/daemon-cli <-> src/cli/gateway-cli <-> src/cli/node-cli <-> src/cli/nodes-cli <-> src/cli/program <-> src/cli/update-cli <-> src/commands <-> src/commands/channel-setup <-> src/commands/channels <-> src/commands/doctor <-> src/commands/doctor/cron <-> src/commands/doctor/shared <-> src/commands/migrate <-> src/commands/models <-> src/commands/status-all <-> src/config <-> src/config/sessions <-> src/context-engine <-> src/cron <-> src/cron/isolated-agent <-> src/cron/service <-> src/cron/store <-> src/daemon <-> src/decisions <-> src/flows <-> src/gateway <-> src/gateway/agent-turn <-> src/gateway/desktop <-> src/gateway/health <-> src/gateway/methods <-> src/gateway/openclaw-id <-> src/gateway/openclaw-id/tunnel-child <-> src/gateway/portals <-> src/gateway/server <-> src/gateway/server-methods <-> src/gateway/server/plugins-http <-> src/gateway/talk <-> src/gateway/terminal <-> src/gateway/worker-environments <-> src/hooks <-> src/hooks/bundled/bootstrap-extra-files <-> src/hooks/bundled/session-memory <-> src/image-generation <-> src/infra <-> src/infra/command-analysis <-> src/infra/command-explainer <-> src/infra/database-engine <-> src/infra/format-time <-> src/infra/net <-> src/infra/outbound <-> src/infra/postgres-sync <-> src/infra/tls <-> src/llm <-> src/llm/providers/stream-wrappers <-> src/llm/utils <-> src/llm/utils/oauth <-> src/logging <-> src/mcp <-> src/media <-> src/media-generation <-> src/media-understanding <-> src/meeting-bot <-> src/memory <-> src/memory-host-sdk <-> src/memory-host-sdk/host <-> src/model-catalog <-> src/model-picker <-> src/music-generation <-> src/node-host <-> src/pairing <-> src/plugin-sdk <-> src/plugin-state <-> src/plugins <-> src/plugins/compat <-> src/plugins/contracts <-> src/plugins/runtime <-> src/process <-> src/process/spawn-broker <-> src/process/supervisor <-> src/process/supervisor/adapters <-> src/projects <-> src/provider-runtime <-> src/proxy-capture <-> src/realtime-transcription <-> src/routing <-> src/secrets <-> src/secrets/egress-proxy <-> src/secrets/store <-> src/security <-> src/session-cards <-> src/sessions <-> src/shared <-> src/skills/config <-> src/skills/discovery <-> src/skills/library <-> src/skills/lifecycle <-> src/skills/loading <-> src/skills/runtime <-> src/skills/security <-> src/skills/workshop-changes <-> src/snapshot <-> src/state <-> src/status <-> src/storage <-> src/system-agent <-> src/talk <-> src/templates <-> src/trajectory <-> src/transcripts <-> src/tts <-> src/tui <-> src/update <-> src/utils <-> src/video-generation <-> src/web <-> src/web-fetch <-> src/web-search <-> src/wizard <-> src/worker <-> ui <-> ui/config <-> ui/src/api <-> ui/src/app <-> ui/src/components <-> ui/src/components/board <-> ui/src/components/browser <-> ui/src/components/desktop <-> ui/src/components/openclaw-id <-> ui/src/components/solid <-> ui/src/components/terminal <-> ui/src/features/github-connections <-> ui/src/i18n/lib <-> ui/src/i18n/locales <-> ui/src/lib <-> ui/src/lib/agents <-> ui/src/lib/board <-> ui/src/lib/board/widgets <-> ui/src/lib/channels <-> ui/src/lib/chat <-> ui/src/lib/config <-> ui/src/lib/cron <-> ui/src/lib/media <-> ui/src/lib/motion <-> ui/src/lib/nodes <-> ui/src/lib/openclaw-id <-> ui/src/lib/plugins <-> ui/src/lib/reactive <-> ui/src/lib/sessions <-> ui/src/lib/skills <-> ui/src/pages/activity <-> ui/src/pages/agents <-> ui/src/pages/agents-home <-> ui/src/pages/agents/memory <-> ui/src/pages/chat <-> ui/src/pages/chat/components <-> ui/src/pages/chat/talk <-> ui/src/pages/config <-> ui/src/pages/custodian <-> ui/src/pages/debug <-> ui/src/pages/model-providers <-> ui/src/pages/model-setup <-> ui/src/pages/new-session <-> ui/src/pages/plugin <-> ui/src/pages/plugins <-> ui/src/pages/profile <-> ui/src/pages/skills <-> ui/src/pages/templates <-> ui/src/pages/usage <-> ui/src/plugins",
+   "title": "244 modules import each other; 7172 imports go against the layers",
    "at": "scripts/lib/upstream-repository-advisories.mts",
    "notes": [
     "upward import: scripts/lib/upstream-repository-advisories.mts -> scripts/pre-commit/pnpm-audit-prod.mjs",
@@ -3276,7 +3230,7 @@
     "upward import: src/agents/bootstrap-files-diagnostics.ts -> src/hooks/bundled/bootstrap-extra-files/declared-files.ts"
    ],
    "body": [
-    "layers, lowest first: src/infra ◀ src/provider-runtime ◀ src/shared ◀ src/bootstrap ◀ src/channels/allowlists ◀ src/gateway/methods ◀ src/infra/format-time ◀ ui/src/lib/nodes ◀ src/state ◀ src/skills/workshop-changes ◀ src/config/sessions ◀ src/session-cards ◀ src/config ◀ src/agents ◀ src/memory-host-sdk ◀ ui/src/lib/reactive ◀ ui/src/lib/channels ◀ ui/src/lib/media ◀ ui/src/lib/motion ◀ src/plugins ◀ src/gateway/server/plugins-http ◀ src/storage ◀ ui/src/lib ◀ src/sessions ◀ ui/src/components/solid ◀ ui/src/i18n/locales ◀ ui/src/i18n/lib ◀ src/routing ◀ src/logging ◀ src/boards ◀ src/secrets/store ◀ src/utils ◀ src/auto-reply/usage-bar ◀ src/infra/command-analysis ◀ src/infra/net ◀ src/model-catalog ◀ src/skills/config ◀ src/web ◀ src/process ◀ src/infra/tls ◀ ui/src/lib/sessions ◀ src/plugin-sdk ◀ extensions/codex/src/app-server ◀ extensions/crabbox ◀ extensions/diffs/src ◀ extensions/firecrawl ◀ extensions/logbook/src ◀ extensions/qa-lab ◀ extensions/qa-lab/src ◀ extensions/qa-lab/src/providers/shared ◀ extensions/qa-lab/src/providers/mock-openai ◀ extensions/team-reports/src ◀ extensions/typesafe/src ◀ extensions/workboard/browser/i18n ◀ extensions/workboard/browser/lib/workboard ◀ extensions/workboard/src ◀ src/gateway/openclaw-id/tunnel-child ◀ src/llm/providers/stream-wrappers ◀ src/llm/utils/oauth ◀ src/plugins/contracts ◀ ui/src/lib/chat ◀ src/daemon ◀ ui/src/app ◀ ui/src/components/terminal ◀ ui/src/components ◀ ui/src/lib/board ◀ ui/src/pages/debug ◀ src/agents/auth-profiles ◀ src/media ◀ src/agents/utils ◀ src/agents/modes/interactive/theme ◀ src/cli ◀ src/commands/migrate ◀ src/channels/plugins ◀ src/cron ◀ src/plugins/runtime ◀ src/channels ◀ src/commands/doctor ◀ src/auto-reply ◀ src/infra/outbound ◀ src/agents/schema ◀ src/channels/plugins/outbound ◀ src/secrets ◀ src/channels/status ◀ src/tts ◀ src/web-fetch ◀ src/agents/worktrees ◀ src/projects ◀ src/agents/harness ◀ src/gateway ◀ src/agents/subagents ◀ src/audit ◀ src/channels/message-access ◀ src/commands/status-all ◀ src/decisions ◀ ui/src/api ◀ ui/src/components/desktop ◀ ui/src/lib/config ◀ ui/src/lib/openclaw-id ◀ ui/src/lib/plugins ◀ ui/src/lib/skills ◀ ui/src/pages/activity ◀ ui/src/pages/agents/memory ◀ src/agents/sessions ◀ src/plugins/compat ◀ src/infra/database-engine ◀ src/plugin-state ◀ src/context-engine ◀ src/memory ◀ src/proxy-capture ◀ src/acp ◀ src/secrets/egress-proxy ◀ src/snapshot ◀ src/infra/postgres-sync ◀ src/trajectory ◀ src/agents/failover ◀ src/llm ◀ src/llm/utils ◀ src/agents/runtime ◀ src/agents/sessions/compaction ◀ src/worker ◀ src/agents/sandbox ◀ src/gateway/terminal ◀ src/agents/subagents/registry ◀ src/acp/runtime ◀ src/skills/loading ◀ src/agents/embedded-agent-helpers ◀ src/agents/embedded-agent-runner ◀ src/agents/runtime-plan ◀ src/auto-reply/reply ◀ src/cron/store ◀ ui/src/lib/agents ◀ ui/src/pages/usage ◀ src/gateway/worker-environments ◀ ui/src/pages/plugins ◀ ui/src/pages/skills ◀ src/talk ◀ ui/src/pages/chat/talk ◀ src/cli/daemon-cli ◀ src/system-agent ◀ src/commands/doctor/shared ◀ src/chat ◀ ui/src/pages/chat/components ◀ src/agents/subagents/spawn ◀ src/security ◀ src/channels/inbound-event ◀ src/cron/service ◀ src/hooks ◀ src/media-understanding ◀ src/media-generation ◀ src/image-generation ◀ src/music-generation ◀ src/realtime-transcription ◀ src/skills/security ◀ src/transcripts ◀ src/video-generation ◀ ui/src/lib/cron ◀ src/agents/tools ◀ packages/memory-host-sdk/src/host ◀ src/acp/control-plane ◀ src/agents/subagents/swarm ◀ src/canvas ◀ src/mcp ◀ src/memory-host-sdk/host ◀ src/status ◀ src/web-search ◀ src/commands ◀ src/pairing ◀ src/gateway/openclaw-id ◀ src/wizard ◀ src/commands/channel-setup ◀ src/agents/embedded-agent-runner/run ◀ src/auto-reply/reply/queue ◀ src/skills/lifecycle ◀ src/templates ◀ src/process/supervisor ◀ src/process/spawn-broker ◀ src/agents/sessions/tools ◀ ui/src/pages/chat ◀ ui/src/components/browser ◀ scripts/lib ◀ scripts/github ◀ scripts/pr-lib ◀ scripts/pre-commit ◀ src/process/supervisor/adapters ◀ src/gateway/server ◀ src/gateway/portals ◀ src/skills/library ◀ src/channels/message ◀ src/channels/turn ◀ src/commands/channels ◀ src/gateway/health ◀ src/skills/runtime ◀ src/skills/discovery ◀ src/agents/cli-runner ◀ src/agents/subagents/completion ◀ src/agents/subagents/announce ◀ src/cli/program ◀ src/cli/capability-cli ◀ src/cli/cron-cli ◀ src/cli/gateway-cli ◀ src/cli/nodes-cli ◀ src/commands/models ◀ src/flows ◀ src/cli/update-cli ◀ src/update ◀ src/gateway/desktop ◀ src/gateway/server-methods ◀ ui/src/pages/config ◀ ui/src/features/github-connections ◀ ui/src/pages/agents ◀ src/node-host ◀ src/cli/node-cli ◀ ui/src/pages/model-providers ◀ ui/src/pages/model-setup ◀ ui/src/pages/new-session ◀ ui/src/pages/agents-home ◀ ui/src/pages/templates ◀ ui/src/pages/profile ◀ ui/src/components/openclaw-id ◀ ui/src/plugins ◀ ui/src/components/board ◀ ui/src/lib/board/widgets ◀ src/agents/command ◀ src/agents/session-maintenance ◀ src/gateway/agent-turn ◀ src/cron/isolated-agent ◀ src/gateway/talk ◀ scripts/control-ui-parity ◀ src/tui ◀ src/commands/doctor/cron ◀ ui/src/pages/custodian ◀ ui/config ◀ ui ◀ scripts ◀ src/hooks/bundled/session-memory ◀ src/agents/agent-hooks ◀ src/channels/plugins/actions ◀ ui/src/pages/plugin ◀ src/model-picker ◀ src/meeting-bot ◀ src/channels/join-intro ◀ src/agents/harness/native-session ◀ src/infra/command-explainer ◀ src/hooks/bundled/bootstrap-extra-files"
+    "layers, lowest first: src/infra ◀ src/provider-runtime ◀ src/shared ◀ src/bootstrap ◀ src/channels/allowlists ◀ src/gateway/methods ◀ src/infra/format-time ◀ ui/src/lib/nodes ◀ src/state ◀ src/skills/workshop-changes ◀ src/config/sessions ◀ src/session-cards ◀ src/config ◀ src/agents ◀ src/memory-host-sdk ◀ ui/src/lib/reactive ◀ ui/src/lib/channels ◀ ui/src/lib/media ◀ ui/src/lib/motion ◀ src/plugins ◀ src/gateway/server/plugins-http ◀ src/storage ◀ ui/src/lib ◀ src/sessions ◀ ui/src/components/solid ◀ ui/src/i18n/locales ◀ ui/src/i18n/lib ◀ src/routing ◀ src/logging ◀ src/boards ◀ src/secrets/store ◀ src/utils ◀ src/auto-reply/usage-bar ◀ src/infra/command-analysis ◀ src/infra/net ◀ src/model-catalog ◀ src/skills/config ◀ src/web ◀ src/process ◀ src/infra/tls ◀ ui/src/lib/sessions ◀ src/plugin-sdk ◀ extensions/codex/src/app-server ◀ extensions/crabbox ◀ extensions/diffs/src ◀ extensions/firecrawl ◀ extensions/logbook/src ◀ extensions/qa-lab ◀ extensions/qa-lab/src ◀ extensions/qa-lab/src/providers/shared ◀ extensions/qa-lab/src/providers/mock-openai ◀ extensions/team-reports/src ◀ extensions/typesafe/src ◀ extensions/workboard/browser/i18n ◀ extensions/workboard/browser/lib/workboard ◀ extensions/workboard/src ◀ src/gateway/openclaw-id/tunnel-child ◀ src/llm/providers/stream-wrappers ◀ src/llm/utils/oauth ◀ src/plugins/contracts ◀ ui/src/lib/chat ◀ src/daemon ◀ ui/src/app ◀ ui/src/components/terminal ◀ ui/src/components ◀ ui/src/lib/board ◀ ui/src/pages/debug ◀ src/agents/auth-profiles ◀ src/media ◀ src/agents/utils ◀ src/agents/modes/interactive/theme ◀ src/cli ◀ src/commands/migrate ◀ src/channels/plugins ◀ src/cron ◀ src/plugins/runtime ◀ src/channels ◀ src/commands/doctor ◀ src/auto-reply ◀ src/infra/outbound ◀ src/agents/schema ◀ src/channels/plugins/outbound ◀ src/secrets ◀ src/channels/status ◀ src/tts ◀ src/web-fetch ◀ src/agents/worktrees ◀ src/projects ◀ src/agents/sessions ◀ src/plugins/compat ◀ src/agents/harness ◀ src/gateway ◀ src/agents/subagents ◀ src/audit ◀ src/channels/message-access ◀ src/commands/status-all ◀ src/decisions ◀ ui/src/api ◀ ui/src/components/desktop ◀ ui/src/lib/config ◀ ui/src/lib/openclaw-id ◀ ui/src/lib/plugins ◀ ui/src/lib/skills ◀ ui/src/pages/activity ◀ ui/src/pages/agents/memory ◀ src/infra/database-engine ◀ src/plugin-state ◀ src/context-engine ◀ src/memory ◀ src/proxy-capture ◀ src/acp ◀ src/secrets/egress-proxy ◀ src/snapshot ◀ src/infra/postgres-sync ◀ src/trajectory ◀ src/agents/failover ◀ src/llm ◀ src/llm/utils ◀ src/agents/runtime ◀ src/agents/sessions/compaction ◀ src/worker ◀ src/agents/sandbox ◀ src/gateway/terminal ◀ src/agents/subagents/registry ◀ src/acp/runtime ◀ src/skills/loading ◀ src/agents/embedded-agent-helpers ◀ src/agents/embedded-agent-runner ◀ src/agents/runtime-plan ◀ src/auto-reply/reply ◀ src/cron/store ◀ ui/src/lib/agents ◀ ui/src/pages/usage ◀ ui/src/pages/plugins ◀ ui/src/pages/skills ◀ src/gateway/worker-environments ◀ src/talk ◀ ui/src/pages/chat/talk ◀ src/cli/daemon-cli ◀ src/system-agent ◀ src/commands/doctor/shared ◀ src/chat ◀ ui/src/pages/chat/components ◀ src/agents/subagents/spawn ◀ src/security ◀ src/channels/inbound-event ◀ src/cron/service ◀ src/hooks ◀ src/media-understanding ◀ src/media-generation ◀ src/image-generation ◀ src/music-generation ◀ src/realtime-transcription ◀ src/skills/security ◀ src/transcripts ◀ src/video-generation ◀ ui/src/lib/cron ◀ src/agents/tools ◀ packages/memory-host-sdk/src/host ◀ src/acp/control-plane ◀ src/agents/subagents/swarm ◀ src/canvas ◀ src/mcp ◀ src/memory-host-sdk/host ◀ src/status ◀ src/web-search ◀ src/commands ◀ src/pairing ◀ src/gateway/openclaw-id ◀ src/wizard ◀ src/commands/channel-setup ◀ src/agents/embedded-agent-runner/run ◀ src/auto-reply/reply/queue ◀ src/skills/lifecycle ◀ src/templates ◀ src/process/supervisor ◀ src/process/spawn-broker ◀ src/agents/sessions/tools ◀ ui/src/pages/chat ◀ ui/src/components/browser ◀ src/gateway/server ◀ src/gateway/portals ◀ src/skills/library ◀ src/channels/message ◀ src/channels/turn ◀ src/commands/channels ◀ src/gateway/health ◀ src/skills/runtime ◀ src/skills/discovery ◀ src/agents/cli-runner ◀ src/agents/subagents/completion ◀ src/agents/subagents/announce ◀ src/cli/program ◀ src/cli/capability-cli ◀ src/cli/cron-cli ◀ src/cli/gateway-cli ◀ src/cli/nodes-cli ◀ src/commands/models ◀ src/flows ◀ ui/src/pages/config ◀ scripts/control-ui-parity ◀ ui/src/features/github-connections ◀ ui/src/pages/agents ◀ scripts/lib ◀ scripts/pr-lib ◀ scripts/pre-commit ◀ src/process/supervisor/adapters ◀ src/cli/update-cli ◀ src/update ◀ src/gateway/desktop ◀ src/gateway/server-methods ◀ src/node-host ◀ src/cli/node-cli ◀ ui/src/pages/model-providers ◀ ui/src/pages/model-setup ◀ ui/src/pages/new-session ◀ ui/src/pages/agents-home ◀ ui/src/pages/templates ◀ ui/src/pages/profile ◀ ui/src/components/openclaw-id ◀ ui/src/plugins ◀ ui/src/components/board ◀ ui/src/lib/board/widgets ◀ src/agents/command ◀ src/agents/session-maintenance ◀ src/gateway/agent-turn ◀ src/cron/isolated-agent ◀ src/gateway/talk ◀ src/tui ◀ src/commands/doctor/cron ◀ ui/config ◀ ui ◀ scripts ◀ ui/src/pages/custodian ◀ src/hooks/bundled/session-memory ◀ src/agents/agent-hooks ◀ src/channels/plugins/actions ◀ ui/src/pages/plugin ◀ src/model-picker ◀ src/meeting-bot ◀ src/channels/join-intro ◀ src/agents/harness/native-session ◀ src/infra/command-explainer ◀ src/hooks/bundled/bootstrap-extra-files"
    ],
    "status": "new"
   },
@@ -3492,13 +3446,15 @@
   },
   {
    "rule": "shallow-module",
-   "key": "src/config/io.runtime.ts",
-   "title": "`src/config/io.runtime.ts` has 3 functions that only pass their arguments on",
-   "at": "src/config/io.runtime.ts:369",
+   "key": "src/infra/worker-task-pool.ts",
+   "title": "`src/infra/worker-task-pool.ts` has 5 functions that only pass their arguments on",
+   "at": "src/infra/worker-task-pool.ts:29",
    "notes": [
-    "src/config/io.runtime.ts:369: promoteConfigSnapshotToLastKnownGood ━▶ createConfigIO().promoteConfigSnapshotToLastKnownGood (src/config/io.factory.ts)",
-    "src/config/io.runtime.ts:375: recoverConfigFromLastKnownGood ━▶ createConfigIO().recoverConfigFromLastKnownGood (src/config/io.factory.ts)",
-    "src/config/io.runtime.ts:382: recoverConfigFromJsonRootSuffix ━▶ createConfigIO().recoverConfigFromJsonRootSuffix (src/config/io.factory.ts)"
+    "src/infra/worker-task-pool.ts:29: WorkerTaskPool.run ━▶ this.core.run (packages/worker-runtime/src/worker-task-pool-core.ts)",
+    "src/infra/worker-task-pool.ts:37: WorkerTaskPool.getSnapshot ━▶ this.core.getSnapshot (packages/worker-runtime/src/worker-task-pool-core.ts)",
+    "src/infra/worker-task-pool.ts:41: WorkerTaskPool.retryFailedRetirements ━▶ this.core.retryFailedRetirements (packages/worker-runtime/src/worker-task-pool-core.ts)",
+    "src/infra/worker-task-pool.ts:45: WorkerTaskPool.rotate ━▶ this.core.rotate (packages/worker-runtime/src/worker-task-pool-core.ts)",
+    "src/infra/worker-task-pool.ts:49: WorkerTaskPool.close ━▶ this.core.close (packages/worker-runtime/src/worker-task-pool-core.ts)"
    ],
    "body": [
     "each one adds a name to learn and hides nothing"
@@ -3507,44 +3463,13 @@
   },
   {
    "rule": "shallow-module",
-   "key": "src/gateway/net.ts",
-   "title": "`src/gateway/net.ts` has 3 functions that only pass their arguments on",
-   "at": "src/gateway/net.ts:34",
+   "key": "ui/src/app/nav-drawer-swipe-loader.ts",
+   "title": "`ui/src/app/nav-drawer-swipe-loader.ts` has 3 functions that only pass their arguments on",
+   "at": "ui/src/app/nav-drawer-swipe-loader.ts:29",
    "notes": [
-    "src/gateway/net.ts:34: normalizeHostHeader ━▶ normalizeLowercaseStringOrEmpty (packages/normalization-core/src/string-coerce.ts)",
-    "src/gateway/net.ts:58: isLoopbackAddress ━▶ isLoopbackIpAddress (packages/net-policy/src/ip.ts)",
-    "src/gateway/net.ts:338: isValidIPv4 ━▶ isCanonicalDottedDecimalIPv4 (packages/net-policy/src/ip.ts)"
-   ],
-   "body": [
-    "each one adds a name to learn and hides nothing"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "shallow-module",
-   "key": "src/infra/device-pairing.ts",
-   "title": "`src/infra/device-pairing.ts` has 3 functions that only pass their arguments on",
-   "at": "src/infra/device-pairing.ts:88",
-   "notes": [
-    "src/infra/device-pairing.ts:88: listDevicePairingReadOnly ━▶ listDevicePairingStoreRecordsReadOnly (src/infra/device-pairing-store-readonly.ts)",
-    "src/infra/device-pairing.ts:92: getPairedDevice ━▶ loadPairedDevicePairingStoreRecordReadOnly (src/infra/device-pairing-store-readonly.ts)",
-    "src/infra/device-pairing.ts:96: getPendingDevicePairing ━▶ loadPendingDevicePairingStoreRecordReadOnly (src/infra/device-pairing-store-readonly.ts)"
-   ],
-   "body": [
-    "each one adds a name to learn and hides nothing"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "shallow-module",
-   "key": "src/infra/sqlite-worker-store.ts",
-   "title": "`src/infra/sqlite-worker-store.ts` has 4 functions that only pass their arguments on",
-   "at": "src/infra/sqlite-worker-store.ts:100",
-   "notes": [
-    "src/infra/sqlite-worker-store.ts:100: reserveSqliteWorkerInputPreparation ━▶ resolveSqliteWorkerBroker().reserveInputPreparation (src/infra/sqlite-worker-broker.ts)",
-    "src/infra/sqlite-worker-store.ts:164: isSqliteWorkerStoreAvailable ━▶ resolveSqliteWorkerBroker().isAvailable (src/infra/sqlite-worker-broker.ts)",
-    "src/infra/sqlite-worker-store.ts:169: getSqliteWorkerActorIdentity ━▶ resolveSqliteWorkerBroker().getActorIdentity (src/infra/sqlite-worker-broker.ts)",
-    "src/infra/sqlite-worker-store.ts:180: hasUnclaimedSharedStateSqliteCleanup ━▶ resolveSqliteWorkerBroker().hasUnclaimedSharedStateCleanup (src/infra/sqlite-worker-broker.ts)"
+    "ui/src/app/nav-drawer-swipe-loader.ts:29: NavDrawerSwipeLoader.connect ━▶ this.owner?.connect (ui/src/app/nav-drawer-swipe.runtime.ts)",
+    "ui/src/app/nav-drawer-swipe-loader.ts:33: NavDrawerSwipeLoader.disconnect ━▶ this.owner?.disconnect (ui/src/app/nav-drawer-swipe.runtime.ts)",
+    "ui/src/app/nav-drawer-swipe-loader.ts:37: NavDrawerSwipeLoader.reset ━▶ this.owner?.reset (ui/src/app/nav-drawer-swipe.runtime.ts)"
    ],
    "body": [
     "each one adds a name to learn and hides nothing"
@@ -3559,6 +3484,18 @@
    "notes": [
     "src/agents/agent-bundle-mcp-combined.ts:310: writes to nativeMcpRuntimeBindings",
     "src/agents/agent-bundle-mcp-runtime.ts:921: writes to nativeMcpRuntimeBindings"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
+   "key": "src/agents/prompt-cache-keep-warm-candidates.ts#promptCacheKeepWarmState",
+   "title": "`promptCacheKeepWarmState` is module state that 2 other files change",
+   "at": "src/agents/prompt-cache-keep-warm-candidates.ts:28",
+   "notes": [
+    "src/agents/prompt-cache-keep-warm.ts:164: writes to promptCacheKeepWarmState",
+    "src/cron/maintenance.ts:55: writes to promptCacheKeepWarmState"
    ],
    "body": [],
    "status": "new"
@@ -3639,6 +3576,18 @@
   },
   {
    "rule": "shared-state",
+   "key": "src/config/sessions/session-accessor.sqlite-entry-cache-publication-state.ts#preparedSharingChanges",
+   "title": "`preparedSharingChanges` is module state that 2 other files change",
+   "at": "src/config/sessions/session-accessor.sqlite-entry-cache-publication-state.ts:574",
+   "notes": [
+    "src/config/sessions/session-accessor.sqlite-entry-cache-publication.ts:65: writes to preparedSharingChanges",
+    "src/config/sessions/session-transcript-authority.ts:81: writes to preparedSharingChanges"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
    "key": "src/config/sessions/session-accessor.sqlite-entry-cache-state.ts#sessionEntryCaches",
    "title": "`sessionEntryCaches` is module state that 3 other files change",
    "at": "src/config/sessions/session-accessor.sqlite-entry-cache-state.ts:29",
@@ -3669,7 +3618,7 @@
    "at": "src/infra/sqlite-database-admission-context.ts:18",
    "notes": [
     "src/infra/sqlite-database-admission-descriptor.ts:255: writes to state",
-    "src/infra/sqlite-database-admission.ts:322: writes to state"
+    "src/infra/sqlite-database-admission.ts:192: writes to state"
    ],
    "body": [],
    "status": "new"
@@ -3730,6 +3679,18 @@
   },
   {
    "rule": "shared-state",
+   "key": "src/state/openclaw-agent-db-lifecycle.ts#cache",
+   "title": "`cache` is module state that 2 other files change",
+   "at": "src/state/openclaw-agent-db-lifecycle.ts:84",
+   "notes": [
+    "src/state/openclaw-agent-db-admission.ts:583: writes to cache",
+    "src/state/openclaw-agent-db.ts:249: writes to cache"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "shared-state",
    "key": "src/transcripts/capture-startup.ts#activeSessions",
    "title": "`activeSessions` is module state that 2 other files change",
    "at": "src/transcripts/capture-startup.ts:70",
@@ -3743,7 +3704,7 @@
   {
    "rule": "shared-state",
    "key": "ui/src/i18n/locales/en.ts#en",
-   "title": "`en` is module state that 14 other files change",
+   "title": "`en` is module state that 15 other files change",
    "at": "ui/src/i18n/locales/en.ts:1997",
    "notes": [
     "ui/src/i18n/locales/en-activity.ts:314: writes to en",
@@ -3756,7 +3717,7 @@
     "ui/src/i18n/locales/en-portals.ts:65: writes to en"
    ],
    "body": [
-    "and 6 more writers"
+    "and 7 more writers"
    ],
    "status": "new"
   },
@@ -3979,7 +3940,7 @@
   {
    "rule": "wide-directory",
    "key": "extensions/qa-lab/src",
-   "title": "`extensions/qa-lab/src/` is wide: it holds 185 files and directories, more than 40",
+   "title": "`extensions/qa-lab/src/` is wide: it holds 181 files and directories, more than 40",
    "at": "extensions/qa-lab/src/agentic-parity-cache-usage.ts",
    "notes": [],
    "body": [],
@@ -4132,7 +4093,7 @@
   {
    "rule": "wide-directory",
    "key": "scripts",
-   "title": "`scripts/` is wide: it holds 594 files and directories, more than 40",
+   "title": "`scripts/` is wide: it holds 558 files and directories, more than 40",
    "at": "scripts/acp-reset-timeout-proof.ts",
    "notes": [],
    "body": [],
@@ -4141,7 +4102,7 @@
   {
    "rule": "wide-directory",
    "key": "scripts/lib",
-   "title": "`scripts/lib/` is wide: it holds 665 files and directories, more than 40",
+   "title": "`scripts/lib/` is wide: it holds 612 files and directories, more than 40",
    "at": "scripts/lib/actions-artifact-archive.mjs",
    "notes": [],
    "body": [],
@@ -4150,7 +4111,7 @@
   {
    "rule": "wide-directory",
    "key": "scripts/perf",
-   "title": "`scripts/perf/` is wide: it holds 867 files and directories, more than 40",
+   "title": "`scripts/perf/` is wide: it holds 864 files and directories, more than 40",
    "at": "scripts/perf/2312-oldgen-fixture.ts",
    "notes": [],
    "body": [],
@@ -4204,7 +4165,7 @@
   {
    "rule": "wide-directory",
    "key": "src/agents/embedded-agent-runner",
-   "title": "`src/agents/embedded-agent-runner/` is wide: it holds 142 files and directories, more than 40",
+   "title": "`src/agents/embedded-agent-runner/` is wide: it holds 141 files and directories, more than 40",
    "at": "src/agents/embedded-agent-runner/abort.ts",
    "notes": [],
    "body": [],
@@ -4402,7 +4363,7 @@
   {
    "rule": "wide-directory",
    "key": "src/cron",
-   "title": "`src/cron/` is wide: it holds 128 files and directories, more than 40",
+   "title": "`src/cron/` is wide: it holds 127 files and directories, more than 40",
    "at": "src/cron/active-hours.ts",
    "notes": [],
    "body": [],
@@ -4456,7 +4417,7 @@
   {
    "rule": "wide-directory",
    "key": "src/gateway",
-   "title": "`src/gateway/` is wide: it holds 1198 files and directories, more than 40",
+   "title": "`src/gateway/` is wide: it holds 1197 files and directories, more than 40",
    "at": "src/gateway/active-sessions-shutdown-drain.ts",
    "notes": [],
    "body": [],
@@ -4654,7 +4615,7 @@
   {
    "rule": "wide-directory",
    "key": "src/state",
-   "title": "`src/state/` is wide: it holds 467 files and directories, more than 40",
+   "title": "`src/state/` is wide: it holds 465 files and directories, more than 40",
    "at": "src/state/agent-creation-claim.ts",
    "notes": [],
    "body": [],

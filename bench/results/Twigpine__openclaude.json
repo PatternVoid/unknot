@@ -5,10 +5,11 @@
  "created": "2026-04-01",
  "pushed": "2026-11-24",
  "desc": "runs anywhere. uses anything",
- "measuredAt": "2026-11-28T12:40:55.188Z",
+ "measuredAt": "2026-11-29T13:01:24.456Z",
  "commit": "9b92b89ccbaf7fc070b5ee0c01a2126bb7930643",
- "seconds": 8.3,
- "files": 2585,
+ "seconds": 8.8,
+ "files": 2579,
+ "unresolved": 0,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -98,6 +99,21 @@
   },
   {
    "rule": "import-cycle",
+   "key": "src/commands.ts <-> src/context.ts <-> src/query.ts <-> src/services/compact/autoCompact.ts <-> src/services/compact/postCompactCleanup.ts <-> src/services/tools/StreamingToolExecutor.ts <-> src/services/tools/toolExecution.ts <-> src/services/tools/toolOrchestration.ts <-> src/tools.ts <-> src/tools/AgentTool/AgentTool.tsx <-> src/tools/AgentTool/UI.tsx <-> src/tools/AgentTool/runAgent.ts <-> src/tools/SkillTool/SkillTool.ts <-> src/tools/SkillTool/prompt.ts <-> src/utils/analyzeContext.ts <-> src/utils/api.ts <-> src/utils/attachments.ts <-> src/utils/claudemd.ts <-> src/utils/conversationRecovery.ts <-> src/utils/fileHistory.ts <-> src/utils/forkedAgent.ts <-> src/utils/gracefulShutdown.ts <-> src/utils/hooks.ts <-> src/utils/hooks/execAgentHook.ts <-> src/utils/hooks/execPromptHook.ts <-> src/utils/hooks/fileChangedWatcher.ts <-> src/utils/hooks/hookHelpers.ts <-> src/utils/markdownConfigLoader.ts <-> src/utils/messageQueueManager.ts <-> src/utils/messages.ts <-> src/utils/messages/apiTransform.ts <-> src/utils/pdf.ts <-> src/utils/permissions/PermissionUpdate.ts <-> src/utils/permissions/classifierDecision.ts <-> src/utils/permissions/filesystem.ts <-> src/utils/permissions/permissionSetup.ts <-> src/utils/permissions/permissions.ts <-> src/utils/permissions/yoloClassifier.ts <-> src/utils/plugins/cacheUtils.ts <-> src/utils/plugins/installedPluginsManager.ts <-> src/utils/plugins/loadPluginAgents.ts <-> src/utils/plugins/loadPluginCommands.ts <-> src/utils/plugins/loadPluginHooks.ts <-> src/utils/plugins/loadPluginOutputStyles.ts <-> src/utils/plugins/marketplaceHelpers.ts <-> src/utils/plugins/marketplaceManager.ts <-> src/utils/plugins/pluginInstallationHelpers.ts <-> src/utils/plugins/pluginLoader.ts <-> src/utils/promptShellExecution.ts <-> src/utils/sessionStart.ts <-> src/utils/sessionStorage.ts <-> src/utils/task/framework.ts <-> src/utils/tokens.ts <-> src/utils/toolResultStorage.ts <-> src/utils/toolSearch.ts",
+   "title": "55 files import each other",
+   "at": "src/query.ts",
+   "notes": [
+    "src/query.ts imports src/utils/forkedAgent.ts",
+    "src/utils/forkedAgent.ts imports src/query.ts"
+   ],
+   "body": [
+    "in the cycle: src/commands.ts, src/context.ts, src/query.ts, src/services/compact/autoCompact.ts, src/services/compact/postCompactCleanup.ts, src/services/tools/StreamingToolExecutor.ts, src/services/tools/toolExecution.ts, and 48 more"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
    "key": "src/components/MessageRow.tsx <-> src/components/Messages.tsx",
    "title": "2 files import each other",
    "at": "src/components/MessageRow.tsx",
@@ -138,6 +154,92 @@
   },
   {
    "rule": "import-cycle",
+   "key": "src/memdir/memdir.ts <-> src/memdir/teamMemPrompts.ts",
+   "title": "2 files import each other",
+   "at": "src/memdir/memdir.ts",
+   "notes": [
+    "src/memdir/memdir.ts imports src/memdir/teamMemPrompts.ts",
+    "src/memdir/teamMemPrompts.ts imports src/memdir/memdir.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/services/api/claude.ts <-> src/services/api/errors.ts <-> src/services/api/logging.ts <-> src/services/api/withRetry.ts <-> src/services/claudeAiLimits.ts",
+   "title": "5 files import each other",
+   "at": "src/services/api/claude.ts",
+   "notes": [
+    "src/services/api/claude.ts imports src/services/claudeAiLimits.ts",
+    "src/services/claudeAiLimits.ts imports src/services/api/claude.ts"
+   ],
+   "body": [
+    "in the cycle: src/services/api/claude.ts, src/services/api/errors.ts, src/services/api/logging.ts, src/services/api/withRetry.ts, src/services/claudeAiLimits.ts"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/services/mcp/auth.ts <-> src/services/mcp/claudeai.ts <-> src/services/mcp/client.ts <-> src/services/mcp/config.ts <-> src/services/mcp/utils.ts",
+   "title": "5 files import each other",
+   "at": "src/services/mcp/claudeai.ts",
+   "notes": [
+    "src/services/mcp/claudeai.ts imports src/services/mcp/client.ts",
+    "src/services/mcp/client.ts imports src/services/mcp/claudeai.ts"
+   ],
+   "body": [
+    "in the cycle: src/services/mcp/auth.ts, src/services/mcp/claudeai.ts, src/services/mcp/client.ts, src/services/mcp/config.ts, src/services/mcp/utils.ts"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/services/PromptSuggestion/promptSuggestion.ts <-> src/services/PromptSuggestion/speculation.ts",
+   "title": "2 files import each other",
+   "at": "src/services/PromptSuggestion/promptSuggestion.ts",
+   "notes": [
+    "src/services/PromptSuggestion/promptSuggestion.ts imports src/services/PromptSuggestion/speculation.ts",
+    "src/services/PromptSuggestion/speculation.ts imports src/services/PromptSuggestion/promptSuggestion.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/tools/BashTool/BashTool.tsx <-> src/tools/BashTool/bashCommandHelpers.ts <-> src/tools/BashTool/bashPermissions.ts <-> src/tools/BashTool/modeValidation.ts <-> src/tools/BashTool/pathValidation.ts <-> src/tools/BashTool/readOnlyValidation.ts <-> src/tools/BashTool/shouldUseSandbox.ts",
+   "title": "7 files import each other",
+   "at": "src/tools/BashTool/BashTool.tsx",
+   "notes": [
+    "src/tools/BashTool/BashTool.tsx imports src/tools/BashTool/bashPermissions.ts",
+    "src/tools/BashTool/bashPermissions.ts imports src/tools/BashTool/BashTool.tsx"
+   ],
+   "body": [
+    "in the cycle: src/tools/BashTool/BashTool.tsx, src/tools/BashTool/bashCommandHelpers.ts, src/tools/BashTool/bashPermissions.ts, src/tools/BashTool/modeValidation.ts, src/tools/BashTool/pathValidation.ts, src/tools/BashTool/readOnlyValidation.ts, src/tools/BashTool/shouldUseSandbox.ts"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/utils/auth.ts <-> src/utils/betas.ts <-> src/utils/context.ts <-> src/utils/fastMode.ts <-> src/utils/model/bedrock.ts <-> src/utils/model/model.ts <-> src/utils/model/modelAllowlist.ts <-> src/utils/model/modelStrings.ts <-> src/utils/modelCost.ts",
+   "title": "9 files import each other",
+   "at": "src/utils/auth.ts",
+   "notes": [
+    "src/utils/auth.ts imports src/utils/betas.ts",
+    "src/utils/betas.ts imports src/utils/auth.ts"
+   ],
+   "body": [
+    "in the cycle: src/utils/auth.ts, src/utils/betas.ts, src/utils/context.ts, src/utils/fastMode.ts, src/utils/model/bedrock.ts, src/utils/model/model.ts, src/utils/model/modelAllowlist.ts, and 2 more"
+   ],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
    "key": "src/utils/debug.ts <-> src/utils/fsOperations.ts <-> src/utils/slowOperations.ts",
    "title": "3 files import each other",
    "at": "src/utils/debug.ts",
@@ -172,6 +274,59 @@
     "src/utils/git/gitFilesystem.ts imports src/utils/git.ts"
    ],
    "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/utils/hooks/hooksSettings.ts <-> src/utils/hooks/sessionHooks.ts",
+   "title": "2 files import each other",
+   "at": "src/utils/hooks/hooksSettings.ts",
+   "notes": [
+    "src/utils/hooks/hooksSettings.ts imports src/utils/hooks/sessionHooks.ts",
+    "src/utils/hooks/sessionHooks.ts imports src/utils/hooks/hooksSettings.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/utils/nativeInstaller/download.ts <-> src/utils/nativeInstaller/installer.ts",
+   "title": "2 files import each other",
+   "at": "src/utils/nativeInstaller/download.ts",
+   "notes": [
+    "src/utils/nativeInstaller/download.ts imports src/utils/nativeInstaller/installer.ts",
+    "src/utils/nativeInstaller/installer.ts imports src/utils/nativeInstaller/download.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/utils/providerProfile.ts <-> src/utils/providerValidation.ts",
+   "title": "2 files import each other",
+   "at": "src/utils/providerProfile.ts",
+   "notes": [
+    "src/utils/providerProfile.ts imports src/utils/providerValidation.ts",
+    "src/utils/providerValidation.ts imports src/utils/providerProfile.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/utils/swarm/backends/PaneBackendExecutor.ts <-> src/utils/swarm/backends/registry.ts <-> src/utils/swarm/teammateLayoutManager.ts",
+   "title": "3 files import each other",
+   "at": "src/utils/swarm/backends/PaneBackendExecutor.ts",
+   "notes": [
+    "src/utils/swarm/backends/PaneBackendExecutor.ts imports src/utils/swarm/teammateLayoutManager.ts",
+    "src/utils/swarm/teammateLayoutManager.ts imports src/utils/swarm/backends/registry.ts",
+    "src/utils/swarm/backends/registry.ts imports src/utils/swarm/backends/PaneBackendExecutor.ts"
+   ],
+   "body": [],
+   "part": "module-cycle",
    "status": "new"
   },
   {
@@ -285,7 +440,7 @@
   {
    "rule": "long-file",
    "key": "src/main.tsx",
-   "title": "`src/main.tsx` is long: it has 3409 lines, more than 1500",
+   "title": "`src/main.tsx` is long: it has 3407 lines, more than 1500",
    "at": "src/main.tsx:1",
    "notes": [],
    "body": [],
@@ -465,7 +620,7 @@
   {
    "rule": "module-cycle",
    "key": "src/assistant <-> src/bootstrap <-> src/bridge <-> src/buddy <-> src/cli <-> src/cli/handlers <-> src/cli/transports <-> src/commands <-> src/commands/add-dir <-> src/commands/context <-> src/commands/extra-usage <-> src/commands/fast <-> src/commands/login <-> src/commands/logout <-> src/commands/review <-> src/commands/terminalSetup <-> src/components <-> src/components/CustomSelect <-> src/components/LogoV2 <-> src/components/ManagedSettingsSecurityDialog <-> src/components/PromptInput <-> src/components/Spinner <-> src/components/design-system <-> src/components/messages <-> src/components/messages/UserToolResultMessage <-> src/components/permissions <-> src/components/permissions/ComputerUseApproval <-> src/components/permissions/rules <-> src/components/shell <-> src/components/tasks <-> src/components/teams <-> src/constants <-> src/context <-> src/coordinator <-> src/entrypoints <-> src/entrypoints/sdk <-> src/hooks <-> src/hooks/toolPermission <-> src/i18n <-> src/ink <-> src/ink/components <-> src/ink/events <-> src/ink/hooks <-> src/ink/termio <-> src/integrations <-> src/integrations/aimlapi <-> src/integrations/gateways <-> src/keybindings <-> src/memdir <-> src/outputStyles <-> src/plugins <-> src/remote <-> src/schemas <-> src/server <-> src/services <-> src/services/AgentSummary <-> src/services/MagicDocs <-> src/services/PromptSuggestion <-> src/services/SessionMemory <-> src/services/analytics <-> src/services/api <-> src/services/autoDream <-> src/services/compact <-> src/services/extractMemories <-> src/services/github <-> src/services/goal <-> src/services/lsp <-> src/services/mcp <-> src/services/oauth <-> src/services/plugins <-> src/services/policyLimits <-> src/services/remoteManagedSettings <-> src/services/settingsSync <-> src/services/teamMemorySync <-> src/services/tools <-> src/services/usage <-> src/skills <-> src/state <-> src/tasks <-> src/tasks/DreamTask <-> src/tasks/InProcessTeammateTask <-> src/tasks/LocalAgentTask <-> src/tasks/LocalShellTask <-> src/tasks/LocalWorkflowTask <-> src/tasks/McpServerTask <-> src/tasks/MonitorMcpTask <-> src/tasks/RemoteAgentTask <-> src/tools/AgentTool <-> src/tools/AgentTool/built-in <-> src/tools/AskUserQuestionTool <-> src/tools/BashTool <-> src/tools/BriefTool <-> src/tools/EnterPlanModeTool <-> src/tools/EnterWorktreeTool <-> src/tools/ExitPlanModeTool <-> src/tools/ExitWorktreeTool <-> src/tools/FileEditTool <-> src/tools/FileReadTool <-> src/tools/FileWriteTool <-> src/tools/GlobTool <-> src/tools/GrepTool <-> src/tools/LSPTool <-> src/tools/ListMcpResourcesTool <-> src/tools/MCPTool <-> src/tools/McpAuthTool <-> src/tools/MonitorTool <-> src/tools/NotebookEditTool <-> src/tools/OverflowTestTool <-> src/tools/PowerShellTool <-> src/tools/REPLTool <-> src/tools/ReadMcpResourceTool <-> src/tools/ReviewArtifactTool <-> src/tools/ScheduleCronTool <-> src/tools/SendMessageTool <-> src/tools/SkillTool <-> src/tools/SleepTool <-> src/tools/SnipTool <-> src/tools/SyntheticOutputTool <-> src/tools/TaskCreateTool <-> src/tools/TaskGetTool <-> src/tools/TaskListTool <-> src/tools/TaskOutputTool <-> src/tools/TaskStopTool <-> src/tools/TaskUpdateTool <-> src/tools/TeamCreateTool <-> src/tools/TeamDeleteTool <-> src/tools/TodoWriteTool <-> src/tools/ToolSearchTool <-> src/tools/WebFetchTool <-> src/tools/WebSearchTool <-> src/tools/WorkflowTool <-> src/tools/firecrawl <-> src/tools/shared <-> src/types <-> src/utils <-> src/utils/background/remote <-> src/utils/bash <-> src/utils/claudeInChrome <-> src/utils/computerUse <-> src/utils/diagnostics <-> src/utils/filePersistence <-> src/utils/git <-> src/utils/hooks <-> src/utils/messages <-> src/utils/model <-> src/utils/nativeInstaller <-> src/utils/permissions <-> src/utils/plugins <-> src/utils/powershell <-> src/utils/sandbox <-> src/utils/secureStorage <-> src/utils/settings <-> src/utils/shell <-> src/utils/skills <-> src/utils/swarm <-> src/utils/swarm/backends <-> src/utils/task <-> src/utils/telemetry <-> src/utils/teleport <-> src/utils/ultraplan <-> src/vim <-> src/voice",
-   "title": "162 modules import each other; 829 imports go against the layers",
+   "title": "162 modules import each other; 827 imports go against the layers",
    "at": "src/bootstrap/state.ts",
    "notes": [
     "upward import: src/bootstrap/state.ts -> src/utils/settings/settingsCache.ts",
@@ -501,16 +656,17 @@
   },
   {
    "rule": "prop-drilling",
-   "key": "src/components/permissions/BashPermissionRequest/BashPermissionRequest.tsx#BashPermissionRequestInner.workerBadge",
-   "title": "`workerBadge` passes through 3 components that never use it",
-   "at": "src/components/permissions/BashPermissionRequest/BashPermissionRequest.tsx:356",
+   "key": "src/components/permissions/BashPermissionRequest/BashPermissionRequest.tsx#BashPermissionRequest.workerBadge",
+   "title": "`workerBadge` passes through 4 components that never use it",
+   "at": "src/components/permissions/BashPermissionRequest/BashPermissionRequest.tsx:125",
    "notes": [
+    "src/components/permissions/BashPermissionRequest/BashPermissionRequest.tsx:125: BashPermissionRequest only hands `workerBadge` down",
     "src/components/permissions/BashPermissionRequest/BashPermissionRequest.tsx:356: BashPermissionRequestInner only hands `workerBadge` down",
     "src/components/permissions/SharedShellPermissionRequest.tsx:89: SharedShellPermissionRequest only hands `workerBadge` down",
     "src/components/permissions/PermissionScaffold.tsx:42: PermissionScaffold only hands `workerBadge` down"
    ],
    "body": [
-    "BashPermissionRequestInner ━▶ SharedShellPermissionRequest ━▶ PermissionScaffold ━▶ PermissionDialog"
+    "BashPermissionRequest ━▶ BashPermissionRequestInner ━▶ SharedShellPermissionRequest ━▶ PermissionScaffold ━▶ PermissionDialog"
    ],
    "status": "new"
   },
@@ -546,6 +702,21 @@
   },
   {
    "rule": "prop-drilling",
+   "key": "src/components/permissions/PowerShellPermissionRequest/PowerShellPermissionRequest.tsx#PowerShellPermissionRequest.workerBadge",
+   "title": "`workerBadge` passes through 3 components that never use it",
+   "at": "src/components/permissions/PowerShellPermissionRequest/PowerShellPermissionRequest.tsx:173",
+   "notes": [
+    "src/components/permissions/PowerShellPermissionRequest/PowerShellPermissionRequest.tsx:173: PowerShellPermissionRequest only hands `workerBadge` down",
+    "src/components/permissions/SharedShellPermissionRequest.tsx:89: SharedShellPermissionRequest only hands `workerBadge` down",
+    "src/components/permissions/PermissionScaffold.tsx:42: PermissionScaffold only hands `workerBadge` down"
+   ],
+   "body": [
+    "PowerShellPermissionRequest ━▶ SharedShellPermissionRequest ━▶ PermissionScaffold ━▶ PermissionDialog"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
    "key": "src/components/permissions/SkillPermissionRequest/SkillPermissionRequest.tsx#SkillPermissionRequest.workerBadge",
    "title": "`workerBadge` passes through 3 components that never use it",
    "at": "src/components/permissions/SkillPermissionRequest/SkillPermissionRequest.tsx:159",
@@ -571,36 +742,6 @@
    ],
    "body": [
     "WebFetchPermissionRequest ━▶ PermissionPrompt ━▶ PermissionScaffold ━▶ PermissionDialog"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "shallow-module",
-   "key": "src/services/api/openaiShim.ts",
-   "title": "`src/services/api/openaiShim.ts` has 3 functions that only pass their arguments on",
-   "at": "src/services/api/openaiShim.ts:217",
-   "notes": [
-    "src/services/api/openaiShim.ts:217: convertSystemPrompt ━▶ convertSystemPromptImpl (src/services/api/openaiShim/messageConversion.ts)",
-    "src/services/api/openaiShim.ts:327: normalizeSchemaForOpenAI ━▶ normalizeSchemaForOpenAIModule (src/services/api/openaiShim/toolConversion.ts)",
-    "src/services/api/openaiShim.ts:352: headersWithRequestUrl ━▶ buildHeadersWithRequestUrl (src/services/api/openaiShim/clientDispatch.ts)"
-   ],
-   "body": [
-    "each one adds a name to learn and hides nothing"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "shallow-module",
-   "key": "src/services/api/openaiShim/responseAdapters.ts",
-   "title": "`src/services/api/openaiShim/responseAdapters.ts` has 3 functions that only pass their arguments on",
-   "at": "src/services/api/openaiShim/responseAdapters.ts:62",
-   "notes": [
-    "src/services/api/openaiShim/responseAdapters.ts:62: findXmlToolCallOpener ━▶ findXmlToolCallOpenerModule (src/services/api/openaiShim/xmlToolCallParsing.ts)",
-    "src/services/api/openaiShim/responseAdapters.ts:66: isHy3Model ━▶ isHy3ModelModule (src/services/api/openaiShim/xmlToolCallParsing.ts)",
-    "src/services/api/openaiShim/responseAdapters.ts:74: trailingXmlOpenerPrefixLen ━▶ trailingXmlOpenerPrefixLenModule (src/services/api/openaiShim/xmlToolCallParsing.ts)"
-   ],
-   "body": [
-    "each one adds a name to learn and hides nothing"
    ],
    "status": "new"
   },
@@ -787,7 +928,7 @@
   {
    "rule": "wide-directory",
    "key": "src/utils",
-   "title": "`src/utils/` is wide: it holds 434 files and directories, more than 40",
+   "title": "`src/utils/` is wide: it holds 430 files and directories, more than 40",
    "at": "src/utils/CircularBuffer.ts",
    "notes": [],
    "body": [],

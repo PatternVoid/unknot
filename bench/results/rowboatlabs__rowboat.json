@@ -5,10 +5,11 @@
  "created": "2025-01-13",
  "pushed": "2026-11-25",
  "desc": "Your agent team, in one group chat.",
- "measuredAt": "2026-11-28T12:47:45.899Z",
+ "measuredAt": "2026-11-29T13:09:19.160Z",
  "commit": "03a81c2e223660b4dce7ca9c96d49b998635ed66",
- "seconds": 6.4,
- "files": 1245,
+ "seconds": 7.9,
+ "files": 1248,
+ "unresolved": 0,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -295,15 +296,6 @@
    "status": "new"
   },
   {
-   "rule": "long-file",
-   "key": "apps/x/packages/core/src/runtime/assembly/skills/pdf-slides/skill.ts",
-   "title": "`apps/x/packages/core/src/runtime/assembly/skills/pdf-slides/skill.ts` is long: it has 2607 lines, more than 1500",
-   "at": "apps/x/packages/core/src/runtime/assembly/skills/pdf-slides/skill.ts:1",
-   "notes": [],
-   "body": [],
-   "status": "new"
-  },
-  {
    "rule": "module-cycle",
    "key": "apps/x/apps/mobile/src/components <-> apps/x/apps/mobile/src/lib",
    "title": "2 modules import each other; 1 import goes against the layers",
@@ -570,26 +562,6 @@
    ],
    "body": [
     "SpaceRail ━▶ ServerSpaceNavigation ━▶ ChatList ━▶ ThreadsRow"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "shallow-module",
-   "key": "apps/harbor/packages/server/src/service.ts",
-   "title": "`apps/harbor/packages/server/src/service.ts` has 145 functions that only pass their arguments on",
-   "at": "apps/harbor/packages/server/src/service.ts:136",
-   "notes": [
-    "apps/harbor/packages/server/src/service.ts:136: HarborService.attachConnectors ━▶ this.agents.attachConnectors (apps/harbor/packages/server/src/core/agents.ts)",
-    "apps/harbor/packages/server/src/service.ts:141: HarborService.attachHosting ━▶ this.hosting.attach (apps/harbor/packages/server/src/core/hosting.ts)",
-    "apps/harbor/packages/server/src/service.ts:145: HarborService.startHosting ━▶ this.hosting.start (apps/harbor/packages/server/src/core/hosting.ts)",
-    "apps/harbor/packages/server/src/service.ts:153: HarborService.attachGraph ━▶ this.graph.attach (apps/harbor/packages/server/src/core/graph.ts)",
-    "apps/harbor/packages/server/src/service.ts:163: HarborService.setSpaceGraph ━▶ this.graph.setEnabled (apps/harbor/packages/server/src/core/graph.ts)",
-    "apps/harbor/packages/server/src/service.ts:166: HarborService.getSpaceGraph ━▶ this.graph.read (apps/harbor/packages/server/src/core/graph.ts)",
-    "apps/harbor/packages/server/src/service.ts:184: HarborService.requireMember ━▶ this.k.requireMember (apps/harbor/packages/server/src/core/kernel.ts)",
-    "apps/harbor/packages/server/src/service.ts:189: HarborService.me ━▶ this.spaces.me (apps/harbor/packages/server/src/core/spaces.ts)"
-   ],
-   "body": [
-    "each one adds a name to learn and hides nothing"
    ],
    "status": "new"
   },

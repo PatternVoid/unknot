@@ -1,0 +1,1 @@
+declare function Entity(): ClassDecorator;

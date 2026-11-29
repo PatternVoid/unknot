@@ -5,10 +5,11 @@
  "created": "2026-05-11",
  "pushed": "2026-11-26",
  "desc": "The open-source Claude Motion & CapCut alternative. Turn a reference video into editable motion graphics with your brand kit. Export MP4s fo",
- "measuredAt": "2026-11-28T12:48:22.421Z",
+ "measuredAt": "2026-11-29T13:10:35.558Z",
  "commit": "40617226cb55546755fa6892ad9d87ca6330b777",
- "seconds": 7.3,
- "files": 1755,
+ "seconds": 11.8,
+ "files": 2683,
+ "unresolved": 0,
  "findings": [
   {
    "rule": "duplicate-type",
@@ -18,6 +19,42 @@
    "notes": [
     "packages/edit-core/source-patcher.ts:125: a copy of PatchTarget",
     "studio/src/hooks/useGroupCommits.ts:35: a copy of PatchTarget"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "shared/project-validation.ts#ProjectCatalog <-> studio/src/motion/useWorkspace.ts#ProjectCatalog",
+   "title": "`ProjectCatalog` is declared 2 times with the same 4 members",
+   "at": "shared/project-validation.ts:42",
+   "notes": [
+    "shared/project-validation.ts:42: a copy of ProjectCatalog",
+    "studio/src/motion/useWorkspace.ts:28: a copy of ProjectCatalog"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "shared/project-validation.ts#SavedProject <-> studio/src/motion/useWorkspace.ts#SavedProject",
+   "title": "`SavedProject` is declared 2 times with the same 7 members",
+   "at": "shared/project-validation.ts:33",
+   "notes": [
+    "shared/project-validation.ts:33: a copy of SavedProject",
+    "studio/src/motion/useWorkspace.ts:24: a copy of SavedProject"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "duplicate-type",
+   "key": "src/services/model-gateway.ts#GatewayTaskOutput <-> src/workers/media-generate.ts#GatewayTaskOutput",
+   "title": "`GatewayTaskOutput` is declared 2 times with the same 6 members",
+   "at": "src/services/model-gateway.ts:61",
+   "notes": [
+    "src/services/model-gateway.ts:61: a copy of GatewayTaskOutput",
+    "src/workers/media-generate.ts:62: a copy of GatewayTaskOutput"
    ],
    "body": [],
    "status": "new"
@@ -50,6 +87,46 @@
   },
   {
    "rule": "import-cycle",
+   "key": "src/infra/storage.ts <-> src/infra/text-revisions.ts",
+   "title": "2 files import each other",
+   "at": "src/infra/storage.ts",
+   "notes": [
+    "src/infra/storage.ts imports src/infra/text-revisions.ts",
+    "src/infra/text-revisions.ts imports src/infra/storage.ts"
+   ],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/services/mock-model-adapter.ts <-> src/services/model-gateway.ts <-> src/services/opendesign-adapter.ts",
+   "title": "3 files import each other",
+   "at": "src/services/mock-model-adapter.ts",
+   "notes": [
+    "src/services/mock-model-adapter.ts imports src/services/model-gateway.ts",
+    "src/services/model-gateway.ts imports src/services/mock-model-adapter.ts"
+   ],
+   "body": [
+    "in the cycle: src/services/mock-model-adapter.ts, src/services/model-gateway.ts, src/services/opendesign-adapter.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
+   "key": "src/services/motion-component-registry.ts <-> src/services/project-files-service.ts <-> src/services/project-text-edits.ts",
+   "title": "3 files import each other",
+   "at": "src/services/project-files-service.ts",
+   "notes": [
+    "src/services/project-files-service.ts imports src/services/project-text-edits.ts",
+    "src/services/project-text-edits.ts imports src/services/project-files-service.ts"
+   ],
+   "body": [
+    "in the cycle: src/services/motion-component-registry.ts, src/services/project-files-service.ts, src/services/project-text-edits.ts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "import-cycle",
    "key": "studio/src/motion/ApplicationChrome.tsx <-> studio/src/motion/WorkspaceFrame.tsx",
    "title": "2 files import each other",
    "at": "studio/src/motion/ApplicationChrome.tsx",
@@ -74,9 +151,72 @@
   },
   {
    "rule": "long-file",
+   "key": "design-projects.ts",
+   "title": "`design-projects.ts` is long: it has 1697 lines, more than 1500",
+   "at": "design-projects.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
    "key": "desktop/src/main.ts",
-   "title": "`desktop/src/main.ts` is long: it has 2220 lines, more than 1500",
+   "title": "`desktop/src/main.ts` is long: it has 2215 lines, more than 1500",
    "at": "desktop/src/main.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/auth/store.ts",
+   "title": "`src/auth/store.ts` is long: it has 1673 lines, more than 1500",
+   "at": "src/auth/store.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/entrypoints/api.ts",
+   "title": "`src/entrypoints/api.ts` is long: it has 3124 lines, more than 1500",
+   "at": "src/entrypoints/api.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/services/asset-library-service.ts",
+   "title": "`src/services/asset-library-service.ts` is long: it has 1842 lines, more than 1500",
+   "at": "src/services/asset-library-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/services/project-files-service.ts",
+   "title": "`src/services/project-files-service.ts` is long: it has 1571 lines, more than 1500",
+   "at": "src/services/project-files-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/services/workspace-service.ts",
+   "title": "`src/services/workspace-service.ts` is long: it has 1563 lines, more than 1500",
+   "at": "src/services/workspace-service.ts:1",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "long-file",
+   "key": "src/workers/media-ingest.ts",
+   "title": "`src/workers/media-ingest.ts` is long: it has 3129 lines, more than 1500",
+   "at": "src/workers/media-ingest.ts:1",
    "notes": [],
    "body": [],
    "status": "new"
@@ -110,40 +250,43 @@
   },
   {
    "rule": "module-cycle",
-   "key": "packages/edit-core <-> shared",
-   "title": "2 modules import each other; 3 imports go against the layers",
-   "at": "packages/edit-core/asset-placement.ts",
+   "key": "gateway <-> scripts <-> src/services <-> src/studio/engine <-> src/workers <-> studio/src/captions <-> studio/src/captions/components <-> studio/src/components <-> studio/src/components/dock <-> studio/src/components/editor <-> studio/src/components/feedback <-> studio/src/components/nle <-> studio/src/components/panels <-> studio/src/components/renders <-> studio/src/components/sidebar <-> studio/src/components/ui <-> studio/src/contexts <-> studio/src/design <-> studio/src/design/scenes <-> studio/src/hooks <-> studio/src/i18n <-> studio/src/motion <-> studio/src/player <-> studio/src/player/components <-> studio/src/player/hooks <-> studio/src/player/lib <-> studio/src/player/store <-> studio/src/render <-> studio/src/router <-> studio/src/scenario <-> studio/src/telemetry <-> studio/src/template-guide <-> studio/src/utils <-> studio/src/webmcp <-> studio/src/webmcp/tools",
+   "title": "35 modules import each other; 299 imports go against the layers",
+   "at": "gateway/brand-package.ts",
    "notes": [
-    "upward import: packages/edit-core/asset-placement.ts -> shared/asset-names.ts",
-    "upward import: packages/edit-core/captions.ts -> shared/transcript.ts",
-    "upward import: packages/edit-core/captions.ts -> shared/caption-style.ts"
+    "upward import: gateway/brand-package.ts -> scripts/zip.mjs",
+    "upward import: scripts/generate-template-filmstrips.ts -> src/workers/filmstrip-renderer.ts",
+    "upward import: studio/src/components/editor/topologyLensGeometry.ts -> studio/src/webmcp/tools/lookTools.ts",
+    "upward import: studio/src/components/ui/ErrorNotice.tsx -> studio/src/motion/diagnostics.ts",
+    "upward import: studio/src/components/ui/ErrorNotice.tsx -> studio/src/hooks/useToast.ts",
+    "upward import: studio/src/components/ui/ErrorNotice.tsx -> scripts/diagnostic-redaction.mjs",
+    "upward import: studio/src/contexts/VariablePromoteContext.tsx -> studio/src/components/panels/VariablesBindElement.tsx",
+    "upward import: studio/src/hooks/timelineTrackVisibility.ts -> studio/src/player/hooks/timelineSyncHydration.ts",
+    "upward import: studio/src/hooks/useTimelineClipTimingEditing.ts -> studio/src/components/nle/zLaneGesture.ts",
+    "upward import: studio/src/i18n/LanguageMenu.tsx -> studio/src/components/ui/index.ts",
+    "upward import: studio/src/motion/diagnostics.ts -> scripts/diagnostic-redaction.mjs",
+    "upward import: studio/src/motion/TemplateMotionGuide.tsx -> studio/src/template-guide/actions.ts"
    ],
    "body": [
-    "layers, lowest first: packages/edit-core ◀ shared"
+    "layers, lowest first: studio/src/utils ◀ studio/src/i18n ◀ studio/src/components/ui ◀ studio/src/player/store ◀ studio/src/player/lib ◀ studio/src/contexts ◀ studio/src/player ◀ studio/src/motion ◀ studio/src/components/dock ◀ studio/src/router ◀ studio/src/telemetry ◀ studio/src/components/feedback ◀ studio/src/template-guide ◀ studio/src/components/editor ◀ studio/src/captions ◀ studio/src/webmcp ◀ studio/src/webmcp/tools ◀ studio/src/player/components ◀ studio/src/captions/components ◀ studio/src/hooks ◀ studio/src/components ◀ src/services ◀ src/studio/engine ◀ gateway ◀ scripts ◀ src/workers ◀ studio/src/player/hooks ◀ studio/src/components/nle ◀ studio/src/design ◀ studio/src/scenario ◀ studio/src/render ◀ studio/src/design/scenes ◀ studio/src/components/sidebar ◀ studio/src/components/renders ◀ studio/src/components/panels"
    ],
    "status": "new"
   },
   {
    "rule": "module-cycle",
-   "key": "studio/src/captions <-> studio/src/captions/components <-> studio/src/components <-> studio/src/components/dock <-> studio/src/components/editor <-> studio/src/components/feedback <-> studio/src/components/nle <-> studio/src/components/panels <-> studio/src/components/renders <-> studio/src/components/sidebar <-> studio/src/components/ui <-> studio/src/contexts <-> studio/src/design <-> studio/src/design/scenes <-> studio/src/hooks <-> studio/src/i18n <-> studio/src/motion <-> studio/src/player <-> studio/src/player/components <-> studio/src/player/hooks <-> studio/src/player/lib <-> studio/src/player/store <-> studio/src/render <-> studio/src/router <-> studio/src/scenario <-> studio/src/telemetry <-> studio/src/template-guide <-> studio/src/utils <-> studio/src/webmcp <-> studio/src/webmcp/tools",
-   "title": "30 modules import each other; 290 imports go against the layers",
-   "at": "studio/src/components/editor/topologyLensGeometry.ts",
+   "key": "packages/edit-core <-> shared <-> tracking",
+   "title": "3 modules import each other; 6 imports go against the layers",
+   "at": "tracking/events.ts",
    "notes": [
-    "upward import: studio/src/components/editor/topologyLensGeometry.ts -> studio/src/webmcp/tools/lookTools.ts",
-    "upward import: studio/src/components/ui/ErrorNotice.tsx -> studio/src/motion/diagnostics.ts",
-    "upward import: studio/src/components/ui/ErrorNotice.tsx -> studio/src/hooks/useToast.ts",
-    "upward import: studio/src/contexts/VariablePromoteContext.tsx -> studio/src/components/panels/VariablesBindElement.tsx",
-    "upward import: studio/src/hooks/timelineTrackVisibility.ts -> studio/src/player/hooks/timelineSyncHydration.ts",
-    "upward import: studio/src/hooks/useTimelineClipTimingEditing.ts -> studio/src/components/nle/zLaneGesture.ts",
-    "upward import: studio/src/i18n/LanguageMenu.tsx -> studio/src/components/ui/index.ts",
-    "upward import: studio/src/motion/TemplateMotionGuide.tsx -> studio/src/template-guide/actions.ts",
-    "upward import: studio/src/motion/MotionStudioHost.tsx -> studio/src/components/renders/renderQueueState.ts",
-    "upward import: studio/src/player/components/timelineClipDragCommit.ts -> studio/src/components/nle/zLaneGesture.ts",
-    "upward import: studio/src/player/hooks/usePlayerHandle.ts -> studio/src/components/nle/NLEContext.tsx",
-    "upward import: studio/src/player/lib/timelineRestoreSync.ts -> studio/src/player/hooks/timelineSyncHydration.ts"
+    "upward import: tracking/events.ts -> shared/workspace-url.ts",
+    "upward import: tracking/events.ts -> shared/entitlement-hooks.ts",
+    "upward import: shared/composition-canvas.ts -> packages/edit-core/composition-canvas.ts",
+    "upward import: shared/phase1-tools.ts -> packages/edit-core/schema.ts",
+    "upward import: shared/transcript-captions.ts -> packages/edit-core/captions.ts",
+    "upward import: shared/composition-canvas-source.ts -> packages/edit-core/composition-canvas.ts"
    ],
    "body": [
-    "layers, lowest first: studio/src/utils ◀ studio/src/i18n ◀ studio/src/components/ui ◀ studio/src/player/store ◀ studio/src/player/lib ◀ studio/src/contexts ◀ studio/src/player ◀ studio/src/motion ◀ studio/src/components/dock ◀ studio/src/router ◀ studio/src/telemetry ◀ studio/src/components/feedback ◀ studio/src/template-guide ◀ studio/src/components/editor ◀ studio/src/captions ◀ studio/src/webmcp ◀ studio/src/webmcp/tools ◀ studio/src/player/components ◀ studio/src/captions/components ◀ studio/src/hooks ◀ studio/src/components ◀ studio/src/player/hooks ◀ studio/src/components/nle ◀ studio/src/design ◀ studio/src/scenario ◀ studio/src/render ◀ studio/src/design/scenes ◀ studio/src/components/sidebar ◀ studio/src/components/renders ◀ studio/src/components/panels"
+    "layers, lowest first: tracking ◀ shared ◀ packages/edit-core"
    ],
    "status": "new"
   },
@@ -260,7 +403,7 @@
     "studio/src/components/nle/TimelinePane.tsx:150: TimelinePane only hands `canPasteClip` down"
    ],
    "body": [
-    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ Timeline"
+    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ TimelineComposed"
    ],
    "status": "new"
   },
@@ -275,7 +418,7 @@
     "studio/src/components/nle/TimelinePane.tsx:151: TimelinePane only hands `clipMenuItems` down"
    ],
    "body": [
-    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ Timeline"
+    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ TimelineComposed"
    ],
    "status": "new"
   },
@@ -290,7 +433,7 @@
     "studio/src/components/nle/TimelinePane.tsx:147: TimelinePane only hands `onCopyClip` down"
    ],
    "body": [
-    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ Timeline"
+    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ TimelineComposed"
    ],
    "status": "new"
   },
@@ -305,7 +448,7 @@
     "studio/src/components/nle/TimelinePane.tsx:149: TimelinePane only hands `onDuplicateClip` down"
    ],
    "body": [
-    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ Timeline"
+    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ TimelineComposed"
    ],
    "status": "new"
   },
@@ -320,7 +463,7 @@
     "studio/src/components/nle/TimelinePane.tsx:148: TimelinePane only hands `onPasteClip` down"
    ],
    "body": [
-    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ Timeline"
+    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ TimelineComposed"
    ],
    "status": "new"
   },
@@ -335,7 +478,7 @@
     "studio/src/components/nle/TimelinePane.tsx:152: TimelinePane only hands `splitShortcut` down"
    ],
    "body": [
-    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ Timeline"
+    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ TimelineComposed"
    ],
    "status": "new"
   },
@@ -569,8 +712,17 @@
   },
   {
    "rule": "wide-directory",
+   "key": "library/templates/catalog",
+   "title": "`library/templates/catalog/` is wide: it holds 286 files and directories, more than 40",
+   "at": "library/templates/catalog",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
    "key": "packages/edit-core",
-   "title": "`packages/edit-core/` is wide: it holds 47 files and directories, more than 40",
+   "title": "`packages/edit-core/` is wide: it holds 50 files and directories, more than 40",
    "at": "packages/edit-core/animation-path.ts",
    "notes": [],
    "body": [],
@@ -578,9 +730,18 @@
   },
   {
    "rule": "wide-directory",
+   "key": "scripts",
+   "title": "`scripts/` is wide: it holds 64 files and directories, more than 40",
+   "at": "scripts/build-browser-export.mjs",
+   "notes": [],
+   "body": [],
+   "status": "new"
+  },
+  {
+   "rule": "wide-directory",
    "key": "shared",
-   "title": "`shared/` is wide: it holds 96 files and directories, more than 40",
-   "at": "shared/asset-library.ts",
+   "title": "`shared/` is wide: it holds 131 files and directories, more than 40",
+   "at": "shared/asset-chat.ts",
    "notes": [],
    "body": [],
    "status": "new"
