@@ -5,9 +5,9 @@
  "created": "2026-03-17",
  "pushed": "2026-11-26",
  "desc": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote r",
- "measuredAt": "2026-11-29T12:53:37.020Z",
+ "measuredAt": "2026-11-30T14:41:20.530Z",
  "commit": "055555dfa7d78ce12ac3244f8d95dbba21d8556d",
- "seconds": 68.4,
+ "seconds": 77.9,
  "files": 30118,
  "unresolved": 0,
  "findings": [
@@ -1968,7 +1968,8 @@
     "mobile/src/host-screen/workspace-options/workspace-option-rows.tsx:97: DrillRow only hands `disabled` down"
    ],
    "body": [
-    "BotAutomationWhenRows ━▶ PickerRow ━▶ DrillRow ━▶ ListRow"
+    "BotAutomationWhenRows ━▶ PickerRow ━▶ DrillRow ━▶ ListRow",
+    "crosses 3 folders: mobile/src/automations, mobile/src/host-screen/workspace-options, mobile/src/components/list"
    ],
    "status": "new"
   },
@@ -1983,7 +1984,8 @@
     "mobile/src/host-screen/workspace-options/workspace-option-rows.tsx:22: CheckRow only hands `disabled` down"
    ],
    "body": [
-    "MobileBotAgentPage ━▶ ChoiceRows ━▶ CheckRow ━▶ ListRow"
+    "MobileBotAgentPage ━▶ ChoiceRows ━▶ CheckRow ━▶ ListRow",
+    "crosses 3 folders: mobile/src/bots, mobile/src/host-screen/workspace-options, mobile/src/components/list"
    ],
    "status": "new"
   },
@@ -1998,7 +2000,8 @@
     "mobile/src/host-screen/workspace-options/workspace-option-rows.tsx:22: CheckRow only hands `disabled` down"
    ],
    "body": [
-    "MobileBotPermissionsPage ━▶ ChoiceRows ━▶ CheckRow ━▶ ListRow"
+    "MobileBotPermissionsPage ━▶ ChoiceRows ━▶ CheckRow ━▶ ListRow",
+    "crosses 3 folders: mobile/src/bots, mobile/src/host-screen/workspace-options, mobile/src/components/list"
    ],
    "status": "new"
   },
@@ -2013,7 +2016,8 @@
     "mobile/src/host-screen/workspace-options/workspace-option-rows.tsx:22: CheckRow only hands `disabled` down"
    ],
    "body": [
-    "MobileBotStalePage ━▶ ChoiceRows ━▶ CheckRow ━▶ ListRow"
+    "MobileBotStalePage ━▶ ChoiceRows ━▶ CheckRow ━▶ ListRow",
+    "crosses 3 folders: mobile/src/bots, mobile/src/host-screen/workspace-options, mobile/src/components/list"
    ],
    "status": "new"
   },
@@ -2043,7 +2047,8 @@
     "mobile/src/agents/MobileAgentListRows.tsx:115: MobileAgentListRows only hands `handlers` down"
    ],
    "body": [
-    "MobileHomeFeedTab ━▶ MobileHomeActiveAgents ━▶ MobileAgentListRows ━▶ MobileAgentListRow"
+    "MobileHomeFeedTab ━▶ MobileHomeActiveAgents ━▶ MobileAgentListRows ━▶ MobileAgentListRow",
+    "crosses 3 folders: mobile/src/home/tabs, mobile/src/home, mobile/src/agents"
    ],
    "status": "new"
   },
@@ -2088,7 +2093,40 @@
     "mobile/src/source-control/review/pull-request/comments/PRCommentsSection.tsx:295: CommentGroupView only hands `actions` down"
    ],
    "body": [
-    "MobileDiffReviewBody ━▶ MobileDiffReviewLines ━▶ CommentGroupView ━▶ PRCommentCard"
+    "MobileDiffReviewBody ━▶ MobileDiffReviewLines ━▶ CommentGroupView ━▶ PRCommentCard",
+    "crosses 2 folders: mobile/src/source-control/review/diff-screen, mobile/src/source-control/review/pull-request/comments"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/src/components/activity/thread-list/activity-thread-list-pane.tsx#ActivityThreadListPane.onMarkThreadRead",
+   "title": "`onMarkThreadRead` passes through 3 components that never use it",
+   "at": "src/renderer/src/components/activity/thread-list/activity-thread-list-pane.tsx:375",
+   "notes": [
+    "src/renderer/src/components/activity/thread-list/activity-thread-list-pane.tsx:375: ActivityThreadListPane only hands `onMarkThreadRead` down",
+    "src/renderer/src/components/activity/thread-list/activity-thread-virtual-row.tsx:82: ActivityThreadVirtualRow only hands `onMarkThreadRead` down",
+    "src/renderer/src/components/activity/thread-list/activity-thread-context-menu.tsx:134: ActivityThreadContextMenu only hands `onMarkRead` down"
+   ],
+   "body": [
+    "ActivityThreadListPane ━▶ ActivityThreadVirtualRow ━▶ ActivityThreadContextMenu ━▶ ActivityThreadSingleMenuItems",
+    "2 props take this path: one fix removes all of them"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/src/components/activity/thread-list/activity-thread-list-pane.tsx#ActivityThreadListPane.onMarkThreadUnread",
+   "title": "`onMarkThreadUnread` passes through 3 components that never use it",
+   "at": "src/renderer/src/components/activity/thread-list/activity-thread-list-pane.tsx:376",
+   "notes": [
+    "src/renderer/src/components/activity/thread-list/activity-thread-list-pane.tsx:376: ActivityThreadListPane only hands `onMarkThreadUnread` down",
+    "src/renderer/src/components/activity/thread-list/activity-thread-virtual-row.tsx:83: ActivityThreadVirtualRow only hands `onMarkThreadUnread` down",
+    "src/renderer/src/components/activity/thread-list/activity-thread-context-menu.tsx:135: ActivityThreadContextMenu only hands `onMarkUnread` down"
+   ],
+   "body": [
+    "ActivityThreadListPane ━▶ ActivityThreadVirtualRow ━▶ ActivityThreadContextMenu ━▶ ActivityThreadSingleMenuItems",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -2103,7 +2141,8 @@
     "src/renderer/src/components/activity/thread-list/activity-thread-options-menu.tsx:157: ActivityThreadOptionsMenu only hands `showChildAgents` down"
    ],
    "body": [
-    "ActivityThreadListPane ━▶ ActivityThreadListToolbar ━▶ ActivityThreadOptionsMenu ━▶ DropdownMenuCheckboxItem"
+    "ActivityThreadListPane ━▶ ActivityThreadListToolbar ━▶ ActivityThreadOptionsMenu ━▶ DropdownMenuCheckboxItem",
+    "crosses 2 folders: src/renderer/src/components/activity/thread-list, src/renderer/src/components/ui"
    ],
    "status": "new"
   },
@@ -2118,7 +2157,8 @@
     "src/renderer/src/components/agent/launch-settings/AgentPermissionChoiceItems.tsx:70: AgentPermissionChoiceItems only hands `agent` down"
    ],
    "body": [
-    "AgentPermissionMenu ━▶ AgentPermissionMenuOptions ━▶ AgentPermissionChoiceItems ━▶ NativeChatPermissionModeItems"
+    "AgentPermissionMenu ━▶ AgentPermissionMenuOptions ━▶ AgentPermissionChoiceItems ━▶ NativeChatPermissionModeItems",
+    "crosses 2 folders: src/renderer/src/components/agent/launch-settings, src/renderer/src/components/native-chat/session/options/controls"
    ],
    "status": "new"
   },
@@ -2134,7 +2174,8 @@
     "src/renderer/src/components/native-chat/session/options/controls/NativeChatPermissionModePicker.tsx:80: NativeChatPermissionModeItems only hands `disabled` down"
    ],
    "body": [
-    "AgentPermissionMenu ━▶ AgentPermissionMenuOptions ━▶ AgentPermissionChoiceItems ━▶ NativeChatPermissionModeItems ━▶ PermissionChoiceRadioItem"
+    "AgentPermissionMenu ━▶ AgentPermissionMenuOptions ━▶ AgentPermissionChoiceItems ━▶ NativeChatPermissionModeItems ━▶ PermissionChoiceRadioItem",
+    "crosses 2 folders: src/renderer/src/components/agent/launch-settings, src/renderer/src/components/native-chat/session/options/controls"
    ],
    "status": "new"
   },
@@ -2149,7 +2190,8 @@
     "src/renderer/src/components/agent/status/StateIndicatorTooltip.tsx:23: StateIndicatorTooltip only hands `side` down"
    ],
    "body": [
-    "AgentChildRowContent ━▶ AgentStateDot ━▶ StateIndicatorTooltip ━▶ TooltipContent"
+    "AgentChildRowContent ━▶ AgentStateDot ━▶ StateIndicatorTooltip ━▶ TooltipContent",
+    "crosses 2 folders: src/renderer/src/components/agent/status, src/renderer/src/components/ui"
    ],
    "status": "new"
   },
@@ -2164,7 +2206,8 @@
     "src/renderer/src/components/automations/authoring/AutomationWorkspaceField.tsx:95: AutomationWorkspaceField only hands `repoMap` down"
    ],
    "body": [
-    "AutomationEditorDialog ━▶ AutomationEditorSettingsSidebar ━▶ AutomationWorkspaceField ━▶ CreateFromPicker"
+    "AutomationEditorDialog ━▶ AutomationEditorSettingsSidebar ━▶ AutomationWorkspaceField ━▶ CreateFromPicker",
+    "crosses 2 folders: src/renderer/src/components/automations/authoring, src/renderer/src/components/repo"
    ],
    "status": "new"
   },
@@ -2226,7 +2269,8 @@
     "src/renderer/src/components/bots/BotSidebarChats.tsx:380: BotSidebarChat only hands `onOpen` down"
    ],
    "body": [
-    "BotSidebarEntry ━▶ BotSidebarList ━▶ BotSidebarChats ━▶ BotSidebarChat ━▶ AttachedWorktreeCards"
+    "BotSidebarEntry ━▶ BotSidebarList ━▶ BotSidebarChats ━▶ BotSidebarChat ━▶ AttachedWorktreeCards",
+    "crosses 2 folders: src/renderer/src/components/bots, src/renderer/src/components/sidebar"
    ],
    "status": "new"
   },
@@ -2242,7 +2286,8 @@
     "src/renderer/src/components/bots/items/BotItemLinkChips.tsx:253: WorkerChip only hands `chat` down"
    ],
    "body": [
-    "BotItemLinkChips ━▶ LinkChips ━▶ Chip ━▶ WorkerChip ━▶ WorkerActivityDetails"
+    "BotItemLinkChips ━▶ LinkChips ━▶ Chip ━▶ WorkerChip ━▶ WorkerActivityDetails",
+    "crosses 2 folders: src/renderer/src/components/bots/items, src/renderer/src/components/bots"
    ],
    "status": "new"
   },
@@ -2257,7 +2302,8 @@
     "src/renderer/src/components/bots/items/BotItemLinks.tsx:314: Row only hands `chat` down"
    ],
    "body": [
-    "BotItemLinks ━▶ BotItemLinkRowList ━▶ Row ━▶ BotChatTreeWorkerRow"
+    "BotItemLinks ━▶ BotItemLinkRowList ━▶ Row ━▶ BotChatTreeWorkerRow",
+    "crosses 2 folders: src/renderer/src/components/bots/items, src/renderer/src/components/bots"
    ],
    "status": "new"
   },
@@ -2272,7 +2318,8 @@
     "src/renderer/src/components/browser-pane/assemble-chrome/toolbar/browser-chrome-toolbar.tsx:105: BrowserChromeToolbar only hands `notes` down"
    ],
    "body": [
-    "BrowserPageChromeHeader ━▶ BrowserPageToolbar ━▶ BrowserChromeToolbar ━▶ BrowserAnnotateToolButton"
+    "BrowserPageChromeHeader ━▶ BrowserPageToolbar ━▶ BrowserChromeToolbar ━▶ BrowserAnnotateToolButton",
+    "crosses 2 folders: src/renderer/src/components/browser-pane/assemble-chrome, src/renderer/src/components/browser-pane/assemble-chrome/toolbar"
    ],
    "status": "new"
   },
@@ -2287,7 +2334,8 @@
     "src/renderer/src/components/browser-pane/new-tab/BrowserNewTabPage.tsx:108: BrowserNewTabWorktreePage only hands `onOpenUrl` down"
    ],
    "body": [
-    "ClientHostedBrowserPageStandIn ━▶ BrowserNewTabPage ━▶ BrowserNewTabWorktreePage ━▶ BrowserNewTabPageLayout"
+    "ClientHostedBrowserPageStandIn ━▶ BrowserNewTabPage ━▶ BrowserNewTabWorktreePage ━▶ BrowserNewTabPageLayout",
+    "crosses 2 folders: src/renderer/src/components/browser-pane/assemble-chrome/client-hosted, src/renderer/src/components/browser-pane/new-tab"
    ],
    "status": "new"
   },
@@ -2302,7 +2350,8 @@
     "src/renderer/src/components/editor/csv/csv-delimiter-picker.tsx:46: CsvDelimiterPicker only hands `value` down"
    ],
    "body": [
-    "CsvPagedTable ━▶ CsvFooter ━▶ CsvDelimiterPicker ━▶ Select"
+    "CsvPagedTable ━▶ CsvFooter ━▶ CsvDelimiterPicker ━▶ Select",
+    "crosses 3 folders: src/renderer/src/components/editor/csv/preview, src/renderer/src/components/editor/csv, src/renderer/src/components/ui"
    ],
    "status": "new"
   },
@@ -2317,7 +2366,8 @@
     "src/renderer/src/components/editor/panel/EditorDiffFileSurface.tsx:138: EditorDiffFileSurface only hands `markdownAnnotationsEnabled` down"
    ],
    "body": [
-    "EditorPanelShell ━▶ EditorContent ━▶ EditorDiffFileSurface ━▶ MarkdownPreview"
+    "EditorPanelShell ━▶ EditorContent ━▶ EditorDiffFileSurface ━▶ MarkdownPreview",
+    "crosses 2 folders: src/renderer/src/components/editor/panel, src/renderer/src/components/editor"
    ],
    "status": "new"
   },
@@ -2332,7 +2382,26 @@
     "src/renderer/src/components/editor/panel/header/EditorPanelActionsMenu.tsx:94: EditorPanelActionsMenu only hands `markdownFrontmatterVisible` down"
    ],
    "body": [
-    "EditorPanelShell ━▶ EditorPanelHeader ━▶ EditorPanelActionsMenu ━▶ DropdownMenuCheckboxItem"
+    "EditorPanelShell ━▶ EditorPanelHeader ━▶ EditorPanelActionsMenu ━▶ DropdownMenuCheckboxItem",
+    "crosses 3 folders: src/renderer/src/components/editor/panel, src/renderer/src/components/editor/panel/header, src/renderer/src/components/ui"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/src/components/editor/panel/EditorPanelShell.tsx#EditorPanelShell.onCloseMarkdownTableOfContents",
+   "title": "`onCloseMarkdownTableOfContents` passes through 4 components that never use it",
+   "at": "src/renderer/src/components/editor/panel/EditorPanelShell.tsx:167",
+   "notes": [
+    "src/renderer/src/components/editor/panel/EditorPanelShell.tsx:167: EditorPanelShell only hands `onCloseMarkdownTableOfContents` down",
+    "src/renderer/src/components/editor/EditorContent.tsx:284: EditorContent only hands `onCloseMarkdownTableOfContents` down",
+    "src/renderer/src/components/editor/panel/EditorEditFileSurface.tsx:330: EditorEditFileSurface only hands `onCloseMarkdownTableOfContents` down",
+    "src/renderer/src/components/editor/panel/EditorMarkdownFileSurface.tsx:126: EditorMarkdownFileSurface only hands `onCloseMarkdownTableOfContents` down"
+   ],
+   "body": [
+    "EditorPanelShell ━▶ EditorContent ━▶ EditorEditFileSurface ━▶ EditorMarkdownFileSurface ━▶ RichMarkdownEditor",
+    "crosses 2 folders: src/renderer/src/components/editor/panel, src/renderer/src/components/editor",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -2348,7 +2417,9 @@
     "src/renderer/src/components/editor/panel/EditorMarkdownFileSurface.tsx:125: EditorMarkdownFileSurface only hands `showMarkdownTableOfContents` down"
    ],
    "body": [
-    "EditorPanelShell ━▶ EditorContent ━▶ EditorEditFileSurface ━▶ EditorMarkdownFileSurface ━▶ RichMarkdownEditor"
+    "EditorPanelShell ━▶ EditorContent ━▶ EditorEditFileSurface ━▶ EditorMarkdownFileSurface ━▶ RichMarkdownEditor",
+    "crosses 2 folders: src/renderer/src/components/editor/panel, src/renderer/src/components/editor",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -2364,7 +2435,8 @@
     "src/renderer/src/components/editor/panel/ChangesModeView.tsx:87: ChangesModeView only hands `sideBySide` down"
    ],
    "body": [
-    "EditorPanelShell ━▶ EditorContent ━▶ EditorEditFileSurface ━▶ ChangesModeView ━▶ DiffViewer"
+    "EditorPanelShell ━▶ EditorContent ━▶ EditorEditFileSurface ━▶ ChangesModeView ━▶ DiffViewer",
+    "crosses 2 folders: src/renderer/src/components/editor/panel, src/renderer/src/components/editor"
    ],
    "status": "new"
   },
@@ -2379,7 +2451,8 @@
     "src/renderer/src/components/feature-wall/review-storyboard/ReviewAnimatedVisual.tsx:30: ReviewAnimatedVisual only hands `reducedMotion` down"
    ],
    "body": [
-    "FeatureWallTourPanel ━▶ FeatureWallBody ━▶ ReviewAnimatedVisual ━▶ ReviewNotesAnimatedVisual"
+    "FeatureWallTourPanel ━▶ FeatureWallBody ━▶ ReviewAnimatedVisual ━▶ ReviewNotesAnimatedVisual",
+    "crosses 2 folders: src/renderer/src/components/feature-wall/tour, src/renderer/src/components/feature-wall/review-storyboard"
    ],
    "status": "new"
   },
@@ -2394,7 +2467,9 @@
     "src/renderer/src/components/github-item-dialog/discuss-item/conversation-tab-pr-sidebar.tsx:53: ConversationTabPRSidebar only hands `localState` down"
    ],
    "body": [
-    "GitHubItemDialogIssueBody ━▶ ConversationTab ━▶ ConversationTabPRSidebar ━▶ PRActionsPanel"
+    "GitHubItemDialogIssueBody ━▶ ConversationTab ━▶ ConversationTabPRSidebar ━▶ PRActionsPanel",
+    "crosses 3 folders: src/renderer/src/components/github-item-dialog/open-dialog, src/renderer/src/components/github-item-dialog/discuss-item, src/renderer/src/components/github-item-dialog/land-pull-request",
+    "3 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -2409,7 +2484,9 @@
     "src/renderer/src/components/github-item-dialog/discuss-item/conversation-tab-pr-sidebar.tsx:55: ConversationTabPRSidebar only hands `onMutated` down"
    ],
    "body": [
-    "GitHubItemDialogIssueBody ━▶ ConversationTab ━▶ ConversationTabPRSidebar ━▶ PRActionsPanel"
+    "GitHubItemDialogIssueBody ━▶ ConversationTab ━▶ ConversationTabPRSidebar ━▶ PRActionsPanel",
+    "crosses 3 folders: src/renderer/src/components/github-item-dialog/open-dialog, src/renderer/src/components/github-item-dialog/discuss-item, src/renderer/src/components/github-item-dialog/land-pull-request",
+    "3 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -2424,7 +2501,9 @@
     "src/renderer/src/components/github-item-dialog/discuss-item/conversation-tab-pr-sidebar.tsx:54: ConversationTabPRSidebar only hands `onStateChange` down"
    ],
    "body": [
-    "GitHubItemDialogIssueBody ━▶ ConversationTab ━▶ ConversationTabPRSidebar ━▶ PRActionsPanel"
+    "GitHubItemDialogIssueBody ━▶ ConversationTab ━▶ ConversationTabPRSidebar ━▶ PRActionsPanel",
+    "crosses 3 folders: src/renderer/src/components/github-item-dialog/open-dialog, src/renderer/src/components/github-item-dialog/discuss-item, src/renderer/src/components/github-item-dialog/land-pull-request",
+    "3 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -2439,7 +2518,9 @@
     "src/renderer/src/components/github-item-dialog/discuss-item/conversation-tab-pr-sidebar.tsx:53: ConversationTabPRSidebar only hands `localState` down"
    ],
    "body": [
-    "GitHubItemDialogPRTabs ━▶ ConversationTab ━▶ ConversationTabPRSidebar ━▶ PRActionsPanel"
+    "GitHubItemDialogPRTabs ━▶ ConversationTab ━▶ ConversationTabPRSidebar ━▶ PRActionsPanel",
+    "crosses 3 folders: src/renderer/src/components/github-item-dialog/open-dialog, src/renderer/src/components/github-item-dialog/discuss-item, src/renderer/src/components/github-item-dialog/land-pull-request",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -2454,7 +2535,9 @@
     "src/renderer/src/components/github-item-dialog/discuss-item/conversation-tab-pr-sidebar.tsx:54: ConversationTabPRSidebar only hands `onStateChange` down"
    ],
    "body": [
-    "GitHubItemDialogPRTabs ━▶ ConversationTab ━▶ ConversationTabPRSidebar ━▶ PRActionsPanel"
+    "GitHubItemDialogPRTabs ━▶ ConversationTab ━▶ ConversationTabPRSidebar ━▶ PRActionsPanel",
+    "crosses 3 folders: src/renderer/src/components/github-item-dialog/open-dialog, src/renderer/src/components/github-item-dialog/discuss-item, src/renderer/src/components/github-item-dialog/land-pull-request",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -2469,7 +2552,9 @@
     "src/renderer/src/components/github-project/cells/ProjectCellIdentity.tsx:75: ProjectTypeCell only hands `onEditIssueType` down"
    ],
    "body": [
-    "ProjectRow ━▶ ProjectCell ━▶ ProjectTypeCell ━▶ ProjectIssueTypeCell"
+    "ProjectRow ━▶ ProjectCell ━▶ ProjectTypeCell ━▶ ProjectIssueTypeCell",
+    "crosses 2 folders: src/renderer/src/components/github-project/table, src/renderer/src/components/github-project/cells",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -2484,7 +2569,9 @@
     "src/renderer/src/components/github-project/cells/ProjectCellIdentity.tsx:73: ProjectTypeCell only hands `sourceHost` down"
    ],
    "body": [
-    "ProjectRow ━▶ ProjectCell ━▶ ProjectTypeCell ━▶ ProjectIssueTypeCell"
+    "ProjectRow ━▶ ProjectCell ━▶ ProjectTypeCell ━▶ ProjectIssueTypeCell",
+    "crosses 2 folders: src/renderer/src/components/github-project/table, src/renderer/src/components/github-project/cells",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -2500,7 +2587,8 @@
     "src/renderer/src/components/github-project/cells/ProjectCellIdentity.tsx:74: ProjectTypeCell only hands `sourceTarget` down"
    ],
    "body": [
-    "ProjectViewList ━▶ ProjectRow ━▶ ProjectCell ━▶ ProjectTypeCell ━▶ ProjectIssueTypeCell"
+    "ProjectViewList ━▶ ProjectRow ━▶ ProjectCell ━▶ ProjectTypeCell ━▶ ProjectIssueTypeCell",
+    "crosses 2 folders: src/renderer/src/components/github-project/table, src/renderer/src/components/github-project/cells"
    ],
    "status": "new"
   },
@@ -2516,7 +2604,9 @@
     "src/renderer/src/components/mobile/NetworkInterfacePicker.tsx:81: NetworkInterfacePicker only hands `beforeCustomAddressChange` down"
    ],
    "body": [
-    "MobilePageContent ━▶ HeroFlow ━▶ MobileHeroPairingStep ━▶ NetworkInterfacePicker ━▶ AddressPicker"
+    "MobilePageContent ━▶ HeroFlow ━▶ MobileHeroPairingStep ━▶ NetworkInterfacePicker ━▶ AddressPicker",
+    "crosses 2 folders: src/renderer/src/components/mobile, src/renderer/src/components/network",
+    "3 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -2531,7 +2621,8 @@
     "src/renderer/src/components/mobile/MobileHeroPairingStep.tsx:159: MobileHeroPairingStep only hands `customAddresses` down"
    ],
    "body": [
-    "MobilePageContent ━▶ HeroFlow ━▶ MobileHeroPairingStep ━▶ NetworkInterfacePicker"
+    "MobilePageContent ━▶ HeroFlow ━▶ MobileHeroPairingStep ━▶ NetworkInterfacePicker",
+    "3 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -2546,22 +2637,42 @@
     "src/renderer/src/components/mobile/MobileHeroPairingStep.tsx:158: MobileHeroPairingStep only hands `networkInterfaces` down"
    ],
    "body": [
-    "MobilePageContent ━▶ HeroFlow ━▶ MobileHeroPairingStep ━▶ NetworkInterfacePicker"
+    "MobilePageContent ━▶ HeroFlow ━▶ MobileHeroPairingStep ━▶ NetworkInterfacePicker",
+    "3 props take this path: one fix removes all of them"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/src/components/mobile/MobilePageContent.tsx#MobilePageContent.onCopyRelayDiagnostics",
+   "title": "`onCopyRelayDiagnostics` passes through 3 components that never use it",
+   "at": "src/renderer/src/components/mobile/MobilePageContent.tsx:141",
+   "notes": [
+    "src/renderer/src/components/mobile/MobilePageContent.tsx:141: MobilePageContent only hands `onCopyRelayDiagnostics` down",
+    "src/renderer/src/components/mobile/MobileHero.tsx:204: HeroFlow only hands `onCopyRelayDiagnostics` down",
+    "src/renderer/src/components/mobile/MobileHeroPairingStep.tsx:223: MobileHeroPairingStep only hands `onCopyRelayDiagnostics` down"
+   ],
+   "body": [
+    "MobilePageContent ━▶ HeroFlow ━▶ MobileHeroPairingStep ━▶ MobileRelayMintFailureNotice",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
   {
    "rule": "prop-drilling",
    "key": "src/renderer/src/components/mobile/MobilePageContent.tsx#MobilePageContent.onCustomAddressRemove",
-   "title": "`onCustomAddressRemove` passes through 3 components that never use it",
+   "title": "`onCustomAddressRemove` passes through 4 components that never use it",
    "at": "src/renderer/src/components/mobile/MobilePageContent.tsx:154",
    "notes": [
     "src/renderer/src/components/mobile/MobilePageContent.tsx:154: MobilePageContent only hands `onCustomAddressRemove` down",
     "src/renderer/src/components/mobile/MobileHero.tsx:217: HeroFlow only hands `onCustomAddressRemove` down",
-    "src/renderer/src/components/mobile/MobileHeroPairingStep.tsx:164: MobileHeroPairingStep only hands `onCustomAddressRemove` down"
+    "src/renderer/src/components/mobile/MobileHeroPairingStep.tsx:164: MobileHeroPairingStep only hands `onCustomAddressRemove` down",
+    "src/renderer/src/components/mobile/NetworkInterfacePicker.tsx:80: NetworkInterfacePicker only hands `onCustomAddressRemove` down"
    ],
    "body": [
-    "MobilePageContent ━▶ HeroFlow ━▶ MobileHeroPairingStep ━▶ NetworkInterfacePicker"
+    "MobilePageContent ━▶ HeroFlow ━▶ MobileHeroPairingStep ━▶ NetworkInterfacePicker ━▶ AddressPicker",
+    "crosses 2 folders: src/renderer/src/components/mobile, src/renderer/src/components/network",
+    "3 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -2576,7 +2687,8 @@
     "src/renderer/src/components/mobile/MobileHeroPairingStep.tsx:163: MobileHeroPairingStep only hands `onCustomAddressSelect` down"
    ],
    "body": [
-    "MobilePageContent ━▶ HeroFlow ━▶ MobileHeroPairingStep ━▶ NetworkInterfacePicker"
+    "MobilePageContent ━▶ HeroFlow ━▶ MobileHeroPairingStep ━▶ NetworkInterfacePicker",
+    "3 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -2591,7 +2703,8 @@
     "src/renderer/src/components/mobile/MobileHeroPairingStep.tsx:221: MobileHeroPairingStep only hands `onUseLan` down"
    ],
    "body": [
-    "MobilePageContent ━▶ HeroFlow ━▶ MobileHeroPairingStep ━▶ MobileRelayMintFailureNotice"
+    "MobilePageContent ━▶ HeroFlow ━▶ MobileHeroPairingStep ━▶ MobileRelayMintFailureNotice",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -2607,7 +2720,9 @@
     "src/renderer/src/components/mobile/NetworkInterfacePicker.tsx:76: NetworkInterfacePicker only hands `selectedAddress` down"
    ],
    "body": [
-    "MobilePageContent ━▶ HeroFlow ━▶ MobileHeroPairingStep ━▶ NetworkInterfacePicker ━▶ AddressPicker"
+    "MobilePageContent ━▶ HeroFlow ━▶ MobileHeroPairingStep ━▶ NetworkInterfacePicker ━▶ AddressPicker",
+    "crosses 2 folders: src/renderer/src/components/mobile, src/renderer/src/components/network",
+    "3 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -2622,7 +2737,8 @@
     "src/renderer/src/components/native-chat/composer/controls/NativeChatAttachButton.tsx:23: NativeChatAttachButton only hands `disabled` down"
    ],
    "body": [
-    "NativeChatComposerField ━▶ NativeChatComposerActions ━▶ NativeChatAttachButton ━▶ Button"
+    "NativeChatComposerField ━▶ NativeChatComposerActions ━▶ NativeChatAttachButton ━▶ Button",
+    "crosses 3 folders: src/renderer/src/components/native-chat/composer/editor, src/renderer/src/components/native-chat/composer/controls, src/renderer/src/components/ui"
    ],
    "status": "new"
   },
@@ -2638,7 +2754,8 @@
     "src/renderer/src/components/plugins/page/PluginAddsSection.tsx:353: PluginAddsSection only hands `onOpenShortcuts` down"
    ],
    "body": [
-    "PluginSettingsOverview ━▶ PluginManager ━▶ PluginDetailPage ━▶ PluginAddsSection ━▶ CommandRow"
+    "PluginSettingsOverview ━▶ PluginManager ━▶ PluginDetailPage ━▶ PluginAddsSection ━▶ CommandRow",
+    "crosses 2 folders: src/renderer/src/components/plugins/list, src/renderer/src/components/plugins/page"
    ],
    "status": "new"
   },
@@ -2653,7 +2770,8 @@
     "src/renderer/src/components/pull-request-page/conversation/description.tsx:157: ConversationDescription only hands `bodyImageUrls` down"
    ],
    "body": [
-    "PullRequestPageTabs ━▶ ConversationTab ━▶ ConversationDescription ━▶ CommentMarkdown"
+    "PullRequestPageTabs ━▶ ConversationTab ━▶ ConversationDescription ━▶ CommentMarkdown",
+    "crosses 3 folders: src/renderer/src/components/pull-request-page/page, src/renderer/src/components/pull-request-page/conversation, src/renderer/src/components/comment-markdown"
    ],
    "status": "new"
   },
@@ -2713,7 +2831,8 @@
     "src/renderer/src/components/native-chat/session/options/controls/NativeChatPermissionModePicker.tsx:80: NativeChatPermissionModeItems only hands `disabled` down"
    ],
    "body": [
-    "AgentPermissionModeMenu ━▶ AgentPermissionChoiceItems ━▶ NativeChatPermissionModeItems ━▶ PermissionChoiceRadioItem"
+    "AgentPermissionModeMenu ━▶ AgentPermissionChoiceItems ━▶ NativeChatPermissionModeItems ━▶ PermissionChoiceRadioItem",
+    "crosses 3 folders: src/renderer/src/components/settings/agents/permissions, src/renderer/src/components/agent/launch-settings, src/renderer/src/components/native-chat/session/options/controls"
    ],
    "status": "new"
   },
@@ -2728,7 +2847,26 @@
     "src/renderer/src/components/settings/appearance/chat/ChatFontFamilySetting.tsx:63: ChatFontFamilySetting only hands `fontSuggestions` down"
    ],
    "body": [
-    "ChatSettingsSection ━▶ AppearanceChatSection ━▶ ChatFontFamilySetting ━▶ FontAutocomplete"
+    "ChatSettingsSection ━▶ AppearanceChatSection ━▶ ChatFontFamilySetting ━▶ FontAutocomplete",
+    "crosses 3 folders: src/renderer/src/components/settings/chat, src/renderer/src/components/settings/appearance/chat, src/renderer/src/components/settings/appearance/fonts",
+    "2 props take this path: one fix removes all of them"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/src/components/settings/chat/ChatSettingsSection.tsx#ChatSettingsSection.onRequestFontSuggestions",
+   "title": "`onRequestFontSuggestions` passes through 3 components that never use it",
+   "at": "src/renderer/src/components/settings/chat/ChatSettingsSection.tsx:95",
+   "notes": [
+    "src/renderer/src/components/settings/chat/ChatSettingsSection.tsx:95: ChatSettingsSection only hands `onRequestFontSuggestions` down",
+    "src/renderer/src/components/settings/appearance/chat/AppearanceChatSection.tsx:68: AppearanceChatSection only hands `onRequestFontSuggestions` down",
+    "src/renderer/src/components/settings/appearance/chat/ChatFontFamilySetting.tsx:69: ChatFontFamilySetting only hands `onRequestFontSuggestions` down"
+   ],
+   "body": [
+    "ChatSettingsSection ━▶ AppearanceChatSection ━▶ ChatFontFamilySetting ━▶ FontAutocomplete",
+    "crosses 3 folders: src/renderer/src/components/settings/chat, src/renderer/src/components/settings/appearance/chat, src/renderer/src/components/settings/appearance/fonts",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -2743,7 +2881,8 @@
     "src/renderer/src/components/settings/repository/hooks/RepositoryHooksYamlStatus.tsx:223: RepositoryHooksYamlStatus only hands `copiedTemplate` down"
    ],
    "body": [
-    "RepositoryHooksSection ━▶ RepositoryHookCommandSourceSetting ━▶ RepositoryHooksYamlStatus ━▶ YamlScriptsDisclosure"
+    "RepositoryHooksSection ━▶ RepositoryHookCommandSourceSetting ━▶ RepositoryHooksYamlStatus ━▶ YamlScriptsDisclosure",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -2758,7 +2897,8 @@
     "src/renderer/src/components/settings/repository/hooks/RepositoryHooksYamlStatus.tsx:224: RepositoryHooksYamlStatus only hands `onCopyTemplate` down"
    ],
    "body": [
-    "RepositoryHooksSection ━▶ RepositoryHookCommandSourceSetting ━▶ RepositoryHooksYamlStatus ━▶ YamlScriptsDisclosure"
+    "RepositoryHooksSection ━▶ RepositoryHookCommandSourceSetting ━▶ RepositoryHooksYamlStatus ━▶ YamlScriptsDisclosure",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -2773,7 +2913,8 @@
     "src/renderer/src/components/settings/shortcuts/ShortcutBindingSubRow.tsx:69: ShortcutBindingSubRow only hands `onCancelRecording` down"
    ],
    "body": [
-    "ShortcutRowsList ━▶ ShortcutCommandBlock ━▶ ShortcutBindingSubRow ━▶ ShortcutRecorderButton"
+    "ShortcutRowsList ━▶ ShortcutCommandBlock ━▶ ShortcutBindingSubRow ━▶ ShortcutRecorderButton",
+    "4 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -2788,7 +2929,8 @@
     "src/renderer/src/components/settings/shortcuts/ShortcutBindingSubRow.tsx:70: ShortcutBindingSubRow only hands `onCapture` down"
    ],
    "body": [
-    "ShortcutRowsList ━▶ ShortcutCommandBlock ━▶ ShortcutBindingSubRow ━▶ ShortcutRecorderButton"
+    "ShortcutRowsList ━▶ ShortcutCommandBlock ━▶ ShortcutBindingSubRow ━▶ ShortcutRecorderButton",
+    "4 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -2803,7 +2945,24 @@
     "src/renderer/src/components/settings/shortcuts/ShortcutBindingSubRow.tsx:71: ShortcutBindingSubRow only hands `onClearError` down"
    ],
    "body": [
-    "ShortcutRowsList ━▶ ShortcutCommandBlock ━▶ ShortcutBindingSubRow ━▶ ShortcutRecorderButton"
+    "ShortcutRowsList ━▶ ShortcutCommandBlock ━▶ ShortcutBindingSubRow ━▶ ShortcutRecorderButton",
+    "4 props take this path: one fix removes all of them"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "src/renderer/src/components/settings/shortcuts/ShortcutRowsList.tsx#ShortcutRowsList.onStartRecordingAt",
+   "title": "`onStartRecordingAt` passes through 3 components that never use it",
+   "at": "src/renderer/src/components/settings/shortcuts/ShortcutRowsList.tsx:83",
+   "notes": [
+    "src/renderer/src/components/settings/shortcuts/ShortcutRowsList.tsx:83: ShortcutRowsList only hands `onStartRecordingAt` down",
+    "src/renderer/src/components/settings/shortcuts/ShortcutCommandBlock.tsx:329: ShortcutCommandBlock only hands `onStartRecordingAt` down",
+    "src/renderer/src/components/settings/shortcuts/ShortcutBindingSubRow.tsx:68: ShortcutBindingSubRow only hands `onStartRecording` down"
+   ],
+   "body": [
+    "ShortcutRowsList ━▶ ShortcutCommandBlock ━▶ ShortcutBindingSubRow ━▶ ShortcutRecorderButton",
+    "4 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -2819,7 +2978,9 @@
     "src/renderer/src/components/sidebar/workspace-board/surface/WorkspaceKanbanCard.tsx:74: WorkspaceKanbanCard only hands `onActivate` down"
    ],
    "body": [
-    "WorkspaceKanbanLaneGrid ━▶ WorkspaceKanbanStatusLane ━▶ WorkspaceKanbanLaneCardList ━▶ WorkspaceKanbanCard ━▶ WorktreeCard"
+    "WorkspaceKanbanLaneGrid ━▶ WorkspaceKanbanStatusLane ━▶ WorkspaceKanbanLaneCardList ━▶ WorkspaceKanbanCard ━▶ WorktreeCard",
+    "crosses 3 folders: src/renderer/src/components/sidebar/workspace-board/viewport, src/renderer/src/components/sidebar/workspace-board/surface, src/renderer/src/components/sidebar/workspace-card/surface",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -2835,7 +2996,9 @@
     "src/renderer/src/components/sidebar/workspace-board/surface/WorkspaceKanbanCard.tsx:77: WorkspaceKanbanCard only hands `onAssignWorkspaceStatus` down"
    ],
    "body": [
-    "WorkspaceKanbanLaneGrid ━▶ WorkspaceKanbanStatusLane ━▶ WorkspaceKanbanLaneCardList ━▶ WorkspaceKanbanCard ━▶ WorktreeCard"
+    "WorkspaceKanbanLaneGrid ━▶ WorkspaceKanbanStatusLane ━▶ WorkspaceKanbanLaneCardList ━▶ WorkspaceKanbanCard ━▶ WorktreeCard",
+    "crosses 3 folders: src/renderer/src/components/sidebar/workspace-board/viewport, src/renderer/src/components/sidebar/workspace-board/surface, src/renderer/src/components/sidebar/workspace-card/surface",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -2850,7 +3013,9 @@
     "src/renderer/src/components/sidebar/workspace-board/viewport/WorkspaceKanbanLaneCardList.tsx:111: WorkspaceKanbanLaneCardList only hands `onContextMenuSelect` down"
    ],
    "body": [
-    "WorkspaceKanbanLaneGrid ━▶ WorkspaceKanbanStatusLane ━▶ WorkspaceKanbanLaneCardList ━▶ WorkspaceKanbanCard"
+    "WorkspaceKanbanLaneGrid ━▶ WorkspaceKanbanStatusLane ━▶ WorkspaceKanbanLaneCardList ━▶ WorkspaceKanbanCard",
+    "crosses 2 folders: src/renderer/src/components/sidebar/workspace-board/viewport, src/renderer/src/components/sidebar/workspace-board/surface",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -2865,7 +3030,9 @@
     "src/renderer/src/components/sidebar/workspace-board/viewport/WorkspaceKanbanLaneCardList.tsx:110: WorkspaceKanbanLaneCardList only hands `onSelectionGesture` down"
    ],
    "body": [
-    "WorkspaceKanbanLaneGrid ━▶ WorkspaceKanbanStatusLane ━▶ WorkspaceKanbanLaneCardList ━▶ WorkspaceKanbanCard"
+    "WorkspaceKanbanLaneGrid ━▶ WorkspaceKanbanStatusLane ━▶ WorkspaceKanbanLaneCardList ━▶ WorkspaceKanbanCard",
+    "crosses 2 folders: src/renderer/src/components/sidebar/workspace-board/viewport, src/renderer/src/components/sidebar/workspace-board/surface",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -2880,7 +3047,8 @@
     "src/renderer/src/components/skills/installation/SkillPackageChecklist.tsx:64: ChecklistRow only hands `busy` down"
    ],
    "body": [
-    "SkillBundleInstallReview ━▶ SkillPackageChecklist ━▶ ChecklistRow ━▶ Checkbox"
+    "SkillBundleInstallReview ━▶ SkillPackageChecklist ━▶ ChecklistRow ━▶ Checkbox",
+    "crosses 2 folders: src/renderer/src/components/skills/installation, src/renderer/src/components/ui"
    ],
    "status": "new"
   },
@@ -2895,7 +3063,8 @@
     "src/renderer/src/components/skills/installation/SkillPackageChecklist.tsx:64: ChecklistRow only hands `busy` down"
    ],
    "body": [
-    "SkillInstallReview ━▶ SkillPackageChecklist ━▶ ChecklistRow ━▶ Checkbox"
+    "SkillInstallReview ━▶ SkillPackageChecklist ━▶ ChecklistRow ━▶ Checkbox",
+    "crosses 2 folders: src/renderer/src/components/skills/installation, src/renderer/src/components/ui"
    ],
    "status": "new"
   },
@@ -2910,7 +3079,8 @@
     "src/renderer/src/components/status-bar/usage/provider-usage-panel.tsx:211: ProviderRateLimitWindowSection only hands `usagePercentageDisplay` down"
    ],
    "body": [
-    "ProviderIdentityCard ━▶ ProviderPanel ━▶ ProviderRateLimitWindowSection ━▶ UsageValue"
+    "ProviderIdentityCard ━▶ ProviderPanel ━▶ ProviderRateLimitWindowSection ━▶ UsageValue",
+    "crosses 2 folders: src/renderer/src/components/status-bar/accounts, src/renderer/src/components/status-bar/usage"
    ],
    "status": "new"
   },
@@ -2940,7 +3110,8 @@
     "src/renderer/src/components/tab-group/TabGroupSplitNodeTree.tsx:175: TabGroupSplitNodeTree only hands `focusedGroupId` down"
    ],
    "body": [
-    "WorktreeSplitSurface ━▶ TabGroupSplitLayout ━▶ TabGroupSplitNodeTree ━▶ SplitNode"
+    "WorktreeSplitSurface ━▶ TabGroupSplitLayout ━▶ TabGroupSplitNodeTree ━▶ SplitNode",
+    "crosses 2 folders: src/renderer/src/components/terminal/workbench, src/renderer/src/components/tab-group"
    ],
    "status": "new"
   },

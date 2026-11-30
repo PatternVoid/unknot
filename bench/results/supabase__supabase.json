@@ -5,9 +5,9 @@
  "created": "2019-10-12",
  "pushed": "2026-11-26",
  "desc": "The Postgres development platform. Supabase gives you a dedicated Postgres database to build your web, mobile, and AI applications.",
- "measuredAt": "2026-11-29T12:55:02.231Z",
+ "measuredAt": "2026-11-30T14:42:59.938Z",
  "commit": "5d897958ec4895281fd2b482091ed45ed019ed40",
- "seconds": 18.6,
+ "seconds": 18.8,
  "files": 6867,
  "unresolved": 135,
  "findings": [
@@ -963,7 +963,8 @@
     "apps/docs/layouts/MainSkeleton.tsx:241: SkeletonSideNav only hands `additionalNavItems` down"
    ],
    "body": [
-    "Layout ━▶ SidebarSkeleton ━▶ SkeletonSideNav ━▶ DocsSidebarNavProvider"
+    "Layout ━▶ SidebarSkeleton ━▶ SkeletonSideNav ━▶ DocsSidebarNavProvider",
+    "crosses 3 folders: apps/docs/layouts/guides, apps/docs/layouts, apps/docs/components/Navigation/NavigationMenu"
    ],
    "status": "new"
   },
@@ -978,7 +979,8 @@
     "apps/studio/components/grid/components/header/RefreshButton.tsx:36: RefreshButton only hands `isRefetching` down"
    ],
    "body": [
-    "Header ━▶ GridHeaderActions ━▶ RefreshButton ━▶ Button"
+    "Header ━▶ GridHeaderActions ━▶ RefreshButton ━▶ Button",
+    "crosses 3 folders: apps/studio/components/grid/components/header, apps/studio/components/interfaces/TableGridEditor, packages/ui/src/components/Button"
    ],
    "status": "new"
   },
@@ -1008,7 +1010,8 @@
     "apps/studio/components/interfaces/Docs/Introduction.tsx:49: Introduction only hands `selectedLang` down"
    ],
    "body": [
-    "DocView ━▶ GeneralContent ━▶ Introduction ━▶ CodeSnippet"
+    "DocView ━▶ GeneralContent ━▶ Introduction ━▶ CodeSnippet",
+    "crosses 2 folders: apps/studio/components/interfaces/Integrations/DataApi, apps/studio/components/interfaces/Docs"
    ],
    "status": "new"
   },
@@ -1023,7 +1026,9 @@
     "apps/studio/components/interfaces/UnifiedLogs/components/LogFieldRow.tsx:88: LogFieldRow only hands `filterFields` down"
    ],
    "body": [
-    "GenericLogOverview ━▶ DetailRow ━▶ LogFieldRow ━▶ DataTableSheetRowAction"
+    "GenericLogOverview ━▶ DetailRow ━▶ LogFieldRow ━▶ DataTableSheetRowAction",
+    "crosses 4 folders: apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components, apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components/shared, apps/studio/components/interfaces/UnifiedLogs/components, apps/studio/components/ui/DataTable",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1038,7 +1043,9 @@
     "apps/studio/components/interfaces/UnifiedLogs/components/LogFieldRow.tsx:89: LogFieldRow only hands `table` down"
    ],
    "body": [
-    "GenericLogOverview ━▶ DetailRow ━▶ LogFieldRow ━▶ DataTableSheetRowAction"
+    "GenericLogOverview ━▶ DetailRow ━▶ LogFieldRow ━▶ DataTableSheetRowAction",
+    "crosses 4 folders: apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components, apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components/shared, apps/studio/components/interfaces/UnifiedLogs/components, apps/studio/components/ui/DataTable",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1054,7 +1061,9 @@
     "apps/studio/components/interfaces/UnifiedLogs/components/LogFieldRow.tsx:88: LogFieldRow only hands `filterFields` down"
    ],
    "body": [
-    "PostgresFlowDetail ━▶ ConfiguredDetailRow ━▶ DetailRow ━▶ LogFieldRow ━▶ DataTableSheetRowAction"
+    "PostgresFlowDetail ━▶ ConfiguredDetailRow ━▶ DetailRow ━▶ LogFieldRow ━▶ DataTableSheetRowAction",
+    "crosses 4 folders: apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components, apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components/shared, apps/studio/components/interfaces/UnifiedLogs/components, apps/studio/components/ui/DataTable",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1070,7 +1079,25 @@
     "apps/studio/components/interfaces/UnifiedLogs/components/LogFieldRow.tsx:89: LogFieldRow only hands `table` down"
    ],
    "body": [
-    "PostgresFlowDetail ━▶ ConfiguredDetailRow ━▶ DetailRow ━▶ LogFieldRow ━▶ DataTableSheetRowAction"
+    "PostgresFlowDetail ━▶ ConfiguredDetailRow ━▶ DetailRow ━▶ LogFieldRow ━▶ DataTableSheetRowAction",
+    "crosses 4 folders: apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components, apps/studio/components/interfaces/UnifiedLogs/ServiceFlow/components/shared, apps/studio/components/interfaces/UnifiedLogs/components, apps/studio/components/ui/DataTable",
+    "2 props take this path: one fix removes all of them"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/studio/components/ui/AdvisorPanel/AdvisorDetail.tsx#AdvisorDetail.onAfterLintAction",
+   "title": "`onAfterLintAction` passes through 3 components that never use it",
+   "at": "apps/studio/components/ui/AdvisorPanel/AdvisorDetail.tsx:27",
+   "notes": [
+    "apps/studio/components/ui/AdvisorPanel/AdvisorDetail.tsx:27: AdvisorDetail only hands `onAfterLintAction` down",
+    "apps/studio/components/interfaces/Linter/LintDetail.tsx:91: LintDetail only hands `onAfterAction` down",
+    "apps/studio/components/interfaces/Linter/Linter.utils.tsx:527: LintCTA only hands `onAfterAction` down"
+   ],
+   "body": [
+    "AdvisorDetail ━▶ LintDetail ━▶ LintCTA ━▶ GraphqlExposureLintCTA",
+    "crosses 2 folders: apps/studio/components/ui/AdvisorPanel, apps/studio/components/interfaces/Linter"
    ],
    "status": "new"
   },
@@ -1146,7 +1173,8 @@
     "apps/studio/components/ui/RequestUpgradeToBillingOwners.tsx:167: RequestUpgradeToBillingOwners only hands `variant` down"
    ],
    "body": [
-    "UpgradeToPro ━▶ UpgradePlanButton ━▶ RequestUpgradeToBillingOwners ━▶ Button"
+    "UpgradeToPro ━▶ UpgradePlanButton ━▶ RequestUpgradeToBillingOwners ━▶ Button",
+    "crosses 2 folders: apps/studio/components/ui, packages/ui/src/components/Button"
    ],
    "status": "new"
   },
@@ -1161,7 +1189,8 @@
     "packages/marketing/src/go/templates/LeadGenTemplate.tsx:20: LeadGenTemplate only hands `customRenderers` down"
    ],
    "body": [
-    "GoPageRenderer ━▶ TemplateSwitch ━▶ LeadGenTemplate ━▶ SectionRenderer"
+    "GoPageRenderer ━▶ TemplateSwitch ━▶ LeadGenTemplate ━▶ SectionRenderer",
+    "crosses 2 folders: packages/marketing/src/go/templates, packages/marketing/src/go/sections"
    ],
    "status": "new"
   },

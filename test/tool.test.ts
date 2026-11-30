@@ -379,6 +379,25 @@ test('binding a prop to an event of a child is using it, not drilling it', () =>
   assert.deepEqual(rulesOf(renamed), ['prop-drilling app.tsx#Page.userId']);
 });
 
+test('a callback handed down under a shorter or prefixed name is still drilled, wiring it to a plain event is using it', () => {
+  const leaf = "export function Leaf({ onRetryProvider, onSave }: { onRetryProvider?: () => void; onSave?: () => void }) {\n  return <button onClick={onRetryProvider ?? onSave} />;\n}\n";
+  const shorter = project({
+    'tsconfig.json': TSX_CONFIG,
+    'app.tsx': `export function Top({ onRetryModelProvider }: { onRetryModelProvider: () => void }) {\n  return <Mid onRetryProvider={onRetryModelProvider} />;\n}\nexport function Mid({ onRetryProvider }: { onRetryProvider: () => void }) {\n  return <Low onRetryProvider={onRetryProvider} />;\n}\nexport function Low({ onRetryProvider }: { onRetryProvider: () => void }) {\n  return <Leaf onRetryProvider={onRetryProvider} />;\n}\n${leaf}`,
+  });
+  assert.deepEqual(rulesOf(shorter), ['prop-drilling app.tsx#Top.onRetryModelProvider']);
+  const prefixed = project({
+    'tsconfig.json': TSX_CONFIG,
+    'app.tsx': `export function Top({ handleSave }: { handleSave: () => void }) {\n  return <Mid handleSave={handleSave} />;\n}\nexport function Mid({ handleSave }: { handleSave: () => void }) {\n  return <Low onSave={handleSave} />;\n}\nexport function Low({ onSave }: { onSave: () => void }) {\n  return <Leaf onSave={onSave} />;\n}\n${leaf}`,
+  });
+  assert.deepEqual(rulesOf(prefixed), ['prop-drilling app.tsx#Top.handleSave']);
+  const wired = project({
+    'tsconfig.json': TSX_CONFIG,
+    'app.tsx': "export function Top({ onFilterChange }: { onFilterChange: () => void }) {\n  return <Mid onFilterChange={onFilterChange} />;\n}\nexport function Mid({ onFilterChange }: { onFilterChange: () => void }) {\n  return <Low onChange={onFilterChange} />;\n}\nexport function Low({ onChange }: { onChange: () => void }) {\n  return <Field onChange={onChange} />;\n}\nexport function Field({ onChange }: { onChange: () => void }) {\n  return <input onChange={onChange} />;\n}\n",
+  });
+  assert.deepEqual(rulesOf(wired), []);
+});
+
 test('the score counts one knot per hub class, per drilling component and per forwardRef pair', async () => {
   const { score } = await import('../src/score.ts');
   const hub = ['a.ts#A', 'b.ts#B', 'c.ts#C', 'd.ts#D'].map((other) => finding('tangle', ['cfg.ts#Config', other].sort().join(' ~ ')));

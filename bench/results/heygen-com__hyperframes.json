@@ -5,9 +5,9 @@
  "created": "2026-03-10",
  "pushed": "2026-11-26",
  "desc": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTM",
- "measuredAt": "2026-11-29T12:56:16.340Z",
+ "measuredAt": "2026-11-30T14:44:23.691Z",
  "commit": "a3c190dffe2a7361fcbebfe3ad6e75fc182b2c14",
- "seconds": 58.1,
+ "seconds": 58.6,
  "files": 2733,
  "unresolved": 13,
  "findings": [
@@ -425,7 +425,8 @@
     "packages/studio/src/components/editor/propertyPanelFxNodeOpenBody.tsx:123: FxNodePrimaryKnob only hands `automatedTargets` down"
    ],
    "body": [
-    "FxSection ━▶ FxRackChain ━▶ FxPresetRun ━▶ FxNodeRow ━▶ FxNodeOpenBody ━▶ FxNodePrimaryKnob ━▶ FxNodeParams"
+    "FxSection ━▶ FxRackChain ━▶ FxPresetRun ━▶ FxNodeRow ━▶ FxNodeOpenBody ━▶ FxNodePrimaryKnob ━▶ FxNodeParams",
+    "4 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -443,7 +444,8 @@
     "packages/studio/src/components/editor/propertyPanelFxNodeOpenBody.tsx:124: FxNodePrimaryKnob only hands `liveAutomationValues` down"
    ],
    "body": [
-    "FxSection ━▶ FxRackChain ━▶ FxPresetRun ━▶ FxNodeRow ━▶ FxNodeOpenBody ━▶ FxNodePrimaryKnob ━▶ FxNodeParams"
+    "FxSection ━▶ FxRackChain ━▶ FxPresetRun ━▶ FxNodeRow ━▶ FxNodeOpenBody ━▶ FxNodePrimaryKnob ━▶ FxNodeParams",
+    "4 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -461,7 +463,8 @@
     "packages/studio/src/components/editor/propertyPanelFxNodeOpenBody.tsx:127: FxNodePrimaryKnob only hands `onAutomateParam` down"
    ],
    "body": [
-    "FxSection ━▶ FxRackChain ━▶ FxPresetRun ━▶ FxNodeRow ━▶ FxNodeOpenBody ━▶ FxNodePrimaryKnob ━▶ FxNodeParams"
+    "FxSection ━▶ FxRackChain ━▶ FxPresetRun ━▶ FxNodeRow ━▶ FxNodeOpenBody ━▶ FxNodePrimaryKnob ━▶ FxNodeParams",
+    "4 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -479,7 +482,8 @@
     "packages/studio/src/components/editor/propertyPanelFxNodeOpenBody.tsx:128: FxNodePrimaryKnob only hands `onRemoveParamAutomation` down"
    ],
    "body": [
-    "FxSection ━▶ FxRackChain ━▶ FxPresetRun ━▶ FxNodeRow ━▶ FxNodeOpenBody ━▶ FxNodePrimaryKnob ━▶ FxNodeParams"
+    "FxSection ━▶ FxRackChain ━▶ FxPresetRun ━▶ FxNodeRow ━▶ FxNodeOpenBody ━▶ FxNodePrimaryKnob ━▶ FxNodeParams",
+    "4 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -494,7 +498,9 @@
     "packages/studio/src/components/nle/TimelinePane.tsx:126: TimelinePane only hands `canPasteClip` down"
    ],
    "body": [
-    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ TimelineComposed"
+    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ TimelineComposed",
+    "crosses 3 folders: packages/studio/src/components, packages/studio/src/components/nle, packages/studio/src/player/components",
+    "11 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -509,7 +515,77 @@
     "packages/studio/src/components/nle/TimelinePane.tsx:127: TimelinePane only hands `clipMenuItems` down"
    ],
    "body": [
-    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ TimelineComposed"
+    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ TimelineComposed",
+    "crosses 3 folders: packages/studio/src/components, packages/studio/src/components/nle, packages/studio/src/player/components",
+    "11 props take this path: one fix removes all of them"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/studio/src/components/EditorShell.tsx#EditorShell.handleTimelineAssetDrop",
+   "title": "`handleTimelineAssetDrop` passes through 3 components that never use it",
+   "at": "packages/studio/src/components/EditorShell.tsx:209",
+   "notes": [
+    "packages/studio/src/components/EditorShell.tsx:209: EditorShell only hands `handleTimelineAssetDrop` down",
+    "packages/studio/src/components/EditorShell.tsx:332: EditorShellBody only hands `onAssetDrop` down",
+    "packages/studio/src/components/nle/TimelinePane.tsx:112: TimelinePane only hands `onAssetDrop` down"
+   ],
+   "body": [
+    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ TimelineComposed",
+    "crosses 3 folders: packages/studio/src/components, packages/studio/src/components/nle, packages/studio/src/player/components",
+    "11 props take this path: one fix removes all of them"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/studio/src/components/EditorShell.tsx#EditorShell.handleTimelineBlockDrop",
+   "title": "`handleTimelineBlockDrop` passes through 3 components that never use it",
+   "at": "packages/studio/src/components/EditorShell.tsx:210",
+   "notes": [
+    "packages/studio/src/components/EditorShell.tsx:210: EditorShell only hands `handleTimelineBlockDrop` down",
+    "packages/studio/src/components/EditorShell.tsx:333: EditorShellBody only hands `onBlockDrop` down",
+    "packages/studio/src/components/nle/TimelinePane.tsx:113: TimelinePane only hands `onBlockDrop` down"
+   ],
+   "body": [
+    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ TimelineComposed",
+    "crosses 3 folders: packages/studio/src/components, packages/studio/src/components/nle, packages/studio/src/player/components",
+    "11 props take this path: one fix removes all of them"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/studio/src/components/EditorShell.tsx#EditorShell.handleTimelineCompositionDrop",
+   "title": "`handleTimelineCompositionDrop` passes through 3 components that never use it",
+   "at": "packages/studio/src/components/EditorShell.tsx:211",
+   "notes": [
+    "packages/studio/src/components/EditorShell.tsx:211: EditorShell only hands `handleTimelineCompositionDrop` down",
+    "packages/studio/src/components/EditorShell.tsx:334: EditorShellBody only hands `onCompositionDrop` down",
+    "packages/studio/src/components/nle/TimelinePane.tsx:114: TimelinePane only hands `onCompositionDrop` down"
+   ],
+   "body": [
+    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ TimelineComposed",
+    "crosses 3 folders: packages/studio/src/components, packages/studio/src/components/nle, packages/studio/src/player/components",
+    "11 props take this path: one fix removes all of them"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/studio/src/components/EditorShell.tsx#EditorShell.handleTimelineFileDrop",
+   "title": "`handleTimelineFileDrop` passes through 3 components that never use it",
+   "at": "packages/studio/src/components/EditorShell.tsx:208",
+   "notes": [
+    "packages/studio/src/components/EditorShell.tsx:208: EditorShell only hands `handleTimelineFileDrop` down",
+    "packages/studio/src/components/EditorShell.tsx:331: EditorShellBody only hands `onFileDrop` down",
+    "packages/studio/src/components/nle/TimelinePane.tsx:110: TimelinePane only hands `onFileDrop` down"
+   ],
+   "body": [
+    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ TimelineComposed",
+    "crosses 3 folders: packages/studio/src/components, packages/studio/src/components/nle, packages/studio/src/player/components",
+    "11 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -524,7 +600,9 @@
     "packages/studio/src/components/nle/TimelinePane.tsx:123: TimelinePane only hands `onCopyClip` down"
    ],
    "body": [
-    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ TimelineComposed"
+    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ TimelineComposed",
+    "crosses 3 folders: packages/studio/src/components, packages/studio/src/components/nle, packages/studio/src/player/components",
+    "11 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -539,7 +617,9 @@
     "packages/studio/src/components/nle/TimelinePane.tsx:125: TimelinePane only hands `onDuplicateClip` down"
    ],
    "body": [
-    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ TimelineComposed"
+    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ TimelineComposed",
+    "crosses 3 folders: packages/studio/src/components, packages/studio/src/components/nle, packages/studio/src/player/components",
+    "11 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -554,7 +634,9 @@
     "packages/studio/src/components/nle/TimelinePane.tsx:124: TimelinePane only hands `onPasteClip` down"
    ],
    "body": [
-    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ TimelineComposed"
+    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ TimelineComposed",
+    "crosses 3 folders: packages/studio/src/components, packages/studio/src/components/nle, packages/studio/src/player/components",
+    "11 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -569,7 +651,9 @@
     "packages/studio/src/components/nle/TimelinePane.tsx:109: TimelinePane only hands `renderClipContent` down"
    ],
    "body": [
-    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ TimelineComposed"
+    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ TimelineComposed",
+    "crosses 3 folders: packages/studio/src/components, packages/studio/src/components/nle, packages/studio/src/player/components",
+    "11 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -584,7 +668,9 @@
     "packages/studio/src/components/nle/TimelinePane.tsx:128: TimelinePane only hands `splitShortcut` down"
    ],
    "body": [
-    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ TimelineComposed"
+    "EditorShell ━▶ EditorShellBody ━▶ TimelinePane ━▶ TimelineComposed",
+    "crosses 3 folders: packages/studio/src/components, packages/studio/src/components/nle, packages/studio/src/player/components",
+    "11 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },

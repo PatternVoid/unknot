@@ -5,9 +5,9 @@
  "created": "2022-11-30",
  "pushed": "2026-11-25",
  "desc": "Trigger.dev – build and deploy durable AI agents and workflows",
- "measuredAt": "2026-11-29T13:09:31.111Z",
+ "measuredAt": "2026-11-30T15:01:22.057Z",
  "commit": "e0e60ff6ca5e4214f91fef2b231dc14d937bdba3",
- "seconds": 18.5,
+ "seconds": 20,
  "files": 3947,
  "unresolved": 0,
  "findings": [
@@ -743,7 +743,8 @@
     "apps/webapp/app/components/alerts/PreviewChartCard.tsx:67: PreviewChartCard only hands `accessory` down"
    ],
    "body": [
-    "AlertDetailChartBody ━▶ OccurrenceBarsCard ━▶ PreviewChartCard ━▶ ChartCard"
+    "AlertDetailChartBody ━▶ OccurrenceBarsCard ━▶ PreviewChartCard ━▶ ChartCard",
+    "crosses 2 folders: apps/webapp/app/components/alerts, apps/webapp/app/components/primitives/charts"
    ],
    "status": "new"
   },
@@ -773,7 +774,9 @@
     "apps/webapp/app/components/alerts/AlertsList.tsx:255: AlertsListMenuContent only hands `channelsTo` down"
    ],
    "body": [
-    "AlertsList ━▶ AlertsListMenu ━▶ AlertsListMenuContent ━▶ PopoverMenuItem"
+    "AlertsList ━▶ AlertsListMenu ━▶ AlertsListMenuContent ━▶ PopoverMenuItem",
+    "crosses 2 folders: apps/webapp/app/components/alerts, apps/webapp/app/components/primitives",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -788,7 +791,9 @@
     "apps/webapp/app/components/alerts/AlertsList.tsx:258: AlertsListMenuContent only hands `legacyTo` down"
    ],
    "body": [
-    "AlertsList ━▶ AlertsListMenu ━▶ AlertsListMenuContent ━▶ PopoverMenuItem"
+    "AlertsList ━▶ AlertsListMenu ━▶ AlertsListMenuContent ━▶ PopoverMenuItem",
+    "crosses 2 folders: apps/webapp/app/components/alerts, apps/webapp/app/components/primitives",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -864,7 +869,8 @@
     "apps/webapp/app/components/dashboard-agent/report-sparkline.tsx:647: ReportMetricRow only hands `seriesEndMs` down"
    ],
    "body": [
-    "FindingBody ━▶ MetricRow ━▶ ReportMetricRow ━▶ ReportSparkline"
+    "FindingBody ━▶ MetricRow ━▶ ReportMetricRow ━▶ ReportSparkline",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -879,7 +885,8 @@
     "apps/webapp/app/components/dashboard-agent/report-sparkline.tsx:645: ReportMetricRow only hands `windowMinutes` down"
    ],
    "body": [
-    "FindingBody ━▶ MetricRow ━▶ ReportMetricRow ━▶ ReportSparkline"
+    "FindingBody ━▶ MetricRow ━▶ ReportMetricRow ━▶ ReportSparkline",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -895,7 +902,8 @@
     "apps/webapp/app/components/dashboard-agent/AgentText.tsx:51: AgentText only hands `resolveUri` down"
    ],
    "body": [
-    "ViewBlocks ━▶ InvestigationCard ━▶ HypothesisRow ━▶ AgentText ━▶ StreamdownRenderer"
+    "ViewBlocks ━▶ InvestigationCard ━▶ HypothesisRow ━▶ AgentText ━▶ StreamdownRenderer",
+    "crosses 2 folders: apps/webapp/app/components/dashboard-agent, apps/webapp/app/components/code"
    ],
    "status": "new"
   },
@@ -910,7 +918,9 @@
     "apps/webapp/app/components/primitives/Tooltip.tsx:103: SimpleTooltip only hands `side` down"
    ],
    "body": [
-    "EnvironmentCombo ━▶ EnvironmentLabel ━▶ SimpleTooltip ━▶ TooltipContent"
+    "EnvironmentCombo ━▶ EnvironmentLabel ━▶ SimpleTooltip ━▶ TooltipContent",
+    "crosses 2 folders: apps/webapp/app/components/environments, apps/webapp/app/components/primitives",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -925,7 +935,9 @@
     "apps/webapp/app/components/primitives/Tooltip.tsx:105: SimpleTooltip only hands `sideOffset` down"
    ],
    "body": [
-    "EnvironmentCombo ━▶ EnvironmentLabel ━▶ SimpleTooltip ━▶ TooltipContent"
+    "EnvironmentCombo ━▶ EnvironmentLabel ━▶ SimpleTooltip ━▶ TooltipContent",
+    "crosses 2 folders: apps/webapp/app/components/environments, apps/webapp/app/components/primitives",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -940,7 +952,23 @@
     "apps/webapp/app/components/runs/v3/PacketDisplay.tsx:58: PacketDisplay only hands `searchTerm` down"
    ],
    "body": [
-    "LogDetailView ━▶ DetailsTab ━▶ PacketDisplay ━▶ CodeBlock"
+    "LogDetailView ━▶ DetailsTab ━▶ PacketDisplay ━▶ CodeBlock",
+    "crosses 3 folders: apps/webapp/app/components/logs, apps/webapp/app/components/runs/v3, apps/webapp/app/components/code"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "apps/webapp/app/components/primitives/charts/ChartRoot.tsx#ChartRoot.onViewAllLegendItems",
+   "title": "`onViewAllLegendItems` passes through 3 components that never use it",
+   "at": "apps/webapp/app/components/primitives/charts/ChartRoot.tsx:121",
+   "notes": [
+    "apps/webapp/app/components/primitives/charts/ChartRoot.tsx:121: ChartRoot only hands `onViewAllLegendItems` down",
+    "apps/webapp/app/components/primitives/charts/ChartRoot.tsx:200: ChartRootInner only hands `onViewAllLegendItems` down",
+    "apps/webapp/app/components/primitives/charts/ChartLegendCompound.tsx:297: ChartLegendCompound only hands `onViewAllLegendItems` down"
+   ],
+   "body": [
+    "ChartRoot ━▶ ChartRootInner ━▶ ChartLegendCompound ━▶ ViewAllDataRow"
    ],
    "status": "new"
   },
@@ -955,7 +983,8 @@
     "apps/webapp/app/components/runs/v3/SharedFilters.tsx:451: TimeFilter only hands `maxPeriodDays` down"
    ],
    "body": [
-    "QueryEditor ━▶ QueryEditorForm ━▶ TimeFilter ━▶ TimeDropdown"
+    "QueryEditor ━▶ QueryEditorForm ━▶ TimeFilter ━▶ TimeDropdown",
+    "crosses 2 folders: apps/webapp/app/components/query, apps/webapp/app/components/runs/v3"
    ],
    "status": "new"
   },
@@ -985,7 +1014,8 @@
     "apps/webapp/app/components/alerts/AlertsList.tsx:283: AlertsListMenu only hands `hasLegacyAlerts` down"
    ],
    "body": [
-    "NewAlertsPage ━▶ AlertsList ━▶ AlertsListMenu ━▶ AlertsListMenuContent"
+    "NewAlertsPage ━▶ AlertsList ━▶ AlertsListMenu ━▶ AlertsListMenuContent",
+    "crosses 2 folders: apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.alerts, apps/webapp/app/components/alerts"
    ],
    "status": "new"
   },
@@ -1030,7 +1060,8 @@
     "apps/webapp/app/components/deployments/GitHubBranchTracking.tsx:45: GitHubBranchTracking only hands `billingPath` down"
    ],
    "body": [
-    "GitHubSettingsPanel ━▶ OnboardingConnectedGitHubRepoForm ━▶ GitHubBranchTracking ━▶ LinkButton"
+    "GitHubSettingsPanel ━▶ OnboardingConnectedGitHubRepoForm ━▶ GitHubBranchTracking ━▶ LinkButton",
+    "crosses 3 folders: apps/webapp/app/routes, apps/webapp/app/components/deployments, apps/webapp/app/components/primitives"
    ],
    "status": "new"
   },
@@ -1045,7 +1076,8 @@
     "apps/webapp/app/components/dashboard-agent/DashboardAgentHero.tsx:43: DashboardAgentHero only hands `pageContext` down"
    ],
    "body": [
-    "NewChatHero ━▶ DashboardAgentDraft ━▶ DashboardAgentHero ━▶ DashboardAgentSuggestedPrompts"
+    "NewChatHero ━▶ DashboardAgentDraft ━▶ DashboardAgentHero ━▶ DashboardAgentSuggestedPrompts",
+    "crosses 2 folders: apps/webapp/app/routes/storybook.agent-composer, apps/webapp/app/components/dashboard-agent"
    ],
    "status": "new"
   },

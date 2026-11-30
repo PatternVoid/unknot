@@ -1,5 +1,14 @@
 # Changelog
 
+## Claude Code plugin 1.1.1
+
+- Runs `unknot@0.2.1`.
+
+## 0.2.1
+
+- `prop-drilling` follows a callback that is handed down under a shorter or prefixed name (`onRetryModelProvider` to `onRetryProvider`, `handleSave` to `onSave`). Wiring a callback to a plain event of a child (`onClick={onSave}`) is still using it.
+- A `prop-drilling` finding names the folders its path crosses and says how many props take the same path, so one fix is seen as one fix.
+
 ## Claude Code plugin 1.1.0
 
 - Runs `unknot@0.2.0`.

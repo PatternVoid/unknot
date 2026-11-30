@@ -5,9 +5,9 @@
  "created": "2017-02-24",
  "pushed": "2026-11-26",
  "desc": "Eclipse Theia is an open-source platform for building custom IDEs and tools for browser and desktop. It includes Theia AI, the vendor-neutra",
- "measuredAt": "2026-11-29T13:07:30.939Z",
+ "measuredAt": "2026-11-30T14:58:52.844Z",
  "commit": "4f8c4094892dabc1530d23ea94eb7b525acfa28a",
- "seconds": 23.7,
+ "seconds": 25.2,
  "files": 2804,
  "unresolved": 126,
  "findings": [
@@ -884,7 +884,9 @@
     "packages/ai-chat-ui/src/browser/chat-response-renderer/mermaid-rendering.tsx:439: MermaidViewer only hands `editorProvider` down"
    ],
    "body": [
-    "UserInteractionComponent ━▶ MarkdownWithMermaid ━▶ MermaidViewer ━▶ CodeWrapper"
+    "UserInteractionComponent ━▶ MarkdownWithMermaid ━▶ MermaidViewer ━▶ CodeWrapper",
+    "crosses 2 folders: packages/ai-ide/src/browser, packages/ai-chat-ui/src/browser/chat-response-renderer",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -899,7 +901,9 @@
     "packages/ai-chat-ui/src/browser/chat-response-renderer/mermaid-rendering.tsx:440: MermaidViewer only hands `untitledResourceResolver` down"
    ],
    "body": [
-    "UserInteractionComponent ━▶ MarkdownWithMermaid ━▶ MermaidViewer ━▶ CodeWrapper"
+    "UserInteractionComponent ━▶ MarkdownWithMermaid ━▶ MermaidViewer ━▶ CodeWrapper",
+    "crosses 2 folders: packages/ai-ide/src/browser, packages/ai-chat-ui/src/browser/chat-response-renderer",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -914,7 +918,8 @@
     "packages/ai-terminal/src/browser/shell-execution-tool-renderer.tsx:1012: CommandDisplay only hands `clipboardService` down"
    ],
    "body": [
-    "ShellExecutionToolComponent ━▶ DeniedUI ━▶ CommandDisplay ━▶ CopyButton"
+    "ShellExecutionToolComponent ━▶ DeniedUI ━▶ CommandDisplay ━▶ CopyButton",
+    "crosses 2 folders: packages/ai-terminal/src/browser, packages/ai-chat-ui/src/browser/chat-response-renderer"
    ],
    "status": "new"
   },

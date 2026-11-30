@@ -5,9 +5,9 @@
  "created": "2025-10-13",
  "pushed": "2026-11-26",
  "desc": "Orchestrate multiple coding agents from desktop and mobile",
- "measuredAt": "2026-11-29T13:05:49.011Z",
+ "measuredAt": "2026-11-30T14:57:05.189Z",
  "commit": "2636c4384f92666b4cb2f52c37e7e3b452efa012",
- "seconds": 14.2,
+ "seconds": 14.8,
  "files": 3254,
  "unresolved": 0,
  "findings": [
@@ -1035,7 +1035,8 @@
     "packages/app/src/components/ui/select-field.tsx:312: SelectField only hands `size` down"
    ],
    "body": [
-    "AgentProfileAdvancedFields ━▶ ThinkingField ━▶ SelectField ━▶ SelectFieldTrigger"
+    "AgentProfileAdvancedFields ━▶ ThinkingField ━▶ SelectField ━▶ SelectFieldTrigger",
+    "crosses 2 folders: packages/app/src/agent-profiles/settings, packages/app/src/components/ui"
    ],
    "status": "new"
   },
@@ -1051,7 +1052,8 @@
     "packages/app/src/agent-profiles/internal/agent-profile-glyph.tsx:158: AgentProfileGlyph only hands `serverId` down"
    ],
    "body": [
-    "RosterCardContent ━▶ AgentProfileRow ━▶ AgentProfileRowContent ━▶ AgentProfileGlyph ━▶ ProviderFallbackIcon"
+    "RosterCardContent ━▶ AgentProfileRow ━▶ AgentProfileRowContent ━▶ AgentProfileGlyph ━▶ ProviderFallbackIcon",
+    "crosses 2 folders: packages/app/src/agent-profiles/settings, packages/app/src/agent-profiles/internal"
    ],
    "status": "new"
   },
@@ -1072,22 +1074,6 @@
   },
   {
    "rule": "prop-drilling",
-   "key": "packages/app/src/components/combined-model-selector.tsx#CombinedModelSelector.onRetryProvider",
-   "title": "`onRetryProvider` passes through 4 components that never use it",
-   "at": "packages/app/src/components/combined-model-selector.tsx:227",
-   "notes": [
-    "packages/app/src/components/combined-model-selector.tsx:227: CombinedModelSelector only hands `onRetryProvider` down",
-    "packages/app/src/components/model-browser.tsx:1669: ModelBrowser only hands `onRetryProvider` down",
-    "packages/app/src/components/model-browser.tsx:1554: ModelBrowserContent only hands `onRetryProvider` down",
-    "packages/app/src/components/model-browser.tsx:1447: ProviderModelBrowserContent only hands `onRetryProvider` down"
-   ],
-   "body": [
-    "CombinedModelSelector ━▶ ModelBrowser ━▶ ModelBrowserContent ━▶ ProviderModelBrowserContent ━▶ ProviderErrorEmptyState"
-   ],
-   "status": "new"
-  },
-  {
-   "rule": "prop-drilling",
    "key": "packages/app/src/components/context-window-details.tsx#ContextWindowDetails.refreshable",
    "title": "`refreshable` passes through 3 components that never use it",
    "at": "packages/app/src/components/context-window-details.tsx:67",
@@ -1097,7 +1083,40 @@
     "packages/app/src/usage/agent-usage.tsx:69: AgentUsageCards only hands `refreshable` down"
    ],
    "body": [
-    "ContextWindowDetails ━▶ AgentUsage ━▶ AgentUsageCards ━▶ UsageCard"
+    "ContextWindowDetails ━▶ AgentUsage ━▶ AgentUsageCards ━▶ UsageCard",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/usage"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/components/left-sidebar.tsx#DesktopSidebar.handleAddHost",
+   "title": "`handleAddHost` passes through 3 components that never use it",
+   "at": "packages/app/src/components/left-sidebar.tsx:937",
+   "notes": [
+    "packages/app/src/components/left-sidebar.tsx:937: DesktopSidebar only hands `handleAddHost` down",
+    "packages/app/src/components/left-sidebar.tsx:491: SidebarFooter only hands `handleAddHost` down",
+    "packages/app/src/components/left-sidebar.tsx:390: SidebarHostPicker only hands `onAddHost` down"
+   ],
+   "body": [
+    "DesktopSidebar ━▶ SidebarFooter ━▶ SidebarHostPicker ━▶ HostPicker",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/components/hosts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/components/left-sidebar.tsx#DesktopSidebar.handleImportSession",
+   "title": "`handleImportSession` passes through 3 components that never use it",
+   "at": "packages/app/src/components/left-sidebar.tsx:920",
+   "notes": [
+    "packages/app/src/components/left-sidebar.tsx:920: DesktopSidebar only hands `handleImportSession` down",
+    "packages/app/src/components/sidebar-workspace-list.tsx:2077: SidebarWorkspaceList only hands `onImportSession` down",
+    "packages/app/src/components/sidebar-workspace-list.tsx:2581: ProjectModeList only hands `onImportSession` down"
+   ],
+   "body": [
+    "DesktopSidebar ━▶ SidebarWorkspaceList ━▶ ProjectModeList ━▶ SidebarProjectEmptyState",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/components/sidebar"
    ],
    "status": "new"
   },
@@ -1112,7 +1131,9 @@
     "packages/app/src/components/sidebar-workspace-list.tsx:2148: SidebarGroupedModeList only hands `shortcutIndexByWorkspaceKey` down"
    ],
    "body": [
-    "DesktopSidebar ━▶ SidebarWorkspaceList ━▶ SidebarGroupedModeList ━▶ SidebarStatusWorkspaceList"
+    "DesktopSidebar ━▶ SidebarWorkspaceList ━▶ SidebarGroupedModeList ━▶ SidebarStatusWorkspaceList",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/components/sidebar",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1127,7 +1148,9 @@
     "packages/app/src/components/sidebar-workspace-list.tsx:2145: SidebarGroupedModeList only hands `workspaceGroups` down"
    ],
    "body": [
-    "DesktopSidebar ━▶ SidebarWorkspaceList ━▶ SidebarGroupedModeList ━▶ SidebarStatusWorkspaceList"
+    "DesktopSidebar ━▶ SidebarWorkspaceList ━▶ SidebarGroupedModeList ━▶ SidebarStatusWorkspaceList",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/components/sidebar",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1144,7 +1167,40 @@
     "packages/app/src/components/sidebar/sidebar-status-list.tsx:313: SidebarStatusWorkspaceList only hands `dragGestureHostActive` down"
    ],
    "body": [
-    "LeftSidebar ━▶ MobileSidebar ━▶ SidebarWorkspaceList ━▶ SidebarGroupedModeList ━▶ SidebarStatusWorkspaceList ━▶ DraggableList"
+    "LeftSidebar ━▶ MobileSidebar ━▶ SidebarWorkspaceList ━▶ SidebarGroupedModeList ━▶ SidebarStatusWorkspaceList ━▶ DraggableList",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/components/sidebar"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/components/left-sidebar.tsx#MobileSidebar.handleAddHost",
+   "title": "`handleAddHost` passes through 3 components that never use it",
+   "at": "packages/app/src/components/left-sidebar.tsx:679",
+   "notes": [
+    "packages/app/src/components/left-sidebar.tsx:679: MobileSidebar only hands `handleAddHost` down",
+    "packages/app/src/components/left-sidebar.tsx:491: SidebarFooter only hands `handleAddHost` down",
+    "packages/app/src/components/left-sidebar.tsx:390: SidebarHostPicker only hands `onAddHost` down"
+   ],
+   "body": [
+    "MobileSidebar ━▶ SidebarFooter ━▶ SidebarHostPicker ━▶ HostPicker",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/components/hosts"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/components/left-sidebar.tsx#MobileSidebar.handleImportSession",
+   "title": "`handleImportSession` passes through 3 components that never use it",
+   "at": "packages/app/src/components/left-sidebar.tsx:665",
+   "notes": [
+    "packages/app/src/components/left-sidebar.tsx:665: MobileSidebar only hands `handleImportSession` down",
+    "packages/app/src/components/sidebar-workspace-list.tsx:2077: SidebarWorkspaceList only hands `onImportSession` down",
+    "packages/app/src/components/sidebar-workspace-list.tsx:2581: ProjectModeList only hands `onImportSession` down"
+   ],
+   "body": [
+    "MobileSidebar ━▶ SidebarWorkspaceList ━▶ ProjectModeList ━▶ SidebarProjectEmptyState",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/components/sidebar"
    ],
    "status": "new"
   },
@@ -1159,7 +1215,9 @@
     "packages/app/src/components/sidebar-workspace-list.tsx:2148: SidebarGroupedModeList only hands `shortcutIndexByWorkspaceKey` down"
    ],
    "body": [
-    "MobileSidebar ━▶ SidebarWorkspaceList ━▶ SidebarGroupedModeList ━▶ SidebarStatusWorkspaceList"
+    "MobileSidebar ━▶ SidebarWorkspaceList ━▶ SidebarGroupedModeList ━▶ SidebarStatusWorkspaceList",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/components/sidebar",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1174,7 +1232,9 @@
     "packages/app/src/components/sidebar-workspace-list.tsx:2145: SidebarGroupedModeList only hands `workspaceGroups` down"
    ],
    "body": [
-    "MobileSidebar ━▶ SidebarWorkspaceList ━▶ SidebarGroupedModeList ━▶ SidebarStatusWorkspaceList"
+    "MobileSidebar ━▶ SidebarWorkspaceList ━▶ SidebarGroupedModeList ━▶ SidebarStatusWorkspaceList",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/components/sidebar",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1189,7 +1249,8 @@
     "packages/app/src/components/markdown/fence/mermaid/host.tsx:7: MermaidFenceHost only hands `code` down"
    ],
    "body": [
-    "WebCodeBlock ━▶ MermaidFence ━▶ MermaidFenceHost ━▶ HighlightedCodeBlock"
+    "WebCodeBlock ━▶ MermaidFence ━▶ MermaidFenceHost ━▶ HighlightedCodeBlock",
+    "crosses 3 folders: packages/app/src/components/markdown, packages/app/src/components/markdown/fence/mermaid, packages/app/src/components"
    ],
    "status": "new"
   },
@@ -1204,7 +1265,8 @@
     "packages/app/src/components/model-browser.tsx:1466: ProviderModelBrowserContent only hands `onCreateProfile` down"
    ],
    "body": [
-    "ModelBrowser ━▶ ModelBrowserContent ━▶ ProviderModelBrowserContent ━▶ ModelRowList"
+    "ModelBrowser ━▶ ModelBrowserContent ━▶ ProviderModelBrowserContent ━▶ ModelRowList",
+    "3 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1219,7 +1281,8 @@
     "packages/app/src/components/model-browser.tsx:1467: ProviderModelBrowserContent only hands `onEditProfile` down"
    ],
    "body": [
-    "ModelBrowser ━▶ ModelBrowserContent ━▶ ProviderModelBrowserContent ━▶ ModelRowList"
+    "ModelBrowser ━▶ ModelBrowserContent ━▶ ProviderModelBrowserContent ━▶ ModelRowList",
+    "3 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1234,7 +1297,8 @@
     "packages/app/src/components/model-browser.tsx:1462: ProviderModelBrowserContent only hands `onSelect` down"
    ],
    "body": [
-    "ModelBrowser ━▶ ModelBrowserContent ━▶ ProviderModelBrowserContent ━▶ ModelRowList"
+    "ModelBrowser ━▶ ModelBrowserContent ━▶ ProviderModelBrowserContent ━▶ ModelRowList",
+    "3 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1249,7 +1313,8 @@
     "packages/app/src/components/ui/select-field.tsx:312: SelectField only hands `size` down"
    ],
    "body": [
-    "ScheduleFormFields ━▶ CadenceEditor ━▶ SelectField ━▶ SelectFieldTrigger"
+    "ScheduleFormFields ━▶ CadenceEditor ━▶ SelectField ━▶ SelectFieldTrigger",
+    "crosses 2 folders: packages/app/src/components/schedules, packages/app/src/components/ui"
    ],
    "status": "new"
   },
@@ -1266,7 +1331,8 @@
     "packages/app/src/components/sidebar/project-leading-visual.tsx:237: ProjectIcon only hands `iconDataUri` down"
    ],
    "body": [
-    "ProjectBlock ━▶ ProjectHeaderRow ━▶ ProjectLeadingVisual ━▶ ProjectStatusIndicator ━▶ ProjectIcon ━▶ ProjectIconView"
+    "ProjectBlock ━▶ ProjectHeaderRow ━▶ ProjectLeadingVisual ━▶ ProjectStatusIndicator ━▶ ProjectIcon ━▶ ProjectIconView",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/components/sidebar"
    ],
    "status": "new"
   },
@@ -1297,7 +1363,8 @@
     "packages/app/src/components/sidebar/sidebar-status-list.tsx:312: SidebarStatusWorkspaceList only hands `parentGestureRef` down"
    ],
    "body": [
-    "SidebarWorkspaceList ━▶ SidebarGroupedModeList ━▶ SidebarStatusWorkspaceList ━▶ DraggableList"
+    "SidebarWorkspaceList ━▶ SidebarGroupedModeList ━▶ SidebarStatusWorkspaceList ━▶ DraggableList",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/components/sidebar"
    ],
    "status": "new"
   },
@@ -1312,7 +1379,9 @@
     "packages/app/src/components/sidebar/sidebar-workspace-menu.tsx:361: SidebarWorkspaceMenu only hands `archiveLabel` down"
    ],
    "body": [
-    "WorkspaceRowInner ━▶ WorkspaceRowRightGroup ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems"
+    "WorkspaceRowInner ━▶ WorkspaceRowRightGroup ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/components/sidebar",
+    "10 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1328,7 +1397,9 @@
     "packages/app/src/components/sidebar/sidebar-workspace-menu.tsx:292: SidebarWorkspaceMenuItems only hands `archivePendingLabel` down"
    ],
    "body": [
-    "WorkspaceRowInner ━▶ WorkspaceRowRightGroup ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems ━▶ WorkspaceMenuItem"
+    "WorkspaceRowInner ━▶ WorkspaceRowRightGroup ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems ━▶ WorkspaceMenuItem",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/components/sidebar",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1343,7 +1414,9 @@
     "packages/app/src/components/sidebar/sidebar-workspace-menu.tsx:364: SidebarWorkspaceMenu only hands `archiveShortcutKeys` down"
    ],
    "body": [
-    "WorkspaceRowInner ━▶ WorkspaceRowRightGroup ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems"
+    "WorkspaceRowInner ━▶ WorkspaceRowRightGroup ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/components/sidebar",
+    "10 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1359,7 +1432,9 @@
     "packages/app/src/components/sidebar/sidebar-workspace-menu.tsx:291: SidebarWorkspaceMenuItems only hands `archiveStatus` down"
    ],
    "body": [
-    "WorkspaceRowInner ━▶ WorkspaceRowRightGroup ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems ━▶ WorkspaceMenuItem"
+    "WorkspaceRowInner ━▶ WorkspaceRowRightGroup ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems ━▶ WorkspaceMenuItem",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/components/sidebar",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1374,7 +1449,9 @@
     "packages/app/src/components/sidebar/sidebar-workspace-menu.tsx:365: SidebarWorkspaceMenu only hands `isPinned` down"
    ],
    "body": [
-    "WorkspaceRowInner ━▶ WorkspaceRowRightGroup ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems"
+    "WorkspaceRowInner ━▶ WorkspaceRowRightGroup ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/components/sidebar",
+    "10 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1389,7 +1466,9 @@
     "packages/app/src/components/sidebar/sidebar-workspace-menu.tsx:355: SidebarWorkspaceMenu only hands `onCopyBranchName` down"
    ],
    "body": [
-    "WorkspaceRowInner ━▶ WorkspaceRowRightGroup ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems"
+    "WorkspaceRowInner ━▶ WorkspaceRowRightGroup ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/components/sidebar",
+    "10 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1404,7 +1483,9 @@
     "packages/app/src/components/sidebar/sidebar-workspace-menu.tsx:354: SidebarWorkspaceMenu only hands `onCopyPath` down"
    ],
    "body": [
-    "WorkspaceRowInner ━▶ WorkspaceRowRightGroup ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems"
+    "WorkspaceRowInner ━▶ WorkspaceRowRightGroup ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/components/sidebar",
+    "10 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1419,7 +1500,9 @@
     "packages/app/src/components/sidebar/sidebar-workspace-menu.tsx:357: SidebarWorkspaceMenu only hands `onMarkAsRead` down"
    ],
    "body": [
-    "WorkspaceRowInner ━▶ WorkspaceRowRightGroup ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems"
+    "WorkspaceRowInner ━▶ WorkspaceRowRightGroup ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/components/sidebar",
+    "10 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1434,7 +1517,9 @@
     "packages/app/src/components/sidebar/sidebar-workspace-menu.tsx:358: SidebarWorkspaceMenu only hands `onMarkAsUnread` down"
    ],
    "body": [
-    "WorkspaceRowInner ━▶ WorkspaceRowRightGroup ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems"
+    "WorkspaceRowInner ━▶ WorkspaceRowRightGroup ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/components/sidebar",
+    "10 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1449,7 +1534,9 @@
     "packages/app/src/components/sidebar/sidebar-workspace-menu.tsx:356: SidebarWorkspaceMenu only hands `onRename` down"
    ],
    "body": [
-    "WorkspaceRowInner ━▶ WorkspaceRowRightGroup ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems"
+    "WorkspaceRowInner ━▶ WorkspaceRowRightGroup ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/components/sidebar",
+    "10 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1464,7 +1551,9 @@
     "packages/app/src/components/sidebar/sidebar-workspace-menu.tsx:359: SidebarWorkspaceMenu only hands `onSelectWorkspace` down"
    ],
    "body": [
-    "WorkspaceRowInner ━▶ WorkspaceRowRightGroup ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems"
+    "WorkspaceRowInner ━▶ WorkspaceRowRightGroup ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/components/sidebar",
+    "10 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1479,7 +1568,9 @@
     "packages/app/src/components/sidebar/sidebar-workspace-menu.tsx:366: SidebarWorkspaceMenu only hands `onTogglePin` down"
    ],
    "body": [
-    "WorkspaceRowInner ━▶ WorkspaceRowRightGroup ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems"
+    "WorkspaceRowInner ━▶ WorkspaceRowRightGroup ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/components/sidebar",
+    "10 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1494,7 +1585,8 @@
     "packages/app/src/components/sidebar-workspace-list.tsx:1362: WorkspaceRowWithMenu only hands `drag` down"
    ],
    "body": [
-    "WorkspaceRowItem ━▶ WorkspaceRow ━▶ WorkspaceRowWithMenu ━▶ WorkspaceRowInner"
+    "WorkspaceRowItem ━▶ WorkspaceRow ━▶ WorkspaceRowWithMenu ━▶ WorkspaceRowInner",
+    "5 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1509,7 +1601,8 @@
     "packages/app/src/components/sidebar-workspace-list.tsx:1366: WorkspaceRowWithMenu only hands `dragHandleProps` down"
    ],
    "body": [
-    "WorkspaceRowItem ━▶ WorkspaceRow ━▶ WorkspaceRowWithMenu ━▶ WorkspaceRowInner"
+    "WorkspaceRowItem ━▶ WorkspaceRow ━▶ WorkspaceRowWithMenu ━▶ WorkspaceRowInner",
+    "5 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1524,7 +1617,8 @@
     "packages/app/src/components/sidebar-workspace-list.tsx:1355: WorkspaceRowWithMenu only hands `hostBadge` down"
    ],
    "body": [
-    "WorkspaceRowItem ━▶ WorkspaceRow ━▶ WorkspaceRowWithMenu ━▶ WorkspaceRowInner"
+    "WorkspaceRowItem ━▶ WorkspaceRow ━▶ WorkspaceRowWithMenu ━▶ WorkspaceRowInner",
+    "5 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1539,7 +1633,8 @@
     "packages/app/src/components/sidebar-workspace-list.tsx:1365: WorkspaceRowWithMenu only hands `isCreating` down"
    ],
    "body": [
-    "WorkspaceRowItem ━▶ WorkspaceRow ━▶ WorkspaceRowWithMenu ━▶ WorkspaceRowInner"
+    "WorkspaceRowItem ━▶ WorkspaceRow ━▶ WorkspaceRowWithMenu ━▶ WorkspaceRowInner",
+    "5 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1554,7 +1649,8 @@
     "packages/app/src/components/sidebar-workspace-list.tsx:1363: WorkspaceRowWithMenu only hands `isDragging` down"
    ],
    "body": [
-    "WorkspaceRowItem ━▶ WorkspaceRow ━▶ WorkspaceRowWithMenu ━▶ WorkspaceRowInner"
+    "WorkspaceRowItem ━▶ WorkspaceRow ━▶ WorkspaceRowWithMenu ━▶ WorkspaceRowInner",
+    "5 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1573,7 +1669,8 @@
     "packages/app/src/components/sidebar/project-leading-visual.tsx:237: ProjectIcon only hands `iconDataUri` down"
    ],
    "body": [
-    "WorkspaceRowItem ━▶ WorkspaceRow ━▶ WorkspaceRowWithMenu ━▶ WorkspaceRowInner ━▶ SidebarWorkspaceRowContent ━▶ ProjectStatusIndicator ━▶ ProjectIcon ━▶ ProjectIconView"
+    "WorkspaceRowItem ━▶ WorkspaceRow ━▶ WorkspaceRowWithMenu ━▶ WorkspaceRowInner ━▶ SidebarWorkspaceRowContent ━▶ ProjectStatusIndicator ━▶ ProjectIcon ━▶ ProjectIconView",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/components/sidebar"
    ],
    "status": "new"
   },
@@ -1589,7 +1686,8 @@
     "packages/app/src/components/sidebar-workspace-list.tsx:1167: WorkspaceRowInner only hands `leadingProjectName` down"
    ],
    "body": [
-    "WorkspaceRowItem ━▶ WorkspaceRow ━▶ WorkspaceRowWithMenu ━▶ WorkspaceRowInner ━▶ SidebarWorkspaceContextMenu"
+    "WorkspaceRowItem ━▶ WorkspaceRow ━▶ WorkspaceRowWithMenu ━▶ WorkspaceRowInner ━▶ SidebarWorkspaceContextMenu",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/components/sidebar"
    ],
    "status": "new"
   },
@@ -1606,7 +1704,8 @@
     "packages/app/src/components/sidebar/sidebar-workspace-row-content.tsx:181: SidebarWorkspaceRowContent only hands `reserveIdleStatusIndicatorSpace` down"
    ],
    "body": [
-    "WorkspaceRowItem ━▶ WorkspaceRow ━▶ WorkspaceRowWithMenu ━▶ WorkspaceRowInner ━▶ SidebarWorkspaceRowContent ━▶ WorkspaceStatusIndicator"
+    "WorkspaceRowItem ━▶ WorkspaceRow ━▶ WorkspaceRowWithMenu ━▶ WorkspaceRowInner ━▶ SidebarWorkspaceRowContent ━▶ WorkspaceStatusIndicator",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/components/sidebar"
    ],
    "status": "new"
   },
@@ -1622,7 +1721,9 @@
     "packages/app/src/components/sidebar-workspace-list.tsx:1211: WorkspaceRowInner only hands `shortcutNumber` down"
    ],
    "body": [
-    "WorkspaceRowItem ━▶ WorkspaceRow ━▶ WorkspaceRowWithMenu ━▶ WorkspaceRowInner ━▶ SidebarWorkspaceRowContent"
+    "WorkspaceRowItem ━▶ WorkspaceRow ━▶ WorkspaceRowWithMenu ━▶ WorkspaceRowInner ━▶ SidebarWorkspaceRowContent",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/components/sidebar",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1638,7 +1739,9 @@
     "packages/app/src/components/sidebar-workspace-list.tsx:1212: WorkspaceRowInner only hands `showShortcutBadge` down"
    ],
    "body": [
-    "WorkspaceRowItem ━▶ WorkspaceRow ━▶ WorkspaceRowWithMenu ━▶ WorkspaceRowInner ━▶ SidebarWorkspaceRowContent"
+    "WorkspaceRowItem ━▶ WorkspaceRow ━▶ WorkspaceRowWithMenu ━▶ WorkspaceRowInner ━▶ SidebarWorkspaceRowContent",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/components/sidebar",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1653,7 +1756,8 @@
     "packages/app/src/components/sidebar/project-leading-visual.tsx:239: ProjectIcon only hands `projectViewKey` down"
    ],
    "body": [
-    "ProjectLeadingVisual ━▶ ProjectStatusIndicator ━▶ ProjectIcon ━▶ ProjectIconView"
+    "ProjectLeadingVisual ━▶ ProjectStatusIndicator ━▶ ProjectIcon ━▶ ProjectIconView",
+    "crosses 2 folders: packages/app/src/components/sidebar, packages/app/src/components"
    ],
    "status": "new"
   },
@@ -1699,7 +1803,8 @@
     "packages/app/src/components/sidebar/sidebar-workspace-menu.tsx:361: SidebarWorkspaceMenu only hands `archiveLabel` down"
    ],
    "body": [
-    "StatusWorkspaceRowInnerContent ━▶ StatusWorkspaceActionSlot ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems"
+    "StatusWorkspaceRowInnerContent ━▶ StatusWorkspaceActionSlot ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems",
+    "10 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1715,7 +1820,8 @@
     "packages/app/src/components/sidebar/sidebar-workspace-menu.tsx:292: SidebarWorkspaceMenuItems only hands `archivePendingLabel` down"
    ],
    "body": [
-    "StatusWorkspaceRowInnerContent ━▶ StatusWorkspaceActionSlot ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems ━▶ WorkspaceMenuItem"
+    "StatusWorkspaceRowInnerContent ━▶ StatusWorkspaceActionSlot ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems ━▶ WorkspaceMenuItem",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1730,7 +1836,8 @@
     "packages/app/src/components/sidebar/sidebar-workspace-menu.tsx:364: SidebarWorkspaceMenu only hands `archiveShortcutKeys` down"
    ],
    "body": [
-    "StatusWorkspaceRowInnerContent ━▶ StatusWorkspaceActionSlot ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems"
+    "StatusWorkspaceRowInnerContent ━▶ StatusWorkspaceActionSlot ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems",
+    "10 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1746,7 +1853,8 @@
     "packages/app/src/components/sidebar/sidebar-workspace-menu.tsx:291: SidebarWorkspaceMenuItems only hands `archiveStatus` down"
    ],
    "body": [
-    "StatusWorkspaceRowInnerContent ━▶ StatusWorkspaceActionSlot ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems ━▶ WorkspaceMenuItem"
+    "StatusWorkspaceRowInnerContent ━▶ StatusWorkspaceActionSlot ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems ━▶ WorkspaceMenuItem",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1761,7 +1869,8 @@
     "packages/app/src/components/sidebar/sidebar-workspace-menu.tsx:365: SidebarWorkspaceMenu only hands `isPinned` down"
    ],
    "body": [
-    "StatusWorkspaceRowInnerContent ━▶ StatusWorkspaceActionSlot ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems"
+    "StatusWorkspaceRowInnerContent ━▶ StatusWorkspaceActionSlot ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems",
+    "10 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1776,7 +1885,8 @@
     "packages/app/src/components/sidebar/sidebar-workspace-menu.tsx:355: SidebarWorkspaceMenu only hands `onCopyBranchName` down"
    ],
    "body": [
-    "StatusWorkspaceRowInnerContent ━▶ StatusWorkspaceActionSlot ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems"
+    "StatusWorkspaceRowInnerContent ━▶ StatusWorkspaceActionSlot ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems",
+    "10 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1791,7 +1901,8 @@
     "packages/app/src/components/sidebar/sidebar-workspace-menu.tsx:354: SidebarWorkspaceMenu only hands `onCopyPath` down"
    ],
    "body": [
-    "StatusWorkspaceRowInnerContent ━▶ StatusWorkspaceActionSlot ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems"
+    "StatusWorkspaceRowInnerContent ━▶ StatusWorkspaceActionSlot ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems",
+    "10 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1806,7 +1917,8 @@
     "packages/app/src/components/sidebar/sidebar-workspace-menu.tsx:357: SidebarWorkspaceMenu only hands `onMarkAsRead` down"
    ],
    "body": [
-    "StatusWorkspaceRowInnerContent ━▶ StatusWorkspaceActionSlot ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems"
+    "StatusWorkspaceRowInnerContent ━▶ StatusWorkspaceActionSlot ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems",
+    "10 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1821,7 +1933,8 @@
     "packages/app/src/components/sidebar/sidebar-workspace-menu.tsx:358: SidebarWorkspaceMenu only hands `onMarkAsUnread` down"
    ],
    "body": [
-    "StatusWorkspaceRowInnerContent ━▶ StatusWorkspaceActionSlot ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems"
+    "StatusWorkspaceRowInnerContent ━▶ StatusWorkspaceActionSlot ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems",
+    "10 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1836,7 +1949,8 @@
     "packages/app/src/components/sidebar/sidebar-workspace-menu.tsx:356: SidebarWorkspaceMenu only hands `onRename` down"
    ],
    "body": [
-    "StatusWorkspaceRowInnerContent ━▶ StatusWorkspaceActionSlot ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems"
+    "StatusWorkspaceRowInnerContent ━▶ StatusWorkspaceActionSlot ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems",
+    "10 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1851,7 +1965,8 @@
     "packages/app/src/components/sidebar/sidebar-workspace-menu.tsx:359: SidebarWorkspaceMenu only hands `onSelectWorkspace` down"
    ],
    "body": [
-    "StatusWorkspaceRowInnerContent ━▶ StatusWorkspaceActionSlot ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems"
+    "StatusWorkspaceRowInnerContent ━▶ StatusWorkspaceActionSlot ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems",
+    "10 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1866,7 +1981,8 @@
     "packages/app/src/components/sidebar/sidebar-workspace-menu.tsx:366: SidebarWorkspaceMenu only hands `onTogglePin` down"
    ],
    "body": [
-    "StatusWorkspaceRowInnerContent ━▶ StatusWorkspaceActionSlot ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems"
+    "StatusWorkspaceRowInnerContent ━▶ StatusWorkspaceActionSlot ━▶ SidebarWorkspaceMenu ━▶ SidebarWorkspaceMenuItems",
+    "10 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1882,7 +1998,8 @@
     "packages/app/src/components/sidebar/project-leading-visual.tsx:237: ProjectIcon only hands `iconDataUri` down"
    ],
    "body": [
-    "StatusWorkspaceRowInnerContent ━▶ SidebarWorkspaceRowContent ━▶ ProjectStatusIndicator ━▶ ProjectIcon ━▶ ProjectIconView"
+    "StatusWorkspaceRowInnerContent ━▶ SidebarWorkspaceRowContent ━▶ ProjectStatusIndicator ━▶ ProjectIcon ━▶ ProjectIconView",
+    "crosses 2 folders: packages/app/src/components/sidebar, packages/app/src/components"
    ],
    "status": "new"
   },
@@ -1898,7 +2015,8 @@
     "packages/app/src/screens/workspace/workspace-panel-host.tsx:134: WorkspacePanelHost only hands `buildPaneContentModel` down"
    ],
    "body": [
-    "SplitContainer ━▶ SplitNodeView ━▶ SplitPaneView ━▶ WorkspacePanelHost ━▶ MountedTab"
+    "SplitContainer ━▶ SplitNodeView ━▶ SplitPaneView ━▶ WorkspacePanelHost ━▶ MountedTab",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/screens/workspace"
    ],
    "status": "new"
   },
@@ -1913,7 +2031,9 @@
     "packages/app/src/components/split-container.tsx:848: SplitPaneView only hands `onCloseTab` down"
    ],
    "body": [
-    "SplitContainer ━▶ SplitNodeView ━▶ SplitPaneView ━▶ WorkspaceDesktopTabsRow"
+    "SplitContainer ━▶ SplitNodeView ━▶ SplitPaneView ━▶ WorkspaceDesktopTabsRow",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/screens/workspace",
+    "10 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1928,7 +2048,9 @@
     "packages/app/src/components/split-container.tsx:850: SplitPaneView only hands `onCopyAgentId` down"
    ],
    "body": [
-    "SplitContainer ━▶ SplitNodeView ━▶ SplitPaneView ━▶ WorkspaceDesktopTabsRow"
+    "SplitContainer ━▶ SplitNodeView ━▶ SplitPaneView ━▶ WorkspaceDesktopTabsRow",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/screens/workspace",
+    "10 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1943,7 +2065,9 @@
     "packages/app/src/components/split-container.tsx:852: SplitPaneView only hands `onCopyFilePath` down"
    ],
    "body": [
-    "SplitContainer ━▶ SplitNodeView ━▶ SplitPaneView ━▶ WorkspaceDesktopTabsRow"
+    "SplitContainer ━▶ SplitNodeView ━▶ SplitPaneView ━▶ WorkspaceDesktopTabsRow",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/screens/workspace",
+    "10 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1958,7 +2082,9 @@
     "packages/app/src/components/split-container.tsx:849: SplitPaneView only hands `onCopyResumeCommand` down"
    ],
    "body": [
-    "SplitContainer ━▶ SplitNodeView ━▶ SplitPaneView ━▶ WorkspaceDesktopTabsRow"
+    "SplitContainer ━▶ SplitNodeView ━▶ SplitPaneView ━▶ WorkspaceDesktopTabsRow",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/screens/workspace",
+    "10 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1973,7 +2099,9 @@
     "packages/app/src/components/split-container.tsx:851: SplitPaneView only hands `onCopyTerminalId` down"
    ],
    "body": [
-    "SplitContainer ━▶ SplitNodeView ━▶ SplitPaneView ━▶ WorkspaceDesktopTabsRow"
+    "SplitContainer ━▶ SplitNodeView ━▶ SplitPaneView ━▶ WorkspaceDesktopTabsRow",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/screens/workspace",
+    "10 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1988,7 +2116,9 @@
     "packages/app/src/components/split-container.tsx:873: SplitPaneView only hands `onExitFocusMode` down"
    ],
    "body": [
-    "SplitContainer ━▶ SplitNodeView ━▶ SplitPaneView ━▶ WorkspaceDesktopTabsRow"
+    "SplitContainer ━▶ SplitNodeView ━▶ SplitPaneView ━▶ WorkspaceDesktopTabsRow",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/screens/workspace",
+    "10 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -2003,7 +2133,9 @@
     "packages/app/src/components/split-container.tsx:847: SplitPaneView only hands `onNavigateTab` down"
    ],
    "body": [
-    "SplitContainer ━▶ SplitNodeView ━▶ SplitPaneView ━▶ WorkspaceDesktopTabsRow"
+    "SplitContainer ━▶ SplitNodeView ━▶ SplitPaneView ━▶ WorkspaceDesktopTabsRow",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/screens/workspace",
+    "10 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -2018,7 +2150,9 @@
     "packages/app/src/components/split-container.tsx:853: SplitPaneView only hands `onReloadAgent` down"
    ],
    "body": [
-    "SplitContainer ━▶ SplitNodeView ━▶ SplitPaneView ━▶ WorkspaceDesktopTabsRow"
+    "SplitContainer ━▶ SplitNodeView ━▶ SplitPaneView ━▶ WorkspaceDesktopTabsRow",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/screens/workspace",
+    "10 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -2033,7 +2167,9 @@
     "packages/app/src/components/split-container.tsx:854: SplitPaneView only hands `onRenameTab` down"
    ],
    "body": [
-    "SplitContainer ━▶ SplitNodeView ━▶ SplitPaneView ━▶ WorkspaceDesktopTabsRow"
+    "SplitContainer ━▶ SplitNodeView ━▶ SplitPaneView ━▶ WorkspaceDesktopTabsRow",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/screens/workspace",
+    "10 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -2048,7 +2184,9 @@
     "packages/app/src/components/split-container.tsx:846: SplitPaneView only hands `setHoveredCloseTabKey` down"
    ],
    "body": [
-    "SplitContainer ━▶ SplitNodeView ━▶ SplitPaneView ━▶ WorkspaceDesktopTabsRow"
+    "SplitContainer ━▶ SplitNodeView ━▶ SplitPaneView ━▶ WorkspaceDesktopTabsRow",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/screens/workspace",
+    "10 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -2085,6 +2223,21 @@
   },
   {
    "rule": "prop-drilling",
+   "key": "packages/app/src/components/ui/combobox.tsx#DesktopComboboxBody.handleSelect",
+   "title": "`handleSelect` passes through 3 components that never use it",
+   "at": "packages/app/src/components/ui/combobox.tsx:1362",
+   "notes": [
+    "packages/app/src/components/ui/combobox.tsx:1362: DesktopComboboxBody only hands `handleSelect` down",
+    "packages/app/src/components/ui/combobox.tsx:1252: DesktopComboboxOptionsBody only hands `handleSelect` down",
+    "packages/app/src/components/ui/combobox.tsx:475: OptionsList only hands `onSelect` down"
+   ],
+   "body": [
+    "DesktopComboboxBody ━▶ DesktopComboboxOptionsBody ━▶ OptionsList ━▶ OptionRow"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
    "key": "packages/app/src/components/ui/combobox.tsx#DesktopComboboxBody.searchPlaceholder",
    "title": "`searchPlaceholder` passes through 3 components that never use it",
    "at": "packages/app/src/components/ui/combobox.tsx:1348",
@@ -2094,7 +2247,8 @@
     "packages/app/src/components/ui/combobox.tsx:228: SearchInput only hands `placeholder` down"
    ],
    "body": [
-    "DesktopComboboxBody ━▶ DesktopComboboxOptionsBody ━▶ SearchInput ━▶ AdaptiveTextInput"
+    "DesktopComboboxBody ━▶ DesktopComboboxOptionsBody ━▶ SearchInput ━▶ AdaptiveTextInput",
+    "crosses 2 folders: packages/app/src/components/ui, packages/app/src/components"
    ],
    "status": "new"
   },
@@ -2109,7 +2263,8 @@
     "packages/app/src/screens/workspace/workspace-tab-presentation.tsx:53: WorkspaceTabPresentationResolver only hands `serverId` down"
    ],
    "body": [
-    "DragOverlayTabChip ━▶ DragOverlayTabChipInner ━▶ WorkspaceTabPresentationResolver ━▶ WorkspaceTabPresentationResolverInner"
+    "DragOverlayTabChip ━▶ DragOverlayTabChipInner ━▶ WorkspaceTabPresentationResolver ━▶ WorkspaceTabPresentationResolverInner",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/screens/workspace"
    ],
    "status": "new"
   },
@@ -2125,7 +2280,8 @@
     "packages/app/src/screens/workspace/workspace-tab-presentation.tsx:54: WorkspaceTabPresentationResolver only hands `workspaceId` down"
    ],
    "body": [
-    "WorkspaceTabDragScope ━▶ DragOverlayTabChip ━▶ DragOverlayTabChipInner ━▶ WorkspaceTabPresentationResolver ━▶ WorkspaceTabPresentationResolverInner"
+    "WorkspaceTabDragScope ━▶ DragOverlayTabChip ━▶ DragOverlayTabChipInner ━▶ WorkspaceTabPresentationResolver ━▶ WorkspaceTabPresentationResolverInner",
+    "crosses 2 folders: packages/app/src/components, packages/app/src/screens/workspace"
    ],
    "status": "new"
   },
@@ -2140,7 +2296,8 @@
     "packages/app/src/composer/agent-controls/index.tsx:830: DesktopAgentControlsContent only hands `isModelLoading` down"
    ],
    "body": [
-    "DraftAgentControls ━▶ ControlledAgentControls ━▶ DesktopAgentControlsContent ━▶ CombinedModelSelector"
+    "DraftAgentControls ━▶ ControlledAgentControls ━▶ DesktopAgentControlsContent ━▶ CombinedModelSelector",
+    "crosses 2 folders: packages/app/src/composer/agent-controls, packages/app/src/components"
    ],
    "status": "new"
   },
@@ -2159,23 +2316,30 @@
     "packages/app/src/components/model-browser.tsx:1448: ProviderModelBrowserContent only hands `isRetryingProvider` down"
    ],
    "body": [
-    "DraftAgentControls ━▶ ControlledAgentControls ━▶ DesktopAgentControlsContent ━▶ CombinedModelSelector ━▶ ModelBrowser ━▶ ModelBrowserContent ━▶ ProviderModelBrowserContent ━▶ ProviderErrorEmptyState"
+    "DraftAgentControls ━▶ ControlledAgentControls ━▶ DesktopAgentControlsContent ━▶ CombinedModelSelector ━▶ ModelBrowser ━▶ ModelBrowserContent ━▶ ProviderModelBrowserContent ━▶ ProviderErrorEmptyState",
+    "crosses 2 folders: packages/app/src/composer/agent-controls, packages/app/src/components",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
   {
    "rule": "prop-drilling",
-   "key": "packages/app/src/composer/agent-controls/model-sheet.tsx#CompactModelSheet.onRetryProvider",
-   "title": "`onRetryProvider` passes through 4 components that never use it",
-   "at": "packages/app/src/composer/agent-controls/model-sheet.tsx:368",
+   "key": "packages/app/src/composer/agent-controls/index.tsx#DraftAgentControls.onRetryModelProvider",
+   "title": "`onRetryModelProvider` passes through 7 components that never use it",
+   "at": "packages/app/src/composer/agent-controls/index.tsx:1518",
    "notes": [
-    "packages/app/src/composer/agent-controls/model-sheet.tsx:368: CompactModelSheet only hands `onRetryProvider` down",
+    "packages/app/src/composer/agent-controls/index.tsx:1518: DraftAgentControls only hands `onRetryModelProvider` down",
+    "packages/app/src/composer/agent-controls/index.tsx:664: ControlledAgentControls only hands `onRetryModelProvider` down",
+    "packages/app/src/composer/agent-controls/index.tsx:835: DesktopAgentControlsContent only hands `onRetryModelProvider` down",
+    "packages/app/src/components/combined-model-selector.tsx:227: CombinedModelSelector only hands `onRetryProvider` down",
     "packages/app/src/components/model-browser.tsx:1669: ModelBrowser only hands `onRetryProvider` down",
     "packages/app/src/components/model-browser.tsx:1554: ModelBrowserContent only hands `onRetryProvider` down",
     "packages/app/src/components/model-browser.tsx:1447: ProviderModelBrowserContent only hands `onRetryProvider` down"
    ],
    "body": [
-    "CompactModelSheet ━▶ ModelBrowser ━▶ ModelBrowserContent ━▶ ProviderModelBrowserContent ━▶ ProviderErrorEmptyState"
+    "DraftAgentControls ━▶ ControlledAgentControls ━▶ DesktopAgentControlsContent ━▶ CombinedModelSelector ━▶ ModelBrowser ━▶ ModelBrowserContent ━▶ ProviderModelBrowserContent ━▶ ProviderErrorEmptyState",
+    "crosses 2 folders: packages/app/src/composer/agent-controls, packages/app/src/components",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -2190,7 +2354,8 @@
     "packages/app/src/git/commits-section/commits-section.tsx:77: CommitsSectionContent only hands `onCommitPress` down"
    ],
    "body": [
-    "ChangesCommits ━▶ CommitsSection ━▶ CommitsSectionContent ━▶ CommitRow"
+    "ChangesCommits ━▶ CommitsSection ━▶ CommitsSectionContent ━▶ CommitRow",
+    "crosses 2 folders: packages/app/src/git, packages/app/src/git/commits-section"
    ],
    "status": "new"
   },
@@ -2236,7 +2401,8 @@
     "packages/app/src/devices/pair-device-modal.tsx:31: PairDeviceModal only hands `serverId` down"
    ],
    "body": [
-    "OnboardingStepContent ━▶ PhoneStep ━▶ WaysToConnect ━▶ PairDeviceModal ━▶ PairDeviceSection"
+    "OnboardingStepContent ━▶ PhoneStep ━▶ WaysToConnect ━▶ PairDeviceModal ━▶ PairDeviceSection",
+    "crosses 2 folders: packages/app/src/onboarding/internal/steps, packages/app/src/devices"
    ],
    "status": "new"
   },
@@ -2253,7 +2419,42 @@
     "packages/app/src/panels/agent-panel.tsx:1502: AgentStreamSection only hands `onOpenWorkspaceFile` down"
    ],
    "body": [
-    "AgentPanelContent ━▶ AgentPanelBody ━▶ ChatAgentContent ━▶ ChatAgentReadyContent ━▶ AgentStreamSection ━▶ AgentStreamViewComponent"
+    "AgentPanelContent ━▶ AgentPanelBody ━▶ ChatAgentContent ━▶ ChatAgentReadyContent ━▶ AgentStreamSection ━▶ AgentStreamViewComponent",
+    "crosses 2 folders: packages/app/src/panels, packages/app/src/agent-stream"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/panels/agent-panel.tsx#ChatAgentReadyContent.handleComposerHeightChange",
+   "title": "`handleComposerHeightChange` passes through 3 components that never use it",
+   "at": "packages/app/src/panels/agent-panel.tsx:1190",
+   "notes": [
+    "packages/app/src/panels/agent-panel.tsx:1190: ChatAgentReadyContent only hands `handleComposerHeightChange` down",
+    "packages/app/src/panels/agent-panel.tsx:1619: AgentComposerSection only hands `onComposerHeightChange` down",
+    "packages/app/src/panels/agent-panel.tsx:1746: ActiveAgentComposer only hands `onComposerHeightChange` down"
+   ],
+   "body": [
+    "ChatAgentReadyContent ━▶ AgentComposerSection ━▶ ActiveAgentComposer ━▶ Composer",
+    "crosses 2 folders: packages/app/src/panels, packages/app/src/composer",
+    "3 props take this path: one fix removes all of them"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "packages/app/src/panels/agent-panel.tsx#ChatAgentReadyContent.handleMessageSent",
+   "title": "`handleMessageSent` passes through 3 components that never use it",
+   "at": "packages/app/src/panels/agent-panel.tsx:1191",
+   "notes": [
+    "packages/app/src/panels/agent-panel.tsx:1191: ChatAgentReadyContent only hands `handleMessageSent` down",
+    "packages/app/src/panels/agent-panel.tsx:1620: AgentComposerSection only hands `onMessageSent` down",
+    "packages/app/src/panels/agent-panel.tsx:1747: ActiveAgentComposer only hands `onMessageSent` down"
+   ],
+   "body": [
+    "ChatAgentReadyContent ━▶ AgentComposerSection ━▶ ActiveAgentComposer ━▶ Composer",
+    "crosses 2 folders: packages/app/src/panels, packages/app/src/composer",
+    "3 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -2268,7 +2469,9 @@
     "packages/app/src/panels/agent-panel.tsx:1745: ActiveAgentComposer only hands `onAttentionPromptSend` down"
    ],
    "body": [
-    "ChatAgentReadyContent ━▶ AgentComposerSection ━▶ ActiveAgentComposer ━▶ Composer"
+    "ChatAgentReadyContent ━▶ AgentComposerSection ━▶ ActiveAgentComposer ━▶ Composer",
+    "crosses 2 folders: packages/app/src/panels, packages/app/src/composer",
+    "3 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -2299,7 +2502,9 @@
     "packages/app/src/screens/workspace/workspace-tab-presentation.tsx:53: WorkspaceTabPresentationResolver only hands `serverId` down"
    ],
    "body": [
-    "OpenReviewFeedbackAction ━▶ RecipientOption ━▶ WorkspaceTabPresentationResolver ━▶ WorkspaceTabPresentationResolverInner"
+    "OpenReviewFeedbackAction ━▶ RecipientOption ━▶ WorkspaceTabPresentationResolver ━▶ WorkspaceTabPresentationResolverInner",
+    "crosses 2 folders: packages/app/src/review/feedback, packages/app/src/screens/workspace",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -2314,7 +2519,9 @@
     "packages/app/src/screens/workspace/workspace-tab-presentation.tsx:54: WorkspaceTabPresentationResolver only hands `workspaceId` down"
    ],
    "body": [
-    "OpenReviewFeedbackAction ━▶ RecipientOption ━▶ WorkspaceTabPresentationResolver ━▶ WorkspaceTabPresentationResolverInner"
+    "OpenReviewFeedbackAction ━▶ RecipientOption ━▶ WorkspaceTabPresentationResolver ━▶ WorkspaceTabPresentationResolverInner",
+    "crosses 2 folders: packages/app/src/review/feedback, packages/app/src/screens/workspace",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -2330,7 +2537,8 @@
     "packages/app/src/components/headers/back-header.tsx:56: DesktopBackHeader only hands `rightContent` down"
    ],
    "body": [
-    "SettingsDetailPane ━▶ PageLayout ━▶ BackHeader ━▶ DesktopBackHeader ━▶ ScreenHeader"
+    "SettingsDetailPane ━▶ PageLayout ━▶ BackHeader ━▶ DesktopBackHeader ━▶ ScreenHeader",
+    "crosses 3 folders: packages/app/src/screens, packages/app/src/components/page-layout, packages/app/src/components/headers"
    ],
    "status": "new"
   },
@@ -2347,7 +2555,8 @@
     "packages/app/src/components/headers/compact-header.tsx:86: CompactHeader only hands `onBack` down"
    ],
    "body": [
-    "HostAgentProfilesPage ━▶ AgentProfilesPage ━▶ PageLayout ━▶ BackHeader ━▶ CompactHeader ━▶ BackButton"
+    "HostAgentProfilesPage ━▶ AgentProfilesPage ━▶ PageLayout ━▶ BackHeader ━▶ CompactHeader ━▶ BackButton",
+    "crosses 4 folders: packages/app/src/screens/settings, packages/app/src/agent-profiles/settings, packages/app/src/components/page-layout, packages/app/src/components/headers"
    ],
    "status": "new"
   },

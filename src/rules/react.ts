@@ -9,6 +9,8 @@ interface Hop {
   to: string;
 }
 
+const dirOf = (file: string) => (file.includes('/') ? file.slice(0, file.lastIndexOf('/')) : '.');
+
 function propDrilling(model: Model, config: Config): Finding[] {
   const min = limit(config, drilling, 'minComponents');
   const drilled = (component: string, prop: string) => {
@@ -37,6 +39,7 @@ function propDrilling(model: Model, config: Config): Finding[] {
     return [{ component, prop, line: chosen.line, to: chosen.child }, ...rest];
   };
   const out: Finding[] = [];
+  const together = new Map<string, Finding[]>();
   for (const [key, info] of model.components) {
     for (const [prop] of info.props) {
       if (!drilled(key, prop) || continued.has(`${key}.${prop}`)) continue;
@@ -44,15 +47,23 @@ function propDrilling(model: Model, config: Config): Finding[] {
       if (chain.length < min) continue;
       const end = chain[chain.length - 1]!.to;
       const names = [...chain.map((h) => model.components.get(h.component)!.name), model.components.get(end)?.name ?? end.slice(end.indexOf('#') + 1)];
-      out.push({
+      const folders = new Set([...chain.map((h) => h.component), end].map((id) => dirOf(id.slice(0, id.indexOf('#')))));
+      const finding: Finding = {
         rule: 'prop-drilling',
         key: `${key}.${prop}`,
         title: `\`${prop}\` passes through ${plural(chain.length, 'component', 'components')} that never use it`,
         at: `${info.file}:${chain[0]!.line}`,
         notes: chain.map((h) => `${model.components.get(h.component)!.file}:${h.line}: ${model.components.get(h.component)!.name} only hands \`${h.prop}\` down`),
-        body: [names.join(' ━▶ ')],
-      });
+        body: [names.join(' ━▶ '), ...(folders.size > 1 ? [`crosses ${folders.size} folders: ${[...folders].join(', ')}`] : [])],
+      };
+      out.push(finding);
+      const path = [...chain.map((h) => h.component), end].join(' ');
+      together.set(path, [...(together.get(path) ?? []), finding]);
     }
+  }
+  for (const group of together.values()) {
+    if (group.length < 2) continue;
+    for (const finding of group) finding.body.push(`${plural(group.length, 'prop', 'props')} take this path: one fix removes all of them`);
   }
   return out;
 }

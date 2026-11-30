@@ -59,7 +59,7 @@ Requires Node 20.11 or newer. Nothing to install, nothing to configure.
 ## The leaderboard
 
 <!-- leaderboard:start -->
-We ran `unknot` with zero configuration over **105 of the most starred TypeScript repositories of the AI ecosystem**: 395,184 source files, 9,057 structural findings, every one published with its file and line. 125 repositories were scanned; the 105 with at least 200 source files are ranked.
+We ran `unknot` with zero configuration over **105 of the most starred TypeScript repositories of the AI ecosystem**: 395,184 source files, 9,084 structural findings, every one published with its file and line. 125 repositories were scanned; the 105 with at least 200 source files are ranked.
 
 | Grade | ![A](https://img.shields.io/badge/-A-2ea043?style=flat-square) | ![B](https://img.shields.io/badge/-B-56a64b?style=flat-square) | ![C](https://img.shields.io/badge/-C-bf8700?style=flat-square) | ![D](https://img.shields.io/badge/-D-bc4c00?style=flat-square) | ![F](https://img.shields.io/badge/-F-cf222e?style=flat-square) |
 |---|---|---|---|---|---|
@@ -73,15 +73,15 @@ The 15 most starred of them, and where each one stands:
 | ![B](https://img.shields.io/badge/-B-56a64b?style=flat-square) | [openclaw/openclaw](https://github.com/openclaw/openclaw) | 395k | 27,273 | 18.1 | 9 of 105 |
 | ![C](https://img.shields.io/badge/-C-bf8700?style=flat-square) | [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | 287k | 3,753 | 29.7 | 28 of 105 |
 | ![F](https://img.shields.io/badge/-F-cf222e?style=flat-square) | [n8n-io/n8n](https://github.com/n8n-io/n8n) | 212k | 15,575 | 52.9 | 81 of 105 |
-| ![D](https://img.shields.io/badge/-D-bc4c00?style=flat-square) | [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | 210k | 274 | 44.4 | 63 of 105 |
+| ![D](https://img.shields.io/badge/-D-bc4c00?style=flat-square) | [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | 210k | 274 | 44.4 | 62 of 105 |
 | ![F](https://img.shields.io/badge/-F-cf222e?style=flat-square) | [stablyai/orca](https://github.com/stablyai/orca) | 139k | 30,118 | 55.0 | 85 of 105 |
 | ![A](https://img.shields.io/badge/-A-2ea043?style=flat-square) | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | 129k | 1,662 | 10.7 | 4 of 105 |
 | ![F](https://img.shields.io/badge/-F-cf222e?style=flat-square) | [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | 120k | 1,132 | 49.2 | 75 of 105 |
 | ![D](https://img.shields.io/badge/-D-bc4c00?style=flat-square) | [paperclipai/paperclip](https://github.com/paperclipai/paperclip) | 117k | 6,280 | 46.0 | 66 of 105 |
-| ![D](https://img.shields.io/badge/-D-bc4c00?style=flat-square) | [supabase/supabase](https://github.com/supabase/supabase) | 116k | 6,867 | 38.0 | 47 of 105 |
+| ![D](https://img.shields.io/badge/-D-bc4c00?style=flat-square) | [supabase/supabase](https://github.com/supabase/supabase) | 116k | 6,867 | 38.2 | 47 of 105 |
 | ![F](https://img.shields.io/badge/-F-cf222e?style=flat-square) | [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) | 109k | 1,129 | 67.5 | 93 of 105 |
 | ![A](https://img.shields.io/badge/-A-2ea043?style=flat-square) | [Egonex-AI/Understand-Anything](https://github.com/Egonex-AI/Understand-Anything) | 95k | 204 | 2.0 | 2 of 105 |
-| ![D](https://img.shields.io/badge/-D-bc4c00?style=flat-square) | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | 94k | 1,520 | 43.7 | 62 of 105 |
+| ![D](https://img.shields.io/badge/-D-bc4c00?style=flat-square) | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | 94k | 1,520 | 43.7 | 61 of 105 |
 | ![C](https://img.shields.io/badge/-C-bf8700?style=flat-square) | [koala73/worldmonitor](https://github.com/koala73/worldmonitor) | 91k | 1,347 | 33.4 | 37 of 105 |
 | ![C](https://img.shields.io/badge/-C-bf8700?style=flat-square) | [cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute) | 90k | 7,323 | 29.0 | 22 of 105 |
 

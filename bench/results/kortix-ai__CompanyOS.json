@@ -5,9 +5,9 @@
  "created": "2024-10-05",
  "pushed": "2026-11-26",
  "desc": "Kortix CompanyOS – the open-source operating system for the AI-native company. Connect every data source, orchestrate agents, and keep their",
- "measuredAt": "2026-11-29T13:08:01.259Z",
+ "measuredAt": "2026-11-30T14:59:27.140Z",
  "commit": "bdaaa4f276037e18c24245f86a5e2dc58c305bd5",
- "seconds": 41.6,
+ "seconds": 44.5,
  "files": 7394,
  "unresolved": 1,
  "findings": [
@@ -1148,7 +1148,8 @@
     "apps/mobile/components/markdown/markdown-image.tsx:230: SandboxImage only hands `alt` down"
    ],
    "body": [
-    "GenuiImageView ━▶ MarkdownImage ━▶ SandboxImage ━▶ FramedImage"
+    "GenuiImageView ━▶ MarkdownImage ━▶ SandboxImage ━▶ FramedImage",
+    "crosses 2 folders: apps/mobile/components/genui/components, apps/mobile/components/markdown"
    ],
    "status": "new"
   },
@@ -1163,7 +1164,8 @@
     "apps/mobile/components/markdown/markdown-image.tsx:188: RemoteImage only hands `fixedHeight` down"
    ],
    "body": [
-    "GenuiImageView ━▶ MarkdownImage ━▶ RemoteImage ━▶ FramedImage"
+    "GenuiImageView ━▶ MarkdownImage ━▶ RemoteImage ━▶ FramedImage",
+    "crosses 2 folders: apps/mobile/components/genui/components, apps/mobile/components/markdown"
    ],
    "status": "new"
   },
@@ -1180,7 +1182,8 @@
     "apps/mobile/components/markdown/markdown-image.tsx:296: FramedImage only hands `isDark` down"
    ],
    "body": [
-    "MarkdownBlocks ━▶ MarkdownImageGallery ━▶ MarkdownImage ━▶ SandboxImage ━▶ FramedImage ━▶ MarkdownImagePlaceholder"
+    "MarkdownBlocks ━▶ MarkdownImageGallery ━▶ MarkdownImage ━▶ SandboxImage ━▶ FramedImage ━▶ MarkdownImagePlaceholder",
+    "crosses 2 folders: apps/mobile/components/kortix, apps/mobile/components/markdown"
    ],
    "status": "new"
   },
@@ -1210,7 +1213,8 @@
     "apps/mobile/components/session/SessionConnecting.tsx:449: ConnectErrorState only hands `sessionId` down"
    ],
    "body": [
-    "SessionConnecting ━▶ SavedThread ━▶ ConnectErrorState ━▶ SessionDotMatrixImpl"
+    "SessionConnecting ━▶ SavedThread ━▶ ConnectErrorState ━▶ SessionDotMatrixImpl",
+    "crosses 2 folders: apps/mobile/components/session, apps/mobile/components/session/dot-matrix"
    ],
    "status": "new"
   },
@@ -1255,7 +1259,8 @@
     "apps/web/src/features/workspace/settings/settings-panel-body.tsx:534: SettingsTabPane only hands `accountId` down"
    ],
    "body": [
-    "SettingsPanelView ━▶ SettingsPanelShell ━▶ SettingsTabPane ━▶ ConnectedAccountsTab"
+    "SettingsPanelView ━▶ SettingsPanelShell ━▶ SettingsTabPane ━▶ ConnectedAccountsTab",
+    "crosses 2 folders: apps/web/src/features/workspace/settings, apps/web/src/features/workspace/settings/tabs"
    ],
    "status": "new"
   },
@@ -1286,7 +1291,8 @@
     "apps/web/src/components/iam/project-agent-access-list.tsx:185: ProjectAgentAccessList only hands `rbacEnabled` down"
    ],
    "body": [
-    "WorkspaceAccessSection ━▶ AccessProjectsTab ━▶ ProjectAccessPanel ━▶ ProjectAgentAccessList ━▶ AccessDialog"
+    "WorkspaceAccessSection ━▶ AccessProjectsTab ━▶ ProjectAccessPanel ━▶ ProjectAgentAccessList ━▶ AccessDialog",
+    "crosses 3 folders: apps/web/src/features/workspace/settings, apps/web/src/components/iam, packages/ui/src/access/access"
    ],
    "status": "new"
   },
@@ -1301,7 +1307,8 @@
     "packages/ui/src/customize/sections/connectors-view.tsx:1214: SlackChannelConnection only hands `onRemoved` down"
    ],
    "body": [
-    "ConnectorAccounts ━▶ ChannelConnectionSection ━▶ SlackChannelConnection ━▶ ConnectedSlackConnection"
+    "ConnectorAccounts ━▶ ChannelConnectionSection ━▶ SlackChannelConnection ━▶ ConnectedSlackConnection",
+    "crosses 2 folders: packages/ui/src/customize/connectors/detail, packages/ui/src/customize/sections"
    ],
    "status": "new"
   },
@@ -1331,7 +1338,8 @@
     "packages/ui/src/customize/sections/gateway-view.tsx:547: ProviderSheetSplit only hands `projectId` down"
    ],
    "body": [
-    "ProjectProviderModal ━▶ ProviderModalBody ━▶ ProviderSheetSplit ━▶ ProviderSheet"
+    "ProjectProviderModal ━▶ ProviderModalBody ━▶ ProviderSheetSplit ━▶ ProviderSheet",
+    "crosses 3 folders: packages/ui/src/customize/sections/llm-provider, packages/ui/src/customize/sections, packages/ui/src/customize/providers"
    ],
    "status": "new"
   },
@@ -1346,7 +1354,8 @@
     "packages/ui/src/customize/sections/view/gateway/gateway-overview.tsx:286: GatewayOverview only hands `canWrite` down"
    ],
    "body": [
-    "ProviderModalBody ━▶ LlmSections ━▶ GatewayOverview ━▶ GatewayBudgetSection"
+    "ProviderModalBody ━▶ LlmSections ━▶ GatewayOverview ━▶ GatewayBudgetSection",
+    "crosses 3 folders: packages/ui/src/customize/sections/llm-provider, packages/ui/src/customize/sections, packages/ui/src/customize/sections/view/gateway"
    ],
    "status": "new"
   },
@@ -1361,7 +1370,8 @@
     "packages/ui/src/files/renderers/docx/docx-viewer.tsx:1334: DocxViewerContent only hands `showDownload` down"
    ],
    "body": [
-    "DocxRenderer ━▶ DocxViewerPreview ━▶ DocxViewerContent ━▶ DocxToolbar"
+    "DocxRenderer ━▶ DocxViewerPreview ━▶ DocxViewerContent ━▶ DocxToolbar",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1376,7 +1386,8 @@
     "packages/ui/src/files/renderers/docx/docx-viewer.tsx:1338: DocxViewerContent only hands `toolbarActions` down"
    ],
    "body": [
-    "DocxRenderer ━▶ DocxViewerPreview ━▶ DocxViewerContent ━▶ DocxToolbar"
+    "DocxRenderer ━▶ DocxViewerPreview ━▶ DocxViewerContent ━▶ DocxToolbar",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1408,7 +1419,8 @@
     "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx:1253: XlsxWorkbookSurface only hands `showDownloadButton` down"
    ],
    "body": [
-    "XlsxRenderer ━▶ XlsxViewerPreview ━▶ XlsxViewerContent ━▶ XlsxWorkbookLoadedViewer ━▶ XlsxWorkbookSurface ━▶ WorkbookToolbar"
+    "XlsxRenderer ━▶ XlsxViewerPreview ━▶ XlsxViewerContent ━▶ XlsxWorkbookLoadedViewer ━▶ XlsxWorkbookSurface ━▶ WorkbookToolbar",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1425,7 +1437,8 @@
     "packages/ui/src/files/renderers/xlsx/xlsx-viewer.tsx:1256: XlsxWorkbookSurface only hands `toolbarActions` down"
    ],
    "body": [
-    "XlsxRenderer ━▶ XlsxViewerPreview ━▶ XlsxViewerContent ━▶ XlsxWorkbookLoadedViewer ━▶ XlsxWorkbookSurface ━▶ WorkbookToolbar"
+    "XlsxRenderer ━▶ XlsxViewerPreview ━▶ XlsxViewerContent ━▶ XlsxWorkbookLoadedViewer ━▶ XlsxWorkbookSurface ━▶ WorkbookToolbar",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1501,7 +1514,8 @@
     "packages/ui/src/files/project/components/file-preview-modal.tsx:86: ExplorerFilePreview only hands `embedded` down"
    ],
    "body": [
-    "SandboxFileExplorer ━▶ DriveExplorer ━▶ ExplorerFilePreview ━▶ FilePreviewModal"
+    "SandboxFileExplorer ━▶ DriveExplorer ━▶ ExplorerFilePreview ━▶ FilePreviewModal",
+    "crosses 3 folders: packages/ui/src/files/runtime, packages/ui/src/files/project/components, packages/ui/src/files/viewer"
    ],
    "status": "new"
   },
@@ -1517,7 +1531,8 @@
     "packages/ui/src/files/viewer/file-preview-modal.tsx:368: FilePreviewModal only hands `shareContext` down"
    ],
    "body": [
-    "SandboxFileExplorer ━▶ DriveExplorer ━▶ ExplorerFilePreview ━▶ FilePreviewModal ━▶ ViewerActions"
+    "SandboxFileExplorer ━▶ DriveExplorer ━▶ ExplorerFilePreview ━▶ FilePreviewModal ━▶ ViewerActions",
+    "crosses 3 folders: packages/ui/src/files/runtime, packages/ui/src/files/project/components, packages/ui/src/files/viewer"
    ],
    "status": "new"
   },
@@ -1532,7 +1547,8 @@
     "packages/ui/src/session/composer/composer-chat-input.tsx:349: ComposerChatInput only hands `placeholder` down"
    ],
    "body": [
-    "SessionThread ━▶ ThreadBootRows ━▶ ComposerChatInput ━▶ ComposerImpl"
+    "SessionThread ━▶ ThreadBootRows ━▶ ComposerChatInput ━▶ ComposerImpl",
+    "crosses 2 folders: packages/ui/src/session/thread, packages/ui/src/session/composer"
    ],
    "status": "new"
   },
@@ -1547,7 +1563,8 @@
     "packages/ui/src/session/status/session-busy-indicator.tsx:107: SessionBusyIndicator only hands `sessionId` down"
    ],
    "body": [
-    "PendingPromptRows ━▶ AgentBusyRow ━▶ SessionBusyIndicator ━▶ SessionDotMatrix"
+    "PendingPromptRows ━▶ AgentBusyRow ━▶ SessionBusyIndicator ━▶ SessionDotMatrix",
+    "crosses 3 folders: packages/ui/src/session/thread, packages/ui/src/session/status, packages/ui/src/primitives/dot-matrix"
    ],
    "status": "new"
   },
@@ -1562,7 +1579,8 @@
     "packages/ui/src/session/status/session-busy-indicator.tsx:107: SessionBusyIndicator only hands `sessionId` down"
    ],
    "body": [
-    "TurnFallbackBusyRow ━▶ AgentBusyRow ━▶ SessionBusyIndicator ━▶ SessionDotMatrix"
+    "TurnFallbackBusyRow ━▶ AgentBusyRow ━▶ SessionBusyIndicator ━▶ SessionDotMatrix",
+    "crosses 3 folders: packages/ui/src/session/thread, packages/ui/src/session/status, packages/ui/src/primitives/dot-matrix"
    ],
    "status": "new"
   },
@@ -1577,7 +1595,8 @@
     "packages/ui/src/session/thread/transcript.tsx:2156: TurnSegment only hands `conversationDensity` down"
    ],
    "body": [
-    "TurnMessageWork ━▶ TurnToolBlocks ━▶ TurnSegment ━▶ ActivityBurstImpl"
+    "TurnMessageWork ━▶ TurnToolBlocks ━▶ TurnSegment ━▶ ActivityBurstImpl",
+    "crosses 2 folders: packages/ui/src/session/thread, packages/ui/src/session/turn"
    ],
    "status": "new"
   },
@@ -1596,7 +1615,9 @@
     "packages/ui/src/session/turn/activity-step.tsx:178: ActivityStepImpl only hands `disableNavigation` down"
    ],
    "body": [
-    "TurnMessageWork ━▶ TurnToolBlocks ━▶ TurnSegment ━▶ ActivityBurstImpl ━▶ StepBody ━▶ ActivityFileChipStepImpl ━▶ ActivityStepImpl ━▶ ToolPartRendererGuard"
+    "TurnMessageWork ━▶ TurnToolBlocks ━▶ TurnSegment ━▶ ActivityBurstImpl ━▶ StepBody ━▶ ActivityFileChipStepImpl ━▶ ActivityStepImpl ━▶ ToolPartRendererGuard",
+    "crosses 3 folders: packages/ui/src/session/thread, packages/ui/src/session/turn, packages/ui/src/session/tool",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1611,7 +1632,8 @@
     "packages/ui/src/session/thread/transcript.tsx:2181: TurnSegment only hands `onPermissionReply` down"
    ],
    "body": [
-    "TurnMessageWork ━▶ TurnToolBlocks ━▶ TurnSegment ━▶ ToolPartRendererGuard"
+    "TurnMessageWork ━▶ TurnToolBlocks ━▶ TurnSegment ━▶ ToolPartRendererGuard",
+    "crosses 2 folders: packages/ui/src/session/thread, packages/ui/src/session/tool"
    ],
    "status": "new"
   },
@@ -1630,7 +1652,9 @@
     "packages/ui/src/session/turn/activity-step.tsx:178: ActivityStepImpl only hands `sessionId` down"
    ],
    "body": [
-    "TurnMessageWork ━▶ TurnToolBlocks ━▶ TurnSegment ━▶ ActivityBurstImpl ━▶ StepBody ━▶ ActivityFileChipStepImpl ━▶ ActivityStepImpl ━▶ ToolPartRendererGuard"
+    "TurnMessageWork ━▶ TurnToolBlocks ━▶ TurnSegment ━▶ ActivityBurstImpl ━▶ StepBody ━▶ ActivityFileChipStepImpl ━▶ ActivityStepImpl ━▶ ToolPartRendererGuard",
+    "crosses 3 folders: packages/ui/src/session/thread, packages/ui/src/session/turn, packages/ui/src/session/tool",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1646,7 +1670,8 @@
     "packages/ui/src/session/tool/tools/workflow-run-card.tsx:351: CappedAgentList only hands `live` down"
    ],
    "body": [
-    "WorkflowRunCard ━▶ WorkflowRunRows ━▶ PhaseRow ━▶ CappedAgentList ━▶ AgentRow"
+    "WorkflowRunCard ━▶ WorkflowRunRows ━▶ PhaseRow ━▶ CappedAgentList ━▶ AgentRow",
+    "4 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1662,7 +1687,8 @@
     "packages/ui/src/session/tool/tools/workflow-run-card.tsx:352: CappedAgentList only hands `now` down"
    ],
    "body": [
-    "WorkflowRunCard ━▶ WorkflowRunRows ━▶ PhaseRow ━▶ CappedAgentList ━▶ AgentRow"
+    "WorkflowRunCard ━▶ WorkflowRunRows ━▶ PhaseRow ━▶ CappedAgentList ━▶ AgentRow",
+    "4 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1678,7 +1704,8 @@
     "packages/ui/src/session/tool/tools/workflow-run-card.tsx:353: CappedAgentList only hands `onOpen` down"
    ],
    "body": [
-    "WorkflowRunCard ━▶ WorkflowRunRows ━▶ PhaseRow ━▶ CappedAgentList ━▶ AgentRow"
+    "WorkflowRunCard ━▶ WorkflowRunRows ━▶ PhaseRow ━▶ CappedAgentList ━▶ AgentRow",
+    "4 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1694,7 +1721,8 @@
     "packages/ui/src/session/tool/tools/workflow-run-card.tsx:354: CappedAgentList only hands `stop` down"
    ],
    "body": [
-    "WorkflowRunCard ━▶ WorkflowRunRows ━▶ PhaseRow ━▶ CappedAgentList ━▶ AgentRow"
+    "WorkflowRunCard ━▶ WorkflowRunRows ━▶ PhaseRow ━▶ CappedAgentList ━▶ AgentRow",
+    "4 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },

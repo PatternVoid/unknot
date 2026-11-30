@@ -5,9 +5,9 @@
  "created": "2025-08-31",
  "pushed": "2026-11-26",
  "desc": "Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and inject",
- "measuredAt": "2026-11-29T12:53:49.525Z",
+ "measuredAt": "2026-11-30T14:41:39.973Z",
  "commit": "9b3b78dfa53f80e7c9c447b9269ceda255ee99d9",
- "seconds": 5.1,
+ "seconds": 5.5,
  "files": 1132,
  "unresolved": 0,
  "findings": [
@@ -218,7 +218,8 @@
     "integrations/eve/template/apps/web/components/chat/message.tsx:463: ToolDetails only hands `canRespond` down"
    ],
    "body": [
-    "AgentMessage ━▶ AgentMessageParts ━▶ ToolGroup ━▶ ToolCallItem ━▶ ToolDetails ━▶ InteractionActions"
+    "AgentMessage ━▶ AgentMessageParts ━▶ ToolGroup ━▶ ToolCallItem ━▶ ToolDetails ━▶ InteractionActions",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -235,7 +236,8 @@
     "integrations/eve/template/apps/web/components/chat/message.tsx:463: ToolDetails only hands `onAnswers` down"
    ],
    "body": [
-    "AgentMessage ━▶ AgentMessageParts ━▶ ToolGroup ━▶ ToolCallItem ━▶ ToolDetails ━▶ InteractionActions"
+    "AgentMessage ━▶ AgentMessageParts ━▶ ToolGroup ━▶ ToolCallItem ━▶ ToolDetails ━▶ InteractionActions",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -251,7 +253,8 @@
     "src/ui/my-work/src/pages/my-work.tsx:742: SubagentsFold only hands `onOpen` down"
    ],
    "body": [
-    "ByAgentView ━▶ IdleAgentCards ━▶ AgentCard ━▶ SubagentsFold ━▶ RequestRow"
+    "ByAgentView ━▶ IdleAgentCards ━▶ AgentCard ━▶ SubagentsFold ━▶ RequestRow",
+    "crosses 2 folders: src/ui/my-work/src/pages, src/ui/my-work/src/components"
    ],
    "status": "new"
   },
@@ -266,7 +269,8 @@
     "src/ui/my-work/src/components/focus-main-card.tsx:104: MainRequest only hands `onReply` down"
    ],
    "body": [
-    "MyWork ━▶ FocusMainCard ━▶ MainRequest ━▶ ReplyActions"
+    "MyWork ━▶ FocusMainCard ━▶ MainRequest ━▶ ReplyActions",
+    "crosses 2 folders: src/ui/my-work/src/pages, src/ui/my-work/src/components"
    ],
    "status": "new"
   },

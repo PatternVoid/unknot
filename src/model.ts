@@ -398,6 +398,15 @@ const decoratorName = (d: ts.Decorator) => {
 const BARREL = /^index\.[cm]?[jt]sx?$/;
 const GENERATED_LINE = /^(@generated\b|vendored (from|copy)\b|((this (file|code|module) (is|was) )|code |file )?(auto-?|automatically )?generated\b(?=\s*($|[.!,:;*/(\-\u2014]|(by|from|with|using|via|file|code|content|source|on|at|automatically|do not)\b))|do not (edit|modify)( (this file|it))?( (manually|by hand|directly))?\s*([.!,:;*/\-\u2014]|$))/i;
 const EVENT_ATTR = /^on[A-Z]/;
+const callbackWords = (name: string) => name.replace(/^(on|handle)(?=[A-Z])/, '').split(/(?=[A-Z])/);
+
+function sameCallback(prop: string, attr: string): boolean {
+  const from = callbackWords(prop);
+  const to = callbackWords(attr);
+  let at = 0;
+  for (const word of from) if (word === to[at]) at++;
+  return at === to.length && (to.length > 1 || from.length === 1);
+}
 const generated = (sf: ts.SourceFile) =>
   (ts.getLeadingCommentRanges(sf.text, ts.getShebang(sf.text)?.length ?? 0) ?? []).some(
     (c) =>
@@ -565,9 +574,11 @@ export function collect(model: Model, program: ts.Program, accept: (file: string
         const holder = value.parent;
         if (ts.isJsxExpression(holder) && ts.isJsxAttribute(holder.parent) && ts.isIdentifier(holder.parent.name)) {
           const child = componentKeyOf(holder.parent.parent.parent.tagName);
-          if (child && !REACT_OWN_ATTR.has(holder.parent.name.text) && !(holder.parent.name.text !== prop && EVENT_ATTR.test(holder.parent.name.text))) {
-            use.passes.push({ child, attr: holder.parent.name.text, line: lineOf(value) });
-            return;
+          if (child && !REACT_OWN_ATTR.has(holder.parent.name.text)) {
+            if (!EVENT_ATTR.test(holder.parent.name.text) || sameCallback(prop, holder.parent.name.text)) {
+              use.passes.push({ child, attr: holder.parent.name.text, line: lineOf(value) });
+              return;
+            }
           }
         }
         use.used = true;

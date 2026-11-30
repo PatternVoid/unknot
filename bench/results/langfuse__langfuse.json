@@ -5,9 +5,9 @@
  "created": "2023-05-18",
  "pushed": "2026-11-26",
  "desc": "🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One ope",
- "measuredAt": "2026-11-29T13:01:19.130Z",
+ "measuredAt": "2026-11-30T14:50:01.493Z",
  "commit": "8a9655560a435a269c2ba865fd6c01c81c3cc6fc",
- "seconds": 16.4,
+ "seconds": 16.9,
  "files": 5505,
  "unresolved": 852,
  "findings": [
@@ -583,7 +583,8 @@
     "web/src/components/nav/AppSidebar/AppSidebar.tsx:537: NavUser only hands `items` down"
    ],
    "body": [
-    "ConnectedAppSidebar ━▶ AppSidebarRoot ━▶ NavUser ━▶ UserMenuItems"
+    "ConnectedAppSidebar ━▶ AppSidebarRoot ━▶ NavUser ━▶ UserMenuItems",
+    "crosses 3 folders: web/src/components/layouts/app-layout/variants, web/src/components/nav/AppSidebar, web/src/components/nav"
    ],
    "status": "new"
   },
@@ -598,7 +599,8 @@
     "web/src/components/table/KeyValueFilterBuilder.tsx:293: SuggestingInput only hands `placeholder` down"
    ],
    "body": [
-    "BooleanKeyValueFacet ━▶ KeyValueFilterBuilder ━▶ SuggestingInput ━▶ Input"
+    "BooleanKeyValueFacet ━▶ KeyValueFilterBuilder ━▶ SuggestingInput ━▶ Input",
+    "crosses 2 folders: web/src/components/table, web/src/components/design-system/Input"
    ],
    "status": "new"
   },
@@ -613,7 +615,8 @@
     "web/src/components/table/KeyValueFilterBuilder.tsx:293: SuggestingInput only hands `placeholder` down"
    ],
    "body": [
-    "KeyValueFacet ━▶ KeyValueFilterBuilder ━▶ SuggestingInput ━▶ Input"
+    "KeyValueFacet ━▶ KeyValueFilterBuilder ━▶ SuggestingInput ━▶ Input",
+    "crosses 2 folders: web/src/components/table, web/src/components/design-system/Input"
    ],
    "status": "new"
   },
@@ -628,7 +631,8 @@
     "web/src/components/table/KeyValueFilterBuilder.tsx:293: SuggestingInput only hands `placeholder` down"
    ],
    "body": [
-    "NumericKeyValueFacet ━▶ KeyValueFilterBuilder ━▶ SuggestingInput ━▶ Input"
+    "NumericKeyValueFacet ━▶ KeyValueFilterBuilder ━▶ SuggestingInput ━▶ Input",
+    "crosses 2 folders: web/src/components/table, web/src/components/design-system/Input"
    ],
    "status": "new"
   },
@@ -643,7 +647,8 @@
     "web/src/components/table/KeyValueFilterBuilder.tsx:293: SuggestingInput only hands `placeholder` down"
    ],
    "body": [
-    "StringKeyValueFacet ━▶ KeyValueFilterBuilder ━▶ SuggestingInput ━▶ Input"
+    "StringKeyValueFacet ━▶ KeyValueFilterBuilder ━▶ SuggestingInput ━▶ Input",
+    "crosses 2 folders: web/src/components/table, web/src/components/design-system/Input"
    ],
    "status": "new"
   },
@@ -673,7 +678,8 @@
     "web/src/components/ui/PrettyJsonViewContent.tsx:338: JsonPrettyTable only hands `rowActions` down"
    ],
    "body": [
-    "PrettyJsonView ━▶ PrettyJsonViewContent ━▶ JsonPrettyTable ━▶ ValueCell"
+    "PrettyJsonView ━▶ PrettyJsonViewContent ━▶ JsonPrettyTable ━▶ ValueCell",
+    "crosses 2 folders: web/src/components/ui, web/src/components/table"
    ],
    "status": "new"
   },
@@ -689,7 +695,8 @@
     "web/src/features/ai-gateway/components/GatewayApiKeysPage/components/SetupInstructions/components/AgentInstructionsPanel.tsx:36: AgentInstructionsPanel only hands `defaultExpanded` down"
    ],
    "body": [
-    "SetupInstructions ━▶ SetupInstructionsTabs ━▶ AgentVariantTabs ━▶ AgentInstructionsPanel ━▶ ExpandableContentPeek"
+    "SetupInstructions ━▶ SetupInstructionsTabs ━▶ AgentVariantTabs ━▶ AgentInstructionsPanel ━▶ ExpandableContentPeek",
+    "crosses 4 folders: web/src/features/ai-gateway/components/GatewayApiKeysPage/components/SetupInstructions, web/src/features/ai-gateway/components/GatewayApiKeysPage/components/SetupInstructions/components/SetupInstructionsTabs, web/src/features/ai-gateway/components/GatewayApiKeysPage/components/SetupInstructions/components, web/src/components/design-system/ExpandableContentPeek"
    ],
    "status": "new"
   },
@@ -704,7 +711,9 @@
     "web/src/features/batch-actions/components/RunEvaluationDialog/EvaluatorMappingStep.tsx:207: EvaluatorMappingEditor only hands `evaluatorOptions` down"
    ],
    "body": [
-    "EvaluatorMappingStep ━▶ EvaluatorMappingStepWithCosts ━▶ EvaluatorMappingEditor ━▶ EvaluatorAssignmentsEditor"
+    "EvaluatorMappingStep ━▶ EvaluatorMappingStepWithCosts ━▶ EvaluatorMappingEditor ━▶ EvaluatorAssignmentsEditor",
+    "crosses 2 folders: web/src/features/batch-actions/components/RunEvaluationDialog, web/src/features/evals/v2/components/Rules/EvaluatorAssignmentsEditor",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -719,7 +728,9 @@
     "web/src/features/batch-actions/components/RunEvaluationDialog/EvaluatorMappingStep.tsx:210: EvaluatorMappingEditor only hands `onSearchChange` down"
    ],
    "body": [
-    "EvaluatorMappingStep ━▶ EvaluatorMappingStepWithCosts ━▶ EvaluatorMappingEditor ━▶ EvaluatorAssignmentsEditor"
+    "EvaluatorMappingStep ━▶ EvaluatorMappingStepWithCosts ━▶ EvaluatorMappingEditor ━▶ EvaluatorAssignmentsEditor",
+    "crosses 2 folders: web/src/features/batch-actions/components/RunEvaluationDialog, web/src/features/evals/v2/components/Rules/EvaluatorAssignmentsEditor",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -735,7 +746,8 @@
     "web/src/features/evals/v2/components/Rules/EvaluatorAssignmentsEditor/EvaluatorAssignmentsEditor.tsx:210: EvaluatorAssignmentsEditor only hands `sampleObject` down"
    ],
    "body": [
-    "EvaluatorMappingStep ━▶ EvaluatorMappingStepWithCosts ━▶ EvaluatorMappingEditor ━▶ EvaluatorAssignmentsEditor ━▶ EvaluatorMappingRow"
+    "EvaluatorMappingStep ━▶ EvaluatorMappingStepWithCosts ━▶ EvaluatorMappingEditor ━▶ EvaluatorAssignmentsEditor ━▶ EvaluatorMappingRow",
+    "crosses 3 folders: web/src/features/batch-actions/components/RunEvaluationDialog, web/src/features/evals/v2/components/Rules/EvaluatorAssignmentsEditor, web/src/features/evals/v2/components/Rules/EvaluatorMappingRow"
    ],
    "status": "new"
   },
@@ -751,7 +763,8 @@
     "web/src/features/evals/v2/components/Rules/EvaluatorAssignmentsEditor/EvaluatorAssignmentsEditor.tsx:122: EvaluatorAssignmentsEditor only hands `search` down"
    ],
    "body": [
-    "EvaluatorMappingStep ━▶ EvaluatorMappingStepWithCosts ━▶ EvaluatorMappingEditor ━▶ EvaluatorAssignmentsEditor ━▶ CommandInput"
+    "EvaluatorMappingStep ━▶ EvaluatorMappingStepWithCosts ━▶ EvaluatorMappingEditor ━▶ EvaluatorAssignmentsEditor ━▶ CommandInput",
+    "crosses 3 folders: web/src/features/batch-actions/components/RunEvaluationDialog, web/src/features/evals/v2/components/Rules/EvaluatorAssignmentsEditor, web/src/components/ui"
    ],
    "status": "new"
   },
@@ -796,7 +809,8 @@
     "web/src/features/evals/v2/components/VariableMapping/components/EditableVariableMapping/EditableVariableMapping.tsx:337: VariableMappingRow only hands `hasMatchingObservations` down"
    ],
    "body": [
-    "DecisionModelStateEditor ━▶ EditableVariableMapping ━▶ VariableMappingRow ━▶ TreeSelectorBody"
+    "DecisionModelStateEditor ━▶ EditableVariableMapping ━▶ VariableMappingRow ━▶ TreeSelectorBody",
+    "crosses 2 folders: web/src/features/evals/v2/components/Evaluators/DecisionModel/DecisionModelStateEditor, web/src/features/evals/v2/components/VariableMapping/components/EditableVariableMapping"
    ],
    "status": "new"
   },
@@ -811,7 +825,9 @@
     "web/src/features/evals/v2/components/Evaluators/EvaluatorSetupEditor/components/DefinitionStep/components/ModelSelector/ModelSelector.tsx:112: ModelSelector only hands `canSetProjectDefault` down"
    ],
    "body": [
-    "EvaluatorSetupEditor ━▶ DefinitionStepContainer ━▶ ModelSelector ━▶ JudgeModelPicker"
+    "EvaluatorSetupEditor ━▶ DefinitionStepContainer ━▶ ModelSelector ━▶ JudgeModelPicker",
+    "crosses 4 folders: web/src/features/evals/v2/components/Evaluators/EvaluatorSetupEditor, web/src/features/evals/v2/components/Evaluators/EvaluatorSetupEditor/components/DefinitionStep/components/DefinitionStepContainer, web/src/features/evals/v2/components/Evaluators/EvaluatorSetupEditor/components/DefinitionStep/components/ModelSelector, web/src/features/evals/v2/components/Evaluators/JudgeModelPicker",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -826,7 +842,8 @@
     "web/src/features/evals/v2/components/Evaluators/EvaluatorSetupEditor/components/DefinitionStep/components/CodeEditor/CodeEditor.tsx:46: CodeEditor only hands `validationResult` down"
    ],
    "body": [
-    "EvaluatorSetupEditor ━▶ DefinitionStepContainer ━▶ CodeEditor ━▶ CodeEvalTemplateFormBody"
+    "EvaluatorSetupEditor ━▶ DefinitionStepContainer ━▶ CodeEditor ━▶ CodeEvalTemplateFormBody",
+    "crosses 4 folders: web/src/features/evals/v2/components/Evaluators/EvaluatorSetupEditor, web/src/features/evals/v2/components/Evaluators/EvaluatorSetupEditor/components/DefinitionStep/components/DefinitionStepContainer, web/src/features/evals/v2/components/Evaluators/EvaluatorSetupEditor/components/DefinitionStep/components/CodeEditor, web/src/features/evals/components"
    ],
    "status": "new"
   },
@@ -841,7 +858,9 @@
     "web/src/features/evals/v2/components/Evaluators/EvaluatorSetupEditor/components/DefinitionStep/components/ModelSelector/ModelSelector.tsx:106: ModelSelector only hands `onConfigureProviders` down"
    ],
    "body": [
-    "EvaluatorSetupEditor ━▶ DefinitionStepContainer ━▶ ModelSelector ━▶ JudgeModelPicker"
+    "EvaluatorSetupEditor ━▶ DefinitionStepContainer ━▶ ModelSelector ━▶ JudgeModelPicker",
+    "crosses 4 folders: web/src/features/evals/v2/components/Evaluators/EvaluatorSetupEditor, web/src/features/evals/v2/components/Evaluators/EvaluatorSetupEditor/components/DefinitionStep/components/DefinitionStepContainer, web/src/features/evals/v2/components/Evaluators/EvaluatorSetupEditor/components/DefinitionStep/components/ModelSelector, web/src/features/evals/v2/components/Evaluators/JudgeModelPicker",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -859,7 +878,8 @@
     "web/src/components/ModelParameters/index.tsx:355: ModelParameterSettings only hands `projectId` down"
    ],
    "body": [
-    "EvaluatorSetupEditor ━▶ DefinitionStepContainer ━▶ ModelSelector ━▶ JudgeModelConfigurationDialog ━▶ JudgeModelConfigurationDialogContent ━▶ ModelParameterSettings ━▶ LLMApiKeyComponent"
+    "EvaluatorSetupEditor ━▶ DefinitionStepContainer ━▶ ModelSelector ━▶ JudgeModelConfigurationDialog ━▶ JudgeModelConfigurationDialogContent ━▶ ModelParameterSettings ━▶ LLMApiKeyComponent",
+    "crosses 5 folders: web/src/features/evals/v2/components/Evaluators/EvaluatorSetupEditor, web/src/features/evals/v2/components/Evaluators/EvaluatorSetupEditor/components/DefinitionStep/components/DefinitionStepContainer, web/src/features/evals/v2/components/Evaluators/EvaluatorSetupEditor/components/DefinitionStep/components/ModelSelector, web/src/features/evals/v2/components/Evaluators/JudgeModelConfigurationDialog, web/src/components/ModelParameters"
    ],
    "status": "new"
   },
@@ -875,7 +895,8 @@
     "web/src/components/table/data-table.tsx:1889: TableDataRow only hands `getRowClassName` down"
    ],
    "body": [
-    "SampleObservationSelectorBase ━▶ DataTable ━▶ TableBodyComponent ━▶ TableDataRow ━▶ TableRowComponent"
+    "SampleObservationSelectorBase ━▶ DataTable ━▶ TableBodyComponent ━▶ TableDataRow ━▶ TableRowComponent",
+    "crosses 2 folders: web/src/features/evals/v2/components/Evaluators/Testing/components/SampleObservationSelectorBase, web/src/components/table"
    ],
    "status": "new"
   },
@@ -890,7 +911,24 @@
     "web/src/features/evals/v2/components/EvaluatorTestPanel/components/TestSection/components/TestResultActions/TestResultActions.tsx:16: TestResultActions only hands `onOpenExecutionTrace` down"
    ],
    "body": [
-    "EvaluatorTestPanelContainer ━▶ TestSectionContainer ━▶ TestResultActions ━▶ TestResultTraceActionsDropdownMenu"
+    "EvaluatorTestPanelContainer ━▶ TestSectionContainer ━▶ TestResultActions ━▶ TestResultTraceActionsDropdownMenu",
+    "crosses 4 folders: web/src/features/evals/v2/components/EvaluatorTestPanel/components/EvaluatorTestPanelContainer, web/src/features/evals/v2/components/EvaluatorTestPanel/components/TestSection/components/TestSectionContainer, web/src/features/evals/v2/components/EvaluatorTestPanel/components/TestSection/components/TestResultActions, web/src/features/evals/v2/components/Evaluators/Testing/components/TestResultTraceActionsDropdownMenu"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/evals/v2/components/EvaluatorTestPanel/components/EvaluatorTestPanelContainer/EvaluatorTestPanelContainer.tsx#EvaluatorTestPanelContainer.onRawResultOpenChange",
+   "title": "`onRawResultOpenChange` passes through 3 components that never use it",
+   "at": "web/src/features/evals/v2/components/EvaluatorTestPanel/components/EvaluatorTestPanelContainer/EvaluatorTestPanelContainer.tsx:63",
+   "notes": [
+    "web/src/features/evals/v2/components/EvaluatorTestPanel/components/EvaluatorTestPanelContainer/EvaluatorTestPanelContainer.tsx:63: EvaluatorTestPanelContainer only hands `onRawResultOpenChange` down",
+    "web/src/features/evals/v2/components/EvaluatorTestPanel/components/TestSection/components/TestSectionContainer/TestSectionContainer.tsx:78: TestSectionContainer only hands `onRawResultOpenChange` down",
+    "web/src/features/evals/v2/components/Evaluators/Testing/components/TestResultPanelView/TestResultPanelView.tsx:266: TestResultPanelView only hands `onRawOpenChange` down"
+   ],
+   "body": [
+    "EvaluatorTestPanelContainer ━▶ TestSectionContainer ━▶ TestResultPanelView ━▶ TestResultHeader",
+    "crosses 3 folders: web/src/features/evals/v2/components/EvaluatorTestPanel/components/EvaluatorTestPanelContainer, web/src/features/evals/v2/components/EvaluatorTestPanel/components/TestSection/components/TestSectionContainer, web/src/features/evals/v2/components/Evaluators/Testing/components/TestResultPanelView"
    ],
    "status": "new"
   },
@@ -906,7 +944,24 @@
     "web/src/features/evals/v2/components/Rules/EvaluatorAssignmentsEditor/EvaluatorAssignmentsEditor.tsx:122: EvaluatorAssignmentsEditor only hands `search` down"
    ],
    "body": [
-    "CreateRuleDialogContent ━▶ RuleSetup ━▶ RuleEvaluatorsStep ━▶ EvaluatorAssignmentsEditor ━▶ CommandInput"
+    "CreateRuleDialogContent ━▶ RuleSetup ━▶ RuleEvaluatorsStep ━▶ EvaluatorAssignmentsEditor ━▶ CommandInput",
+    "crosses 5 folders: web/src/features/evals/v2/components/Rules/CreateRuleDialog/components/CreateRuleDialogContent, web/src/features/evals/v2/components/Rules/RuleSetup, web/src/features/evals/v2/components/Rules/RuleSetup/components, web/src/features/evals/v2/components/Rules/EvaluatorAssignmentsEditor, web/src/components/ui"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/evals/v2/components/Rules/CreateRuleDialog/components/CreateRuleDialogContent/CreateRuleDialogContent.tsx#CreateRuleDialogContent.onEvaluatorSearchChange",
+   "title": "`onEvaluatorSearchChange` passes through 3 components that never use it",
+   "at": "web/src/features/evals/v2/components/Rules/CreateRuleDialog/components/CreateRuleDialogContent/CreateRuleDialogContent.tsx:225",
+   "notes": [
+    "web/src/features/evals/v2/components/Rules/CreateRuleDialog/components/CreateRuleDialogContent/CreateRuleDialogContent.tsx:225: CreateRuleDialogContent only hands `onEvaluatorSearchChange` down",
+    "web/src/features/evals/v2/components/Rules/RuleSetup/RuleSetup.tsx:38: RuleSetup only hands `onEvaluatorSearchChange` down",
+    "web/src/features/evals/v2/components/Rules/RuleSetup/components/RuleEvaluatorsStep.tsx:149: RuleEvaluatorsStep only hands `onSearchChange` down"
+   ],
+   "body": [
+    "CreateRuleDialogContent ━▶ RuleSetup ━▶ RuleEvaluatorsStep ━▶ EvaluatorAssignmentsEditor",
+    "crosses 4 folders: web/src/features/evals/v2/components/Rules/CreateRuleDialog/components/CreateRuleDialogContent, web/src/features/evals/v2/components/Rules/RuleSetup, web/src/features/evals/v2/components/Rules/RuleSetup/components, web/src/features/evals/v2/components/Rules/EvaluatorAssignmentsEditor"
    ],
    "status": "new"
   },
@@ -922,7 +977,24 @@
     "web/src/features/evals/v2/components/Rules/EvaluatorAssignmentsEditor/EvaluatorAssignmentsEditor.tsx:122: EvaluatorAssignmentsEditor only hands `search` down"
    ],
    "body": [
-    "EditRuleDialogContent ━▶ RuleSetup ━▶ RuleEvaluatorsStep ━▶ EvaluatorAssignmentsEditor ━▶ CommandInput"
+    "EditRuleDialogContent ━▶ RuleSetup ━▶ RuleEvaluatorsStep ━▶ EvaluatorAssignmentsEditor ━▶ CommandInput",
+    "crosses 5 folders: web/src/features/evals/v2/components/Rules/EditRuleDialog/components/EditRuleDialogContent, web/src/features/evals/v2/components/Rules/RuleSetup, web/src/features/evals/v2/components/Rules/RuleSetup/components, web/src/features/evals/v2/components/Rules/EvaluatorAssignmentsEditor, web/src/components/ui"
+   ],
+   "status": "new"
+  },
+  {
+   "rule": "prop-drilling",
+   "key": "web/src/features/evals/v2/components/Rules/EditRuleDialog/components/EditRuleDialogContent/EditRuleDialogContent.tsx#EditRuleDialogContent.onEvaluatorSearchChange",
+   "title": "`onEvaluatorSearchChange` passes through 3 components that never use it",
+   "at": "web/src/features/evals/v2/components/Rules/EditRuleDialog/components/EditRuleDialogContent/EditRuleDialogContent.tsx:152",
+   "notes": [
+    "web/src/features/evals/v2/components/Rules/EditRuleDialog/components/EditRuleDialogContent/EditRuleDialogContent.tsx:152: EditRuleDialogContent only hands `onEvaluatorSearchChange` down",
+    "web/src/features/evals/v2/components/Rules/RuleSetup/RuleSetup.tsx:38: RuleSetup only hands `onEvaluatorSearchChange` down",
+    "web/src/features/evals/v2/components/Rules/RuleSetup/components/RuleEvaluatorsStep.tsx:149: RuleEvaluatorsStep only hands `onSearchChange` down"
+   ],
+   "body": [
+    "EditRuleDialogContent ━▶ RuleSetup ━▶ RuleEvaluatorsStep ━▶ EvaluatorAssignmentsEditor",
+    "crosses 4 folders: web/src/features/evals/v2/components/Rules/EditRuleDialog/components/EditRuleDialogContent, web/src/features/evals/v2/components/Rules/RuleSetup, web/src/features/evals/v2/components/Rules/RuleSetup/components, web/src/features/evals/v2/components/Rules/EvaluatorAssignmentsEditor"
    ],
    "status": "new"
   },
@@ -938,7 +1010,8 @@
     "web/src/components/ui/popover.tsx:144: PopoverController only hands `portalContainer` down"
    ],
    "body": [
-    "AvailableExperimentFilters ━▶ ExperimentFilterAvailableChoice ━▶ ExperimentFilterMetadataChoice ━▶ PopoverController ━▶ PopoverContent"
+    "AvailableExperimentFilters ━▶ ExperimentFilterAvailableChoice ━▶ ExperimentFilterMetadataChoice ━▶ PopoverController ━▶ PopoverContent",
+    "crosses 2 folders: web/src/features/experiments/components/filters, web/src/components/ui"
    ],
    "status": "new"
   },
@@ -970,7 +1043,8 @@
     "web/src/components/table/data-table.tsx:1890: TableDataRow only hands `highlightAllRows` down"
    ],
    "body": [
-    "ExperimentCompareTable ━▶ DataTable ━▶ TableBodyComponent ━▶ TableDataRow ━▶ TableRowComponent"
+    "ExperimentCompareTable ━▶ DataTable ━▶ TableBodyComponent ━▶ TableDataRow ━▶ TableRowComponent",
+    "crosses 2 folders: web/src/features/experiments/components/table, web/src/components/table"
    ],
    "status": "new"
   },
@@ -986,7 +1060,8 @@
     "web/src/components/table/data-table.tsx:1890: TableDataRow only hands `highlightAllRows` down"
    ],
    "body": [
-    "ExperimentGridView ━▶ DataTable ━▶ TableBodyComponent ━▶ TableDataRow ━▶ TableRowComponent"
+    "ExperimentGridView ━▶ DataTable ━▶ TableBodyComponent ━▶ TableDataRow ━▶ TableRowComponent",
+    "crosses 2 folders: web/src/features/experiments/components/table, web/src/components/table"
    ],
    "status": "new"
   },
@@ -1001,7 +1076,8 @@
     "web/src/features/in-app-agent/components/InAppAgentQuestionnaireCard/components/QuestionnaireStep/components/OtherAnswerInput/OtherAnswerInput.tsx:27: OtherAnswerInput only hands `isDisabled` down"
    ],
    "body": [
-    "MultipleChoiceOptions ━▶ CheckboxOtherAnswerRow ━▶ OtherAnswerInput ━▶ Input"
+    "MultipleChoiceOptions ━▶ CheckboxOtherAnswerRow ━▶ OtherAnswerInput ━▶ Input",
+    "crosses 3 folders: web/src/features/in-app-agent/components/InAppAgentQuestionnaireCard/components/QuestionnaireStep/components/MultipleChoiceOptions, web/src/features/in-app-agent/components/InAppAgentQuestionnaireCard/components/QuestionnaireStep/components/OtherAnswerInput, web/src/components/design-system/Input"
    ],
    "status": "new"
   },
@@ -1016,7 +1092,8 @@
     "web/src/features/monitors/automations/components/PagerDutyActionFields.tsx:54: PagerDutyActionFields only hands `testEvent` down"
    ],
    "body": [
-    "NewMonitorAutomationDialog ━▶ ActionFields ━▶ PagerDutyActionFields ━▶ PagerDutyTestEventButtonsView"
+    "NewMonitorAutomationDialog ━▶ ActionFields ━▶ PagerDutyActionFields ━▶ PagerDutyTestEventButtonsView",
+    "crosses 2 folders: web/src/features/monitors/automations/components, web/src/features/pagerduty/components"
    ],
    "status": "new"
   },
@@ -1031,7 +1108,8 @@
     "web/src/features/monitors/automations/NewMonitorAutomationDialogController.tsx:87: ConnectedNewMonitorAutomationDialogController only hands `projectId` down"
    ],
    "body": [
-    "AddAutomationDropdown ━▶ NewMonitorAutomationDialogController ━▶ ConnectedNewMonitorAutomationDialogController ━▶ ConnectedNewMonitorAutomationDialog"
+    "AddAutomationDropdown ━▶ NewMonitorAutomationDialogController ━▶ ConnectedNewMonitorAutomationDialogController ━▶ ConnectedNewMonitorAutomationDialog",
+    "crosses 2 folders: web/src/features/monitors/components, web/src/features/monitors/automations"
    ],
    "status": "new"
   },
@@ -1046,7 +1124,8 @@
     "web/src/features/onboarding/components/NewsletterOptIn.tsx:301: NewsletterFallback only hands `isContinuing` down"
    ],
    "body": [
-    "NewsletterOptInStep ━▶ NewsletterOptIn ━▶ NewsletterFallback ━▶ Button"
+    "NewsletterOptInStep ━▶ NewsletterOptIn ━▶ NewsletterFallback ━▶ Button",
+    "crosses 2 folders: web/src/features/onboarding/components, web/src/components/design-system/Button"
    ],
    "status": "new"
   },
@@ -1062,7 +1141,8 @@
     "web/src/features/sessions/components/ConnectedModernSessionBodyTimeline/components/ConnectedSessionConversationTimeline/components/SessionConversationalView/components/SessionConversationTimeline/components/SessionConversationTimelineTrace/components/SessionTranscriptContent/SessionTranscriptContent.tsx:444: SessionTranscriptMessage only hands `variant` down"
    ],
    "body": [
-    "SessionTranscriptContent ━▶ SessionTranscriptThread ━▶ SessionTranscriptRow ━▶ SessionTranscriptMessage ━▶ SessionTimelineContentMessage"
+    "SessionTranscriptContent ━▶ SessionTranscriptThread ━▶ SessionTranscriptRow ━▶ SessionTranscriptMessage ━▶ SessionTimelineContentMessage",
+    "crosses 2 folders: web/src/features/sessions/components/ConnectedModernSessionBodyTimeline/components/ConnectedSessionConversationTimeline/components/SessionConversationalView/components/SessionConversationTimeline/components/SessionConversationTimelineTrace/components/SessionTranscriptContent, web/src/features/sessions/components/ConnectedModernSessionBodyTimeline/components/ConnectedSessionConversationTimeline/components/SessionConversationalView/components/SessionConversationTimeline/components/SessionConversationTimelineTrace/components/SessionTranscriptContent/components/SessionTimelineContentMessage"
    ],
    "status": "new"
   },
@@ -1077,7 +1157,9 @@
     "web/src/features/sessions/components/ConnectedModernSessionBodyTimeline/components/ConnectedSessionConversationTimeline/components/SessionConversationalView/components/SessionConversationTimeline/components/SessionConversationTimelineTrace/components/SessionTranscriptContent/SessionTranscriptContent.tsx:151: SessionTranscriptThread only hands `onOpenObservation` down"
    ],
    "body": [
-    "SessionConversationTimelineTrace ━▶ SessionTranscriptContent ━▶ SessionTranscriptThread ━▶ SessionTranscriptToolGroup"
+    "SessionConversationTimelineTrace ━▶ SessionTranscriptContent ━▶ SessionTranscriptThread ━▶ SessionTranscriptToolGroup",
+    "crosses 2 folders: web/src/features/sessions/components/ConnectedModernSessionBodyTimeline/components/ConnectedSessionConversationTimeline/components/SessionConversationalView/components/SessionConversationTimeline/components/SessionConversationTimelineTrace, web/src/features/sessions/components/ConnectedModernSessionBodyTimeline/components/ConnectedSessionConversationTimeline/components/SessionConversationalView/components/SessionConversationTimeline/components/SessionConversationTimelineTrace/components/SessionTranscriptContent",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1092,7 +1174,9 @@
     "web/src/features/sessions/components/ConnectedModernSessionBodyTimeline/components/ConnectedSessionConversationTimeline/components/SessionConversationalView/components/SessionConversationTimeline/components/SessionConversationTimelineTrace/components/SessionTranscriptContent/SessionTranscriptContent.tsx:152: SessionTranscriptThread only hands `scrollTarget` down"
    ],
    "body": [
-    "SessionConversationTimelineTrace ━▶ SessionTranscriptContent ━▶ SessionTranscriptThread ━▶ SessionTranscriptToolGroup"
+    "SessionConversationTimelineTrace ━▶ SessionTranscriptContent ━▶ SessionTranscriptThread ━▶ SessionTranscriptToolGroup",
+    "crosses 2 folders: web/src/features/sessions/components/ConnectedModernSessionBodyTimeline/components/ConnectedSessionConversationTimeline/components/SessionConversationalView/components/SessionConversationTimeline/components/SessionConversationTimelineTrace, web/src/features/sessions/components/ConnectedModernSessionBodyTimeline/components/ConnectedSessionConversationTimeline/components/SessionConversationalView/components/SessionConversationTimeline/components/SessionConversationTimelineTrace/components/SessionTranscriptContent",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1137,7 +1221,9 @@
     "web/src/features/filters/components/filter-builder.tsx:530: InlineFilterBuilder only hands `columns` down"
    ],
    "body": [
-    "ModernSessionFilterControls ━▶ ModernSessionFilterDialogContent ━▶ InlineFilterBuilder ━▶ FilterBuilderForm"
+    "ModernSessionFilterControls ━▶ ModernSessionFilterDialogContent ━▶ InlineFilterBuilder ━▶ FilterBuilderForm",
+    "crosses 2 folders: web/src/features/sessions, web/src/features/filters/components",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1152,7 +1238,9 @@
     "web/src/features/filters/components/filter-builder.tsx:534: InlineFilterBuilder only hands `columnsWithCustomSelect` down"
    ],
    "body": [
-    "ModernSessionFilterControls ━▶ ModernSessionFilterDialogContent ━▶ InlineFilterBuilder ━▶ FilterBuilderForm"
+    "ModernSessionFilterControls ━▶ ModernSessionFilterDialogContent ━▶ InlineFilterBuilder ━▶ FilterBuilderForm",
+    "crosses 2 folders: web/src/features/sessions, web/src/features/filters/components",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1167,7 +1255,9 @@
     "web/src/features/traces/components/IOPreview/IOPreview.tsx:317: IOPreview only hands `contentMode` down"
    ],
    "body": [
-    "TraceEventsRow ━▶ SessionObservationIO ━▶ IOPreview ━▶ IOPreviewPretty"
+    "TraceEventsRow ━▶ SessionObservationIO ━▶ IOPreview ━▶ IOPreviewPretty",
+    "crosses 2 folders: web/src/features/sessions, web/src/features/traces/components/IOPreview",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1182,7 +1272,9 @@
     "web/src/features/traces/components/IOPreview/IOPreview.tsx:318: IOPreview only hands `showSystemPrompt` down"
    ],
    "body": [
-    "TraceEventsRow ━▶ SessionObservationIO ━▶ IOPreview ━▶ IOPreviewPretty"
+    "TraceEventsRow ━▶ SessionObservationIO ━▶ IOPreview ━▶ IOPreviewPretty",
+    "crosses 2 folders: web/src/features/sessions, web/src/features/traces/components/IOPreview",
+    "2 props take this path: one fix removes all of them"
    ],
    "status": "new"
   },
@@ -1213,7 +1305,8 @@
     "web/src/features/topics/scatter/ScatterTopicsView.tsx:283: ScatterTopicsView only hands `tracePanelRef` down"
    ],
    "body": [
-    "CurrentTopics ━▶ CurrentFacet ━▶ ScatterTopicsView ━▶ TopicTraceList"
+    "CurrentTopics ━▶ CurrentFacet ━▶ ScatterTopicsView ━▶ TopicTraceList",
+    "crosses 2 folders: web/src/features/topics, web/src/features/topics/scatter"
    ],
    "status": "new"
   },
@@ -1228,7 +1321,8 @@
     "web/src/features/evals/v2/components/Evaluators/Testing/components/SampleObservationSelectorBase/components/ObservationFilterBuilder/ObservationFilterBuilder.tsx:38: ObservationFilterBuilder only hands `filterState` down"
    ],
    "body": [
-    "TopicSetupFlowDialog ━▶ TopicTraceFilterSection ━▶ ObservationFilterBuilder ━▶ InlineFilterBuilder"
+    "TopicSetupFlowDialog ━▶ TopicTraceFilterSection ━▶ ObservationFilterBuilder ━▶ InlineFilterBuilder",
+    "crosses 3 folders: web/src/features/topics, web/src/features/evals/v2/components/Evaluators/Testing/components/SampleObservationSelectorBase/components/ObservationFilterBuilder, web/src/features/filters/components"
    ],
    "status": "new"
   },

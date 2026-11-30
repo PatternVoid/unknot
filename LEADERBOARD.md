@@ -1,6 +1,6 @@
 # The unknot leaderboard
 
-105 of the most starred TypeScript repositories of the AI ecosystem, read by `unknot` with zero configuration on 2026-11-29: 395,184 source files, 9,057 structural findings. 125 repositories were scanned; the 105 with at least 200 source files are ranked.
+105 of the most starred TypeScript repositories of the AI ecosystem, read by `unknot` with zero configuration on 2026-11-30: 395,184 source files, 9,084 structural findings. 125 repositories were scanned; the 105 with at least 200 source files are ranked.
 
 A knot is a place where the structure of the code works against the next change: folders that import each other, classes that reach into each other's state, wrappers that wrap nothing, props carried through components that never use them. The score is the knot index: findings weighted by how hard each kind is to undo, per 1000 source files. Lower is better.
 
@@ -37,9 +37,9 @@ Grades: A: 8 · B: 11 · C: 23 · D: 28 · F: 35
 | 101 | F | [eclipse-theia/theia](https://github.com/eclipse-theia/theia) | 22k | 2,804 | 79.1 | 30 | 26 | 21 | 5 | 16 | `4f8c409` |
 | 100 | F | [continuedev/continue](https://github.com/continuedev/continue) | 37k | 1,257 | 77.4 | 19 | 6 | 5 | 1 | 2 | `5522c6f` |
 | 99 | F | [QwenLM/qwen-code](https://github.com/QwenLM/qwen-code) | 31k | 6,950 | 75.9 | 39 | 44 | 71 | 18 | 208 | `e00cf68` |
-| 98 | F | [getpaseo/paseo](https://github.com/getpaseo/paseo) | 26k | 3,254 | 73.0 | 11 | 0 | 1 | 93 | 54 | `2636c43` |
-| 97 | F | [udecode/plate](https://github.com/udecode/plate) | 17k | 2,404 | 72.7 | 30 | 2 | 6 | 1 | 77 | `01f2e43` |
-| 96 | F | [langfuse/langfuse](https://github.com/langfuse/langfuse) | 38k | 5,505 | 70.9 | 17 | 0 | 0 | 43 | 43 | `8a96555` |
+| 98 | F | [udecode/plate](https://github.com/udecode/plate) | 17k | 2,404 | 72.7 | 30 | 2 | 6 | 1 | 77 | `01f2e43` |
+| 97 | F | [getpaseo/paseo](https://github.com/getpaseo/paseo) | 26k | 3,254 | 71.9 | 11 | 0 | 1 | 99 | 54 | `2636c43` |
+| 96 | F | [langfuse/langfuse](https://github.com/langfuse/langfuse) | 38k | 5,505 | 70.9 | 17 | 0 | 0 | 46 | 43 | `8a96555` |
 | 95 | F | [docmost/docmost](https://github.com/docmost/docmost) | 22k | 1,807 | 68.6 | 18 | 1 | 4 | 6 | 1 | `1f5e550` |
 | 94 | F | [open-metadata/OpenMetadata](https://github.com/open-metadata/OpenMetadata) | 16k | 5,020 | 68.5 | 19 | 1 | 10 | 19 | 28 | `b1739c1` |
 | 93 | F | [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) | 109k | 1,129 | 67.5 | 13 | 29 | 3 | 1 | 21 | `60f8082` |
@@ -70,7 +70,7 @@ Grades: A: 8 · B: 11 · C: 23 · D: 28 · F: 35
 | 16 | B | [ahmedkhaleel2004/gitdiagram](https://github.com/ahmedkhaleel2004/gitdiagram) | 19k | 434 | 23.8 | 2 | 0 | 0 | 0 | 0 | `dae121c` |
 | 17 | B | [ruvnet/ruflo](https://github.com/ruvnet/ruflo) | 82k | 2,469 | 24.4 | 9 | 0 | 5 | 0 | 25 | `48b04dc` |
 | 18 | B | [czlonkowski/n8n-mcp](https://github.com/czlonkowski/n8n-mcp) | 23k | 277 | 25.1 | 2 | 0 | 0 | 0 | 6 | `cad5283` |
-| 19 | B | [nexu-io/openmotion](https://github.com/nexu-io/openmotion) | 16k | 2,683 | 25.8 | 8 | 0 | 0 | 14 | 22 | `4061722` |
+| 19 | B | [nexu-io/openmotion](https://github.com/nexu-io/openmotion) | 16k | 2,683 | 25.8 | 8 | 0 | 0 | 17 | 22 | `4061722` |
 | 20 | C | [DayuanJiang/next-ai-draw-io](https://github.com/DayuanJiang/next-ai-draw-io) | 37k | 265 | 27.4 | 2 | 0 | 0 | 0 | 4 | `9534a66` |
 | 21 | C | [thesysdev/openui](https://github.com/thesysdev/openui) | 16k | 2,634 | 27.4 | 14 | 0 | 0 | 8 | 6 | `7ce17a1` |
 | 22 | C | [cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute) | 90k | 7,323 | 29.0 | 17 | 0 | 2 | 18 | 50 | `6f05884` |
@@ -93,12 +93,12 @@ Grades: A: 8 · B: 11 · C: 23 · D: 28 · F: 35
 | 39 | C | [linshenkx/prompt-optimizer](https://github.com/linshenkx/prompt-optimizer) | 43k | 870 | 34.6 | 7 | 0 | 0 | 0 | 8 | `0c09923` |
 | 40 | C | [openai/codex-security](https://github.com/openai/codex-security) | 14k | 563 | 34.8 | 2 | 0 | 9 | 0 | 13 | `256cddf` |
 | 41 | C | [ag-ui-protocol/ag-ui](https://github.com/ag-ui-protocol/ag-ui) | 22k | 354 | 35.2 | 2 | 2 | 4 | 0 | 5 | `ed94ca4` |
-| 42 | C | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | 90k | 2,733 | 35.4 | 8 | 0 | 0 | 13 | 40 | `a3c190d` |
+| 42 | C | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | 90k | 2,733 | 35.4 | 8 | 0 | 0 | 17 | 40 | `a3c190d` |
 | 43 | D | [nanocoai/nanoclaw](https://github.com/nanocoai/nanoclaw) | 31k | 298 | 36.8 | 4 | 0 | 1 | 0 | 1 | `9774cb5` |
 | 44 | D | [rohitg00/agentmemory](https://github.com/rohitg00/agentmemory) | 31k | 295 | 37.0 | 4 | 0 | 0 | 0 | 4 | `5c9e2e6` |
 | 45 | D | [Dokploy/dokploy](https://github.com/Dokploy/dokploy) | 39k | 1,001 | 37.7 | 10 | 0 | 0 | 1 | 5 | `6b02c8d` |
 | 46 | D | [chatboxai/chatbox](https://github.com/chatboxai/chatbox) | 43k | 1,477 | 38.0 | 7 | 0 | 0 | 0 | 11 | `446bcf4` |
-| 47 | D | [supabase/supabase](https://github.com/supabase/supabase) | 116k | 6,867 | 38.0 | 24 | 0 | 0 | 15 | 17 | `5d89795` |
+| 47 | D | [supabase/supabase](https://github.com/supabase/supabase) | 116k | 6,867 | 38.2 | 24 | 0 | 0 | 16 | 17 | `5d89795` |
 | 48 | D | [onlook-dev/onlook](https://github.com/onlook-dev/onlook) | 28k | 1,361 | 38.5 | 3 | 0 | 0 | 5 | 10 | `1648c3a` |
 | 49 | D | [every-app/open-seo](https://github.com/every-app/open-seo) | 29k | 1,366 | 39.0 | 2 | 0 | 2 | 3 | 4 | `6f68494` |
 | 50 | D | [siteboon/claudecodeui](https://github.com/siteboon/claudecodeui) | 15k | 647 | 39.1 | 3 | 0 | 0 | 20 | 1 | `a2b4852` |
@@ -110,11 +110,11 @@ Grades: A: 8 · B: 11 · C: 23 · D: 28 · F: 35
 | 56 | D | [CherryHQ/cherry-studio](https://github.com/CherryHQ/cherry-studio) | 54k | 6,574 | 41.5 | 20 | 13 | 6 | 47 | 34 | `ed40bb2` |
 | 57 | D | [NVIDIA/NemoClaw](https://github.com/NVIDIA/NemoClaw) | 23k | 1,993 | 41.6 | 2 | 0 | 0 | 0 | 47 | `9e19705` |
 | 58 | D | [YishenTu/claudian](https://github.com/YishenTu/claudian) | 16k | 850 | 42.2 | 6 | 3 | 5 | 0 | 2 | `2fe7556` |
-| 59 | D | [backnotprop/plannotator](https://github.com/backnotprop/plannotator) | 15k | 3,416 | 43.5 | 16 | 0 | 6 | 23 | 39 | `791ad24` |
-| 60 | D | [iOfficeAI/AionUi](https://github.com/iOfficeAI/AionUi) | 35k | 918 | 43.5 | 7 | 0 | 0 | 0 | 1 | `e108b6b` |
-| 61 | D | [Kilo-Org/kilocode](https://github.com/Kilo-Org/kilocode) | 28k | 4,062 | 43.6 | 21 | 0 | 3 | 4 | 34 | `b12e612` |
-| 62 | D | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | 94k | 1,520 | 43.7 | 1 | 0 | 0 | 7 | 13 | `6deb332` |
-| 63 | D | [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | 210k | 274 | 44.4 | 3 | 0 | 1 | 0 | 7 | `68291b7` |
+| 59 | D | [iOfficeAI/AionUi](https://github.com/iOfficeAI/AionUi) | 35k | 918 | 43.5 | 7 | 0 | 0 | 0 | 1 | `e108b6b` |
+| 60 | D | [Kilo-Org/kilocode](https://github.com/Kilo-Org/kilocode) | 28k | 4,062 | 43.6 | 21 | 0 | 3 | 4 | 34 | `b12e612` |
+| 61 | D | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | 94k | 1,520 | 43.7 | 1 | 0 | 0 | 7 | 13 | `6deb332` |
+| 62 | D | [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | 210k | 274 | 44.4 | 3 | 0 | 1 | 0 | 7 | `68291b7` |
+| 63 | D | [backnotprop/plannotator](https://github.com/backnotprop/plannotator) | 15k | 3,416 | 44.5 | 16 | 0 | 6 | 26 | 39 | `791ad24` |
 | 64 | D | [yikart/AiToEarn](https://github.com/yikart/AiToEarn) | 29k | 1,445 | 44.7 | 10 | 0 | 0 | 3 | 1 | `2188332` |
 | 65 | D | [CopilotKit/CopilotKit](https://github.com/CopilotKit/CopilotKit) | 39k | 1,630 | 45.9 | 13 | 3 | 4 | 0 | 10 | `9d0881d` |
 | 66 | D | [paperclipai/paperclip](https://github.com/paperclipai/paperclip) | 117k | 6,280 | 46.0 | 22 | 0 | 22 | 20 | 149 | `85ad16b` |
@@ -130,13 +130,13 @@ Grades: A: 8 · B: 11 · C: 23 · D: 28 · F: 35
 | 76 | F | [puckeditor/puck](https://github.com/puckeditor/puck) | 14k | 386 | 49.6 | 5 | 0 | 0 | 0 | 1 | `aea29a7` |
 | 77 | F | [XiaomiMiMo/MiMo-Code](https://github.com/XiaomiMiMo/MiMo-Code) | 14k | 747 | 49.7 | 4 | 0 | 0 | 0 | 12 | `c538fab` |
 | 78 | F | [LibreChat-AI/LibreChat](https://github.com/LibreChat-AI/LibreChat) | 48k | 4,169 | 50.9 | 14 | 0 | 19 | 8 | 60 | `4700c44` |
-| 79 | F | [triggerdotdev/trigger.dev](https://github.com/triggerdotdev/trigger.dev) | 17k | 3,947 | 51.4 | 17 | 1 | 6 | 21 | 55 | `e0e60ff` |
+| 79 | F | [triggerdotdev/trigger.dev](https://github.com/triggerdotdev/trigger.dev) | 17k | 3,947 | 51.9 | 17 | 1 | 6 | 22 | 55 | `e0e60ff` |
 | 80 | F | [a2ui-project/a2ui](https://github.com/a2ui-project/a2ui) | 19k | 571 | 52.2 | 6 | 1 | 1 | 0 | 2 | `36725ee` |
 | 81 | F | [n8n-io/n8n](https://github.com/n8n-io/n8n) | 212k | 15,575 | 52.9 | 52 | 46 | 182 | 0 | 80 | `476398b` |
 | 82 | F | [rowboatlabs/rowboat](https://github.com/rowboatlabs/rowboat) | 18k | 1,248 | 53.3 | 7 | 0 | 1 | 13 | 19 | `03a81c2` |
 | 83 | F | [Yeachan-Heo/oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode) | 41k | 654 | 53.5 | 8 | 0 | 0 | 0 | 14 | `b8fe868` |
 | 84 | F | [kortix-ai/CompanyOS](https://github.com/kortix-ai/CompanyOS) | 21k | 7,394 | 54.9 | 50 | 0 | 3 | 40 | 61 | `bdaaa4f` |
-| 85 | F | [stablyai/orca](https://github.com/stablyai/orca) | 139k | 30,118 | 55.0 | 28 | 11 | 86 | 65 | 67 | `055555d` |
+| 85 | F | [stablyai/orca](https://github.com/stablyai/orca) | 139k | 30,118 | 55.0 | 28 | 11 | 86 | 71 | 67 | `055555d` |
 | 86 | F | [NanmiCoder/cc-haha](https://github.com/NanmiCoder/cc-haha) | 16k | 3,799 | 56.1 | 26 | 0 | 1 | 6 | 68 | `caf7d65` |
 | 87 | F | [getmaxun/maxun](https://github.com/getmaxun/maxun) | 19k | 208 | 56.1 | 5 | 0 | 0 | 0 | 9 | `887c519` |
 | 88 | F | [Twigpine/openclaude](https://github.com/Twigpine/openclaude) | 35k | 2,579 | 56.4 | 19 | 0 | 0 | 6 | 42 | `9b92b89` |
@@ -147,9 +147,9 @@ Grades: A: 8 · B: 11 · C: 23 · D: 28 · F: 35
 | 93 | F | [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) | 109k | 1,129 | 67.5 | 13 | 29 | 3 | 1 | 21 | `60f8082` |
 | 94 | F | [open-metadata/OpenMetadata](https://github.com/open-metadata/OpenMetadata) | 16k | 5,020 | 68.5 | 19 | 1 | 10 | 19 | 28 | `b1739c1` |
 | 95 | F | [docmost/docmost](https://github.com/docmost/docmost) | 22k | 1,807 | 68.6 | 18 | 1 | 4 | 6 | 1 | `1f5e550` |
-| 96 | F | [langfuse/langfuse](https://github.com/langfuse/langfuse) | 38k | 5,505 | 70.9 | 17 | 0 | 0 | 43 | 43 | `8a96555` |
-| 97 | F | [udecode/plate](https://github.com/udecode/plate) | 17k | 2,404 | 72.7 | 30 | 2 | 6 | 1 | 77 | `01f2e43` |
-| 98 | F | [getpaseo/paseo](https://github.com/getpaseo/paseo) | 26k | 3,254 | 73.0 | 11 | 0 | 1 | 93 | 54 | `2636c43` |
+| 96 | F | [langfuse/langfuse](https://github.com/langfuse/langfuse) | 38k | 5,505 | 70.9 | 17 | 0 | 0 | 46 | 43 | `8a96555` |
+| 97 | F | [getpaseo/paseo](https://github.com/getpaseo/paseo) | 26k | 3,254 | 71.9 | 11 | 0 | 1 | 99 | 54 | `2636c43` |
+| 98 | F | [udecode/plate](https://github.com/udecode/plate) | 17k | 2,404 | 72.7 | 30 | 2 | 6 | 1 | 77 | `01f2e43` |
 | 99 | F | [QwenLM/qwen-code](https://github.com/QwenLM/qwen-code) | 31k | 6,950 | 75.9 | 39 | 44 | 71 | 18 | 208 | `e00cf68` |
 | 100 | F | [continuedev/continue](https://github.com/continuedev/continue) | 37k | 1,257 | 77.4 | 19 | 6 | 5 | 1 | 2 | `5522c6f` |
 | 101 | F | [eclipse-theia/theia](https://github.com/eclipse-theia/theia) | 22k | 2,804 | 79.1 | 30 | 26 | 21 | 5 | 16 | `4f8c409` |
